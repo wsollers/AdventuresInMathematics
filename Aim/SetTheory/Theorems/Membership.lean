@@ -200,10 +200,10 @@ belong to `S`.
 
   ∀ S : Set X, ∀ x : X,  x ∈ Sᶜ ↔ x ∉ S
 
-There is no `ᶜ` notation yet; the complement is written `Set.compl S`.
+The notation `Sᶜ` denotes `Set.compl S`.
 -/
 theorem mem_compl_iff {X : Type u}
-  {S : Set X} {x : X} : x ∈ Set.compl S ↔ x ∉ S := by
+  {S : Set X} {x : X} : x ∈ Sᶜ ↔ x ∉ S := by
   constructor
   · intro h
     change x ∉ S at h

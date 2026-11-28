@@ -124,4 +124,7 @@ def sInter {X : Type u} (C : Set (Set X)) : Set X :=
 
 end Set
 
+/-- Complement notation, available inside `Aim` or after `open scoped Aim`. -/
+scoped postfix:max "ᶜ" => Set.compl
+
 end Aim

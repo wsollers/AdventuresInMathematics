@@ -14,12 +14,33 @@ universe u v
 /-- The complement of empty is universal. -/
 theorem compl_empty {X : Type u}  :
     Set.compl (∅ : Set X) = univ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro lhs
+    rw [mem_compl_iff] at lhs
+    exact mem_univ
+  . --
+    intro hxu
+    rw [mem_compl_iff]
+    exact notMem_empty
 
 /-- The complement of universal is empty. -/
 theorem compl_univ {X : Type u}  :
-    Set.compl (@univ X) = ∅ := by
-  sorry
+    (univ : Set X)ᶜ = ∅ := by
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro huc
+    rw [mem_compl_iff] at huc
+    have hcontradiction := huc mem_univ
+    contradiction
+  . --
+    intro h0
+    change False at h0
+    contradiction
 
 /-- Complement is an involution (classical). -/
 theorem compl_compl {X : Type u} (S : Set X) :

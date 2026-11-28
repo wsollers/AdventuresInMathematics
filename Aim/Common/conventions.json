@@ -75,12 +75,6 @@
   ],
   "deviations": [
     {
-      "standard": "S^{c}",
-      "lean": "Set.compl S",
-      "why": "no complement notation yet",
-      "source": "Aim/SetTheory/Interface/Set.lean"
-    },
-    {
       "standard": "\\bigcup_{i} S_i",
       "lean": "Set.iUnion S",
       "why": "no big-union notation yet",
@@ -240,7 +234,7 @@
       {"group": "Sets", "symbol": "⋃₀", "name": "sUnion", "note": "`s` for a set of sets"},
       {"group": "Sets", "symbol": "⋂₀", "name": "sInter", "note": "`s` for a set of sets"},
       {"group": "Sets", "symbol": "\\", "name": "sdiff", "note": ""},
-      {"group": "Sets", "symbol": "ᶜ", "name": "compl", "note": ""},
+      {"group": "Sets", "symbol": "ᶜ", "name": "compl", "note": "Sᶜ denotes Set.compl S; notation is scoped to Aim"},
       {"group": "Sets", "symbol": "{x | p x}", "name": "setOf", "note": ""},
       {"group": "Sets", "symbol": "{x}", "name": "singleton", "note": ""},
       {"group": "Sets", "symbol": "{x, y}", "name": "pair", "note": ""},
