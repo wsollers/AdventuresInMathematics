@@ -47,3 +47,26 @@ number-system constructions, and foundational theorem library.
   conventions. After changing it, run `python scripts/build_notation.py` to
   regenerate `Aim/Common/Notation.tex`. Run `python scripts/check_conventions.py`
   before finishing any change to the Lean sources; CI runs both.
+
+## TODO creation and review
+
+- At the start of each new work task, briefly inspect root `TODO.md`. Read only
+  the linked subject plans relevant to that task. Reuse the inspected context
+  during the same task rather than reloading the backlog on every follow-up.
+  This startup review is provisional: reduce it if its context or time cost
+  becomes disproportionate.
+- Root `TODO.md` indexes agreed missing interfaces, constructions, and decisions.
+  Give each item a stable ID, status (`planned`, `active`, `deferred`, or `done`),
+  completion condition, and relevant file links. Deferred items also need an
+  explicit revisit trigger. Do not turn speculative suggestions into commitments.
+- A TODO is context, not authorization to expand the current task. In particular,
+  do not start deferred work or solve learner proofs without user authorization.
+- Keep detailed subject plans in their existing files and link to them; do not
+  duplicate their checklists in the root backlog. Existing theorem exercises are
+  tracked by Lean `sorry` declarations, not one TODO entry per proof hole.
+- Before finishing a work task, reconcile affected TODO entries with the actual
+  result. Mark an item done only when its completion condition is met; record the
+  evidence or resulting files. Preserve stable IDs and leave unrelated items alone.
+- For requested proof counts, use `python scripts/proof_status.py`. Pair a claim
+  that proofs compile with a successful relevant build; the source count alone
+  is not verification and does not audit transitive dependence on `sorry`.

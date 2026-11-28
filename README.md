@@ -142,6 +142,23 @@ python scripts/build_notation.py      # regenerate the notation page
 python scripts/check_conventions.py   # check the Lean sources against the conventions
 ```
 
+## Planning and proof progress
+
+[TODO.md](TODO.md) indexes agreed work and deferred decisions; the creation and
+review policy is in [AGENTS.md](AGENTS.md#todo-creation-and-review). Existing
+learner proofs are tracked in Lean rather than duplicated as backlog entries.
+
+```bash
+python scripts/proof_status.py                      # counts by top-level folder
+python scripts/proof_status.py --folder SetTheory --files
+python scripts/proof_status.py --build              # build first, then count
+```
+
+Counts include named proof declarations and instances. A declaration without
+`sorry` or `admit` is only a source-level completion candidate: compilation and
+transitive dependencies are separate questions. No background TODO monitoring
+is scheduled.
+
 ## Building
 
 ```bash

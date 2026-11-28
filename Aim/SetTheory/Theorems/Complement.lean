@@ -45,7 +45,19 @@ theorem compl_univ {X : Type u}  :
 /-- Complement is an involution (classical). -/
 theorem compl_compl {X : Type u} (S : Set X) :
     Set.compl (Set.compl S) = S := by
-  sorry
+  apply Set.ext
+  intro x
+  rw [mem_compl_iff]
+  rw [mem_compl_iff]
+  constructor
+  . --
+    intro hdubneg
+    rw [Classical.not_not] at hdubneg
+    exact hdubneg
+  .
+    intro hxs
+    rw [Classical.not_not]
+    exact hxs
 
 /-- De Morgan: complement exchanges union with intersection. -/
 theorem compl_union {X : Type u} (S T : Set X) :
