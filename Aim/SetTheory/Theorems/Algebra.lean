@@ -225,26 +225,81 @@ theorem union_univ {X : Type u} (S : Set X) :
 /-- Universal union a set is universal. -/
 theorem univ_union {X : Type u} (S : Set X) :
     univ ∪ S = univ := by
-  sorry
+  apply Set.ext
+  intro x
+  rw [mem_union_iff]
+  constructor
+  . --
+    intro hor
+    have hxu : x ∈ univ := trivial
+    exact hxu
+  . --
+    intro hxu
+    left
+    exact hxu
 
 /-- Intersection with empty is empty. -/
 theorem inter_empty {X : Type u} (S : Set X) :
     S ∩ ∅ = ∅ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hxinter
+    rw [mem_inter_iff] at hxinter
+    obtain ⟨hx, h0⟩ := hxinter
+    exact h0
+  . --
+    intro h0
+    rw [mem_inter_iff]
+    contradiction
 
 /-- Empty intersect a set is empty. -/
 theorem empty_inter {X : Type u} (S : Set X) :
     ∅ ∩ S = ∅ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hxinter
+    obtain ⟨h0, hs⟩ := hxinter
+
+    exact h0
+  . --
+    intro h0
+    rw [mem_inter_iff]
+    constructor
+    . --
+      exact h0
+    . --
+      contradiction
 
 /-- Union absorbs intersection. -/
 theorem union_inter_self {X : Type u} (S T : Set X) :
     S ∪ (S ∩ T) = S := by
-  sorry
+    apply Set.ext
+    intro x
+    rw [mem_union_iff]
+    rw [mem_inter_iff]
+    constructor
+    . --
+      intro hall
+      rcases hall with lhs | rhs
+      . --
+        exact lhs
+      . --
+        have hexs := rhs.1
+        exact hexs
+    . --
+      intro hxs
+      constructor
+      . --
+        exact hxs
 
 /-- Intersection absorbs union. -/
 theorem inter_union_self {X : Type u} (S T : Set X) :
     S ∩ (S ∪ T) = S := by
+
   sorry
 
 /-- Intersection distributes over union on the left. -/
