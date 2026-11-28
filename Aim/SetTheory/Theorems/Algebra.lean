@@ -43,7 +43,32 @@ theorem union_comm {X : Type u} (S T : Set X) :
 /-- Union is associative. -/
 theorem union_assoc {X : Type u} (S T U : Set X) :
     (S ∪ T) ∪ U = S ∪ (T ∪ U) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro lhs
+    rw [mem_union_iff]
+    rw [mem_union_iff]
+    rw [mem_union_iff] at lhs
+    rw [mem_union_iff] at lhs
+    rcases lhs with llhs | lrhs
+    .
+      rcases llhs with hxs | hxt
+      . exact Or.inl hxs
+      . exact Or.inr (Or.inl hxt)
+    .
+      exact Or.inr (Or.inr lrhs)
+  . --
+    intro rhs
+    rw [mem_union_iff]
+    rw [mem_union_iff]
+    rw [mem_union_iff] at rhs
+    rw [mem_union_iff] at rhs
+    rcases rhs with hxs|hxt|hxu
+    . exact Or.inl (Or.inl hxs)
+    . exact Or.inl (Or.inr hxt)
+    . exact Or.inr hxu
 
 /-- Union is idempotent. -/
 theorem union_self {X : Type u} (S : Set X) :
@@ -299,28 +324,114 @@ theorem union_inter_self {X : Type u} (S T : Set X) :
 /-- Intersection absorbs union. -/
 theorem inter_union_self {X : Type u} (S T : Set X) :
     S ∩ (S ∪ T) = S := by
-
-  sorry
+  apply Set.ext
+  intro x
+  rw [mem_inter_iff]
+  rw [mem_union_iff]
+  constructor
+  . --
+    intro hall
+    have hxs := hall.1
+    exact hxs
+  . --
+    intro hxs
+    constructor
+    . --
+      exact hxs
+    . --
+      left
+      exact hxs
 
 /-- Intersection distributes over union on the left. -/
 theorem inter_union_distrib_left {X : Type u} (S T U : Set X) :
     S ∩ (T ∪ U) = (S ∩ T) ∪ (S ∩ U) := by
-  sorry
+  apply Set.ext
+  intro x
+  rw [mem_inter_iff]
+  rw [mem_union_iff]
+  rw [mem_union_iff]
+  rw [mem_inter_iff]
+  rw [mem_inter_iff]
+  constructor
+  . --
+    intro hall
+    have hxs := hall.1
+    have hdis := hall.2
+    rcases hdis with hxt | hxu
+    . --
+      exact Or.inl (And.intro hxs hxt)
+    . --
+      exact Or.inr (And.intro hxs hxu)
+  . --
+    intro hall
+    rcases hall with lhs | rhs
+    .
+      have hxs := lhs.1
+      have hxt := lhs.2
+      exact And.intro hxs (Or.inl hxt)
+    .
+      have hxs := rhs.1
+      have hxu := rhs.2
+      exact And.intro hxs (Or.inr hxu)
 
 /-- Intersection distributes over union on the right. -/
 theorem inter_union_distrib_right {X : Type u} (S T U : Set X) :
     (S ∪ T) ∩ U = (S ∩ U) ∪ (T ∩ U) := by
-  sorry
+  apply Set.ext
+  intro x
+  rw [mem_union_iff]
+  rw [mem_inter_iff]
+  rw [mem_union_iff]
+  rw [mem_inter_iff]
+  rw [mem_inter_iff]
+  constructor
+  . --
+    intro hall
+    have hxu := hall.2
+    have hor := hall.1
+    rcases hor with hxs | hxt
+    .
+      exact Or.inl (And.intro hxs hxu)
+    .
+      exact Or.inr ( And.intro hxt hxu)
+  . --
+    intro hall
+    rcases hall with lhs | rhs
+    .
+      have hxs := lhs.1
+      have hxu := lhs.2
+      exact And.intro (Or.inl hxs) hxu
+    .
+      have hxt := rhs.1
+      have hxu := rhs.2
+      exact And.intro (Or.inr hxt) hxu
 
 /-- Union distributes over intersection on the left. -/
 theorem union_inter_distrib_left {X : Type u} (S T U : Set X) :
     S ∪ (T ∩ U) = (S ∪ T) ∩ (S ∪ U) := by
-  sorry
+  apply Set.ext
+  intro x
+  simp only [mem_union_iff, mem_inter_iff]
+  constructor
+  · intro hall
+    rcases hall with hxS | hxTU
+    · exact And.intro (Or.inl hxS) (Or.inl hxS)
+    · obtain ⟨hxT, hxU⟩ := hxTU
+      exact And.intro (Or.inr hxT) (Or.inr hxU)
+  · intro hall
+    obtain ⟨hxST, hxSU⟩ := hall
+    rcases hxST with hxS | hxT
+    · exact Or.inl hxS
+    · rcases hxSU with hxS | hxU
+      · exact Or.inl hxS
+      · exact Or.inr (And.intro hxT hxU)
 
 /-- Union distributes over intersection on the right. -/
 theorem union_inter_distrib_right {X : Type u} (S T U : Set X) :
     (S ∩ T) ∪ U = (S ∪ U) ∩ (T ∪ U) := by
-  sorry
+  rw [union_comm (S ∩ T) U]
+  rw [union_inter_distrib_left]
+  rw [union_comm U S, union_comm U T]
 
 end Set
 end Aim
