@@ -62,7 +62,23 @@ theorem compl_compl {X : Type u} (S : Set X) :
 /-- De Morgan: complement exchanges union with intersection. -/
 theorem compl_union {X : Type u} (S T : Set X) :
     Set.compl (S ∪ T) = Set.compl S ∩ Set.compl T := by
-  sorry
+  apply Set.ext
+  intro x
+  rw [mem_compl_iff]
+  rw [mem_inter_iff]
+  rw [mem_compl_iff]
+  rw [mem_compl_iff]
+  constructor
+  . --
+    intro hsut
+    rw [mem_union_iff] at hsut
+    rw [not_or] at hsut
+    exact hsut
+  . --
+    intro hnand
+    rw [mem_union_iff]
+    rw [not_or]
+    exact hnand
 
 /-- De Morgan: complement exchanges intersection with union (classical). -/
 theorem compl_inter {X : Type u} (S T : Set X) :
