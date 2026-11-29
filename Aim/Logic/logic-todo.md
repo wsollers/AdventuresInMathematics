@@ -12,6 +12,13 @@ the reading reaches them:
 Soundness and completeness go in a fourth file, `Meta.lean`, when there is
 something to state. Do not create a file before it has a first definition.
 
+The architecture is in
+[logic-foundations.md](../../architecture/logic-foundations.md) (LOGIC-001):
+what the logics share, how each one extends the last, and the stage order.
+Where this checklist differs from it, the architecture governs. In particular
+it settles the open decision below in favour of Lean's `Nat` with arguments as
+`Fin k → Term L`, and it lists exactly which set files logic may import.
+
 ## What logic may depend on
 
 - Lean's kernel logic and inductive types (the metalanguage; see

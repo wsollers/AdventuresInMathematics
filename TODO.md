@@ -8,27 +8,37 @@ Statuses: **planned** (agreed, not started), **active** (under way),
 **deferred** (wait for the stated trigger), **done** (completion condition met).
 Listing an item does not authorize work on it in an unrelated task.
 
-## LOGIC-001 — Logical interface and Lean construction certificate
+## LOGIC-001 — One sentential core, extended to first- and second-order logic
 
-- **Status:** deferred.
-- **Scope:** define a small project-owned interface for the logical laws needed
-  by mathematics; supply Lean's propositions and connectives as a construction
-  and prove its satisfaction certificate. Separate constructive and classical
-  laws. Preserve ordinary Lean notation and proof tactics for the concrete use.
-- **Completion condition:** interface, construction, and certificate compile;
-  dependencies and classical assumptions are documented. This is not a proof
-  of Lean's consistency or the soundness of a future object-language calculus.
-- **Revisit trigger:** explicit authorization to implement after the design
-  discussion in LOGIC-002. Planning has begun separately; implementation remains
-  deferred. It does not block Complement or Indexed proofs.
-- **Context:** [identity/equality architecture](architecture/identity-and-equality.md),
-  [metalanguage boundary](Aim/MetaLanguage/MetaLanguageAggregator.lean), and
-  [object-language logic plan](Aim/Logic/logic-todo.md). The existing logic plan
-  is separate from this interface task.
+- **Status:** planned (scope replaced 29 November 2026; implementation not
+  started and needs explicit authorization).
+- **Scope:** one logic that starts as propositional logic and grows by named
+  extensions into first-order logic, first-order logic with equality,
+  second-order logic with full and Henkin semantics, and modal logic. Distinct
+  languages, `L`-structures, theories, and models. Consequence, soundness, and
+  completeness are defined once; the connectives and the propositional calculus
+  are stated once and inherited. Model theory and proof theory import these
+  definitions.
+- **Completion condition:** stages 0–5 of the design compile with their stated
+  theorems proved, each stage proved before the next is scaffolded. The Peano
+  test (first- and second-order axioms as sentences, the standard structure
+  satisfying the first-order ones) and the ZFC syntax test pass. Modal logic
+  (stage 6) and the NBG test are not required for completion.
+- **Design:** [logic foundations](architecture/logic-foundations.md). Its core
+  definitions were typechecked in a scratch file; no Lean file was added. Its
+  seven design decisions were settled with the user on 29 November 2026.
+- **Roadmap constraint:** as in LOGIC-002. Stages 0–1 depend only on the
+  metalanguage; model theory and proof theory follow stage 4.
+- **Context:** [metalanguage boundary](Aim/MetaLanguage/MetaLanguageAggregator.lean),
+  [logic checklist](Aim/Logic/logic-todo.md), [logic readings](Aim/Logic/READINGS.MD),
+  [identity/equality architecture](architecture/identity-and-equality.md).
+- **Superseded scope:** this ID previously named an interface for Lean's own
+  propositions with a satisfaction certificate. That scope is withdrawn; the
+  design file records how it relates.
 
 ## LOGIC-002 — Plan logic foundations and validity queries
 
-- **Status:** active (design only; 28 November 2026).
+- **Status:** done (29 November 2026).
 - **Scope:** plan propositional, first-order, and second-order syntax, semantics,
   proof systems, and a possible string-based validity-query interface. Distinguish
   truth in a structure, theory consequence, and logical validity; specify proof
@@ -39,6 +49,11 @@ Listing an item does not authorize work on it in an unrelated task.
   is required for this planning item.
 - **Discussion:** separate project chat, "Plan logic foundations and validity
   queries" (chat ID `01a224a9-6dcc-7440-87f3-2a363e04af03`).
+- **Evidence:** [logic foundations](architecture/logic-foundations.md) records
+  scope, semantics, solver limits, proof obligations, and dependencies. Its
+  seven decisions were each settled with the user on 29 November 2026; three
+  carry a deferred alternative with a revisit trigger. Implementation is
+  tracked by LOGIC-001.
 - **Roadmap constraint:** finish sets, then number systems with interfaces and
   satisfaction certificates. Substantial model/proof/type theory work follows
   analysis; this planning discussion does not change that sequence.
