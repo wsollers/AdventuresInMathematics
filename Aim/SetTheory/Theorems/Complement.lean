@@ -113,7 +113,14 @@ theorem compl_inter {X : Type u} (S T : Set X) :
 /-- Complement reverses inclusion. -/
 theorem compl_subset_compl {X : Type u} {S T : Set X} (hST : S ⊆ T) :
     Set.compl T ⊆ Set.compl S := by
-  sorry
+  rw [subset_def]
+  intro x hsc
+  rw [mem_compl_iff] at hsc
+  rw [mem_compl_iff]
+  rw [subset_def] at hST
+  have gg := hST x
+  have vv : x ∉ T → x ∉ S := mt gg
+  exact vv hsc
 
 /-- Complement transfers inclusion to the reversed inclusion (classical). -/
 theorem subset_iff_compl_subset_compl {X : Type u} {S T : Set X} :
@@ -143,12 +150,39 @@ theorem sdiff_eq_inter_compl {X : Type u} (S T : Set X) :
 /-- Removing a set from itself leaves empty. -/
 theorem sdiff_self {X : Type u} (S : Set X) :
     S \ S = ∅ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hxdiff
+    rw [mem_sdiff_iff] at hxdiff
+    rw [and_not_self_iff] at hxdiff
+    contradiction
+  . --
+    intro h0
+    rw [mem_sdiff_iff]
+    rw [and_not_self_iff]
+    contradiction
+
 
 /-- Removing empty leaves a set unchanged. -/
 theorem sdiff_empty {X : Type u} (S : Set X) :
     S \ ∅ = S := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hxdiff0
+    rw [mem_sdiff_iff] at hxdiff0
+    exact hxdiff0.1
+  . --
+    intro hxS
+    rw [mem_sdiff_iff]
+    constructor
+    . --
+      exact hxS
+    . --
+      apply notMem_empty
 
 /-- Removing a set from empty leaves empty. -/
 theorem empty_sdiff {X : Type u} (S : Set X) :
@@ -158,7 +192,23 @@ theorem empty_sdiff {X : Type u} (S : Set X) :
 /-- Removing universal leaves empty. -/
 theorem sdiff_univ {X : Type u} (S : Set X) :
     S \ univ = ∅ := by
-  sorry
+  apply Set.ext
+  intro x
+  rw [mem_sdiff_iff]
+  constructor
+  . --
+    intro lhs
+    have hxns := lhs.1
+    have hnu := lhs.2
+    exact hnu mem_univ
+  . --
+    intro hx0
+    constructor
+    . --
+      contradiction
+    . --
+      intro hnu
+      contradiction
 
 /-- Removing a set from universal gives its complement. -/
 theorem univ_sdiff {X : Type u} (S : Set X) :
