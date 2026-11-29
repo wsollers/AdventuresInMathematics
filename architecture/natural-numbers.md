@@ -45,6 +45,11 @@ monoid under `+`, and later as a commutative semiring.
 Trigger: the first proof of an algebraic law for the natural numbers, which
 is `add_assoc` or `add_comm` once addition is defined.
 
+The general statements of these laws, for an arbitrary operation and with
+their left and right versions, are designed in
+[relations-functions-maps.md](relations-functions-maps.md#operations). That
+design places them in the same central file.
+
 Why it matters for imports: `Aim/Algebra/Archimedean.lean` imports the
 natural-number interface for the cast. The import graph is acyclic today
 because that interface imports nothing from `Algebra`. If natural-number

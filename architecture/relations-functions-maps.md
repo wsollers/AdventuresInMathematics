@@ -1,0 +1,923 @@
+# Relations, Functions, Operations, and Maps
+
+This is the design for backlog item SET-001. It describes one API with three
+levels: relations, bare Lean functions, and maps with a declared domain and
+codomain. It does not authorize implementation; work starts when the set
+foundations are finished and the stage is resumed.
+
+The core definitions below were typechecked against `Aim.Set` in a scratch
+file on 29 November 2026, as were a representative operation law of each
+kind and its bridge to the mixins in `Aim/Algebra/Field.lean`. No Lean file
+was added to the project.
+
+## Requirements
+
+1. Ordinary work stays in native Lean: `f : X → Y`, `f x`, `g ∘ f`, `fun`.
+2. Anything a textbook asks about a function can be obtained from it when
+   needed: its domain, codomain, graph, range, images, preimages, fibers,
+   inverses, and whether it is injective, surjective or bijective.
+3. A function can be restricted to a smaller domain, given a different
+   codomain, and extended to a larger domain.
+4. The set operations apply: union, intersection, difference and inclusion
+   of functions, read as operations on their graphs.
+5. One name means one thing. `Surjective`, `image` and `comp` do not acquire
+   a second, incompatible meaning at another level.
+6. A value outside the domain never affects a statement about a map.
+7. Classical choice appears only where it is mathematically required, and
+   each such place is marked.
+
+## The design on one page
+
+There are three ways to hold a function. Each is the right one for some work.
+
+| Level | Lean type | What it knows | Use it when |
+| --- | --- | --- | --- |
+| Relation | `Relation X Y` | its pairs; domain and range are computed from them | reasoning about graphs, set operations, converses |
+| Bare function | `X → Y` | its rule; domain and codomain are the whole types | the types already say where it is defined |
+| Map | `Map A B` | its rule, its domain `A : Set X`, its codomain `B : Set Y` | the domain or codomain is a set, not a type |
+
+The **graph** connects them. Every bare function and every map has a graph,
+which is a relation. A relation that is a function graph can be turned back
+into a map. A bare function is turned into a map by naming the sets it is
+used on.
+
+```
+            graph f                    φ.graph
+  X → Y  ─────────────▶  Relation X Y  ◀─────────────  Map A B
+    │                         │                           ▲ ▲
+    │                         └──── Map.ofGraph R h ──────┘ │
+    └───────────── Map.ofFunction f,  h.toMap ──────────────┘
+```
+
+Two rules make the three levels one API.
+
+- **Same name at every level.** `graph`, `range`, `image`, `preimage`,
+  `fiber`, `Injective`, `Surjective`, `Bijective`, `comp` and `restrict`
+  exist at each level where they make sense. The table under
+  [One vocabulary](#one-vocabulary) lists them.
+- **A bridge theorem for every name.** Each concept is defined at each level
+  in the form a textbook would write it, and a theorem states that the levels
+  agree. A proof at one level cites another level through the bridge and does
+  not unfold definitions, following the `cite-do-not-unfold` rule.
+
+A shared name means a shared meaning, not always a shared formula. A law
+can need different hypotheses at different levels. An arbitrary relation
+obeys fewer image and preimage laws than a function does, and a map's
+preimages lie inside its domain, so a complement is taken relative to that
+domain. Where a law changes, each version is stated separately under
+[Laws to state](#laws-to-state).
+
+A map is not a new kind of function. It is a bare Lean function on a subtype
+together with a guarantee about its values, so every tool for bare functions
+applies to it.
+
+## What is taken from Lean
+
+Function types, application, `fun`, composition `g ∘ f` and `id` are Lean's
+own. So are ordered pairs `X × Y`, the subtype `{x : X // x ∈ A}` and `∃`.
+These are core Lean, not Mathlib. Redefining them would give up native use,
+which is the first requirement.
+
+Everything named in this document is project-owned, including `Injective`,
+`Surjective`, `image` and `preimage`. Lean's `Function.Injective` and
+Mathlib's `Set.image` are not used; agreement with them belongs to the
+separate `validation/mathlib` package.
+
+## Prerequisites in set theory
+
+These are needed before the first relation is written.
+
+- **Product of sets.** `Set.prod A B : Set (X × Y)` with notation `A ×ˢ B`,
+  and its membership lemma. `×` is already the product of types.
+- **Pair binders.** Set-builder notation accepts `{x | p x}` and
+  `{x : X | p x}` only. Either add `{(x, y) | p x y}` or write graphs with
+  `p.1` and `p.2`. The definitions below use `p.1` and `p.2`.
+
+Optional housekeeping, not a prerequisite:
+`Aim/SetTheory/Interface/Relations.lean` holds `Disjoint` and `Overlaps`.
+The name is correct, since these are relations between sets, but it will sit
+beside a folder `Aim/Relations` about something else. Renaming it and its
+theorem file (for example to `Overlap.lean`) would avoid the two readings.
+`Aim/SetTheory/READINGS.MD` names the file and would change with it.
+
+## Level 1: relations
+
+```lean
+abbrev Relation (X : Type u) (Y : Type v) : Type (max u v) :=
+  Set (X × Y)
+```
+
+`Relation` is an abbreviation, unlike `Collection`, which is a definition
+with its own instances. The reason is requirement 4: because Lean sees
+through the abbreviation, `R ∪ Q`, `R ∩ Q`, `R \ Q`, `Rᶜ`, `R ⊆ Q`, `∅`,
+indexed unions and every set theorem already proved apply to relations with
+nothing restated. `R.domain` still resolves to `Relation.domain`.
+
+A relation given as a two-place predicate is converted by
+`Relation.ofPred (r : X → Y → Prop)`, with the lemma
+`(x, y) ∈ Relation.ofPred r ↔ r x y`. This is the link to order theory,
+which states `≤` as a predicate and is not rewritten.
+
+### Views and operations
+
+| Name | Meaning |
+| --- | --- |
+| `R.domain` | the `x` with some `(x, y) ∈ R` |
+| `R.range` | the `y` with some `(x, y) ∈ R` |
+| `R.image S` | the `y` related to some `x ∈ S` |
+| `R.preimage T` | the `x` related to some `y ∈ T` |
+| `R.fiber y` | the `x` with `(x, y) ∈ R` |
+| `R.converse` | the pairs reversed |
+| `Q.comp R` | `R` first, then `Q`: `(x, z)` with `(x, y) ∈ R` and `(y, z) ∈ Q` for some `y` |
+| `Relation.id A` | the pairs `(x, x)` with `x ∈ A` |
+| `R.restrictDomain A` | the pairs of `R` with first entry in `A` |
+| `R.restrictRange B` | the pairs of `R` with second entry in `B` |
+
+`Q.comp R` applies `R` first so that it reads like `g ∘ f`, and
+`graph (g ∘ f) = (graph g).comp (graph f)` holds without a swap.
+
+`preimage` and `fiber` are not new ideas: `R.preimage T = R.converse.image T`
+and `R.fiber y = R.preimage {y}` are theorems.
+
+`R.preimage T` is the existential preimage: the `x` with *some* output in
+`T`. For an arbitrary relation it does not obey every law of a function's
+preimage. It preserves unions. It preserves intersections only up to
+inclusion, and it does not preserve complements. The stronger laws return
+when the relation is single-valued or a function graph, and are stated with
+those hypotheses.
+
+### Properties
+
+Four properties are named separately. They come in two dual pairs.
+
+| Name | Meaning | Dual |
+| --- | --- | --- |
+| `R.TotalOn A` | every `x ∈ A` has at least one output | `R.SurjectiveOn B` |
+| `R.SingleValued` | no `x` has two outputs | `R.Injective` |
+| `R.SurjectiveOn B` | every `y ∈ B` is an output | `R.TotalOn A` |
+| `R.Injective` | no `y` is the output of two inputs | `R.SingleValued` |
+
+The duality is two theorems: `R.Injective ↔ R.converse.SingleValued` and
+`R.SurjectiveOn B ↔ R.converse.TotalOn B`. Single-valuedness is not stated
+relative to a set; only totality needs one.
+
+### Function graphs
+
+```lean
+def Relation.IsFunctionGraph (R : Relation X Y) (A : Set X) (B : Set Y) : Prop :=
+  R ⊆ A ×ˢ B ∧ R.TotalOn A ∧ R.SingleValued
+```
+
+An equivalent form is a theorem:
+`R.IsFunctionGraph A B ↔ R.domain = A ∧ R.range ⊆ B ∧ R.SingleValued`.
+A graph determines its domain and its range. It does not determine a
+codomain: any `B` containing the range will do.
+
+There is no general `Relation.Bijective`. Being injective and surjective
+onto `B` does not make a relation a bijection, because one input may still
+have several outputs. The statement that is used is about function graphs:
+for `R.IsFunctionGraph A B`, the relation is injective and surjective onto
+`B` exactly when `R.converse.IsFunctionGraph B A`. This is the fact the
+inverse of a map rests on.
+
+A single-valued relation with no sets attached is the textbook "function as
+a set of pairs", with domain `R.domain`. It is the right form for a function
+whose domain is not known in advance, such as a member of the set of all
+partial functions from `X` to `Y`. No fourth type is introduced for this.
+
+### Relations on one set
+
+The laws of a relation `R : Relation X X` belong to this package;
+`architecture/identity-and-equality.md` defers them to it. Write `a ~ b` for
+`(a, b) ∈ R`.
+
+| Name | Statement |
+| --- | --- |
+| `R.ReflexiveOn A` | `a ~ a` for every `a ∈ A` |
+| `R.Irreflexive` | never `a ~ a` |
+| `R.Symmetric` | `a ~ b → b ~ a` |
+| `R.Antisymmetric` | `a ~ b → b ~ a → a = b` |
+| `R.Asymmetric` | `a ~ b → ¬ b ~ a` |
+| `R.Transitive` | `a ~ b → b ~ c → a ~ c` |
+| `R.ConnexOn A` | `a ~ b` or `b ~ a` for all `a b ∈ A` |
+| `R.RightEuclidean` | `a ~ b → a ~ c → b ~ c` |
+| `R.LeftEuclidean` | `b ~ a → c ~ a → b ~ c` |
+| `R.IsEquivalenceOn A` | `R ⊆ A ×ˢ A`, reflexive on `A`, symmetric, transitive |
+
+Reflexivity and connexity need a set, since they assert that pairs exist.
+The others only constrain the pairs that are present.
+
+An equivalence on `A` is contained in `A ×ˢ A`, in the same way that a
+function graph is contained in `A ×ˢ B`. Without that boundary a relation
+could be reflexive on `A`, symmetric and transitive and still relate a point
+of `A` to a point outside it, and the class `R.image {a}` would leave `A`.
+With it, every class is a subset of `A` and the classes of the elements of
+`A` cover `A`. A larger relation is cut down first, as `R ∩ (A ×ˢ A)`.
+
+The relation laws have sides as well. `TotalOn` and `SurjectiveOn` are the
+left and right forms of "every element is related to something";
+`SingleValued` and `Injective` are the right and left forms of uniqueness;
+the two Euclidean laws are a left and right pair. The converse turns each
+into its partner.
+
+Order theory calls `ConnexOn` "total" (`IsLETotal`). The word is not reused
+here because `TotalOn` already means that every input has an output.
+
+The order classes are not rewritten. Each is a relation law for `≤` through
+`Relation.ofPred`, for example `IsLETrans X` is `Transitive` for
+`Relation.ofPred (· ≤ ·)`.
+
+Equivalence classes are images, with the class of `a` equal to
+`R.image {a}`. Classes, partitions and quotients wait for their first
+consumer.
+
+## Level 2: bare functions
+
+Nothing is wrapped. For `f : X → Y` the following are available directly.
+
+### Views
+
+| Name | Meaning |
+| --- | --- |
+| `graph f` | the pairs `(x, f x)`, a `Relation X Y` |
+| `range f` | the values `f x` |
+| `image f S` | the values `f x` for `x ∈ S` |
+| `preimage f T` | the `x` with `f x ∈ T` |
+| `fiber f y` | the `x` with `f x = y` |
+
+The domain and codomain of a bare function are `Set.univ`. There is nothing
+to look up: the types say it.
+
+### Properties of the whole function
+
+`Injective f`, `Surjective f`, `Bijective f`.
+
+### Properties relative to sets
+
+These say how a bare function behaves on sets it was not typed with. They
+are the usual way to state "on `[a, b]`" in analysis, and they are what a
+map's properties are bridged to.
+
+| Lean name | Readable name | Meaning |
+| --- | --- | --- |
+| `MapsTo f A B` | | `f x ∈ B` for every `x ∈ A` |
+| `InjOn f A` | `InjectiveOn` | `f` is injective on `A` |
+| `SurjOn f A B` | `SurjectiveOn` | every element of `B` is `f x` for some `x ∈ A` |
+| `BijOn f A B` | `BijectiveOn` | `MapsTo`, `InjOn` and `SurjOn` together |
+| `EqOn f g A` | `AgreeOn` | `f x = g x` for every `x ∈ A` |
+
+The readable names follow the `readable-names` rule and go in the Names
+table of `conventions.json`.
+
+### Inverses
+
+- `LeftInverse g f` means `g (f x) = x` for all `x`. `RightInverse g f`
+  means `f (g y) = y` for all `y`. Both are properties of a given pair.
+- `InvOn g f A B` is the same pair of statements restricted to `A` and `B`.
+- `inverse f h : Y → X`, for `h : Bijective f`, is the inverse function. It
+  is noncomputable; see [Classical reasoning](#classical-reasoning).
+
+Existence theorems are separate from the properties: an injective function
+on a nonempty type has a left inverse, a surjective function has a right
+inverse, and a function is bijective exactly when it has a two-sided inverse.
+
+## Level 3: maps
+
+```lean
+structure Map {X : Type u} {Y : Type v} (A : Set X) (B : Set Y) where
+  toFun  : {x : X // x ∈ A} → Y
+  mapsTo : ∀ x, toFun x ∈ B
+```
+
+The domain and codomain are parameters of the type, so `Map A B` reads as
+"a function from `A` to `B`". Three consequences follow.
+
+- Composition `ψ.comp φ` typechecks exactly when the codomain of `φ` is the
+  domain of `ψ`. No compatibility proof is passed.
+- Two maps of the same type are equal when they agree on `A`. Nothing
+  outside `A` is stored, so nothing outside `A` can matter (requirement 6).
+- The identity and associativity laws of composition hold by `rfl`.
+
+The graph and the range are not fields. They are computed from `toFun`, so
+they cannot disagree with it.
+
+### Making a map
+
+| Constructor | From | Result | Computable |
+| --- | --- | --- | --- |
+| `Map.ofFunction f` | `f : X → Y` | `Map Set.univ Set.univ` | yes |
+| `h.toMap` | `h : MapsTo f A B` | `Map A B` | yes |
+| `Map.ofSubtype g` | `g : {x // x ∈ A} → {y // y ∈ B}` | `Map A B` | yes |
+| `Map.ofGraph R h` | `h : R.IsFunctionGraph A B` | `Map A B` | no |
+| `Map.id A` | a set | `Map A A` | yes |
+| `Map.inclusion h` | `h : A ⊆ A'` | `Map A A'` | yes |
+| `Map.empty B` | a set | `Map ∅ B` | yes |
+
+A bare function does not know which sets it is being used on. `h.toMap`
+takes them from the proof `h : MapsTo f A B`, which is where they were
+stated.
+
+### Getting a function back
+
+- `φ.toFun : {x // x ∈ A} → Y` is a bare Lean function. `φ x` is the same
+  thing through a coercion, so a map is applied like a function.
+- `φ.eval x hx : Y` evaluates at `x : X` with a proof `hx : x ∈ A`. It is the
+  form used in statements. It does not depend on which proof is given, and
+  that holds by `rfl`.
+- `φ.toSubtype : {x // x ∈ A} → {y // y ∈ B}` keeps the codomain in the type.
+- `φ.toFunction : X → Y`, for `φ : Map Set.univ Set.univ`, undoes
+  `Map.ofFunction`. Both round trips hold by `rfl`.
+- `φ.extend d : X → Y` is the bare function equal to `φ` on `A` and to the
+  default `d` elsewhere. A map on a proper subset has no canonical bare
+  function. A particular map may have a natural extension, and a nonempty
+  domain or codomain can supply a chosen value; the default is what makes
+  one general constructor available. It is noncomputable.
+
+### Views
+
+| Name | Meaning |
+| --- | --- |
+| `φ.domain` | `A` |
+| `φ.codomain` | `B` |
+| `φ.graph` | the pairs `(x, φ x)` for `x ∈ A`, a `Relation X Y` |
+| `φ.range` | the values attained, a subset of `B` |
+| `φ.image S` | the values at points of `S` that lie in `A` |
+| `φ.preimage T` | the points of `A` sent into `T` |
+| `φ.fiber y` | the points of `A` sent to `y` |
+
+`S` and `T` are sets of the ambient types `X` and `Y`, so no subtype appears
+in a statement. A preimage and a fiber are always subsets of `A`. An image
+ignores points outside `A`: `φ.image S = φ.image (S ∩ A)`.
+
+### Properties
+
+```lean
+def Map.Injective  (φ : Map A B) : Prop := Aim.Injective φ.toFun
+def Map.Surjective (φ : Map A B) : Prop := φ.range = B
+def Map.Bijective  (φ : Map A B) : Prop := φ.Injective ∧ φ.Surjective
+```
+
+Injectivity is the bare definition applied to `toFun`. Surjectivity is
+relative to the declared codomain, and is stated as "the range is the
+codomain", which is the distinction the two words exist to make. These are
+properties to prove. A map does not come with them.
+
+### Equality
+
+Three notions are kept apart.
+
+| Notion | Statement | Compares |
+| --- | --- | --- |
+| Equality of maps | `φ = ψ` with `φ ψ : Map A B` | maps of the same type |
+| Equality of graphs | `φ.graph = ψ.graph` | maps between subsets of the same `X` and `Y` |
+| Agreement on a set | `EqOn f g S`, or `∀ x hx hx', φ.eval x hx = ψ.eval x hx'` on `S` | functions between the same `X` and `Y` |
+
+- `Map.ext`: maps of the same type that agree at every point of `A` are equal.
+- `Map.graph_injective`: maps of the same type with equal graphs are equal.
+- `φ : Map A B` and `ψ : Map A' B'` have different types when the sets
+  differ, so `φ = ψ` cannot be written. Their graphs are both of type
+  `Relation X Y` and can be compared; the maps are "the same function" when
+  the graphs are equal. Maps into different codomains can have the same
+  graph.
+- Graph equality needs common ambient types. Maps between unrelated types
+  cannot be compared this way at all.
+- `Map.cast hA hB : Map A B → Map A' B'`, for `hA : A = A'` and `hB : B = B'`,
+  moves a map between types that are equal but not written the same way,
+  such as `Map (A ∪ ∅) B` and `Map A B`. It preserves the graph.
+
+### Operations
+
+| Name | Type | Meaning |
+| --- | --- | --- |
+| `ψ.comp φ` | `Map B C → Map A B → Map A C` | `φ` first, then `ψ` |
+| `φ.restrict h` | `Map A B → A' ⊆ A → Map A' B` | the same rule on a smaller domain |
+| `φ.extendCodomain h` | `Map A B → B ⊆ B' → Map A B'` | a larger codomain |
+| `φ.restrictCodomain h` | `Map A B → φ.range ⊆ B' → Map A B'` | any codomain containing the range |
+| `φ.toRange` | `Map A B → Map A φ.range` | the codomain cut down to the range; always surjective |
+| `φ.inverse h` | `Map A B → φ.Bijective → Map B A` | the inverse map; noncomputable |
+
+Restriction is composition with an inclusion:
+`φ.restrict h = φ.comp (Map.inclusion h)`.
+
+**Extension** is a relation between maps, not an operation, because a map
+has many extensions.
+
+```lean
+def Map.Extends (ψ : Map A' B') (φ : Map A B) : Prop := φ.graph ⊆ ψ.graph
+```
+
+`ψ.Extends φ` holds exactly when `A ⊆ A'` and `ψ` agrees with `φ` on `A`.
+A map extends each of its restrictions. Particular extensions are built by
+`φ.extend d` (to a bare function) and by union with another map (below).
+
+## Set operations on functions
+
+A function is its graph, and a graph is a set, so the set operations are the
+operations on graphs. For relations this is literal: `R ∪ Q` is a relation.
+For bare functions and maps, write the operation on the graphs. The result is
+always a relation, and it is a function graph under the condition shown.
+
+| Operation | Graph | A function when | Domain |
+| --- | --- | --- | --- |
+| union | `φ.graph ∪ ψ.graph` | `φ` and `ψ` agree wherever both are defined | `A ∪ A'` |
+| intersection | `φ.graph ∩ ψ.graph` | always | where both are defined and agree |
+| difference | `φ.graph \ ψ.graph` | always | the rest of `A` |
+| inclusion | `φ.graph ⊆ ψ.graph` | | it is the statement `ψ.Extends φ` |
+| complement | `φ.graphᶜ` | almost never | stays a relation |
+
+The corresponding maps:
+
+| Name | Type | Computable |
+| --- | --- | --- |
+| `φ.Compatible ψ` | `Prop`: `φ` and `ψ` agree on `A ∩ A'` | |
+| `φ.agreement ψ` | `Set X`: the points where both are defined and agree | |
+| `φ.union ψ h` | `Map (A ∪ A') (B ∪ B')`, for `h : φ.Compatible ψ` | no |
+| `φ.inter ψ` | `Map (φ.agreement ψ) (B ∩ B')` | yes |
+| `φ.diff ψ` | `Map (A \ φ.agreement ψ) B` | yes |
+
+Each has a theorem saying its graph is the set operation on the graphs, for
+example `(φ.union ψ h).graph = φ.graph ∪ ψ.graph`.
+
+Notes on what this does and does not give.
+
+- `φ ∪ ψ` cannot be written with the `∪` symbol on maps. The two maps have
+  different types, the result has a third, and a compatibility proof is
+  needed. The symbol is available on graphs; the map is `φ.union ψ h`.
+- Maps with disjoint domains are always compatible. That case is definition
+  by cases, or gluing.
+- For two bare functions on the same type, `graph f ∪ graph g` is a function
+  graph only when `f = g`. Union is useful once domains differ, so restrict
+  first: `hf.toMap.union hg.toMap h`.
+- The union of a compatible family or chain of maps, as used in arguments by
+  Zorn's lemma, is deferred until such an argument is first needed.
+
+## Operations
+
+An operation is a function whose inputs and output lie in the same set. The
+algebra files already work this way, with bare `+` and `*` on a type.
+
+```lean
+abbrev UnaryOperation  (X : Type u) : Type u := X → X
+abbrev BinaryOperation (X : Type u) : Type u := X → X → X
+```
+
+These are abbreviations, so nothing is wrapped. `fun a b => a + b`, the
+union of sets and any other bare function of the right shape already is an
+operation. The two names exist to give the laws a home: each law is a
+statement about an operation, declared in that type's namespace, and written
+`op.Associative` when `op` is declared as a `BinaryOperation`.
+
+Each law is defined once, for an arbitrary operation. `+`, `*`, `∪` and `∩`
+are then instances of the same statement, and a theorem that follows from
+the laws alone is proved once.
+
+Composition is an operation only on endomaps. `ψ.comp φ` for `φ ψ : Map A A`
+is a `BinaryOperation (Map A A)`, and so is `g ∘ f` on `X → X`; these
+instantiate the general laws. Composition of `Map A B` with `Map B C` has
+three different types, so it is not a `BinaryOperation`. Its associativity
+and identity laws are the typed statements listed for maps under
+[Laws to state](#laws-to-state).
+
+Below, `a ∗ b` abbreviates `op a b`.
+
+### Laws of one operation
+
+Three laws have no sides.
+
+| Name | Statement |
+| --- | --- |
+| `op.Associative` | `(a ∗ b) ∗ c = a ∗ (b ∗ c)` |
+| `op.Commutative` | `a ∗ b = b ∗ a` |
+| `op.Idempotent` | `a ∗ a = a` |
+
+The rest come in a left, a right and a two-sided version. The two-sided
+version is the conjunction of the other two.
+
+| Law | Left | Right | Two-sided |
+| --- | --- | --- | --- |
+| identity element `e` | `op.IsLeftIdentity e`: `e ∗ a = a` | `op.IsRightIdentity e`: `a ∗ e = a` | `op.IsIdentity e` |
+| absorbing element `z` | `op.IsLeftAbsorbing z`: `z ∗ a = z` | `op.IsRightAbsorbing z`: `a ∗ z = z` | `op.IsAbsorbing z` |
+| `b` is an inverse of `a` | `op.IsLeftInverse e b a`: `b ∗ a = e` | `op.IsRightInverse e b a`: `a ∗ b = e` | `op.IsInverse e b a` |
+| `inv` gives inverses | `op.IsLeftInverseOperation e inv`: `inv a ∗ a = e` | `op.IsRightInverseOperation e inv`: `a ∗ inv a = e` | `op.IsInverseOperation e inv` |
+| `a` can be cancelled | `op.IsLeftCancellable a`: `a ∗ b = a ∗ c → b = c` for all `b c` | `op.IsRightCancellable a`: `b ∗ a = c ∗ a → b = c` for all `b c` | `op.IsCancellable a` |
+| cancellation | `op.LeftCancellative`: every `a` is left cancellable | `op.RightCancellative`: every `a` is right cancellable | `op.Cancellative` |
+
+Notes on the words.
+
+- "Identity element" and "neutral element" are one notion. The Lean name is
+  `Identity`; "neutral" is used only in prose.
+- An inverse is always relative to a stated identity `e`, which is an
+  argument and is not looked up.
+- Existence is a separate statement: `op.HasIdentity` says some `e` is an
+  identity, and `op.HasInverses e` says every element has an inverse.
+- An absorbing element (`a ∗ 0 = 0`) is a different thing from the
+  absorption law below, which relates two operations.
+
+### Laws of two operations
+
+| Law | Left | Right | Two-sided |
+| --- | --- | --- | --- |
+| distributivity | `mul.LeftDistributiveOver add`: `a ∗ (b + c) = a ∗ b + a ∗ c` | `mul.RightDistributiveOver add`: `(a + b) ∗ c = a ∗ c + b ∗ c` | `mul.DistributiveOver add` |
+
+| Name | Statement |
+| --- | --- |
+| `op₁.Absorbs op₂` | `op₁ a (op₂ a b) = a` |
+
+Absorption has one stated form, the one the set theorems use. The other
+placements of `a` follow from commutativity and are added if an operation
+that is not commutative needs them.
+
+### Laws of a unary operation
+
+| Name | Statement | Example |
+| --- | --- | --- |
+| `f.Involutive` | `f (f a) = a` | `-(-a) = a`, `Sᶜᶜ = S` |
+| `f.DistributesOver op` | `f (a ∗ b) = f a ∗ f b` | `-(a + b) = -a + -b` |
+| `f.Exchanges op₁ op₂` | `f (op₁ a b) = op₂ (f a) (f b)` | De Morgan: `(S ∪ T)ᶜ = Sᶜ ∩ Tᶜ` |
+
+### Laws relative to a set
+
+Every law above has a version with a trailing set, named with `On`, in which
+the elements range over that set: `op.AssociativeOn A`,
+`op.IsLeftIdentityOn e A`, `op.IsRightInverseOperationOn e inv A`. This is
+the same pattern as `InjOn` beside `Injective`.
+
+The project already needs this for inverses. A field's multiplicative
+inverse is an inverse only on the nonzero elements, so `IsMulInvCancel` is
+`IsRightInverseOperationOn` for the set `{a | a ≠ 0}`. The other `On`
+versions are written when a statement first needs them.
+
+Cancellation in a field is not an `On` law, and the two must be kept apart.
+
+- **Cancellation within a subset** is `op.LeftCancellativeOn A`:
+  `a ∗ b = a ∗ c → b = c` for `a`, `b` and `c` all in `A`.
+- **Cancellation by the elements of a subset** restricts only the factor
+  that is cancelled: `op.IsLeftCancellable a` for every `a ∈ A`, with `b` and
+  `c` arbitrary.
+
+The field theorem `a ≠ 0 → a * b = a * c → b = c` is the second kind, for
+`A = {a | a ≠ 0}`: `b` and `c` may be zero. The first kind would be a weaker
+statement. This is why cancellability is stated for one element.
+
+`ClosedUnder op A` says `a ∗ b ∈ A` for all `a b ∈ A`. A unary operation
+closed on `A` is `MapsTo f A A`.
+
+### Transitivity is not a law of operations
+
+Transitivity, reflexivity and symmetry are laws of a relation: they say
+which pairs belong to it. They are listed, with their own left and right
+versions, under [Relations on one set](#relations-on-one-set).
+
+### The existing algebra, restated
+
+The mixin classes in `Aim/Algebra/Field.lean` keep their names, their lemmas
+and their role in `Field`. Each one is a general law at one notation, and
+the bridge holds by definition.
+
+| Mixin | General law |
+| --- | --- |
+| `IsAddAssoc X` | `Associative` for `+` |
+| `IsAddComm X` | `Commutative` for `+` |
+| `IsZeroAdd X` | `IsLeftIdentity 0` for `+` |
+| `IsAddNeg X` | `IsRightInverseOperation 0 (-·)` for `+` |
+| `IsMulAssoc X`, `IsMulComm X` | `Associative`, `Commutative` for `*` |
+| `IsOneMul X` | `IsLeftIdentity 1` for `*` |
+| `IsMulInvCancel X` | `IsRightInverseOperationOn 1 (·⁻¹) {a | a ≠ 0}` for `*` |
+| `IsMulAdd X` | `LeftDistributiveOver` for `*` over `+` |
+
+The field axioms are one-sided: a left identity, a right inverse and left
+distributivity. `add_zero`, `neg_add` and `add_mul` supply the other side
+from commutativity. That is one general theorem about sides, proved three
+times today.
+
+The set theorems already proved are instances too.
+
+| Set theorem | General law |
+| --- | --- |
+| `union_assoc`, `union_comm`, `union_self` | `∪` is associative, commutative, idempotent |
+| `union_empty`, `empty_union` | `∅` is an identity for `∪` |
+| `union_univ`, `univ_union` | `Set.univ` is absorbing for `∪` |
+| `inter_univ`, `univ_inter` | `Set.univ` is an identity for `∩` |
+| `inter_empty`, `empty_inter` | `∅` is absorbing for `∩` |
+| `union_inter_self`, `inter_union_self` | each of `∪`, `∩` absorbs the other |
+| `inter_union_distrib_left`, `inter_union_distrib_right` | `∩` distributes over `∪` on both sides |
+| `union_inter_distrib_left`, `union_inter_distrib_right` | `∪` distributes over `∩` on both sides |
+| `compl_compl` | complement is involutive |
+| `compl_union`, `compl_inter` | complement exchanges `∪` and `∩` |
+
+These theorems keep their names and proofs. A certificate file states each
+as an instance of the general law, in the manner of a `Satisfies` file.
+
+### Theorems proved once
+
+These follow from the laws alone, so they hold for every operation.
+
+- A left identity and a right identity of the same operation are equal.
+  Hence an identity is unique. The same holds for absorbing elements.
+- For an associative operation with identity, a left inverse and a right
+  inverse of the same element are equal. Hence an inverse is unique.
+- For a commutative operation, each left law is equivalent to its right
+  law: identity, absorbing element, inverse, cancellation, distributivity.
+- For an associative operation with identity, left inverses give left
+  cancellation, and right inverses give right cancellation.
+- If each of two operations absorbs the other, both are idempotent.
+
+### Operations as functions
+
+An operation is a function, so the earlier levels apply to it.
+
+- `uncurry op : X × X → X` has a graph, images and preimages.
+- `ClosedUnder op A ↔ MapsTo (uncurry op) (A ×ˢ A) A`, so a closed operation
+  restricts to a map `Map (A ×ˢ A) A` through `.toMap`.
+- `op.IsLeftCancellable a ↔ Injective (op a)`, and on the right for
+  `fun b => op b a`. Cancellation within a subset is `InjOn (op a) A` for
+  each `a ∈ A`.
+- `op.IsLeftIdentity e ↔ op e = id`.
+- `f.Involutive ↔ LeftInverse f f`, so an involutive operation is bijective.
+
+## One vocabulary
+
+`R : Relation X Y`, `f : X → Y`, `φ : Map A B`.
+
+| Concept | Relation | Bare function | Map |
+| --- | --- | --- | --- |
+| domain | `R.domain` | `Set.univ` | `φ.domain` |
+| codomain | not determined | `Set.univ` | `φ.codomain` |
+| graph | `R` | `graph f` | `φ.graph` |
+| range | `R.range` | `range f` | `φ.range` |
+| image | `R.image S` | `image f S` | `φ.image S` |
+| preimage | `R.preimage T` | `preimage f T` | `φ.preimage T` |
+| fiber | `R.fiber y` | `fiber f y` | `φ.fiber y` |
+| identity | `Relation.id A` | `id` | `Map.id A` |
+| composition | `Q.comp R` | `g ∘ f` | `ψ.comp φ` |
+| inverse | `R.converse` | `inverse f h` | `φ.inverse h` |
+| injective | `R.Injective` | `Injective f`, `InjOn f A` | `φ.Injective` |
+| surjective | `R.SurjectiveOn B` | `Surjective f`, `SurjOn f A B` | `φ.Surjective` |
+| bijective | not defined; see [Function graphs](#function-graphs) | `Bijective f`, `BijOn f A B` | `φ.Bijective` |
+| restriction | `R.restrictDomain A` | `h.toMap` | `φ.restrict h` |
+| extension | `R ⊆ Q` | | `ψ.Extends φ` |
+| union, intersection, difference | `R ∪ Q`, `R ∩ Q`, `R \ Q` | on `graph f` | `φ.union ψ h`, `φ.inter ψ`, `φ.diff ψ` |
+
+## Bridge theorems
+
+These are the certificates that the three levels are one API. Each row of
+the vocabulary table gets the two that apply.
+
+**Bare function to relation.**
+- `(x, y) ∈ graph f ↔ f x = y`.
+- `(graph f).IsFunctionGraph Set.univ Set.univ`.
+- `range f = (graph f).range`, and likewise for `image`, `preimage`, `fiber`.
+- `graph id = Relation.id Set.univ` and `graph (g ∘ f) = (graph g).comp (graph f)`.
+- `Injective f ↔ (graph f).Injective`, and
+  `Surjective f ↔ (graph f).SurjectiveOn Set.univ ↔ range f = Set.univ`.
+
+**Map to relation.**
+- `(x, y) ∈ φ.graph ↔ ∃ hx, φ.eval x hx = y`.
+- `φ.graph.IsFunctionGraph A B`.
+- `φ.range = φ.graph.range`, and likewise for `image`, `preimage`, `fiber`.
+- `(Map.id A).graph = Relation.id A` and `(ψ.comp φ).graph = ψ.graph.comp φ.graph`.
+- `φ.Injective ↔ φ.graph.Injective` and `φ.Surjective ↔ φ.graph.SurjectiveOn B`.
+- `(φ.inverse h).graph = φ.graph.converse`.
+
+**Bare function to map.**
+- `h.toMap.eval x hx = f x`, and `h.toMap.graph = (graph f).restrictDomain A`.
+- `h.toMap.image S = image f (S ∩ A)` and `h.toMap.preimage T = A ∩ preimage f T`.
+- `h.toMap.Injective ↔ InjOn f A` and `h.toMap.Surjective ↔ SurjOn f A B`.
+- `(Map.ofFunction f).Injective ↔ Injective f`, and likewise for
+  `Surjective` and `Bijective`.
+- `(Map.ofFunction f).toFunction = f` and `Map.ofFunction φ.toFunction = φ`.
+
+**Relation to map.**
+- `(Map.ofGraph R h).graph = R`.
+- `Map.ofGraph φ.graph _ = φ`.
+
+## Laws to state
+
+The statements are grouped here; each group is a theorem file. Proofs are
+learner exercises marked `sorry`, except where a proof is needed for a
+definition to be accepted.
+
+- **Relations.** Converse is an involution and reverses composition.
+  Composition is associative and has identities. Domain and range of
+  unions, converses and composites.
+- **Images and preimages under a relation.** The laws for `R.preimage` are
+  those for `R.image` applied to the converse.
+  - Any relation: image is monotone and preserves unions, including indexed
+    ones. `R.image (S ∩ S') ⊆ R.image S ∩ R.image S'`. `R.image Set.univ =
+    R.range` and `R.preimage Set.univ = R.domain`. Nothing is claimed about
+    complements.
+  - `R.Injective`: image preserves intersections.
+  - `R.SingleValued`: preimage preserves intersections and differences, and
+    `R.preimage (⋂ i, T i) = R.domain ∩ ⋂ i, R.preimage (T i)`.
+  - `R.IsFunctionGraph A B`: `R.preimage Tᶜ = A \ R.preimage T`.
+- **Images and preimages under a bare function.** Image preserves unions; it
+  preserves intersections only up to inclusion, with equality when the
+  function is injective. Preimage preserves unions, intersections,
+  differences and complements, including indexed ones, and
+  `preimage f Set.univ = Set.univ`. `image f S ⊆ T ↔ S ⊆ preimage f T`.
+  `image f (preimage f T) ⊆ T`, with equality for all `T` exactly when `f` is
+  surjective. `S ⊆ preimage f (image f S)`, with equality for all `S` exactly
+  when `f` is injective. Image and preimage of a composite.
+- **Images and preimages under a map.** These are the bare-function laws
+  made relative to the domain `A`. They are separate statements.
+  - `φ.preimage Set.univ = A` and `φ.preimage B = A`.
+  - `φ.preimage Tᶜ = A \ φ.preimage T`. It is not `(φ.preimage T)ᶜ`, which
+    contains every point outside `A`.
+  - `φ.preimage (⋂ i, T i) = A ∩ ⋂ i, φ.preimage (T i)`. The `A ∩` matters
+    when the index type is empty and can be dropped when it is not.
+  - Unions, binary intersections and differences are preserved as for a
+    bare function.
+  - `φ.image S ⊆ T ↔ S ∩ A ⊆ φ.preimage T`.
+  - `φ.image (φ.preimage T) = T ∩ φ.range`, so it equals `T` for all
+    `T ⊆ B` exactly when `φ` is surjective.
+  - `S ∩ A ⊆ φ.preimage (φ.image S)`, with equality for all `S ⊆ A` exactly
+    when `φ` is injective.
+- **Fibers.** The fibers of a function are pairwise disjoint and cover the
+  domain; for a map they cover `A`. A fiber is nonempty exactly over the
+  range. A function is injective exactly when no fiber has two elements, and
+  surjective exactly when every fiber over the codomain is nonempty.
+- **Injective, surjective, bijective.** Closure under composition, and the
+  cancellation laws for composites.
+- **Inverses.** Left inverse gives injective; right inverse gives surjective;
+  two-sided inverse is equivalent to bijective and is unique.
+- **Maps.** Extensionality. Identity and associativity of composition.
+  Restriction of a restriction. Every map is surjective onto its range.
+  `Extends` is reflexive and transitive, and antisymmetric on graphs.
+- **Set operations.** Union is a function graph exactly when the maps are
+  compatible. Intersection and difference always are. Disjoint domains give
+  compatibility.
+- **Operations.** The theorems listed under
+  [Theorems proved once](#theorems-proved-once) and
+  [Operations as functions](#operations-as-functions).
+
+## Classical reasoning
+
+Three different principles are involved. Lean supplies all three through
+`Classical.choice`, and marks the definitions `noncomputable` alike, but
+they are mathematically distinct and the documentation of each declaration
+says which one it uses.
+
+- **Unique choice.** A value is produced from a proof that exactly one
+  exists. No selection among alternatives is made.
+- **Case analysis.** The definition branches on whether a point belongs to a
+  set, and membership in an arbitrary set cannot be decided by a program.
+- **The axiom of choice.** One value is selected from each of many nonempty
+  sets, with no rule that picks it.
+
+| Declaration | Principle | Where |
+| --- | --- | --- |
+| `Map.ofGraph` | unique choice | the one output of each input |
+| `inverse f h`, `φ.inverse h` | unique choice | the one preimage of each point |
+| `φ.union ψ h` | case analysis | whether `x ∈ A` or `x ∈ A'` |
+| `φ.extend d` | case analysis | whether `x ∈ A` |
+| a left inverse of an injection | case analysis and unique choice | whether a point is in the range, then its one preimage |
+| a right inverse of a surjection | axiom of choice | one preimage from each fiber |
+
+Everything else is defined without classical principles: `Map.ofFunction`,
+`h.toMap`, `comp`, `restrict`, the codomain changes, `inter`, `diff`, and
+every view. A map built from an executable Lean function can still be
+evaluated.
+
+This is not a claim that membership is decidable. A graph, a range or a
+preimage is a set, and a set here is a predicate. It is defined without
+choice, yet there is in general no algorithm that decides whether a given
+element belongs to it.
+
+Where a consumer needs a `union` or `extend` that can be evaluated, a
+variant taking a decision procedure for membership in `A` can be added
+then.
+
+## Files and namespaces
+
+```
+Aim/SetTheory/Interface/Product.lean     Set.prod and ×ˢ
+Aim/Relations/Interface/Relation.lean    the type, views, operations
+Aim/Relations/Interface/FunctionGraph.lean
+Aim/Relations/Theorems/...
+Aim/Relations/RelationsAggregator.lean
+Aim/Functions/Interface/Function.lean    graph, range, image, preimage, fiber
+Aim/Functions/Interface/Properties.lean  Injective, MapsTo, InjOn, inverses
+Aim/Functions/Interface/Map.lean         the structure, constructors, views
+Aim/Functions/Interface/MapOperations.lean
+Aim/Functions/Interface/Operation.lean   closure, the `On` laws, operations as functions
+Aim/Functions/Theorems/...
+Aim/Functions/FunctionsAggregator.lean
+Aim/Algebra/OperationLaws.lean           the operation types and their whole-type laws
+```
+
+Relations do not import functions. Functions import relations. Maps stay in
+`Aim/Functions`; a separate folder is not needed.
+
+`OperationLaws.lean` imports only `Common`. It needs no sets, relations or
+functions, so the natural numbers and the field files can both import it
+without depending on each other. It is the central laws file that
+`architecture/natural-numbers.md` defers; the two plans share it. The laws
+relative to a set need `Aim.Set`, so they live with closure in
+`Aim/Functions`.
+
+Following the namespace rule, `Relation` and `Map` are types and hold their
+own operations: `Aim.Relation.domain`, `Aim.Map.comp`. Notions about a bare
+function belong to no project type, so they are declared directly in `Aim`:
+`Aim.graph`, `Aim.image`, `Aim.Injective`. Inside `namespace Aim` the short
+names refer to these.
+
+## Conventions to record
+
+Add to `Aim/Common/conventions.json` when the first file is written.
+
+Variables:
+
+| Letters | Stand for | Note |
+| --- | --- | --- |
+| `A`, `B`, `C` | a declared domain or codomain | sets, so uppercase |
+| `R`, `Q` | a relation | a set of pairs, so uppercase; `R` also names a complete ordered field, never in the same file |
+| `f`, `g` | a bare function | already listed |
+| `φ`, `ψ`, `χ` | a map | |
+| `op` | a binary operation | `mul`, `add` when two are compared |
+| `e` | an identity element | |
+| `z` | an absorbing element | already an element letter |
+
+Deviations:
+
+| Standard | Lean | Why |
+| --- | --- | --- |
+| `A × B` | `A ×ˢ B` | `×` is the product of types |
+| `f : A → B` | `φ : Map A B` | `→` is between types; `A` and `B` are sets |
+| `f[S]` | `image f S` | `f[S]` is Lean's indexing syntax |
+| `f⁻¹[T]` | `preimage f T` | `⁻¹` is the inverse in a field |
+| `f⁻¹(y)` as a set | `fiber f y` | the inverse image of a point has its own name |
+| `f|_A` | `φ.restrict h` | no bar notation |
+| `R⁻¹` | `R.converse` | `⁻¹` is the inverse in a field |
+| `Q ∘ R` | `Q.comp R` | `∘` is composition of Lean functions |
+| `f ∪ g` | `φ.union ψ h`, or `∪` on graphs | the types differ and a proof is needed |
+| `dom f`, `ran f` | `φ.domain`, `φ.range` | |
+
+Names: `InjOn`, `SurjOn`, `BijOn`, `EqOn` with their readable forms above.
+
+## Stages
+
+Each stage is definitions with their membership lemmas, then the statements
+of its laws. The next stage starts when most of the current stage is proved
+and every statement the next stage depends on is proved. Other exercises
+may stay open as visible `sorry`s; they are not hidden or deleted. Each
+stage adds a short file of examples under `tests/`.
+
+Stages 0 to 5 are the core and are kept small. Within stages 6 and 7 an
+operation is implemented when a statement first needs it; the design
+reserves its name and meaning until then.
+
+0. Prerequisites: product of sets and pair binders.
+1. Relations: the type, views, operations, and their laws.
+2. Function graphs: the four properties, duality, `IsFunctionGraph`.
+3. Bare functions: `graph`, `range`, `image`, `preimage`, `fiber`, and the
+   set laws of images and preimages. This is the part SET-001 names, and it
+   needs nothing from maps.
+4. Injective, surjective, bijective, the properties relative to sets, and
+   inverses as properties.
+5. Maps: the structure, the computable constructors, evaluation,
+   extensionality, the views, and their bridges to stages 3 and 4.
+6. Map operations: identity, composition, inclusion, restriction, codomain
+   changes, `Extends`.
+7. Graphs to maps: `Map.ofGraph`, the round trips, inverse functions and
+   maps, and `union`, `inter`, `diff`.
+
+The operation laws are a separate track, since they depend on none of the
+stages above.
+
+- A. Operation laws on a whole type, the theorems proved once, and the
+  certificates for the field mixins and the set theorems.
+- B. Laws relative to a set, closure, and operations as functions. This
+  needs stages 0, 3 and 4.
+
+Deferred, each until its first consumer:
+
+- The laws of a relation on one set, then equivalence classes, partitions
+  and quotients.
+- Laws joining an operation and a relation, such as `a ≤ b → a + c ≤ b + c`.
+  The expected consumer is a restatement of the ordered-field axioms.
+- Unions of compatible families and chains.
+- A bundled bijection between two sets, carrying both directions. The
+  expected consumer is equinumerosity and cardinality.
+- Computable variants of `union` and `extend`.
+
+## Not planned
+
+- **Typeclasses for maps.** Nothing here needs instance inference. A class
+  abstracting over "things that have a graph" would put its assumption on
+  every theorem.
+- **Bundling every function.** Bare functions stay the default. A map is
+  built when a statement needs a set for its domain or codomain.
+- **Domain and codomain as fields of a map.** Composition would need a proof
+  and a cast, and equality of maps would compare functions on different
+  subtypes. A single-valued relation covers the case of an unknown domain.
+- **A total function with a declared domain as the stored representation.**
+  Two such functions can agree on the domain and differ elsewhere, which
+  breaks requirement 6.
+- **Rewriting order theory over `Relation X X`.** `Relation.ofPred` links
+  the two when a statement needs it.
+- **Replacing the algebra mixins.** `IsAddAssoc` and the others stay as the
+  classes `Field` is built from. The general laws sit beside them, joined by
+  certificates.
+- **Laws as typeclasses over an operation.** A general law is a statement
+  that is proved and passed as a hypothesis. Instance inference stays with
+  the notation mixins, where it already works.
