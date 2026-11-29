@@ -7,8 +7,9 @@ foundations are finished and the stage is resumed.
 
 The core definitions below were typechecked against `Aim.Set` in a scratch
 file on 29 November 2026, as were a representative operation law of each
-kind and its bridge to the mixins in `Aim/Algebra/Field.lean`. No Lean file
-was added to the project.
+kind and its bridge to the mixins in `Aim/Algebra/Field.lean`, and the
+definitions of products, partitions, refinement, classes and the quotient
+map. No Lean file was added to the project.
 
 ## Requirements
 
@@ -88,7 +89,9 @@ separate `validation/mathlib` package.
 These are needed before the first relation is written.
 
 - **Product of sets.** `Set.prod A B : Set (X × Y)` with notation `A ×ˢ B`,
-  and its membership lemma. `×` is already the product of types.
+  and its membership lemma. `×` is already the product of types. The
+  indexed product is specified under [Products](#products) and is not needed
+  for the first relation.
 - **Pair binders.** Set-builder notation accepts `{x | p x}` and
   `{x : X | p x}` only. Either add `{(x, y) | p x y}` or write graphs with
   `p.1` and `p.2`. The definitions below use `p.1` and `p.2`.
@@ -132,6 +135,7 @@ which states `≤` as a predicate and is not rewritten.
 | `Relation.id A` | the pairs `(x, x)` with `x ∈ A` |
 | `R.restrictDomain A` | the pairs of `R` with first entry in `A` |
 | `R.restrictRange B` | the pairs of `R` with second entry in `B` |
+| `R.restrictTo A` | for `R : Relation X X`, the pairs with both entries in `A`: `R ∩ (A ×ˢ A)` |
 
 `Q.comp R` applies `R` first so that it reads like `g ∘ f`, and
 `graph (g ∘ f) = (graph g).comp (graph f)` holds without a swap.
@@ -203,6 +207,8 @@ The laws of a relation `R : Relation X X` belong to this package;
 | `R.RightEuclidean` | `a ~ b → a ~ c → b ~ c` |
 | `R.LeftEuclidean` | `b ~ a → c ~ a → b ~ c` |
 | `R.IsEquivalenceOn A` | `R ⊆ A ×ˢ A`, reflexive on `A`, symmetric, transitive |
+| `R.IsPreorderOn A` | `R ⊆ A ×ˢ A`, reflexive on `A`, transitive |
+| `R.IsPartialOrderOn A` | a preorder on `A` that is antisymmetric |
 
 Reflexivity and connexity need a set, since they assert that pairs exist.
 The others only constrain the pairs that are present.
@@ -212,7 +218,8 @@ function graph is contained in `A ×ˢ B`. Without that boundary a relation
 could be reflexive on `A`, symmetric and transitive and still relate a point
 of `A` to a point outside it, and the class `R.image {a}` would leave `A`.
 With it, every class is a subset of `A` and the classes of the elements of
-`A` cover `A`. A larger relation is cut down first, as `R ∩ (A ×ˢ A)`.
+`A` cover `A`. A larger relation is cut down first, as `R.restrictTo A`.
+The two order notions carry the same boundary.
 
 The relation laws have sides as well. `TotalOn` and `SurjectiveOn` are the
 left and right forms of "every element is related to something";
@@ -228,8 +235,35 @@ The order classes are not rewritten. Each is a relation law for `≤` through
 `Relation.ofPred (· ≤ ·)`.
 
 Equivalence classes are images, with the class of `a` equal to
-`R.image {a}`. Classes, partitions and quotients wait for their first
-consumer.
+`R.image {a}`. Classes and their correspondence with partitions are
+specified under [Partitions](#partitions).
+
+### Standard relations
+
+Some relations come with every set. They are defined once and named, so a
+statement can refer to them and the relation laws can be stated of them.
+
+| Name | Type | Pairs | Laws it satisfies |
+| --- | --- | --- | --- |
+| `∅` | `Relation X Y` | none | the smallest relation |
+| `A ×ˢ B` | `Relation X Y` | every `(x, y)` with `x ∈ A`, `y ∈ B` | the largest relation from `A` to `B` |
+| `Relation.id A` | `Relation X X` | `(x, x)` for `x ∈ A` | the smallest equivalence on `A` |
+| `A ×ˢ A` | `Relation X X` | every pair in `A` | the largest equivalence on `A` |
+| `Relation.mem X` | `Relation X (Set X)` | `(x, S)` with `x ∈ S` | |
+| `Relation.subset X` | `Relation (Set X) (Set X)` | `(S, T)` with `S ⊆ T` | a partial order |
+| `Relation.disjoint X` | `Relation (Set X) (Set X)` | `(S, T)` with `S`, `T` disjoint | symmetric |
+| `kernel f` | `Relation X X` | `(a, b)` with `f a = f b` | an equivalence |
+| `C.toRelation` | `Relation X X` | `(a, b)` lying in one member of `C` | an equivalence on `A` when `C` partitions `A` |
+| `Collection.refinement X` | `Relation (Collection X) (Collection X)` | `(C, D)` with `C` refining `D` | a preorder; a partial order on the partitions of one set |
+
+The Cartesian product is the universal relation. "`R` is a relation from `A`
+to `B`" is the statement `R ⊆ A ×ˢ B`, and it holds exactly when
+`R.domain ⊆ A` and `R.range ⊆ B`. A function graph and an equivalence are
+both bounded this way.
+
+`mem`, `subset`, `disjoint` and `refinement` are `Relation.ofPred` applied
+to the predicate already in use. The predicate stays the working form;
+the relation is there when a statement is about the relation itself.
 
 ## Level 2: bare functions
 
@@ -450,6 +484,115 @@ Notes on what this does and does not give.
   first: `hf.toMap.union hg.toMap h`.
 - The union of a compatible family or chain of maps, as used in arguments by
   Zorn's lemma, is deferred until such an argument is first needed.
+
+## Products
+
+### Two sets
+
+`A ×ˢ B : Set (X × Y)` is the set of pairs `(x, y)` with `x ∈ A` and `y ∈ B`.
+The two sets may have different ambient types.
+
+The projections are Lean's `Prod.fst` and `Prod.snd`, and they tie the
+product to the relation level: `R.domain = image Prod.fst R` and
+`R.range = image Prod.snd R`.
+
+### An indexed family
+
+```lean
+def Set.iProd {I : Type v} {X : I → Type u} (A : (i : I) → Set (X i)) :
+    Set ((i : I) → X i) :=
+  {f | ∀ i, f i ∈ A i}
+```
+
+The product of a family is the set of functions that choose one element
+from each member. An element of it is an ordinary Lean function on the index
+type, so it is applied natively: `f i`.
+
+- The notation is `∏ˢ i, A i`. The `ˢ` marks a product of sets, as in `×ˢ`,
+  and leaves `∏` free for products of numbers.
+- Each index may have its own ambient type. That generality is what lets
+  `A ×ˢ B` be seen as the case of two indices.
+- For a `Family I X`, where every member lies in one type, the product is
+  `F.prodAll`, beside the existing `F.unionAll` and `F.interAll`.
+- The projection at `i` is evaluation, `fun f => f i`.
+- The set of all functions from `I` into a set `B` is the product of the
+  constant family: `∏ˢ _i, B`.
+
+The product is where the axiom of choice is stated: the product of a family
+of nonempty sets is nonempty. That statement is the axiom, not a theorem to
+prove without it.
+
+## Partitions
+
+A partition is a property of a `Collection X`, the existing type for a set
+of sets. The definitions need sets only.
+
+### Covers and partitions
+
+| Name | Meaning |
+| --- | --- |
+| `C.Covers A` | every element of `A` lies in some member of `C` |
+| `C.PairwiseDisjoint` | two different members of `C` are disjoint |
+| `C.IsPartitionOf A` | every member is nonempty, the members are pairwise disjoint, and their union is `A` |
+| `C.blockOf x` | the union of the members containing `x` |
+| `Collection.singletons A` | the sets `{a}` for `a ∈ A` |
+| `Collection.partitionsOf A` | the partitions of `A`, a set of collections |
+
+For a partition of `A` and a point `x ∈ A`, `C.blockOf x` is the one member
+containing `x`. It is defined as a union so that naming the block needs no
+choice. The members of a partition are called its blocks.
+
+An indexed family `F : Family I X` partitions `A` when `F.range` does and no
+two indices give the same member.
+
+### Refinement and coarsening
+
+```lean
+def Collection.Refines (C D : Collection X) : Prop :=
+  ∀ S, S ∈ C → ∃ T, T ∈ D ∧ S ⊆ T
+```
+
+`C.Refines D` says `C` is finer: every member of `C` lies inside a member of
+`D`. `D.Coarsens C` is the same statement read the other way, and is an
+abbreviation, not a second definition.
+
+Refinement is defined for all collections, so it applies to covers as well
+as partitions. Open covers in topology are the other expected use.
+
+| Name | Meaning |
+| --- | --- |
+| `C.commonRefinement D` | the nonempty sets `S ∩ T` with `S ∈ C`, `T ∈ D` |
+| `Collection.singletons A` | the finest partition of `A` |
+| `{A}` | the coarsest partition of `A`, when `A` is nonempty |
+
+The empty set has exactly one partition, the empty collection.
+
+### Partitions and equivalence relations
+
+The two notions carry the same information, and each direction is a
+definition.
+
+| Name | Type | Meaning |
+| --- | --- | --- |
+| `R.classes A` | `Collection X` | the classes `R.image {a}` for `a ∈ A`; the quotient of `A` by `R` |
+| `C.toRelation` | `Relation X X` | the pairs lying in one member of `C` |
+| `R.quotientMap A` | `Map A (R.classes A)` | sends each point to its class |
+
+The quotient is a collection, so it is a set like any other and a map can
+have it as codomain. No new type is formed. Lean's `Quotient` is a separate
+construction and is bridged when a number-system construction first needs
+it.
+
+### Partitions and functions
+
+| Name | Type | Meaning |
+| --- | --- | --- |
+| `kernel f` | `Relation X X` | `(a, b)` with `f a = f b` |
+| `fibers f` | `Collection X` | the nonempty fibers of `f` |
+
+A map has the same two, `φ.kernel` and `φ.fibers`, relative to its domain.
+Every function partitions its domain into fibers, and every partition arises
+this way from its quotient map.
 
 ## Operations
 
@@ -746,6 +889,35 @@ definition to be accepted.
 - **Set operations.** Union is a function graph exactly when the maps are
   compatible. Intersection and difference always are. Disjoint domains give
   compatibility.
+- **Products of two sets.** Monotone in each factor. Product of
+  intersections is the intersection of products. Union distributes in each
+  factor. `A ×ˢ B = ∅ ↔ A = ∅ ∨ B = ∅`. `image Prod.fst (A ×ˢ B) = A` when
+  `B` is nonempty, and likewise for the second factor.
+  `R ⊆ A ×ˢ B ↔ R.domain ⊆ A ∧ R.range ⊆ B`.
+- **Indexed products.** Monotone. `∏ˢ i, (A i ∩ B i)` is the intersection of
+  the two products. The product is empty when some member is empty. Over an
+  empty index type it is `Set.univ`, which has one element. The image of the
+  product under evaluation at `i` is contained in `A i`, with equality when
+  the product is nonempty.
+- **Partitions.** In a partition of `A`, each point of `A` lies in exactly
+  one block, and `C.blockOf x` is that block. `Collection.singletons A` is a
+  partition of `A`, and `{A}` is one when `A` is nonempty.
+- **Refinement.** Reflexive and transitive on all collections. Antisymmetric
+  on the partitions of one set, so a partial order there, with
+  `Collection.singletons A` least and `{A}` greatest. For partitions of one
+  set, `C.Refines D` exactly when every block of `D` is a union of blocks of
+  `C`. The common refinement of two partitions is a partition, refines both,
+  and is refined by anything that refines both.
+- **Partitions and equivalences.** If `R` is an equivalence on `A` then
+  `R.classes A` is a partition of `A`. If `C` is a partition of `A` then
+  `C.toRelation` is an equivalence on `A`. Each construction undoes the
+  other. For partitions of one set, `C.Refines D ↔ C.toRelation ⊆
+  D.toRelation`, and the common refinement corresponds to the intersection
+  of the relations. `Relation.id A` corresponds to `Collection.singletons A`
+  and `A ×ˢ A` to `{A}`.
+- **Partitions and functions.** `kernel f` is an equivalence and its classes
+  are `fibers f`. `R.quotientMap A` is surjective, and when `R` is an
+  equivalence on `A` its kernel is `R` and its fibers are the classes.
 - **Operations.** The theorems listed under
   [Theorems proved once](#theorems-proved-once) and
   [Operations as functions](#operations-as-functions).
@@ -772,6 +944,8 @@ says which one it uses.
 | `φ.extend d` | case analysis | whether `x ∈ A` |
 | a left inverse of an injection | case analysis and unique choice | whether a point is in the range, then its one preimage |
 | a right inverse of a surjection | axiom of choice | one preimage from each fiber |
+| a product of nonempty sets is nonempty | axiom of choice | one element from each member; this is the axiom itself |
+| a set meeting each block of a partition once | axiom of choice | one element from each block |
 
 Everything else is defined without classical principles: `Map.ofFunction`,
 `h.toMap`, `comp`, `restrict`, the codomain changes, `inter`, `diff`, and
@@ -790,7 +964,10 @@ then.
 ## Files and namespaces
 
 ```
-Aim/SetTheory/Interface/Product.lean     Set.prod and ×ˢ
+Aim/SetTheory/Interface/Product.lean     Set.prod, ×ˢ, Set.iProd, ∏ˢ
+Aim/SetTheory/Interface/Partition.lean   covers, partitions, refinement
+Aim/Relations/Interface/Equivalence.lean relation laws, classes, quotient map
+Aim/Relations/Interface/Standard.lean    the standard relations
 Aim/Relations/Interface/Relation.lean    the type, views, operations
 Aim/Relations/Interface/FunctionGraph.lean
 Aim/Relations/Theorems/...
@@ -842,6 +1019,9 @@ Deviations:
 | Standard | Lean | Why |
 | --- | --- | --- |
 | `A × B` | `A ×ˢ B` | `×` is the product of types |
+| `∏ A_i` | `∏ˢ i, A i` | `∏` is kept for products of numbers |
+| `A / R`, `A / ∼` | `R.classes A` | `/` is division in a field |
+| `[a]` | `R.image {a}` | brackets are list notation |
 | `f : A → B` | `φ : Map A B` | `→` is between types; `A` and `B` are sets |
 | `f[S]` | `image f S` | `f[S]` is Lean's indexing syntax |
 | `f⁻¹[T]` | `preimage f T` | `⁻¹` is the inverse in a field |
@@ -889,10 +1069,27 @@ stages above.
 - B. Laws relative to a set, closure, and operations as functions. This
   needs stages 0, 3 and 4.
 
+Partitions and products are a third track.
+
+- C. Covers, partitions, blocks and refinement. These are statements about
+  collections and need only the set files.
+- D. The indexed product. It needs only the set files.
+- E. The laws of a relation on one set, the standard relations, and the
+  correspondence between partitions and equivalences. This needs stage 1
+  and track C.
+- F. Kernels, fibers as a collection, and the quotient map. This needs
+  stages 3 and 5 and track E.
+
 Deferred, each until its first consumer:
 
-- The laws of a relation on one set, then equivalence classes, partitions
-  and quotients.
+- A bridge from `R.classes A` to Lean's `Quotient`. The expected consumer is
+  the construction of the integers, rationals or reals.
+- The coarsest common coarsening of two partitions. It needs the transitive
+  closure of a relation.
+- A set of representatives for a partition.
+- A product over a set of indices and not a whole index type, and the
+  correspondence between `A ×ˢ B` and a product over two indices.
+- Relations of more than two places, as subsets of an indexed product.
 - Laws joining an operation and a relation, such as `a ≤ b → a + c ≤ b + c`.
   The expected consumer is a restatement of the ordered-field axioms.
 - Unions of compatible families and chains.

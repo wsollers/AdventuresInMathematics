@@ -54,8 +54,8 @@ Listing an item does not authorize work on it in an unrelated task.
   statement coverage must not be reported as proof completion.
 - **Design:** [relations, functions, operations, and maps](architecture/relations-functions-maps.md)
   (written 29 November 2026). It sets the three levels, the shared vocabulary,
-  the bridge theorems, the laws of operations and of relations, and the
-  stage order. It is a design, not authorization
+  the bridge theorems, the laws of operations and of relations, products,
+  partitions and refinement, and the stage order. It is a design, not authorization
   to implement; its deferred parts each wait for a first consumer.
 - **Context:** [set reading and development sequence](Aim/SetTheory/READINGS.MD).
   Work follows the current set foundations when the user resumes this stage.
