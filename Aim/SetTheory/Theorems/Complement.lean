@@ -83,7 +83,32 @@ theorem compl_union {X : Type u} (S T : Set X) :
 /-- De Morgan: complement exchanges intersection with union (classical). -/
 theorem compl_inter {X : Type u} (S T : Set X) :
     Set.compl (S ∩ T) = Set.compl S ∪ Set.compl T := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro lhs
+    rw [mem_union_iff]
+    rw [mem_compl_iff] at lhs
+    rw [mem_inter_iff] at lhs
+    rw [mem_compl_iff]
+    rw [mem_compl_iff]
+    rw [Classical.not_and_iff_not_or_not] at lhs
+    exact lhs
+  . --
+    intro rhs
+    rw [mem_union_iff] at rhs
+    rw [mem_compl_iff]
+    rw [mem_inter_iff]
+    rw [mem_compl_iff] at rhs
+    rw [mem_compl_iff] at rhs
+    intro hand
+    rcases hand with ⟨hxS, hxT⟩
+    rcases rhs with hnS | hnT
+    . have hContra : False := hnS hxS
+      cases hContra
+    . have hContra : False := hnT hxT
+      cases hContra
 
 /-- Complement reverses inclusion. -/
 theorem compl_subset_compl {X : Type u} {S T : Set X} (hST : S ⊆ T) :

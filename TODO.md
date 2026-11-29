@@ -18,12 +18,30 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Completion condition:** interface, construction, and certificate compile;
   dependencies and classical assumptions are documented. This is not a proof
   of Lean's consistency or the soundness of a future object-language calculus.
-- **Revisit trigger:** the user explicitly resumes this work in a separate chat.
-  It does not block Complement or Indexed proofs.
+- **Revisit trigger:** explicit authorization to implement after the design
+  discussion in LOGIC-002. Planning has begun separately; implementation remains
+  deferred. It does not block Complement or Indexed proofs.
 - **Context:** [identity/equality architecture](architecture/identity-and-equality.md),
   [metalanguage boundary](Aim/MetaLanguage/MetaLanguageAggregator.lean), and
   [object-language logic plan](Aim/Logic/logic-todo.md). The existing logic plan
   is separate from this interface task.
+
+## LOGIC-002 — Plan logic foundations and validity queries
+
+- **Status:** active (design only; 28 November 2026).
+- **Scope:** plan propositional, first-order, and second-order syntax, semantics,
+  proof systems, and a possible string-based validity-query interface. Distinguish
+  truth in a structure, theory consequence, and logical validity; specify proof
+  certificates, countermodels, and undecided outcomes where appropriate. Identify
+  Lean compatibility proofs and dependencies on model, proof, and type theory.
+- **Completion condition:** an agreed design records scope, semantics, solver
+  limits, proof obligations, dependencies, and open decisions. No implementation
+  is required for this planning item.
+- **Discussion:** separate project chat, "Plan logic foundations and validity
+  queries" (chat ID `01a224a9-6dcc-7440-87f3-2a363e04af03`).
+- **Roadmap constraint:** finish sets, then number systems with interfaces and
+  satisfaction certificates. Substantial model/proof/type theory work follows
+  analysis; this planning discussion does not change that sequence.
 
 ## SET-001 — General relations and functions interfaces
 
