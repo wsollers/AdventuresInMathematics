@@ -27,7 +27,7 @@ ATTRIBUTE = r"(?:@\[[^\]]*\]\s*)*"
 DECL_RE = re.compile(r"^\s*" + ATTRIBUTE + MODIFIERS + r"(" + "|".join(DECL_KEYWORDS) + r")\b", re.M)
 PROOF_RE = re.compile(r"^\s*" + ATTRIBUTE + MODIFIERS + r"(" + "|".join(PROOF_KEYWORDS) + r")\b", re.M)
 TYPE_RE = re.compile(r"^\s*" + ATTRIBUTE + MODIFIERS + r"(?:class|structure|inductive|def|abbrev)\s+([A-Z]\w*)", re.M)
-SET_TYPES = r"(?:Aim\.|_root_\.)?(?:Set|Collection|Family)\b"
+SET_TYPES = r"(?:Aim\.|_root_\.)?(?:Set|Class|Collection|Family)\b"
 
 
 def lean_files(*roots):

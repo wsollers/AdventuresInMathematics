@@ -1,10 +1,12 @@
 import Aim.SetTheory.Interface.Set
 
 /-!
-# Relations Between Sets
+# Predicates on Sets
 
-Nonemptiness, disjointness, and overlap depend only on membership, not on an
-order on the elements. Partial overlap means overlap with neither set contained
+Properties of one set (nonemptiness) and of a pair of sets (disjointness,
+overlap). These are predicates, not relations in the sense of `Aim/Relations`,
+which is a separate development that consumes sets. They depend only on
+membership, not on an order on the elements. Partial overlap means overlap with neither set contained
 in the other; ordinary overlap also allows containment and equality.
 -/
 

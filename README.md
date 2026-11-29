@@ -43,13 +43,14 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Logic/READINGS.MD`](Aim/Logic/READINGS.MD) — Reading-first study guide (source-linked Enderton, Tarski, Buss, Mileti, and other Logic sources; exercises, notes, and mastery checkpoints).
    - [`Aim/Logic/logic-todo.md`](Aim/Logic/logic-todo.md) — Plan for the propositional, first-order, second-order, modal and temporal logics; their folders exist and are empty.
 5. **Set Theory** (types `Aim.Set`, `Aim.Class`, `Aim.Collection`, `Aim.Family`)
-   - [`Aim/SetTheory/Interface/Set.lean`](Aim/SetTheory/Interface/Set.lean) — Typed sets as predicates; $\in, \subseteq, \cup, \cap, \setminus$, complement, indexed unions and intersections.
-   - [`Aim/SetTheory/Interface/Relations.lean`](Aim/SetTheory/Interface/Relations.lean) — Nonemptiness, disjointness, overlap, and partial overlap without order assumptions. Learner lemmas are in [`Theorems/Relations.lean`](Aim/SetTheory/Theorems/Relations.lean).
-   - [`Aim/SetTheory/Interface/Class.lean`](Aim/SetTheory/Interface/Class.lean) — Classes; represented and proper classes.
-   - [`Aim/SetTheory/Interface/Collection.lean`](Aim/SetTheory/Interface/Collection.lean) — Unindexed collections of sets.
+   - [`Aim/SetTheory/Interface/SetInterface.lean`](Aim/SetTheory/Interface/SetInterface.lean) — The contract every construction of sets certifies: membership, extensionality, comprehension.
+   - [`Aim/SetTheory/Constructions/TypedSet/TypedSet.lean`](Aim/SetTheory/Constructions/TypedSet/TypedSet.lean) — The typed construction behind `Aim.Set`: a set is a predicate. Supplies membership, `Set.ext`, set-builder and `mem_setOf_iff`. Its certificate is in [`Satisfies/SetInterface.lean`](Aim/SetTheory/Constructions/TypedSet/Satisfies/SetInterface.lean).
+   - [`Aim/SetTheory/Interface/Set.lean`](Aim/SetTheory/Interface/Set.lean) — The file other subjects import. $\subseteq, \cup, \cap, \setminus$, complement, indexed unions and intersections, each defined by set-builder, with their notation.
+   - [`Aim/SetTheory/Interface/Predicates.lean`](Aim/SetTheory/Interface/Predicates.lean) — Nonemptiness, disjointness, overlap, and partial overlap without order assumptions. Learner lemmas are in [`Theorems/Predicates.lean`](Aim/SetTheory/Theorems/Predicates.lean).
+   - [`Aim/SetTheory/Interface/Class.lean`](Aim/SetTheory/Interface/Class.lean) — Classes: the things satisfying a predicate. A class is a set in the typed construction; represented and proper classes over a foundational universe.
+   - [`Aim/SetTheory/Interface/Collection.lean`](Aim/SetTheory/Interface/Collection.lean) — Unindexed collections of sets; a collection is a set of sets.
    - [`Aim/SetTheory/Interface/Family.lean`](Aim/SetTheory/Interface/Family.lean) — Indexed families of sets.
-   - [`Aim/SetTheory/Interface/Universe.lean`](Aim/SetTheory/Interface/Universe.lean) — Placeholder for a foundational universe.
-   - [`Aim/SetTheory/Theorems/Membership.lean`](Aim/SetTheory/Theorems/Membership.lean) — One membership lemma for each set operation; with extensionality, the contract for `Set`.
+   - [`Aim/SetTheory/Theorems/Membership.lean`](Aim/SetTheory/Theorems/Membership.lean) — One membership lemma for each set operation; with extensionality and `mem_setOf_iff`, the contract for `Set`.
    - [`Aim/SetTheory/SetTheoryAggregator.lean`](Aim/SetTheory/SetTheoryAggregator.lean) — Aggregator.
    - Design: [`architecture/set-interfaces.md`](architecture/set-interfaces.md).
 6. **Order Theory** (declarations directly in `namespace Aim`)

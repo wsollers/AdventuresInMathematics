@@ -1,74 +1,153 @@
 # Set Interfaces
 
-The project's set terminology is based on Herbert B. Enderton's *Elements of Set
-Theory*. Typed sets support ordinary mathematics independently of later
-foundational set constructions.
+The project's set terminology is based on Herbert B. Enderton's *Elements of
+Set Theory*. This file records how the set layer is laid out: one contract,
+constructions that certify against it, and one set, `Aim.Set`, that the rest
+of the project uses. The layout was settled with the user on 29 November 2026.
 
-The set layer has these components:
+## The three roles
 
-- **Set** — a typed collection of elements represented by a predicate.
-- **Class** — the objects satisfying a property; in a foundational universe, a
-  class may be represented by a set or may be proper.
-- **Collection** — an unindexed set of typed sets.
-- **Family** — an indexed assignment of typed sets.
+| Role | What it is | Where |
+|---|---|---|
+| Contract | the class `SetInterface`: membership, extensionality, comprehension | `Aim/SetTheory/Interface/SetInterface.lean` |
+| Construction | one way of building sets that meets the contract | `Aim/SetTheory/Constructions/<Name>/` |
+| Certificate | the proof that a construction meets the contract | `Constructions/<Name>/Satisfies/` |
 
-Universe concepts are deferred until the project needs an explicit ambient-set
-or foundational-universe abstraction.
+This is the pattern used for the natural numbers: an interface, constructions,
+and a certificate owned by each construction.
 
-## Plan of record
+A set is known through three primitives:
 
-### The set everything uses
+- **membership**, `x ∈ S`;
+- **extensionality**: two sets with the same elements are equal;
+- **comprehension**: every property of elements determines a set, written
+  `{x | p x}`.
 
-`Aim.Set X` is the project's set: a typed set, represented by a predicate and
-shaped like a Lean set. Order theory, bounds and analysis are stated with it.
-No theorem carries a parameter for the implementation of sets.
+Membership alone gives the predicates (`⊆`, `Nonempty`, `Disjoint`). Equality
+of sets needs extensionality, and every new set needs comprehension.
+Everything else is built from the three: `S ∪ T` is `{x | x ∈ S ∨ x ∈ T}`,
+and so on.
 
-### Its contract
+## The set everything uses
 
-The contract is extensionality together with the membership lemmas in
-`Aim/SetTheory/Theorems/Membership.lean`. Those proofs are the only ones that
-use the fact that a set is a predicate. Every later proof cites them.
+`Aim.Set X` is the project's set. Orders, number systems and analysis are
+stated with it. It is a concrete type, not a class: no theorem carries a
+parameter for the implementation of sets.
 
-### ZFC, later
+It is concrete for two reasons.
 
-An axiomatic set theory in the style of Enderton is a separate development:
-primitives, axioms, theorems. It is not a replacement for `Aim.Set`. Its
-assumptions are set up in sections, so they stay local to its own files.
+- Downstream mathematics needs sets over many element types at once
+  (`Set X`, `Set Y`, `Set (X × Y)`, `Set (Set X)`). A generic version would
+  carry a whole family of set types on every theorem.
+- Over a fixed element type the contract has one model up to isomorphism.
+  Sending a set to its membership predicate is injective by extensionality
+  and surjective by comprehension. A generic version would have one instance.
 
-Following Enderton, a class is a property of sets, not an object of the
-theory, and there is no set of all sets: a universe is always relative to a
-containing set.
+The cost is one import direction: the file that defines the operations on
+`Aim.Set` imports the typed construction, because a concrete type has to be
+defined as something. The typed construction is the reference construction.
 
-### The link between them, later
+### Layout
 
-When the ZFC development exists, the contract is restated as a small
-interface class holding only the primitives:
+```
+Aim/SetTheory/
+  Interface/SetInterface.lean     the contract
+  Constructions/TypedSet/
+    TypedSet.lean                 the type, ∈, Set.ext, set-builder, mem_setOf_iff
+    Satisfies/SetInterface.lean   the certificate
+  Interface/Set.lean              ⊆ ∅ univ ∪ ∩ \ ᶜ ⋃ ⋂ ⋃₀ ⋂₀, defined by set-builder
+  Interface/Predicates.lean       Nonempty, Disjoint, Overlaps
+  Interface/Class.lean            classes
+  Interface/Collection.lean       sets of sets
+  Interface/Family.lean           indexed families
+  Theorems/                       Membership, Predicates, Subset, Algebra,
+                                  Complement, Indexed
+```
 
-- membership;
-- extensionality: two sets with the same elements are equal;
-- comprehension: every property of elements determines a set.
+### Rules
 
-Union, intersection, the empty set, subset, complement and the rest are
-defined from these, and their membership lemmas are theorems, so that each
-certificate is a few proofs.
+- **Other subjects import `Interface/`, never `Constructions/`.**
+- **Only `TypedSet.lean` may use the fact that a set is a predicate.** Every
+  operation in `Interface/Set.lean` is defined by set-builder. The lemmas in
+  `Theorems/Membership.lean` say what it means to belong to each operation;
+  with `Set.ext` and `mem_setOf_iff` they are the contract for `Set`, and
+  every later proof cites them.
+- **Relations, functions and order are outside this folder.** They are
+  separate developments that consume sets. Products and partitions are inside
+  it: a product is a set of pairs, and a partition is a property of a
+  collection.
 
-There are two certificates:
+## Class, Collection, Family
 
-- `Aim.Set X` satisfies the interface, by the membership lemmas already proved.
-- For every ZFC set `A`, the subsets of `A` satisfy the interface, with the
-  members of `A` as the elements. The universal set is `A`, complement is
-  taken relative to `A`, comprehension is the Axiom of Separation, and
-  extensionality is the Axiom of Extensionality.
+| Notion | Meaning | In Lean |
+|---|---|---|
+| Class | the things satisfying a predicate | `abbrev Class X := Set X` |
+| Collection | an unindexed set of sets | `abbrev Collection X := Set (Set X)` |
+| Family | an indexed assignment of sets | `def Family I X := I → Set X` |
 
-This is a certificate, not a switch. Analysis stays on `Aim.Set`; the
-certificates show that what is proved there also holds of ZFC subsets.
+`Class` and `Collection` are abbreviations, so every set operation and every
+set theorem applies to them as stated. `Family` is a definition, because its
+`⊆`, `∪` and `∩` are pointwise and so are new operations.
 
-### Not planned
+A class is what comprehension produces. Whether a class is a set depends on
+the construction:
+
+- **Typed construction.** Every class is a set.
+- **ZFC.** A class is a property of sets. It is a set when some set has
+  exactly its members. There is no set of all sets.
+- **NBG.** The classes are the objects. A set is a class that is a member of
+  some class.
+
+`Class.extension`, `Class.IsRepresented` and `Class.IsProper` state this for
+a universe `V` with membership between its own elements. They have no content
+for an ordinary type `X`.
+
+There is no `Universe` type. In the typed construction the universe of a set
+is its element type `X`, with `Set.univ` as its set form. Following Enderton,
+a universe in ZFC is always relative to a containing set.
+
+## Constructions
+
+### Typed set (built)
+
+A set of elements of `X` is a predicate on `X`. It certifies against
+`SetInterface`.
+
+It is shaped like Mathlib's `Set`. Lean's core library has no set type, so
+that agreement can only be stated against Mathlib, and it lives in the
+separate package `validation/mathlib`. Today that file proves the two round
+trips only; the full comparison is SET-003.
+
+### ZFC and NBG (later)
+
+Each is a separate axiomatic development: primitives, axioms, theorems. Its
+assumptions are set up in sections, so they stay local to its own files. It
+never replaces `Aim.Set`; analysis stays on the typed set.
+
+Each construction proves, as its own theorems, that its operations behave as
+the set operations do. For example, that the ZFC union of two sets has
+exactly the members of either is a theorem of ZFC, from Pairing and Union. No
+theorem about `Aim.Set` is formalized a second time: the general theory stays
+on `Aim.Set`, and a construction proves what its certificate needs.
+
+Two points are settled only when that work starts:
+
+- **How far the contract reaches.** `SetInterface` asks for comprehension
+  over every Lean predicate. For ZFC the certificate is per set: the subsets
+  of a set `A` satisfy the contract, with Separation as comprehension, if
+  Separation is stated over Lean predicates. If ZFC is built on the
+  first-order syntax of LOGIC-001, Separation covers definable predicates
+  only, and the subsets of `A` embed into the typed sets without filling
+  them. NBG's predicative class comprehension has the same split. A weaker
+  contract (extensionality and each operation with its membership lemma) is
+  the likely answer for the first-order case.
+- **Transfer.** Lean transfers nothing automatically. A theorem wanted in a
+  construction is restated there and proved through the certificate.
+
+Indexed families in ZFC are functions, and functions are outside the set
+layer, so that part of a ZFC certificate follows ZFC relations and functions.
+
+## Not planned
 
 Making order theory and analysis generic over the set type, as `lra-lean`
 did. That put the set-interface assumptions on every theorem.
-
-### Until then
-
-Nothing is built ahead of need. The interface class and both certificates are
-written when the ZFC development is.

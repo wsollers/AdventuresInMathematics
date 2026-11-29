@@ -7,6 +7,10 @@ One lemma per set operation, saying what it means to be an element of the
 result. Together they are the contract for `Set`: a proof that cites these
 lemmas never needs to know that a set is represented as a predicate.
 
+The lemma for set-builder, `mem_setOf_iff`, is the law of comprehension. It
+is a primitive of the typed construction and is proved there, in
+`Aim/SetTheory/Constructions/TypedSet/TypedSet.lean`.
+
 Each statement below is given in English and in quantified form, followed
 by its Lean statement and proof.
 
@@ -20,30 +24,7 @@ namespace Set
 
 universe u v
 
-variable {X : Type u} {I : Type v} -- Pre Specifies the types. I put them on every theorem, this is cleaner
-
--- ## Set-builder and subset
-
-/-
-`mem_setOf_iff`
-
-Let `p` be a property of elements of `X`. An element `x` belongs to the set
-of all elements satisfying `p` if and only if `x` satisfies `p`.
-
-  ∀ p : X → Prop, ∀ x : X,  x ∈ { y | p y } ↔ p x
--/
-theorem mem_setOf_iff {X : Type u}
-  {x : X} {p : X → Prop} : -- Everything before the : is implicitly for all
-  x ∈ { y | p y } ↔ p x := by
-  constructor
-  . --
-    intro h
-    --show p x
-    exact h
-  . --
-    intro hpx
-    show p x
-    exact hpx
+-- ## Subset
 
 /-
 `subset_def`
@@ -264,13 +245,27 @@ of `C` if and only if it belongs to at least one member of `C`.
 The notation `⋃₀ C` denotes `Set.sUnion C`.
 -/
 theorem mem_sUnion_iff {X : Type u}
-  {C : Set (Set X)} {x : X} : x ∈ Set.sUnion C ↔ ∃ S : Set X, S ∈ C ∧ x ∈ S := by
+  {C : Set (Set X)} {x : X} : x ∈ ⋃₀ C ↔ ∃ S : Set X, S ∈ C ∧ x ∈ S := by
   constructor
   · intro h
     change ∃ S : Set X, S ∈ C ∧ x ∈ S at h
     exact h
   · intro h
     exact h
+
+/-
+`mem_sInter_iff`
+
+Let `C` be a set of sets of elements of `X`. An element belongs to the
+intersection of `C` if and only if it belongs to every member of `C`.
+
+  ∀ C : Set (Set X), ∀ x : X,  x ∈ ⋂₀ C ↔ ∀ S : Set X, S ∈ C → x ∈ S
+
+The notation `⋂₀ C` denotes `Set.sInter C`.
+-/
+theorem mem_sInter_iff {X : Type u}
+  {C : Set (Set X)} {x : X} : x ∈ ⋂₀ C ↔ ∀ S : Set X, S ∈ C → x ∈ S := by
+  sorry
 
 end Set
 

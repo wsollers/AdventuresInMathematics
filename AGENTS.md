@@ -36,11 +36,16 @@ number-system constructions, and foundational theorem library.
   and holds that type's own operations (for example `Aim.Set.union`).
 - A consumer imports the interface files it needs, never the root `Aim`
   module: `Aim` also brings in every construction and its certificate.
+- Sets: other subjects import `Aim/SetTheory/Interface/`, never
+  `Aim/SetTheory/Constructions/`. Only
+  `Constructions/TypedSet/TypedSet.lean` may use the fact that a set is a
+  predicate. Set operations are defined by set-builder, and proofs cite the
+  membership lemmas. The layout is in `architecture/set-interfaces.md`.
 - Subtraction and division on a field are the derived operations `a + -b`
   and `a * b⁻¹`. A construction of a number system supplies `+`, `*`, `-x`
   and `x⁻¹` and never its own `Sub` or `Div` instance.
 - Variable names: a set is an uppercase letter (`S`, `T`), and so is a
-  collection or family of sets (`C`, `D`, `F`, `G`). An element of a set is a
+  class, collection or family of sets (`C`, `D`, `F`, `G`). An element of a set is a
   lowercase letter (`x`, `a`, `b`). This holds in Lean code and in the
   English statements written in comments.
 - `Aim/Common/conventions.json` is the single source for notation and

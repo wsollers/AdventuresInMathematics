@@ -92,16 +92,15 @@ These are needed before the first relation is written.
   and its membership lemma. `×` is already the product of types. The
   indexed product is specified under [Products](#products) and is not needed
   for the first relation.
-- **Pair binders.** Set-builder notation accepts `{x | p x}` and
-  `{x : X | p x}` only. Either add `{(x, y) | p x y}` or write graphs with
+- **Pair binders.** Set-builder notation accepts `{x | p x}`,
+  `{x : X | p x}` and `{x ∈ A | p x}` only. Either add `{(x, y) | p x y}` or write graphs with
   `p.1` and `p.2`. The definitions below use `p.1` and `p.2`.
 
-Optional housekeeping, not a prerequisite:
-`Aim/SetTheory/Interface/Relations.lean` holds `Disjoint` and `Overlaps`.
-The name is correct, since these are relations between sets, but it will sit
-beside a folder `Aim/Relations` about something else. Renaming it and its
-theorem file (for example to `Overlap.lean`) would avoid the two readings.
-`Aim/SetTheory/READINGS.MD` names the file and would change with it.
+`Disjoint`, `Overlaps` and `Nonempty` are predicates on sets, not relations
+in the sense of this design. They are in
+`Aim/SetTheory/Interface/Predicates.lean`, so that "relation" has one meaning
+in the project. The file was renamed from `Relations.lean` on 29 November
+2026.
 
 ## Level 1: relations
 
@@ -110,8 +109,8 @@ abbrev Relation (X : Type u) (Y : Type v) : Type (max u v) :=
   Set (X × Y)
 ```
 
-`Relation` is an abbreviation, unlike `Collection`, which is a definition
-with its own instances. The reason is requirement 4: because Lean sees
+`Relation` is an abbreviation, as `Collection` and `Class` are. The reason
+is requirement 4: because Lean sees
 through the abbreviation, `R ∪ Q`, `R ∩ Q`, `R \ Q`, `Rᶜ`, `R ⊆ Q`, `∅`,
 indexed unions and every set theorem already proved apply to relations with
 nothing restated. `R.domain` still resolves to `Relation.domain`.

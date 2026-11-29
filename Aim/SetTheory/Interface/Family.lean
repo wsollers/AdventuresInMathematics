@@ -64,20 +64,20 @@ def univ {I : Type v} {X : Type u} : Family I X :=
 
 /-- Pointwise complement of an indexed family. -/
 def compl {I : Type v} {X : Type u} (F : Family I X) : Family I X :=
-  fun i => Aim.Set.compl (F i)
+  fun i => (F i)ᶜ
 
 /-- Forget the indices and retain the sets occurring in a family. -/
 def range {I : Type v} {X : Type u}
     (F : Family I X) : Aim.Collection X :=
-  fun S => ∃ i, F i = S
+  {S | ∃ i, F i = S}
 
-/-- The union of all sets in an indexed family. -/
-def unionAll {I : Type v} {X : Type u} (F : Family I X) : Aim.Set X :=
-  Aim.Set.iUnion F
+/-- The union of all sets in an indexed family: readable name for `⋃ i, F i`. -/
+abbrev unionAll {I : Type v} {X : Type u} (F : Family I X) : Aim.Set X :=
+  ⋃ i, F i
 
-/-- The intersection of all sets in an indexed family. -/
-def interAll {I : Type v} {X : Type u} (F : Family I X) : Aim.Set X :=
-  Aim.Set.iInter F
+/-- The intersection of all sets in an indexed family: readable name for `⋂ i, F i`. -/
+abbrev interAll {I : Type v} {X : Type u} (F : Family I X) : Aim.Set X :=
+  ⋂ i, F i
 
 end Family
 

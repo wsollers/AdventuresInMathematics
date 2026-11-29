@@ -75,6 +75,33 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Context:** [set reading and development sequence](Aim/SetTheory/READINGS.MD).
   Work follows the current set foundations when the user resumes this stage.
 
+## SET-002 — ZFC and NBG constructions with certificates
+
+- **Status:** deferred.
+- **Scope:** axiomatic ZFC and NBG as constructions under
+  `Aim/SetTheory/Constructions/`, beside the typed set. Each proves, as its own
+  theorems, that its operations behave as the set operations do, and owns a
+  certificate against the set contract. Neither replaces `Aim.Set`.
+- **Completion condition:** each construction states its axioms, compiles, and
+  has its certificate proved. The design records how far the contract reaches
+  for it: full comprehension, or the weaker contract of extensionality and
+  the operations with their membership lemmas.
+- **Revisit trigger:** the user starts the axiomatic set theory development.
+  The first-order form depends on the ZFC syntax test of LOGIC-001.
+- **Design:** [set interfaces](architecture/set-interfaces.md#constructions).
+
+## SET-003 — Certificate that `Aim.Set` agrees with Mathlib's `Set`
+
+- **Status:** planned.
+- **Scope:** in the separate `validation/mathlib` package only, show that the
+  map between `Aim.Set` and Mathlib's `Set` preserves membership, inclusion,
+  union, intersection, difference, complement, and the indexed and collection
+  unions and intersections.
+- **Completion condition:** those statements are proved and the validation
+  package builds.
+- **Files:** [validation set comparison](validation/mathlib/AimMathlibValidation/Set.lean),
+  which today proves the two round trips only.
+
 ## Existing subject plans
 
 - [Logic layout and checklist](Aim/Logic/logic-todo.md).

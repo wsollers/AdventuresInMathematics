@@ -212,8 +212,9 @@ circle cannot form unnoticed. The risk that remains is drift, where a set file
 later comes to depend on the project's numbers and logic inherits that
 dependency. The rule below prevents it.
 
-- **Sets.** The files now under `Aim/SetTheory` (the interface and the
-  membership, subset, algebra, complement, indexed and set-relation theorems).
+- **Sets.** The files now under `Aim/SetTheory` (the contract, the typed
+  construction, the interface, and the membership, subset, algebra,
+  complement, indexed and set-predicate theorems).
   On 29 November 2026 that folder imported only itself. `Aim.Set` is a
   predicate on Lean's kernel and needs no other mathematics.
 - **Not allowed.** General relations and functions (`Aim/Relations`,

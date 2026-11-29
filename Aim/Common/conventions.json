@@ -35,7 +35,7 @@
     {
       "letters": "C, D",
       "stands_for": "a collection: a set of sets",
-      "note": ""
+      "note": "also a class, which in the typed construction is a set"
     },
     {
       "letters": "F, G",
@@ -205,13 +205,14 @@
       {"group": "Sets", "symbol": "⊆", "name": "subset", "note": ""},
       {"group": "Sets", "symbol": "∪", "name": "union", "note": ""},
       {"group": "Sets", "symbol": "∩", "name": "inter", "note": ""},
-      {"group": "Sets", "symbol": "⋃", "name": "iUnion", "note": "`i` for indexed; binder notation scoped to Aim"},
-      {"group": "Sets", "symbol": "⋂", "name": "iInter", "note": "`i` for indexed; binder notation scoped to Aim"},
-      {"group": "Sets", "symbol": "⋃₀", "name": "sUnion", "note": "`s` for a set of sets; prefix notation scoped to Aim"},
-      {"group": "Sets", "symbol": "⋂₀", "name": "sInter", "note": "`s` for a set of sets; prefix notation scoped to Aim"},
+      {"group": "Sets", "symbol": "⋃", "name": "iUnion", "note": "`i` for indexed; ⋃ i, S i denotes Set.iUnion S; the body extends to the right, so write (⋃ i, S i) ⊆ T; scoped to Aim"},
+      {"group": "Sets", "symbol": "⋂", "name": "iInter", "note": "`i` for indexed; ⋂ i, S i denotes Set.iInter S; the body extends to the right, so write (⋂ i, S i) ⊆ T; scoped to Aim"},
+      {"group": "Sets", "symbol": "⋃₀", "name": "sUnion", "note": "`s` for a set of sets; ⋃₀ C denotes Set.sUnion C; scoped to Aim"},
+      {"group": "Sets", "symbol": "⋂₀", "name": "sInter", "note": "`s` for a set of sets; ⋂₀ C denotes Set.sInter C; scoped to Aim"},
       {"group": "Sets", "symbol": "\\", "name": "sdiff", "note": ""},
       {"group": "Sets", "symbol": "ᶜ", "name": "compl", "note": "Sᶜ denotes Set.compl S; notation is scoped to Aim"},
-      {"group": "Sets", "symbol": "{x | p x}", "name": "setOf", "note": ""},
+      {"group": "Sets", "symbol": "{x | p x}", "name": "setOf", "note": "set-builder; every set operation is defined with it; scoped to Aim"},
+      {"group": "Sets", "symbol": "{x ∈ A | p x}", "name": "setOf", "note": "separation; abbreviates {x | x ∈ A ∧ p x}, so its membership lemma is mem_setOf_iff; scoped to Aim"},
       {"group": "Sets", "symbol": "{x}", "name": "singleton", "note": ""},
       {"group": "Sets", "symbol": "{x, y}", "name": "pair", "note": ""},
       {"group": "Algebra", "symbol": "0", "name": "zero", "note": ""},
@@ -455,7 +456,7 @@
     },
     {
       "id": "set-variable-case",
-      "statement": "A variable that is a set, a collection or a family of sets is an uppercase letter. An element of a set is a lowercase letter.",
+      "statement": "A variable that is a set, a class, a collection or a family of sets is an uppercase letter. An element of a set is a lowercase letter.",
       "enforced": true,
       "exceptions": []
     },

@@ -1,6 +1,6 @@
-import Aim.SetTheory.Interface.Relations
+import Aim.SetTheory.Interface.Predicates
 
-/-! # Elementary Set Relations: Learner Proofs -/
+/-! # Predicates on Sets: Learner Proofs -/
 
 namespace Aim.Set
 

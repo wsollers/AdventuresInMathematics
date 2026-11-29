@@ -13,7 +13,7 @@ universe u v
 
 /-- The complement of empty is universal. -/
 theorem compl_empty {X : Type u}  :
-    Set.compl (∅ : Set X) = univ := by
+    (∅ : Set X)ᶜ = univ := by
   apply Set.ext
   intro x
   constructor
@@ -28,7 +28,7 @@ theorem compl_empty {X : Type u}  :
 
 /-- The complement of universal is empty. -/
 theorem compl_univ {X : Type u}  :
-    (univ : Set X)ᶜ = ∅ := by
+    (Set.univ : Set X)ᶜ = ∅ := by
   apply Set.ext
   intro x
   constructor
@@ -44,7 +44,7 @@ theorem compl_univ {X : Type u}  :
 
 /-- Complement is an involution (classical). -/
 theorem compl_compl {X : Type u} (S : Set X) :
-    Set.compl (Set.compl S) = S := by
+    Sᶜᶜ = S := by
   apply Set.ext
   intro x
   rw [mem_compl_iff]
@@ -61,7 +61,7 @@ theorem compl_compl {X : Type u} (S : Set X) :
 
 /-- De Morgan: complement exchanges union with intersection. -/
 theorem compl_union {X : Type u} (S T : Set X) :
-    Set.compl (S ∪ T) = Set.compl S ∩ Set.compl T := by
+    (S ∪ T)ᶜ = Sᶜ ∩ Tᶜ := by
   apply Set.ext
   intro x
   rw [mem_compl_iff]
@@ -82,7 +82,7 @@ theorem compl_union {X : Type u} (S T : Set X) :
 
 /-- De Morgan: complement exchanges intersection with union (classical). -/
 theorem compl_inter {X : Type u} (S T : Set X) :
-    Set.compl (S ∩ T) = Set.compl S ∪ Set.compl T := by
+    (S ∩ T)ᶜ = Sᶜ ∪ Tᶜ := by
   apply Set.ext
   intro x
   constructor
@@ -112,7 +112,7 @@ theorem compl_inter {X : Type u} (S T : Set X) :
 
 /-- Complement reverses inclusion. -/
 theorem compl_subset_compl {X : Type u} {S T : Set X} (hST : S ⊆ T) :
-    Set.compl T ⊆ Set.compl S := by
+    Tᶜ ⊆ Sᶜ := by
   rw [subset_def]
   intro x hsc
   rw [mem_compl_iff] at hsc
@@ -124,27 +124,27 @@ theorem compl_subset_compl {X : Type u} {S T : Set X} (hST : S ⊆ T) :
 
 /-- Complement transfers inclusion to the reversed inclusion (classical). -/
 theorem subset_iff_compl_subset_compl {X : Type u} {S T : Set X} :
-    S ⊆ T ↔ Set.compl T ⊆ Set.compl S := by
+    S ⊆ T ↔ Tᶜ ⊆ Sᶜ := by
   sorry
 
 /-- Complement reflects equality (classical). -/
 theorem compl_eq_compl_iff {X : Type u} {S T : Set X} :
-    Set.compl S = Set.compl T ↔ S = T := by
+    Sᶜ = Tᶜ ↔ S = T := by
   sorry
 
 /-- A set and its complement have empty intersection. -/
 theorem inter_compl_self {X : Type u} (S : Set X) :
-    S ∩ Set.compl S = ∅ := by
+    S ∩ Sᶜ = ∅ := by
   sorry
 
 /-- A set and its complement cover the ambient type (classical). -/
 theorem union_compl_self {X : Type u} (S : Set X) :
-    S ∪ Set.compl S = univ := by
+    S ∪ Sᶜ = univ := by
   sorry
 
 /-- Difference is intersection with a complement. -/
 theorem sdiff_eq_inter_compl {X : Type u} (S T : Set X) :
-    S \ T = S ∩ Set.compl T := by
+    S \ T = S ∩ Tᶜ := by
   sorry
 
 /-- Removing a set from itself leaves empty. -/
@@ -225,7 +225,7 @@ theorem sdiff_univ {X : Type u} (S : Set X) :
 
 /-- Removing a set from universal gives its complement. -/
 theorem univ_sdiff {X : Type u} (S : Set X) :
-    univ \ S = Set.compl S := by
+    univ \ S = Sᶜ := by
   sorry
 
 /-- Difference lies in its first set. -/
