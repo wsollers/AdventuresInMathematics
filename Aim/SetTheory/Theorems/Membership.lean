@@ -222,7 +222,7 @@ element belongs to the union of the family if and only if it belongs to
 
   ∀ S : I → Set X, ∀ x : X,  x ∈ ⋃ i, S i ↔ ∃ i : I, x ∈ S i
 
-There is no `⋃` notation yet; the union is written `Set.iUnion S`.
+The notation `⋃ i, S i` denotes `Set.iUnion S`.
 -/
 theorem mem_iUnion_iff {X : Type u} {I : Type v}
   {S : I → Set X} {x : X} : x ∈ Set.iUnion S ↔ ∃ i : I, x ∈ S i := by
@@ -242,7 +242,7 @@ to `S i` for every index `i`.
 
   ∀ S : I → Set X, ∀ x : X,  x ∈ ⋂ i, S i ↔ ∀ i : I, x ∈ S i
 
-There is no `⋂` notation yet; the intersection is written `Set.iInter S`.
+The notation `⋂ i, S i` denotes `Set.iInter S`.
 -/
 theorem mem_iInter_iff {X : Type u} {I : Type v}
   {S : I → Set X} {x : X} : x ∈ Set.iInter S ↔ ∀ i : I, x ∈ S i := by
@@ -261,7 +261,7 @@ of `C` if and only if it belongs to at least one member of `C`.
 
   ∀ C : Set (Set X), ∀ x : X,  x ∈ ⋃₀ C ↔ ∃ S : Set X, S ∈ C ∧ x ∈ S
 
-There is no `⋃₀` notation yet; the union is written `Set.sUnion C`.
+The notation `⋃₀ C` denotes `Set.sUnion C`.
 -/
 theorem mem_sUnion_iff {X : Type u}
   {C : Set (Set X)} {x : X} : x ∈ Set.sUnion C ↔ ∃ S : Set X, S ∈ C ∧ x ∈ S := by

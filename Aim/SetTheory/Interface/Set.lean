@@ -127,4 +127,28 @@ end Set
 /-- Complement notation, available inside `Aim` or after `open scoped Aim`. -/
 scoped postfix:max "ᶜ" => Set.compl
 
+/-- Indexed union with an inferred index type. -/
+scoped syntax "⋃ " ident ", " term : term
+
+/-- Indexed union with an explicit index type. -/
+scoped syntax "⋃ " "(" ident " : " term ")" ", " term : term
+
+/-- Indexed intersection with an inferred index type. -/
+scoped syntax "⋂ " ident ", " term : term
+
+/-- Indexed intersection with an explicit index type. -/
+scoped syntax "⋂ " "(" ident " : " term ")" ", " term : term
+
+scoped macro_rules
+  | `(⋃ $i:ident, $S:term) => `(Set.iUnion (fun $i:ident => $S))
+  | `(⋃ ($i:ident : $I:term), $S:term) => `(Set.iUnion (fun ($i:ident : $I) => $S))
+  | `(⋂ $i:ident, $S:term) => `(Set.iInter (fun $i:ident => $S))
+  | `(⋂ ($i:ident : $I:term), $S:term) => `(Set.iInter (fun ($i:ident : $I) => $S))
+
+/-- Union of a collection of sets. -/
+scoped prefix:110 "⋃₀ " => Set.sUnion
+
+/-- Intersection of a collection of sets. -/
+scoped prefix:110 "⋂₀ " => Set.sInter
+
 end Aim

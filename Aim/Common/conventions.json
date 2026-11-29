@@ -75,30 +75,6 @@
   ],
   "deviations": [
     {
-      "standard": "\\bigcup_{i} S_i",
-      "lean": "Set.iUnion S",
-      "why": "no big-union notation yet",
-      "source": "Aim/SetTheory/Interface/Set.lean"
-    },
-    {
-      "standard": "\\bigcap_{i} S_i",
-      "lean": "Set.iInter S",
-      "why": "no big-intersection notation yet",
-      "source": "Aim/SetTheory/Interface/Set.lean"
-    },
-    {
-      "standard": "\\bigcup C",
-      "lean": "Set.sUnion C",
-      "why": "no notation yet for the union of a collection",
-      "source": "Aim/SetTheory/Interface/Set.lean"
-    },
-    {
-      "standard": "\\bigcap C",
-      "lean": "Set.sInter C",
-      "why": "no notation yet for the intersection of a collection",
-      "source": "Aim/SetTheory/Interface/Set.lean"
-    },
-    {
       "standard": "X \\text{ (as a set)}",
       "lean": "Set.univ",
       "why": "a type is not a set; the set of all its elements has a name",
@@ -229,10 +205,10 @@
       {"group": "Sets", "symbol": "⊆", "name": "subset", "note": ""},
       {"group": "Sets", "symbol": "∪", "name": "union", "note": ""},
       {"group": "Sets", "symbol": "∩", "name": "inter", "note": ""},
-      {"group": "Sets", "symbol": "⋃", "name": "iUnion", "note": "`i` for indexed"},
-      {"group": "Sets", "symbol": "⋂", "name": "iInter", "note": "`i` for indexed"},
-      {"group": "Sets", "symbol": "⋃₀", "name": "sUnion", "note": "`s` for a set of sets"},
-      {"group": "Sets", "symbol": "⋂₀", "name": "sInter", "note": "`s` for a set of sets"},
+      {"group": "Sets", "symbol": "⋃", "name": "iUnion", "note": "`i` for indexed; binder notation scoped to Aim"},
+      {"group": "Sets", "symbol": "⋂", "name": "iInter", "note": "`i` for indexed; binder notation scoped to Aim"},
+      {"group": "Sets", "symbol": "⋃₀", "name": "sUnion", "note": "`s` for a set of sets; prefix notation scoped to Aim"},
+      {"group": "Sets", "symbol": "⋂₀", "name": "sInter", "note": "`s` for a set of sets; prefix notation scoped to Aim"},
       {"group": "Sets", "symbol": "\\", "name": "sdiff", "note": ""},
       {"group": "Sets", "symbol": "ᶜ", "name": "compl", "note": "Sᶜ denotes Set.compl S; notation is scoped to Aim"},
       {"group": "Sets", "symbol": "{x | p x}", "name": "setOf", "note": ""},

@@ -187,7 +187,20 @@ theorem sdiff_empty {X : Type u} (S : Set X) :
 /-- Removing a set from empty leaves empty. -/
 theorem empty_sdiff {X : Type u} (S : Set X) :
     ∅ \ S = ∅ := by
-  sorry
+  apply Set.ext
+  intro x
+  rw [mem_sdiff_iff]
+  constructor
+  . --
+    intro lhs
+    exact lhs.1
+  . --
+    intro lhs
+    constructor
+    . --
+      trivial
+    . --
+      contradiction
 
 /-- Removing universal leaves empty. -/
 theorem sdiff_univ {X : Type u} (S : Set X) :
