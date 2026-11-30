@@ -21,17 +21,20 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Common/Common.lean`](Aim/Common/Common.lean) — Project-wide foundations, universe conventions, and the `lemma`, `proposition`, `corollary` and `exercise` keywords.
    - [`Aim/Common/Tactics.lean`](Aim/Common/Tactics.lean) — Local `nth_rewrite` and `nth_rw` macros, adapted from Mathlib with attribution and the [Apache-2.0 license](Aim/Common/LICENSE). Imported by `Common`; requires only Lean, not Mathlib.
    - [`Aim/Common/conventions.json`](Aim/Common/conventions.json) and [`Aim/Common/Notation.tex`](Aim/Common/Notation.tex) — Notation, naming and conventions; see [Notation and conventions](#notation-and-conventions).
-2. **Identity and Equality** (class `Aim.Identity`)
+2. **Identity and Equality** (class `Aim.Identity`; the mathematics-facing development, with Lean's `=` as the identity everything uses)
    - [`Aim/IdentityAndEquality/Interface/Identity.lean`](Aim/IdentityAndEquality/Interface/Identity.lean) — Identity characterized by Leibniz's law.
    - [`Aim/IdentityAndEquality/Interface/NumericalQuantifiers.lean`](Aim/IdentityAndEquality/Interface/NumericalQuantifiers.lean) — Tarski's finite numerical quantifiers.
    - [`Aim/IdentityAndEquality/Theorems/Identity.lean`](Aim/IdentityAndEquality/Theorems/Identity.lean) — Reflexivity, symmetry, transitivity and the other laws derived from Leibniz's law.
    - [`Aim/IdentityAndEquality/Theorems/NumericalQuantifiers.lean`](Aim/IdentityAndEquality/Theorems/NumericalQuantifiers.lean) — Relations among the numerical quantifiers.
-   - [`Aim/IdentityAndEquality/Constructions/`](Aim/IdentityAndEquality/Constructions/) — Three constructions, each with its `Satisfies` certificate: [`LeanEquality`](Aim/IdentityAndEquality/Constructions/LeanEquality/LeanEquality.lean), [`InductiveEquality`](Aim/IdentityAndEquality/Constructions/InductiveEquality/InductiveEquality.lean), [`LeibnizEquality`](Aim/IdentityAndEquality/Constructions/LeibnizEquality/LeibnizEquality.lean).
+   - [`Aim/IdentityAndEquality/Constructions/`](Aim/IdentityAndEquality/Constructions/) — Three constructions, each with its `Satisfies` certificate: [`LeanEquality`](Aim/IdentityAndEquality/Constructions/LeanEquality/LeanEquality.lean) (Lean's `=` itself), [`InductiveEquality`](Aim/IdentityAndEquality/Constructions/InductiveEquality/InductiveEquality.lean) (`InductiveEq`), [`LeibnizEquality`](Aim/IdentityAndEquality/Constructions/LeibnizEquality/LeibnizEquality.lean) (`LeibnizEq`).
    - [`Aim/IdentityAndEquality/IdentityAndEqualityAggregator.lean`](Aim/IdentityAndEquality/IdentityAndEqualityAggregator.lean) — Aggregator.
    - Design: [`architecture/identity-and-equality.md`](architecture/identity-and-equality.md).
-3. **Metalanguage** (`namespace Aim.Meta`)
-   - [`Aim/MetaLanguage/MetaLanguageAggregator.lean`](Aim/MetaLanguage/MetaLanguageAggregator.lean) — The mathematics reasoned with, as opposed to the mathematics constructed; aggregator.
-   - [`Aim/MetaLanguage/Eq.lean`](Aim/MetaLanguage/Eq.lean) — Compatibility names for the identity constructions, to be removed.
+3. **Metalanguage** (types `Aim.MetaSet`, `Aim.MetaTuple`, `Aim.MetaList`, `Aim.MetaMultiset`, `Aim.MetaTree`)
+   - [`Aim/MetaLanguage/MetaLanguageAggregator.lean`](Aim/MetaLanguage/MetaLanguageAggregator.lean) — The metalanguage of mathematics: the data structures used to build logic, imported only by the logic layers. Aggregator; its docstring lists the contents and the import rule.
+   - [`Aim/MetaLanguage/Set.lean`](Aim/MetaLanguage/Set.lean) — `MetaSet`, the set logic uses. Today the typed set `Aim.Set` under a second name, with the trigger for giving it a type of its own.
+   - [`Aim/MetaLanguage/Collections/`](Aim/MetaLanguage/Collections/) — [`Tuple`](Aim/MetaLanguage/Collections/Tuple.lean) (`Fin k → X`), [`List`](Aim/MetaLanguage/Collections/List.lean) (Lean's `List`), [`Multiset`](Aim/MetaLanguage/Collections/Multiset.lean) (lists up to permutation), [`Tree`](Aim/MetaLanguage/Collections/Tree.lean).
+   - [`Aim/MetaLanguage/Algorithms/Text.lean`](Aim/MetaLanguage/Algorithms/Text.lean) — Text algorithms on strings of symbols: append, cut, replace, substitute. No declarations yet.
+   - Identity in the metalanguage is Lean's `=`, used directly. Identity and Equality above is the mathematics-facing development and is not imported here.
 4. **Logic** (`namespace Aim.Logic`)
    - [`Aim/Logic/Syntax.lean`](Aim/Logic/Syntax.lean) — Propositional variables (`A, B, C`), formula syntax trees, string parsing (`"A AND B"`).
    - [`Aim/Logic/Valuation.lean`](Aim/Logic/Valuation.lean) — Truth values, truth-functional valuations (`eval`), truth tables, and tautologies ($\models \varphi$).
@@ -45,6 +48,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
 5. **Set Theory** (types `Aim.Set`, `Aim.Class`, `Aim.Collection`, `Aim.Family`)
    - [`Aim/SetTheory/Interface/SetInterface.lean`](Aim/SetTheory/Interface/SetInterface.lean) — The contract every construction of sets certifies: membership, extensionality, comprehension.
    - [`Aim/SetTheory/Constructions/TypedSet/TypedSet.lean`](Aim/SetTheory/Constructions/TypedSet/TypedSet.lean) — The typed construction behind `Aim.Set`: a set is a predicate. Supplies membership, `Set.ext`, set-builder and `mem_setOf_iff`. Its certificate is in [`Satisfies/SetInterface.lean`](Aim/SetTheory/Constructions/TypedSet/Satisfies/SetInterface.lean).
+   - [`Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean`](Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean) — Scaffold for the ZFC construction; no declarations yet. Its certificate scaffold is in [`Satisfies/SetInterface.lean`](Aim/SetTheory/Constructions/ZFCSet/Satisfies/SetInterface.lean).
    - [`Aim/SetTheory/Interface/Set.lean`](Aim/SetTheory/Interface/Set.lean) — The file other subjects import. $\subseteq, \cup, \cap, \setminus$, complement, indexed unions and intersections, each defined by set-builder, with their notation.
    - [`Aim/SetTheory/Interface/Predicates.lean`](Aim/SetTheory/Interface/Predicates.lean) — Nonemptiness, disjointness, overlap, and partial overlap without order assumptions. Learner lemmas are in [`Theorems/Predicates.lean`](Aim/SetTheory/Theorems/Predicates.lean).
    - [`Aim/SetTheory/Interface/Class.lean`](Aim/SetTheory/Interface/Class.lean) — Classes: the things satisfying a predicate. A class is a set in the typed construction; represented and proper classes over a foundational universe.

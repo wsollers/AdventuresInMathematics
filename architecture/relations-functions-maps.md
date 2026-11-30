@@ -190,8 +190,10 @@ partial functions from `X` to `Y`. No fourth type is introduced for this.
 
 ### Relations on one set
 
-The laws of a relation `R : Relation X X` belong to this package;
-`architecture/identity-and-equality.md` defers them to it. Write `a ~ b` for
+The laws of a relation `R : Relation X X` belong to this package.
+`architecture/identity-and-equality.md` leaves them here and records one open
+question: whether equivalence and congruence are also stated there for a bare
+relation `X → X → Prop`. Write `a ~ b` for
 `(a, b) ∈ R`.
 
 | Name | Statement |

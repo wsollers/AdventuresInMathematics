@@ -10,7 +10,11 @@ The definitions under [Core definitions](#core-definitions) were typechecked
 against `Aim.Set` in a scratch file on 29 November 2026, together
 with the language of arithmetic, the sentence `∀ x, ¬ (S x = 0)`, and a proof
 that the host `Nat` structure satisfies it. No Lean file was added to the
-project.
+project. On 30 November 2026 the definitions were rewritten with the
+metalanguage names `MetaSet` and `MetaTuple`, and the first-order part was
+typechecked again in that form. `Semantics.Equivalent` was added the same day
+and typechecked with the interface theorems listed for it under
+[Proof obligations](#proof-obligations).
 
 ## Requirements
 
@@ -28,9 +32,10 @@ project.
    semantics. They do not redefine them.
 6. The logic layer sits beneath the mathematics it will later describe. It
    depends only on the metalanguage
-   (`Aim/MetaLanguage/MetaLanguageAggregator.lean`) and on the set files
-   listed under [What logic may import](#what-logic-may-import). It imports
-   nothing from `Algebra`, `NumberSystems`, `Topology` or `Analysis`.
+   (`Aim/MetaLanguage/MetaLanguageAggregator.lean`), which supplies its sets,
+   tuples, lists, multisets and trees; see
+   [What logic may import](#what-logic-may-import). It imports nothing from
+   `Algebra`, `NumberSystems`, `Topology` or `Analysis`.
 7. Real theories can be written down. Peano arithmetic, ZFC and NBG are the
    acceptance tests; see [Test theories](#test-theories).
 
@@ -76,7 +81,7 @@ same core and is not part of this item.
 | Term, formula | the syntax of `L` | `Term L`, `Formula L` |
 | Sentence | a formula with no free variable | a predicate on `Formula L` |
 | `L`-structure | a carrier `M` with an interpretation of every symbol | `Structure L M` |
-| Theory | a set of sentences of `L` | `Set (Formula L)` |
+| Theory | a set of sentences of `L` | `MetaSet (Formula L)` |
 | Model of `T` | an `L`-structure in which every sentence of `T` is true | `S ⊨ T` |
 | Consequence | true in every model of `T` in the class `K` | `Semantics.Consequence` |
 | Derivation | a finite proof object in one calculus | a `Type`; derivability is `Nonempty` of it |
@@ -94,18 +99,23 @@ structure Semantics (F : Type u) (M : Type v) where
   sat : M → F → Prop
 
 def Semantics.Consequence {F : Type u} {M : Type v} (S : Semantics F M)
-    (K : Set M) (T : Set F) (φ : F) : Prop :=
+    (K : MetaSet M) (T : MetaSet F) (φ : F) : Prop :=
   ∀ m, m ∈ K → (∀ ψ, ψ ∈ T → S.sat m ψ) → S.sat m φ
 
+/-- Equality of value: the same truth value in every model in `K`. -/
+def Semantics.Equivalent {F : Type u} {M : Type v} (S : Semantics F M)
+    (K : MetaSet M) (φ ψ : F) : Prop :=
+  ∀ m, m ∈ K → (S.sat m φ ↔ S.sat m ψ)
+
 structure Calculus (F : Type u) where
-  Derives : Set F → F → Prop
+  Derives : MetaSet F → F → Prop
 
 def Sound {F : Type u} {M : Type v} (C : Calculus F) (S : Semantics F M)
-    (K : Set M) : Prop :=
+    (K : MetaSet M) : Prop :=
   ∀ T φ, C.Derives T φ → S.Consequence K T φ
 
 def Complete {F : Type u} {M : Type v} (C : Calculus F) (S : Semantics F M)
-    (K : Set M) : Prop :=
+    (K : MetaSet M) : Prop :=
   ∀ T φ, S.Consequence K T φ → C.Derives T φ
 
 /-! Level 2: the sentential core -/
@@ -127,17 +137,17 @@ structure Language where
 
 inductive Term (L : Language.{u}) : Type u where
   | var : Nat → Term L
-  | app {k : Nat} : L.Func k → (Fin k → Term L) → Term L
+  | app {k : Nat} : L.Func k → MetaTuple (Term L) k → Term L
 
 inductive Formula (L : Language.{u}) : Type u where
-  | rel {k : Nat} : L.Rel k → (Fin k → Term L) → Formula L
+  | rel {k : Nat} : L.Rel k → MetaTuple (Term L) k → Formula L
   | falsum : Formula L
   | imp : Formula L → Formula L → Formula L
   | all : Formula L → Formula L
 
 structure Structure (L : Language.{u}) (M : Type v) where
-  func {k : Nat} : L.Func k → (Fin k → M) → M
-  rel {k : Nat} : L.Rel k → (Fin k → M) → Prop
+  func {k : Nat} : L.Func k → MetaTuple M k → M
+  rel {k : Nat} : L.Rel k → MetaTuple M k → Prop
 
 def Formula.Sat {L : Language.{u}} {M : Type v} (S : Structure L M) :
     (Nat → M) → Formula L → Prop
@@ -159,7 +169,7 @@ def Structure.Normal {L : Language.{u}} {M : Type v} (S : Structure L M)
 
 /-- Second order: a Henkin structure names the relations quantifiers range over. -/
 structure HenkinStructure (L : Language.{u}) (M : Type v) extends Structure L M where
-  admissible : (k : Nat) → Set ((Fin k → M) → Prop)
+  admissible : (k : Nat) → MetaSet (MetaTuple M k → Prop)
 ```
 
 `SecondOrderFormula L` adds two constructors to the first-order shape: a relation
@@ -181,11 +191,58 @@ one accessibility relation per `b : B`.
   `Nat → M`.** `∀` pushes a value onto the assignment. Capture is impossible
   by construction. The cost is that Enderton's "`t` is substitutable for `x`
   in `φ`" has no direct counterpart; that notion is studied on paper.
-- **Arguments are `Fin k → Term L`, not a list.** `Term` is then an ordinary
-  inductive type and structural recursion works without extra machinery.
+- **Arguments are `MetaTuple (Term L) k`, which is `Fin k → Term L`, not a
+  list.** `Term` is then an ordinary inductive type and structural recursion
+  works without extra machinery.
 - **Second-order logic has relation variables only.** Function variables are
   replaced by their graphs. This is what lets `Term` be shared unchanged.
 - **Domains are nonempty** because an assignment exists.
+
+## Identity of syntax and equality of value
+
+Two formulas can be the same in three ways. The three are different
+relations and never share a symbol. Recorded with the user on 30 November
+2026.
+
+| Relation | Between | Meaning | Lean |
+| --- | --- | --- | --- |
+| Syntactic identity | two formulas | they are the same formula | `φ = ψ` on the formula type |
+| Same value in a model | two formulas and a model `m` | both true in `m` or both false in `m` | `S.sat m φ ↔ S.sat m ψ` |
+| Logical equivalence | two formulas and a class of models `K` | the same value in every model in `K` | `S.Equivalent K φ ψ` |
+
+**Syntactic identity** is Lean's `=` on the formula type. It is not a new
+relation. A formula is a tree, and two trees are equal exactly when they were
+built the same way. It is decidable when the symbols have decidable equality.
+Two settled decisions make it coarser than Enderton's identity of strings:
+
+- With de Bruijn indices, `∀x P(x)` and `∀y P(y)` are the same tree. Identity
+  of trees is identity up to renaming of bound variables.
+- With defined connectives (decision 1), `¬φ` and `φ → ⊥` are the same tree.
+
+Identity of strings is `=` on `MetaList` of symbols. Unique readability
+(proof obligation 3) connects the two levels for propositional logic.
+
+**Equality of value** has two strengths. In one model it is the `↔` in the
+table and has no name. Over a class of models it is `Semantics.Equivalent`,
+defined once for every logic. It is never written with `=`: `p → p` and
+`q → q` are equivalent and are not the same formula.
+
+**How they differ** is Leibniz's law. Syntactic identity respects every
+property of formulas, including length. Equivalence respects only the
+properties the semantics can see: it is a congruence, not an identity. The
+replacement theorem says so for `→`.
+
+Three neighbouring notions are also separate:
+
+- **Provable equivalence**, `⊢ φ ↔ ψ` in a calculus. Soundness and
+  completeness say it agrees with logical equivalence.
+- **The object-language `=`**, a relation symbol between terms (decision 3).
+- **Two terms with the same value**: `t₁.eval S a = t₂.eval S a`. This is
+  what the symbol `=` means in a normal structure.
+
+`Aim/IdentityAndEquality` is the mathematics-facing development of identity,
+and later of equivalence and congruence. The logic layer does not import it:
+the identity of the metalanguage is Lean's `=`.
 
 ## Who owns what
 
@@ -212,11 +269,20 @@ circle cannot form unnoticed. The risk that remains is drift, where a set file
 later comes to depend on the project's numbers and logic inherits that
 dependency. The rule below prevents it.
 
-- **Sets.** The files now under `Aim/SetTheory` (the contract, the typed
-  construction, the interface, and the membership, subset, algebra,
-  complement, indexed and set-predicate theorems).
+- **The metalanguage.** Logic takes its data structures from
+  `Aim/MetaLanguage`: `MetaSet`, `MetaTuple`, `MetaList`, `MetaMultiset` and
+  `MetaTree`. Logic statements use these names. Identity is Lean's `=`; see
+  [Identity of syntax and equality of value](#identity-of-syntax-and-equality-of-value).
+- **Sets.** `MetaSet X` is today the typed set `Aim.Set X` under a second
+  name, defined in `Aim/MetaLanguage/Set.lean`. Through it logic may use the
+  files now under `Aim/SetTheory` (the contract, the typed construction, the
+  interface, and the membership, subset, algebra, complement, difference,
+  indexed and set-predicate theorems).
   On 29 November 2026 that folder imported only itself. `Aim.Set` is a
-  predicate on Lean's kernel and needs no other mathematics.
+  predicate on Lean's kernel and needs no other mathematics. If a set file
+  that logic uses comes to need anything on the "not allowed" list,
+  `MetaSet` becomes a predicate type of the metalanguage's own and logic
+  stops importing `Aim/SetTheory`.
 - **Not allowed.** General relations and functions (`Aim/Relations`,
   `Aim/Functions`, SET-001), cardinality, ordinals, and every number system.
   Stage 6 adds the relations interface to the list when it starts, for
@@ -235,8 +301,12 @@ dependency. The rule below prevents it.
 
 1. **Interface.** Consequence is monotone in the theory and antitone in the
    class of models. Soundness plus completeness plus finiteness of derivations
-   gives compactness, stated once.
-2. **Sentential core.** For any calculus containing the propositional axioms
+   gives compactness, stated once. Equivalence is reflexive, symmetric and
+   transitive; the same formula is equivalent to itself; and two formulas are
+   equivalent exactly when each is a consequence of the other.
+2. **Sentential core.** Replacement: for a semantics that gives `→` its
+   truth condition, equivalence is a congruence for `→`. For any calculus
+   containing the propositional axioms
    and modus ponens: the deduction theorem and the derived rules. Soundness
    and completeness for `SententialFormula`. A decision procedure for tautologies
    that returns a proof or a countervaluation.
@@ -301,8 +371,8 @@ A general query answers **proved** (with a certificate and its assumptions),
 
 Each stage proves what it states before the next stage is scaffolded.
 
-0. **Interface.** `Semantics`, `Calculus`, consequence, `Sound`, `Complete`,
-   `Sentential`.
+0. **Interface.** `Semantics`, `Calculus`, consequence, equivalence, `Sound`,
+   `Complete`, `Sentential`.
 1. **Propositional.** Syntax, strings and unique readability, valuations,
    the defined connectives with their truth conditions and rules, the Hilbert
    calculus over the sentential core, soundness, completeness, the decision
@@ -355,13 +425,20 @@ was chosen and, where something was put off, the trigger for revisiting it.
    completeness (Enderton §1.5) is formalized. Revisit the primitives
    themselves if intuitionistic logic is added, which needs `∧`, `∨` and `∃`
    primitive.
-2. **Sets of formulas.** *Settled 29 November 2026.* Theories and sets of
-   formulas are `Aim.Set`, under the import rule in
-   [What logic may import](#what-logic-may-import). `MetaSet` was meant as a
-   pared-down naive set kept apart from the mathematics being built; `Aim.Set`
-   is already that, since it is a predicate and its folder imports nothing
-   else. `MetaSet` now has no planned consumer. Whether to remove it is not
-   decided here.
+2. **Sets of formulas.** *Settled 29 November 2026; revised 30 November
+   2026.* Theories and sets of formulas are `MetaSet`, the metalanguage's
+   set. `MetaSet X` is today an abbreviation for the typed set `Aim.Set X`,
+   under the import rule in
+   [What logic may import](#what-logic-may-import). The typed set is safe to
+   borrow because it is a predicate and its folder imports nothing else.
+   The first version of this decision had logic write `Aim.Set` directly and
+   left `MetaSet` without a consumer. The revision keeps the name, so that
+   the day borrowing becomes circular only `Aim/MetaLanguage/Set.lean`
+   changes. The earlier `MetaSet`, a separate structure with its own
+   certificate, is removed.
+   Deferred: `MetaSet` as its own predicate type. Revisit when a set file
+   that logic uses needs the logic layers, a number system, relations,
+   functions, cardinality or ordinals.
 3. **Equality.** *Settled 29 November 2026.* Equality is a binary relation
    symbol of the language, read in normal structures. First-order logic
    without equality is the same formula type in a language without the

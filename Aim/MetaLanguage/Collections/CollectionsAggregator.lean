@@ -1,8 +1,10 @@
+import Aim.MetaLanguage.Collections.Tuple
 import Aim.MetaLanguage.Collections.List
-import Aim.MetaLanguage.Collections.Tree
 import Aim.MetaLanguage.Collections.Multiset
+import Aim.MetaLanguage.Collections.Tree
 
-/-! # Metalanguage Collections
+/-! # Metalanguage collections
 
-Exports the sparse host tools for ordered sequences, trees, and multisets.
+Exports the data structures of the metalanguage: tuples, lists, multisets and
+trees. Each is a Lean host type or a thin layer over one.
 -/

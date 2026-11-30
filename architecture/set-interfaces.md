@@ -55,6 +55,9 @@ Aim/SetTheory/
   Constructions/TypedSet/
     TypedSet.lean                 the type, ∈, Set.ext, set-builder, mem_setOf_iff
     Satisfies/SetInterface.lean   the certificate
+  Constructions/ZFCSet/
+    ZFCSet.lean                   scaffold, no declarations yet
+    Satisfies/SetInterface.lean   scaffold for its certificate
   Interface/Set.lean              ⊆ ∅ univ ∪ ∩ \ ∆ ᶜ, ⋃ and ⋂ over an index
                                   type, over a set of indices, and over a
                                   collection (⋃₀ ⋂₀), defined by set-builder
@@ -64,8 +67,8 @@ Aim/SetTheory/
   Interface/Family.lean           indexed families
   Interface/Powerset.lean         the power set 𝒫
   Theorems/                       Membership, Predicates, Subset, Algebra,
-                                  Complement, SymmetricDifference, Indexed,
-                                  IndexSets, Powerset
+                                  Complement, Difference, SymmetricDifference,
+                                  Indexed, IndexSets, Powerset
 ```
 
 ### Rules
@@ -123,6 +126,10 @@ separate package `validation/mathlib`. Today that file proves the two round
 trips only; the full comparison is SET-003.
 
 ### ZFC and NBG (later)
+
+The folder `Constructions/ZFCSet/` exists as a scaffold: `ZFCSet.lean` and
+`Satisfies/SetInterface.lean` are imported by the aggregator and hold no
+declarations. NBG has no folder yet.
 
 Each is a separate axiomatic development: primitives, axioms, theorems. Its
 assumptions are set up in sections, so they stay local to its own files. It

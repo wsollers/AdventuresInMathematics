@@ -33,7 +33,9 @@ SET_TYPES = r"(?:Aim\.|_root_\.)?(?:Set|Class|Collection|Family)\b"
 def lean_files(*roots):
     listed = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "--", *roots],
                             cwd=REPO, capture_output=True, text=True, check=True).stdout.split("\n")
-    return sorted(p for p in listed if p.endswith(".lean") and "/.lake/" not in p)
+    # `git ls-files -c` still lists a tracked file that was deleted but not yet staged.
+    return sorted(p for p in listed
+                  if p.endswith(".lean") and "/.lake/" not in p and (REPO / p).is_file())
 
 
 def strip_comments(text):

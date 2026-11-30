@@ -5,12 +5,12 @@ import Aim.IdentityAndEquality.Constructions.LeibnizEquality.LeibnizEquality
 # Leibniz Equality Satisfies Identity
 -/
 
-namespace Aim.IdentityAndEquality.Constructions.LeibnizEquality
+namespace Aim
 
 universe u
 
 /-- Leibniz equality satisfies the project identity interface. -/
-instance {X : Sort u} : Aim.Identity (@LeibEq X) where
+instance {X : Type u} : Identity (@LeibnizEq X) where
   leibniz := by
    unfold LeibnizLaw
    intro x y
@@ -42,4 +42,4 @@ instance {X : Sort u} : Aim.Identity (@LeibEq X) where
     have py := hpy px
     exact py
 
-end Aim.IdentityAndEquality.Constructions.LeibnizEquality
+end Aim

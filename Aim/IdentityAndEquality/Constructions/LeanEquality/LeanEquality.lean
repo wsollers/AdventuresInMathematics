@@ -1,13 +1,11 @@
 /-!
-# Lean Equality
+# Lean equality
+
+The construction is Lean's own `=`, the identity the rest of the project
+uses. There is nothing to define, so this file has no declarations. The
+certificate that `=` satisfies `Identity` is in `Satisfies/Identity.lean`.
 -/
 
-namespace Aim.IdentityAndEquality.Constructions.LeanEquality
+namespace Aim
 
-universe u
-
-/-- Lean's kernel identity, exposed as a named construction. -/
-def LeanEq {X : Sort u} (x y : X) : Prop :=
-  x = y
-
-end Aim.IdentityAndEquality.Constructions.LeanEquality
+end Aim

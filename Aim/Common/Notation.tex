@@ -233,8 +233,6 @@ Lean: usually supplied by a \texttt{variable} line. Here: every theorem states i
 \item Exception: \texttt{Aim/Common/Common.lean}, syntax macros, declared at the root.
 \item Exception: \texttt{Aim/Common/Tactics.lean}, tactic macros.
 \item Exception: \texttt{Aim/Logic/Syntax.lean}, to be rewritten under Logic/Propositional; see Aim/Logic/logic-todo.md.
-\item Exception: \texttt{Aim/MetaLanguage/Eq.lean}, compatibility names, to be removed.
-\item Exception: \texttt{Aim/IdentityAndEquality/Constructions/}, not yet flattened.
 \end{itemize}
 \item A file under Aim/ imports the interface files it needs, never the root module \texttt{Aim}, which also brings in every construction. \emph{(checked automatically)}
 \item Nothing under Aim/ or tests/ imports Mathlib. Mathlib appears only in validation/mathlib. \emph{(checked automatically)}

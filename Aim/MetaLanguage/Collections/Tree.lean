@@ -1,11 +1,12 @@
 import Aim.MetaLanguage.Collections.List
 
 /-!
-# Metalanguage Trees
+# Metalanguage trees
 
 Finite rooted trees with a label at every node and an ordered list of children.
-A leaf is a node with no children. This is a host inductive datatype, not a
-theorem about free generation or a language-specific grammar.
+A leaf is a node with no children. Parse trees and derivation trees have this
+shape. This is a host inductive datatype, not a theorem about free generation
+or a language-specific grammar.
 -/
 
 namespace Aim

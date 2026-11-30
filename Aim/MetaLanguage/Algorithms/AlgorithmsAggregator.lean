@@ -1,6 +1,6 @@
 import Aim.MetaLanguage.Algorithms.Text
 
-/-! # Metalanguage Algorithms
+/-! # Metalanguage algorithms
 
-Exports the textual-algorithm scaffold for the logic layers.
+Exports the text algorithms: operations on strings of symbols.
 -/

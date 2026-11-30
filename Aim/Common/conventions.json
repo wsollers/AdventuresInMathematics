@@ -446,14 +446,6 @@
         {
           "path": "Aim/Logic/Syntax.lean",
           "reason": "to be rewritten under Logic/Propositional; see Aim/Logic/logic-todo.md"
-        },
-        {
-          "path": "Aim/MetaLanguage/Eq.lean",
-          "reason": "compatibility names, to be removed"
-        },
-        {
-          "path": "Aim/IdentityAndEquality/Constructions/",
-          "reason": "not yet flattened"
         }
       ]
     },

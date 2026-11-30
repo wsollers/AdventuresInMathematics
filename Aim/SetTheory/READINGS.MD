@@ -22,8 +22,9 @@ typed construction, is in
 1. Finish the remaining overlap and disjointness lemmas in `Theorems/Predicates.lean`.
 2. `Theorems/Subset.lean`: inclusion and extensional equality.
 3. `Theorems/Algebra.lean`: binary operations, identities, absorption, distribution.
-4. `Theorems/Complement.lean`: complements, differences, and set duality through
-   double complement, De Morgan laws, and reversal of inclusion.
+4. `Theorems/Complement.lean`: complements and set duality through double
+   complement, De Morgan laws, and reversal of inclusion. Then
+   `Theorems/Difference.lean`: the set difference `S \ T`, which builds on it.
 5. `Theorems/Indexed.lean`: arbitrary unions and intersections, their inclusion
    rules, empty index cases, distribution, and indexed De Morgan laws. Its
    membership lemma `mem_sInter_iff` is in `Theorems/Membership.lean`. The

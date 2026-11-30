@@ -16,7 +16,7 @@ namespace Aim.Identity
 universe u v
 
 /-- Two objects are identical exactly when they have every property in common. -/
-theorem iff_forall_iff {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem iff_forall_iff {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   (x y : X) : I x y ↔ ∀ P : X → Prop, (P x ↔ P y) := by
   constructor
   . --
@@ -44,7 +44,7 @@ theorem iff_forall_iff {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
       exact (h g).mp gx
 
 /-- Identical objects may replace one another in any property. -/
-theorem replace {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem replace {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y : X} (hxy : I x y) (P : X → Prop) : P x ↔ P y := by
   have hl := hI.leibniz x y
   obtain ⟨hp1, hp2⟩ := hl.mp hxy
@@ -57,17 +57,17 @@ theorem replace {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
     exact hpy
 
 /-- Transport a proof of a property from the first object to the second. -/
-theorem subst {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem subst {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y : X} (hxy : I x y) {P : X → Prop} (hx : P x) : P y := by
   exact (replace hxy P).mp hx
 
 /-- Transport a proof of a property from the second object to the first. -/
-theorem subst_rev {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem subst_rev {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y : X} (hxy : I x y) {P : X → Prop} (hy : P y) : P x := by
   exact (replace hxy P).mpr hy
 
 /-- Every object is identical to itself. -/
-theorem refl {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem refl {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   (x : X) : I x x := by
   have hixx := (hI.leibniz x x)
   have ⟨hii, hr⟩ := hixx
@@ -81,7 +81,7 @@ theorem refl {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
     exact gx
 
 /-- Identity is symmetric. -/
-theorem symm {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem symm {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y : X} (hxy : I x y) : I y x := by
   have hixy := (hI.leibniz x y)
   obtain ⟨hi, hp⟩ := hixy
@@ -92,7 +92,7 @@ theorem symm {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
   exact hiyx hyy
 
 /-- Identity is transitive. -/
-theorem trans {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem trans {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y z : X} (hxy : I x y) (hyz : I y z) : I x z := by
   have hyx := symm hxy
   --let ha := (fun a => I a z)
@@ -101,7 +101,7 @@ theorem trans {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
   exact hh
 
 /-- Objects identical to the same object are identical to each other. -/
-theorem euclid {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem euclid {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y z : X} (hxz : I x z) (hyz : I y z) : I x y := by
   have hzx := symm hxz
   have hzy := symm hyz
@@ -110,7 +110,7 @@ theorem euclid {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
   exact hh
 
 /-- Difference is symmetric. -/
-theorem different_symm {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem different_symm {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y : X} (hxy : Different I x y) : Different I y x := by
   unfold Different
   unfold Different at hxy
@@ -119,36 +119,36 @@ theorem different_symm {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
   exact hxy hixy
 
 /-- No object is different from itself. -/
-theorem not_different_self {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem not_different_self {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   (x : X) : ¬ Different I x x := by
   intro h
   exact h (refl (I := I) x)
 
 /-- Difference can be read in either direction. -/
-theorem different_comm {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem different_comm {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   (x y : X) : Different I x y ↔ Different I y x := by
   constructor
   · exact different_symm
   · exact different_symm
 
 /-- Project identity yields Lean's kernel equality. -/
-theorem eq_of_identity {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem eq_of_identity {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y : X} (hxy : I x y) : x = y := by
   exact subst hxy (P := fun a => x = a) (Eq.refl x)
 
 /-- Lean's kernel equality yields any identity satisfying Leibniz's law. -/
-theorem identity_of_eq {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem identity_of_eq {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y : X} (hxy : x = y) : I x y := by
   cases hxy
   exact refl (I := I) x
 
 /-- One-way preservation of every property is sufficient for identity. -/
-theorem of_forall_imp {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem of_forall_imp {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y : X} (h : ∀ P : X → Prop, P x → P y) : I x y := by
   exact h (fun a => I x a) (refl (I := I) x)
 
 /-- Project difference agrees with Lean's inequality, constructively. -/
-theorem different_iff_ne {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem different_iff_ne {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   (x y : X) : Different I x y ↔ x ≠ y := by
   constructor
   · intro hd he
@@ -157,7 +157,7 @@ theorem different_iff_ne {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity 
     exact hn (eq_of_identity hi)
 
 /-- Any relation satisfying Leibniz's law agrees with Lean's identity. -/
-theorem iff_eq {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
+theorem iff_eq {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   (x y : X) : I x y ↔ x = y := by
   constructor
   . --
@@ -172,8 +172,8 @@ theorem iff_eq {X : Sort u} {I : X → X → Prop} [hI : Aim.Identity I]
     exact hi
 
 /-- Functions preserve identity between types carrying identity relations. -/
-theorem congrArg {X : Sort u} {I : X → X → Prop} [hIx : Aim.Identity I]
-  {Y : Sort v} {J : Y → Y → Prop} [hIy : Aim.Identity J]
+theorem congrArg {X : Type u} {I : X → X → Prop} [hIx : Aim.Identity I]
+  {Y : Type v} {J : Y → Y → Prop} [hIy : Aim.Identity J]
   (f : X → Y) {x y : X} (hxy : I x y) : J (f x) (f y) := by
   have hXleibxy := (hIx.leibniz x y)
   have hYleibxy := (hIy.leibniz (f x) (f y))

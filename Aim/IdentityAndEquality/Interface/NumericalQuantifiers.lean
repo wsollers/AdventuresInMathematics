@@ -11,22 +11,20 @@ namespace Aim
 
 universe u
 
-variable {X : Sort u}
-
 /-- At least one object satisfies `P`. -/
-def AtLeastOne (P : X → Prop) : Prop :=
+def AtLeastOne {X : Type u} (P : X → Prop) : Prop :=
   ∃ x, P x
 
 /-- At most one object satisfies `P`, measured using identity `I`. -/
-def AtMostOne (I : X → X → Prop) (P : X → Prop) : Prop :=
+def AtMostOne {X : Type u} (I : X → X → Prop) (P : X → Prop) : Prop :=
   ∀ x y, P x → P y → I x y
 
 /-- Exactly one object satisfies `P`. -/
-def ExactlyOne (I : X → X → Prop) (P : X → Prop) : Prop :=
+def ExactlyOne {X : Type u} (I : X → X → Prop) (P : X → Prop) : Prop :=
   AtLeastOne P ∧ AtMostOne I P
 
 /-- At least two different objects satisfy `P`. -/
-def AtLeastTwo (I : X → X → Prop) (P : X → Prop) : Prop :=
+def AtLeastTwo {X : Type u} (I : X → X → Prop) (P : X → Prop) : Prop :=
   ∃ x y, P x ∧ P y ∧ Different I x y
 
 end Aim

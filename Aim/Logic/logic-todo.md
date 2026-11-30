@@ -17,13 +17,16 @@ The architecture is in
 what the logics share, how each one extends the last, and the stage order.
 Where this checklist differs from it, the architecture governs. In particular
 it settles the open decision below in favour of Lean's `Nat` with arguments as
-`Fin k → Term L`, and it lists exactly which set files logic may import.
+`MetaTuple (Term L) k` (that is, `Fin k → Term L`), and it lists exactly which
+set files logic may reach through `MetaSet`.
 
 ## What logic may depend on
 
 - Lean's kernel logic and inductive types (the metalanguage; see
   `Aim/MetaLanguage/MetaLanguageAggregator.lean`).
-- `Aim.Set` for sets of formulas and sets of worlds.
+- The metalanguage's data structures: `MetaSet` for sets of formulas and sets
+  of worlds (today the typed set `Aim.Set`), `MetaTuple`, `MetaList`,
+  `MetaMultiset` and `MetaTree`.
 - Nothing from `Algebra`, `NumberSystems`, `Topology` or `Analysis`.
 
 Open decision: formula syntax needs arities, variable indices and finite
@@ -60,8 +63,11 @@ Source: Enderton ch. 2.
 - [ ] `Proof.lean`: one calculus first (Enderton's Hilbert system). The other
       calculi in `ProofTheory/` stay there as alternatives.
 - [ ] Object-language equality: the `=` symbol and its axioms live here.
-      `Equality.lean` is superseded: identity in the metalanguage is
-      `Aim.IdentityAndEquality`.
+      `Equality.lean` is superseded: syntactic identity is Lean's `=` on the
+      formula type, and equality of value is `Semantics.Equivalent`. See
+      "Identity of syntax and equality of value" in the architecture.
+      `Aim/IdentityAndEquality` is the mathematics-facing development and is
+      not imported by logic.
 - [ ] `Choice.lean` is not first-order logic. Move it to the set layer or
       delete it until needed.
 
@@ -106,7 +112,7 @@ Source: to choose.
 - **Relations** (binary relation on a type, reflexive/symmetric/transitive):
   needed by `Modal` semantics. Not needed by Propositional or FirstOrder.
 - **Natural numbers with order**: needed by `Temporal` (LTL) only.
-- **Sets** (`Aim.Set`): needed everywhere for sets of formulas `Γ`.
+- **Sets** (`MetaSet`): needed everywhere for sets of formulas `Γ`.
 
 ## Cleanup when the moves are done
 

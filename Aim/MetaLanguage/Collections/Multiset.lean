@@ -2,7 +2,10 @@ import Aim.MetaLanguage.Collections.List
 import Init.Data.List.Perm
 
 /-!
-# Metalanguage Multisets
+# Metalanguage multisets
+
+Finite collections in which order does not matter and repetition does. A
+sequent calculus uses them for the formulas on each side of a sequent.
 
 Lean core has list permutation but no general multiset container. Quotienting
 host lists by permutation forgets order while retaining multiplicity. This

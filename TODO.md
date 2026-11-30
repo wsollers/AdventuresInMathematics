@@ -27,6 +27,8 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Design:** [logic foundations](architecture/logic-foundations.md). Its core
   definitions were typechecked in a scratch file; no Lean file was added. Its
   seven design decisions were settled with the user on 29 November 2026.
+  Decision 2 was revised on 30 November 2026: logic writes `MetaSet` and
+  `MetaTuple`, the metalanguage's names, and `MetaSet` is today the typed set.
 - **Roadmap constraint:** as in LOGIC-002. Stages 0–1 depend only on the
   metalanguage; model theory and proof theory follow stage 4.
 - **Context:** [metalanguage boundary](Aim/MetaLanguage/MetaLanguageAggregator.lean),
@@ -89,6 +91,12 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Revisit trigger:** the user starts the axiomatic set theory development.
   The first-order form depends on the ZFC syntax test of LOGIC-001.
 - **Design:** [set interfaces](architecture/set-interfaces.md#constructions).
+- **Scaffold (29 November 2026):** the folder and its two files exist and are
+  imported by the aggregator, with no declarations:
+  [ZFCSet.lean](Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean) and
+  [Satisfies/SetInterface.lean](Aim/SetTheory/Constructions/ZFCSet/Satisfies/SetInterface.lean).
+  This does not start the development; the status stays deferred. NBG has no
+  folder.
 
 ## SET-003 — Certificate that `Aim.Set` agrees with Mathlib's `Set`
 
