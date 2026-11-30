@@ -66,8 +66,16 @@ theorem powerset_subset_powerset_iff {X : Type u} {S T : Set X} :
     rw [mem_powerset_iff, subset_def] at hS_in_PT
     exact hS_in_PT
   . --
-
-    sorry
+    intro lhs sX
+    rw [mem_powerset_iff, subset_def]
+    rw [mem_powerset_iff, subset_def]
+    intro llhs
+    intro x
+    have gg := lhs x
+    have jj := llhs x
+    intro hx
+    have hxS := jj hx
+    exact gg hxS
 
 /-- The power set of an intersection is the intersection of the power sets. -/
 theorem powerset_inter {X : Type u} (S T : Set X) :
