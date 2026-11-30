@@ -1,0 +1,129 @@
+/-
+Copyright (c) 2026 William Sollers. All rights reserved.
+-/
+import Aim.Algebra.Structures.Field
+import Aim.Algebra.Theorems.Operation
+
+/-!
+# Lemmas about fields
+
+The lemmas that assume a whole field. Those that need only some of the laws
+are in `Theorems/Operation.lean`.
+-/
+
+namespace Aim
+
+universe u
+
+-- ## Subtraction and division in a field
+
+lemma sub_eq_add_neg {F : Type u} [Field F] (a b : F) :
+    a - b = a + -b := by
+  rfl
+
+lemma div_eq_mul_inv {F : Type u} [Field F] (a b : F) :
+    a / b = a * b⁻¹ := by
+  rfl
+
+-- ## Zero, negation and distributivity
+
+/-- Multiplication by zero gives zero. -/
+proposition mul_zero {F : Type u} [Field F] (a : F) : a * 0 = 0 := by
+  have hdist := IsMulAdd.mul_add a (0 : F) 0
+  have hdist := hdist.symm
+  rw [IsZeroAdd.zero_add] at hdist
+  have h2 := congrArg (fun x => -(a * 0) + x) hdist
+  rw [← IsAddAssoc.add_assoc] at h2
+  rw [neg_add (a * 0)] at h2
+  rw [IsZeroAdd.zero_add] at h2
+  exact h2
+
+/-- Zero multiplied by any element is zero. -/
+proposition zero_mul {F : Type u} [Field F] (a : F) : 0 * a = 0 := by
+  rw [IsMulComm.mul_comm]
+  exact mul_zero a
+
+/-- A negated left factor negates the product. -/
+lemma neg_mul {F : Type u} [Field F] (a b : F) : (-a) * b = -(a * b) := by
+  have h : b * 0 = 0 := mul_zero b
+  nth_rewrite 1 [← IsAddNeg.add_neg a] at h
+  rw [IsMulAdd.mul_add] at h
+  have h2 := congrArg (fun x => -(b * a) + x) h
+  rw [← IsAddAssoc.add_assoc] at h2
+  rw [add_zero] at h2
+  rw [neg_add (b * a)] at h2
+  rw [zero_add] at h2
+  rw [IsMulComm.mul_comm] at h2
+  nth_rewrite 2 [IsMulComm.mul_comm] at h2
+  exact h2
+
+/-- A negated right factor negates the product. -/
+lemma mul_neg {F : Type u} [Field F] (a b : F) : a * (-b) = -(a * b) := by
+  rw [IsMulComm.mul_comm]
+  nth_rewrite 2 [IsMulComm.mul_comm]
+  rw [neg_mul b a]
+
+/-- Multiplication distributes over subtraction on the right. -/
+lemma mul_sub {F : Type u} [Field F] (a b c : F) :
+    a * (b - c) = a * b - a * c := by
+  rw [sub_eq_add_neg b c]
+  rw [IsMulAdd.mul_add]
+  rw [mul_neg]
+  rw [sub_eq_add_neg (a * b) (a * c)]
+
+/-- Multiplication distributes over subtraction on the left. -/
+lemma sub_mul {F : Type u} [Field F] (a b c : F) :
+    (a - b) * c = a * c - b * c := by
+  rw [IsMulComm.mul_comm]
+  nth_rewrite 2 [IsMulComm.mul_comm]
+  nth_rewrite 3 [IsMulComm.mul_comm]
+  rw [mul_sub  c a b]
+
+/-- The inverse of a nonzero element is nonzero. -/
+lemma inv_ne_zero {F : Type u} [Field F] {a : F}
+    (ha : a ≠ 0) : a⁻¹ ≠ 0 := by
+  intro h
+  have h2 : a * a⁻¹ = a * 0 :=
+    congrArg (fun x => a * x) h
+  rw [mul_zero] at h2
+  rw [IsMulInvCancel.mul_inv_cancel a ha] at h2
+  have h3 : (0 : F) = 1 := h2.symm
+  have c := IsZeroNeOne.zero_ne_one h3
+  exact c
+
+-- ## Further field statements to translate and prove
+--
+-- Throughout, `F` is a field and `x`, `y`, `z` are elements of `F`.
+
+/-
+`mul_eq_zero_iff`  (a field has no zero divisors)
+
+A product is zero if and only if at least one of its factors is zero.
+
+  ∀ x y : F,  x * y = 0 ↔ x = 0 ∨ y = 0
+-/
+
+/-
+`add_div`
+
+Division distributes over addition in the numerator.
+
+  ∀ x y z : F,  (x + y) / z = x / z + y / z
+
+No hypothesis `z ≠ 0` is needed: division is multiplication by the inverse,
+so the identity is an instance of distributivity.
+-/
+
+-- ## Smoke tests
+
+/-- The mixin projections are found through `extends`. -/
+theorem field_smoke_test {F : Type u} [Field F] (a b c : F) :
+    a + b + c = a + (b + c) := by
+  exact IsAddAssoc.add_assoc a b c
+
+/-- The `Std.Associative` / `Std.Commutative` bridges let `ac_rfl` work. -/
+theorem field_ac_smoke_test {F : Type u} [Field F] (a b c : F) :
+    a + b + c = c + (b + a) := by
+  ac_rfl
+
+end Aim

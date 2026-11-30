@@ -74,14 +74,13 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/OrderTheory/Completeness.lean`](Aim/OrderTheory/Completeness.lean) — The least-upper-bound property and its consequences; dense orders.
    - [`Aim/OrderTheory/OrderTheoryAggregator.lean`](Aim/OrderTheory/OrderTheoryAggregator.lean) — Aggregator.
 7. **Algebra** (declarations directly in `namespace Aim`)
-   - [`Aim/Algebra/Field.lean`](Aim/Algebra/Field.lean) — Field axioms as mixins, `Field`, and the derived arithmetic lemmas.
+   - [`Aim/Algebra/Laws/`](Aim/Algebra/Laws/) — One class per axiom. [`Operation.lean`](Aim/Algebra/Laws/Operation.lean): associativity, commutativity, identity, inverse, distributivity. [`Ordered.lean`](Aim/Algebra/Laws/Ordered.lean): the order compatible with `+` and `*`.
+   - [`Aim/Algebra/Structures/Field.lean`](Aim/Algebra/Structures/Field.lean) — The bundles `Field`, `OrderedField` and `CompleteOrderedField` (the axiomatic interface for the real numbers), with subtraction, division and absolute value as derived operations.
+   - [`Aim/Algebra/Theorems/`](Aim/Algebra/Theorems/) — The derived lemmas: [`Operation`](Aim/Algebra/Theorems/Operation.lean) (lemmas that assume only the laws they use), [`Field`](Aim/Algebra/Theorems/Field.lean), [`OrderedField`](Aim/Algebra/Theorems/OrderedField.lean), [`AbsoluteValue`](Aim/Algebra/Theorems/AbsoluteValue.lean), [`CompleteOrderedField`](Aim/Algebra/Theorems/CompleteOrderedField.lean).
    - [`Aim/Algebra/Numerals.lean`](Aim/Algebra/Numerals.lean) — What a numeral such as `2` means in a type with `1` and addition.
-   - [`Aim/Algebra/OrderedField.lean`](Aim/Algebra/OrderedField.lean) — `OrderedField`, order with arithmetic, the definition of absolute value.
-   - [`Aim/Algebra/AbsoluteValue.lean`](Aim/Algebra/AbsoluteValue.lean) — Statements about absolute value.
-   - [`Aim/Algebra/CompleteOrderedField.lean`](Aim/Algebra/CompleteOrderedField.lean) — The axiomatic interface for the real numbers.
-   - [`Aim/Algebra/Archimedean.lean`](Aim/Algebra/Archimedean.lean) — The cast from the natural numbers and the Archimedean property.
+   - [`Aim/Algebra/Archimedean.lean`](Aim/Algebra/Archimedean.lean) — The cast from the natural numbers and the Archimedean property. The one Algebra file that imports a number system.
    - [`Aim/Algebra/OrderedField_Lemmas.md`](Aim/Algebra/OrderedField_Lemmas.md) — Statement-only worklist of derived lemmas.
-   - [`Aim/Algebra/AlgebraAggregator.lean`](Aim/Algebra/AlgebraAggregator.lean) — Aggregator.
+   - [`Aim/Algebra/AlgebraAggregator.lean`](Aim/Algebra/AlgebraAggregator.lean) — Aggregator; its docstring describes the layout.
 8. **Peano Systems** (class `Aim.PeanoSystem`)
    - [`Aim/PeanoSystem/Interface/PeanoSystem.lean`](Aim/PeanoSystem/Interface/PeanoSystem.lean) — Base element, successor, and the three Peano axioms; the base is not named.
    - [`Aim/PeanoSystem/Theorems/Recursion.lean`](Aim/PeanoSystem/Theorems/Recursion.lean) — The recursion theorem and `recurse`.

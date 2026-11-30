@@ -36,18 +36,19 @@ instance (priority := low) {X : Type u} [One X] [Add X] (n : Nat) :
     OfNat X (n + 2) :=
   ⟨numeral (n + 1)⟩
 
-variable {X : Type u} [One X] [Add X]
-
 /-- `numeral 0` is `1`. -/
-theorem numeral_zero : (numeral 0 : X) = 1 := by
+theorem numeral_zero {X : Type u}
+    [One X] [Add X] : (numeral 0 : X) = 1 := by
   rfl
 
 /-- `numeral (n + 1)` adds one more `1`. -/
-theorem numeral_succ (n : Nat) : (numeral (n + 1) : X) = numeral n + 1 := by
+theorem numeral_succ {X : Type u}
+    [One X] [Add X] (n : Nat) : (numeral (n + 1) : X) = numeral n + 1 := by
   rfl
 
 /-- The literal `2` is `1 + 1`. -/
-theorem two_eq_one_add_one : (2 : X) = 1 + 1 := by
+theorem two_eq_one_add_one {X : Type u}
+    [One X] [Add X] : (2 : X) = 1 + 1 := by
   rfl
 
 -- ## Statements to translate and prove

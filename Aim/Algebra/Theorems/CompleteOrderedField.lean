@@ -1,22 +1,19 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.OrderedField
-import Aim.OrderTheory.Completeness
+import Aim.Algebra.Theorems.OrderedField
 
 /-!
-# Complete Ordered Fields
+# Statements about complete ordered fields
 
-The axiomatic interface for the real numbers.
+The forms of the least-upper-bound property that use subtraction. The form
+that needs only the order, `exists_mem_gt_of_lt_isLUB`, is in
+`Aim/OrderTheory/Completeness.lean`.
 -/
 
 namespace Aim
 
 universe u
-
-/-- A complete ordered field. -/
-class CompleteOrderedField (F : Type u)
-    extends OrderedField F, IsOrderComplete F
 
 -- ## Statements to translate and prove
 --

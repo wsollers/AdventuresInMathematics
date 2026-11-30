@@ -17,8 +17,13 @@ The vocabulary of bounds is in `Aim/OrderTheory/Bounds.lean`.
 
 The Archimedean property is not here. It speaks of the natural numbers inside
 a field, so it needs addition and `1` as well as the order. It is in
-`Aim/Algebra/Archimedean.lean`, with the theorem that it follows from
+`Aim/Algebra/Archimedean.lean`, with the statement that it follows from
 completeness.
+
+Order completeness is one of two notions called completeness. The other,
+that every Cauchy sequence converges, needs a distance and belongs with
+metric spaces. The bundle `CompleteOrderedField` in
+`Aim/Algebra/Structures/Field.lean` uses the order notion defined here.
 -/
 
 namespace Aim

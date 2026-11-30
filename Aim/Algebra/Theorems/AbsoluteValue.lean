@@ -1,13 +1,13 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.OrderedField
+import Aim.Algebra.Theorems.OrderedField
 
 /-!
 # Absolute Value
 
-Statements about `abs`, which is defined in `OrderedField.lean` by
-`abs x = max x (-x)`. The triangle inequality `abs_add_le` is stated there.
+Statements about `abs`, which is defined in `Structures/Field.lean` by
+`abs x = max x (-x)`.
 
 Each statement below is given in English and in quantified form. The Lean
 statement and proof are to be written beneath it.
@@ -20,7 +20,12 @@ namespace Aim
 
 universe u
 
-variable {F : Type u} [OrderedField F]
+-- ## The triangle inequality
+
+/-- The triangle inequality. -/
+theorem abs_add_le {F : Type u} [OrderedField F] (x y : F) :
+    abs (x + y) ≤ abs x + abs y := by
+  sorry
 
 -- ## Sign and value
 
@@ -150,7 +155,7 @@ the elements.
 
 -- ## The ε-principle for equality
 --
--- The companion of `le_of_forall_pos_le_add` in `OrderedField.lean`. That
+-- The companion of `le_of_forall_pos_le_add` in `Theorems/OrderedField.lean`. That
 -- one removes an `ε` from an inequality; this one removes it from a
 -- distance. It is the last step in proving that a limit is unique.
 
@@ -163,5 +168,24 @@ antisymmetry. Each use needs one half of `abs_sub_lt_iff`. -/
 theorem eq_of_forall_pos_abs_sub_lt {F : Type u} [OrderedField F]
   {x y : F} (h : ∀ ε : F, 0 < ε → abs (x - y) < ε) : x = y := by
   sorry
+
+-- ## Smoke tests
+
+/-- `abs` is defined through `max`. -/
+theorem abs_smoke_test {F : Type u} [OrderedField F] (x : F) :
+    abs x = max x (-x) := by
+  rfl
+
+/-- The negative branch of `abs` is reachable with core's `if_pos`. -/
+theorem abs_branch_pos_smoke_test {F : Type u} [OrderedField F] (x : F)
+    (h : x ≤ -x) : abs x = -x := by
+  show (if x ≤ -x then -x else x) = -x
+  exact if_pos h
+
+/-- The positive branch of `abs` is reachable with core's `if_neg`. -/
+theorem abs_branch_neg_smoke_test {F : Type u} [OrderedField F] (x : F)
+    (h : ¬ x ≤ -x) : abs x = x := by
+  show (if x ≤ -x then -x else x) = x
+  exact if_neg h
 
 end Aim

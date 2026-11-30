@@ -7,7 +7,7 @@ foundations are finished and the stage is resumed.
 
 The core definitions below were typechecked against `Aim.Set` in a scratch
 file on 29 November 2026, as were a representative operation law of each
-kind and its bridge to the mixins in `Aim/Algebra/Field.lean`, and the
+kind and its bridge to the mixins now in `Aim/Algebra/Laws/Operation.lean`, and the
 definitions of products, partitions, refinement, classes and the quotient
 map. No Lean file was added to the project.
 
@@ -714,8 +714,8 @@ versions, under [Relations on one set](#relations-on-one-set).
 
 ### The existing algebra, restated
 
-The mixin classes in `Aim/Algebra/Field.lean` keep their names, their lemmas
-and their role in `Field`. Each one is a general law at one notation, and
+The mixin classes in `Aim/Algebra/Laws/Operation.lean` keep their names, their
+lemmas and their role in `Field`. Each one is a general law at one notation, and
 the bridge holds by definition.
 
 | Mixin | General law |
@@ -980,13 +980,15 @@ Aim/Functions/Interface/MapOperations.lean
 Aim/Functions/Interface/Operation.lean   closure, the `On` laws, operations as functions
 Aim/Functions/Theorems/...
 Aim/Functions/FunctionsAggregator.lean
-Aim/Algebra/OperationLaws.lean           the operation types and their whole-type laws
+Aim/Algebra/Laws/Operation.lean          the operation types and their whole-type laws
 ```
 
 Relations do not import functions. Functions import relations. Maps stay in
 `Aim/Functions`; a separate folder is not needed.
 
-`OperationLaws.lean` imports only `Common`. It needs no sets, relations or
+`Laws/Operation.lean` exists since 30 November 2026 and holds the mixin
+classes; the operation types and general laws of this design are added to it
+when they are implemented. It imports nothing from the project. It needs no sets, relations or
 functions, so the natural numbers and the field files can both import it
 without depending on each other. It is the central laws file that
 `architecture/natural-numbers.md` defers; the two plans share it. The laws

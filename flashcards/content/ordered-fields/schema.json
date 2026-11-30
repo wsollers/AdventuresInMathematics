@@ -57,12 +57,17 @@
           },
           "lean": {
             "enum": [
-              "Aim/Algebra/Field.lean",
+              "Aim/Algebra/Laws/Operation.lean",
+              "Aim/Algebra/Laws/Ordered.lean",
+              "Aim/Algebra/Structures/Field.lean",
+              "Aim/Algebra/Theorems/Operation.lean",
+              "Aim/Algebra/Theorems/Field.lean",
+              "Aim/Algebra/Theorems/OrderedField.lean",
+              "Aim/Algebra/Theorems/AbsoluteValue.lean",
+              "Aim/Algebra/Theorems/CompleteOrderedField.lean",
               "Aim/OrderTheory/TotalOrder.lean",
               "Aim/OrderTheory/Bounds.lean",
               "Aim/OrderTheory/Completeness.lean",
-              "Aim/Algebra/OrderedField.lean",
-              "Aim/Algebra/CompleteOrderedField.lean",
               "Aim/Algebra/Archimedean.lean"
             ]
           },

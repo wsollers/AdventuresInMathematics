@@ -1,6 +1,6 @@
 # Derived lemmas up to `OrderedField`
 
-Statement-only worklist for `Field.lean`, `OrderedField.lean` and `OrderTheory/TotalOrder.lean`. Each row is a declaration to be proved from the
+Statement-only worklist for `Theorems/Operation.lean`, `Theorems/Field.lean`, `Theorems/OrderedField.lean`, `Theorems/AbsoluteValue.lean` and `OrderTheory/TotalOrder.lean`. Each row is a declaration to be proved from the
 axiom mixins in those files; nothing here needs `IsOrderComplete` or `ArchimedeanProperty`.
 
 Conventions

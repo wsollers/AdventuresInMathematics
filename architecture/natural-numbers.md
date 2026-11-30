@@ -32,14 +32,17 @@ Deferred until a consumer needs them: recursion whose step sees the index,
 multiplication, exponentiation, strong induction and well-ordering,
 categoricity, and the one-based marker.
 
-## Deferred: central algebraic laws
+## Central algebraic laws
 
 The algebraic laws (associativity, commutativity, identity, inverse,
-distributivity) currently live as mixin classes in `Aim/Algebra/Field.lean`.
-They will move to a central file under `Aim/Algebra` that imports only
-`Common`. Bundles such as commutative monoid and commutative semiring are
-built from them, and each number system carries a `Satisfies` certificate
-for the bundle it meets. The natural numbers are certified as a commutative
+distributivity) are mixin classes in `Aim/Algebra/Laws/Operation.lean`. They
+moved there from the field file on 30 November 2026, and the file imports
+nothing from the project. The lemmas that assume only those laws are in
+`Aim/Algebra/Theorems/Operation.lean`.
+
+Still deferred: bundles such as commutative monoid and commutative semiring,
+built from the laws under `Aim/Algebra/Structures/`, with each number system
+carrying a `Satisfies` certificate for the bundle it meets. The natural numbers are certified as a commutative
 monoid under `+`, and later as a commutative semiring.
 
 Trigger: the first proof of an algebraic law for the natural numbers, which
@@ -48,11 +51,12 @@ is `add_assoc` or `add_comm` once addition is defined.
 The general statements of these laws, for an arbitrary operation and with
 their left and right versions, are designed in
 [relations-functions-maps.md](relations-functions-maps.md#operations). That
-design places them in the same central file.
+design places them in the same file, `Laws/Operation.lean`.
 
 Why it matters for imports: `Aim/Algebra/Archimedean.lean` imports the
 natural-number interface for the cast. The import graph is acyclic today
 because that interface imports nothing from `Algebra`. If natural-number
-arithmetic had to import `Field.lean` to reach the laws, the two folders
-would depend on each other. A central laws file sits below both and removes
-the tension.
+arithmetic had to import the field file to reach the laws, the two folders
+would depend on each other. `Laws/Operation.lean` sits below both, so it
+does not. `Laws/` and `Structures/` import no number system;
+`Archimedean.lean` is the one Algebra file that does.

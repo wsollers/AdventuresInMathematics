@@ -114,12 +114,26 @@ theorem univ_sdiff {X : Type u} (S : Set X) :
 /-- Difference lies in its first set. -/
 theorem sdiff_subset {X : Type u} (S T : Set X) :
     S \ T ⊆ S := by
-  sorry
+  rw [subset_def]
+  intro x
+  rw [mem_sdiff_iff]
+  intro lhs
+  exact lhs.1
 
 /-- Difference preserves inclusion in its first argument and reverses it in the second. -/
 theorem sdiff_mono {X : Type u} {S T U V : Set X} (hSU : S ⊆ U) (hVT : V ⊆ T) :
     S \ T ⊆ U \ V := by
-  sorry
+  rw [subset_def]
+  intro x
+  rw [mem_sdiff_iff]
+  rw [mem_sdiff_iff]
+  intro lhs
+  have hxU := hSU lhs.1
+  rw [subset_def] at hVT
+  have gg := hVT x
+  have hContra : ¬x ∈ T → ¬ x ∈ V := mt (hVT x)
+  have hxnv := hContra lhs.2
+  exact And.intro hxU hxnv
 
 end Set
 end Aim

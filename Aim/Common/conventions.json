@@ -95,7 +95,7 @@
       "standard": "|x|",
       "lean": "abs x",
       "why": "no bar notation yet",
-      "source": "Aim/Algebra/OrderedField.lean"
+      "source": "Aim/Algebra/Structures/Field.lean"
     },
     {
       "standard": "a = \\sup S",
@@ -107,7 +107,7 @@
       "standard": "0^{-1} \\text{ undefined}",
       "lean": "0⁻¹",
       "why": "the inverse is a total function; its value at 0 is unspecified, so inverse lemmas assume a nonzero element",
-      "source": "Aim/Algebra/Field.lean"
+      "source": "Aim/Algebra/Structures/Field.lean"
     },
     {
       "standard": "n \\in \\mathbb{N} \\subseteq \\mathbb{R}",

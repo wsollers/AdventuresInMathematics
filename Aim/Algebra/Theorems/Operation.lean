@@ -2,121 +2,20 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Common.Common
+import Aim.Algebra.Laws.Operation
 
 /-!
-# Fields
+# Lemmas from the laws of operations
 
-Each algebraic axiom is its own `Prop`-valued class ("mixin"). `Field` extends
-those mixins directly, so Lean generates the projection instances
-automatically.
-
-The associativity and commutativity mixins are bridged to core Lean's
-`Std.Associative` / `Std.Commutative` so that `ac_rfl` works on fields.
+Each lemma assumes only the laws it uses, so it holds in every structure that
+has those laws: the natural numbers, the integers, and any field.
 -/
 
 namespace Aim
 
 universe u
 
--- 1. Algebraic Property Classes
-
-/-- Associativity of addition. -/
-class IsAddAssoc (X : Type u) [Add X] : Prop where
-  add_assoc : ∀ a b c : X, a + b + c = a + (b + c)
-
-/-- Commutativity of addition. -/
-class IsAddComm (X : Type u) [Add X] : Prop where
-  add_comm : ∀ a b : X, a + b = b + a
-
-/-- Associativity of multiplication. -/
-class IsMulAssoc (X : Type u) [Mul X] : Prop where
-  mul_assoc : ∀ a b c : X, a * b * c = a * (b * c)
-
-/-- Commutativity of multiplication. -/
-class IsMulComm (X : Type u) [Mul X] : Prop where
-  mul_comm : ∀ a b : X, a * b = b * a
-
-/-- The additive and multiplicative identities are distinct. -/
-class IsZeroNeOne (X : Type u) [Zero X] [One X] : Prop where
-  zero_ne_one : (0 : X) ≠ 1
-
-/-- Zero is a left identity for addition. -/
-class IsZeroAdd (X : Type u) [Zero X] [Add X] : Prop where
-  zero_add : ∀ a : X, 0 + a = a
-
-/-- Negation supplies an additive inverse. -/
-class IsAddNeg (X : Type u) [Zero X] [Add X] [Neg X] : Prop where
-  add_neg : ∀ a : X, a + -a = 0
-
-/-- One is a left identity for multiplication. -/
-class IsOneMul (X : Type u) [One X] [Mul X] : Prop where
-  one_mul : ∀ a : X, 1 * a = a
-
-/-- Every nonzero element has a multiplicative inverse. -/
-class IsMulInvCancel
-    (X : Type u) [Zero X] [One X] [Mul X] [Inv X] : Prop where
-  mul_inv_cancel : ∀ a : X, a ≠ 0 → a * a⁻¹ = 1
-
-/-- Multiplication distributes over addition from the left. -/
-class IsMulAdd (X : Type u) [Add X] [Mul X] : Prop where
-  mul_add : ∀ a b c : X, a * (b + c) = a * b + a * c
-
--- Bridges to core Lean's generic associativity/commutativity classes.
--- These are what `ac_rfl` looks for.
-
-instance {X : Type u} [Add X] [IsAddAssoc X] :
-    Std.Associative ((· + ·) : X → X → X) :=
-  ⟨IsAddAssoc.add_assoc⟩
-
-instance {X : Type u} [Add X] [IsAddComm X] :
-    Std.Commutative ((· + ·) : X → X → X) :=
-  ⟨IsAddComm.add_comm⟩
-
-instance {X : Type u} [Mul X] [IsMulAssoc X] :
-    Std.Associative ((· * ·) : X → X → X) :=
-  ⟨IsMulAssoc.mul_assoc⟩
-
-instance {X : Type u} [Mul X] [IsMulComm X] :
-    Std.Commutative ((· * ·) : X → X → X) :=
-  ⟨IsMulComm.mul_comm⟩
-
--- 1a. Field bundle and derived operations
-
-/-- A field, presented independently of Mathlib's hierarchy.
-
-The data parents (`Zero`, `One`, …) come first so that the `Prop` mixin
-parents can find the instances they need. -/
-class Field (F : Type u)
-    extends Zero F, One F, Add F, Mul F, Neg F, Inv F,
-      IsZeroNeOne F,
-      IsAddAssoc F, IsAddComm F, IsZeroAdd F, IsAddNeg F,
-      IsMulAssoc F, IsMulComm F, IsOneMul F, IsMulInvCancel F,
-      IsMulAdd F
-
-/-- Every field is nonempty, witnessed by zero. -/
-instance {F : Type u} [Field F] : Nonempty F :=
-  ⟨0⟩
-
--- Other Arithmetic on F
-/-- Subtraction, defined as addition of the negation. -/
-instance {F : Type u} [Field F] : Sub F :=
-  ⟨fun a b => a + -b⟩
-
-/-- Division, defined as multiplication by the inverse. -/
-instance {F : Type u} [Field F] : Div F :=
-  ⟨fun a b => a * b⁻¹⟩
-
-/-- Subtraction is addition of the negation. -/
-class IsSubEqAddNeg (X : Type u) [Add X] [Neg X] [Sub X] : Prop where
-  sub_eq_add_neg : ∀ a b : X, a - b = a + -b
-
-/-- Division is multiplication by the inverse. -/
-class IsDivEqMulInv (X : Type u) [Mul X] [Inv X] [Div X] : Prop where
-  div_eq_mul_inv : ∀ a b : X, a / b = a * b⁻¹
-
-lemma sub_eq_add_neg {F : Type u} [Field F] (a b : F) :
-    a - b = a + -b := by
-  rfl
+-- ## Subtraction and division as derived operations
 
 /-- Addition of a negation is subtraction. -/
 corollary add_neg_eq_sub {R : Type u}
@@ -125,26 +24,19 @@ corollary add_neg_eq_sub {R : Type u}
   have h : a - b = a + -b := IsSubEqAddNeg.sub_eq_add_neg a b
   exact h.symm
 
-lemma div_eq_mul_inv {F : Type u} [Field F] (a b : F) :
-    a / b = a * b⁻¹ := by
-  rfl
-
 /-- Multiplication by an inverse is division. -/
 corollary mul_inv_eq_div {R : Type u}
     [Mul R] [Inv R] [Div R] [IsDivEqMulInv R] (a b : R) :
     a * b⁻¹ = a / b := by
   rw [IsDivEqMulInv.div_eq_mul_inv]
 
-instance {F : Type u} [Field F] : IsSubEqAddNeg F := ⟨fun _ _ => rfl⟩
-instance {F : Type u} [Field F] : IsDivEqMulInv F := ⟨fun _ _ => rfl⟩
-
--- 1b. Equality / Reflexivity
+-- ## Reflexivity of equality
 
 /-- Reflexivity of equality as a named theorem (`x = x`). -/
 theorem identity {R : Type u} (x : R) : x = x := by
   rfl
 
--- 1c. Addition & Subtraction (Identities, Inverses, Cancellation)
+-- ## Addition and subtraction: identities, inverses, cancellation
 
 -- | `add_zero` | `x + 0 = x` | `zero_add` (ax) | Z a |
 corollary add_zero {R : Type u}
@@ -175,7 +67,9 @@ proposition zero_unique_right {R : Type u}
   exact hx0
 
 -- | `neg_add` | `-x + x = 0` | `add_neg` (ax) | — |
-corollary neg_add {R : Type u} [Neg R] [Add R] [Zero R] [IsAddComm R] [IsAddNeg R] (x : R) : -x + x = (0 : R) := by
+corollary neg_add {R : Type u}
+  [Neg R] [Add R] [Zero R] [IsAddComm R] [IsAddNeg R]
+  (x : R) : -x + x = (0 : R) := by
   rw [IsAddComm.add_comm (-x)]
   rw [IsAddNeg.add_neg]
 
@@ -285,7 +179,7 @@ proposition add_eq_iff_eq_sub_left {R : Type u}
 
 -- | `corollary` | `neg_neg` | `-(-x) = x` | — | — |
 corollary neg_neg {R : Type u}
-  [Add R] [Sub R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R] [IsSubEqAddNeg R]
+  [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R]
   (x : R) : -(-x) = x := by
   have h : -x + x = 0 := neg_add x
   have h2 : x = -(-x) := neg_unique (-x) x h
@@ -301,7 +195,7 @@ corollary neg_zero {R : Type u}
 
 -- | `lemma` | `neg_eq_iff_eq_neg` | `-x = y ↔ x = -y` | `neg_inj : -x = -y ↔ x = y` | — |
 lemma neg_eq_iff_eq_neg {R : Type u}
-  [Add R] [Sub R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R] [IsSubEqAddNeg R]
+  [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R]
   (x y : R) : -x = y ↔ x = -y := by
   constructor
   . -- ->
@@ -352,7 +246,7 @@ lemma sub_eq_zero_iff {R : Type u}
 
 -- | `lemma` | `neg_add_rev` | `-(x + y) = -y + -x` | `neg_add' : -(x + y) = -x + -y` | — |
 lemma neg_add_rev {R : Type u}
-  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
   (x y : R) : -(x + y) = -y + -x := by
   have h : (x + y) + -(x + y) = 0 := IsAddNeg.add_neg (x + y)
   have h2 := congrArg ((-y + -x) + ·) h
@@ -429,7 +323,7 @@ lemma sub_sub {R : Type u}
   rw [add_neg_eq_sub x (y + z)] at h3
   exact h3
 
--- 1d. Multiplication & Division (Identities, Inverses, Cancellation, Distributivity)
+-- ## Multiplication and division: identities, inverses, cancellation, distributivity
 
 -- | `corollary` | `mul_one` | `x * 1 = x` | `one_mul` (ax) | Z b |
 corollary mul_one {R : Type u}
@@ -587,7 +481,7 @@ proposition mul_eq_iff_eq_div {R : Type u}
 
 -- | `proposition` | `mul_eq_iff_eq_div_right` | `a ≠ 0 → (x * a = b ↔ x = b / a)` | `mul_eq_iff_eq_div` | Z b.3° |
 proposition mul_eq_iff_eq_div_right {R : Type u}
-  [Zero R] [One R] [Mul R] [Div R] [Inv R] [IsDivEqMulInv R]
+  [Zero R] [One R] [Mul R] [Div R] [Inv R]
   [IsMulInvCancel R] [IsMulComm R] [IsMulAssoc R] [IsOneMul R] [IsDivEqMulInv R]
   (a x b : R) : a ≠ 0 → (x * a = b ↔ x = b / a) := by
   intro hane0
@@ -618,103 +512,5 @@ corollary add_mul {R : Type u}
   rw [IsMulAdd.mul_add]
   rw [IsMulComm.mul_comm]
   rw [IsMulComm.mul_comm b c]
-
-/-- Multiplication by zero gives zero. -/
-proposition mul_zero {F : Type u} [Field F] (a : F) : a * 0 = 0 := by
-  have hdist := IsMulAdd.mul_add a (0 : F) 0
-  have hdist := hdist.symm
-  rw [IsZeroAdd.zero_add] at hdist
-  have h2 := congrArg (fun x => -(a * 0) + x) hdist
-  rw [← IsAddAssoc.add_assoc] at h2
-  rw [neg_add (a * 0)] at h2
-  rw [IsZeroAdd.zero_add] at h2
-  exact h2
-
-/-- Zero multiplied by any element is zero. -/
-proposition zero_mul {F : Type u} [Field F] (a : F) : 0 * a = 0 := by
-  rw [IsMulComm.mul_comm]
-  exact mul_zero a
-
-/-- A negated left factor negates the product. -/
-lemma neg_mul {F : Type u} [Field F] (a b : F) : (-a) * b = -(a * b) := by
-  have h : b * 0 = 0 := mul_zero b
-  nth_rewrite 1 [← IsAddNeg.add_neg a] at h
-  rw [IsMulAdd.mul_add] at h
-  have h2 := congrArg (fun x => -(b * a) + x) h
-  rw [← IsAddAssoc.add_assoc] at h2
-  rw [add_zero] at h2
-  rw [neg_add (b * a)] at h2
-  rw [zero_add] at h2
-  rw [IsMulComm.mul_comm] at h2
-  nth_rewrite 2 [IsMulComm.mul_comm] at h2
-  exact h2
-
-/-- A negated right factor negates the product. -/
-lemma mul_neg {F : Type u} [Field F] (a b : F) : a * (-b) = -(a * b) := by
-  rw [IsMulComm.mul_comm]
-  nth_rewrite 2 [IsMulComm.mul_comm]
-  rw [neg_mul b a]
-
-/-- Multiplication distributes over subtraction on the right. -/
-lemma mul_sub {F : Type u} [Field F] (a b c : F) :
-    a * (b - c) = a * b - a * c := by
-  rw [sub_eq_add_neg b c]
-  rw [IsMulAdd.mul_add]
-  rw [mul_neg]
-  rw [sub_eq_add_neg (a * b) (a * c)]
-
-/-- Multiplication distributes over subtraction on the left. -/
-lemma sub_mul {F : Type u} [Field F] (a b c : F) :
-    (a - b) * c = a * c - b * c := by
-  rw [IsMulComm.mul_comm]
-  nth_rewrite 2 [IsMulComm.mul_comm]
-  nth_rewrite 3 [IsMulComm.mul_comm]
-  rw [mul_sub  c a b]
-
-/-- The inverse of a nonzero element is nonzero. -/
-lemma inv_ne_zero {F : Type u} [Field F] {a : F}
-    (ha : a ≠ 0) : a⁻¹ ≠ 0 := by
-  intro h
-  have h2 : a * a⁻¹ = a * 0 :=
-    congrArg (fun x => a * x) h
-  rw [mul_zero] at h2
-  rw [IsMulInvCancel.mul_inv_cancel a ha] at h2
-  have h3 : (0 : F) = 1 := h2.symm
-  have c := IsZeroNeOne.zero_ne_one h3
-  exact c
--- 1d'. Further field statements to translate and prove
---
--- Throughout, `F` is a field and `x`, `y`, `z` are elements of `F`.
-
-/-
-`mul_eq_zero_iff`  (a field has no zero divisors)
-
-A product is zero if and only if at least one of its factors is zero.
-
-  ∀ x y : F,  x * y = 0 ↔ x = 0 ∨ y = 0
--/
-
-/-
-`add_div`
-
-Division distributes over addition in the numerator.
-
-  ∀ x y z : F,  (x + y) / z = x / z + y / z
-
-No hypothesis `z ≠ 0` is needed: division is multiplication by the inverse,
-so the identity is an instance of distributivity.
--/
-
--- 1e. Smoke tests
-
-/-- The mixin projections are found through `extends`. -/
-theorem field_smoke_test {F : Type u} [Field F] (a b c : F) :
-    a + b + c = a + (b + c) := by
-  exact IsAddAssoc.add_assoc a b c
-
-/-- The `Std.Associative` / `Std.Commutative` bridges let `ac_rfl` work. -/
-theorem field_ac_smoke_test {F : Type u} [Field F] (a b c : F) :
-    a + b + c = c + (b + a) := by
-  ac_rfl
 
 end Aim

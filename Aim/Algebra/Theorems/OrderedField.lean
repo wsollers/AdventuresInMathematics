@@ -1,50 +1,21 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Field
+import Aim.Algebra.Theorems.Field
 import Aim.Algebra.Numerals
-import Aim.OrderTheory.TotalOrder
-import Aim.OrderTheory.MinMax
 
 /-!
-# Ordered Fields
+# Lemmas about ordered fields
 
-A field with a compatible total order and decidable comparison: order with
-addition, order with multiplication, signs, division, and absolute value.
+Order with addition, order with multiplication, signs, and division.
+Statements about absolute value are in `Theorems/AbsoluteValue.lean`.
 -/
 
 namespace Aim
 
 universe u
 
--- 3. Ordered fields and order with addition/subtraction
-
-/-- Addition on the right preserves non-strict order. -/
-class IsAddLEAddRight (X : Type u) [Add X] [LE X] : Prop where
-  add_le_add_right : ∀ a b : X, a ≤ b → ∀ c : X, a + c ≤ b + c
-
-/-- The product of two positive elements is positive. -/
-class IsMulPos (X : Type u) [Zero X] [Mul X] [LT X] : Prop where
-  mul_pos : ∀ a b : X, 0 < a → 0 < b → 0 < a * b
-
-/-- A field equipped with a compatible total order and decidable comparison. -/
-class OrderedField (F : Type u)
-    extends Field F, TotalOrder F, LEDecidable F,
-      IsAddLEAddRight F, IsMulPos F
-
-/-- Positive elements: `{ x : R // 0 < x }` (e.g. ℝ⁺). -/
-def RPos (R : Type u) [Zero R] [LT R] : Type u :=
-  { x : R // 0 < x }
-
-/-- Negative elements: `{ x : R // x < 0 }` (e.g. ℝ⁻). -/
-def RNeg (R : Type u) [Zero R] [LT R] : Type u :=
-  { x : R // x < 0 }
-
-/-- Non-negative elements: `{ x : R // 0 ≤ x }` (e.g. ℝ≥0, needed for metric codomains). -/
-def RNonneg (R : Type u) [Zero R] [LE R] : Type u :=
-  { x : R // 0 ≤ x }
-
--- 3b. Order and addition/subtraction
+-- ## Order with addition and subtraction
 
 /-- Adding the same element on the right preserves `≤`. -/
 corollary add_le_add_right {F : Type u} [OrderedField F] {a b : F}
@@ -181,7 +152,7 @@ lemma neg_nonneg_of_nonpos {F : Type u} [OrderedField F] {a : F}
     (h : a ≤ 0) : 0 ≤ -a := by
   sorry
 
--- 4. Order and multiplication/division
+-- ## Order with multiplication
 
 /-- The product of two nonnegative elements is nonnegative. -/
 lemma mul_nonneg {F : Type u} [OrderedField F] {a b : F}
@@ -228,7 +199,7 @@ proposition mul_le_mul_of_nonpos_left {F : Type u} [OrderedField F] {a b c : F}
     (hab : a ≤ b) (hc : c ≤ 0) : c * b ≤ c * a := by
   sorry
 
--- 4b. Signs, squares, and inverses
+-- ## Signs, squares, and inverses
 
 /-- One is strictly positive. -/
 lemma zero_lt_one {F : Type u} [OrderedField F] : (0 : F) < 1 := by
@@ -257,7 +228,7 @@ lemma inv_neg {F : Type u} [OrderedField F] {a : F}
     (ha : a < 0) : a⁻¹ < 0 := by
   sorry
 
--- 4c. Division and comparison
+-- ## Division and comparison
 
 /-- A quotient of positive elements is positive. -/
 lemma div_pos {F : Type u} [OrderedField F] {a b : F}
@@ -309,7 +280,7 @@ lemma lt_div_iff {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a < b / c ↔ a * c < b := by
   sorry
 
--- 4d. Halves and the ε-principle: statements to translate and prove
+-- ## Halves and the ε-principle: statements to translate and prove
 --
 -- Throughout, `F` is an ordered field, `x`, `y`, `ε` are elements of `F`,
 -- and `2` is the numeral from `Numerals.lean`, equal to `1 + 1` by
@@ -359,18 +330,7 @@ most `y`.
 The worklist calls this `le_of_forall_pos_lt_add`.
 -/
 
--- 5. Absolute value
-
-/-- Absolute value: `|x| = max x (-x)`. -/
-def abs {F : Type u} [OrderedField F] (x : F) : F :=
-  max x (-x)
-
-/-- The triangle inequality. -/
-theorem abs_add_le {F : Type u} [OrderedField F] (x y : F) :
-    abs (x + y) ≤ abs x + abs y := by
-  sorry
-
--- 6. Smoke tests
+-- ## Smoke tests
 
 /-- Order mixins are found through the `OrderedField` parents. -/
 theorem ordered_field_smoke_test {F : Type u} [OrderedField F] (a : F) :
@@ -385,22 +345,5 @@ example {F : Type u} [OrderedField F] (a b : F) : Decidable (a ≤ b) := by
 theorem max_smoke_test {F : Type u} [OrderedField F] (a b : F) :
     max a b = if a ≤ b then b else a := by
   rfl
-
-/-- `abs` is defined through `max`. -/
-theorem abs_smoke_test {F : Type u} [OrderedField F] (x : F) :
-    abs x = max x (-x) := by
-  rfl
-
-/-- The negative branch of `abs` is reachable with core's `if_pos`. -/
-theorem abs_branch_pos_smoke_test {F : Type u} [OrderedField F] (x : F)
-    (h : x ≤ -x) : abs x = -x := by
-  show (if x ≤ -x then -x else x) = -x
-  exact if_pos h
-
-/-- The positive branch of `abs` is reachable with core's `if_neg`. -/
-theorem abs_branch_neg_smoke_test {F : Type u} [OrderedField F] (x : F)
-    (h : ¬ x ≤ -x) : abs x = x := by
-  show (if x ≤ -x then -x else x) = x
-  exact if_neg h
 
 end Aim

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.OrderedField
+import Aim.Algebra.Structures.Field
 import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
 import Aim.PeanoSystem.Theorems.Recursion
 
@@ -14,6 +14,9 @@ by recursion on the project's `NaturalNumbers` interface, so it does not
 depend on how the natural numbers are constructed.
 
 Numeral literals such as `2` are a separate matter: see `Numerals.lean`.
+
+This is the one Algebra file that imports a number system. `Laws/` and
+`Structures/` import none.
 -/
 
 namespace Aim
