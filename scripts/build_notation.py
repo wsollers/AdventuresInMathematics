@@ -23,6 +23,7 @@ UNICODE = {
     "∃": r"$\exists$", "↔": r"$\leftrightarrow$", "∧": r"$\land$", "∨": r"$\lor$",
     "¬": r"$\lnot$", "∘": r"$\circ$", "⋃₀": r"$\bigcup_0$", "⋂₀": r"$\bigcap_0$",
     "⋃": r"$\bigcup$", "⋂": r"$\bigcap$", "ᶜ": r"$^{c}$", "∣": r"$\mid$",
+    "∆": r"$\triangle$", "𝒫": r"$\mathcal{P}$",
     "⊔": r"$\sqcup$", "⊓": r"$\sqcap$", "⨆": r"$\bigsqcup$", "⨅": r"{\large$\sqcap$}",
     "⊥": r"$\bot$", "⊤": r"$\top$", "α": r"$\alpha$", "β": r"$\beta$", "…": r"\dots{}",
 }

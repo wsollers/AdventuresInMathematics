@@ -26,7 +26,28 @@ typed construction, is in
    double complement, De Morgan laws, and reversal of inclusion.
 5. `Theorems/Indexed.lean`: arbitrary unions and intersections, their inclusion
    rules, empty index cases, distribution, and indexed De Morgan laws. Its
-   membership lemma `mem_sInter_iff` is in `Theorems/Membership.lean`.
+   membership lemma `mem_sInter_iff` is in `Theorems/Membership.lean`. The
+   file ends with the union of two collections (Enderton, chapter 2,
+   exercises 21 and 22, p. 32) and with families that have two indices.
+6. `Theorems/IndexSets.lean`: unions and intersections over a set of indices,
+   `⋃ i ∈ J, F i` and `⋂ i ∈ J, F i`, where the index may itself be a set.
+   Inclusion rules, the effect of changing the set of indices, distribution,
+   and De Morgan's laws, then the same laws for a collection. Its membership
+   lemmas `mem_biUnion_iff` and `mem_biInter_iff` are in
+   `Theorems/Membership.lean`. Enderton, chapter 2, distributive laws and
+   De Morgan's laws for a collection (pp. 30–31); Halmos, section 5 (p. 20).
+7. `Theorems/SymmetricDifference.lean`: the symmetric difference `S ∆ T`, its
+   two descriptions, and the laws that make it a sum with `∩` as product.
+   Its membership lemma `mem_symmDiff_iff` is in `Theorems/Membership.lean`.
+   Enderton, chapter 2, exercise 15 (p. 32); Halmos, section 5 (p. 18). Both
+   write it `A + B`.
+8. `Theorems/Powerset.lean`: the power set `𝒫 S`, its behaviour under
+   inclusion, intersection, union and difference, and its union and
+   intersection as a collection. Enderton, chapter 2, exercises 6, 7 and 10
+   (p. 26) and 19 (p. 32); Halmos, section 5 (pp. 19–20).
+
+Steps 6, 7 and 8 do not depend on one another: step 7 needs only step 4, and
+steps 6 and 8 need step 5. They can be taken in any order.
 
 New statements are learner proof stubs. Some complement results need classical
 reasoning. No general theorem about syntactic dualization is claimed yet.

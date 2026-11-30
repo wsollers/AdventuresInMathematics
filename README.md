@@ -50,6 +50,9 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/SetTheory/Interface/Class.lean`](Aim/SetTheory/Interface/Class.lean) — Classes: the things satisfying a predicate. A class is a set in the typed construction; represented and proper classes over a foundational universe.
    - [`Aim/SetTheory/Interface/Collection.lean`](Aim/SetTheory/Interface/Collection.lean) — Unindexed collections of sets; a collection is a set of sets.
    - [`Aim/SetTheory/Interface/Family.lean`](Aim/SetTheory/Interface/Family.lean) — Indexed families of sets.
+   - [`Aim/SetTheory/Interface/Powerset.lean`](Aim/SetTheory/Interface/Powerset.lean) — The power set $\mathcal{P}(S)$, a collection. Learner lemmas are in [`Theorems/Powerset.lean`](Aim/SetTheory/Theorems/Powerset.lean).
+   - [`Aim/SetTheory/Theorems/IndexSets.lean`](Aim/SetTheory/Theorems/IndexSets.lean) — Unions and intersections over a set of indices, $\bigcup_{i \in J} F_i$ and $\bigcap_{i \in J} F_i$, defined in `Interface/Set.lean`; distribution and De Morgan's laws, also for a collection.
+   - [`Aim/SetTheory/Theorems/SymmetricDifference.lean`](Aim/SetTheory/Theorems/SymmetricDifference.lean) — The symmetric difference $S \mathbin{\triangle} T$, defined in `Interface/Set.lean`, and its laws.
    - [`Aim/SetTheory/Theorems/Membership.lean`](Aim/SetTheory/Theorems/Membership.lean) — One membership lemma for each set operation; with extensionality and `mem_setOf_iff`, the contract for `Set`.
    - [`Aim/SetTheory/SetTheoryAggregator.lean`](Aim/SetTheory/SetTheoryAggregator.lean) — Aggregator.
    - Design: [`architecture/set-interfaces.md`](architecture/set-interfaces.md).

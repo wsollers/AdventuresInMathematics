@@ -25,7 +25,12 @@
     {
       "letters": "I",
       "stands_for": "an index type",
-      "note": ""
+      "note": "`J` for a second index type, never in the same file as a set of indices"
+    },
+    {
+      "letters": "J, K",
+      "stands_for": "a set of indices",
+      "note": "a set of elements of the index type `I`"
     },
     {
       "letters": "S, T",
@@ -74,6 +79,12 @@
     }
   ],
   "deviations": [
+    {
+      "standard": "A + B \\text{ (symmetric difference)}",
+      "lean": "S ∆ T",
+      "why": "Enderton and Halmos write the symmetric difference as a sum; here + is kept for numbers",
+      "source": "Aim/SetTheory/Interface/Set.lean"
+    },
     {
       "standard": "X \\text{ (as a set)}",
       "lean": "Set.univ",
@@ -207,9 +218,13 @@
       {"group": "Sets", "symbol": "∩", "name": "inter", "note": ""},
       {"group": "Sets", "symbol": "⋃", "name": "iUnion", "note": "`i` for indexed; ⋃ i, S i denotes Set.iUnion S; the body extends to the right, so write (⋃ i, S i) ⊆ T; scoped to Aim"},
       {"group": "Sets", "symbol": "⋂", "name": "iInter", "note": "`i` for indexed; ⋂ i, S i denotes Set.iInter S; the body extends to the right, so write (⋂ i, S i) ⊆ T; scoped to Aim"},
+      {"group": "Sets", "symbol": "⋃ i ∈ J", "name": "biUnion", "note": "`b` for bounded: the index runs over a set; ⋃ i ∈ J, S i denotes Set.biUnion J S; scoped to Aim"},
+      {"group": "Sets", "symbol": "⋂ i ∈ J", "name": "biInter", "note": "`b` for bounded: the index runs over a set; ⋂ i ∈ J, S i denotes Set.biInter J S; scoped to Aim"},
       {"group": "Sets", "symbol": "⋃₀", "name": "sUnion", "note": "`s` for a set of sets; ⋃₀ C denotes Set.sUnion C; scoped to Aim"},
       {"group": "Sets", "symbol": "⋂₀", "name": "sInter", "note": "`s` for a set of sets; ⋂₀ C denotes Set.sInter C; scoped to Aim"},
       {"group": "Sets", "symbol": "\\", "name": "sdiff", "note": ""},
+      {"group": "Sets", "symbol": "∆", "name": "symmDiff", "note": "S ∆ T denotes Set.symmDiff S T; binds as ∪ does, so ∩ binds tighter; scoped to Aim"},
+      {"group": "Sets", "symbol": "𝒫", "name": "powerset", "note": "𝒫 S denotes Set.powerset S; binds as ⋃₀ does; scoped to Aim"},
       {"group": "Sets", "symbol": "ᶜ", "name": "compl", "note": "Sᶜ denotes Set.compl S; notation is scoped to Aim"},
       {"group": "Sets", "symbol": "{x | p x}", "name": "setOf", "note": "set-builder; every set operation is defined with it; scoped to Aim"},
       {"group": "Sets", "symbol": "{x ∈ A | p x}", "name": "setOf", "note": "separation; abbreviates {x | x ∈ A ∧ p x}, so its membership lemma is mem_setOf_iff; scoped to Aim"},

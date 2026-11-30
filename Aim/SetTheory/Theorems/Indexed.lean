@@ -124,5 +124,36 @@ theorem sInter_range {X : Type u} {I : Type v} (F : Family I X) :
     ⋂₀ (Family.range F) = (⋂ i, F i) := by
   sorry
 
+-- ## Two collections (Enderton, chapter 2, exercises 21 and 22, p. 32)
+
+/-- The union of two collections taken together is the union of their unions. -/
+theorem sUnion_union {X : Type u} (C D : Collection X) :
+    ⋃₀ (C ∪ D) = ⋃₀ C ∪ ⋃₀ D := by
+  sorry
+
+/-- The intersection of two collections taken together is the intersection of
+their intersections. -/
+theorem sInter_union {X : Type u} (C D : Collection X) :
+    ⋂₀ (C ∪ D) = ⋂₀ C ∩ ⋂₀ D := by
+  sorry
+
+-- ## Two indices
+
+/-- Two indexed unions can be taken in either order. -/
+theorem iUnion_comm {X : Type u} {I J : Type v} (F : I → J → Set X) :
+    (⋃ i, ⋃ j, F i j) = (⋃ j, ⋃ i, F i j) := by
+  sorry
+
+/-- Two indexed intersections can be taken in either order. -/
+theorem iInter_comm {X : Type u} {I J : Type v} (F : I → J → Set X) :
+    (⋂ i, ⋂ j, F i j) = (⋂ j, ⋂ i, F i j) := by
+  sorry
+
+/-- A union of intersections lies in the intersection of the unions. The
+reverse inclusion fails in general. -/
+theorem iUnion_iInter_subset {X : Type u} {I J : Type v} (F : I → J → Set X) :
+    (⋃ i, ⋂ j, F i j) ⊆ (⋂ j, ⋃ i, F i j) := by
+  sorry
+
 end Set
 end Aim

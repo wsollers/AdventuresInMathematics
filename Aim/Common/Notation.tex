@@ -29,7 +29,8 @@ X, Y & a type & the ambient type of a set, or the target of a function \\
 F & a field or an ordered field & also used for a family of sets in the set-theory files, never in the same file \\
 R & a complete ordered field & the real numbers, taken abstractly \\
 N & a system of natural numbers & any type satisfying the natural-number interface \\
-I & an index type &  \\
+I & an index type & \texttt{J} for a second index type, never in the same file as a set of indices \\
+J, K & a set of indices & a set of elements of the index type \texttt{I} \\
 S, T & a set & sets are uppercase \\
 C, D & a collection: a set of sets & also a class, which in the typed construction is a set \\
 F, G & an indexed family of sets &  \\
@@ -50,6 +51,7 @@ not listed here. These are the exceptions.
 Standard & In Lean & Why \\
 \midrule
 \endhead
+$A + B \text{ (symmetric difference)}$ & \texttt{S $\triangle$ T} & Enderton and Halmos write the symmetric difference as a sum; here + is kept for numbers \\
 $X \text{ (as a set)}$ & \texttt{Set.univ} & a type is not a set; the set of all its elements has a name \\
 $|x|$ & \texttt{abs x} & no bar notation yet \\
 $a = \sup S$ & \texttt{IsLeastUpperBound S a} & the supremum is a relation until a function is defined \\
@@ -137,9 +139,13 @@ Symbol & Name & Note \\
 \texttt{$\cap$} & \texttt{inter} &  \\
 \texttt{$\bigcup$} & \texttt{iUnion} & \texttt{i} for indexed; $\bigcup$ i, S i denotes Set.iUnion S; the body extends to the right, so write ($\bigcup$ i, S i) $\subseteq$ T; scoped to Aim \\
 \texttt{$\bigcap$} & \texttt{iInter} & \texttt{i} for indexed; $\bigcap$ i, S i denotes Set.iInter S; the body extends to the right, so write ($\bigcap$ i, S i) $\subseteq$ T; scoped to Aim \\
+\texttt{$\bigcup$ i $\in$ J} & \texttt{biUnion} & \texttt{b} for bounded: the index runs over a set; $\bigcup$ i $\in$ J, S i denotes Set.biUnion J S; scoped to Aim \\
+\texttt{$\bigcap$ i $\in$ J} & \texttt{biInter} & \texttt{b} for bounded: the index runs over a set; $\bigcap$ i $\in$ J, S i denotes Set.biInter J S; scoped to Aim \\
 \texttt{$\bigcup_0$} & \texttt{sUnion} & \texttt{s} for a set of sets; $\bigcup_0$ C denotes Set.sUnion C; scoped to Aim \\
 \texttt{$\bigcap_0$} & \texttt{sInter} & \texttt{s} for a set of sets; $\bigcap_0$ C denotes Set.sInter C; scoped to Aim \\
 \texttt{\textbackslash{}} & \texttt{sdiff} &  \\
+\texttt{$\triangle$} & \texttt{symmDiff} & S $\triangle$ T denotes Set.symmDiff S T; binds as $\cup$ does, so $\cap$ binds tighter; scoped to Aim \\
+\texttt{$\mathcal{P}$} & \texttt{powerset} & $\mathcal{P}$ S denotes Set.powerset S; binds as $\bigcup_0$ does; scoped to Aim \\
 \texttt{$^{c}$} & \texttt{compl} & S$^{c}$ denotes Set.compl S; notation is scoped to Aim \\
 \texttt{\{x \textbar{} p x\}} & \texttt{setOf} & set-builder; every set operation is defined with it; scoped to Aim \\
 \texttt{\{x $\in$ A \textbar{} p x\}} & \texttt{setOf} & separation; abbreviates \{x \textbar{} x $\in$ A $\land$ p x\}, so its membership lemma is mem\_setOf\_iff; scoped to Aim \\

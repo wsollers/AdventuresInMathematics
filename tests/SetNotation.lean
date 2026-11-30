@@ -1,4 +1,6 @@
-import Aim.SetTheory.Theorems.Indexed
+import Aim.SetTheory.Theorems.Powerset
+import Aim.SetTheory.Theorems.IndexSets
+import Aim.SetTheory.Theorems.SymmetricDifference
 import Aim.SetTheory.Interface.Class
 
 /-! Notation checks: inferred and explicit binders, nesting, scope, precedence,
@@ -39,6 +41,44 @@ example {X I : Type} (F : I → Aim.Set X) (x : X) :
     x ∈ (⋃ i, F i) ↔ ∃ i, x ∈ F i := by
   rw [Aim.Set.mem_iUnion_iff]
 
+-- ## Union and intersection over a set of indices
+
+example {X I : Type} (J : Aim.Set I) (F : I → Aim.Set X) :
+    (⋃ i ∈ J, F i) = Aim.Set.biUnion J F := by
+  rfl
+
+example {X I : Type} (J : Aim.Set I) (F : I → Aim.Set X) :
+    (⋂ i ∈ J, F i) = Aim.Set.biInter J F := by
+  rfl
+
+-- The set of indices is a whole term, and the body extends to the right.
+example {X I : Type} (J K : Aim.Set I) (F : I → Aim.Set X) (S : Aim.Set X) :
+    (⋃ i ∈ J ∪ K, F i ∩ S) = Aim.Set.biUnion (J ∪ K) (fun i => F i ∩ S) := by
+  rfl
+
+-- The index may be a set.
+example {X : Type} (C : Aim.Collection X) :
+    (⋂ S ∈ C, Sᶜ) = Aim.Set.biInter C (fun S => Sᶜ) := by
+  rfl
+
+example {X I : Type} (J : Aim.Set I) (F : I → Aim.Set X) (x : X) (i : I)
+    (hi : i ∈ J) (hx : x ∈ F i) : x ∈ (⋃ j ∈ J, F j) := by
+  rw [Aim.Set.mem_biUnion_iff]
+  exact ⟨i, hi, hx⟩
+
+/-- info: ∀ {X I : Type} (J : Aim.Set I) (F : I → Aim.Set X) (T : Aim.Set X), (⋃ i ∈ J, F i) ⊆ T : Prop -/
+#guard_msgs in
+#check ∀ {X I : Type} (J : Aim.Set I) (F : I → Aim.Set X) (T : Aim.Set X), (⋃ i ∈ J, F i) ⊆ T
+
+-- A named family is displayed with a bound index.
+/-- info: ∀ {X I : Type} (J : Aim.Set I) (F : I → Aim.Set X), (⋃ i ∈ J, F i) = ⋂ i ∈ J, F i : Prop -/
+#guard_msgs in
+#check ∀ {X I : Type} (J : Aim.Set I) (F : I → Aim.Set X), Aim.Set.biUnion J F = Aim.Set.biInter J F
+
+/-- info: ∀ {X : Type} (C : Aim.Collection X), (⋃₀ C)ᶜ = ⋂ S ∈ C, Sᶜ : Prop -/
+#guard_msgs in
+#check ∀ {X : Type} (C : Aim.Collection X), (⋃₀ C)ᶜ = (⋂ S ∈ C, Sᶜ)
+
 -- ## Union and intersection of a collection, and complement
 
 -- `⋃₀` binds tighter than `∩` and `⊆`; `ᶜ` binds tighter than everything.
@@ -61,6 +101,46 @@ example {X : Type} (S T : Aim.Set X) :
 example {X : Type} (S : Aim.Set X) :
     Sᶜᶜ = Aim.Set.compl (Aim.Set.compl S) := by
   rfl
+
+-- ## Symmetric difference and power set
+
+example {X : Type} (S T : Aim.Set X) :
+    S ∆ T = Aim.Set.symmDiff S T := by
+  rfl
+
+-- `∩` binds tighter than `∆`, as a product binds tighter than a sum.
+example {X : Type} (S T U : Aim.Set X) :
+    S ∩ T ∆ U = (S ∩ T) ∆ U := by
+  rfl
+
+example {X : Type} (S T U : Aim.Set X) :
+    S ∆ T ∩ U = S ∆ (T ∩ U) := by
+  rfl
+
+example {X : Type} (S T : Aim.Set X) :
+    S ∆ Tᶜ = Aim.Set.symmDiff S (Aim.Set.compl T) := by
+  rfl
+
+example {X : Type} (S : Aim.Set X) :
+    𝒫 S = Aim.Set.powerset S := by
+  rfl
+
+-- `𝒫` binds tighter than `∩`, and nests with `⋃₀` without parentheses.
+example {X : Type} (S T : Aim.Set X) :
+    𝒫 S ∩ 𝒫 T = (Aim.Set.powerset S) ∩ (Aim.Set.powerset T) := by
+  rfl
+
+example {X : Type} (S : Aim.Set X) :
+    ⋃₀ 𝒫 S = Aim.Set.sUnion (Aim.Set.powerset S) := by
+  rfl
+
+example {X : Type} (C : Aim.Collection X) :
+    𝒫 ⋃₀ C = Aim.Set.powerset (Aim.Set.sUnion C) := by
+  rfl
+
+/-- info: ∀ {X : Type} (S T : Aim.Set X), 𝒫 (S ∆ T) ⊆ 𝒫 (S ∪ T) : Prop -/
+#guard_msgs in
+#check ∀ {X : Type} (S T : Aim.Set X), 𝒫 (S ∆ T) ⊆ 𝒫 (S ∪ T)
 
 -- ## Set-builder, separation, and finite sets
 

@@ -174,6 +174,21 @@ theorem mem_sdiff_iff {X : Type u}
     exact h
 
 /-
+`mem_symmDiff_iff`
+
+An element belongs to the symmetric difference of `S` and `T` if and only if
+it belongs to exactly one of them: to `S` and not to `T`, or to `T` and not
+to `S`.
+
+  ∀ S T : Set X, ∀ x : X,  x ∈ S ∆ T ↔ (x ∈ S ∧ x ∉ T) ∨ (x ∈ T ∧ x ∉ S)
+
+The notation `S ∆ T` denotes `Set.symmDiff S T`.
+-/
+theorem mem_symmDiff_iff {X : Type u}
+  {S T : Set X} {x : X} : x ∈ S ∆ T ↔ (x ∈ S ∧ x ∉ T) ∨ (x ∈ T ∧ x ∉ S) := by
+  sorry
+
+/-
 `mem_compl_iff`
 
 An element belongs to the complement of `S` if and only if it does not
@@ -233,6 +248,40 @@ theorem mem_iInter_iff {X : Type u} {I : Type v}
     exact h
   · intro h
     exact h
+
+/-
+`mem_biUnion_iff`
+
+Let `(S i)` be a family of sets of elements of `X`, indexed by `i : I`, and
+let `J` be a set of indices. An element belongs to the union of the family
+over `J` if and only if it belongs to `S i` for at least one index `i` in `J`.
+
+  ∀ J : Set I, ∀ S : I → Set X, ∀ x : X,
+    x ∈ ⋃ i ∈ J, S i ↔ ∃ i : I, i ∈ J ∧ x ∈ S i
+
+The notation `⋃ i ∈ J, S i` denotes `Set.biUnion J S`.
+-/
+theorem mem_biUnion_iff {X : Type u} {I : Type v}
+  {J : Set I} {S : I → Set X} {x : X} :
+  x ∈ Set.biUnion J S ↔ ∃ i : I, i ∈ J ∧ x ∈ S i := by
+  sorry
+
+/-
+`mem_biInter_iff`
+
+Let `(S i)` be a family of sets of elements of `X`, indexed by `i : I`, and
+let `J` be a set of indices. An element belongs to the intersection of the
+family over `J` if and only if it belongs to `S i` for every index `i` in `J`.
+
+  ∀ J : Set I, ∀ S : I → Set X, ∀ x : X,
+    x ∈ ⋂ i ∈ J, S i ↔ ∀ i : I, i ∈ J → x ∈ S i
+
+The notation `⋂ i ∈ J, S i` denotes `Set.biInter J S`.
+-/
+theorem mem_biInter_iff {X : Type u} {I : Type v}
+  {J : Set I} {S : I → Set X} {x : X} :
+  x ∈ Set.biInter J S ↔ ∀ i : I, i ∈ J → x ∈ S i := by
+  sorry
 
 /-
 `mem_sUnion_iff`

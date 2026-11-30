@@ -55,13 +55,17 @@ Aim/SetTheory/
   Constructions/TypedSet/
     TypedSet.lean                 the type, ∈, Set.ext, set-builder, mem_setOf_iff
     Satisfies/SetInterface.lean   the certificate
-  Interface/Set.lean              ⊆ ∅ univ ∪ ∩ \ ᶜ ⋃ ⋂ ⋃₀ ⋂₀, defined by set-builder
+  Interface/Set.lean              ⊆ ∅ univ ∪ ∩ \ ∆ ᶜ, ⋃ and ⋂ over an index
+                                  type, over a set of indices, and over a
+                                  collection (⋃₀ ⋂₀), defined by set-builder
   Interface/Predicates.lean       Nonempty, Disjoint, Overlaps
   Interface/Class.lean            classes
   Interface/Collection.lean       sets of sets
   Interface/Family.lean           indexed families
+  Interface/Powerset.lean         the power set 𝒫
   Theorems/                       Membership, Predicates, Subset, Algebra,
-                                  Complement, Indexed
+                                  Complement, SymmetricDifference, Indexed,
+                                  IndexSets, Powerset
 ```
 
 ### Rules
