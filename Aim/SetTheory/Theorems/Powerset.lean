@@ -39,17 +39,35 @@ theorem mem_powerset_iff {X : Type u} {S T : Set X} :
 /-- The empty set belongs to every power set. -/
 theorem empty_mem_powerset {X : Type u} (S : Set X) :
     ∅ ∈ 𝒫 S := by
-  sorry
+  apply empty_subset
 
 /-- Every set belongs to its own power set. -/
 theorem mem_powerset_self {X : Type u} (S : Set X) :
     S ∈ 𝒫 S := by
-  sorry
+  apply subset_refl
 
 /-- Power set preserves and reflects inclusion. -/
 theorem powerset_subset_powerset_iff {X : Type u} {S T : Set X} :
     𝒫 S ⊆ 𝒫 T ↔ S ⊆ T := by
-  sorry
+  rw [subset_def]
+  rw [subset_def]
+  constructor
+  . -- Forward direction (→): 𝒫 S ⊆ 𝒫 T → S ⊆ T
+    intro lhs
+    -- Step 1: Instantiate `lhs` at the subset `S` itself
+    have hImp : S ∈ 𝒫 S → S ∈ 𝒫 T := lhs S
+    -- Step 2: Prove `S ∈ 𝒫 S` (since `S ⊆ S`)
+    have hS_in_PS : S ∈ 𝒫 S := by
+      rw [mem_powerset_iff, subset_def]
+      intro y hy
+      exact hy
+    -- Step 3: Apply `hImp` to get `S ∈ 𝒫 T`, then rewrite to `S ⊆ T`
+    have hS_in_PT : S ∈ 𝒫 T := hImp hS_in_PS
+    rw [mem_powerset_iff, subset_def] at hS_in_PT
+    exact hS_in_PT
+  . --
+
+    sorry
 
 /-- The power set of an intersection is the intersection of the power sets. -/
 theorem powerset_inter {X : Type u} (S T : Set X) :
