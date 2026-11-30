@@ -23,7 +23,18 @@ universe u v
 /-- A set belongs to the power set of `T` exactly when it is a subset of `T`. -/
 theorem mem_powerset_iff {X : Type u} {S T : Set X} :
     S ∈ 𝒫 T ↔ S ⊆ T := by
-  sorry
+  rw [subset_def]
+  constructor
+  . --
+    intro lhs
+    intro x
+    intro hS
+    rw [powerset] at lhs
+    have hxT : x ∈ T := lhs hS
+    exact hxT
+  . --
+    intro lhs x hxS
+    exact lhs x hxS
 
 /-- The empty set belongs to every power set. -/
 theorem empty_mem_powerset {X : Type u} (S : Set X) :

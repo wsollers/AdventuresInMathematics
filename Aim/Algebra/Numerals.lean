@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
+import Aim.Algebra.Laws.Operation
 
 /-!
 # Numerals
@@ -51,21 +52,23 @@ theorem two_eq_one_add_one {X : Type u}
     [One X] [Add X] : (2 : X) = 1 + 1 := by
   rfl
 
--- ## Statements to translate and prove
+-- ## Adding numerals
 --
--- Throughout, `X` is a type with a `1` and an associative addition, and
--- `m`, `n` are Lean natural numbers (the counts of ones).
+-- `m` and `n` are Lean's own `Nat`, the counts of ones that the digits of a
+-- literal stand for. They cannot be the project's natural numbers: `OfNat`
+-- supplies a Lean `Nat`. The same fact about the project's natural numbers
+-- is `natCast_add`, listed in `Archimedean.lean`.
 
-/-
-`numeral_add`
-
-Adding two sums of ones gives the sum of all the ones: the sum of `m + 1`
+/-- Adding two sums of ones gives the sum of all the ones: the sum of `m + 1`
 ones plus the sum of `n + 1` ones is the sum of `m + n + 2` ones.
 
   ∀ m n : Nat,  numeral m + numeral n = numeral (m + n + 1)
 
 This needs addition on `X` to be associative. It is the one lemma behind
-every numeric fact of the form `25 = 10 + 15`.
--/
+every numeric fact of the form `25 = 10 + 15`. -/
+theorem numeral_add {X : Type u}
+    [One X] [Add X] [IsAddAssoc X] (m n : Nat) :
+    (numeral m + numeral n : X) = numeral (m + n + 1) := by
+  sorry
 
 end Aim
