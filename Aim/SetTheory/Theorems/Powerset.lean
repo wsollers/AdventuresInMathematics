@@ -80,11 +80,45 @@ theorem powerset_subset_powerset_iff {X : Type u} {S T : Set X} :
 /-- The power set of an intersection is the intersection of the power sets. -/
 theorem powerset_inter {X : Type u} (S T : Set X) :
     𝒫 (S ∩ T) = 𝒫 S ∩ 𝒫 T := by
-  sorry
+  apply Set.ext
+  intro x
+  rw [mem_powerset_iff]
+  rw [mem_inter_iff]
+  rw [mem_powerset_iff]
+  constructor
+  . --
+    intro lhs
+    constructor
+    . --
+      rw [subset_def] at lhs
+      rw [subset_def]
+      intro xx hxx
+      have hxinter := lhs xx hxx
+      rw [mem_inter_iff] at hxinter
+      exact hxinter.1
+    . --
+      rw [mem_powerset_iff]
+      intro xx hxx
+      rw [subset_def] at lhs
+      have hinter := lhs xx hxx
+      rw [mem_inter_iff] at hinter
+      exact hinter.2
+  . --
+    rw [subset_def]
+    rw [mem_powerset_iff]
+    rw [subset_def]
+    rw [subset_def]
+    intro xx hxx gxx
+    rw [mem_inter_iff]
+    have hh := xx.1 hxx gxx
+    have gg := xx.2 hxx gxx
+    have hans := And.intro hh gg
+    exact hans
 
 /-- The union of two power sets lies in the power set of the union. -/
 theorem union_powerset_subset {X : Type u} (S T : Set X) :
     𝒫 S ∪ 𝒫 T ⊆ 𝒫 (S ∪ T) := by
+
   sorry
 
 /-- The power set of a difference is never the difference of the power sets:
@@ -96,7 +130,30 @@ theorem powerset_sdiff_ne {X : Type u} (S T : Set X) :
 /-- The only subset of the empty set is the empty set. -/
 theorem powerset_empty {X : Type u} :
     𝒫 (∅ : Set X) = {∅} := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . -- Forward direction (→)
+    intro hxP0
+    rw [mem_powerset_iff] at hxP0
+    rw [subset_def] at hxP0
+    rw [mem_singleton_iff]
+    apply Set.ext
+    intro xx
+    constructor
+    . -- xx ∈ x → xx ∈ ∅
+      have qq := hxP0 xx
+      exact qq
+    . -- xx ∈ ∅ → xx ∈ x
+      intro jj
+      contradiction
+  . -- Reverse direction (←)
+    rw [mem_powerset_iff]
+    rw [subset_def]
+    intro hx0 xx hxx
+    rw [mem_singleton_iff] at hx0
+    rw [hx0] at hxx
+    exact hxx
 
 /-- Every set is a subset of the universal set. -/
 theorem powerset_univ {X : Type u} :
