@@ -48,6 +48,16 @@
       "note": ""
     },
     {
+      "letters": "A, B",
+      "stands_for": "a set that bounds a relation",
+      "note": "the sets in a product `A ×ˢ B`; later a declared domain or codomain"
+    },
+    {
+      "letters": "R, Q",
+      "stands_for": "a relation",
+      "note": "a set of ordered pairs, so uppercase; `R` also names a complete ordered field, never in the same file"
+    },
+    {
       "letters": "x, y, z, a, b, c",
       "stands_for": "an element",
       "note": "elements are lowercase"
@@ -84,6 +94,30 @@
       "lean": "S ∆ T",
       "why": "Enderton and Halmos write the symmetric difference as a sum; here + is kept for numbers",
       "source": "Aim/SetTheory/Interface/Set.lean"
+    },
+    {
+      "standard": "A \\times B",
+      "lean": "A ×ˢ B",
+      "why": "× is the product of two types; the product of two sets has its own symbol",
+      "source": "Aim/SetTheory/Interface/Product.lean"
+    },
+    {
+      "standard": "(a, b) = \\{\\{a\\}, \\{a, b\\}\\}",
+      "lean": "Set.kuratowskiPair a b",
+      "why": "(a, b) is Lean's ordered pair of the type X × Y, whose terms may have different types; the Kuratowski pair needs one type and has its own name",
+      "source": "Aim/SetTheory/Constructions/KuratowskiPair/KuratowskiPair.lean"
+    },
+    {
+      "standard": "\\langle a, b \\rangle",
+      "lean": "(a, b)",
+      "why": "Enderton's angle brackets are Lean's general constructor brackets; the ordered pair is written with parentheses, as Feferman writes it",
+      "source": "Aim/SetTheory/Interface/Product.lean"
+    },
+    {
+      "standard": "\\operatorname{dom} R,\\ \\operatorname{ran} R",
+      "lean": "R.domain, R.range",
+      "why": "the domain and the range are named in words",
+      "source": "Aim/Relations/Interface/Relation.lean"
     },
     {
       "standard": "X \\text{ (as a set)}",
@@ -225,6 +259,7 @@
       {"group": "Sets", "symbol": "\\", "name": "sdiff", "note": ""},
       {"group": "Sets", "symbol": "∆", "name": "symmDiff", "note": "S ∆ T denotes Set.symmDiff S T; binds as ∪ does, so ∩ binds tighter; scoped to Aim"},
       {"group": "Sets", "symbol": "𝒫", "name": "powerset", "note": "𝒫 S denotes Set.powerset S; binds as ⋃₀ does; scoped to Aim"},
+      {"group": "Sets", "symbol": "×ˢ", "name": "prod", "note": "A ×ˢ B denotes Set.prod A B, the set of ordered pairs; binds tighter than ∩ and ∪; scoped to Aim"},
       {"group": "Sets", "symbol": "ᶜ", "name": "compl", "note": "Sᶜ denotes Set.compl S; notation is scoped to Aim"},
       {"group": "Sets", "symbol": "{x | p x}", "name": "setOf", "note": "set-builder; every set operation is defined with it; scoped to Aim"},
       {"group": "Sets", "symbol": "{x ∈ A | p x}", "name": "setOf", "note": "separation; abbreviates {x | x ∈ A ∧ p x}, so its membership lemma is mem_setOf_iff; scoped to Aim"},

@@ -62,7 +62,7 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## SET-001 — General relations and functions interfaces
 
-- **Status:** planned.
+- **Status:** active (started 1 December 2026 with the type of relations).
 - **Scope:** introduce sibling `Aim/Relations` and `Aim/Functions` developments
   when their first definitions are needed, including composition and identities;
   follow with function images, preimages, and their set laws.
@@ -74,8 +74,38 @@ Listing an item does not authorize work on it in an unrelated task.
   the bridge theorems, the laws of operations and of relations, products,
   partitions and refinement, and the stage order. It is a design, not authorization
   to implement; its deferred parts each wait for a first consumer.
-- **Context:** [set reading and development sequence](Aim/SetTheory/READINGS.MD).
-  Work follows the current set foundations when the user resumes this stage.
+- **Context:** [set reading and development sequence](Aim/SetTheory/READINGS.MD)
+  and [relations reading guide](Aim/Relations/READINGS.MD) (Feferman,
+  Enderton, Jech, Tarski, Givant; written 1 December 2026).
+- **Progress (1 December 2026):** the folder `Aim/Relations` exists with
+  [Interface/Relation.lean](Aim/Relations/Interface/Relation.lean) and its
+  [aggregator](Aim/Relations/RelationsAggregator.lean). No contract class
+  and no `Constructions` folder: a relation is a set of pairs, so the set
+  contract already covers it. Written so far, following Feferman §2.3: the
+  product of two sets `×ˢ`
+  ([Interface/Product.lean](Aim/SetTheory/Interface/Product.lean), stage 0
+  of the design), and the type `Relation` with `domain` and `range` (the
+  start of stage 1). Their six statements are learner stubs in
+  [Theorems/Product.lean](Aim/SetTheory/Theorems/Product.lean) and
+  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean); each was
+  proved in a scratch file, so each is provable as stated. Examples are in
+  [tests/Relations.lean](tests/Relations.lean). Also written: the pair
+  `{a, b}` in [Interface/Pair.lean](Aim/SetTheory/Interface/Pair.lean),
+  with three learner stubs in
+  [Theorems/Pair.lean](Aim/SetTheory/Theorems/Pair.lean); and the ordered
+  pair contract
+  ([Interface/OrderedPairInterface.lean](Aim/SetTheory/Interface/OrderedPairInterface.lean))
+  with two constructions, each with a certificate: Lean's `(a, b)`
+  ([LeanPair](Aim/SetTheory/Constructions/LeanPair/LeanPair.lean), one
+  stub) and the Kuratowski pair `{{a}, {a, b}}`
+  ([KuratowskiPair](Aim/SetTheory/Constructions/KuratowskiPair/KuratowskiPair.lean),
+  two stubs). All six stubs were proved in a scratch file. Relations use
+  Lean's ordered pair directly and do not assume the contract; the
+  Kuratowski pair needs both terms in one type. A ZFC Kuratowski pair
+  waits for SET-002. Tuples wait for the linear algebra notes. Pair
+  binders, the other
+  views and operations of stage 1, and every later stage are not written.
+  `Aim/Functions` does not exist.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
@@ -168,6 +198,7 @@ Listing an item does not authorize work on it in an unrelated task.
 
 - [Logic layout and checklist](Aim/Logic/logic-todo.md).
 - [Set theory reading and proof sequence](Aim/SetTheory/READINGS.MD).
+- [Relations reading guide and proof sequence](Aim/Relations/READINGS.MD).
 - [Order theory readings and deferred lattice/completeness work](Aim/OrderTheory/READINGS.MD).
 - [Natural-number architecture and deferred laws](architecture/natural-numbers.md).
 - [Algebra statement worklist](Aim/Algebra/OrderedField_Lemmas.md).

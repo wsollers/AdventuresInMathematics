@@ -1,0 +1,50 @@
+import Aim.SetTheory.Interface.Product
+
+/-!
+# Relations
+
+A relation between elements of `X` and elements of `Y` is a set of ordered
+pairs `(x, y)` with `x : X` and `y : Y`. It is an abbreviation, not a new
+type: a relation is a set, so membership, inclusion, union, intersection,
+difference and complement of relations are the set operations, and every set
+theorem applies to a relation as stated.
+
+`(x, y) ∈ R` says that `R` holds between `x` and `y`.
+
+"`R` is a relation between elements of `A` and elements of `B`", for sets
+`A` and `B`, is the statement `R ⊆ A ×ˢ B`. The domain and the range of `R`
+are the smallest such sets.
+
+Lean has no type of relations. It writes a relation as a two-place predicate
+`X → Y → Prop`. This file does not use that form; the link between the two is
+part of the design in `architecture/relations-functions-maps.md`.
+
+Sources: Feferman, *The Number Systems*, §2.3, pp. 39–40; Enderton,
+*Elements of Set Theory*, chapter 3, p. 40; Jech, *Set Theory*, 3rd edition,
+chapter 1, p. 10. The reading guide is `Aim/Relations/READINGS.MD`.
+-/
+
+namespace Aim
+
+universe u v
+
+/-- A relation between elements of `X` and elements of `Y` is a set of
+ordered pairs. -/
+abbrev Relation (X : Type u) (Y : Type v) : Type (max u v) :=
+  Set (X × Y)
+
+namespace Relation
+
+/-- The domain of `R`: the set of all `x` such that `(x, y) ∈ R` for some
+`y`. Feferman (2:3-15). -/
+def domain {X : Type u} {Y : Type v} (R : Relation X Y) : Set X :=
+  {x | ∃ y : Y, (x, y) ∈ R}
+
+/-- The range of `R`: the set of all `y` such that `(x, y) ∈ R` for some
+`x`. Feferman (2:3-16). -/
+def range {X : Type u} {Y : Type v} (R : Relation X Y) : Set Y :=
+  {y | ∃ x : X, (x, y) ∈ R}
+
+end Relation
+
+end Aim

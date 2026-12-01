@@ -9,7 +9,16 @@ The core definitions below were typechecked against `Aim.Set` in a scratch
 file on 29 November 2026, as were a representative operation law of each
 kind and its bridge to the mixins now in `Aim/Algebra/Laws/Operation.lean`, and the
 definitions of products, partitions, refinement, classes and the quotient
-map. No Lean file was added to the project.
+map. No Lean file was added to the project then.
+
+Implementation started on 1 December 2026, in the order of Feferman §2.3.
+Written so far: `Set.prod` with `×ˢ` in
+`Aim/SetTheory/Interface/Product.lean`, and the type `Relation` with
+`domain` and `range` in `Aim/Relations/Interface/Relation.lean`. Their
+statements are learner stubs in the two `Theorems` files. Nothing else in
+this document is written yet. See
+[Interface, contract and certificates](#interface-contract-and-certificates)
+for why the folder has no contract class and no `Constructions` folder.
 
 ## Requirements
 
@@ -76,6 +85,10 @@ applies to it.
 
 Function types, application, `fun`, composition `g ∘ f` and `id` are Lean's
 own. So are ordered pairs `X × Y`, the subtype `{x : X // x ∈ A}` and `∃`.
+The ordered pair has a contract, `OrderedPairInterface`, and Lean's `(a, b)`
+is certified against it as the construction `LeanPair`. The Kuratowski pair
+`{{a}, {a, b}}` is a second construction; it needs both terms in one type,
+so relations do not use it. The layout is in `architecture/set-interfaces.md`.
 These are core Lean, not Mathlib. Redefining them would give up native use,
 which is the first requirement.
 
@@ -83,6 +96,37 @@ Everything named in this document is project-owned, including `Injective`,
 `Surjective`, `image` and `preimage`. Lean's `Function.Injective` and
 Mathlib's `Set.image` are not used; agreement with them belongs to the
 separate `validation/mathlib` package.
+
+## Interface, contract and certificates
+
+`Aim/Relations` has an `Interface` folder for its definitions and a
+`Theorems` folder for its laws, as `Aim/PeanoSystem` does. It has no
+contract class, no `Constructions` folder and no `Satisfies` file.
+
+- **No contract.** A contract states what every construction must supply.
+  For sets that is membership, extensionality and comprehension. A relation
+  is the set `Set (X × Y)`, so those three are already supplied by the set
+  contract at the type `X × Y`. A relation adds no primitive of its own.
+- **Lean has no relation type to certify against.** Lean core writes a
+  relation as a two-place predicate, `X → Y → Prop`. For a relation on one
+  type it supplies `Equivalence`, `Setoid`, `Subrelation`, `InvImage`,
+  `Relation.TransGen`, `WellFounded` and the classes `Std.Refl`,
+  `Std.Antisymm`, `Std.Total` and `Std.Irrefl`. It has no domain, range,
+  converse, composition or single-valuedness. Checked against the
+  toolchain sources for Lean 4.32.1 on 1 December 2026.
+- **The certificate is the bridge to the predicate form.**
+  `Relation.ofPred` and the lemma `(x, y) ∈ Relation.ofPred r ↔ r x y`,
+  specified under [Level 1](#level-1-relations), say that a relation here
+  and a two-place predicate in Lean carry the same information. When the
+  laws of a relation on one set are written, each gets a statement that it
+  agrees with Lean's form, for example `Equivalence` for the predicate of
+  an equivalence on the whole type.
+- **Mathlib.** Agreement with Mathlib's relations belongs to the separate
+  `validation/mathlib` package, as SET-003 does for sets.
+
+Lean core's namespace `Relation` and the project's `Aim.Relation` do not
+collide: inside `namespace Aim`, `Relation.TransGen` still resolves to
+core.
 
 ## Prerequisites in set theory
 

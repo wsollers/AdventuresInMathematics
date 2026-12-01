@@ -34,6 +34,8 @@ J, K & a set of indices & a set of elements of the index type \texttt{I} \\
 S, T & a set & sets are uppercase \\
 C, D & a collection: a set of sets & also a class, which in the typed construction is a set \\
 F, G & an indexed family of sets &  \\
+A, B & a set that bounds a relation & the sets in a product \texttt{A $\times^{s}$ B}; later a declared domain or codomain \\
+R, Q & a relation & a set of ordered pairs, so uppercase; \texttt{R} also names a complete ordered field, never in the same file \\
 x, y, z, a, b, c & an element & elements are lowercase \\
 m, n, k & a natural number &  \\
 $\varepsilon$ & a positive element of an ordered field &  \\
@@ -52,6 +54,10 @@ Standard & In Lean & Why \\
 \midrule
 \endhead
 $A + B \text{ (symmetric difference)}$ & \texttt{S $\triangle$ T} & Enderton and Halmos write the symmetric difference as a sum; here + is kept for numbers \\
+$A \times B$ & \texttt{A $\times^{s}$ B} & $\times$ is the product of two types; the product of two sets has its own symbol \\
+$(a, b) = \{\{a\}, \{a, b\}\}$ & \texttt{Set.kuratowskiPair a b} & (a, b) is Lean's ordered pair of the type X $\times$ Y, whose terms may have different types; the Kuratowski pair needs one type and has its own name \\
+$\langle a, b \rangle$ & \texttt{(a, b)} & Enderton's angle brackets are Lean's general constructor brackets; the ordered pair is written with parentheses, as Feferman writes it \\
+$\operatorname{dom} R,\ \operatorname{ran} R$ & \texttt{R.domain, R.range} & the domain and the range are named in words \\
 $X \text{ (as a set)}$ & \texttt{Set.univ} & a type is not a set; the set of all its elements has a name \\
 $|x|$ & \texttt{abs x} & no bar notation yet \\
 $a = \sup S$ & \texttt{IsLeastUpperBound S a} & the supremum is a relation until a function is defined \\
@@ -146,6 +152,7 @@ Symbol & Name & Note \\
 \texttt{\textbackslash{}} & \texttt{sdiff} &  \\
 \texttt{$\triangle$} & \texttt{symmDiff} & S $\triangle$ T denotes Set.symmDiff S T; binds as $\cup$ does, so $\cap$ binds tighter; scoped to Aim \\
 \texttt{$\mathcal{P}$} & \texttt{powerset} & $\mathcal{P}$ S denotes Set.powerset S; binds as $\bigcup_0$ does; scoped to Aim \\
+\texttt{$\times^{s}$} & \texttt{prod} & A $\times^{s}$ B denotes Set.prod A B, the set of ordered pairs; binds tighter than $\cap$ and $\cup$; scoped to Aim \\
 \texttt{$^{c}$} & \texttt{compl} & S$^{c}$ denotes Set.compl S; notation is scoped to Aim \\
 \texttt{\{x \textbar{} p x\}} & \texttt{setOf} & set-builder; every set operation is defined with it; scoped to Aim \\
 \texttt{\{x $\in$ A \textbar{} p x\}} & \texttt{setOf} & separation; abbreviates \{x \textbar{} x $\in$ A $\land$ p x\}, so its membership lemma is mem\_setOf\_iff; scoped to Aim \\

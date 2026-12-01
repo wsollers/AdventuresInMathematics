@@ -58,6 +58,13 @@ Aim/SetTheory/
   Constructions/ZFCSet/
     ZFCSet.lean                   scaffold, no declarations yet
     Satisfies/SetInterface.lean   scaffold for its certificate
+  Interface/OrderedPairInterface.lean   the ordered pair contract
+  Constructions/LeanPair/
+    LeanPair.lean                 Lean's (a, b) and its law
+    Satisfies/OrderedPairInterface.lean   the certificate
+  Constructions/KuratowskiPair/
+    KuratowskiPair.lean           {{a}, {a, b}} and its law
+    Satisfies/OrderedPairInterface.lean   the certificate
   Interface/Set.lean              ⊆ ∅ univ ∪ ∩ \ ∆ ᶜ, ⋃ and ⋂ over an index
                                   type, over a set of indices, and over a
                                   collection (⋃₀ ⋂₀), defined by set-builder
@@ -66,9 +73,12 @@ Aim/SetTheory/
   Interface/Collection.lean       sets of sets
   Interface/Family.lean           indexed families
   Interface/Powerset.lean         the power set 𝒫
+  Interface/Pair.lean             the pair {a, b}
+  Interface/Product.lean          the product of two sets ×ˢ
   Theorems/                       Membership, Predicates, Subset, Algebra,
                                   Complement, Difference, SymmetricDifference,
-                                  Indexed, IndexSets, Powerset
+                                  Indexed, IndexSets, Powerset, Pair,
+                                  Product
 ```
 
 ### Rules
@@ -124,6 +134,27 @@ It is shaped like Mathlib's `Set`. Lean's core library has no set type, so
 that agreement can only be stated against Mathlib, and it lives in the
 separate package `validation/mathlib`. Today that file proves the two round
 trips only; the full comparison is SET-003.
+
+### Ordered pairs (built)
+
+The ordered pair has a contract of its own, `OrderedPairInterface`: a
+pairing with one law, that two pairs are equal exactly when their first
+terms are equal and their second terms are equal. Two constructions
+certify against it.
+
+- `LeanPair` is Lean's `(a, b)` of the type `X × Y`. It is core Lean, not
+  Mathlib, so its certificate is in the project, as the certificates of
+  `LeanNat` and `LeanEquality` are. Its terms may have different types. It
+  is the ordered pair that the product of two sets and relations use.
+- `KuratowskiPair` is the collection `{{a}, {a, b}}`. Both terms have one
+  type. It belongs with the axiomatic set theories, where every object is a
+  set; the ZFC construction gets its own Kuratowski pair and certificate
+  when SET-002 starts.
+
+Other subjects write `(a, b)` directly and never assume the contract, in
+the same way that they use `Aim.Set` and never assume `SetInterface`. The
+contract does not say that every element of the pair type is a pair; that
+property is not stated yet.
 
 ### ZFC and NBG (later)
 

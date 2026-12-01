@@ -1,0 +1,68 @@
+import Aim.SetTheory.Theorems.Product
+import Aim.Relations.Interface.Relation
+
+/-!
+# Domain and range of a relation
+
+Statements are exercises for the learner, ordered by dependency.
+
+Throughout, `X` and `Y` are types, `R` is a relation between elements of `X`
+and elements of `Y`, `A` is a set of elements of `X`, `B` is a set of
+elements of `Y`, `x` is an element of `X` and `y` is an element of `Y`.
+
+Source: Feferman, *The Number Systems*, §2.3, p. 40.
+-/
+
+namespace Aim
+namespace Relation
+
+universe u v
+
+/-- An element `x` belongs to the domain of `R` exactly when `(x, y) ∈ R`
+for some `y`. Feferman (2:3-15). -/
+theorem mem_domain_iff {X : Type u} {Y : Type v} {R : Relation X Y} {x : X} :
+    x ∈ R.domain ↔ ∃ y : Y, (x, y) ∈ R := by
+  constructor
+  . --
+    intro hxDomain
+    rw [domain] at hxDomain
+    exact hxDomain
+  . --
+    intro hxyInR
+    rw [domain]
+    exact hxyInR
+
+
+/-- An element `y` belongs to the range of `R` exactly when `(x, y) ∈ R`
+for some `x`. Feferman (2:3-16). -/
+theorem mem_range_iff {X : Type u} {Y : Type v} {R : Relation X Y} {y : Y} :
+    y ∈ R.range ↔ ∃ x : X, (x, y) ∈ R := by
+  constructor
+  . --
+    rw [range]
+    intro hyR
+    exact hyR
+  . --
+    rw [range]
+    intro hxR
+    exact hxR
+
+/-- A relation is contained in the product of its domain and its range.
+Feferman (2:3-17). -/
+theorem subset_domain_prod_range {X : Type u} {Y : Type v} (R : Relation X Y) :
+    R ⊆ R.domain ×ˢ R.range := by
+  sorry
+
+/-- `R` is a relation between elements of `A` and elements of `B` exactly
+when its domain lies in `A` and its range lies in `B`. The domain and the
+range are therefore the smallest sets that `R` holds between.
+
+The forward direction is Feferman (2:3-18). The converse follows from
+(2:3-17) and (2:3-14). -/
+theorem subset_prod_iff {X : Type u} {Y : Type v} {R : Relation X Y}
+    {A : Set X} {B : Set Y} :
+    R ⊆ A ×ˢ B ↔ R.domain ⊆ A ∧ R.range ⊆ B := by
+  sorry
+
+end Relation
+end Aim
