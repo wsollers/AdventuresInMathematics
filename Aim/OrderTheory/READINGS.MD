@@ -16,6 +16,28 @@ Start with preorders and partial orders, alongside the existing total-order
 development. Lattice interfaces are deferred for now. Bounds and completeness
 proofs can be revisited as they arise in the later real-number constructions.
 
+## References recorded so far
+
+Davey and Priestley, *Introduction to Lattices and Order*, chapter 1:
+
+| Section | Page | Content | File |
+| --- | --- | --- | --- |
+| 1.2 | 2 | non-comparability, written `x ∥ y` | `Comparability.lean` |
+| 1.3 | 3 | chains and antichains; a subset of either is one | `Chains.lean` |
+| 1.23 | 16 | maximal and minimal elements, and how they differ from greatest and least | `Bounds.lean`, `Chains.lean` |
+
+## Proof sequence for chains
+
+1. `Comparability.lean`: the two definitions by name, then comparable
+   elements, incomparable elements, and totality.
+2. `Bounds.lean`, section 11: a greatest element is maximal.
+3. `Chains.lean`: chains, antichains, sets that are both, total orders, and
+   the maximal elements of chains and antichains.
+
+Waiting on other subjects: finite chains, width and height need finite sets
+([cardinality design](../../architecture/cardinality.md)); Zorn's lemma and
+the Hausdorff maximal principle need the axiom of choice.
+
 Keep source-specific definitions and conventions explicit when translating
 statements into the project-owned Lean interfaces. Preserve proof stubs for
 the learner unless a proof is requested.

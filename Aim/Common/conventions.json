@@ -241,6 +241,7 @@
       {"group": "Algebra", "symbol": "∣", "name": "dvd", "note": "divides"},
       {"group": "Order", "symbol": "<", "name": "lt, gt", "note": "`gt` only when the two sides are swapped; see Patterns"},
       {"group": "Order", "symbol": "≤", "name": "le, ge", "note": "`ge` only when the two sides are swapped; see Patterns"},
+      {"group": "Order", "symbol": "∥", "name": "incomparable", "note": "a ∥ b denotes Incomparable a b: neither a ≤ b nor b ≤ a; scoped to Aim"},
       {"group": "Order", "symbol": "⊔", "name": "sup", "note": "the least upper bound of two elements"},
       {"group": "Order", "symbol": "⊓", "name": "inf", "note": "the greatest lower bound of two elements"},
       {"group": "Order", "symbol": "⨆", "name": "iSup", "note": "of an indexed family; `sSup` of a set"},

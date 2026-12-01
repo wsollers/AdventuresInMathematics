@@ -1097,7 +1097,9 @@ Deferred, each until its first consumer:
   The expected consumer is a restatement of the ordered-field axioms.
 - Unions of compatible families and chains.
 - A bundled bijection between two sets, carrying both directions. The
-  expected consumer is equinumerosity and cardinality.
+  expected consumer was equinumerosity. The
+  [cardinality design](cardinality.md) defines equinumerosity by a graph
+  and does not need the bundle, so this waits for another consumer.
 - Computable variants of `union` and `extend`.
 
 ## Not planned

@@ -8,8 +8,8 @@ import Aim.OrderTheory.OrderRelations
 # Bounds
 
 The vocabulary of bounds for a set of elements of an ordered type: upper and
-lower bounds, boundedness, greatest and least elements, and least upper and
-greatest lower bounds.
+lower bounds, boundedness, greatest and least elements, least upper and
+greatest lower bounds, and maximal and minimal elements.
 
 Everything here needs only a relation `≤` on the type `X`. Nothing assumes
 that `X` is a field, or that the order is total. A theorem that needs a law
@@ -24,7 +24,8 @@ The file has two parts.
 
     bounded above  ⟸  has a least upper bound  ⟸  has a greatest element
 
-  and the same on the lower side.
+  and the same on the lower side. Maximal and minimal elements come last:
+  a greatest element is maximal, and the converse fails.
 
 Each concept with a short Lean name also has a readable full name, which is
 an `abbrev` for it. Theorems are named after the Lean name and apply to both.
@@ -171,9 +172,31 @@ abbrev IsGreatestLowerBound {X : Type u} [LE X]
   (S : Set X) (a : X) : Prop :=
   IsGLB S a
 
+-- ## 6. Maximal and minimal elements
+
+/-- `a` is a maximal element of `S`: `a` belongs to `S` and no other element
+of `S` is above it.
+
+  IsMaximal S a  :⟺  a ∈ S ∧ ∀ x : X, x ∈ S → a ≤ x → a = x
+
+A greatest element is above every element of `S`. A maximal element only
+has nothing of `S` above it, so a set can have several, or none.
+Davey and Priestley, 1.23. -/
+def IsMaximal {X : Type u} [LE X]
+  (S : Set X) (a : X) : Prop :=
+  a ∈ S ∧ ∀ x : X, x ∈ S → a ≤ x → a = x
+
+/-- `a` is a minimal element of `S`: `a` belongs to `S` and no other element
+of `S` is below it.
+
+  IsMinimal S a  :⟺  a ∈ S ∧ ∀ x : X, x ∈ S → x ≤ a → a = x -/
+def IsMinimal {X : Type u} [LE X]
+  (S : Set X) (a : X) : Prop :=
+  a ∈ S ∧ ∀ x : X, x ∈ S → x ≤ a → a = x
+
 -- # Part 2. Theorems
 
--- ## 6. Membership in the sets of bounds
+-- ## 7. Membership in the sets of bounds
 
 /-- An element belongs to the set of upper bounds of `S` if and only if it is
 an upper bound of `S`.
@@ -197,7 +220,7 @@ lemma mem_lowerBounds_iff {X : Type u} [LE X]
   {S : Set X} {a : X} : a ∈ lowerBounds S ↔ IsLowerBound S a := by
   sorry
 
--- ## 7. The upper side: bounded above ⟸ supremum ⟸ maximum
+-- ## 8. The upper side: bounded above ⟸ supremum ⟸ maximum
 
 /-- A set that has an upper bound is bounded above.
 
@@ -244,7 +267,7 @@ proposition IsLUB.isGreatest_of_mem {X : Type u} [LE X]
   {S : Set X} {a : X} (h : IsLUB S a) (ha : a ∈ S) : IsGreatest S a := by
   sorry
 
--- ## 8. The lower side: bounded below ⟸ infimum ⟸ minimum
+-- ## 9. The lower side: bounded below ⟸ infimum ⟸ minimum
 
 /-- A set that has a lower bound is bounded below.
 
@@ -291,7 +314,7 @@ proposition IsGLB.isLeast_of_mem {X : Type u} [LE X]
   {S : Set X} {a : X} (h : IsGLB S a) (ha : a ∈ S) : IsLeast S a := by
   sorry
 
--- ## 9. Uniqueness
+-- ## 10. Uniqueness
 --
 -- These need `≤` to be antisymmetric, and nothing more. The first two are
 -- the real proofs. The last two are the first two applied to the set of
@@ -323,6 +346,40 @@ corollary IsLUB.unique {X : Type u} [LE X] [IsLEAntisymm X]
   ∀ S : Set X, ∀ a b : X,  IsGLB S a → IsGLB S b → a = b -/
 corollary IsGLB.unique {X : Type u} [LE X] [IsLEAntisymm X]
   {S : Set X} {a b : X} (ha : IsGLB S a) (hb : IsGLB S b) : a = b := by
+  sorry
+
+-- ## 11. Maximal and minimal elements
+--
+-- A greatest element is maximal when `≤` is antisymmetric. The second pair
+-- needs no law of order: a greatest element is above every maximal element,
+-- so it is equal to it.
+
+/-- A greatest element is a maximal element.
+
+  ∀ S : Set X, ∀ a : X,  IsGreatest S a → IsMaximal S a -/
+proposition IsGreatest.isMaximal {X : Type u} [LE X] [IsLEAntisymm X]
+  {S : Set X} {a : X} (h : IsGreatest S a) : IsMaximal S a := by
+  sorry
+
+/-- A least element is a minimal element.
+
+  ∀ S : Set X, ∀ a : X,  IsLeast S a → IsMinimal S a -/
+proposition IsLeast.isMinimal {X : Type u} [LE X] [IsLEAntisymm X]
+  {S : Set X} {a : X} (h : IsLeast S a) : IsMinimal S a := by
+  sorry
+
+/-- If `S` has a greatest element, it is the only maximal element of `S`.
+
+  ∀ S : Set X, ∀ a b : X,  IsMaximal S b → IsGreatest S a → b = a -/
+lemma IsMaximal.eq_of_isGreatest {X : Type u} [LE X]
+  {S : Set X} {a b : X} (hb : IsMaximal S b) (ha : IsGreatest S a) : b = a := by
+  sorry
+
+/-- If `S` has a least element, it is the only minimal element of `S`.
+
+  ∀ S : Set X, ∀ a b : X,  IsMinimal S b → IsLeast S a → b = a -/
+lemma IsMinimal.eq_of_isLeast {X : Type u} [LE X]
+  {S : Set X} {a b : X} (hb : IsMinimal S b) (ha : IsLeast S a) : b = a := by
   sorry
 
 end Aim

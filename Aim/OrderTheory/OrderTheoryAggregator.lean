@@ -5,9 +5,11 @@ import Aim.OrderTheory.OrderRelations
 import Aim.OrderTheory.Preorder
 import Aim.OrderTheory.PartialOrder
 import Aim.OrderTheory.TotalOrder
+import Aim.OrderTheory.Comparability
 import Aim.OrderTheory.MinMax
 import Aim.OrderTheory.Between
 import Aim.OrderTheory.Bounds
+import Aim.OrderTheory.Chains
 import Aim.OrderTheory.SetOrder
 import Aim.OrderTheory.Intervals
 import Aim.OrderTheory.Completeness
@@ -15,6 +17,7 @@ import Aim.OrderTheory.Completeness
 /-!
 # Order Theory Module Aggregator
 
-Exports preorders, partial and total orders, maximum and minimum, bounds, order completeness and
+Exports preorders, partial and total orders, comparable and incomparable elements, maximum and
+minimum, bounds with maximal and minimal elements, chains and antichains, order completeness and
 density.
 -/

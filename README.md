@@ -60,15 +60,18 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/SetTheory/Theorems/Membership.lean`](Aim/SetTheory/Theorems/Membership.lean) — One membership lemma for each set operation; with extensionality and `mem_setOf_iff`, the contract for `Set`.
    - [`Aim/SetTheory/SetTheoryAggregator.lean`](Aim/SetTheory/SetTheoryAggregator.lean) — Aggregator.
    - Design: [`architecture/set-interfaces.md`](architecture/set-interfaces.md).
+   - Planned, not started: finite sets, equinumerosity, counting and countable sets. Design and dependencies: [`architecture/cardinality.md`](architecture/cardinality.md).
 6. **Order Theory** (declarations directly in `namespace Aim`)
    - [`Aim/OrderTheory/OrderRelations.lean`](Aim/OrderTheory/OrderRelations.lean) — Individual comparison laws, optional decidability, and simple law wrappers.
    - [`Aim/OrderTheory/READINGS.MD`](Aim/OrderTheory/READINGS.MD) — Reading sequence: Davey and Priestley, then Grätzer, then Schröder.
    - [`Aim/OrderTheory/Preorder.lean`](Aim/OrderTheory/Preorder.lean) — Bundles reflexivity, transitivity, and linked strict comparison; derives strict and mixed comparison lemmas.
    - [`Aim/OrderTheory/PartialOrder.lean`](Aim/OrderTheory/PartialOrder.lean) — `PartialOrder` extends `Preorder` with antisymmetry and its comparison lemmas.
    - [`Aim/OrderTheory/TotalOrder.lean`](Aim/OrderTheory/TotalOrder.lean) — `TotalOrder` extends `PartialOrder` with totality; strict comparison is inherited and decidability is separate.
+   - [`Aim/OrderTheory/Comparability.lean`](Aim/OrderTheory/Comparability.lean) — Comparable and incomparable elements, `a ∥ b`; totality as comparability of every pair. Learner theorem stubs.
    - [`Aim/OrderTheory/MinMax.lean`](Aim/OrderTheory/MinMax.lean) — Maximum and minimum from decidable comparison.
    - [`Aim/OrderTheory/Between.lean`](Aim/OrderTheory/Between.lean) — Inclusive and strict betweenness.
-   - [`Aim/OrderTheory/Bounds.lean`](Aim/OrderTheory/Bounds.lean) — Upper and lower bounds, boundedness, greatest and least elements, least upper and greatest lower bounds.
+   - [`Aim/OrderTheory/Bounds.lean`](Aim/OrderTheory/Bounds.lean) — Upper and lower bounds, boundedness, greatest and least elements, least upper and greatest lower bounds, maximal and minimal elements.
+   - [`Aim/OrderTheory/Chains.lean`](Aim/OrderTheory/Chains.lean) — Chains and antichains as properties of a set; in a chain a maximal element is the greatest, and in an antichain every element is maximal. Learner theorem stubs.
    - [`Aim/OrderTheory/SetOrder.lean`](Aim/OrderTheory/SetOrder.lean) — Separation and Egli–Milner comparisons of sets; learner theorem stubs.
    - [`Aim/OrderTheory/Intervals.lean`](Aim/OrderTheory/Intervals.lean) — Intervals and rays as sets, with membership and endpoint theorem stubs over the required order interfaces.
    - [`Aim/OrderTheory/Completeness.lean`](Aim/OrderTheory/Completeness.lean) — The least-upper-bound property and its consequences; dense orders.

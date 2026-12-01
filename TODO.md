@@ -110,6 +110,60 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Files:** [validation set comparison](validation/mathlib/AimMathlibValidation/Set.lean),
   which today proves the two round trips only.
 
+## CARD-001 — Finite sets, equinumerosity, counting and countable sets
+
+- **Status:** planned (design written 30 November 2026; its five open
+  decisions are not settled, and implementation needs explicit
+  authorization).
+- **Scope:** four layers. Finite and infinite sets, defined from sets alone.
+  Equinumerosity and domination, with Cantor's theorem and
+  Schröder–Bernstein. Counting with natural numbers and the pigeonhole
+  principle. Countable and uncountable sets. Cardinal numbers as objects are
+  outside the scope.
+- **Completion condition:** the five decisions are settled with the user, and
+  layers 0 to 3 are present, documented, and compile with their statements.
+  Learner proofs may remain explicit stubs; statement coverage must not be
+  reported as proof completion.
+- **Design:** [cardinality](architecture/cardinality.md). Its core
+  definitions were typechecked in a scratch file; no Lean file was added.
+- **Dependencies:** layer 0 needs nothing that is missing. Layer 1 needs
+  SET-001 stages 0 to 4. Layers 2 and 3 also need the order and addition on
+  the natural numbers ([natural numbers](architecture/natural-numbers.md),
+  scope items 2 and 3). The design lists the rest, including the results
+  that need the axiom of choice.
+- **Consumers:** finite chains in order theory
+  ([order readings](Aim/OrderTheory/READINGS.MD)), finite subcovers in
+  topology, and countability of the rationals and uncountability of a
+  complete ordered field.
+
+## NAT-001 — Peano systems, iteration, and arithmetic on the natural numbers
+
+- **Status:** planned (plan written 30 November 2026; its five open
+  decisions are not settled, and writing the Lean files needs explicit
+  authorization).
+- **Scope:** nine stages. The Peano system shown to be sound (it exists, its
+  axioms are independent). Induction and the successor. The iteration
+  theorem with the data and the function named by one predicate. The
+  isomorphism of Peano systems and recursion whose step sees the index. The
+  operation laws and bundles that arithmetic needs. The zero-based and
+  one-based markers. Additive arithmetic with order and strong induction.
+  One-based arithmetic. Multiplication.
+- **Completion condition:** the five decisions are settled with the user,
+  and stages 0 to 8 are present, documented, and compile, each stage started
+  only when the statements it depends on are proved. Other learner proofs
+  may remain explicit stubs; statement coverage must not be reported as
+  proof completion.
+- **Design:** [natural numbers](architecture/natural-numbers.md#plan). Its
+  core definitions and the statements it marks as checked were typechecked
+  in a scratch file; no Lean file was added.
+- **Dependencies:** stages 0 to 3 need nothing that is missing. Stage 4 is
+  track A of SET-001. Decision 3 decides whether the proof of the iteration
+  theorem waits for SET-001 stages 0 to 2.
+- **Consumers:** CARD-001 layers 2 and 3, the cast and the Archimedean
+  property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
+  construction of the integers.
+- **Readings:** [number systems](Aim/NumberSystems/READINGS.MD).
+
 ## Existing subject plans
 
 - [Logic layout and checklist](Aim/Logic/logic-todo.md).

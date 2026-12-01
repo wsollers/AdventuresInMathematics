@@ -158,7 +158,19 @@ theorem powerset_empty {X : Type u} :
 /-- Every set is a subset of the universal set. -/
 theorem powerset_univ {X : Type u} :
     𝒫 (Set.univ : Set X) = univ := by
-  sorry
+  apply Set.ext
+  rw [powerset]
+  intro hX
+  constructor
+  . --
+    intro hXT
+    apply mem_univ
+  . --
+    intro hXU
+    rw [mem_setOf_iff]
+    rw [subset_def]
+    intro x xhX
+    apply mem_univ
 
 /-- A singleton has two subsets (classical). -/
 theorem powerset_singleton {X : Type u} (a : X) :

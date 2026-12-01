@@ -32,12 +32,19 @@ multiplication, each with its laws.
 **Feferman, *The Number Systems*.** The Peano system as an abstract structure,
 definition by recursion, and the construction of the later number systems.
 
-- Chapter 3, §3.2, "Recursive definitions", p. 73 onward: Theorem 3.4
-  (iteration, **verify** page), Theorem 3.4′ (the step may see the index),
-  Theorem 3.7, p. 74 (two-variable recursion, used for the arithmetic
-  operations).
+- Chapter 3, §3.1, "Basic properties", pp. 64–72: Definition 3.1, p. 65
+  (Peano system); Axiom 3.2, p. 65 (one exists); Theorem 3.3, p. 66 (every
+  element is `1` or a successor); Theorem 3.4, p. 68 (iteration);
+  Theorem 3.4′, p. 70 (the step may see the index); Theorem 3.5, p. 71 (any
+  two Peano systems are isomorphic).
+- Chapter 3, §3.2, "The arithmetic of positive integers. Recursive
+  definitions", p. 73 onward: Theorem 3.7, p. 74 (two-variable recursion,
+  used for the arithmetic operations); Definition 3.8, p. 75 (addition);
+  Theorem 3.9, p. 75 (associativity).
 - `Aim/PeanoSystem/Theorems/Recursion.lean` follows Theorem 3.4.
 - Feferman also starts the positive integers at 1.
+- The stage order and the table matching these items to Lean are in
+  `architecture/natural-numbers.md`.
 
 ## Reading order
 

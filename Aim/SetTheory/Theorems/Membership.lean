@@ -186,7 +186,14 @@ The notation `S ∆ T` denotes `Set.symmDiff S T`.
 -/
 theorem mem_symmDiff_iff {X : Type u}
   {S T : Set X} {x : X} : x ∈ S ∆ T ↔ (x ∈ S ∧ x ∉ T) ∨ (x ∈ T ∧ x ∉ S) := by
-  sorry
+  unfold Set.symmDiff
+  constructor
+  . --
+    intro x
+    exact x
+  . --
+    intro lhs
+    exact lhs
 
 /-
 `mem_compl_iff`
@@ -264,7 +271,13 @@ The notation `⋃ i ∈ J, S i` denotes `Set.biUnion J S`.
 theorem mem_biUnion_iff {X : Type u} {I : Type v}
   {J : Set I} {S : I → Set X} {x : X} :
   x ∈ Set.biUnion J S ↔ ∃ i : I, i ∈ J ∧ x ∈ S i := by
-  sorry
+  constructor
+  . --
+    intro hx
+    exact hx
+  . --
+    intro h
+    exact h
 
 /-
 `mem_biInter_iff`
@@ -281,7 +294,16 @@ The notation `⋂ i ∈ J, S i` denotes `Set.biInter J S`.
 theorem mem_biInter_iff {X : Type u} {I : Type v}
   {J : Set I} {S : I → Set X} {x : X} :
   x ∈ Set.biInter J S ↔ ∀ i : I, i ∈ J → x ∈ S i := by
-  sorry
+  constructor
+  . --
+    intro hx
+    intro i hi
+    have gg := hx i  hi
+    exact gg
+  . --
+    intro hi hI hj
+    have hInJ := hi hI hj
+    exact hInJ
 
 /-
 `mem_sUnion_iff`
@@ -314,7 +336,16 @@ The notation `⋂₀ C` denotes `Set.sInter C`.
 -/
 theorem mem_sInter_iff {X : Type u}
   {C : Set (Set X)} {x : X} : x ∈ ⋂₀ C ↔ ∀ S : Set X, S ∈ C → x ∈ S := by
-  sorry
+  constructor
+  . --
+    intro hx
+    intro hSX hSXC
+    have gg := hx hSX hSXC
+    exact gg
+  . --
+    intro hSX hS hC
+    have gg := hSX hS hC
+    exact gg
 
 end Set
 
