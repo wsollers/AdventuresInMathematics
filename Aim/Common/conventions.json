@@ -48,6 +48,11 @@
       "note": ""
     },
     {
+      "letters": "F",
+      "stands_for": "an operator on sets",
+      "note": "a function from sets to sets, in `Aim/Induction`; uppercase because its values are sets, never in the same file as a family or a field"
+    },
+    {
       "letters": "A, B",
       "stands_for": "a set that bounds a relation",
       "note": "the sets in a product `A ×ˢ B`; later a declared domain or codomain"

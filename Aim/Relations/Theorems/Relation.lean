@@ -51,7 +51,16 @@ theorem mem_range_iff {X : Type u} {Y : Type v} {R : Relation X Y} {y : Y} :
 Feferman (2:3-17). -/
 theorem subset_domain_prod_range {X : Type u} {Y : Type v} (R : Relation X Y) :
     R ⊆ R.domain ×ˢ R.range := by
-  sorry
+  rw [domain, range]
+  intro hXxY hxy
+  rw [Set.prod]
+  have hX := hXxY.fst
+  have hY := hXxY.snd
+  constructor
+  . --
+    exact ⟨hXxY.snd, hxy⟩
+  . --
+    exact ⟨hXxY.fst, hxy⟩
 
 /-- `R` is a relation between elements of `A` and elements of `B` exactly
 when its domain lies in `A` and its range lies in `B`. The domain and the

@@ -8,6 +8,13 @@
   theory", pp. 6–11: the axioms and, from them, the pair, the ordered pair,
   union, power set, product, relation and function, each in a sentence. Use
   it as the checklist against Enderton.
+- Patrick Suppes — *Axiomatic Set Theory* (Van Nostrand, 1960; Dover
+  reprint, 1972). Zermelo–Fraenkel set theory from the axioms, each
+  definition written formally. Chapter 2, "General developments", for the
+  axioms, the set operations, ordered pairs and the product; chapter 3,
+  "Relations and functions". The book is not in the library: the chapter
+  titles are from memory and no page was read (**verify**). The entry in
+  the relations guide has the sections.
 - Solomon Feferman — *The Number Systems: Foundations of Algebra and
   Analysis*. Chapter 2, "The set-theoretical background": §2.2 for extended
   unions and intersections, (2:2-12), p. 34; §2.3 for pairs, products,
@@ -16,8 +23,8 @@
 These are the chosen readings for this development. Record editions and exact
 chapter, page, and theorem references as the material is studied.
 
-Pairs, the product of two sets, relations and the calculus of relations have
-their own guide, with Tarski and Givant added:
+Pairs, the product of two sets, relations, functions and the calculus of
+relations have their own guide, with Tarski and Givant added:
 [Aim/Relations/READINGS.MD](../Relations/READINGS.MD).
 
 The library currently uses typed sets (`Set X`), not a construction of an

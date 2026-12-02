@@ -17,11 +17,16 @@ it is cited in notes.
 | Feferman — *The Number Systems: Foundations of Algebra and Analysis* | The order of the definitions: pair, product, relation, domain, range, function | `Aim/SetTheory/Interface/Pair.lean`, `Aim/SetTheory/Interface/OrderedPairInterface.lean` with its two constructions, `Aim/SetTheory/Interface/Product.lean`, `Aim/Relations/` |
 | Enderton — *Elements of Set Theory* | The Kuratowski pair and its theorem; relations and functions as sets of pairs; inverse, composition, restriction, image | the same files |
 | Jech — *Set Theory*, 3rd edition | The same definitions stated in a few lines, from the axioms | the same files |
+| Suppes — *Axiomatic Set Theory* (Van Nostrand, 1960; Dover reprint, 1972) | Not in the library, so nothing is page-checked (**verify**). Ordered pairs and the product from the axioms; a chapter on relations and functions | the same files; the later stages of `Aim/Relations/`; `Aim/Functions` when it starts |
 | Tarski — *Introduction to Logic and to the Methodology of the Deductive Sciences*, 4th edition | The theory of relations as a part of logic: kinds of relations, the algebra of relations | `Aim/Relations/`, later stages |
 | Givant — *Introduction to Relation Algebras* (Springer, 2017) | The calculus of relations: the operations on relations and their laws; relation algebras | `Aim/Relations/`, later stages |
 
 Also in the library, not yet read (**verify** each before citing):
 
+- Suppes — *Introduction to Logic*, part II, "Elementary intuitive set
+  theory": chapter 9, "Sets", from p. 177; chapter 10, "Relations",
+  from p. 208; chapter 11, "Functions", from p. 229. The chapter titles
+  and pages are from the table of contents; the chapters were not read.
 - Hrbacek and Jech — *Introduction to Set Theory*, 3rd edition, chapter 2,
   "Relations".
 - Andréka, Givant and others — *On Tarski's Axiomatic Foundations of the
@@ -30,7 +35,8 @@ Also in the library, not yet read (**verify** each before citing):
 - Maddux — *The Origin of Relation Algebras in the Development and
   Axiomatization of the Calculus of Relations*.
 
-Not in the library: Tarski's 1941 paper *On the Calculus of Relations*, and
+Not in the library: Suppes, *Axiomatic Set Theory*, which is in the
+bibliography above; Tarski's 1941 paper *On the Calculus of Relations*; and
 Tarski and Givant, *A Formalization of Set Theory without Variables*.
 
 ## What each source is used for
@@ -85,6 +91,28 @@ same definitions in three pages, each one sentence. Use it as the checklist.
 - A binary relation `f` is a function if `(x, y) ∈ f` and `(x, z) ∈ f`
   imply `y = z`; function from `X` to `Y`, onto, one-to-one, restriction,
   extension, composition, image and inverse image, p. 11.
+
+**Suppes, *Axiomatic Set Theory*.** Zermelo–Fraenkel set theory developed
+from the axioms, with each definition written as a formal definition. The
+book is not in the library. Everything in this entry is from memory of the
+book and none of it was read on the page (**verify** all of it, and add the
+page numbers, when the book is at hand).
+
+- Chapter 2, "General developments": the axioms one at a time. The
+  pairing axiom with ordered pairs, defined as Kuratowski's; the
+  Cartesian product of two sets (**verify** the section numbers).
+- Chapter 3, "Relations and functions". §3.1, operations on binary
+  relations: a relation is a set of ordered pairs; domain, range and
+  field; converse; relative product; restriction; the image of a set.
+  §3.2, ordering relations. §3.3, equivalence relations and partitions.
+  §3.4, functions: a function is a relation with one second term for each
+  first term (**verify** the section titles and the notation).
+- Chapter 4, equipollence, finite sets and cardinal numbers, is the
+  reading for [architecture/cardinality.md](../../architecture/cardinality.md),
+  not for this folder (**verify**).
+
+Its notation is not entered in the table of differences below until it is
+checked on the page.
 
 **Tarski, *Introduction to Logic*, chapter V, "On the theory of
 relations".** Relations as a part of logic, tied to sentential functions
@@ -147,6 +175,9 @@ cause an error when a law is copied.
 2. Enderton, chapter 3, pp. 35–44: the Kuratowski pair with the proof of
    Theorem 3A, then relations and functions.
 3. Jech, chapter 1, pp. 6–11: the same definitions as a checklist.
+   Suppes, chapters 2 and 3, beside Enderton, once the book is at hand:
+   his chapter 3 goes further into orderings, equivalence relations and
+   functions than the stages written so far.
 4. Tarski, chapter V, §27 and §28: relations as predicates, and the first
    look at the algebra of relations.
 5. Givant, chapter 1: the calculus of relations, when converse and
