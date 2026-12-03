@@ -64,7 +64,7 @@ functions".** The fullest account of the same ground, with every definition
 justified from the axioms.
 
 - "Ordered pairs", pp. 35–38. Two definitions that fail, Wiener's
-  definition, and Kuratowski's `⟨x, y⟩ = {{x}, {x, y}}`, p. 36.
+  definition, and Kuratowski's `⟨x, y⟩ = { {x}, {x, y} }`, p. 36.
   Theorem 3A, p. 36: `⟨u, v⟩ = ⟨x, y⟩` iff `u = x` and `v = y`, with proof.
   The Cartesian product `A × B`, p. 37. Lemma 3B, p. 37.
 - "Relations", pp. 39–40. A relation is a set of ordered pairs, with no
@@ -84,7 +84,7 @@ same definitions in three pages, each one sentence. Use it as the checklist.
 - Pairing and the pair `{a, b}`, pp. 6–7. The singleton is `{a} = {a, a}`,
   p. 7.
 - The ordered pair must satisfy (1.1), p. 7; the definition is
-  `(a, b) = {{a}, {a, b}}`, and (1.1) is Exercise 1.1. Ordered triples are
+  `(a, b) = { {a}, {a, b} }`, and (1.1) is Exercise 1.1. Ordered triples are
   `((a, b), c)`, p. 7.
 - The product `X × Y`, (1.6), p. 10. An n-ary relation is a set of
   n-tuples; `dom(R)`, `ran(R)` and `field(R)`, p. 10.

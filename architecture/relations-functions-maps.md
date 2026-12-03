@@ -87,7 +87,7 @@ Function types, application, `fun`, composition `g ∘ f` and `id` are Lean's
 own. So are ordered pairs `X × Y`, the subtype `{x : X // x ∈ A}` and `∃`.
 The ordered pair has a contract, `OrderedPairInterface`, and Lean's `(a, b)`
 is certified against it as the construction `LeanPair`. The Kuratowski pair
-`{{a}, {a, b}}` is a second construction; it needs both terms in one type,
+`{ {a}, {a, b} }` is a second construction; it needs both terms in one type,
 so relations do not use it. The layout is in `architecture/set-interfaces.md`.
 These are core Lean, not Mathlib. Redefining them would give up native use,
 which is the first requirement.

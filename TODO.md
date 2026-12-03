@@ -112,7 +112,7 @@ Listing an item does not authorize work on it in an unrelated task.
   ([Interface/OrderedPairInterface.lean](Aim/SetTheory/Interface/OrderedPairInterface.lean))
   with two constructions, each with a certificate: Lean's `(a, b)`
   ([LeanPair](Aim/SetTheory/Constructions/LeanPair/LeanPair.lean), one
-  stub) and the Kuratowski pair `{{a}, {a, b}}`
+  stub) and the Kuratowski pair `{ {a}, {a, b} }`
   ([KuratowskiPair](Aim/SetTheory/Constructions/KuratowskiPair/KuratowskiPair.lean),
   two stubs). All six stubs were proved in a scratch file. Relations use
   Lean's ordered pair directly and do not assume the contract; the

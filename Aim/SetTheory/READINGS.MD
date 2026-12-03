@@ -70,7 +70,7 @@ typed construction, is in
    exercise 1(a) (p. 53). Then the two constructions of the ordered pair:
    `Constructions/LeanPair/LeanPair.lean`, the law of `(a, b)` (Feferman,
    (2:3-5), p. 37), and `Constructions/KuratowskiPair/KuratowskiPair.lean`,
-   the pair `{{a}, {a, b}}` (Feferman, exercise 1(b), p. 53; Enderton,
+   the pair `{ {a}, {a, b} }` (Feferman, exercise 1(b), p. 53; Enderton,
    chapter 3, the definition and Theorem 3A, p. 36; Jech, chapter 1, (1.1)
    and Exercise 1.1, p. 7).
 10. `Theorems/Product.lean`: the product of two sets `A ×ˢ B`. Feferman,

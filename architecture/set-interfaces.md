@@ -63,7 +63,7 @@ Aim/SetTheory/
     LeanPair.lean                 Lean's (a, b) and its law
     Satisfies/OrderedPairInterface.lean   the certificate
   Constructions/KuratowskiPair/
-    KuratowskiPair.lean           {{a}, {a, b}} and its law
+    KuratowskiPair.lean           { {a}, {a, b} } and its law
     Satisfies/OrderedPairInterface.lean   the certificate
   Interface/Set.lean              ⊆ ∅ univ ∪ ∩ \ ∆ ᶜ, ⋃ and ⋂ over an index
                                   type, over a set of indices, and over a
@@ -146,7 +146,7 @@ certify against it.
   Mathlib, so its certificate is in the project, as the certificates of
   `LeanNat` and `LeanEquality` are. Its terms may have different types. It
   is the ordered pair that the product of two sets and relations use.
-- `KuratowskiPair` is the collection `{{a}, {a, b}}`. Both terms have one
+- `KuratowskiPair` is the collection `{ {a}, {a, b} }`. Both terms have one
   type. It belongs with the axiomatic set theories, where every object is a
   set; the ZFC construction gets its own Kuratowski pair and certificate
   when SET-002 starts.
