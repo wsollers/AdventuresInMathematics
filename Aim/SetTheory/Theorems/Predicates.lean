@@ -41,7 +41,7 @@ theorem PartiallyOverlaps.symm {X : Type u} {S T : Set X}
     --have sOver := S.Overlaps T
     --rw [Overlaps] at sOver
     --have tOver := T.Overlaps S
-    have gg : x ∈ S ∧ x ∈ T := by h
+    --have gg : x ∈ S ∧ x ∈ T := by h
     sorry
   . --
     sorry
