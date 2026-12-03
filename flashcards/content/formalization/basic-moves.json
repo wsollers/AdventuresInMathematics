@@ -1,0 +1,189 @@
+[
+  {
+    "id": "aim.formalization.basic-moves.intro",
+    "type": "example",
+    "stage": -9,
+    "topic": "Basic proof moves",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) : P → P := by\n  -- your proof",
+    "back": "intro hp\nexact hp",
+    "explanation": "intro assumes the antecedent and leaves the consequent as the goal.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "basic-moves"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop)",
+      "goal": "P → P",
+      "proof": "intro hp\nexact hp"
+    }
+  },
+  {
+    "id": "aim.formalization.basic-moves.application",
+    "type": "example",
+    "stage": -9,
+    "topic": "Basic proof moves",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  -- your proof",
+    "back": "exact h hp",
+    "explanation": "Apply the proof of the implication to a proof of its premise.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "basic-moves"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P → Q) (hp : P)",
+      "goal": "Q",
+      "proof": "exact h hp"
+    }
+  },
+  {
+    "id": "aim.formalization.basic-moves.apply",
+    "type": "example",
+    "stage": -9,
+    "topic": "Basic proof moves",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  -- your proof",
+    "back": "apply h\nexact hp",
+    "explanation": "apply h works backwards: its conclusion matches Q and its premise becomes the goal P.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "basic-moves"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P → Q) (hp : P)",
+      "goal": "Q",
+      "proof": "apply h\nexact hp"
+    }
+  },
+  {
+    "id": "aim.formalization.basic-moves.have",
+    "type": "example",
+    "stage": -9,
+    "topic": "Basic proof moves",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  -- your proof",
+    "back": "have hq : Q := h hp\nexact hq",
+    "explanation": "have names a derived fact without replacing the main goal.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "basic-moves"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P → Q) (hp : P)",
+      "goal": "Q",
+      "proof": "have hq : Q := h hp\nexact hq"
+    }
+  },
+  {
+    "id": "aim.formalization.basic-moves.have-block",
+    "type": "example",
+    "stage": -9,
+    "topic": "Basic proof moves",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  -- your proof",
+    "back": "have hq : Q := by\n  apply h\n  exact hp\nexact hq",
+    "explanation": "A nested by block proves the local fact before the main proof resumes.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "basic-moves"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P → Q) (hp : P)",
+      "goal": "Q",
+      "proof": "have hq : Q := by\n  apply h\n  exact hp\nexact hq"
+    }
+  },
+  {
+    "id": "aim.formalization.basic-moves.show",
+    "type": "example",
+    "stage": -9,
+    "topic": "Basic proof moves",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (hp : P) : P := by\n  -- your proof",
+    "back": "show P\nexact hp",
+    "explanation": "show states the expected goal explicitly; it must be definitionally equal to the current goal.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "basic-moves"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (hp : P)",
+      "goal": "P",
+      "proof": "show P\nexact hp"
+    }
+  },
+  {
+    "id": "aim.formalization.basic-moves.refine",
+    "type": "example",
+    "stage": -9,
+    "topic": "Basic proof moves",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n  -- your proof",
+    "back": "refine ⟨hp, ?_⟩\nexact hq",
+    "explanation": "refine supplies a partial proof; ?_ creates the remaining proof obligation.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "basic-moves"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (hp : P) (hq : Q)",
+      "goal": "P ∧ Q",
+      "proof": "refine ⟨hp, ?_⟩\nexact hq"
+    }
+  },
+  {
+    "id": "aim.formalization.basic-moves.forward-backward",
+    "type": "definition",
+    "stage": -9,
+    "topic": "Basic proof moves",
+    "difficulty": "foundation",
+    "front": "Compare have hq : Q := h hp with apply h when h : P → Q.",
+    "back": "have derives Q from evidence hp : P. With goal Q, apply h asks you to prove P.",
+    "explanation": "Forward reasoning derives facts; backward reasoning reduces the goal to sufficient premises.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "basic-moves"
+    ],
+    "format": "lean"
+  }
+]

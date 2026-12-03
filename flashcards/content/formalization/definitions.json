@@ -1,0 +1,184 @@
+[
+  {
+    "id": "aim.formalization.definitions.change",
+    "type": "example",
+    "stage": -4,
+    "topic": "Definitions and simplification",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (h : P → False) : ¬ P := by\n  -- your proof",
+    "back": "change P → False\nexact h",
+    "explanation": "change exposes a definitionally equal form without proving a new equivalence.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "definitions"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (h : P → False)",
+      "goal": "¬ P",
+      "proof": "change P → False\nexact h"
+    }
+  },
+  {
+    "id": "aim.formalization.definitions.unfold",
+    "type": "example",
+    "stage": -4,
+    "topic": "Definitions and simplification",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (h : P → False) : ¬ P := by\n  -- your proof",
+    "back": "unfold Not\nexact h",
+    "explanation": "unfold expands the named definition; here Not P is P → False.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "definitions"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (h : P → False)",
+      "goal": "¬ P",
+      "proof": "unfold Not\nexact h"
+    }
+  },
+  {
+    "id": "aim.formalization.definitions.simp",
+    "type": "example",
+    "stage": -4,
+    "topic": "Definitions and simplification",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (hp : P) : P ∧ True := by\n  -- your proof",
+    "back": "simp [hp]",
+    "explanation": "simp uses simplification rules and the supplied hypothesis to normalize the goal.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "definitions"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (hp : P)",
+      "goal": "P ∧ True",
+      "proof": "simp [hp]"
+    }
+  },
+  {
+    "id": "aim.formalization.definitions.simpa",
+    "type": "example",
+    "stage": -4,
+    "topic": "Definitions and simplification",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (hp : P) : P ∧ True := by\n  -- your proof",
+    "back": "simpa using hp",
+    "explanation": "simpa simplifies both the goal and the type of the supplied proof.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "definitions"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (hp : P)",
+      "goal": "P ∧ True",
+      "proof": "simpa using hp"
+    }
+  },
+  {
+    "id": "aim.formalization.definitions.simp-only",
+    "type": "example",
+    "stage": -4,
+    "topic": "Definitions and simplification",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (hp : P) : P ∧ True := by\n  -- your proof",
+    "back": "simp only [and_true]\nexact hp",
+    "explanation": "simp only restricts the lemma set to the listed rules; basic simplifier reductions still apply.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "definitions"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (hp : P)",
+      "goal": "P ∧ True",
+      "proof": "simp only [and_true]\nexact hp"
+    }
+  },
+  {
+    "id": "aim.formalization.definitions.simp-at",
+    "type": "example",
+    "stage": -4,
+    "topic": "Definitions and simplification",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (h : P ∧ True) : P := by\n  -- your proof",
+    "back": "simp only [and_true] at h\nexact h",
+    "explanation": "Simplification can target a hypothesis.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "definitions"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (h : P ∧ True)",
+      "goal": "P",
+      "proof": "simp only [and_true] at h\nexact h"
+    }
+  },
+  {
+    "id": "aim.formalization.definitions.rw-vs-simp",
+    "type": "definition",
+    "stage": -4,
+    "topic": "Definitions and simplification",
+    "difficulty": "foundation",
+    "front": "How do rw and simp differ as proof tools?",
+    "back": "rw performs the directed rewrites you list. simp repeatedly applies simplification rules toward a normal form.",
+    "explanation": "Use a small explicit rule list when the transformation itself is what you want to explain.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "definitions"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.definitions.interface",
+    "type": "definition",
+    "stage": -4,
+    "topic": "Definitions and simplification",
+    "difficulty": "foundation",
+    "front": "For this project’s sets, should you unfold the predicate representation to prove a membership fact?",
+    "back": "No. Use the set interface and named membership lemmas such as mem_inter_iff and subset_def.",
+    "explanation": "Only the typed-set construction may rely on sets being predicates.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "definitions"
+    ],
+    "format": "lean"
+  }
+]

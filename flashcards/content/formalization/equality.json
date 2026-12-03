@@ -1,0 +1,189 @@
+[
+  {
+    "id": "aim.formalization.equality.rfl",
+    "type": "example",
+    "stage": -5,
+    "topic": "Equality and rewriting",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (a : X) : a = a := by\n  -- your proof",
+    "back": "rfl",
+    "explanation": "Reflexivity also works when both sides compute to the same term.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "equality"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (a : X)",
+      "goal": "a = a",
+      "proof": "rfl"
+    }
+  },
+  {
+    "id": "aim.formalization.equality.rw",
+    "type": "example",
+    "stage": -5,
+    "topic": "Equality and rewriting",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a b : X) (h : a = b) (hb : P b) : P a := by\n  -- your proof",
+    "back": "rw [h]\nexact hb",
+    "explanation": "Rewriting h changes occurrences of a to b in the goal.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "equality"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P : X → Prop) (a b : X) (h : a = b) (hb : P b)",
+      "goal": "P a",
+      "proof": "rw [h]\nexact hb"
+    }
+  },
+  {
+    "id": "aim.formalization.equality.rw-reverse",
+    "type": "example",
+    "stage": -5,
+    "topic": "Equality and rewriting",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a b : X) (h : a = b) (ha : P a) : P b := by\n  -- your proof",
+    "back": "rw [← h]\nexact ha",
+    "explanation": "The left arrow reverses the rewrite direction.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "equality"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P : X → Prop) (a b : X) (h : a = b) (ha : P a)",
+      "goal": "P b",
+      "proof": "rw [← h]\nexact ha"
+    }
+  },
+  {
+    "id": "aim.formalization.equality.rw-at",
+    "type": "example",
+    "stage": -5,
+    "topic": "Equality and rewriting",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a b : X) (h : a = b) (ha : P a) : P b := by\n  -- your proof",
+    "back": "rw [h] at ha\nexact ha",
+    "explanation": "at ha changes that hypothesis instead of the goal.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "equality"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P : X → Prop) (a b : X) (h : a = b) (ha : P a)",
+      "goal": "P b",
+      "proof": "rw [h] at ha\nexact ha"
+    }
+  },
+  {
+    "id": "aim.formalization.equality.calc",
+    "type": "example",
+    "stage": -5,
+    "topic": "Equality and rewriting",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (a b c : X) (hab : a = b) (hbc : b = c) : a = c := by\n  -- your proof",
+    "back": "calc\n  a = b := hab\n  _ = c := hbc",
+    "explanation": "calc displays a chain with a proof for each step.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "equality"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (a b c : X) (hab : a = b) (hbc : b = c)",
+      "goal": "a = c",
+      "proof": "calc\n  a = b := hab\n  _ = c := hbc"
+    }
+  },
+  {
+    "id": "aim.formalization.equality.subst",
+    "type": "example",
+    "stage": -5,
+    "topic": "Equality and rewriting",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a b : X) (h : a = b) (ha : P a) : P b := by\n  -- your proof",
+    "back": "subst b\nexact ha",
+    "explanation": "subst uses an equality to eliminate a variable throughout the context and goal.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "equality"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P : X → Prop) (a b : X) (h : a = b) (ha : P a)",
+      "goal": "P b",
+      "proof": "subst b\nexact ha"
+    }
+  },
+  {
+    "id": "aim.formalization.equality.iff-rw",
+    "type": "example",
+    "stage": -5,
+    "topic": "Equality and rewriting",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ↔ Q) (hq : Q) : P := by\n  -- your proof",
+    "back": "rw [h]\nexact hq",
+    "explanation": "rw can rewrite propositions using an iff, as well as terms using equality.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "equality"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P ↔ Q) (hq : Q)",
+      "goal": "P",
+      "proof": "rw [h]\nexact hq"
+    }
+  },
+  {
+    "id": "aim.formalization.equality.equality-iff",
+    "type": "definition",
+    "stage": -5,
+    "topic": "Equality and rewriting",
+    "difficulty": "foundation",
+    "front": "When should a statement use a = b, and when P ↔ Q?",
+    "back": "Use equality for terms being equal; use iff for propositions implying each other.",
+    "explanation": "Lean distinguishes these types even though propositions can also be compared by equality.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "equality"
+    ],
+    "format": "lean"
+  }
+]

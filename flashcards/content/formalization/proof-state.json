@@ -1,0 +1,159 @@
+[
+  {
+    "id": "aim.formalization.proof-state.turnstile",
+    "type": "definition",
+    "stage": -10,
+    "topic": "Reading a proof state",
+    "difficulty": "foundation",
+    "front": "In a Lean proof state, what does ⊢ Q mean?",
+    "back": "Q is the current goal: Lean needs a term whose type is Q.",
+    "explanation": "The declarations above the turnstile are the local context.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "proof-state"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.proof-state.hypothesis",
+    "type": "definition",
+    "stage": -10,
+    "topic": "Reading a proof state",
+    "difficulty": "foundation",
+    "front": "What does h : P mean when P : Prop?",
+    "back": "h is a proof of the proposition P.",
+    "explanation": "P is the proposition; h is evidence for it.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "proof-state"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.proof-state.element",
+    "type": "definition",
+    "stage": -10,
+    "topic": "Reading a proof state",
+    "difficulty": "foundation",
+    "front": "How do x : X and hx : P x differ?",
+    "back": "x is an element of type X; hx is a proof that P holds of x.",
+    "explanation": "Both are typed terms, but they play different mathematical roles.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "proof-state"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.proof-state.prop",
+    "type": "definition",
+    "stage": -10,
+    "topic": "Reading a proof state",
+    "difficulty": "foundation",
+    "front": "How do P : Prop and h : P differ?",
+    "back": "P names a proposition. h proves that proposition.",
+    "explanation": "A goal P asks for h, not for the expression P itself.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "proof-state"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.proof-state.context",
+    "type": "definition",
+    "stage": -10,
+    "topic": "Reading a proof state",
+    "difficulty": "foundation",
+    "front": "Does every hypothesis in the context have to appear in your proof?",
+    "back": "No. Use the evidence needed to prove the goal.",
+    "explanation": "An unused hypothesis does not invalidate a proof.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "proof-state"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.proof-state.by",
+    "type": "definition",
+    "stage": -10,
+    "topic": "Reading a proof state",
+    "difficulty": "foundation",
+    "front": "What does := by introduce in a theorem declaration?",
+    "back": "A tactic block that constructs a proof of the declared proposition.",
+    "explanation": "Tactics guide proof construction; Lean checks the resulting term.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "proof-state"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.proof-state.sorry",
+    "type": "definition",
+    "stage": -10,
+    "topic": "Reading a proof state",
+    "difficulty": "foundation",
+    "front": "What does sorry mean in this project?",
+    "back": "An unfinished proof hole, not a verified mathematical argument.",
+    "explanation": "Successful elaboration with sorry does not establish a completed proof.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "proof-state"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.proof-state.exact",
+    "type": "example",
+    "stage": -10,
+    "topic": "Reading a proof state",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (h : P) : P := by\n  -- your proof",
+    "back": "exact h",
+    "explanation": "The type of h is exactly the goal.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "proof-state"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (h : P)",
+      "goal": "P",
+      "proof": "exact h"
+    }
+  }
+]

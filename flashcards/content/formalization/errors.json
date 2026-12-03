@@ -1,0 +1,173 @@
+[
+  {
+    "id": "aim.formalization.errors.proposition",
+    "type": "definition",
+    "stage": -1,
+    "topic": "Diagnosing proof errors",
+    "difficulty": "foundation",
+    "front": "Goal: P. Why is exact P wrong when P : Prop?",
+    "back": "P is a proposition, not a proof of P. Supply h : P, or construct such a proof.",
+    "explanation": "Always compare the type of the supplied expression with the goal.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "errors"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.errors.missing-premise",
+    "type": "definition",
+    "stage": -1,
+    "topic": "Diagnosing proof errors",
+    "difficulty": "foundation",
+    "front": "Given h : P → Q and goal Q, why may exact h fail?",
+    "back": "h proves an implication, not Q. Supply hp : P and write exact h hp, or use apply h to create the premise goal.",
+    "explanation": "Applying a theorem and merely naming it are different operations.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "errors"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.errors.direction",
+    "type": "definition",
+    "stage": -1,
+    "topic": "Diagnosing proof errors",
+    "difficulty": "foundation",
+    "front": "Given h : P ↔ Q and hq : Q, why does h.mp hq have the wrong input?",
+    "back": "h.mp expects P. Use h.mpr hq to obtain P.",
+    "explanation": "Read the direction before selecting .mp or .mpr.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "errors"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.errors.or-projection",
+    "type": "definition",
+    "stage": -1,
+    "topic": "Diagnosing proof errors",
+    "difficulty": "foundation",
+    "front": "Given h : P ∨ Q, can you use h.1 to obtain P?",
+    "back": "No. A disjunction does not guarantee its left alternative. Split into cases and handle both.",
+    "explanation": "Conjunction projections do not apply to disjunctions.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "errors"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.errors.witness-proof",
+    "type": "definition",
+    "stage": -1,
+    "topic": "Diagnosing proof errors",
+    "difficulty": "foundation",
+    "front": "Goal: ∃ x, P x. Is choosing a witness a enough?",
+    "back": "No. You must also prove P a.",
+    "explanation": "The existential constructor needs both the witness and its property proof.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "errors"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.errors.chosen-witness",
+    "type": "definition",
+    "stage": -1,
+    "topic": "Diagnosing proof errors",
+    "difficulty": "foundation",
+    "front": "Goal: P (Classical.choose h), where h : ∃ x, P x. Why does obtain ⟨a, ha⟩ := h not help?",
+    "back": "It gives some a with ha : P a, but nothing says that a is the chosen element. Use exact Classical.choose_spec h.",
+    "explanation": "An unpacked witness is not known to equal Classical.choose h. Only Classical.choose_spec speaks about the chosen element.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "errors"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.errors.rewrite-location",
+    "type": "definition",
+    "stage": -1,
+    "topic": "Diagnosing proof errors",
+    "difficulty": "foundation",
+    "front": "You intended to transform h, but rw [e] changed only the goal. What is missing?",
+    "back": "The location: write rw [e] at h.",
+    "explanation": "The default rewrite location is the goal.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "errors"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.errors.remaining-goals",
+    "type": "definition",
+    "stage": -1,
+    "topic": "Diagnosing proof errors",
+    "difficulty": "foundation",
+    "front": "Why can constructor or apply succeed without finishing the proof?",
+    "back": "They can replace one goal with new obligations. Every remaining goal still needs a proof.",
+    "explanation": "Inspect the proof state after each step.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "errors"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.errors.unknown-tactic",
+    "type": "definition",
+    "stage": -1,
+    "topic": "Diagnosing proof errors",
+    "difficulty": "foundation",
+    "front": "What should you check after an unknown tactic error?",
+    "back": "Check spelling, the pinned Lean version, and the file’s imports. Use a supported equivalent where possible.",
+    "explanation": "This project does not permit importing Mathlib for tactics; the limited copying exception belongs only in Aim/Common/Tactics.lean.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "errors"
+    ],
+    "format": "lean"
+  }
+]

@@ -1,0 +1,232 @@
+[
+  {
+    "id": "aim.formalization.quantifiers.forall-intro",
+    "type": "example",
+    "stage": -7,
+    "topic": "Quantifiers and witnesses",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (h : ∀ x, P x) : ∀ x, P x := by\n  -- your proof",
+    "back": "intro x\nexact h x",
+    "explanation": "Introduce an arbitrary element; do not choose a special one.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "quantifiers"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P : X → Prop) (h : ∀ x, P x)",
+      "goal": "∀ x, P x",
+      "proof": "intro x\nexact h x"
+    }
+  },
+  {
+    "id": "aim.formalization.quantifiers.forall-elim",
+    "type": "example",
+    "stage": -7,
+    "topic": "Quantifiers and witnesses",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (h : ∀ x, P x) (a : X) : P a := by\n  -- your proof",
+    "back": "exact h a",
+    "explanation": "Universal elimination specializes h at a.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "quantifiers"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P : X → Prop) (h : ∀ x, P x) (a : X)",
+      "goal": "P a",
+      "proof": "exact h a"
+    }
+  },
+  {
+    "id": "aim.formalization.quantifiers.bounded",
+    "type": "example",
+    "stage": -7,
+    "topic": "Quantifiers and witnesses",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P Q : X → Prop) (h : ∀ x, P x → Q x) (a : X) (ha : P a) : Q a := by\n  -- your proof",
+    "back": "exact h a ha",
+    "explanation": "Supply the element first, then its premise proof.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "quantifiers"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P Q : X → Prop) (h : ∀ x, P x → Q x) (a : X) (ha : P a)",
+      "goal": "Q a",
+      "proof": "exact h a ha"
+    }
+  },
+  {
+    "id": "aim.formalization.quantifiers.exists-intro",
+    "type": "example",
+    "stage": -7,
+    "topic": "Quantifiers and witnesses",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a : X) (ha : P a) : ∃ x, P x := by\n  -- your proof",
+    "back": "exact ⟨a, ha⟩",
+    "explanation": "An existential proof packages a witness and proof of its property.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "quantifiers"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P : X → Prop) (a : X) (ha : P a)",
+      "goal": "∃ x, P x",
+      "proof": "exact ⟨a, ha⟩"
+    }
+  },
+  {
+    "id": "aim.formalization.quantifiers.witness-refine",
+    "type": "example",
+    "stage": -7,
+    "topic": "Quantifiers and witnesses",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a : X) (ha : P a) : ∃ x, P x := by\n  -- your proof",
+    "back": "refine ⟨a, ?_⟩\nexact ha",
+    "explanation": "Choose the witness a, then prove P a.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "quantifiers"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P : X → Prop) (a : X) (ha : P a)",
+      "goal": "∃ x, P x",
+      "proof": "refine ⟨a, ?_⟩\nexact ha"
+    }
+  },
+  {
+    "id": "aim.formalization.quantifiers.obtain",
+    "type": "example",
+    "stage": -7,
+    "topic": "Quantifiers and witnesses",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (h : ∃ x, P x) : ∃ x, P x := by\n  -- your proof",
+    "back": "obtain ⟨a, ha⟩ := h\nexact ⟨a, ha⟩",
+    "explanation": "obtain unpacks the witness and its evidence into named local declarations.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "quantifiers"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P : X → Prop) (h : ∃ x, P x)",
+      "goal": "∃ x, P x",
+      "proof": "obtain ⟨a, ha⟩ := h\nexact ⟨a, ha⟩"
+    }
+  },
+  {
+    "id": "aim.formalization.quantifiers.rcases-exists",
+    "type": "example",
+    "stage": -7,
+    "topic": "Quantifiers and witnesses",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P Q : X → Prop) (h : ∃ x, P x ∧ Q x) : ∃ x, Q x := by\n  -- your proof",
+    "back": "rcases h with ⟨a, hp, hq⟩\nexact ⟨a, hq⟩",
+    "explanation": "A nested rcases pattern unpacks an existential and conjunction together.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "quantifiers"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P Q : X → Prop) (h : ∃ x, P x ∧ Q x)",
+      "goal": "∃ x, Q x",
+      "proof": "rcases h with ⟨a, hp, hq⟩\nexact ⟨a, hq⟩"
+    }
+  },
+  {
+    "id": "aim.formalization.quantifiers.use",
+    "type": "definition",
+    "stage": -7,
+    "topic": "Quantifiers and witnesses",
+    "difficulty": "foundation",
+    "front": "Is use a available with this repository’s current Lean imports? How can you supply a witness instead?",
+    "back": "use is not available in the checked Lean 4.32.1 environment. Use refine ⟨a, ?_⟩, or exact ⟨a, ha⟩ when ha proves the property.",
+    "explanation": "Tactic availability depends on imports. Do not import Mathlib to obtain a convenience tactic here.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "quantifiers"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.quantifiers.choose-spec",
+    "type": "example",
+    "stage": -7,
+    "topic": "Quantifiers and witnesses",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (h : ∃ x, P x) : P (Classical.choose h) := by\n  -- your proof",
+    "back": "exact Classical.choose_spec h",
+    "explanation": "Classical.choose h is the element chosen from h. Classical.choose_spec h proves that this element has the property. This is classical choice.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "quantifiers"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P : X → Prop) (h : ∃ x, P x)",
+      "goal": "P (Classical.choose h)",
+      "proof": "exact Classical.choose_spec h"
+    }
+  },
+  {
+    "id": "aim.formalization.quantifiers.choose-vs-obtain",
+    "type": "definition",
+    "stage": -7,
+    "topic": "Quantifiers and witnesses",
+    "difficulty": "foundation",
+    "front": "Given h : ∃ x, P x, when do you write Classical.choose h instead of obtain ⟨a, ha⟩ := h?",
+    "back": "Use obtain inside a proof, where any witness will do. Use Classical.choose h when the witness must be a term: in a definition, or named in a statement. Classical.choose_spec h proves its property.",
+    "explanation": "Classical choice is not constructive: a definition built from Classical.choose must be marked noncomputable.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "quantifiers"
+    ],
+    "format": "lean"
+  }
+]

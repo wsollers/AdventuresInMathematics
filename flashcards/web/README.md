@@ -4,13 +4,15 @@ The public entry point at https://wsollers.dev/AdventuresInMath/flashcards/ send
 
 The source JSON remains under flashcards/content/ordered-fields. The Sites Worker serves the app and deck behind the platform authorization boundary. Do not publish personal review histories in GitHub.
 
-The calculus supplement in flashcards/content/calculus contains 524 cards in 28 topic groups, available immediately through the Topic selector. Angle conversions have separate cards in both directions; coordinate conversions are split by direction and output coordinate. The app and grading Worker load all four collections, preserving existing Foundations IDs and browser review history.
+The calculus supplement in flashcards/content/calculus contains 524 cards in 28 topic groups, available immediately through the Topic selector. Angle conversions have separate cards in both directions; coordinate conversions are split by direction and output coordinate. The app and grading Worker load all five collections, preserving existing Foundations IDs and browser review history.
 
 The integrals supplement in `flashcards/content/integrals` adds 51 cards covering Riemann sums, definite integrals, integral algebra, limits of sums, and worked examples. All five topics are immediately available under Integrals.
 
-The geometry supplement adds 239 cards. The complete app has 1,199 cards, with
+The geometry supplement adds 239 cards. The Formalization deck adds 84 cards
+and 57 checked Lean examples; see [its source and validation notes](../content/formalization/README.md).
+The complete app has 1,283 cards, with
 navigation defined separately in flashcards/content/curriculum.json. Subjects
-begin with Logic, Euclidean Geometry, Analytic Geometry, Vectors, Sets, Relations,
+begin with Formalization, Logic, Euclidean Geometry, Analytic Geometry, Vectors, Sets, Relations,
 and Functions. Derivative and integral rules are separated from standard formulas;
 the Calculus I theory topics are populated, including limits, continuity, differentiation, derivative tests, Taylor theory, and integral foundations. See [coverage](../content/calculus/COVERAGE.md). Regenerate navigation using
 `python flashcards/content/build_curriculum.py` after editing card collections.

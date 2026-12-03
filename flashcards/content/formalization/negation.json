@@ -1,0 +1,189 @@
+[
+  {
+    "id": "aim.formalization.negation.not-definition",
+    "type": "definition",
+    "stage": -6,
+    "topic": "Negation and contradiction",
+    "difficulty": "foundation",
+    "front": "What does ¬ P mean in Lean?",
+    "back": "P → False.",
+    "explanation": "To prove a negation, assume P and derive False.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "negation"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.negation.not-intro",
+    "type": "example",
+    "stage": -6,
+    "topic": "Negation and contradiction",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hnq : ¬ Q) : ¬ P := by\n  -- your proof",
+    "back": "intro hp\nexact hnq (h hp)",
+    "explanation": "This is a constructive proof of the contrapositive.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "negation"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P → Q) (hnq : ¬ Q)",
+      "goal": "¬ P",
+      "proof": "intro hp\nexact hnq (h hp)"
+    }
+  },
+  {
+    "id": "aim.formalization.negation.false",
+    "type": "example",
+    "stage": -6,
+    "topic": "Negation and contradiction",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (hp : P) (hnp : ¬ P) : False := by\n  -- your proof",
+    "back": "exact hnp hp",
+    "explanation": "A negation is a function from a proof of P to False.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "negation"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (hp : P) (hnp : ¬ P)",
+      "goal": "False",
+      "proof": "exact hnp hp"
+    }
+  },
+  {
+    "id": "aim.formalization.negation.false-elim",
+    "type": "example",
+    "stage": -6,
+    "topic": "Negation and contradiction",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (hf : False) : P := by\n  -- your proof",
+    "back": "exact False.elim hf",
+    "explanation": "False elimination proves any proposition from a contradiction.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "negation"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (hf : False)",
+      "goal": "P",
+      "proof": "exact False.elim hf"
+    }
+  },
+  {
+    "id": "aim.formalization.negation.exfalso",
+    "type": "example",
+    "stage": -6,
+    "topic": "Negation and contradiction",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) (hnp : ¬ P) : Q := by\n  -- your proof",
+    "back": "exfalso\nexact hnp hp",
+    "explanation": "exfalso replaces the goal by False; you must still prove the contradiction.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "negation"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (hp : P) (hnp : ¬ P)",
+      "goal": "Q",
+      "proof": "exfalso\nexact hnp hp"
+    }
+  },
+  {
+    "id": "aim.formalization.negation.contradiction",
+    "type": "example",
+    "stage": -6,
+    "topic": "Negation and contradiction",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) (hnp : ¬ P) : Q := by\n  -- your proof",
+    "back": "contradiction",
+    "explanation": "The tactic finds the incompatible hypotheses already in the context.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "negation"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (hp : P) (hnp : ¬ P)",
+      "goal": "Q",
+      "proof": "contradiction"
+    }
+  },
+  {
+    "id": "aim.formalization.negation.classical",
+    "type": "example",
+    "stage": -6,
+    "topic": "Negation and contradiction",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (hnn : ¬ ¬ P) : P := by\n  -- your proof",
+    "back": "apply Classical.byContradiction\nintro hnp\nexact hnn hnp",
+    "explanation": "Classical reasoning: assume ¬ P and derive False. Double-negation elimination is not generally constructive.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "negation"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (hnn : ¬ ¬ P)",
+      "goal": "P",
+      "proof": "apply Classical.byContradiction\nintro hnp\nexact hnn hnp"
+    }
+  },
+  {
+    "id": "aim.formalization.negation.contrapositive",
+    "type": "example",
+    "stage": -6,
+    "topic": "Negation and contradiction",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : ¬ Q → ¬ P) : P → Q := by\n  -- your proof",
+    "back": "contrapositive\nexact h",
+    "explanation": "The project tactic requires Aim.Common.Tactics. Changing this goal to its contrapositive uses classical reasoning.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "negation"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : ¬ Q → ¬ P)",
+      "goal": "P → Q",
+      "proof": "contrapositive\nexact h"
+    }
+  }
+]

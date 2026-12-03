@@ -25,14 +25,41 @@ For a pair `p` that is not written out, use `x := p.1` and `y := p.2`. -/
 theorem mem_prod_iff {X : Type u} {Y : Type v} {A : Set X} {B : Set Y}
     {x : X} {y : Y} :
     (x, y) ∈ A ×ˢ B ↔ x ∈ A ∧ y ∈ B := by
-  sorry
+  constructor
+  . --
+    intro hProdSub
+    constructor
+    . --
+      rw [prod] at hProdSub
+      rw [mem_setOf_iff] at hProdSub
+      exact hProdSub.1
+    . --
+      rw [prod] at hProdSub
+      rw [mem_setOf_iff] at hProdSub
+      exact hProdSub.2
+  . --
+    intro hxInSets
+    rw [prod]
+    rw [mem_setOf_iff]
+    constructor
+    . --
+      exact hxInSets.1
+    . --
+      exact hxInSets.2
 
 /-- The product is monotone in both sets: if `A ⊆ A'` and `B ⊆ B'` then
 `A ×ˢ B ⊆ A' ×ˢ B'`. Feferman (2:3-14). -/
-theorem prod_mono {X : Type u} {Y : Type v} {A A' : Set X} {B B' : Set Y}
+theorem prod_subset_prod {X : Type u} {Y : Type v} {A A' : Set X} {B B' : Set Y}
     (hA : A ⊆ A') (hB : B ⊆ B') :
     A ×ˢ B ⊆ A' ×ˢ B' := by
-  sorry
+  have hAxB := prod A' B'
+  rw [subset_def]
+  intro hRx hRxSet
+  rw [mem_prod_iff]
+  rw [mem_prod_iff] at hRxSet
+  constructor
+  · exact (subset_def.mp hA) hRx.fst hRxSet.1
+  · exact (subset_def.mp hB) hRx.snd hRxSet.2
 
 end Set
 end Aim

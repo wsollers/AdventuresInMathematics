@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 def read(deck,name): return json.loads((ROOT/deck/name).read_text(encoding='utf-8'))
-decks={name:read(name,'manifest.json') for name in ['ordered-fields','calculus','geometry','integrals']}
+decks={name:read(name,'manifest.json') for name in ['formalization','ordered-fields','calculus','geometry','integrals']}
 allcards=[]
 for name,manifest in decks.items():
     for s in manifest['stages']: allcards+=read(name,s['file'])
@@ -18,6 +18,9 @@ def topic(id,title,ids=(),future=False):
 def match(prefix): return [c['id'] for c in allcards if c['id'].startswith(prefix)]
 def stage(n): return [c['id'] for c in allcards if c['id'].startswith('aim.orderedfields.') and c['stage']==n]
 def calc(slug): return match('aim.calculus.'+slug+'.')
+subject('formalization','Formalization')
+for s in decks['formalization']['stages']:
+    topic('formalization-'+s['file'][:-5],s['title'],s['card_ids'])
 subject('logic','Logic and mathematical language');topic('logic-language','Statements, notation and proof language',stage(0))
 for sid,title in [('geometry','Euclidean Geometry'),('analytic','Analytic Geometry'),('vectors','Vectors')]:
     subject(sid,title)

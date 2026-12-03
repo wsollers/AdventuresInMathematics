@@ -1,0 +1,189 @@
+[
+  {
+    "id": "aim.formalization.sets.subset-apply",
+    "type": "example",
+    "stage": -2,
+    "topic": "Set interfaces in Lean",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (B C : Set X) (a : X) (hBC : B ⊆ C) (ha : a ∈ B) : a ∈ C := by\n  -- your proof",
+    "back": "exact (subset_def.mp hBC) a ha",
+    "explanation": "Turn subset inclusion into its universal membership implication, then supply a and ha.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "sets"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (B C : Set X) (a : X) (hBC : B ⊆ C) (ha : a ∈ B)",
+      "goal": "a ∈ C",
+      "proof": "exact (subset_def.mp hBC) a ha"
+    }
+  },
+  {
+    "id": "aim.formalization.sets.subset-intro",
+    "type": "example",
+    "stage": -2,
+    "topic": "Set interfaces in Lean",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (S : Set X) : S ⊆ S := by\n  -- your proof",
+    "back": "rw [subset_def]\nintro x hx\nexact hx",
+    "explanation": "To prove inclusion, take an arbitrary member of the source set.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "sets"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (S : Set X)",
+      "goal": "S ⊆ S",
+      "proof": "rw [subset_def]\nintro x hx\nexact hx"
+    }
+  },
+  {
+    "id": "aim.formalization.sets.inter-elim",
+    "type": "example",
+    "stage": -2,
+    "topic": "Set interfaces in Lean",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (S T : Set X) (x : X) (h : x ∈ S ∩ T) : x ∈ S := by\n  -- your proof",
+    "back": "exact (mem_inter_iff.mp h).1",
+    "explanation": "The membership interface produces a conjunction; its first component proves membership in S.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "sets"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (S T : Set X) (x : X) (h : x ∈ S ∩ T)",
+      "goal": "x ∈ S",
+      "proof": "exact (mem_inter_iff.mp h).1"
+    }
+  },
+  {
+    "id": "aim.formalization.sets.inter-intro",
+    "type": "example",
+    "stage": -2,
+    "topic": "Set interfaces in Lean",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (S T : Set X) (x : X) (hs : x ∈ S) (ht : x ∈ T) : x ∈ S ∩ T := by\n  -- your proof",
+    "back": "exact mem_inter_iff.mpr ⟨hs, ht⟩",
+    "explanation": "Build the conjunction and use the reverse direction of the membership equivalence.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "sets"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (S T : Set X) (x : X) (hs : x ∈ S) (ht : x ∈ T)",
+      "goal": "x ∈ S ∩ T",
+      "proof": "exact mem_inter_iff.mpr ⟨hs, ht⟩"
+    }
+  },
+  {
+    "id": "aim.formalization.sets.union-intro",
+    "type": "example",
+    "stage": -2,
+    "topic": "Set interfaces in Lean",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (S T : Set X) (x : X) (hs : x ∈ S) : x ∈ S ∪ T := by\n  -- your proof",
+    "back": "apply mem_union_iff.mpr\nexact Or.inl hs",
+    "explanation": "Membership in the left set supplies the left alternative.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "sets"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (S T : Set X) (x : X) (hs : x ∈ S)",
+      "goal": "x ∈ S ∪ T",
+      "proof": "apply mem_union_iff.mpr\nexact Or.inl hs"
+    }
+  },
+  {
+    "id": "aim.formalization.sets.union-elim",
+    "type": "example",
+    "stage": -2,
+    "topic": "Set interfaces in Lean",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (S T U : Set X) (x : X) (h : x ∈ S ∪ T) (hs : S ⊆ U) (ht : T ⊆ U) : x ∈ U := by\n  -- your proof",
+    "back": "rcases mem_union_iff.mp h with hxS | hxT\n· exact (subset_def.mp hs) x hxS\n· exact (subset_def.mp ht) x hxT",
+    "explanation": "Eliminate the disjunction and transport membership along the appropriate inclusion.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "sets"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (S T U : Set X) (x : X) (h : x ∈ S ∪ T) (hs : S ⊆ U) (ht : T ⊆ U)",
+      "goal": "x ∈ U",
+      "proof": "rcases mem_union_iff.mp h with hxS | hxT\n· exact (subset_def.mp hs) x hxS\n· exact (subset_def.mp ht) x hxT"
+    }
+  },
+  {
+    "id": "aim.formalization.sets.indexed-union",
+    "type": "example",
+    "stage": -2,
+    "topic": "Set interfaces in Lean",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X I : Type) (F : I → Set X) (x : X) (h : x ∈ ⋃ i, F i) : ∃ i, x ∈ F i := by\n  -- your proof",
+    "back": "exact mem_iUnion_iff.mp h",
+    "explanation": "Indexed-union membership gives an existential witness, the index of a containing set.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "sets"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X I : Type) (F : I → Set X) (x : X) (h : x ∈ ⋃ i, F i)",
+      "goal": "∃ i, x ∈ F i",
+      "proof": "exact mem_iUnion_iff.mp h"
+    }
+  },
+  {
+    "id": "aim.formalization.sets.product",
+    "type": "definition",
+    "stage": -2,
+    "topic": "Set interfaces in Lean",
+    "difficulty": "foundation",
+    "front": "After rewriting product membership as x ∈ A ∧ y ∈ B, how do you obtain the two component proofs from h?",
+    "back": "h.1 proves x ∈ A; h.2 proves y ∈ B.",
+    "explanation": "The same conjunction-elimination pattern applies after using the product membership interface.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "sets"
+    ],
+    "format": "lean"
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "aim.formalization.connectives.and-intro",
+    "type": "example",
+    "stage": -8,
+    "topic": "And, or, and iff",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n  -- your proof",
+    "back": "constructor\n· exact hp\n· exact hq",
+    "explanation": "Conjunction introduction requires both components.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "connectives"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (hp : P) (hq : Q)",
+      "goal": "P ∧ Q",
+      "proof": "constructor\n· exact hp\n· exact hq"
+    }
+  },
+  {
+    "id": "aim.formalization.connectives.and-left",
+    "type": "example",
+    "stage": -8,
+    "topic": "And, or, and iff",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ∧ Q) : P := by\n  -- your proof",
+    "back": "exact h.1",
+    "explanation": "Conjunction elimination extracts the first proof; h.2 extracts the second.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "connectives"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P ∧ Q)",
+      "goal": "P",
+      "proof": "exact h.1"
+    }
+  },
+  {
+    "id": "aim.formalization.connectives.and-right",
+    "type": "example",
+    "stage": -8,
+    "topic": "And, or, and iff",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ∧ Q) : Q := by\n  -- your proof",
+    "back": "exact h.2",
+    "explanation": "The second projection proves Q.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "connectives"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P ∧ Q)",
+      "goal": "Q",
+      "proof": "exact h.2"
+    }
+  },
+  {
+    "id": "aim.formalization.connectives.or-left",
+    "type": "example",
+    "stage": -8,
+    "topic": "And, or, and iff",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) : P ∨ Q := by\n  -- your proof",
+    "back": "left\nexact hp",
+    "explanation": "To introduce a disjunction, proving either alternative suffices.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "connectives"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (hp : P)",
+      "goal": "P ∨ Q",
+      "proof": "left\nexact hp"
+    }
+  },
+  {
+    "id": "aim.formalization.connectives.or-right",
+    "type": "example",
+    "stage": -8,
+    "topic": "And, or, and iff",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (hq : Q) : P ∨ Q := by\n  -- your proof",
+    "back": "right\nexact hq",
+    "explanation": "right selects Q as the alternative to prove.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "connectives"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (hq : Q)",
+      "goal": "P ∨ Q",
+      "proof": "right\nexact hq"
+    }
+  },
+  {
+    "id": "aim.formalization.connectives.or-elim",
+    "type": "example",
+    "stage": -8,
+    "topic": "And, or, and iff",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q R : Prop) (h : P ∨ Q) (hp : P → R) (hq : Q → R) : R := by\n  -- your proof",
+    "back": "rcases h with hP | hQ\n· exact hp hP\n· exact hq hQ",
+    "explanation": "Disjunction elimination requires reaching the same conclusion in both cases.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "connectives"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q R : Prop) (h : P ∨ Q) (hp : P → R) (hq : Q → R)",
+      "goal": "R",
+      "proof": "rcases h with hP | hQ\n· exact hp hP\n· exact hq hQ"
+    }
+  },
+  {
+    "id": "aim.formalization.connectives.iff-intro",
+    "type": "example",
+    "stage": -8,
+    "topic": "And, or, and iff",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (hpq : P → Q) (hqp : Q → P) : P ↔ Q := by\n  -- your proof",
+    "back": "constructor\n· exact hpq\n· exact hqp",
+    "explanation": "An iff requires both implication directions.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "connectives"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (hpq : P → Q) (hqp : Q → P)",
+      "goal": "P ↔ Q",
+      "proof": "constructor\n· exact hpq\n· exact hqp"
+    }
+  },
+  {
+    "id": "aim.formalization.connectives.iff-mp",
+    "type": "example",
+    "stage": -8,
+    "topic": "And, or, and iff",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ↔ Q) (hp : P) : Q := by\n  -- your proof",
+    "back": "exact h.mp hp",
+    "explanation": "h.mp uses P → Q.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "connectives"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P ↔ Q) (hp : P)",
+      "goal": "Q",
+      "proof": "exact h.mp hp"
+    }
+  },
+  {
+    "id": "aim.formalization.connectives.iff-mpr",
+    "type": "example",
+    "stage": -8,
+    "topic": "And, or, and iff",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ↔ Q) (hq : Q) : P := by\n  -- your proof",
+    "back": "exact h.mpr hq",
+    "explanation": "h.mpr uses Q → P.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "connectives"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P ↔ Q) (hq : Q)",
+      "goal": "P",
+      "proof": "exact h.mpr hq"
+    }
+  }
+]

@@ -8,6 +8,19 @@ Statuses: **planned** (agreed, not started), **active** (under way),
 **deferred** (wait for the stated trigger), **done** (completion condition met).
 Listing an item does not authorize work on it in an unrelated task.
 
+## FORM-001 — Formalization flashcards before Logic
+
+- **Status:** active (3 December 2026; local implementation complete, publication pending).
+- **Scope:** add the agreed Lean proof-writing deck as the first flashcard subject.
+- **Completion condition:** the cards appear before Logic in the hosted app,
+  their executable examples compile with project imports, and web checks pass.
+- **Evidence:** [Formalization deck](flashcards/content/formalization/README.md)
+  contains 84 cards across ten topics and 57 generated Lean examples. The examples
+  compile with Lean 4.32.1; all 25 web tests, static UI checks, and conventions
+  checks pass. Set examples may depend on imported learner proof holes.
+- **Publication:** automatic approval review rejected the Sites network retry,
+  requesting explicit approval to publish this payload. The live app is unchanged.
+
 ## LOGIC-001 — One sentential core, extended to first- and second-order logic
 
 - **Status:** planned (scope replaced 29 November 2026; implementation not

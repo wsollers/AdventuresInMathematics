@@ -36,7 +36,7 @@ test("study app loads real cards, reveals an answer and saves review locally", a
         return Response.json({verdict:"correct",rating:"good",reading:"a + b = b + a",feedback:"Correct commutativity statement.",missing:""});
       }
       if(pathname.endsWith('/decks/curriculum.json')) return Response.json(JSON.parse(fs.readFileSync(path.join(dataRoot,'../curriculum.json'),'utf8')));
-      const deck = pathname.includes("/decks/integrals/") ? "integrals" : pathname.includes("/decks/calculus/") ? "calculus" : pathname.includes('/decks/geometry/') ? 'geometry' : "ordered-fields";
+      const deck = pathname.includes("/decks/formalization/") ? "formalization" : pathname.includes("/decks/integrals/") ? "integrals" : pathname.includes("/decks/calculus/") ? "calculus" : pathname.includes('/decks/geometry/') ? 'geometry' : "ordered-fields";
       const marker = "/decks/" + deck + "/";
       assert.ok(pathname.includes(marker), "unexpected fetch: " + pathname);
       const relative = pathname.slice(pathname.lastIndexOf(marker) + marker.length);
@@ -50,13 +50,25 @@ test("study app loads real cards, reveals an answer and saves review locally", a
     }
     const $ = id => win.document.getElementById(id);
     assert.equal($("load-error").hidden,true, $("load-error").textContent);
-    assert.equal($("stat-total").textContent,"1199");
-    assert.equal($("stat-unlocked").textContent,"1199");
+    assert.equal($("stat-total").textContent,"1283");
+    assert.equal($("stat-unlocked").textContent,"1283");
     assert.equal(win.document.querySelectorAll("#level-list button").length,0);
-    assert.equal($("stat-new").textContent,"1198");
-    assert.equal($("card-category").textContent,"Statements, notation and proof language · notation");
+    assert.equal($("stat-new").textContent,"1282");
+    assert.equal($("card-category").textContent,"Reading a proof state · definition");
+    assert.ok($("card-front").classList.contains("lean-text"));
+    $("stage").value="topic:formalization-basic-moves";
+    $("stage").dispatchEvent(new win.Event("change"));
+    assert.match($("card-front").textContent,/example.*\n  -- your proof/);
+    $("reveal").click();
+    assert.equal($("card-back").textContent,"intro hp\nexact hp");
+    assert.ok($("card-back").classList.contains("lean-text"));
     $("stage").value="topic:foundations-3";
     $("stage").dispatchEvent(new win.Event("change"));
+    assert.equal($("card-front").classList.contains("lean-text"),false);
+    const formalTopic=win.document.querySelector('[data-topic="formalization-basic-moves"]');
+    formalTopic.open=true;
+    formalTopic.dispatchEvent(new win.Event('toggle'));
+    assert.ok(formalTopic.querySelector('.card-question').classList.contains('lean-text'),'sidebar code uses its own card format');
     assert.deepEqual(JSON.parse(win.localStorage.getItem('aim-foundations-review-v1')),backup,'loading the new curriculum must not rewrite existing progress');
     assert.equal($("answer-section").hidden,true);
     $("answer-text").value="a plus b equals b plus a";

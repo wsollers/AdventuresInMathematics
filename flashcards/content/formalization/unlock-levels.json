@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "policy": "manual-unlock",
+  "default_unlocked": [
+    "formalization-proof-state",
+    "formalization-basic-moves",
+    "formalization-connectives",
+    "formalization-quantifiers",
+    "formalization-negation",
+    "formalization-equality",
+    "formalization-definitions",
+    "formalization-structure",
+    "formalization-sets",
+    "formalization-errors"
+  ],
+  "levels": [
+    {
+      "id": "formalization-proof-state",
+      "title": "Reading a proof state",
+      "requires": [],
+      "card_ids": [
+        "aim.formalization.proof-state.turnstile",
+        "aim.formalization.proof-state.hypothesis",
+        "aim.formalization.proof-state.element",
+        "aim.formalization.proof-state.prop",
+        "aim.formalization.proof-state.context",
+        "aim.formalization.proof-state.by",
+        "aim.formalization.proof-state.sorry",
+        "aim.formalization.proof-state.exact"
+      ]
+    },
+    {
+      "id": "formalization-basic-moves",
+      "title": "Basic proof moves",
+      "requires": [],
+      "card_ids": [
+        "aim.formalization.basic-moves.intro",
+        "aim.formalization.basic-moves.application",
+        "aim.formalization.basic-moves.apply",
+        "aim.formalization.basic-moves.have",
+        "aim.formalization.basic-moves.have-block",
+        "aim.formalization.basic-moves.show",
+        "aim.formalization.basic-moves.refine",
+        "aim.formalization.basic-moves.forward-backward"
+      ]
+    },
+    {
+      "id": "formalization-connectives",
+      "title": "And, or, and iff",
+      "requires": [],
+      "card_ids": [
+        "aim.formalization.connectives.and-intro",
+        "aim.formalization.connectives.and-left",
+        "aim.formalization.connectives.and-right",
+        "aim.formalization.connectives.or-left",
+        "aim.formalization.connectives.or-right",
+        "aim.formalization.connectives.or-elim",
+        "aim.formalization.connectives.iff-intro",
+        "aim.formalization.connectives.iff-mp",
+        "aim.formalization.connectives.iff-mpr"
+      ]
+    },
+    {
+      "id": "formalization-quantifiers",
+      "title": "Quantifiers and witnesses",
+      "requires": [],
+      "card_ids": [
+        "aim.formalization.quantifiers.forall-intro",
+        "aim.formalization.quantifiers.forall-elim",
+        "aim.formalization.quantifiers.bounded",
+        "aim.formalization.quantifiers.exists-intro",
+        "aim.formalization.quantifiers.witness-refine",
+        "aim.formalization.quantifiers.obtain",
+        "aim.formalization.quantifiers.rcases-exists",
+        "aim.formalization.quantifiers.use",
+        "aim.formalization.quantifiers.choose-spec",
+        "aim.formalization.quantifiers.choose-vs-obtain"
+      ]
+    },
+    {
+      "id": "formalization-negation",
+      "title": "Negation and contradiction",
+      "requires": [],
+      "card_ids": [
+        "aim.formalization.negation.not-definition",
+        "aim.formalization.negation.not-intro",
+        "aim.formalization.negation.false",
+        "aim.formalization.negation.false-elim",
+        "aim.formalization.negation.exfalso",
+        "aim.formalization.negation.contradiction",
+        "aim.formalization.negation.classical",
+        "aim.formalization.negation.contrapositive"
+      ]
+    },
+    {
+      "id": "formalization-equality",
+      "title": "Equality and rewriting",
+      "requires": [],
+      "card_ids": [
+        "aim.formalization.equality.rfl",
+        "aim.formalization.equality.rw",
+        "aim.formalization.equality.rw-reverse",
+        "aim.formalization.equality.rw-at",
+        "aim.formalization.equality.calc",
+        "aim.formalization.equality.subst",
+        "aim.formalization.equality.iff-rw",
+        "aim.formalization.equality.equality-iff"
+      ]
+    },
+    {
+      "id": "formalization-definitions",
+      "title": "Definitions and simplification",
+      "requires": [],
+      "card_ids": [
+        "aim.formalization.definitions.change",
+        "aim.formalization.definitions.unfold",
+        "aim.formalization.definitions.simp",
+        "aim.formalization.definitions.simpa",
+        "aim.formalization.definitions.simp-only",
+        "aim.formalization.definitions.simp-at",
+        "aim.formalization.definitions.rw-vs-simp",
+        "aim.formalization.definitions.interface"
+      ]
+    },
+    {
+      "id": "formalization-structure",
+      "title": "Structuring proofs and arguments",
+      "requires": [],
+      "card_ids": [
+        "aim.formalization.structure.bullets",
+        "aim.formalization.structure.rcases-and",
+        "aim.formalization.structure.obtain-fact",
+        "aim.formalization.structure.named",
+        "aim.formalization.structure.implicit",
+        "aim.formalization.structure.underscore",
+        "aim.formalization.structure.cases",
+        "aim.formalization.structure.scope"
+      ]
+    },
+    {
+      "id": "formalization-sets",
+      "title": "Set interfaces in Lean",
+      "requires": [],
+      "card_ids": [
+        "aim.formalization.sets.subset-apply",
+        "aim.formalization.sets.subset-intro",
+        "aim.formalization.sets.inter-elim",
+        "aim.formalization.sets.inter-intro",
+        "aim.formalization.sets.union-intro",
+        "aim.formalization.sets.union-elim",
+        "aim.formalization.sets.indexed-union",
+        "aim.formalization.sets.product"
+      ]
+    },
+    {
+      "id": "formalization-errors",
+      "title": "Diagnosing proof errors",
+      "requires": [],
+      "card_ids": [
+        "aim.formalization.errors.proposition",
+        "aim.formalization.errors.missing-premise",
+        "aim.formalization.errors.direction",
+        "aim.formalization.errors.or-projection",
+        "aim.formalization.errors.witness-proof",
+        "aim.formalization.errors.chosen-witness",
+        "aim.formalization.errors.rewrite-location",
+        "aim.formalization.errors.remaining-goals",
+        "aim.formalization.errors.unknown-tactic"
+      ]
+    }
+  ]
+}

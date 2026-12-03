@@ -25,8 +25,10 @@ async function json(path) {
 
 function announce(message) { $("study-status").textContent = message; }
 
-function math(target, text) {
+function math(target, text, format = state.current?.format) {
   target.textContent = String(text ?? "");
+  target.classList.toggle("lean-text", format === "lean");
+  if (format === "lean") return;
   if (typeof window.renderMathInElement === "function") {
     try {
       window.renderMathInElement(target, {
@@ -400,11 +402,12 @@ async function importProgress(event) {
 
 async function init() {
   try {
-    const [manifest, unlocks, coverage, calculus, calculusUnlocks, geometry, geometryUnlocks, integrals, integralsUnlocks, curriculum] = await Promise.all([
+    const [manifest, unlocks, coverage, calculus, calculusUnlocks, geometry, geometryUnlocks, integrals, integralsUnlocks, curriculum, formalization, formalizationUnlocks] = await Promise.all([
       json("manifest.json"), json("unlock-levels.json"), json("coverage.json"),
       json("../calculus/manifest.json"), json("../calculus/unlock-levels.json"),
       json("../geometry/manifest.json"), json("../geometry/unlock-levels.json"),
-      json("../integrals/manifest.json"), json("../integrals/unlock-levels.json"), json("../curriculum.json")
+      json("../integrals/manifest.json"), json("../integrals/unlock-levels.json"), json("../curriculum.json"),
+      json("../formalization/manifest.json"), json("../formalization/unlock-levels.json")
     ]);
     manifest.stages.push(...calculus.stages.map(s => ({...s, file: "../calculus/" + s.file})));
     manifest.cards.push(...calculus.cards);
@@ -418,6 +421,10 @@ async function init() {
     manifest.cards.push(...integrals.cards);
     unlocks.levels.push(...integralsUnlocks.levels);
     unlocks.default_unlocked.push(...integralsUnlocks.default_unlocked);
+    manifest.stages.unshift(...formalization.stages.map(s=>({...s,file:"../formalization/"+s.file})));
+    manifest.cards.unshift(...formalization.cards);
+    unlocks.levels.unshift(...formalizationUnlocks.levels);
+    unlocks.default_unlocked.unshift(...formalizationUnlocks.default_unlocked);
     const arrays = await Promise.all(manifest.stages.map(stage => json(stage.file)));
     const cards = arrays.flat();
     const ids = new Set(cards.map(c => c.id));

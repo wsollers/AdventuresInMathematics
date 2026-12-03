@@ -1,0 +1,179 @@
+[
+  {
+    "id": "aim.formalization.structure.bullets",
+    "type": "example",
+    "stage": -3,
+    "topic": "Structuring proofs and arguments",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) (hq : Q) : Q ∧ P := by\n  -- your proof",
+    "back": "constructor\n· exact hq\n· exact hp",
+    "explanation": "Each bullet focuses one goal. Indentation keeps its proof together.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "structure"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (hp : P) (hq : Q)",
+      "goal": "Q ∧ P",
+      "proof": "constructor\n· exact hq\n· exact hp"
+    }
+  },
+  {
+    "id": "aim.formalization.structure.rcases-and",
+    "type": "example",
+    "stage": -3,
+    "topic": "Structuring proofs and arguments",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ∧ Q) : Q ∧ P := by\n  -- your proof",
+    "back": "rcases h with ⟨hp, hq⟩\nexact ⟨hq, hp⟩",
+    "explanation": "Angle brackets decompose a constructor’s fields, including conjunction proofs.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "structure"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P ∧ Q)",
+      "goal": "Q ∧ P",
+      "proof": "rcases h with ⟨hp, hq⟩\nexact ⟨hq, hp⟩"
+    }
+  },
+  {
+    "id": "aim.formalization.structure.obtain-fact",
+    "type": "example",
+    "stage": -3,
+    "topic": "Structuring proofs and arguments",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  -- your proof",
+    "back": "obtain hq : Q := h hp\nexact hq",
+    "explanation": "obtain can name a derived fact as well as unpack structured evidence.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "structure"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P → Q) (hp : P)",
+      "goal": "Q",
+      "proof": "obtain hq : Q := h hp\nexact hq"
+    }
+  },
+  {
+    "id": "aim.formalization.structure.named",
+    "type": "example",
+    "stage": -3,
+    "topic": "Structuring proofs and arguments",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (a b : X) (h : a = b) : b = a := by\n  -- your proof",
+    "back": "exact Eq.symm (a := a) (b := b) h",
+    "explanation": "Named arguments identify parameters explicitly when inference needs guidance.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "structure"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (a b : X) (h : a = b)",
+      "goal": "b = a",
+      "proof": "exact Eq.symm (a := a) (b := b) h"
+    }
+  },
+  {
+    "id": "aim.formalization.structure.implicit",
+    "type": "definition",
+    "stage": -3,
+    "topic": "Structuring proofs and arguments",
+    "difficulty": "foundation",
+    "front": "How do (x : X) and {x : X} differ in a declaration?",
+    "back": "(x : X) is normally supplied explicitly. {x : X} is normally inferred; it can be supplied as (x := a).",
+    "explanation": "Curly brackets mark implicit arguments, not set notation in this position.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "structure"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.structure.underscore",
+    "type": "definition",
+    "stage": -3,
+    "topic": "Structuring proofs and arguments",
+    "difficulty": "foundation",
+    "front": "How do _ and ?_ differ in a proof term?",
+    "back": "_ asks elaboration to infer a term. In refine, ?_ marks a hole to expose as a proof goal.",
+    "explanation": "Neither is a completed mathematical proof by itself.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "structure"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.structure.cases",
+    "type": "example",
+    "stage": -3,
+    "topic": "Structuring proofs and arguments",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by\n  -- your proof",
+    "back": "cases h with\n| inl hp => exact Or.inr hp\n| inr hq => exact Or.inl hq",
+    "explanation": "cases names the constructors explicitly; rcases offers compact destructuring patterns.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "structure"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P Q : Prop) (h : P ∨ Q)",
+      "goal": "Q ∨ P",
+      "proof": "cases h with\n| inl hp => exact Or.inr hp\n| inr hq => exact Or.inl hq"
+    }
+  },
+  {
+    "id": "aim.formalization.structure.scope",
+    "type": "definition",
+    "stage": -3,
+    "topic": "Structuring proofs and arguments",
+    "difficulty": "foundation",
+    "front": "Can a witness obtained inside one case automatically be used in a different case?",
+    "back": "No. A declaration is available only within its scope.",
+    "explanation": "An existential gives a witness in the current proof context, not a globally chosen element.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "structure"
+    ],
+    "format": "lean"
+  }
+]

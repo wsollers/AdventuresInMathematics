@@ -5,7 +5,7 @@ const checkout = process.argv[2];
 if (!checkout) throw new Error("Usage: node flashcards/server/build-site.mjs <Sites checkout>");
 const root = path.resolve(import.meta.dirname, "..");
 const web = path.join(root,"web");
-const decks = ["ordered-fields", "calculus", "geometry", "integrals"];
+const decks = ["formalization", "ordered-fields", "calculus", "geometry", "integrals"];
 const cards = [];
 const assets = {};
 const mime = file => file.endsWith(".css") ? "text/css" : file.endsWith(".json") ? "application/json" : file.endsWith(".html") ? "text/html" : "text/javascript";
