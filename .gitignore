@@ -27,6 +27,7 @@
 /book/print/
 /book/web/
 /tmp/
+output/*
 
 # --- Python tooling ---
 __pycache__/

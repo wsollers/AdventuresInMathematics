@@ -230,7 +230,13 @@ Listing an item does not authorize work on it in an unrelated task.
   set. Layer 3 is not written.
 - **Deferred:** recursion on any freely generated set (Enderton, *A
   Mathematical Introduction to Logic*, §1.4, p. 39). Revisit trigger: a
-  second consumer, such as the formulas of a language in LOGIC-001.
+  second consumer, such as the formulas of a language in LOGIC-001. A second
+  source, added to the library on 3 December 2026 and page-checked:
+  Newstead, *An Infinite Descent into Pure Mathematics*, §12.2,
+  Theorem 12.2.21, p. 455 (structural recursion) and Theorem 12.2.28, p. 457
+  (structural induction); see the
+  [number systems readings](Aim/NumberSystems/READINGS.MD). The trigger is
+  unchanged.
 - **Dependencies:** layer 1 needs only proved set theorems. Layer 2 needs
   the type of relations (SET-001). Layer 3 is stage 2 of NAT-001.
 - **Consumers:** NAT-001 stages 2, 3, 6 and 8; later the transitive
