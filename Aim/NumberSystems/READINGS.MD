@@ -25,9 +25,10 @@ cited in notes.
 **Landau, *Foundations of Analysis*.** The development of the arithmetic and
 order of the natural numbers from the Peano axioms: addition, order,
 multiplication, each with its laws. Since 3 December 2026 the natural-number
-work formalizes Chapter I as closely as possible: his order, his numbering,
-his base and his proofs. The plan and the full table are in
-`architecture/natural-numbers.md`, "Following Landau".
+work formalizes Chapter I as closely as possible: his order, his numbering
+and his proofs, at base 0 and not his base 1. The plan and the full table
+are in `architecture/natural-numbers.md`, "Following Landau" and "Base 0:
+what changes in Landau's chapter".
 
 Chapter I, "Natural Numbers", pp. 1–18, checked against the page on
 3 December 2026:
@@ -44,9 +45,12 @@ Chapter I, "Natural Numbers", pp. 1–18, checked against the page on
   pp. 14–15 (`x · 1 = x`, `x · y' = x · y + x`); Theorem 29, p. 15
   (commutative); Theorem 30, p. 16 (distributive); Theorem 31, p. 16
   (associative); Theorems 32–36, pp. 17–18.
-- Landau's natural numbers start at 1. `Aim.NaturalNumbers` starts at 0 today.
-  The Landau work is stated for the one-based system, and the zero-based
-  system is derived after it.
+- Landau's natural numbers start at 1. `Aim.NaturalNumbers` starts at 0, and
+  the chapter is formalized there. His system is the nonzero part. Read each
+  statement with that in mind: seven of his theorems (7, 9, 18, 24, 32, 33
+  and 35) need a nonzero hypothesis at base 0, his Definitions 2 and 3 need
+  `u` nonzero, and the defining equations become `x + 0 = x` and
+  `x · 0 = 0`. The other 29 theorems read the same.
 - Landau proves the existence of addition and of multiplication directly,
   without a general recursion theorem: Theorem 4, pp. 4–5, in two parts
   (at most one such function, by induction on `y`; one exists, by induction

@@ -273,10 +273,10 @@ Listing an item does not authorize work on it in an unrelated task.
 ## NAT-001 — Peano systems, iteration, and arithmetic on the natural numbers
 
 - **Status:** planned (plan written 30 November 2026 and revised 3 December
-  2026; of its ten decisions, 1, 2, 3, 5, 7, 8 and 9 are settled and 4, 6
+  2026; of its ten decisions, 1, 2, 3, 4, 5, 7, 8 and 9 are settled and 6
   and 10 are open; writing the Lean files needs explicit authorization).
   **Direction since 3 December 2026: formalize Landau, *Foundations of
-  Analysis*, Chapter I, as closely as possible.**
+  Analysis*, Chapter I, as closely as possible, at base 0.**
 - **Scope:** eleven stages, numbered 0 to 9 with 1b. The Peano system shown
   to be sound (it exists, its axioms are independent). Induction and the
   successor. Order and well order from the successor, with strong induction
@@ -284,7 +284,8 @@ Listing an item does not authorize work on it in an unrelated task.
   one predicate. The isomorphism of Peano systems and recursion whose step
   sees the index. The operation laws and bundles that arithmetic needs. The
   zero-based and one-based markers. Additive arithmetic and its bridge to
-  the order. One-based arithmetic. Multiplication. Exponentiation (stage 9)
+  the order. Landau's own system as a certificate. Multiplication.
+  Exponentiation (stage 9)
   is deferred again. The order of work is the Landau track of the third
   design change below, not the stage numbers.
 - **Completion condition:** the ten decisions are settled with the user,
@@ -332,7 +333,8 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Design change (3 December 2026, third): follow Landau.** The user asked
   that the work formalize Landau's Chapter I as closely as possible: his
   order (axioms, addition, ordering, multiplication), his numbering, his
-  base `1`, and his proofs by induction on a set. Chapter I, pp. 1–18, was
+  base `1` (superseded by the fourth change), and his proofs by induction
+  on a set. Chapter I, pp. 1–18, was
   read against the page; the table is in
   [following Landau](architecture/natural-numbers.md#following-landau).
   This supersedes point 1 of the second change: the order is defined from
@@ -342,8 +344,19 @@ Listing an item does not authorize work on it in an unrelated task.
   triple nor the iteration theorem: Landau proves that `+` and `·` exist
   directly (Theorems 4 and 28). Both parts of Theorem 4 were proved in a
   scratch file on an abstract `PeanoSystem`. Open and needed first:
-  decision 4, which one-based model Lean's `Nat` gives, and decision 10,
-  whether `+` is defined from Theorem 4 or carried by the contract.
+  decision 10, whether `+` is defined from Theorem 4 or carried by the
+  contract.
+- **Design change (3 December 2026, fourth): base 0.** The user chose to
+  formalize the chapter for the zero-based system, so Lean's `Nat` is the
+  model directly. This supersedes "his base `1`" in the third change.
+  Landau's statements are kept under his numbers. Seven (7, 9, 18, 24, 32,
+  33, 35) gain a nonzero hypothesis, each with a counterexample showing the
+  hypothesis is needed; Definitions 2 and 3 need `u` nonzero; 29 theorems
+  are unchanged in statement. A few identity and absorbing lemmas are
+  added. Landau's own system is one later certificate on the nonzero
+  elements (stage 7), not a second development. The analysis was done by
+  hand and is not checked in Lean. See
+  [base 0](architecture/natural-numbers.md#base-0-what-changes-in-landaus-chapter).
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.

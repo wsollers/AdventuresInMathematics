@@ -12,10 +12,11 @@ order of topics, his statements and his proofs are followed; see
 [following Landau](#following-landau). Where an earlier part of this file
 says otherwise, that section governs.
 
-Landau's natural numbers start at `1`. Today `Aim.NaturalNumbers` is a Peano
-system whose base is written `0`, and no one-based marker exists. The
-Landau work is stated for the one-based system; the zero-based system is
-derived after it.
+Landau's natural numbers start at `1`. `Aim.NaturalNumbers` is a Peano
+system whose base is written `0`, and it stays so: the chapter is
+formalized for the zero-based system. Landau's own system is the nonzero
+part of it. Seven of his 36 theorems need a nonzero hypothesis there; see
+[base 0](#base-0-what-changes-in-landaus-chapter).
 
 Theorems that do not depend on the name of the base, in particular
 definition by recursion, are stated against `PeanoSystem`. Arithmetic and
@@ -73,7 +74,7 @@ not depend on the system of natural numbers.
 
 Written 30 November 2026 and tracked as NAT-001 in the root `TODO.md`. It is
 a plan, not authorization to write the Lean files. Of its ten decisions,
-seven were settled on 3 December 2026 and three are open; see
+eight were settled on 3 December 2026 and two are open; see
 [open decisions](#open-decisions). The definitions below and the statements
 marked *checked* were typechecked in a scratch file; no Lean file was added.
 
@@ -112,9 +113,11 @@ The chapter has no exponentiation and no recursion theorem.
   Theorem 15, the right distributive law after Theorem 30), it is not a
   numbered theorem here either; it is added as a lemma only when a proof
   needs it.
-- **His base.** The system starts at `1`. Theorems 3, 7, 9 and 24 are
-  false or different for a system that starts at `0`, so they are not
-  translated.
+- **Not his base.** Decided by the user later on 3 December 2026: the
+  system starts at `0`, so that Lean's `Nat` is the model directly and
+  the natural numbers are the ones every other subject uses. What this
+  does to the chapter is in
+  [base 0](#base-0-what-changes-in-landaus-chapter).
 - **His proofs.** Each induction is written as he writes it: let `M` be the
   set of all `x` for which the statement holds, show `1 ∈ M`, show `M` is
   closed under the successor, conclude by Axiom 5. So Axiom 5 is used in
@@ -135,7 +138,7 @@ The chapter has no exponentiation and no recursion theorem.
 | Earlier in this plan | Now |
 | --- | --- |
 | Order before addition (decision 7, stage 1b) | Reversed. The order is Landau's §3, after `+`. The successor-based order stays in this file as a checked alternative, and its agreement with Landau's order is a later theorem |
-| Zero-based system first (the recommendation of decision 1) | One-based first. The zero-based system is derived after Chapter I |
+| Zero-based system first (the recommendation of decision 1) | Kept. For a few hours this plan said one-based first; the user then chose base `0` for the Landau work too |
 | `+` exists by the iteration theorem (stages 2 and 6) | `+` exists by Landau's Theorem 4. The iteration theorem is not on the path to arithmetic |
 | Exponentiation as stage 9 | Deferred again; it is not in Chapter I |
 | The contract carries `+` and the construction supplies it | Open again as decision 10: Landau defines `+` from the axioms alone |
@@ -155,9 +158,9 @@ the stage of the [earlier table](#stages) that held the same material.
 
 | Step | Landau | Needs | Earlier stage |
 | --- | --- | --- | --- |
-| L0 | §1: the one-based contract, a model that satisfies it, Axiom 5 in set form | nothing | 0 and 5 |
+| L0 | §1: the zero-based contract `NaturalNumbers` (present), the `LeanNat` certificate proved, Axiom 5 in set form | nothing | 0 and 5 |
 | L1 | Theorems 1–3 | L0 | 1 |
-| L2 | Theorem 4 and Definition 1; Theorems 5–9 | L1 | 7 |
+| L2 | Theorem 4 and Definition 1; Theorems 5–9 | L1 | 6 |
 | L3 | Definitions 2–5; Theorems 10–27 | L2 | 1b |
 | L4 | Theorem 28 and Definition 6; Theorems 29–36 | L3 | 8 |
 
@@ -167,6 +170,85 @@ starts when the one before it is proved. None of L0 to L4 needs
 
 **After Chapter I.** Landau's later chapters are the fractions, the cuts,
 the real numbers and the complex numbers. They are outside this file.
+
+### Base 0: what changes in Landau's chapter
+
+Decided by the user on 3 December 2026. The chapter is formalized for a
+system that starts at `0`. The analysis below was done by hand against the
+chapter as read; none of it is checked in Lean.
+
+**The reading that makes it work.** Landau's natural numbers are the
+nonzero elements of the zero-based system. Every one of his 36 theorems is
+true there when his variables range over nonzero elements. So nothing of
+his is lost: a zero-based theorem either says the same for all elements,
+which is more than he says, or says it with the smallest nonzero
+hypothesis that still works.
+
+**The two definitions by equations.**
+
+| | Landau | Zero-based |
+| --- | --- | --- |
+| Addition (Theorem 4) | `x + 1 = x'`, `x + y' = (x + y)'` | `x + 0 = x`, `x + y' = (x + y)'` |
+| Multiplication (Theorem 28) | `x · 1 = x`, `x · y' = x · y + x` | `x · 0 = 0`, `x · y' = x · y + x` |
+
+His two-part proof of existence keeps its shape; the base case changes.
+The lemmas his proofs take "from the construction" become `0 + y = y` and
+`x' + y = (x + y)'`, and `0 · y = 0` and `x' · y = x · y + y`.
+
+**The order.** Definitions 2 and 3 say `x > y` when `x = y + u`. With `0`
+present, `u` must be nonzero, or `>` would mean "greater or equal" and the
+failures would run through the whole of §3. With that one change, exactly
+the seven theorems below change and no others.
+
+**The seven theorems that change.**
+
+| Theorem | Landau | Zero-based | Why his form fails at `0` |
+| --- | --- | --- | --- |
+| 7 | `y ≠ x + y` | if `x ≠ 0` | `x = 0` |
+| 9 | exactly one of `x = y`, `x = y + u`, `y = x + v` | `u` and `v` nonzero | `u = 0` makes the first two overlap |
+| 18 | `x + y > x` | if `y ≠ 0` | `y = 0` |
+| 24 | `x ≥ 1` | `x ≥ 0`; and `x ≥ 1` if `x ≠ 0` | `x = 0` |
+| 32 | `x > y` gives `x z > y z`, and the same for `<` | if `z ≠ 0` | `z = 0` |
+| 33 | `x z = y z` gives `x = y` | if `z ≠ 0` | `z = 0` |
+| 35 | `x ≥ y` and `z > u` give `x z > y u`; `x > y` and `z ≥ u` give the same | if `x ≠ 0` in the first form, `z ≠ 0` in the second | `x = y = 0`; `z = u = 0` |
+
+Theorem 34 keeps its statement; its proof needs one adjustment where a
+factor may be `0`.
+
+**Unchanged in statement:** Theorems 1–3, 5, 6, 8, 10–17, 19–23, 25–27,
+29–31, 34 and 36. Theorem 3 reads the same with `0` in place of `1`.
+
+**How each of the seven is written.** Two declarations.
+
+1. The theorem, with the hypothesis, under Landau's number. For Theorem 7:
+   if `x ≠ 0` then `y ≠ x + y`. Its docstring says that Landau has no `0`
+   and so needs no hypothesis.
+2. A counterexample showing that the hypothesis cannot be dropped. For
+   Theorem 7: it is false that `y ≠ x + y` for all `x` and `y`, by `x = 0`
+   and `y = 0`.
+
+The second is named and described as a counterexample. Landau's theorem
+does not fail; its literal transcription at base `0` does.
+
+**What is added to his list.** `0 + x = x`; `x + 1 = x'`; `1 · x = x`;
+`x · 1 = x`; `0 · x = 0`; and if `x · y = 0` then `x = 0` or `y = 0`, on
+which Theorem 33 at base `0` rests. These are the identity and absorbing
+adjectives of [stage 4](#algebraic-underpinnings-stage-4).
+
+**Landau's own system, later.** It is not a second development. It is one
+certificate: the nonzero elements, with the successor and the start `1`,
+are a Peano system, `IsPeanoSystem {n | n ≠ 0} succ 1` (not typechecked).
+His 36 theorems for it are not proved again. Each is a zero-based theorem
+with its variables restricted to nonzero elements. What that takes:
+
+- a sum and a product of nonzero elements are nonzero;
+- `x + 1 = x'` and `x · 1 = x`, his defining equations, as lemmas;
+- where his theorem asserts that a number exists (Theorems 3, 9 and 27),
+  that the number found is nonzero.
+
+Lean does not carry a theorem across the certificate by itself, so a
+statement in Landau's form is written out only where it is wanted. The
+certificate needs the carrier-set form of the triple (decision 6).
 
 ### What Feferman does
 
@@ -591,21 +673,21 @@ starts when every statement it depends on is proved.
 | --- | --- | --- |
 | 0. The definition is sound | The `LeanNat` certificate proved; layer A (`generatedFrom`, forward and backward induction); layer B (`IsPeanoSystem`, its three theorems, the class as a triple); the three non-examples | `Aim/Induction/GeneratedSet.lean` (proved); `Relation.converse` |
 | 1. Induction and the successor | 3.3 (`eq_base_or_succ`, with uniqueness); `succ n ≠ n`; a successor is not the base | induction |
-| 1b. Order and well order | Landau §3: Definitions 2–5 and Theorems 10–27, ending with the least-element principle; then strong induction and the `TotalOrder` certificate | stage 7 |
+| 1b. Order and well order | Landau §3 at base `0`: Definitions 2–5 and Theorems 10–27, ending with the least-element principle; then strong induction and the `TotalOrder` certificate | stage 6 |
 | 2. Iteration | `IsIterationOn`; 3.4 existence and uniqueness on a triple; `recursion` and `recurse` as the case of the whole type | stage 0; `Aim/Functions/Theorems/Graph.lean` proved; `Relation.TotalOn` (decision 6) |
 | 3. What iteration gives | 3.5 isomorphism of triples; 3.4′ recursion whose step sees the index; a note that 3.7 needs no theorem | stage 2 |
 | 4. Algebraic underpinnings | The one-sided laws (adjectives) and the bundles (nouns) that stages 6 and 8 will certify (below) | nothing from stages 0–3 |
-| 5. The two bases | `NaturalNumbers` (present) gains a `Zero` instance; a one-based marker with a `One` instance | stage 0 |
-| 6. Additive arithmetic | The equations of `+`; uniqueness; existence; associativity, commutativity, cancellation; the bridge `m ≤ n ↔ ∃ k, n = m + k`; `+` respects the order | stages 1b, 2, 4, 5 |
-| 7. One-based arithmetic | Landau §2: Theorem 4 and Definition 1, Theorems 5–9 | stages 1 and 5 |
-| 8. Multiplication | Landau §4: Theorem 28 and Definition 6, Theorems 29–36; then the commutative semiring certificate | stages 7 and 1b |
+| 5. The base | `NaturalNumbers` (present) gains a `Zero` instance. No one-based marker class: Landau's system is a certificate (stage 7) | stage 0 |
+| 6. Additive arithmetic | Landau §2 at base `0`: Theorem 4 and Definition 1, Theorems 5–9, with the counterexample for Theorem 7 and the added identity lemmas | stages 1 and 5 |
+| 7. Landau's own system | The certificate that the nonzero elements are a Peano system starting at `1`; his theorems in his form where wanted | stages 6, 1b and 8; the carrier-set triple |
+| 8. Multiplication | Landau §4 at base `0`: Theorem 28 and Definition 6, Theorems 29–36, with the counterexamples; then the commutative semiring certificate | stages 6 and 1b |
 | 9. Exponentiation | Deferred; not in Landau's Chapter I | stage 8 |
 
 Stage 1b was added on 3 December 2026 and took the order out of stage 6.
 It keeps the other stage numbers as they were, because other files cite
 them. The stage numbers are labels and no longer the order of work. The
 order of work is [the Landau track](#following-landau): stages 0 and 5,
-then 1, 7, 1b and 8. Stages 2, 3, 6 and 9 come after Chapter I or beside
+then 1, 6, 1b and 8. Stages 2, 3, 7 and 9 come after Chapter I or beside
 it.
 
 Notes on the order.
@@ -724,8 +806,8 @@ instance; the two zeros agree by `rfl`.
 
 ### Open decisions
 
-Each has a recommendation. Decisions 1, 2, 3, 5, 7, 8 and 9 were settled
-with the user on 3 December 2026. Decisions 4, 6 and 10 are open.
+Each has a recommendation. Decisions 1, 2, 3, 4, 5, 7, 8 and 9 were settled
+with the user on 3 December 2026. Decisions 6 and 10 are open.
 
 1. **Where the choice of base sits.** Recommended: `IsAddSucc` on
    `PeanoSystem`, the base equation on the marker, the laws proved for the
@@ -734,11 +816,13 @@ with the user on 3 December 2026. Decisions 4, 6 and 10 are open.
    *Note, 3 December 2026:* the user said that when the proofs are done
    "we will start at distinguished element". Read here as the
    recommendation: base `0` first, the other base after.
-   *Settled later on 3 December 2026* by decision 9, the other way: Landau
-   starts at `1`, so the one-based system comes first and its laws are
-   proved for it directly. The zero-based system is derived after
-   Chapter I. `IsAddSucc` stays on `PeanoSystem`; the base equation is
-   Landau's `x + 1 = x'`.
+   *Recorded later on 3 December 2026* as settled the other way, base `1`
+   first, on the reading that following Landau implied it.
+   *Settled by the user, later again the same day:* base `0`. The chapter
+   is formalized for the zero-based system, and Landau's system is its
+   nonzero part; see [base 0](#base-0-what-changes-in-landaus-chapter).
+   `IsAddSucc` stays on `PeanoSystem`; the base equation is `x + 0 = x`,
+   the right-identity adjective.
 2. **How the iteration data are abstracted.** Recommended: the predicate
    `IsIteration a f g` with plain arguments. Alternative: a structure for
    a type with an element and a function to itself, with homomorphisms
@@ -778,12 +862,12 @@ with the user on 3 December 2026. Decisions 4, 6 and 10 are open.
    `PositiveIntegers` is Feferman's word (3.6).
    *Note, 3 December 2026:* the triple supplies the carrier set. The
    positive part is the statement `IsPeanoSystem {n | n ≠ 0} succ (succ 0)`
-   (not typechecked). Still open, and now needed first: step L0 of the
-   Landau track needs a one-based model. With Lean's `Nat` as the default
-   model there are two candidates. The positive part, `{n | n ≠ 0}` with
-   `Nat`'s own `+`: the numerals and the operations agree with `Nat`. Or
-   all of `Nat` with its base read as `1`: no subtype, but every numeral
-   is off by one. Recommended: the positive part.
+   (not typechecked).
+   *Settled 3 December 2026:* the positive part, and as one certificate,
+   not a second development. The user confirmed that Landau's system is a
+   certificate on the nonzero elements and that his theorems are not
+   proved again. The shift is not used. It is stage 7 and comes after the
+   chapter. The marker's name is still open.
 5. **Categoricity moves into scope.** Recommended: state 3.5 as a pair of
    homomorphisms that are inverse to each other, which needs no vocabulary
    from `Aim/Functions`.
@@ -817,8 +901,12 @@ with the user on 3 December 2026. Decisions 4, 6 and 10 are open.
 9. **Follow Landau** (added 3 December 2026). *Settled:* the user asked
    that the natural-number work formalize Landau's Chapter I as closely as
    possible: his order of topics, his numbering, his base and his proofs.
-   See [following Landau](#following-landau). It settles decision 1,
-   reverses decision 7 and reopens one point of decision 8 as decision 10.
+   See [following Landau](#following-landau). It reverses decision 7 and
+   reopens one point of decision 8 as decision 10. One departure, decided
+   by the user the same day: the base is `0`, not his `1`. His statements
+   are kept under his numbers; the seven that need it gain a nonzero
+   hypothesis, each with a counterexample showing the hypothesis is
+   needed.
 10. **How Landau's Definition 1 is realised** (added 3 December 2026).
     Landau defines `+` from the axioms alone, by Theorem 4.
     - Faithful: `+` is defined on every model from Theorem 4, by choosing
