@@ -24,16 +24,35 @@ cited in notes.
 
 **Landau, *Foundations of Analysis*.** The development of the arithmetic and
 order of the natural numbers from the Peano axioms: addition, order,
-multiplication, each with its laws.
+multiplication, each with its laws. Since 3 December 2026 the natural-number
+work formalizes Chapter I as closely as possible: his order, his numbering,
+his base and his proofs. The plan and the full table are in
+`architecture/natural-numbers.md`, "Following Landau".
 
-- Landau's natural numbers start at 1. `Aim.NaturalNumbers` starts at 0. The
-  axioms are the same for both, which is why `Aim.PeanoSystem` leaves the base
-  unnamed; the defining equations of addition and multiplication differ
-  (`x + 1 = x'` against `x + 0 = x`). Translate each statement, do not copy it.
-- Landau proves the existence of addition and of multiplication separately,
-  without a general recursion theorem (Theorems 4 and 28, **verify**). This
-  project proves recursion once and derives the operations from it, following
-  Feferman.
+Chapter I, "Natural Numbers", pp. 1–18, checked against the page on
+3 December 2026:
+
+- §1 Axioms, pp. 1–2: Axioms 1–5. Axiom 5 is induction for a set.
+- §2 Addition, pp. 3–8: Theorems 1–3 (the successor); Theorem 4, which is
+  also Definition 1, pp. 4–5 (`x + 1 = x'`, `x + y' = (x + y)'`);
+  Theorem 5, p. 5 (associative); Theorem 6, p. 6 (commutative);
+  Theorems 7–9, pp. 6–8.
+- §3 Ordering, pp. 9–13: Definitions 2–5, pp. 9–10 (`>`, `<`, `≥`, `≤`, from
+  `+`); Theorems 10–26; Theorem 27, p. 13 (every non-empty set of natural
+  numbers has a least element).
+- §4 Multiplication, pp. 14–18: Theorem 28, which is also Definition 6,
+  pp. 14–15 (`x · 1 = x`, `x · y' = x · y + x`); Theorem 29, p. 15
+  (commutative); Theorem 30, p. 16 (distributive); Theorem 31, p. 16
+  (associative); Theorems 32–36, pp. 17–18.
+- Landau's natural numbers start at 1. `Aim.NaturalNumbers` starts at 0 today.
+  The Landau work is stated for the one-based system, and the zero-based
+  system is derived after it.
+- Landau proves the existence of addition and of multiplication directly,
+  without a general recursion theorem: Theorem 4, pp. 4–5, in two parts
+  (at most one such function, by induction on `y`; one exists, by induction
+  on `x`), and Theorem 28, pp. 14–15, "word for word the same". This project
+  follows him for `+` and `·`. The recursion theorem of Feferman is kept for
+  definitions by recursion after Chapter I.
 
 **Feferman, *The Number Systems*.** The Peano system as an abstract structure,
 definition by recursion, and the construction of the later number systems.
@@ -85,9 +104,10 @@ against the page.
 
 ## Reading order
 
-1. Feferman, Chapter 3, through the recursion theorems: for `PeanoSystem` and
-   `recurse`.
-2. Landau, Chapter 1: for addition and order on the natural numbers.
+1. Landau, Chapter I, in order: the axioms, addition, ordering,
+   multiplication. This is the work in hand.
+2. Feferman, Chapter 3, through the recursion theorems: for `PeanoSystem`,
+   `recurse` and the isomorphism of Peano systems, beside or after step 1.
 3. Feferman, the later chapters, as each number system is constructed.
 
 Newstead §4.1 can be read beside step 1 as a second statement of the axioms

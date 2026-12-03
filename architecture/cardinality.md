@@ -299,10 +299,10 @@ What each prerequisite is, where it is tracked, and its state on
 | `image`, `MapsTo`, `InjOn`, `SurjOn`, `BijOn`, `Injective`, `Bijective` | SET-001, stages 3 and 4 | designed, not written | layer 1 working rules, Cantor |
 | `Map`, its inverse | SET-001, stages 5 to 7 | designed, not written | one bridge theorem only |
 | `recurse` and its two equations | `Aim/PeanoSystem/Theorems/Recursion.lean` | stated; the recursion theorem is an open exercise | Schröder–Bernstein (one proof), enumerations |
-| `<` and `≤` on the naturals, a total order | [natural-numbers.md](natural-numbers.md), scope item 3, plan stage 6 | planned, not written | layer 2 |
+| `<` and `≤` on the naturals, a total order | [natural-numbers.md](natural-numbers.md), scope item 3, plan stage 1b | planned, not written | layer 2 |
 | Addition on the naturals | natural-numbers.md, scope item 2, plan stage 6 | planned, not written | size of a union, pairing |
 | Multiplication | natural-numbers.md, plan stage 8 | planned, not written | size of a product; one form of pairing |
-| Strong induction, least-element principle | natural-numbers.md, plan stage 6 | planned, not written | "countable is finite or countably infinite" |
+| Strong induction, least-element principle | natural-numbers.md, plan stage 1b | planned, not written | "countable is finite or countably infinite" |
 | Any two systems of naturals are isomorphic | natural-numbers.md, plan stage 3 | planned, not written | `Countable` does not depend on `N` |
 | The axiom of choice, as a named statement | SET-001, the indexed product; `Aim/Logic/Choice.lean` is empty | designed, not written | the results marked choice |
 | Chains, maximal elements | `Aim/OrderTheory/Chains.lean`, `Bounds.lean` | present, as exercises | finite chains, Zorn's lemma |

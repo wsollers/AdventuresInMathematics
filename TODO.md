@@ -44,6 +44,11 @@ Listing an item does not authorize work on it in an unrelated task.
   `MetaTuple`, the metalanguage's names, and `MetaSet` is today the typed set.
 - **Roadmap constraint:** as in LOGIC-002. Stages 0–1 depend only on the
   metalanguage; model theory and proof theory follow stage 4.
+- **Requested (3 December 2026):** an alias `MetaNat` for Lean's `Nat` in
+  the metalanguage, to match `MetaSet` and `MetaTuple`. It would be an
+  `abbrev`. It reverses "There is no `MetaNat`" in the metalanguage
+  aggregator. Not written; see
+  [the metalanguage note](architecture/natural-numbers.md#contract-default-model-and-certificates).
 - **Context:** [metalanguage boundary](Aim/MetaLanguage/MetaLanguageAggregator.lean),
   [logic checklist](Aim/Logic/logic-todo.md), [logic readings](Aim/Logic/READINGS.MD),
   [identity/equality architecture](architecture/identity-and-equality.md).
@@ -187,7 +192,8 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Dependencies:** layer 0 needs nothing that is missing. Layer 1 needs
   SET-001 stages 0 to 4. Layers 2 and 3 also need the order and addition on
   the natural numbers ([natural numbers](architecture/natural-numbers.md),
-  scope items 2 and 3). The design lists the rest, including the results
+  scope items 2 and 3; the order is stage 1b, Landau's §3, which follows
+  addition). The design lists the rest, including the results
   that need the axiom of choice.
 - **Consumers:** finite chains in order theory
   ([order readings](Aim/OrderTheory/READINGS.MD)), finite subcovers in
@@ -256,23 +262,34 @@ Listing an item does not authorize work on it in an unrelated task.
   unchanged.
 - **Dependencies:** layer 1 needs only proved set theorems. Layer 2 needs
   the type of relations (SET-001). Layer 3 is stage 2 of NAT-001.
-- **Consumers:** NAT-001 stages 2, 3, 6 and 8; later the transitive
-  closure of a relation and generated substructures in algebra.
+- **Consumers:** NAT-001 stages 2, 3 and 6; later the transitive closure of
+  a relation and generated substructures in algebra. Since the direction to
+  follow Landau (NAT-001, third design change), the arithmetic and order of
+  the natural numbers no longer wait for this item: Landau proves the
+  existence of `+` and `·` directly. This item is the work beside the book
+  that the isomorphism of Peano systems and later definitions by recursion
+  need.
 
 ## NAT-001 — Peano systems, iteration, and arithmetic on the natural numbers
 
 - **Status:** planned (plan written 30 November 2026 and revised 3 December
-  2026; of its six decisions, 2, 3 and 5 are settled and 1, 4 and 6 are
-  open; writing the Lean files needs explicit authorization).
-- **Scope:** nine stages. The Peano system shown to be sound (it exists, its
-  axioms are independent). Induction and the successor. The iteration
-  theorem with the data and the function named by one predicate. The
-  isomorphism of Peano systems and recursion whose step sees the index. The
-  operation laws and bundles that arithmetic needs. The zero-based and
-  one-based markers. Additive arithmetic with order and strong induction.
-  One-based arithmetic. Multiplication.
-- **Completion condition:** the six decisions are settled with the user,
-  and stages 0 to 8 are present, documented, and compile, each stage started
+  2026; of its ten decisions, 1, 2, 3, 5, 7, 8 and 9 are settled and 4, 6
+  and 10 are open; writing the Lean files needs explicit authorization).
+  **Direction since 3 December 2026: formalize Landau, *Foundations of
+  Analysis*, Chapter I, as closely as possible.**
+- **Scope:** eleven stages, numbered 0 to 9 with 1b. The Peano system shown
+  to be sound (it exists, its axioms are independent). Induction and the
+  successor. Order and well order from the successor, with strong induction
+  (stage 1b). The iteration theorem with the data and the function named by
+  one predicate. The isomorphism of Peano systems and recursion whose step
+  sees the index. The operation laws and bundles that arithmetic needs. The
+  zero-based and one-based markers. Additive arithmetic and its bridge to
+  the order. One-based arithmetic. Multiplication. Exponentiation (stage 9)
+  is deferred again. The order of work is the Landau track of the third
+  design change below, not the stage numbers.
+- **Completion condition:** the ten decisions are settled with the user,
+  and stages 0 to 8, with 1b, are present, documented, and compile, each
+  stage started
   only when the statements it depends on are proved. Other learner proofs
   may remain explicit stubs; statement coverage must not be reported as
   proof completion.
@@ -292,10 +309,75 @@ Listing an item does not authorize work on it in an unrelated task.
   for any start and step relation, forward and backward. See
   [the triple](architecture/natural-numbers.md#the-triple-carrier-set-step-and-start)
   and IND-001.
-- **Consumers:** CARD-001 layers 2 and 3, the cast and the Archimedean
+- **Design change (3 December 2026, second):** four points agreed with the
+  user, all in the design file and none written in Lean.
+  1. The order of work is order and well order first, then `+`, `*`, `^`.
+     The order is defined from the successor (new stage 1b); the eleven
+     statements up to a total order were proved in a scratch file with no
+     addition. Strong induction and the least-element principle are stated
+     there and not proved. Exponentiation enters the scope as stage 9.
+  2. Lean's `Nat`, as `LeanNat`, is the default model: the one fixed type
+     other subjects use, known outside its construction only through the
+     contract, as `Aim.Set` is.
+  3. Three kinds of certificate: a construction satisfies the contract; the
+     contract satisfies the algebra and the order, proved once; any two
+     models are isomorphic. The contract carries `≤`, `+` and `*`, and a
+     construction supplies them.
+  4. The algebra is adjectives (one law, one side, one class) and nouns
+     (bundles). The natural numbers earn their nouns by certificate.
+  See [contract, default model and certificates](architecture/natural-numbers.md#contract-default-model-and-certificates),
+  [order before addition](architecture/natural-numbers.md#order-before-addition)
+  and [algebraic underpinnings](architecture/natural-numbers.md#algebraic-underpinnings-stage-4).
+  The set-based constructions come later through adapters (SET-002).
+- **Design change (3 December 2026, third): follow Landau.** The user asked
+  that the work formalize Landau's Chapter I as closely as possible: his
+  order (axioms, addition, ordering, multiplication), his numbering, his
+  base `1`, and his proofs by induction on a set. Chapter I, pp. 1–18, was
+  read against the page; the table is in
+  [following Landau](architecture/natural-numbers.md#following-landau).
+  This supersedes point 1 of the second change: the order is defined from
+  `+` after addition, and exponentiation is deferred again (it is not in
+  the chapter). The order of work is the Landau track, steps L0 to L4. It
+  needs neither [Graph.lean](Aim/Functions/Theorems/Graph.lean), the
+  triple nor the iteration theorem: Landau proves that `+` and `·` exist
+  directly (Theorems 4 and 28). Both parts of Theorem 4 were proved in a
+  scratch file on an abstract `PeanoSystem`. Open and needed first:
+  decision 4, which one-based model Lean's `Nat` gives, and decision 10,
+  whether `+` is defined from Theorem 4 or carried by the contract.
+- **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.
 - **Readings:** [number systems](Aim/NumberSystems/READINGS.MD).
+
+## ANA-001 — Analysis on the real line: sequences and the metric topology of ℝ
+
+- **Status:** deferred (agreed with the user on 3 December 2026; no design
+  written).
+- **Scope:** analysis proper, started once the natural numbers are built and
+  proved. Sequences as functions from the natural numbers. The real line,
+  over the complete-ordered-field interface. Euclidean `n`-space, starting
+  with `ℝ¹`. The metric topology of the real line, limited to what a first
+  course in analysis uses and with nothing deeply topological. It is not
+  built all at once.
+- **Completion condition:** to be set when the design is written. The
+  first step is a design that names the definitions and theorems of the
+  first unit (sequences and convergence on the real line) and their
+  sources.
+- **Revisit trigger:** the Landau track of NAT-001 (steps L0 to L4) is
+  proved, so that sequences have a proved index set.
+- **Dependencies:** NAT-001 for the natural numbers and their order; the
+  [field bundles](Aim/Algebra/Structures/Field.lean) for
+  `CompleteOrderedField`, whose lemmas are partly open;
+  [order completeness](Aim/OrderTheory/Completeness.lean) and
+  [intervals](Aim/OrderTheory/Intervals.lean). Per AGENTS.md, analysis is
+  developed over the abstract interface; a construction of the real
+  numbers instantiates it later.
+- **Files today:** stubs with a docstring and no declarations in
+  [Aim/Analysis](Aim/Analysis/AnalysisAggregator.lean) (sequences, series,
+  limits, derivative, integral) and
+  [Aim/Topology](Aim/Topology/TopologyAggregator.lean);
+  [MetricSpace.lean](Aim/Topology/MetricSpace.lean) has one structure,
+  `Distance`.
 
 ## Existing subject plans
 

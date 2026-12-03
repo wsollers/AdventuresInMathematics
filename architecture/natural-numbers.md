@@ -6,13 +6,21 @@ successor, successor is injective, and induction. It does not say what the
 base element is called. The source is Feferman, *The Number Systems*,
 Chapter 3.
 
-The **natural numbers** (`Aim.NaturalNumbers`) are a Peano system whose base
-is written `0`. A one-based system, whose base is written `1`, can be added
-later as a second marker class over the same Peano system.
+**Direction since 3 December 2026: the natural-number work formalizes
+Landau, *Foundations of Analysis*, Chapter I, as closely as possible.** His
+order of topics, his statements and his proofs are followed; see
+[following Landau](#following-landau). Where an earlier part of this file
+says otherwise, that section governs.
 
-Theorems that do not depend on the name of the base, in particular definition
-by recursion, are stated against `PeanoSystem`. Arithmetic and order, whose
-defining equations do depend on it, are stated against `NaturalNumbers`.
+Landau's natural numbers start at `1`. Today `Aim.NaturalNumbers` is a Peano
+system whose base is written `0`, and no one-based marker exists. The
+Landau work is stated for the one-based system; the zero-based system is
+derived after it.
+
+Theorems that do not depend on the name of the base, in particular
+definition by recursion, are stated against `PeanoSystem`. Arithmetic and
+order, whose defining equations do depend on it, are stated against the
+marker for the base.
 
 Behind the class is a **triple**: a carrier set `S`, a step `f` and a start
 `a`, written `IsPeanoSystem S f a`. Induction, the iteration theorem and the
@@ -22,8 +30,14 @@ whole type and supplies the notation `succ n`. The design is in
 3 December 2026; no Lean file has been written for it.
 
 Each construction owns a `Satisfies` certificate. Lean's kernel `Nat` is the
-first construction (`Aim.LeanNat`). Correspondence with Lean and Mathlib is
-checked only by the separate `validation/mathlib` package.
+first construction (`Aim.LeanNat`) and the **default model**: the one fixed
+type that other subjects name when they want the natural numbers. Outside
+its construction it is known only through the contract, as `Aim.Set` is.
+The set-based constructions (von Neumann, Zermelo) come later, each through
+an adapter. See
+[contract, default model and certificates](#contract-default-model-and-certificates).
+Correspondence with Lean and Mathlib is checked only by the separate
+`validation/mathlib` package.
 
 ## Scope
 
@@ -35,28 +49,124 @@ Required of the natural-number layer:
 3. Order: `≤` and `<`, a total order, compatibility with successor and `+`.
 4. The cast into a field, `natCast`, which lives with the Archimedean property.
 
-The [plan](#plan) below orders this scope. It also brings in what the
-earlier version of this file deferred: recursion whose step sees the index,
-categoricity, strong induction with the least-element principle, the
-one-based marker, and multiplication.
+The [plan](#plan) below orders this scope. The order of work is Landau's:
+the axioms, addition, ordering, multiplication. Items 2 and 3 are his §2
+and §3. Item 1 is not in Landau, who proves the existence of `+` and of
+`*` directly; it is no longer on the path to arithmetic.
 
-Still deferred until a consumer needs them: exponentiation, recursion on a
-general well-founded relation, and the first-order theory of addition as an
-object of logic, which belongs to LOGIC-001.
+The plan also brings in what the earlier version of this file deferred:
+recursion whose step sees the index, categoricity, strong induction with
+the least-element principle, the one-based marker, and multiplication.
+
+Still deferred until a consumer needs them: exponentiation (it is not in
+Landau's Chapter I), recursion on a general well-founded relation, and the
+first-order theory of addition as an object of logic, which belongs to
+LOGIC-001.
 
 The [cardinality design](cardinality.md) is a consumer. Counting needs the
-order of item 3 (stage 6). Countable sets need strong induction with the
-least-element principle (stage 6), multiplication or another way to pair
+order of item 3 (stage 1b). Countable sets need strong induction with the
+least-element principle (stage 1b), multiplication or another way to pair
 two numbers (stage 8), and categoricity (stage 3), so that "countable" does
 not depend on the system of natural numbers.
 
 ## Plan
 
 Written 30 November 2026 and tracked as NAT-001 in the root `TODO.md`. It is
-a plan, not authorization to write the Lean files. Of its six decisions,
-three were settled on 3 December 2026 and three are open; see
+a plan, not authorization to write the Lean files. Of its ten decisions,
+seven were settled on 3 December 2026 and three are open; see
 [open decisions](#open-decisions). The definitions below and the statements
 marked *checked* were typechecked in a scratch file; no Lean file was added.
+
+### Following Landau
+
+Direction given by the user on 3 December 2026, after the sections on the
+triple, the default model and order before addition were written: follow
+Landau faithfully, as a formalization of the book.
+
+Chapter I, "Natural Numbers", pp. 1–18, was read against the page for this
+section on 3 December 2026. Page numbers are the printed ones.
+
+| Landau | Pages | Content |
+| --- | --- | --- |
+| §1 Axioms 1–5 | 1–2 | `1` is a natural number; every `x` has exactly one successor `x'`; `x' ≠ 1`; `x' = y'` gives `x = y`; induction for a set `M` that contains `1` and is closed under the successor |
+| §2 Theorems 1–3 | 3–4 | `x ≠ y` gives `x' ≠ y'`; `x' ≠ x`; if `x ≠ 1` there is exactly one `u` with `x = u'` |
+| §2 Theorem 4, which is also Definition 1 | 4–5 | there is exactly one way to assign `x + y` so that `x + 1 = x'` and `x + y' = (x + y)'` |
+| §2 Theorems 5–9 | 5–8 | `+` is associative; `+` is commutative; `y ≠ x + y`; `y ≠ z` gives `x + y ≠ x + z`; exactly one of `x = y`, `x = y + u` for some `u`, `y = x + v` for some `v` |
+| §3 Definitions 2–5 | 9–10 | `x > y` means `x = y + u` for some `u`; `x < y` means `y = x + v` for some `v`; `≥` and `≤` are "or equal" |
+| §3 Theorems 10–17 | 9–11 | exactly one of `x = y`, `x > y`, `x < y`; `>` and `<` are each other reversed, and so are `≥` and `≤`; transitivity of `<`, of the mixed forms and of `≤` |
+| §3 Theorems 18–23 | 11–12 | `x + y > x`; adding `z` keeps `>`, `=`, `<`, and conversely; adding two inequalities |
+| §3 Theorems 24–27 | 12–13 | `x ≥ 1`; `y > x` gives `y ≥ x + 1`; `y < x + 1` gives `y ≤ x`; every non-empty set of natural numbers has a least element |
+| §4 Theorem 28, which is also Definition 6 | 14–15 | there is exactly one way to assign `x · y` so that `x · 1 = x` and `x · y' = x · y + x` |
+| §4 Theorems 29–31 | 15–17 | `·` is commutative; `x (y + z) = x y + x z`; `·` is associative |
+| §4 Theorems 32–36 | 17–18 | multiplying by `z` keeps `>`, `=`, `<`, and conversely; multiplying two inequalities |
+
+The chapter has no exponentiation and no recursion theorem.
+
+**What following him means here.**
+
+- **His order of topics:** axioms, addition, ordering, multiplication. The
+  order is defined from `+` (Definitions 2 and 3), after addition.
+- **His numbering.** Each of his 36 theorems and 6 definitions is one Lean
+  declaration, in his order, with his number in its docstring. Where he
+  says a statement "need not be set down" (the reversed forms after
+  Theorem 15, the right distributive law after Theorem 30), it is not a
+  numbered theorem here either; it is added as a lemma only when a proof
+  needs it.
+- **His base.** The system starts at `1`. Theorems 3, 7, 9 and 24 are
+  false or different for a system that starts at `0`, so they are not
+  translated.
+- **His proofs.** Each induction is written as he writes it: let `M` be the
+  set of all `x` for which the statement holds, show `1 ∈ M`, show `M` is
+  closed under the successor, conclude by Axiom 5. So Axiom 5 is used in
+  its set form.
+- **His existence proofs.** Theorem 4 has two parts: (A) for each `x` at
+  most one function `y ↦ x + y` satisfies the two equations, by induction
+  on `y`; (B) for each `x` one exists, by induction on `x`. Theorem 28 is
+  "word for word the same". Neither uses a recursion theorem.
+  *Checked:* both parts of Theorem 4 were proved in a scratch file on an
+  abstract `PeanoSystem`, in a few lines each.
+- **What his proofs take from the construction.** Theorems 6 and 29 cite
+  "the construction in the proof of Theorem 4" (and 28) for `1 + y = y'`
+  and `x' + y = (x + y)'` (and `1 · y = y`, `x' · y = x y + y`). In Lean
+  these are lemmas placed after Theorem 4 and Theorem 28.
+
+**What this changes in the rest of this file.**
+
+| Earlier in this plan | Now |
+| --- | --- |
+| Order before addition (decision 7, stage 1b) | Reversed. The order is Landau's §3, after `+`. The successor-based order stays in this file as a checked alternative, and its agreement with Landau's order is a later theorem |
+| Zero-based system first (the recommendation of decision 1) | One-based first. The zero-based system is derived after Chapter I |
+| `+` exists by the iteration theorem (stages 2 and 6) | `+` exists by Landau's Theorem 4. The iteration theorem is not on the path to arithmetic |
+| Exponentiation as stage 9 | Deferred again; it is not in Chapter I |
+| The contract carries `+` and the construction supplies it | Open again as decision 10: Landau defines `+` from the axioms alone |
+
+**What it does not change.** The triple, the generated sets, the iteration
+theorem and the isomorphism of Peano systems are not in Landau. They stay
+in the plan as work beside the book: the isomorphism theorem is what
+justifies fixing one model, and the iteration theorem is the general tool
+for definitions by recursion after Chapter I. The default model, the three
+kinds of certificate and the algebra of adjectives and nouns also stay.
+Each law Landau proves certifies one adjective: Theorem 5 is `IsAddAssoc`,
+Theorem 6 is `IsAddComm`, Theorem 29 is `IsMulComm`, Theorem 30 is
+`IsMulAdd`, Theorem 31 is `IsMulAssoc`.
+
+**The Landau track.** This is the order of work. The right column gives
+the stage of the [earlier table](#stages) that held the same material.
+
+| Step | Landau | Needs | Earlier stage |
+| --- | --- | --- | --- |
+| L0 | §1: the one-based contract, a model that satisfies it, Axiom 5 in set form | nothing | 0 and 5 |
+| L1 | Theorems 1–3 | L0 | 1 |
+| L2 | Theorem 4 and Definition 1; Theorems 5–9 | L1 | 7 |
+| L3 | Definitions 2–5; Theorems 10–27 | L2 | 1b |
+| L4 | Theorem 28 and Definition 6; Theorems 29–36 | L3 | 8 |
+
+Each step is definitions, then statements, then proofs, and the next step
+starts when the one before it is proved. None of L0 to L4 needs
+`Aim/Functions/Theorems/Graph.lean`, the triple or the iteration theorem.
+
+**After Chapter I.** Landau's later chapters are the fractions, the cuts,
+the real numbers and the complex numbers. They are outside this file.
 
 ### What Feferman does
 
@@ -283,7 +393,177 @@ isomorphism between two Peano systems are one theorem.
   many data: addition uses `(m, succ)` for every `m`.
 
 Lean's own structural recursion (`match` on `Nat`) is not available on an
-abstract `N`. It may be used only inside the `LeanNat` certificate.
+abstract `N`. It may be used only inside the `LeanNat` construction and its
+certificate.
+
+### Contract, default model and certificates
+
+Agreed with the user on 3 December 2026.
+
+**The chain.** Three kinds of statement, each proved in one place.
+
+| Step | Statement | Proved | How often |
+| --- | --- | --- | --- |
+| 1. Construction to contract | this construction satisfies the natural-number contract | in the construction's `Satisfies` folder | once for each construction |
+| 2. Contract to algebra and order | whatever satisfies the contract is a total order, a commutative semiring, and so on | from the contract alone | once |
+| 3. Contract to itself | any two things that satisfy the contract are isomorphic | from the contract alone | once |
+
+A construction gets the whole of step 2 through its step 1. No law of
+arithmetic is proved for a construction. The earlier project `lra-lean` had
+a file of laws for each construction, so each law was stated several times.
+
+**What step 1 asks of a construction.** As little as possible:
+
+- the base, the successor and the three Peano axioms;
+- its own `≤`, `+` and `*` (later `^`), each with the defining statement the
+  contract names for it.
+
+For `+` the defining statements are the two equations of
+[the base and addition](#the-base-and-addition). Every other law belongs to
+step 2.
+
+**The contract carries the operations.** *Open again as decision 10 since
+the direction to follow Landau, who defines `+` from the axioms by
+Theorem 4.* Step 2 cannot state that `+` is
+associative unless the contract has a `+`. So the operations are data that
+the construction supplies, and the contract adds a statement that pins each
+one down. The iteration theorem then shows two things about that statement:
+an operation satisfying it exists on every Peano system, and there is only
+one.
+
+The reason the construction supplies the operation, and step 2 does not
+define it by recursion on every model: a model must have exactly one `+`.
+If `+` were defined by `recurse` for every model, Lean's `Nat` would carry
+two additions, its own and the recursive one, equal by a theorem and not by
+definition. Rewriting would then fail between them.
+
+**The default model.** One fixed type is the natural numbers for every
+subject that does not need to be generic. It is `LeanNat`, which is Lean's
+`Nat` inside. This is Feferman's convention 3.6: fix one Peano system and
+call it the natural numbers. It is the pattern `Aim.Set` already follows.
+
+| | `Aim.Set` today | The default natural numbers |
+| --- | --- | --- |
+| Inside | `def Set X := X → Prop` | `def LeanNat := Nat` |
+| Outside | membership, `Set.ext`, set-builder | base, `succ`, the Peano axioms, the operations with their defining statements |
+| May use the inside | `Constructions/TypedSet/TypedSet.lean` only | the `LeanNat` construction and its certificate only |
+| Everyone else | imports the interface, cites its lemmas | the same |
+
+- It stays a `def`, as `Set` is, and not an `abbrev`. Instance search does
+  not see through a `def`, so `Nat`'s numerals, `+`, `≤` and decidable
+  equality do not arrive by themselves. The construction supplies each one
+  by handing it to `Nat`.
+- A `def` is not a hard seal: a proof can unfold it and use a lemma about
+  `Nat`. The rule is kept as it is for sets, by convention, and a rule in
+  `scripts/check_conventions.py` can enforce it.
+- The certificate is what makes it the default: the proof that `Nat`
+  satisfies the contract. The isomorphism theorem is the justification:
+  any other model is the same up to one relabelling, so nothing is lost by
+  fixing this one.
+- Its name outside is open. Today it is `LeanNat`.
+
+**Prove on the contract, compute on the default.** Theorems are proved for
+any `[NaturalNumbers N]` and apply to the default model through its
+instance. A function defined with `recurse` on an abstract `N` does not
+compute, because `recurse` comes from an existence proof. So the
+construction also exports a computable iteration, defined by Lean's own
+recursion on `Nat`, with its two equations, and proves that it is equal to
+`recurse`. Consumers that must compute use that one.
+
+Lean does not carry a theorem or a definition across an isomorphism by
+itself. What stands in for that:
+
+| Wanted | How |
+| --- | --- |
+| A theorem proved on the contract, used at the default model | instance resolution |
+| A numeral such as `5` in an abstract `N` | an `OfNat` instance through the map from `Nat` |
+| A computation in an abstract `N` | lemmas that the map respects `succ`, `+` and `*`; rewrite to the default, then `rfl` |
+
+**Other constructions.** Von Neumann's and Zermelo's natural numbers are
+sets inside a universe of sets, not types, and the typed set cannot build
+them: there a set and its elements have different types. They wait for
+SET-002. Each will come through an adapter that proves
+`IsPeanoSystem S f a` for its own carrier set; the isomorphism theorem
+carries the rest. Nothing is designed for them here.
+
+**The metalanguage.** Logic's own bookkeeping (arities, variable indices,
+lengths) uses Lean's `Nat` directly, and
+`Aim/MetaLanguage/MetaLanguageAggregator.lean` says there is no `MetaNat`.
+On 3 December 2026 the user asked for an alias, to match `MetaSet` and
+`MetaTuple`. It would be an `abbrev`, so that everything about `Nat`
+carries over. It is a different name from the default model: one is the
+metalanguage's counting, the other is the mathematical object. The bridge
+between them that LOGIC-001 expects is then the identity. Not written; it
+belongs to LOGIC-001.
+
+### Order before addition
+
+**Not the route taken.** Later on 3 December 2026 the user chose to follow
+Landau, who defines the order from `+`; see
+[following Landau](#following-landau). This section is kept because its
+statements were proved in a scratch file and one of them is wanted later:
+that this order and Landau's are the same.
+
+The direction as first given by the user on 3 December 2026: order and well
+order first, then `+`, `*` and `^`. The proofs are by induction in the manner of Landau,
+but the order of topics is not his: Landau defines the order from `+`. The
+order-first route is the one usually attributed to Dedekind. Neither
+attribution was checked against a page for this plan, and Feferman §3.3
+has not been read.
+
+The order is defined from the successor alone, with the generated set of
+[the triple](#the-triple-carrier-set-step-and-start):
+
+```lean
+/-- `n` is reached from `m` by the successor. -/
+def le {N : Type u} [PeanoSystem N] (m n : N) : Prop :=
+  n ∈ generatedFrom m (graph succ)
+```
+
+It does not mention the base, so it is stated on `PeanoSystem`. As with
+`+`, the contract carries `≤` and names this as its defining statement, and
+a construction supplies its own decidable `≤`.
+
+The statements, in the order they are proved. Every proof is an induction.
+
+| Statement | Uses |
+| --- | --- |
+| `n ≤ n` | the start is generated |
+| `m ≤ n → m ≤ succ n` | one step |
+| `m ≤ n → n ≤ k → m ≤ k` | induction along the second |
+| `base ≤ n` | induction on `n` |
+| `m ≤ n → succ m ≤ succ n` | induction along `m ≤ n` |
+| `succ m ≤ k → ∃ n, k = succ n ∧ m ≤ n` | induction along `succ m ≤ k` |
+| `succ m ≤ succ n → m ≤ n` | the line above, `succ_injective` |
+| `¬ succ n ≤ n` | induction on `n`, `base_not_succ` |
+| `m ≤ n → n = m ∨ succ m ≤ n` | induction along `m ≤ n` |
+| `m ≤ n → n ≤ m → m = n` | the two lines above |
+| `m ≤ n ∨ n ≤ m` | induction on `n` |
+
+*Checked 3 December 2026:* all eleven were proved in a scratch file from
+the Peano axioms and the generated-set theorems, with no addition.
+
+Then, not yet checked beyond their statements:
+
+- `<`, strong induction and the least-element principle (well order).
+- Backward reach is the same order:
+  `k ∈ generatedFrom n (graph succ).converse ↔ k ≤ n`.
+- The certificate that the order is a `TotalOrder`
+  (`Aim/OrderTheory/TotalOrder.lean`).
+
+Order and arithmetic are two branches from the Peano axioms. Neither is
+needed for the other.
+
+| Branch | Needs | Gives |
+| --- | --- | --- |
+| Order | generated sets, induction | strong induction, well order, backward induction, initial segments for counting |
+| `+`, `*`, `^` | the iteration theorem for existence; induction for the laws | the laws of arithmetic |
+| Bridge | both | `m ≤ n ↔ ∃ k, n = m + k`; `+` and `*` respect the order |
+
+The cost of this route is that antisymmetry and totality take the four
+lemmas above them, where the route through `+` gets them from
+cancellation. The gain is that order, well order and counting do not wait
+for arithmetic.
 
 ### Is the Peano system well defined
 
@@ -311,18 +591,31 @@ starts when every statement it depends on is proved.
 | --- | --- | --- |
 | 0. The definition is sound | The `LeanNat` certificate proved; layer A (`generatedFrom`, forward and backward induction); layer B (`IsPeanoSystem`, its three theorems, the class as a triple); the three non-examples | `Aim/Induction/GeneratedSet.lean` (proved); `Relation.converse` |
 | 1. Induction and the successor | 3.3 (`eq_base_or_succ`, with uniqueness); `succ n ≠ n`; a successor is not the base | induction |
+| 1b. Order and well order | Landau §3: Definitions 2–5 and Theorems 10–27, ending with the least-element principle; then strong induction and the `TotalOrder` certificate | stage 7 |
 | 2. Iteration | `IsIterationOn`; 3.4 existence and uniqueness on a triple; `recursion` and `recurse` as the case of the whole type | stage 0; `Aim/Functions/Theorems/Graph.lean` proved; `Relation.TotalOn` (decision 6) |
 | 3. What iteration gives | 3.5 isomorphism of triples; 3.4′ recursion whose step sees the index; a note that 3.7 needs no theorem | stage 2 |
-| 4. Algebraic underpinnings | The one-sided laws and the bundles that stage 6 will certify (below) | nothing from stages 0–3 |
+| 4. Algebraic underpinnings | The one-sided laws (adjectives) and the bundles (nouns) that stages 6 and 8 will certify (below) | nothing from stages 0–3 |
 | 5. The two bases | `NaturalNumbers` (present) gains a `Zero` instance; a one-based marker with a `One` instance | stage 0 |
-| 6. Additive arithmetic | The equations of `+`; uniqueness; existence; associativity, commutativity, cancellation; `≤` and `<` from `+`; a total order; strong induction and the least-element principle | stages 2, 4, 5 |
-| 7. One-based arithmetic | Feferman 3.8 and its laws, related to stage 6 (decision 4) | stage 6 |
-| 8. Multiplication | The equations of `*`; uniqueness; existence; distributivity, associativity, commutativity; a commutative semiring | stage 6 |
+| 6. Additive arithmetic | The equations of `+`; uniqueness; existence; associativity, commutativity, cancellation; the bridge `m ≤ n ↔ ∃ k, n = m + k`; `+` respects the order | stages 1b, 2, 4, 5 |
+| 7. One-based arithmetic | Landau §2: Theorem 4 and Definition 1, Theorems 5–9 | stages 1 and 5 |
+| 8. Multiplication | Landau §4: Theorem 28 and Definition 6, Theorems 29–36; then the commutative semiring certificate | stages 7 and 1b |
+| 9. Exponentiation | Deferred; not in Landau's Chapter I | stage 8 |
+
+Stage 1b was added on 3 December 2026 and took the order out of stage 6.
+It keeps the other stage numbers as they were, because other files cite
+them. The stage numbers are labels and no longer the order of work. The
+order of work is [the Landau track](#following-landau): stages 0 and 5,
+then 1, 7, 1b and 8. Stages 2, 3, 6 and 9 come after Chapter I or beside
+it.
 
 Notes on the order.
 
 - Layers A and B of stage 0 depend only on proved theorems, so they do not
-  wait for `Aim/Functions/Theorems/Graph.lean`. Stage 2 does.
+  wait for `Aim/Functions/Theorems/Graph.lean`. Stage 2 does. Neither is
+  needed by the Landau track.
+- The default model is usable once stage 0 has its certificate: the three
+  Peano proofs for `LeanNat`. Each later stage adds one operation to the
+  contract and one defining statement to the certificate.
 - Stage 1 is the first practice in induction. Nothing in stages 2 and 3
   depends on it if 3.5 is proved from uniqueness.
 - *Checked:* 3.4′ follows from 3.4 by iterating on pairs `N × X` and
@@ -337,6 +630,47 @@ Notes on the order.
   for LOGIC-001 and is not in this plan.
 
 ### Algebraic underpinnings (stage 4)
+
+Agreed with the user on 3 December 2026: the algebra is adjectives and
+nouns applied to a type, as `Aim/Algebra/Structures/Field.lean` already
+says of `Field`.
+
+- An **adjective** is one law on one side, as one `Prop` class:
+  `IsAddAssoc N`, `IsZeroAdd N`. Left and right are separate classes. The
+  two-sided law is having both; it is not a third class to prove.
+- A **noun** is a named bundle of adjectives: commutative monoid,
+  commutative semiring, field. The nouns build up to the complete ordered
+  field. Only the ones the natural numbers need are written now.
+- No lemma assumes a law it does not use. So a lemma is proved once for
+  the natural numbers, for a field and for everything between.
+- The natural numbers **earn** their nouns. `NaturalNumbers` does not
+  extend "commutative semiring"; that is a certificate proved from the
+  contract (step 2 of the chain). A field is the opposite: its adjectives
+  are its axioms.
+- "A left law and commutativity give the right law" is one general
+  theorem. Today it is proved separately for `add_zero`, `neg_add` and
+  `add_mul`.
+
+Splitting by side records which laws a system is given and which it
+proves. For the zero-based natural numbers:
+
+| Law | Natural numbers | Field | Class today |
+| --- | --- | --- | --- |
+| `a + 0 = a` | defining equation | theorem, from commutativity | missing |
+| `0 + a = a` | theorem, by induction | axiom | `IsZeroAdd` |
+| `+` associative, commutative | theorems | axioms | present |
+| cancellation for `+`, left and right | theorems | theorems, from inverses | missing |
+| `a * 0 = 0` | defining equation | theorem | missing |
+| `0 * a = 0` | theorem | theorem | missing |
+| `a * 1 = a` | theorem | theorem, from commutativity | missing |
+| `1 * a = a` | theorem | axiom | `IsOneMul` |
+| `a * (b + c) = a * b + a * c` | theorem | axiom | `IsMulAdd` |
+| `(a + b) * c = a * c + b * c` | theorem | theorem, from commutativity | missing |
+
+Each law exists once for `+` and once for `*`. The
+[operations design](relations-functions-maps.md#operations) states each
+law once for any operation, with these classes as its instances. That is
+not taken up until the duplication costs something.
 
 The laws that `Aim/Algebra/Laws/Operation.lean` lacks and stage 6 needs:
 
@@ -380,7 +714,9 @@ arithmetic, not after it.
 
 A construction supplies `+` and proves the equations, as AGENTS.md requires.
 *Checked:* `LeanNat` with `Nat.add` proves both zero-based equations by
-`rfl`.
+`rfl`. Why the construction supplies it, and the contract does not define
+it by recursion, is in
+[contract, default model and certificates](#contract-default-model-and-certificates).
 
 *Checked:* `NaturalNumbers` supplies the numeral `0` through `OfNat` only.
 The general laws are stated with `[Zero X]`, so stage 5 adds a `Zero`
@@ -388,13 +724,21 @@ instance; the two zeros agree by `rfl`.
 
 ### Open decisions
 
-Each has a recommendation. Decisions 2, 3 and 5 were settled with the user
-on 3 December 2026. Decisions 1, 4 and 6 are open.
+Each has a recommendation. Decisions 1, 2, 3, 5, 7, 8 and 9 were settled
+with the user on 3 December 2026. Decisions 4, 6 and 10 are open.
 
 1. **Where the choice of base sits.** Recommended: `IsAddSucc` on
    `PeanoSystem`, the base equation on the marker, the laws proved for the
    zero-based system first (stage 6), and the one-based system derived from
    it (stage 7). Alternative: prove each law twice, once for each base.
+   *Note, 3 December 2026:* the user said that when the proofs are done
+   "we will start at distinguished element". Read here as the
+   recommendation: base `0` first, the other base after.
+   *Settled later on 3 December 2026* by decision 9, the other way: Landau
+   starts at `1`, so the one-based system comes first and its laws are
+   proved for it directly. The zero-based system is derived after
+   Chapter I. `IsAddSucc` stays on `PeanoSystem`; the base equation is
+   Landau's `x + 1 = x'`.
 2. **How the iteration data are abstracted.** Recommended: the predicate
    `IsIteration a f g` with plain arguments. Alternative: a structure for
    a type with an element and a function to itself, with homomorphisms
@@ -434,7 +778,12 @@ on 3 December 2026. Decisions 1, 4 and 6 are open.
    `PositiveIntegers` is Feferman's word (3.6).
    *Note, 3 December 2026:* the triple supplies the carrier set. The
    positive part is the statement `IsPeanoSystem {n | n ≠ 0} succ (succ 0)`
-   (not typechecked). Still open.
+   (not typechecked). Still open, and now needed first: step L0 of the
+   Landau track needs a one-based model. With Lean's `Nat` as the default
+   model there are two candidates. The positive part, `{n | n ≠ 0}` with
+   `Nat`'s own `+`: the numerals and the operations agree with `Nat`. Or
+   all of `Nat` with its base read as `1`: no subtype, but every numeral
+   is off by one. Recommended: the positive part.
 5. **Categoricity moves into scope.** Recommended: state 3.5 as a pair of
    homomorphisms that are inverse to each other, which needs no vocabulary
    from `Aim/Functions`.
@@ -449,7 +798,44 @@ on 3 December 2026. Decisions 1, 4 and 6 are open.
    `x ∈ S` stay inside that one file. Alternative: prove it for the whole
    type first, with `Relation.exists_graph_eq` as it stands, and add the
    carrier-set form when a second triple needs it. The design above is
-   written for the recommendation. Not settled.
+   written for the recommendation. Not settled. A point for the
+   recommendation: the set-based constructions are carrier sets, so their
+   adapters need the carrier-set form.
+7. **Order before addition** (added 3 December 2026). First settled as:
+   order and well order, then `+`, `*`, `^`, with the order defined from
+   the successor as in [order before addition](#order-before-addition).
+   *Reversed later the same day* by decision 9: the order is Landau's,
+   defined from `+` after addition. The successor-based order is kept as a
+   checked alternative.
+8. **The default model** (added 3 December 2026). *Settled:* the user
+   asked that the contract's default implementation be Lean's `Nat`, seen
+   from outside only through the contract. It is `LeanNat`, kept as a
+   `def`, with the rule that only its construction may use `Nat`, as in
+   [contract, default model and certificates](#contract-default-model-and-certificates).
+   Open inside it: the name the default has outside, and whether the
+   conventions checker enforces the rule.
+9. **Follow Landau** (added 3 December 2026). *Settled:* the user asked
+   that the natural-number work formalize Landau's Chapter I as closely as
+   possible: his order of topics, his numbering, his base and his proofs.
+   See [following Landau](#following-landau). It settles decision 1,
+   reverses decision 7 and reopens one point of decision 8 as decision 10.
+10. **How Landau's Definition 1 is realised** (added 3 December 2026).
+    Landau defines `+` from the axioms alone, by Theorem 4.
+    - Faithful: `+` is defined on every model from Theorem 4, by choosing
+      the function that the theorem shows to be unique. Every Peano system
+      then has `+` with no further data, and a model has one `+` as long
+      as it takes none from Lean. The cost: that `+` does not compute, so
+      the default model computes through a lemma that its `+` agrees with
+      `Nat`'s. AGENTS.md says a construction supplies `+` and `*`; this
+      would be an exception for the natural numbers.
+    - Contract: the contract carries `+` with Landau's two equations, the
+      construction supplies it, and Theorem 4 is proved as he proves it
+      but reads as "such a `+` exists and is unique". The default model
+      computes. The cost: Definition 1 is no longer a definition.
+
+    Theorems 5 to 36 and their proofs are the same either way. Recommended:
+    the faithful form, since the direction is to formalize the book. Not
+    settled; the same choice applies to `·` in Theorem 28.
 
 ### Files
 
@@ -463,12 +849,19 @@ Aim/PeanoSystem/Interface/IsPeanoSystem.lean    layer B: the triple
 Aim/PeanoSystem/Interface/Iteration.lean        IsIterationOn
 Aim/PeanoSystem/Theorems/IsPeanoSystem.lean     the triple's theorems; the class as a triple
 Aim/PeanoSystem/Theorems/Successor.lean         stage 1
+Aim/PeanoSystem/Interface/Order.lean            stage 1b: the order from the successor
+Aim/PeanoSystem/Theorems/Order.lean             stage 1b: total order, well order
 Aim/PeanoSystem/Theorems/Iteration.lean         3.4 on a triple
 Aim/PeanoSystem/Theorems/Recursion.lean         recursion and recurse (present)
 Aim/PeanoSystem/Theorems/Isomorphism.lean       3.5
 Aim/PeanoSystem/Theorems/IndexedRecursion.lean  3.4′
 Aim/PeanoSystem/Interface/Addition.lean         IsAddSucc
-Aim/NumberSystems/NaturalNumbers/Theorems/      stage 6: Addition, Order
+Aim/NumberSystems/NaturalNumbers/Theorems/      the Landau track, one file for each of his sections:
+                                                Axioms (Theorems 1–3), Addition, Ordering, Multiplication
+Aim/NumberSystems/NaturalNumbers/Satisfies/     step 2: the contract satisfies the algebra and the order
+Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/
+                                                the default model: its operations, the computable
+                                                iteration, and step 1 under Satisfies/ (present in part)
 Aim/NumberSystems/PositiveIntegers/             stages 5 and 7
 tests/PeanoSystem.lean                          the three non-examples
 ```
