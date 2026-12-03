@@ -231,6 +231,20 @@ Listing an item does not authorize work on it in an unrelated task.
   [tests/Functions.lean](tests/Functions.lean). `Total` is totality on the
   whole type; the design's `TotalOn A` waits for a statement that needs a
   set. Layer 3 is not written.
+- **Design change (3 December 2026):** layer 3 is redesigned around a
+  triple of carrier set, step and start, agreed with the user; see
+  [the triple](architecture/natural-numbers.md#the-triple-carrier-set-step-and-start).
+  Between layers 1 and 3 it adds `generatedFrom a R`, the set generated from
+  a start along a step relation, with one induction theorem whose instances
+  are forward and backward induction. The Peano system is
+  `IsPeanoSystem S f a`; the iteration theorem and the isomorphism of Peano
+  systems are stated for triples, and `recursion` is the case of the whole
+  type. The definitions and statements were typechecked in a scratch file,
+  and all but existence of the iteration and the isomorphism were proved
+  there. No Lean file was added. The generated layer and the triple depend
+  only on proved theorems; the iteration theorem still waits for layer 2,
+  and on a carrier set also for `Relation.TotalOn` (NAT-001 decision 6,
+  open). The scope and completion condition above are unchanged.
 - **Deferred:** recursion on any freely generated set (Enderton, *A
   Mathematical Introduction to Logic*, §1.4, p. 39). Revisit trigger: a
   second consumer, such as the formulas of a language in LOGIC-001. A second
@@ -247,9 +261,9 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## NAT-001 — Peano systems, iteration, and arithmetic on the natural numbers
 
-- **Status:** planned (plan written 30 November 2026; its five open
-  decisions are not settled, and writing the Lean files needs explicit
-  authorization).
+- **Status:** planned (plan written 30 November 2026 and revised 3 December
+  2026; of its six decisions, 2, 3 and 5 are settled and 1, 4 and 6 are
+  open; writing the Lean files needs explicit authorization).
 - **Scope:** nine stages. The Peano system shown to be sound (it exists, its
   axioms are independent). Induction and the successor. The iteration
   theorem with the data and the function named by one predicate. The
@@ -257,7 +271,7 @@ Listing an item does not authorize work on it in an unrelated task.
   operation laws and bundles that arithmetic needs. The zero-based and
   one-based markers. Additive arithmetic with order and strong induction.
   One-based arithmetic. Multiplication.
-- **Completion condition:** the five decisions are settled with the user,
+- **Completion condition:** the six decisions are settled with the user,
   and stages 0 to 8 are present, documented, and compile, each stage started
   only when the statements it depends on are proved. Other learner proofs
   may remain explicit stubs; statement coverage must not be reported as
@@ -266,10 +280,18 @@ Listing an item does not authorize work on it in an unrelated task.
   core definitions and the statements it marks as checked were typechecked
   in a scratch file; no Lean file was added.
 - **Dependencies:** stages 0 to 3 need nothing that is missing. Stage 4 is
-  track A of SET-001. Decision 3 decides whether the proof of the iteration
-  theorem waits for SET-001 stages 0 to 2. The route in IND-001 takes the
-  alternative of decision 3 (the relation as a set of pairs); the decision
-  is not recorded as settled.
+  track A of SET-001. Decision 3 was settled on 3 December 2026: the
+  relation is a generated set of pairs, so the proof of the iteration
+  theorem waits for layer 2 of IND-001. Stage 0 now also needs
+  `Relation.converse`, and stage 2 on a carrier set needs
+  `Relation.TotalOn` (decision 6, open); both are in the SET-001 design and
+  are not written.
+- **Design change (3 December 2026):** the Peano system is a triple of
+  carrier set, step and start, `IsPeanoSystem S f a`, with the class
+  `PeanoSystem N` as the triple on the whole type. Induction is stated once
+  for any start and step relation, forward and backward. See
+  [the triple](architecture/natural-numbers.md#the-triple-carrier-set-step-and-start)
+  and IND-001.
 - **Consumers:** CARD-001 layers 2 and 3, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.

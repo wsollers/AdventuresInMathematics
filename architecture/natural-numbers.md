@@ -14,6 +14,13 @@ Theorems that do not depend on the name of the base, in particular definition
 by recursion, are stated against `PeanoSystem`. Arithmetic and order, whose
 defining equations do depend on it, are stated against `NaturalNumbers`.
 
+Behind the class is a **triple**: a carrier set `S`, a step `f` and a start
+`a`, written `IsPeanoSystem S f a`. Induction, the iteration theorem and the
+isomorphism theorem are stated for triples. The class is the triple on the
+whole type and supplies the notation `succ n`. The design is in
+[the triple](#the-triple-carrier-set-step-and-start), agreed with the user on
+3 December 2026; no Lean file has been written for it.
+
 Each construction owns a `Satisfies` certificate. Lean's kernel `Nat` is the
 first construction (`Aim.LeanNat`). Correspondence with Lean and Mathlib is
 checked only by the separate `validation/mathlib` package.
@@ -46,9 +53,10 @@ not depend on the system of natural numbers.
 ## Plan
 
 Written 30 November 2026 and tracked as NAT-001 in the root `TODO.md`. It is
-a plan, not authorization to write the Lean files, and its five decisions
-are open. The definitions below and the statements marked *checked* were
-typechecked in a scratch file; no Lean file was added.
+a plan, not authorization to write the Lean files. Of its six decisions,
+three were settled on 3 December 2026 and three are open; see
+[open decisions](#open-decisions). The definitions below and the statements
+marked *checked* were typechecked in a scratch file; no Lean file was added.
 
 ### What Feferman does
 
@@ -72,24 +80,184 @@ Integers". Page numbers are the printed ones.
 
 §3.3, "Order", p. 82 onward, has not been read for this plan.
 
+### The triple: carrier set, step and start
+
+Agreed with the user on 3 December 2026. Feferman's Peano system is a triple
+`(P, Sc, 1)`. The project keeps that shape: a carrier set `S` of elements of
+a type `X`, a step `f : X → X` and a start `a : X`, passed as three plain
+arguments. Nothing is bundled.
+
+The reason is to prove induction and recursion once, for any step and any
+start, and to have the class `PeanoSystem N` as the case where `S` is the
+whole type. The names below are proposed and are settled when the files are
+written.
+
+**Layer A: generated from a start along a step.** The step is a relation,
+so that a step can be followed in either direction.
+
+```lean
+/-- One step from `S`: the start, and every `y` that `R` relates to an
+element of `S`. -/
+def stepFrom {X : Type u} (a : X) (R : Relation X X) (S : Set X) : Set X :=
+  {y | y = a ∨ ∃ x : X, x ∈ S ∧ (x, y) ∈ R}
+
+/-- The set generated from `a` by the step relation `R`. -/
+def generatedFrom {X : Type u} (a : X) (R : Relation X X) : Set X :=
+  generatedSet (stepFrom a R)
+
+/-- **Induction along a step relation.** -/
+theorem generatedFrom_induction {X : Type u} {a : X} {R : Relation X X} (P : X → Prop)
+    (start : P a) (step : ∀ x y : X, P x → (x, y) ∈ R → P y) :
+    ∀ x : X, x ∈ generatedFrom a R → P x
+```
+
+`stepFrom a R` is a monotone operator, so every theorem of
+`Aim/Induction/GeneratedSet.lean` applies. Two instances:
+
+| Direction | Step relation | Hypothesis of the step | Conclusion |
+| --- | --- | --- | --- |
+| Forward | `graph f` | `P x → P (f x)` | `P` on `generatedFrom a (graph f)` |
+| Backward | `(graph f).converse` | `P (f k) → P k` | `P` on `generatedFrom n (graph f).converse` |
+
+Backward induction from `n` runs through `n`, the element whose step is `n`,
+and so on down. It needs no predecessor function and no Peano axiom. When
+the order exists, `k ∈ generatedFrom n (graph succ).converse` is `k ≤ n`.
+
+`Relation.converse` is in the
+[relations design](relations-functions-maps.md) and is not written; this is
+its first consumer.
+
+**Layer B: the Peano triple.**
+
+```lean
+/-- A Peano system: a set `S`, a step `f` and a start `a`. -/
+structure IsPeanoSystem {X : Type u} (S : Set X) (f : X → X) (a : X) : Prop where
+  generated : S = generatedFrom a (graph f)
+  start_not_step : ∀ x : X, x ∈ S → f x ≠ a
+  step_injective : ∀ x y : X, x ∈ S → y ∈ S → f x = f y → x = y
+```
+
+What the carrier set needs:
+
+| Requirement | Status |
+| --- | --- |
+| The start belongs to `S` | a theorem, from `generated` |
+| `S` is closed under the step | a theorem, from `generated` |
+| Induction over `S` | a theorem, from `generated` |
+| The step is defined and well defined on `S` | automatic: `f` is a Lean function |
+
+"Well defined" is an obligation only where the step is given as a set of
+pairs, as in ZFC. There it means total on `S` and single-valued, the two
+properties of `Aim/Relations/Interface/FunctionGraph.lean`.
+
+The class is one triple: `IsPeanoSystem Set.univ succ PeanoSystem.base`
+holds for every `[PeanoSystem N]`. Arithmetic is written against the class,
+with `succ n` and no hypothesis `n ∈ S`.
+
+**What a generated set gives and what it does not.** Induction needs only
+`generated`. Recursion needs all three fields.
+
+| Triple | Induction | Recursion |
+| --- | --- | --- |
+| The nonpositive integers with the predecessor and `0` | yes | yes: it is a Peano system |
+| Down from `n` to the base (backward induction) | yes | no: a finite chain is not a Peano system |
+| The hours of a clock, `(ℤ/3, +1, 0)` | yes | no: no function to a Peano system respects the step |
+
+A function defined down a finite chain comes later from forward recursion,
+when subtraction or the order exists.
+
+**The iteration theorem on a triple.** The function is known only on `S`,
+so uniqueness is agreement on `S`.
+
+```lean
+/-- `φ` is the iteration of `g` from `b` along the triple `(S, f, a)`. -/
+def IsIterationOn {X : Type u} {Y : Type v} (S : Set X) (f : X → X) (a : X)
+    (b : Y) (g : Y → Y) (φ : X → Y) : Prop :=
+  φ a = b ∧ ∀ x : X, x ∈ S → φ (f x) = g (φ x)
+
+theorem IsPeanoSystem.exists_isIterationOn {X : Type u} {Y : Type v}
+    {S : Set X} {f : X → X} {a : X} (h : IsPeanoSystem S f a) (b : Y) (g : Y → Y) :
+    ∃ φ : X → Y, IsIterationOn S f a b g φ
+
+theorem IsPeanoSystem.isIterationOn_unique {X : Type u} {Y : Type v}
+    {S : Set X} {f : X → X} {a : X} (h : IsPeanoSystem S f a) {b : Y} {g : Y → Y}
+    {φ₁ φ₂ : X → Y} (h₁ : IsIterationOn S f a b g φ₁) (h₂ : IsIterationOn S f a b g φ₂) :
+    ∀ x : X, x ∈ S → φ₁ x = φ₂ x
+```
+
+The proof of existence, in outline:
+
+1. The relation is `generatedFrom (a, b) (graph (fun p => (f p.1, g p.2)))`,
+   a set of pairs. It is a generated set of the same kind as `S`.
+2. Its first components lie in `S`. (Induction on the relation.)
+3. Every `x ∈ S` has an output. (Induction on `S`.)
+4. Every `x ∈ S` has at most one output. (Induction on `S`, inversion of
+   the relation, `start_not_step` and `step_injective`.)
+5. A relation that is total on `S` and single-valued gives a function; the
+   value outside `S` is `b`.
+
+Step 5 needs `Relation.TotalOn`, which is designed and not written, and a
+version of `Relation.exists_graph_eq` for a set. On the whole type, with
+`S = Set.univ`, it is `Relation.exists_graph_eq` as it stands.
+
+**Any two Peano systems are isomorphic** (Feferman 3.5). Stated for
+triples, as two iterations that are inverse to each other:
+
+```lean
+theorem IsPeanoSystem.exists_isomorphism {X : Type u} {Y : Type v}
+    {S : Set X} {f : X → X} {a : X} {T : Set Y} {g : Y → Y} {b : Y}
+    (hS : IsPeanoSystem S f a) (hT : IsPeanoSystem T g b) :
+    ∃ φ : X → Y, ∃ ψ : Y → X,
+      IsIterationOn S f a b g φ ∧ IsIterationOn T g b a f ψ ∧
+      (∀ x : X, x ∈ S → φ x ∈ T) ∧ (∀ y : Y, y ∈ T → ψ y ∈ S) ∧
+      (∀ x : X, x ∈ S → ψ (φ x) = x) ∧ (∀ y : Y, y ∈ T → φ (ψ y) = y)
+```
+
+"The natural numbers" is then one fixed Peano system (3.6), the marker
+class `NaturalNumbers`.
+
+**Checked in a scratch file on 3 December 2026** (Lean 4.32.1, project
+imports only):
+
+- *Proved:* `stepFrom a R` is monotone; the start is generated; one step
+  from a generated element is generated; `generatedFrom_induction`; forward
+  and backward induction; the start belongs to `S`; `S` is closed under the
+  step; induction on a triple; `IsPeanoSystem Set.univ succ
+  PeanoSystem.base`; `isIterationOn_unique`; iteration on `Set.univ` is the
+  two equations of `recursion`.
+- *Typechecked, not proved:* `exists_isIterationOn` and
+  `exists_isomorphism`. Their proofs are the outline above and the argument
+  of [the iteration data](#the-iteration-data-and-the-function).
+
+**Other set theories.** These statements are about `Aim.Set X`. A ZFC
+construction needs an adaptor, which belongs to SET-002. Where elements and
+sets are one type, unrestricted comprehension is inconsistent, so the
+contract there is separation, and a generated set is taken inside a given
+closed set. Nothing in this plan depends on that.
+
 ### The iteration data and the function
 
 Theorem 3.4 has two parts. The **data** are a set `S`, an element `c` of it
 and a function `G` from `S` to `S`. The **function** is the `F` that the
-data determine. In Lean the data are a type `X`, a starting value `a : X`
-and a step `f : X → X`, passed as plain arguments. One predicate names the
-relation between the data and the function.
+data determine. In Lean the data are a type `Y`, a starting value `b : Y`
+and a step `g : Y → Y`, passed as plain arguments. One predicate names the
+relation between the data and the function: `IsIterationOn S f a b g φ`, in
+[the triple](#the-triple-carrier-set-step-and-start).
+
+On the class, where `S` is the whole type, it reads:
 
 ```lean
-/-- `g` is the iteration of `f` from `a`. -/
-def IsIteration {N : Type u} [PeanoSystem N] {X : Type v}
-    (a : X) (f : X → X) (g : N → X) : Prop :=
-  g PeanoSystem.base = a ∧ ∀ n : N, g (succ n) = f (g n)
+φ PeanoSystem.base = b ∧ ∀ n : N, φ (succ n) = g (φ n)
 ```
 
-Theorem 3.4 is then two statements: some `g` is the iteration of `f` from
-`a`, and any two such are equal. The functions the later stages use are all
-iterations.
+This is the statement of `recursion` in
+`Aim/PeanoSystem/Theorems/Recursion.lean`, which does not change. An earlier
+version of this plan named it `IsIteration a f g`; the letters `a` and `f`
+now belong to the triple.
+
+Theorem 3.4 is then two statements: some `φ` is the iteration of `g` from
+`b`, and any two such agree. The functions the later stages use are all
+iterations. In the table the two middle columns are `b` and `g`.
 
 | Function on `N` | Starting value | Step |
 | --- | --- | --- |
@@ -131,7 +299,8 @@ Four checks, in this order.
 3. **The three conditions are independent.** Three small types under
    `tests/`, each satisfying two conditions and failing the third, as on
    Feferman pp. 65–66.
-4. **It is unique up to isomorphism.** Theorem 3.5, in stage 3.
+4. **It is unique up to isomorphism.** Theorem 3.5, in stage 3, stated for
+   triples as `IsPeanoSystem.exists_isomorphism`.
 
 ### Stages
 
@@ -140,10 +309,10 @@ starts when every statement it depends on is proved.
 
 | Stage | Content | Needs |
 | --- | --- | --- |
-| 0. The definition is sound | The `LeanNat` certificate proved; induction in set form; the three non-examples | nothing |
+| 0. The definition is sound | The `LeanNat` certificate proved; layer A (`generatedFrom`, forward and backward induction); layer B (`IsPeanoSystem`, its three theorems, the class as a triple); the three non-examples | `Aim/Induction/GeneratedSet.lean` (proved); `Relation.converse` |
 | 1. Induction and the successor | 3.3 (`eq_base_or_succ`, with uniqueness); `succ n ≠ n`; a successor is not the base | induction |
-| 2. Iteration | `IsIteration`; 3.4 existence (`recursion`) and uniqueness; `recurse` with its equations | induction; see decision 3 |
-| 3. What iteration gives | 3.5 isomorphism; 3.4′ recursion whose step sees the index; a note that 3.7 needs no theorem | stage 2 |
+| 2. Iteration | `IsIterationOn`; 3.4 existence and uniqueness on a triple; `recursion` and `recurse` as the case of the whole type | stage 0; `Aim/Functions/Theorems/Graph.lean` proved; `Relation.TotalOn` (decision 6) |
+| 3. What iteration gives | 3.5 isomorphism of triples; 3.4′ recursion whose step sees the index; a note that 3.7 needs no theorem | stage 2 |
 | 4. Algebraic underpinnings | The one-sided laws and the bundles that stage 6 will certify (below) | nothing from stages 0–3 |
 | 5. The two bases | `NaturalNumbers` (present) gains a `Zero` instance; a one-based marker with a `One` instance | stage 0 |
 | 6. Additive arithmetic | The equations of `+`; uniqueness; existence; associativity, commutativity, cancellation; `≤` and `<` from `+`; a total order; strong induction and the least-element principle | stages 2, 4, 5 |
@@ -152,6 +321,8 @@ starts when every statement it depends on is proved.
 
 Notes on the order.
 
+- Layers A and B of stage 0 depend only on proved theorems, so they do not
+  wait for `Aim/Functions/Theorems/Graph.lean`. Stage 2 does.
 - Stage 1 is the first practice in induction. Nothing in stages 2 and 3
   depends on it if 3.5 is proved from uniqueness.
 - *Checked:* 3.4′ follows from 3.4 by iterating on pairs `N × X` and
@@ -217,7 +388,8 @@ instance; the two zeros agree by `rfl`.
 
 ### Open decisions
 
-Each has a recommendation. None is settled.
+Each has a recommendation. Decisions 2, 3 and 5 were settled with the user
+on 3 December 2026. Decisions 1, 4 and 6 are open.
 
 1. **Where the choice of base sits.** Recommended: `IsAddSucc` on
    `PeanoSystem`, the base equation on the marker, the laws proved for the
@@ -228,6 +400,12 @@ Each has a recommendation. None is settled.
    a type with an element and a function to itself, with homomorphisms
    between such structures; `PeanoSystem` would extend it. It reads closer
    to Feferman's "system" and costs a bundle for each use.
+   *Settled 3 December 2026:* neither as written. The user asked for a
+   triple of carrier set, step and start, so that induction is not tied to
+   the successor. It is taken unbundled, as three plain arguments:
+   `IsPeanoSystem S f a` for the system and `IsIterationOn S f a b g φ` for
+   the function. No bundle is built for a use. See
+   [the triple](#the-triple-carrier-set-step-and-start).
 3. **What the proof of 3.4 is written with.** Recommended: a two-place
    predicate `N → X → Prop` for Feferman's relation `W`, so the proof does
    not wait for `Aim/Relations`. Alternative: wait for stages 0 to 2 of
@@ -237,7 +415,12 @@ Each has a recommendation. None is settled.
    IND-001 (root `TODO.md`) takes the alternative: the relation is the set
    of pairs generated by one step, in the sense of
    `Aim/Induction/GeneratedSet.lean`, and Feferman's (6) and (8) are cases
-   of its inversion theorem. Not settled.
+   of its inversion theorem.
+   *Settled 3 December 2026* with the triple: the relation is
+   `generatedFrom (a, b)` along the step on pairs, a generated set of the
+   same kind as the carrier set. The predicate route is not taken. The
+   earlier project `lra-lean` took it; its closure and uniqueness
+   statements were written for the one relation and none was proved.
 4. **What the one-based system is.** Two true statements; one should be the
    official relation.
    - The shift: on one Peano system with zero-based `+`, the operation
@@ -249,19 +432,39 @@ Each has a recommendation. None is settled.
    Recommended: the shift as the tool in stage 7, and the positive part as
    a theorem when carrier sets exist. The marker's name is also open;
    `PositiveIntegers` is Feferman's word (3.6).
+   *Note, 3 December 2026:* the triple supplies the carrier set. The
+   positive part is the statement `IsPeanoSystem {n | n ≠ 0} succ (succ 0)`
+   (not typechecked). Still open.
 5. **Categoricity moves into scope.** Recommended: state 3.5 as a pair of
    homomorphisms that are inverse to each other, which needs no vocabulary
    from `Aim/Functions`.
+   *Settled 3 December 2026:* in scope, in that form, for triples
+   (`IsPeanoSystem.exists_isomorphism`). The user asked for the statement
+   with its proof left open.
+6. **Where the iteration theorem is proved first** (added 3 December 2026).
+   Recommended: for a carrier set, as in
+   [the triple](#the-triple-carrier-set-step-and-start), so that it is
+   proved once and the class is the case `S = Set.univ`. It costs
+   `Relation.TotalOn` and one more graph theorem, and the hypotheses
+   `x ∈ S` stay inside that one file. Alternative: prove it for the whole
+   type first, with `Relation.exists_graph_eq` as it stands, and add the
+   carrier-set form when a second triple needs it. The design above is
+   written for the recommendation. Not settled.
 
 ### Files
 
 Proposed, and settled only when each stage is written.
 
 ```text
+Aim/Relations/Interface/Relation.lean           gains converse (present)
+Aim/Induction/GeneratedFrom.lean                layer A: stepFrom, generatedFrom
 Aim/PeanoSystem/Interface/PeanoSystem.lean      the class (present)
-Aim/PeanoSystem/Interface/Iteration.lean        IsIteration
+Aim/PeanoSystem/Interface/IsPeanoSystem.lean    layer B: the triple
+Aim/PeanoSystem/Interface/Iteration.lean        IsIterationOn
+Aim/PeanoSystem/Theorems/IsPeanoSystem.lean     the triple's theorems; the class as a triple
 Aim/PeanoSystem/Theorems/Successor.lean         stage 1
-Aim/PeanoSystem/Theorems/Recursion.lean         3.4 and recurse (present)
+Aim/PeanoSystem/Theorems/Iteration.lean         3.4 on a triple
+Aim/PeanoSystem/Theorems/Recursion.lean         recursion and recurse (present)
 Aim/PeanoSystem/Theorems/Isomorphism.lean       3.5
 Aim/PeanoSystem/Theorems/IndexedRecursion.lean  3.4′
 Aim/PeanoSystem/Interface/Addition.lean         IsAddSucc
