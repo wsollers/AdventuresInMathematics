@@ -1,0 +1,306 @@
+[
+  {
+    "id": "aim.calculus.integral-theorems.continuous",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "What basic regularity guarantees Riemann integrability?",
+    "back": "Every continuous real-valued function on $[a,b]$ is Riemann integrable there.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.monotone",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "Are bounded monotone functions Riemann integrable?",
+    "back": "Yes. Every monotone real-valued function on a closed bounded interval is bounded and Riemann integrable, even if it has jump discontinuities.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://www.jirka.org/ra/html/sec_rintprop.html"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.piecewise",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "State a finite-discontinuity integrability criterion.",
+    "back": "A bounded function on $[a,b]$ that is continuous except at finitely many points is Riemann integrable. Unbounded singularities require a different notion of integral.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.linearity",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "State linearity of the definite integral.",
+    "back": "If $f,g$ are Riemann integrable and $\\alpha,\\beta\\in\\mathbb R$, then $\\alpha f+\\beta g$ is integrable and $\\int_a^b(\\alpha f+\\beta g)=\\alpha\\int_a^b f+\\beta\\int_a^b g$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.additivity",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "State interval additivity of the definite integral.",
+    "back": "If $f$ is integrable on $[a,b]$ and $c\\in[a,b]$, then $\\int_a^b f=\\int_a^c f+\\int_c^b f$. With oriented integrals the identity extends to other orderings when all integrals exist.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.comparison",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "State the comparison theorem for definite integrals.",
+    "back": "If $f,g$ are integrable on $[a,b]$, $a<b$, and $f\\le g$ throughout, then $\\int_a^b f\\le\\int_a^b g$. In particular $f\\ge0$ implies a nonnegative integral.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.bounds",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "How do pointwise bounds control a definite integral?",
+    "back": "If $m\\le f(x)\\le M$ on $[a,b]$ and $f$ is integrable, then $m(b-a)\\le\\int_a^b f\\le M(b-a)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.absolute-bound",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "State the absolute-value inequality for integrals.",
+    "back": "If $f$ is Riemann integrable on $[a,b]$, then $|f|$ is integrable and $|\\int_a^b f|\\le\\int_a^b|f|$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.ftc-one",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "State the differentiation part of the fundamental theorem of calculus.",
+    "back": "If $f$ is continuous on $[a,b]$ and $A(x)=\\int_a^x f(t)\\,dt$, then $A'(x)=f(x)$ for $a<x<b$, with the corresponding one-sided endpoint derivatives.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.ftc-local",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "What if the integrand is integrable but not continuous everywhere?",
+    "back": "If $f$ is Riemann integrable on $[a,b]$, its accumulation function $A$ is continuous everywhere on $[a,b]$. At every interior point $c$ where $f$ is continuous, $A'(c)=f(c)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.ftc-two",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "State the evaluation part of the fundamental theorem of calculus.",
+    "back": "If $f$ is continuous on $[a,b]$ and $F$ is an antiderivative on an interval containing $[a,b]$, then $\\int_a^b f(x)\\,dx=F(b)-F(a)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.net-change",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "State the net-change theorem.",
+    "back": "If $F\\in C^1([a,b])$, then $\\int_a^b F'(x)\\,dx=F(b)-F(a)$. Accumulated rate of change equals total change in the quantity.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.mean-value",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "State the mean value theorem for integrals.",
+    "back": "If $f$ is continuous on $[a,b]$ with $a<b$, then some $c\\in[a,b]$ satisfies $\\int_a^b f(x)\\,dx=f(c)(b-a)$, so the average value is attained.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.variable-bounds",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "Differentiate an integral with two variable limits, stating hypotheses.",
+    "back": "If $f$ is continuous on an interval containing the values of differentiable $u,v$, then $\\frac{d}{dx}\\int_{u(x)}^{v(x)}f(t)\\,dt=f(v(x))v'(x)-f(u(x))u'(x)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.substitution",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "State the definite-integral substitution theorem.",
+    "back": "If $g\\in C^1([a,b])$ and $f$ is continuous on an interval containing $g([a,b])$, then $\\int_a^b f(g(x))g'(x)\\,dx=\\int_{g(a)}^{g(b)}f(u)\\,du$. Monotonicity of $g$ is not required for this identity.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-theorems.parts",
+    "type": "theorem",
+    "stage": 114,
+    "topic": "Integrability and the fundamental theorem",
+    "difficulty": "foundation",
+    "front": "State definite integration by parts with hypotheses.",
+    "back": "If $u,v\\in C^1([a,b])$, then $\\int_a^b u(x)v'(x)\\,dx=[u(x)v(x)]_a^b-\\int_a^b u'(x)v(x)\\,dx$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-theorems"
+    ]
+  }
+]

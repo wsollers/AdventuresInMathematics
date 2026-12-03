@@ -1,0 +1,306 @@
+[
+  {
+    "id": "aim.calculus.limit-rules.constant",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "State the constant and identity limit laws.",
+    "back": "At a real point $a$, $\\lim_{x\\to a}c=c$ and $\\lim_{x\\to a}x=a$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.linear",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "State the linearity law for finite limits.",
+    "back": "If $f(x)\\to L$ and $g(x)\\to M$ finitely in the same approach, then $\\alpha f(x)+\\beta g(x)\\to\\alpha L+\\beta M$ for real constants $\\alpha,\\beta$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.product",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "State the product law for finite limits.",
+    "back": "If $f(x)\\to L\\in\\mathbb R$ and $g(x)\\to M\\in\\mathbb R$ in the same approach, then $f(x)g(x)\\to LM$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.quotient",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "State the quotient law and its essential hypothesis.",
+    "back": "If $f(x)\\to L$ and $g(x)\\to M\\ne0$ finitely, then $f(x)/g(x)\\to L/M$. The denominator is nonzero sufficiently near the limit point.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.power-root",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "State the integer power and root limit laws.",
+    "back": "If $f(x)\\to L$, then $f(x)^n\\to L^n$ for integers $n\\ge1$. Also $\\sqrt[n]{f(x)}\\to\\sqrt[n]{L}$; for even $n$ require $f(x)\\ge0$ near the point and $L\\ge0$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.absolute",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "What is the absolute-value limit law?",
+    "back": "If $f(x)\\to L$ finitely, then $|f(x)|\\to|L|$. The converse is false: $|x|/x$ has absolute value $1$ but no two-sided limit at zero.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.order",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "State preservation of inequalities under finite limits.",
+    "back": "If $f(x)\\le g(x)$ near the point and $f(x)\\to L$, $g(x)\\to M$, then $L\\le M$. Strict inequalities need not remain strict in the limit.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.squeeze",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "State the squeeze theorem.",
+    "back": "If $g(x)\\le f(x)\\le h(x)$ on a punctured neighborhood and both bounding functions tend to the same finite $L$, then $f(x)\\to L$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.bounded-times-zero",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "What happens to a bounded function times a function tending to zero?",
+    "back": "If $|f(x)|\\le M$ near the point and $g(x)\\to0$, then $f(x)g(x)\\to0$, even if $f$ has no limit.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.composition",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "When can a limit pass through an outer function?",
+    "back": "If $g(x)\\to b$ and $f$ is continuous at $b$, then $f(g(x))\\to f(b)$, assuming the composition is defined near the point.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.polynomial",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "How are polynomial and rational limits evaluated at a finite point?",
+    "back": "A polynomial tends to its value at the point. A ratio of polynomials tends to the ratio of their values if the denominator's value is nonzero.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.cancel",
+    "type": "example",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "Why may one cancel $x-a$ when computing $\\lim_{x\\to a}(x^2-a^2)/(x-a)$?",
+    "back": "For $x\\ne a$ the quotient equals $x+a$, so the limit is $2a$. The original expression need not be defined at $a$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.zero-denominator",
+    "type": "example",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "Does a denominator tending to zero determine a quotient's limit?",
+    "back": "No. As $x\\to0$, $x/x\\to1$, $x^2/x\\to0$, $1/x^2\\to+\\infty$, and $1/x$ has no two-sided infinite limit of a single sign.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.rational-infinity",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "How do polynomial degrees determine a rational function's limit at infinity?",
+    "back": "For nonzero polynomials $p,q$, if $\\deg p<\\deg q$ the limit is $0$; if equal it is the ratio of leading coefficients. If $\\deg p>\\deg q$, use $p(x)/q(x)\\sim(a/b)x^{\\deg p-\\deg q}$, keeping the direction and sign.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.reciprocal-infinity",
+    "type": "theorem",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "State two basic reciprocal infinite-limit rules.",
+    "back": "If $f(x)\\to+\\infty$ or $-\\infty$, then $1/f(x)\\to0$. If $f(x)\\to0$ through positive values, then $1/f(x)\\to+\\infty$; through negative values it tends to $-\\infty$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-rules.indeterminate",
+    "type": "definition",
+    "stage": 101,
+    "topic": "Limit laws and computation",
+    "difficulty": "foundation",
+    "front": "What is an indeterminate form?",
+    "back": "A pattern of limiting values that alone does not determine the limit, such as $0/0$, $\\infty/\\infty$, $0\\cdot\\infty$, $\\infty-\\infty$, $0^0$, $1^\\infty$, or $\\infty^0$. These are patterns, not arithmetic identities.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-rules"
+    ]
+  }
+]

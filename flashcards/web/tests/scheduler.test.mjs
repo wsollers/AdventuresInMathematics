@@ -38,10 +38,11 @@ test("unlock order is explicitly controlled", () => {
   assert.equal(mayUnlock({requires:["first"]},new Set()),false);
   assert.equal(mayUnlock({requires:["first"]},new Set(["first"])),true);
 });
-test("new and due queues obey unlocked set, filter, seen, and prerequisites", () => {
+test("new and due queues respect filters and dates without prerequisite gates", () => {
   const cards=[c("a"),c("b"),c("c",8,["a"])];
   const available=new Set(["a","c"]);
-  assert.deepEqual(selectCards(cards,{}, {mode:"new", available,now}).map(x=>x.id),["a"]);
+  assert.deepEqual(selectCards(cards,{}, {mode:"new", available,now}).map(x=>x.id),["a","c"]);
+  assert.deepEqual(selectCards(cards,{}, {mode:"practice",available,now}).map(x=>x.id),["a","c"]);
   const reviews={a:schedule(null,"again",now-2*MINUTE)};
   assert.deepEqual(selectCards(cards,reviews,{mode:"new",available,now}).map(x=>x.id),["c"]);
   assert.deepEqual(selectCards(cards,reviews,{mode:"due",available,now}).map(x=>x.id),["a"]);

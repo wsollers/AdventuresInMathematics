@@ -7,6 +7,7 @@ import Aim.MetaLanguage.MetaLanguageAggregator
 import Aim.Logic.LogicAggregator
 import Aim.SetTheory.SetTheoryAggregator
 import Aim.Relations.RelationsAggregator
+import Aim.Functions.FunctionsAggregator
 import Aim.Induction.InductionAggregator
 import Aim.TypeTheory.TypeTheoryAggregator
 import Aim.LambdaCalculus.LambdaCalculusAggregator
@@ -19,6 +20,7 @@ import Aim.ModelTheory.ModelTheoryAggregator
 import Aim.Topology.TopologyAggregator
 import Aim.Analysis.AnalysisAggregator
 import Aim.Vectors.VectorsAggregator
+import Aim.DifferentialEquations.DifferentialEquationsAggregator
 
 /-!
 # Adventures in Mathematics (`aim`)

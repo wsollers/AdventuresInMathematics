@@ -23,7 +23,8 @@ function json(data, status = 200) {
 export async function gradeRequest(request, env, cards, fetcher = fetch) {
   if (request.method !== "POST") return json({error:"Use Submit answer to request feedback."}, 405);
   if (request.headers.get("origin") !== new URL(request.url).origin) return json({error:"Please submit from this site."},403);
-  // Hosted only on the owner-private test site; Sites enforces access before this Worker.
+  if (!request.headers.get("oai-authenticated-user-id") ||
+      !request.headers.get("oai-authenticated-user-email")) return json({error:"Please sign in with ChatGPT, then try again."},401);
   if (!env.OPENAI_API_KEY) return json({error:"Automatic grading is awaiting its secure connection. Your answer has been kept."},503);
   if (!request.headers.get("content-type")?.startsWith("application/json")) return json({error:"Expected an answer submission."},415);
   if (Number(request.headers.get("content-length")) > 2_000_000) return json({error:"Answer is too large."},413);

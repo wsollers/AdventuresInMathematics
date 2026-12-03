@@ -1,0 +1,400 @@
+{
+  "version": 1,
+  "title": "Riemann integrals and sums",
+  "stages": [
+    {
+      "stage": 200,
+      "title": "Partitions and Riemann sums",
+      "file": "riemann-sums.json",
+      "card_ids": [
+        "aim.integrals.riemann-sums.width",
+        "aim.integrals.riemann-sums.tagged",
+        "aim.integrals.riemann-sums.left",
+        "aim.integrals.riemann-sums.right",
+        "aim.integrals.riemann-sums.midpoint",
+        "aim.integrals.riemann-sums.mesh",
+        "aim.integrals.riemann-sums.increasing",
+        "aim.integrals.riemann-sums.decreasing",
+        "aim.integrals.riemann-sums.gap",
+        "aim.integrals.riemann-sums.signed"
+      ]
+    },
+    {
+      "stage": 201,
+      "title": "Definite Riemann integrals",
+      "file": "definite-riemann.json",
+      "card_ids": [
+        "aim.integrals.definite-riemann.definition",
+        "aim.integrals.definite-riemann.all-tags",
+        "aim.integrals.definite-riemann.continuous",
+        "aim.integrals.definite-riemann.monotone",
+        "aim.integrals.definite-riemann.finite-jumps",
+        "aim.integrals.definite-riemann.darboux",
+        "aim.integrals.definite-riemann.nonintegrable",
+        "aim.integrals.definite-riemann.net-area",
+        "aim.integrals.definite-riemann.ftc"
+      ]
+    },
+    {
+      "stage": 202,
+      "title": "Integral algebra and bounds",
+      "file": "integral-algebra.json",
+      "card_ids": [
+        "aim.integrals.integral-algebra.linear",
+        "aim.integrals.integral-algebra.constant",
+        "aim.integrals.integral-algebra.zero-width",
+        "aim.integrals.integral-algebra.reverse",
+        "aim.integrals.integral-algebra.split",
+        "aim.integrals.integral-algebra.comparison",
+        "aim.integrals.integral-algebra.bounds",
+        "aim.integrals.integral-algebra.absolute",
+        "aim.integrals.integral-algebra.product",
+        "aim.integrals.integral-algebra.quotient",
+        "aim.integrals.integral-algebra.average",
+        "aim.integrals.integral-algebra.substitution",
+        "aim.integrals.integral-algebra.parts"
+      ]
+    },
+    {
+      "stage": 203,
+      "title": "Limits of sums as integrals",
+      "file": "sum-limits.json",
+      "card_ids": [
+        "aim.integrals.sum-limits.unit",
+        "aim.integrals.sum-limits.general",
+        "aim.integrals.sum-limits.missing-width",
+        "aim.integrals.sum-limits.rewrite",
+        "aim.integrals.sum-limits.squares",
+        "aim.integrals.sum-limits.reciprocal",
+        "aim.integrals.sum-limits.rational",
+        "aim.integrals.sum-limits.root",
+        "aim.integrals.sum-limits.shifted",
+        "aim.integrals.sum-limits.average-shifted",
+        "aim.integrals.sum-limits.sine",
+        "aim.integrals.sum-limits.midpoint"
+      ]
+    },
+    {
+      "stage": 204,
+      "title": "Worked sums and integral algebra",
+      "file": "worked-integrals.json",
+      "card_ids": [
+        "aim.integrals.worked-integrals.right",
+        "aim.integrals.worked-integrals.left",
+        "aim.integrals.worked-integrals.midpoint",
+        "aim.integrals.worked-integrals.linear",
+        "aim.integrals.worked-integrals.split",
+        "aim.integrals.worked-integrals.area",
+        "aim.integrals.worked-integrals.average"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "aim.integrals.riemann-sums.width",
+      "stage": 200,
+      "topic": "Partitions and Riemann sums",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.riemann-sums.tagged",
+      "stage": 200,
+      "topic": "Partitions and Riemann sums",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.riemann-sums.left",
+      "stage": 200,
+      "topic": "Partitions and Riemann sums",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.riemann-sums.right",
+      "stage": 200,
+      "topic": "Partitions and Riemann sums",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.riemann-sums.midpoint",
+      "stage": 200,
+      "topic": "Partitions and Riemann sums",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.riemann-sums.mesh",
+      "stage": 200,
+      "topic": "Partitions and Riemann sums",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.riemann-sums.increasing",
+      "stage": 200,
+      "topic": "Partitions and Riemann sums",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.riemann-sums.decreasing",
+      "stage": 200,
+      "topic": "Partitions and Riemann sums",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.riemann-sums.gap",
+      "stage": 200,
+      "topic": "Partitions and Riemann sums",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.riemann-sums.signed",
+      "stage": 200,
+      "topic": "Partitions and Riemann sums",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.definite-riemann.definition",
+      "stage": 201,
+      "topic": "Definite Riemann integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.definite-riemann.all-tags",
+      "stage": 201,
+      "topic": "Definite Riemann integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.definite-riemann.continuous",
+      "stage": 201,
+      "topic": "Definite Riemann integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.definite-riemann.monotone",
+      "stage": 201,
+      "topic": "Definite Riemann integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.definite-riemann.finite-jumps",
+      "stage": 201,
+      "topic": "Definite Riemann integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.definite-riemann.darboux",
+      "stage": 201,
+      "topic": "Definite Riemann integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.definite-riemann.nonintegrable",
+      "stage": 201,
+      "topic": "Definite Riemann integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.definite-riemann.net-area",
+      "stage": 201,
+      "topic": "Definite Riemann integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.definite-riemann.ftc",
+      "stage": 201,
+      "topic": "Definite Riemann integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.linear",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.constant",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.zero-width",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.reverse",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.split",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.comparison",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.bounds",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.absolute",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.product",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.quotient",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.average",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.substitution",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.integral-algebra.parts",
+      "stage": 202,
+      "topic": "Integral algebra and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.unit",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.general",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.missing-width",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.rewrite",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.squares",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.reciprocal",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.rational",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.root",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.shifted",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.average-shifted",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.sine",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.sum-limits.midpoint",
+      "stage": 203,
+      "topic": "Limits of sums as integrals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.integrals.worked-integrals.right",
+      "stage": 204,
+      "topic": "Worked sums and integral algebra",
+      "type": "example"
+    },
+    {
+      "id": "aim.integrals.worked-integrals.left",
+      "stage": 204,
+      "topic": "Worked sums and integral algebra",
+      "type": "example"
+    },
+    {
+      "id": "aim.integrals.worked-integrals.midpoint",
+      "stage": 204,
+      "topic": "Worked sums and integral algebra",
+      "type": "example"
+    },
+    {
+      "id": "aim.integrals.worked-integrals.linear",
+      "stage": 204,
+      "topic": "Worked sums and integral algebra",
+      "type": "example"
+    },
+    {
+      "id": "aim.integrals.worked-integrals.split",
+      "stage": 204,
+      "topic": "Worked sums and integral algebra",
+      "type": "example"
+    },
+    {
+      "id": "aim.integrals.worked-integrals.area",
+      "stage": 204,
+      "topic": "Worked sums and integral algebra",
+      "type": "example"
+    },
+    {
+      "id": "aim.integrals.worked-integrals.average",
+      "stage": 204,
+      "topic": "Worked sums and integral algebra",
+      "type": "example"
+    }
+  ]
+}

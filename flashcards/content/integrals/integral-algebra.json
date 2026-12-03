@@ -1,0 +1,236 @@
+[
+  {
+    "id": "aim.integrals.integral-algebra.linear",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "State linearity for Riemann-integrable $f,g$ on $[a,b]$ and constants $\\alpha,\\beta$.",
+    "back": "$\\int_a^b(\\alpha f+\\beta g)\\,dx=\\alpha\\int_a^b f\\,dx+\\beta\\int_a^b g\\,dx$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.constant",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "Evaluate the integral of a constant $c$ on $[a,b]$.",
+    "back": "$\\int_a^b c\\,dx=c(b-a)$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.zero-width",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "What is $\\int_a^a f(x)\\,dx$?",
+    "back": "$0$, by the zero-interval convention.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.reverse",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "What happens when the integration limits are reversed?",
+    "back": "$\\int_b^a f(x)\\,dx=-\\int_a^b f(x)\\,dx$, for integrable $f$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.split",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "State interval additivity for integrable $f$ on $[a,b]$ and $c\\in[a,b]$.",
+    "back": "$\\int_a^b f(x)\\,dx=\\int_a^c f(x)\\,dx+\\int_c^b f(x)\\,dx$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.comparison",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "If integrable $f\\le g$ on $[a,b]$ with $a\\le b$, compare their integrals.",
+    "back": "$\\int_a^b f(x)\\,dx\\le\\int_a^b g(x)\\,dx$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.bounds",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "If $m\\le f(x)\\le M$ on $[a,b]$, $a<b$, and $f$ is integrable, bound its integral.",
+    "back": "$m(b-a)\\le\\int_a^b f(x)\\,dx\\le M(b-a)$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.absolute",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "State the integral triangle inequality for Riemann-integrable $f$, $a\\le b$.",
+    "back": "$|f|$ is integrable and $\\left|\\int_a^b f(x)\\,dx\\right|\\le\\int_a^b |f(x)|\\,dx$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.product",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "Does the integral of a product equal the product of integrals?",
+    "back": "Generally no. On $[0,1]$, $\\int_0^1 x^2\\,dx=1/3$, whereas $(\\int_0^1 x\\,dx)^2=1/4$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.quotient",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "Can a quotient of functions generally be integrated as a quotient of their integrals?",
+    "back": "No. On $[0,1]$, $\\int_0^1 x/(1+x)\\,dx=1-\\ln 2$, whereas $(\\int_0^1 x\\,dx)/(\\int_0^1(1+x)\\,dx)=1/3$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.average",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "Define the average value of integrable $f$ on $[a,b]$, $a<b$.",
+    "back": "$f_{\\mathrm{avg}}=\\frac{1}{b-a}\\int_a^b f(x)\\,dx$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.substitution",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "State definite substitution for continuous $f$ and continuously differentiable $g$ on $[a,b]$, with $f$ defined on an interval containing the image of $g$.",
+    "back": "$\\int_a^b f(g(x))g'(x)\\,dx=\\int_{g(a)}^{g(b)}f(u)\\,du$. Transform the bounds along with the variable.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  },
+  {
+    "id": "aim.integrals.integral-algebra.parts",
+    "type": "theorem",
+    "stage": 202,
+    "topic": "Integral algebra and bounds",
+    "difficulty": "foundation",
+    "front": "State definite integration by parts for continuously differentiable $u,v$ on $[a,b]$.",
+    "back": "$\\int_a^b u(x)v'(x)\\,dx=[u(x)v(x)]_a^b-\\int_a^b u'(x)v(x)\\,dx$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "integral-algebra"
+    ]
+  }
+]

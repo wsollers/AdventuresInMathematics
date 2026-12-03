@@ -1,0 +1,287 @@
+[
+  {
+    "id": "aim.calculus.differentiation-theory.constant",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "State the constant derivative rule.",
+    "back": "If $f(x)=c$ on a neighborhood of $a$, then $f'(a)=0$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.linearity",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "State linearity of differentiation with hypotheses.",
+    "back": "If $f,g$ are differentiable at $a$ and $\\alpha,\\beta$ are real constants, then $(\\alpha f+\\beta g)'(a)=\\alpha f'(a)+\\beta g'(a)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.product",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "State the product rule with hypotheses.",
+    "back": "If $f,g$ are differentiable at $a$, then $(fg)'(a)=f'(a)g(a)+f(a)g'(a)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.quotient",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "State the quotient rule with hypotheses.",
+    "back": "If $f,g$ are differentiable at $a$ and $g(a)\\ne0$, then $(f/g)'(a)=[f'(a)g(a)-f(a)g'(a)]/g(a)^2$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.chain",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "State the chain rule with hypotheses at both points.",
+    "back": "If $g$ is differentiable at $a$ and $f$ is differentiable at $g(a)$, then $(f\\circ g)'(a)=f'(g(a))g'(a)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.inverse",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "State the inverse-function derivative theorem in one variable.",
+    "back": "If $f$ is continuously differentiable near $a$ and $f'(a)\\ne0$, it has a differentiable local inverse near $b=f(a)$, with $(f^{-1})'(b)=1/f'(a)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.implicit",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "How does one differentiate an identity involving $x$ and $y(x)$ implicitly?",
+    "back": "Assume $y$ is differentiable and differentiate both sides with respect to $x$, applying the chain rule to every occurrence of $y$. Solve for $y'$ only where its coefficient is nonzero; the calculation alone does not prove a differentiable branch exists.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.logarithmic",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "When can logarithmic differentiation be used?",
+    "back": "For a differentiable nonzero function $y(x)$ on an interval, $(\\ln|y|)'=y'/y$. Differentiate a logarithmic identity and multiply by $y$; variable real powers usually require a positive base.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.real-power",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "State the real-power differentiation rule with a safe real domain.",
+    "back": "For any real $r$ and $x>0$, $\\frac{d}{dx}x^r=rx^{r-1}$. Integer powers also admit the usual larger domains; negative powers exclude zero.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.arccot",
+    "type": "definition",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "What principal branch convention is used for arccotangent?",
+    "back": "$\\operatorname{arccot}:\\mathbb R\\to(0,\\pi)$ is the inverse of cotangent restricted to $(0,\\pi)$. Other books may choose a different branch.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.arcsec",
+    "type": "definition",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "What principal branch convention is used for arcsecant?",
+    "back": "$\\operatorname{arcsec}$ has domain $(-\\infty,-1]\\cup[1,\\infty)$ and range $[0,\\pi]\\setminus\\{\\pi/2\\}$, the inverse of secant on that range.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.arccsc",
+    "type": "definition",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "What principal branch convention is used for arccosecant?",
+    "back": "$\\operatorname{arccsc}$ has domain $(-\\infty,-1]\\cup[1,\\infty)$ and range $[-\\pi/2,\\pi/2]\\setminus\\{0\\}$, the inverse of cosecant on that range.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.arccot-derivative",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "Differentiate arccotangent with range $(0,\\pi)$.",
+    "back": "$\\frac{d}{dx}\\operatorname{arccot}x=-1/(1+x^2)$ for all real $x$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.arcsec-derivative",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "Differentiate arcsecant with range $[0,\\pi]\\setminus\\{\\pi/2\\}$.",
+    "back": "$\\frac{d}{dx}\\operatorname{arcsec}x=1/(|x|\\sqrt{x^2-1})$ for $|x|>1$. The absolute value is essential on the negative branch.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.differentiation-theory.arccsc-derivative",
+    "type": "theorem",
+    "stage": 104,
+    "topic": "Differentiation rules with hypotheses",
+    "difficulty": "foundation",
+    "front": "Differentiate arccosecant with range $[-\\pi/2,\\pi/2]\\setminus\\{0\\}$.",
+    "back": "$\\frac{d}{dx}\\operatorname{arccsc}x=-1/(|x|\\sqrt{x^2-1})$ for $|x|>1$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "differentiation-theory"
+    ]
+  }
+]

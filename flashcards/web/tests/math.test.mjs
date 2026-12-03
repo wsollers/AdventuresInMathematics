@@ -6,7 +6,7 @@ import path from "node:path";
 import {createRequire} from "node:module";
 const require = createRequire(import.meta.url);
 const katex = require(process.env.KATEX_PATH || "katex");
-const cards = ["ordered-fields", "calculus", "geometry"].flatMap(deck => {
+const cards = ["ordered-fields", "calculus", "geometry", "integrals"].flatMap(deck => {
   const root = path.resolve(import.meta.dirname, "../../content", deck);
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   return manifest.stages.flatMap(s => JSON.parse(fs.readFileSync(path.join(root, s.file), "utf8")));

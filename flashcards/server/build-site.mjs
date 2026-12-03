@@ -5,7 +5,7 @@ const checkout = process.argv[2];
 if (!checkout) throw new Error("Usage: node flashcards/server/build-site.mjs <Sites checkout>");
 const root = path.resolve(import.meta.dirname, "..");
 const web = path.join(root,"web");
-const decks = ["ordered-fields", "calculus", "geometry"];
+const decks = ["ordered-fields", "calculus", "geometry", "integrals"];
 const cards = [];
 const assets = {};
 const mime = file => file.endsWith(".css") ? "text/css" : file.endsWith(".json") ? "application/json" : file.endsWith(".html") ? "text/html" : "text/javascript";
@@ -31,7 +31,10 @@ for (const file of ["assets/css/site.css","assets/js/site.js"]) {
   assets["/" + file] = {body:fs.readFileSync(saved,"utf8"),type:mime(file)};
 }
 const server = fs.readFileSync(path.join(root,"server/grader.mjs"),"utf8");
-const worker = `${server}\nconst assets=${JSON.stringify(assets)};\nconst cards=${JSON.stringify(cards)};\nexport default {async fetch(request,env) {
+const access = fs.readFileSync(path.join(root,"server/access.mjs"),"utf8");
+const worker = `${access}\n${server}\nconst assets=${JSON.stringify(assets)};\nconst cards=${JSON.stringify(cards)};\nexport default {async fetch(request,env) {
+  const denied = requireSignIn(request);
+  if (denied) return denied;
   const url=new URL(request.url);
   if(url.pathname === '/api/grade') return gradeRequest(request,env,cards);
   const asset=assets[url.pathname];
@@ -46,4 +49,4 @@ delete hosting.static;
 fs.writeFileSync(hostingPath,JSON.stringify(hosting,null,2)+"\n");
 fs.mkdirSync(path.join(checkout,"dist/.openai"),{recursive:true});
 fs.writeFileSync(path.join(checkout,"dist/.openai/hosting.json"),JSON.stringify(hosting,null,2)+"\n");
-console.log("Built private flashcard grading Worker.");
+console.log("Built ChatGPT-authenticated flashcard grading Worker.");

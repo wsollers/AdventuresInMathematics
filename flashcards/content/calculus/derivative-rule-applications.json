@@ -1,0 +1,325 @@
+[
+  {
+    "id": "aim.calculus.derivative-rule-applications.linearity",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Differentiate $f(x)=3x^5-2x^2+7$.",
+    "back": "By linearity and the power/constant rules, $f'(x)=15x^4-4x$ for all real $x$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.product",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Differentiate $f(x)=x^2e^x$.",
+    "back": "Product rule: $f'(x)=(2x)e^x+x^2e^x=e^x(x^2+2x)$. Differentiating each factor and multiplying the results would be incorrect.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.quotient",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Differentiate $f(x)=(x^2+1)/(x-1)$ and state the domain.",
+    "back": "For $x\\ne1$, $f'(x)=[2x(x-1)-(x^2+1)]/(x-1)^2=(x^2-2x-1)/(x-1)^2$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.chain-power",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Differentiate $f(x)=(3x^2+1)^5$.",
+    "back": "Chain rule: $f'(x)=5(3x^2+1)^4\\cdot6x=30x(3x^2+1)^4$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.chain-trig",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Differentiate $f(x)=\\sin(x^2)$, using radians.",
+    "back": "$f'(x)=\\cos(x^2)\\cdot2x$. The outer derivative is evaluated at the inner function.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.nested-chain",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Differentiate $f(x)=e^{\\sin(x^2)}$.",
+    "back": "Work from outside inward: $f'(x)=e^{\\sin(x^2)}\\cos(x^2)\\,2x$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.product-chain",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Differentiate $f(x)=x^2\\sin(3x)$.",
+    "back": "Product and chain rules give $f'(x)=2x\\sin(3x)+3x^2\\cos(3x)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.reciprocal",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Differentiate $f(x)=1/(1+x^2)$.",
+    "back": "Write $f(x)=(1+x^2)^{-1}$: $f'(x)=-(1+x^2)^{-2}\\cdot2x=-2x/(1+x^2)^2$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.log-chain",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Differentiate $f(x)=\\ln(1+x^2)$.",
+    "back": "The argument is positive for all real $x$. By the chain rule, $f'(x)=2x/(1+x^2)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.inverse",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "If $f(2)=5$ and $f'(2)=3$, what is $(f^{-1})'(5)$?",
+    "back": "Assuming a differentiable local inverse at $5$, the inverse rule gives $(f^{-1})'(5)=1/f'(2)=1/3$. For example, $f\\in C^1$ near $2$ with $f'(2)=3$ guarantees such a local inverse.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.inverse-trig",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Differentiate $f(x)=\\arcsin(2x)$.",
+    "back": "$f'(x)=2/\\sqrt{1-4x^2}$ for $|x|<1/2$. The function is defined at $x=\\pm1/2$, but this finite-derivative formula is not valid at those endpoints.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.implicit-circle",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "For a differentiable branch of $x^2+y^2=25$, find $y'$.",
+    "back": "Differentiation gives $2x+2yy'=0$, so $y'=-x/y$ where $y\\ne0$. At $(\\pm5,0)$ the circle has a vertical tangent; solving for a finite $y'$ fails.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.implicit-second",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Find $y''$ on a differentiable branch of $x^2+y^2=25$ where $y\\ne0$.",
+    "back": "From $1+(y')^2+yy''=0$, $y''=-[1+(y')^2]/y$. Substituting $y'=-x/y$ and $x^2+y^2=25$ gives $y''=-25/y^3$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.variable-power",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Differentiate $y=x^x$ for $x>0$.",
+    "back": "Take logarithms: $\\ln y=x\\ln x$, so $y'/y=\\ln x+1$. Thus $y'=x^x(\\ln x+1)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.log-product",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Use logarithmic differentiation on $y=x^2\\sqrt{x+1}/(x+2)^3$ for $x>0$.",
+    "back": "$\\ln y=2\\ln x+\\tfrac12\\ln(x+1)-3\\ln(x+2)$, so $y'=y[2/x+1/(2(x+1))-3/(x+2)]$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.second-chain",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Find the second derivative of $f(x)=\\sin(x^2)$.",
+    "back": "First $f'=2x\\cos(x^2)$. Apply product and chain rules again: $f''=2\\cos(x^2)-4x^2\\sin(x^2)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-rule-applications.leibniz",
+    "type": "example",
+    "stage": 112,
+    "topic": "Worked applications of differentiation rules",
+    "difficulty": "foundation",
+    "front": "Find $\\frac{d^n}{dx^n}(x^2e^x)$ for integer $n\\ge2$.",
+    "back": "Only derivatives of $x^2$ through order two survive in Leibniz's sum, giving $e^x[x^2+2nx+n(n-1)]$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-rule-applications"
+    ]
+  }
+]

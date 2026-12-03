@@ -208,6 +208,11 @@ The duality is two theorems: `R.Injective ↔ R.converse.SingleValued` and
 `R.SurjectiveOn B ↔ R.converse.TotalOn B`. Single-valuedness is not stated
 relative to a set; only totality needs one.
 
+Written so far (2 December 2026, for IND-001): `R.SingleValued`, and
+`R.Total`, which is totality on the whole type `X` and has no set argument.
+`R.TotalOn A` is added when a statement first needs a set, and `R.Total` is
+then the case `A = Set.univ`.
+
 ### Function graphs
 
 ```lean

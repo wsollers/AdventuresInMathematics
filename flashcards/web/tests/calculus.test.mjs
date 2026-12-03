@@ -11,8 +11,8 @@ const unlocks = read('unlock-levels.json');
 const cards = manifest.stages.flatMap(s => read(s.file));
 
 test('calculus topics have consistent IDs, levels and independently reviewable cards', () => {
-  assert.equal(manifest.stages.length, 13);
-  assert.equal(cards.length, 285);
+  assert.equal(manifest.stages.length, 28);
+  assert.equal(cards.length, 524);
   assert.equal(new Set(cards.map(c => c.id)).size, cards.length);
   assert.deepEqual(cards.map(c => c.id), manifest.cards.map(c => c.id));
   for (const stage of manifest.stages) {
@@ -46,5 +46,50 @@ test('angle conversions have separate cards in both directions', () => {
     assert.ok(partner);
     assert.equal(card.back.match(/\$(.*?)\$/)[1], partner.front.match(/\$(.*?)\$/)[1]);
     assert.equal(card.front.match(/\$(.*?)\$/)[1], partner.back.match(/\$(.*?)\$/)[1]);
+  }
+});
+
+test('Calculus I syllabus anchors are present, typed and immediately reviewable', () => {
+  const required = {
+    'limit-theory':['finite-limit','right-limit','left-limit','two-sided','unique','positive-infinity','at-positive-infinity'],
+    'limit-rules':['quotient','squeeze','composition'],
+    'continuity-theory':['at-point','interval','ivt','evt','uniform','heine-cantor'],
+    'derivative-definitions':['increment','point-limit','one-sided','linearization'],
+    'differentiation-theory':['product','quotient','chain','inverse','implicit','logarithmic'],
+    'derivative-theorems':['fermat','rolle','mvt','cauchy-mvt','darboux'],
+    'higher-derivatives':['nth','cn','leibniz'],
+    'extrema-tests':['monotone','increasing','decreasing','global-max','local-extremum','critical','first-max','first-min','second-min','second-max','closed-interval'],
+    'concavity':['convex','concave','inflection','inflection-test'],
+    'lhopital':['zero-form','infinity-form','infinite-endpoint','powers'],
+    'taylor-theory':['polynomial','maclaurin','lagrange','error-bound','integral-remainder','peano','remainder-criterion','higher-min','higher-max','higher-odd'],
+    'derivative-applications':['related-rates','optimization','newton','bisection'],
+    'integral-definitions':['riemann','antiderivative','darboux'],
+    'integral-theorems':['ftc-one','ftc-two','ftc-local','mean-value','substitution']
+  };
+  const theory = cards.filter(c => c.stage >= 100);
+  assert.equal(theory.length,239);
+  const byId = new Map(theory.map(c => [c.id,c]));
+  for (const [topic, keys] of Object.entries(required)) {
+    for (const key of keys) {
+      const id = `aim.calculus.${topic}.${key}`;
+      const card = byId.get(id);
+      assert.ok(card,`missing syllabus anchor ${id}`);
+      assert.ok(['definition','theorem'].includes(card.type),id);
+      assert.match(card.source.url,/^https:\/\/(openstax\.org|www\.jirka\.org)\//,id);
+    }
+  }
+  const available = levelCardIds(unlocks.levels,new Set(unlocks.default_unlocked));
+  assert.equal(selectCards(theory,{}, {mode:'new',available}).length,239);
+  assert.equal(selectCards(theory,{}, {mode:'practice',available}).length,239);
+});
+
+test('worked derivative-rule and optimization applications are included', () => {
+  const rules = read('derivative-rule-applications.json');
+  const applications = read('derivative-applications.json');
+  for (const key of ['product','quotient','chain-power','nested-chain','inverse','implicit-circle','implicit-second','variable-power','log-product','second-chain','leibniz']) {
+    assert.ok(rules.some(c => c.id.endsWith('.'+key) && c.type === 'example'), key);
+  }
+  for (const key of ['rectangle','box','closed-cylinder','distance-square','profit','sign-chart','absolute-extrema']) {
+    assert.ok(applications.some(c => c.id.endsWith('.'+key) && c.type === 'example'), key);
   }
 });

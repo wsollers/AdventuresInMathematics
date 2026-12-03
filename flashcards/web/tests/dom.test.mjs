@@ -36,7 +36,7 @@ test("study app loads real cards, reveals an answer and saves review locally", a
         return Response.json({verdict:"correct",rating:"good",reading:"a + b = b + a",feedback:"Correct commutativity statement.",missing:""});
       }
       if(pathname.endsWith('/decks/curriculum.json')) return Response.json(JSON.parse(fs.readFileSync(path.join(dataRoot,'../curriculum.json'),'utf8')));
-      const deck = pathname.includes("/decks/calculus/") ? "calculus" : pathname.includes('/decks/geometry/') ? 'geometry' : "ordered-fields";
+      const deck = pathname.includes("/decks/integrals/") ? "integrals" : pathname.includes("/decks/calculus/") ? "calculus" : pathname.includes('/decks/geometry/') ? 'geometry' : "ordered-fields";
       const marker = "/decks/" + deck + "/";
       assert.ok(pathname.includes(marker), "unexpected fetch: " + pathname);
       const relative = pathname.slice(pathname.lastIndexOf(marker) + marker.length);
@@ -50,9 +50,13 @@ test("study app loads real cards, reveals an answer and saves review locally", a
     }
     const $ = id => win.document.getElementById(id);
     assert.equal($("load-error").hidden,true, $("load-error").textContent);
-    assert.equal($("stat-total").textContent,"909");
-    assert.equal($("stat-new").textContent,"527");
-    assert.equal($("card-category").textContent,"Field axioms · axiom");
+    assert.equal($("stat-total").textContent,"1199");
+    assert.equal($("stat-unlocked").textContent,"1199");
+    assert.equal(win.document.querySelectorAll("#level-list button").length,0);
+    assert.equal($("stat-new").textContent,"1198");
+    assert.equal($("card-category").textContent,"Statements, notation and proof language · notation");
+    $("stage").value="topic:foundations-3";
+    $("stage").dispatchEvent(new win.Event("change"));
     assert.deepEqual(JSON.parse(win.localStorage.getItem('aim-foundations-review-v1')),backup,'loading the new curriculum must not rewrite existing progress');
     assert.equal($("answer-section").hidden,true);
     $("answer-text").value="a plus b equals b plus a";
@@ -86,8 +90,14 @@ test("study app loads real cards, reveals an answer and saves review locally", a
     mode.value="new";mode.dispatchEvent(new win.Event("change",{bubbles:true}));
     assert.equal($("study-actions").hidden,false,"new calculus topics are reviewable without unlocking Foundations");
     stage.value='topic:derivative-definitions';stage.dispatchEvent(new win.Event('change'));
-    assert.equal($('card-front').textContent,'No cards yet');
-    assert.equal($('study-actions').hidden,true);
+    assert.match($('card-front').textContent,/average rate of change/);
+    assert.equal($('study-actions').hidden,false);
+    $('reveal').click();
+    assert.match($('card-back').textContent,/secant/);
+    assert.match($('source-content').querySelector('a').href,/openstax.org/);
+    stage.value='topic:integrals-sum-limits';stage.dispatchEvent(new win.Event('change'));
+    assert.match($('card-category').textContent,/Limits of sums as integrals/);
+    assert.equal($('study-actions').hidden,false);
     const relations=win.document.querySelector('[data-topic="relations-basics"]');
     relations.open=true;relations.dispatchEvent(new win.Event('toggle'));
     const lockedCard=relations.querySelector('[data-card-id="aim.orderedfields.01.relation"]');
@@ -99,7 +109,7 @@ test("study app loads real cards, reveals an answer and saves review locally", a
     assert.equal($('response-workspace').hidden,true);
     assert.equal(win.localStorage.getItem('aim-foundations-review-v1'),beforeBrowse);
     mode.value='new';mode.dispatchEvent(new win.Event('change'));
-    assert.equal($('study-actions').hidden,true,'browsing a locked card must not unlock it for review');
+    assert.equal($('study-actions').hidden,false,'all cards are immediately available for review');
     stage.value='topic:geometry-circles';stage.dispatchEvent(new win.Event('change'));
     mode.value='browse';mode.dispatchEvent(new win.Event('change'));
     const circles=win.document.querySelector('[data-topic="geometry-circles"]');

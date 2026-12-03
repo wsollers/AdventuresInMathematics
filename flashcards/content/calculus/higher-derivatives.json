@@ -1,0 +1,173 @@
+[
+  {
+    "id": "aim.calculus.higher-derivatives.second",
+    "type": "definition",
+    "stage": 106,
+    "topic": "Higher derivatives and smoothness",
+    "difficulty": "foundation",
+    "front": "Define the second derivative.",
+    "back": "$f''=(f')'$ wherever this derivative exists. It measures the rate of change of the first derivative.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "higher-derivatives"
+    ]
+  },
+  {
+    "id": "aim.calculus.higher-derivatives.nth",
+    "type": "definition",
+    "stage": 106,
+    "topic": "Higher derivatives and smoothness",
+    "difficulty": "foundation",
+    "front": "Define the $n$th derivative recursively.",
+    "back": "$f^{(0)}=f$ and $f^{(n+1)}=(f^{(n)})'$ wherever defined. The notation $f^{(n)}$ is a derivative, not the power $f^n$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "higher-derivatives"
+    ]
+  },
+  {
+    "id": "aim.calculus.higher-derivatives.cn",
+    "type": "definition",
+    "stage": 106,
+    "topic": "Higher derivatives and smoothness",
+    "difficulty": "foundation",
+    "front": "What does $f\\in C^n(I)$ mean?",
+    "back": "All derivatives through order $n$ exist and are continuous on $I$. On a closed interval use continuous extension of the interior derivatives to the endpoints.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "higher-derivatives"
+    ]
+  },
+  {
+    "id": "aim.calculus.higher-derivatives.smooth",
+    "type": "definition",
+    "stage": 106,
+    "topic": "Higher derivatives and smoothness",
+    "difficulty": "foundation",
+    "front": "What does it mean for $f$ to be smooth on an interval?",
+    "back": "$f\\in C^\\infty$: derivatives of every finite order exist and are continuous. Smoothness alone does not imply equality to a Taylor series.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "higher-derivatives"
+    ]
+  },
+  {
+    "id": "aim.calculus.higher-derivatives.position",
+    "type": "definition",
+    "stage": 106,
+    "topic": "Higher derivatives and smoothness",
+    "difficulty": "foundation",
+    "front": "Relate position, velocity, acceleration and jerk in one dimension.",
+    "back": "For position $s(t)$, velocity is $v=s'$, acceleration is $a=s''$, and jerk is $j=s^{(3)}$, where these derivatives exist. Speed is $|v|$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "higher-derivatives"
+    ]
+  },
+  {
+    "id": "aim.calculus.higher-derivatives.speed",
+    "type": "theorem",
+    "stage": 106,
+    "topic": "Higher derivatives and smoothness",
+    "difficulty": "foundation",
+    "front": "How do the signs of velocity and acceleration determine whether speed increases?",
+    "back": "At a time with $v\\ne0$, $\\frac{d}{dt}|v|=va/|v|$. Thus speed increases when $va>0$ and decreases when $va<0$. At $v=0$ this formula cannot be used.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "higher-derivatives"
+    ]
+  },
+  {
+    "id": "aim.calculus.higher-derivatives.leibniz",
+    "type": "theorem",
+    "stage": 106,
+    "topic": "Higher derivatives and smoothness",
+    "difficulty": "foundation",
+    "front": "State the higher-order product rule.",
+    "back": "If $f,g$ are $n$ times differentiable, $(fg)^{(n)}=\\sum_{k=0}^n\\binom nk f^{(k)}g^{(n-k)}$, with $f^{(0)}=f$ and $g^{(0)}=g$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "higher-derivatives"
+    ]
+  },
+  {
+    "id": "aim.calculus.higher-derivatives.power",
+    "type": "theorem",
+    "stage": 106,
+    "topic": "Higher derivatives and smoothness",
+    "difficulty": "foundation",
+    "front": "Give the $n$th derivative of $x^m$ for nonnegative integers $m,n$.",
+    "back": "For $0\\le n\\le m$, it is $m!x^{m-n}/(m-n)!$; for $n>m$ it is zero.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "higher-derivatives"
+    ]
+  },
+  {
+    "id": "aim.calculus.higher-derivatives.exponential",
+    "type": "theorem",
+    "stage": 106,
+    "topic": "Higher derivatives and smoothness",
+    "difficulty": "foundation",
+    "front": "Give the $n$th derivative of $e^{kx}$.",
+    "back": "$\\frac{d^n}{dx^n}e^{kx}=k^n e^{kx}$ for a real constant $k$ and integer $n\\ge1$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "higher-derivatives"
+    ]
+  }
+]

@@ -1,0 +1,420 @@
+[
+  {
+    "id": "aim.calculus.continuity-theory.at-point",
+    "type": "definition",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define continuity of $f:D\\to\\mathbb R$ at $a\\in D$.",
+    "back": "For every $\\varepsilon>0$ there is $\\delta>0$ such that $x\\in D$ and $|x-a|<\\delta$ imply $|f(x)-f(a)|<\\varepsilon$. At a domain accumulation point this is $\\lim_{x\\to a}f(x)=f(a)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.three-checks",
+    "type": "definition",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "What are the three continuity checks at an interior point?",
+    "back": "$f(a)$ is defined, the finite two-sided limit at $a$ exists, and that limit equals $f(a)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.right",
+    "type": "definition",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define right continuity at $a$.",
+    "back": "$f(a)$ is defined and $\\lim_{x\\to a^+}f(x)=f(a)$. Left continuity uses the left-hand limit instead.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.interval",
+    "type": "definition",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "What does continuity on $[a,b]$ mean?",
+    "back": "Continuity at every interior point, right continuity at $a$, and left continuity at $b$; equivalently continuity relative to the domain $[a,b]$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.removable",
+    "type": "definition",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define a removable discontinuity at $a$.",
+    "back": "The finite limit $L=\\lim_{x\\to a}f(x)$ exists, but $f(a)$ is absent or differs from $L$. Defining $f(a)=L$ removes the discontinuity.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.jump",
+    "type": "definition",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define a jump discontinuity.",
+    "back": "Both one-sided limits exist finitely but are unequal. No choice of the value at the point makes the function continuous there.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.infinite",
+    "type": "definition",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "What is an infinite discontinuity?",
+    "back": "At least one one-sided limit is $+\\infty$ or $-\\infty$. No finite redefinition at the point removes it.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.oscillatory",
+    "type": "example",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Give a discontinuity that is neither removable nor a jump nor an infinite limit.",
+    "back": "$f(x)=\\sin(1/x)$ near zero oscillates without any one-sided limit; no value assigned at zero makes it continuous.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.algebra",
+    "type": "theorem",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Which algebraic operations preserve continuity at a point?",
+    "back": "Sums, differences, scalar multiples and products of continuous functions are continuous. Their quotient is continuous where its denominator is nonzero.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.composition",
+    "type": "theorem",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "State the continuity theorem for a composition.",
+    "back": "If $g$ is continuous at $a$ and $f$ is continuous at $g(a)$, then $f\\circ g$ is continuous at $a$, provided the composition is defined near $a$ in the domain.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.elementary",
+    "type": "theorem",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Where are elementary functions continuous?",
+    "back": "Polynomials are continuous on $\\mathbb R$; rational functions where the denominator is nonzero; roots, trigonometric, inverse trigonometric, exponential and logarithmic functions on their real domains.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.piecewise",
+    "type": "theorem",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "How is continuity checked at a piecewise junction $a$?",
+    "back": "Compute the left limit, right limit and assigned value. For an interior junction all three must agree; check each side using its own formula.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.ivt",
+    "type": "theorem",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "State the intermediate value theorem.",
+    "back": "If $f$ is continuous on $[a,b]$ with $a<b$, then for every number $y$ between $f(a)$ and $f(b)$ there is $c\\in[a,b]$ with $f(c)=y$. Strictly intermediate values are attained in $(a,b)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.root",
+    "type": "theorem",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "State the sign-change corollary of the intermediate value theorem.",
+    "back": "If $f$ is continuous on $[a,b]$ and $f(a)f(b)<0$, then some $c\\in(a,b)$ satisfies $f(c)=0$. The theorem does not assert uniqueness.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.ivt-hypothesis",
+    "type": "example",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Why is continuity essential in the sign-change theorem?",
+    "back": "On $[-1,1]$, let $f(x)=-1$ for $x<0$ and $f(x)=1$ for $x\\ge0$. The endpoint signs differ but the function never vanishes.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.evt",
+    "type": "theorem",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "State the extreme value theorem.",
+    "back": "If $f$ is continuous on a nonempty closed bounded interval $[a,b]$, it attains both a global minimum and a global maximum there.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.boundedness",
+    "type": "theorem",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "What boundedness theorem follows for continuous functions on $[a,b]$?",
+    "back": "A continuous real-valued function on a closed bounded interval is bounded: there is $M$ with $|f(x)|\\le M$ throughout the interval.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.evt-hypotheses",
+    "type": "example",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Show why the extreme value theorem needs a closed bounded domain.",
+    "back": "$f(x)=x$ on $(0,1)$ attains neither endpoint bound, and $f(x)=x$ on $\\mathbb R$ is unbounded. Both functions are continuous.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.inverse",
+    "type": "theorem",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "State continuity of the inverse of a continuous strictly monotone function on an interval.",
+    "back": "If $f$ is continuous and strictly monotone on an interval $I$, it is one-to-one; its inverse on the interval $f(I)$ is continuous and strictly monotone in the same direction.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.uniform",
+    "type": "definition",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define uniform continuity on a domain $D$.",
+    "back": "For every $\\varepsilon>0$ there is one $\\delta>0$ such that all $x,y\\in D$ with $|x-y|<\\delta$ satisfy $|f(x)-f(y)|<\\varepsilon$. The same $\\delta$ works at every point.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://www.jirka.org/ra/html/sec_unifcont.html"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.heine-cantor",
+    "type": "theorem",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "State uniform continuity on a compact interval.",
+    "back": "Every continuous real-valued function on a closed bounded interval is uniformly continuous there.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://www.jirka.org/ra/html/sec_unifcont.html"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.continuity-theory.uniform-counterexample",
+    "type": "example",
+    "stage": 102,
+    "topic": "Continuity definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Give a continuous function on an unbounded interval that is not uniformly continuous.",
+    "back": "$f(x)=x^2$ on $\\mathbb R$: take $x_n=n$, $y_n=n+1/n$. Their distance tends to zero but $f(y_n)-f(x_n)=2+1/n^2$ does not.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://www.jirka.org/ra/html/sec_unifcont.html"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "continuity-theory"
+    ]
+  }
+]

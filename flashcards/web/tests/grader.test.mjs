@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {gradeRequest} from "../../server/grader.mjs";
 const cards = [{id:"one",front:"State commutativity",back:"a + b = b + a"}];
-const submission = (body = {cardId:"one",text:"a plus b equals b plus a",image:null}, origin="https://example.test") => new Request("https://example.test/api/grade", {method:"POST",headers:{origin,"content-type":"application/json"},body:JSON.stringify(body)});
+const submission = (body = {cardId:"one",text:"a plus b equals b plus a",image:null}, origin="https://example.test") => new Request("https://example.test/api/grade", {method:"POST",headers:{origin,"content-type":"application/json","oai-authenticated-user-id":"test-user","oai-authenticated-user-email":"test@example.test"},body:JSON.stringify(body)});
 test("grader checks server card, accepts image, disables storage and normalizes suggested rating", async () => {
   let payload;
   const result = await gradeRequest(submission({cardId:"one",text:"",image:"data:image/png;base64,AAAA"}),{OPENAI_API_KEY:"test-secret"},cards,async (url,options) => {
@@ -30,4 +30,10 @@ test("provider failures and incomplete assessments never become grades", async (
     assert.equal(result.status,502);
     assert.equal((await result.json()).verdict,undefined);
   }
+});
+
+test("anonymous grading never calls the provider", async () => {
+  const request = submission();
+  request.headers.delete("oai-authenticated-user-id");
+  assert.equal((await gradeRequest(request,{OPENAI_API_KEY:"test"},cards,()=>{throw new Error("unexpected provider call");})).status,401);
 });

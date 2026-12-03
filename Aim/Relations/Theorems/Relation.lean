@@ -71,7 +71,36 @@ The forward direction is Feferman (2:3-18). The converse follows from
 theorem subset_prod_iff {X : Type u} {Y : Type v} {R : Relation X Y}
     {A : Set X} {B : Set Y} :
     R ⊆ A ×ˢ B ↔ R.domain ⊆ A ∧ R.range ⊆ B := by
-  sorry
+  rw [Set.subset_def]
+  constructor
+  . --
+    intro hR
+    constructor
+    . --
+      rw [Set.subset_def]
+      intro x
+      intro hxD
+      rw [mem_domain_iff] at hxD
+      obtain ⟨y, hxy⟩ := hxD
+      have kk := hR _ hxy
+      rw [Set.mem_prod_iff] at kk
+      exact kk.1
+    . --
+      rw [Set.subset_def]
+      intro x
+      intro hxD
+      rw [mem_range_iff] at hxD
+      obtain ⟨y, hxy⟩ := hxD
+      have kk := hR _ hxy
+      rw [Set.mem_prod_iff] at kk
+      exact kk.2
+  . --
+    intro llhs
+    have rInProd := subset_domain_prod_range R
+    have hProd : R.domain ×ˢ R.range ⊆ A ×ˢ B := by
+      have gg := Set.prod_mono llhs.1 llhs.2
+      exact gg
+    exact Set.subset_trans rInProd hProd
 
 end Relation
 end Aim

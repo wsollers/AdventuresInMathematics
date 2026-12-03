@@ -1,4 +1,4 @@
-import {schedule, selectCards, stats, levelCardIds, mayUnlock} from "./scheduler.mjs";
+import {schedule, selectCards, stats, levelCardIds} from "./scheduler.mjs";
 import {setupResponse} from "./response.mjs";
 import {indexCurriculum, buildCurriculum} from "./curriculum.mjs";
 import {renderDiagram} from "./diagrams.mjs";
@@ -79,11 +79,9 @@ function acceptProgress(input, merge = true) {
       accepted += 1;
     }
   }
-  const known = new Set(state.levels.map(level => level.id));
-  const unlocked = merge ? new Set(state.unlocked) : new Set();
-  for (const id of input.unlocked) if (known.has(id)) unlocked.add(id);
   state.reviews = next;
-  state.unlocked = unlocked;
+  // Legacy backups cannot lock cards again.
+  state.unlocked = new Set(state.levels.map(level => level.id));
   return accepted;
 }
 
@@ -94,9 +92,7 @@ function save() {
 }
 
 function loadProgress() {
-  state.unlocked = new Set(state.levels.length ? [] : []);
-  const defaults = state.levelDefaults || [];
-  for (const id of defaults) state.unlocked.add(id);
+  state.unlocked = new Set(state.levels.map(level => level.id));
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) acceptProgress(JSON.parse(raw), true);
@@ -134,31 +130,11 @@ function levelList() {
     heading.textContent = level.title;
     const desc = document.createElement("p");
     desc.textContent = level.card_ids.length + " cards";
-    const unlocked = state.unlocked.has(level.id);
-    const ready = mayUnlock(level, state.unlocked);
     row.append(heading, desc);
-    if (unlocked) {
-      const label = document.createElement("span");
-      label.className = "unlocked";
-      label.textContent = "Unlocked";
-      row.append(label);
-    } else {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.disabled = !ready;
-      btn.textContent = ready ? "Unlock level" : "Unlock prerequisites first";
-      btn.setAttribute("aria-label", "Unlock " + level.title);
-      btn.addEventListener("click", () => {
-        state.unlocked.add(level.id);
-        state.seen.clear();
-        state.completed = 0;
-        save();
-        levelList();
-        render();
-        announce("Unlocked " + level.title + ".");
-      });
-      row.append(btn);
-    }
+    const label = document.createElement("span");
+    label.className = "unlocked";
+    label.textContent = "Unlocked";
+    row.append(label);
     parent.append(row);
   }
 }
@@ -171,6 +147,14 @@ function sourceInfo(card) {
     const p = document.createElement("p");
     p.textContent = src.note;
     wrap.append(p);
+  }
+  if (typeof src.url === "string" && src.url.startsWith("https://")) {
+    const p = document.createElement("p");
+    const link = document.createElement("a");
+    link.href = src.url;
+    link.textContent = "Textbook reading reference";
+    link.target = "_blank"; link.rel = "noopener noreferrer";
+    p.append(link); wrap.append(p);
   }
   const links = [
     {label: "Reference (TeX)", path: src.tex},
@@ -346,7 +330,7 @@ function render() {
     $("card-category").textContent = "";
     const mode = $("mode").value;
     const advice = mode === "due" ? "No reviews are due now." :
-      mode === "new" ? "Nothing new is available. Check unlocked levels and prerequisites." :
+      mode === "new" ? "No new cards remain in this selection." :
       "Choose another topic or restart the session.";
     announce(advice + (state.completed ? " Reviewed this session: " + state.completed + "." : ""));
     const button = document.createElement("button");
@@ -416,10 +400,11 @@ async function importProgress(event) {
 
 async function init() {
   try {
-    const [manifest, unlocks, coverage, calculus, calculusUnlocks, geometry, geometryUnlocks, curriculum] = await Promise.all([
+    const [manifest, unlocks, coverage, calculus, calculusUnlocks, geometry, geometryUnlocks, integrals, integralsUnlocks, curriculum] = await Promise.all([
       json("manifest.json"), json("unlock-levels.json"), json("coverage.json"),
       json("../calculus/manifest.json"), json("../calculus/unlock-levels.json"),
-      json("../geometry/manifest.json"), json("../geometry/unlock-levels.json"), json("../curriculum.json")
+      json("../geometry/manifest.json"), json("../geometry/unlock-levels.json"),
+      json("../integrals/manifest.json"), json("../integrals/unlock-levels.json"), json("../curriculum.json")
     ]);
     manifest.stages.push(...calculus.stages.map(s => ({...s, file: "../calculus/" + s.file})));
     manifest.cards.push(...calculus.cards);
@@ -429,6 +414,10 @@ async function init() {
     manifest.cards.push(...geometry.cards);
     unlocks.levels.push(...geometryUnlocks.levels);
     unlocks.default_unlocked.push(...geometryUnlocks.default_unlocked);
+    manifest.stages.push(...integrals.stages.map(s=>({...s,file:"../integrals/"+s.file})));
+    manifest.cards.push(...integrals.cards);
+    unlocks.levels.push(...integralsUnlocks.levels);
+    unlocks.default_unlocked.push(...integralsUnlocks.default_unlocked);
     const arrays = await Promise.all(manifest.stages.map(stage => json(stage.file)));
     const cards = arrays.flat();
     const ids = new Set(cards.map(c => c.id));
@@ -443,7 +432,7 @@ async function init() {
     if (assigned.size !== cards.length || cards.some(c => !assigned.has(c.id)))
       throw new Error("The curriculum unlock map is incomplete.");
     state.cards = cards; state.ids = ids; state.levels = unlocks.levels;
-    state.levelDefaults = unlocks.default_unlocked || [];
+    state.levelDefaults = state.levels.map(level => level.id);
     state.coverage = new Map((coverage.lean_declarations || []).map(x => [x.declaration, x]));
     state.manifest = manifest;
     curriculumIndex=indexCurriculum(curriculum,cards);

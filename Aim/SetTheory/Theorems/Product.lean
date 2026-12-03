@@ -29,7 +29,7 @@ theorem mem_prod_iff {X : Type u} {Y : Type v} {A : Set X} {B : Set Y}
 
 /-- The product is monotone in both sets: if `A ⊆ A'` and `B ⊆ B'` then
 `A ×ˢ B ⊆ A' ×ˢ B'`. Feferman (2:3-14). -/
-theorem prod_subset_prod {X : Type u} {Y : Type v} {A A' : Set X} {B B' : Set Y}
+theorem prod_mono {X : Type u} {Y : Type v} {A A' : Set X} {B B' : Set Y}
     (hA : A ⊆ A') (hB : B ⊆ B') :
     A ×ˢ B ⊆ A' ×ˢ B' := by
   sorry

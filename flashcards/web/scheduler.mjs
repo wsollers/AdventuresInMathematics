@@ -77,9 +77,9 @@ export function selectCards(cards, reviews, options = {}) {
     if (seen.has(card.id)) return false;
     if (mode === "browse") return true;
     if (!available.has(card.id)) return false;
-    if (mode === "new") return !reviews[card.id]?.reviewCount && prerequisitesMet(card, reviews);
+    if (mode === "new") return !reviews[card.id]?.reviewCount;
     if (mode === "due") return isDue(reviews[card.id], now);
-    if (mode === "practice") return prerequisitesMet(card, reviews);
+    if (mode === "practice") return true;
     return false;
   });
 }
@@ -91,6 +91,6 @@ export function stats(cards, reviews, available, now = Date.now()) {
     unlocked: unlocked.length,
     studied: unlocked.filter(c => Number(reviews[c.id]?.reviewCount) > 0).length,
     due: unlocked.filter(c => isDue(reviews[c.id], now)).length,
-    new: unlocked.filter(c => !reviews[c.id]?.reviewCount && prerequisitesMet(c, reviews)).length
+    new: unlocked.filter(c => !reviews[c.id]?.reviewCount).length
   };
 }

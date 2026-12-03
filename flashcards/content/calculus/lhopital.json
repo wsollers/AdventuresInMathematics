@@ -1,0 +1,249 @@
+[
+  {
+    "id": "aim.calculus.lhopital.zero-form",
+    "type": "theorem",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "State L'Hopital's rule for $0/0$ at a finite endpoint, from one side.",
+    "back": "Suppose $f,g$ are differentiable on that punctured one-sided interval, $g$ and $g'$ are nonzero there, and $f(x)\\to0$, $g(x)\\to0$. If $f'(x)/g'(x)\\to L\\in\\mathbb R\\cup\\{\\pm\\infty\\}$, then $f(x)/g(x)\\to L$ in the same approach.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.infinity-form",
+    "type": "theorem",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "State a standard $\\infty/\\infty$ version of L'Hopital's rule.",
+    "back": "Suppose $f,g$ are differentiable in the approaching interval, $g,g'$ are nonzero there, and each of $f,g$ tends to a signed infinity. If $f'/g'\\to L\\in\\mathbb R\\cup\\{\\pm\\infty\\}$, then $f/g\\to L$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.infinite-endpoint",
+    "type": "theorem",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "How does L'Hopital's rule apply at infinity or to two-sided limits?",
+    "back": "The same hypotheses apply on a tail $(A,\\infty)$ or $(-\\infty,A)$ for limits at infinity. For a two-sided limit at a finite point, apply the one-sided rule on each side and check the results agree.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.not-quotient-rule",
+    "type": "theorem",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "What expression is used in L'Hopital's rule?",
+    "back": "Replace $f/g$ by $f'/g'$ only to evaluate the limit under the theorem's hypotheses. Do not use $(f/g)'$, and do not claim $f/g=f'/g'$ as functions.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.repeated",
+    "type": "theorem",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "When is repeated use of L'Hopital valid?",
+    "back": "Before each application verify a permitted indeterminate quotient form, differentiability, a nonzero denominator derivative, and the eventual derivative-ratio limit. Stop when the new quotient can be evaluated directly.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.failure",
+    "type": "example",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "Does failure of the derivative-ratio limit imply failure of the original limit?",
+    "back": "No. As $x\\to+\\infty$, $(x+\\sin x)/x\\to1$, but the derivative ratio $1+\\cos x$ has no limit. L'Hopital is a sufficient criterion, not an equivalence.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.wrong-form",
+    "type": "example",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "Why may L'Hopital not be used on $(x+1)/(x+2)$ as $x\\to0$?",
+    "back": "The quotient tends to $1/2$, not an indeterminate form. Differentiating numerator and denominator would give $1$, which is wrong.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.product",
+    "type": "theorem",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "How is an indeterminate $0\\cdot\\infty$ product prepared for L'Hopital?",
+    "back": "Rewrite $fg$ as $f/(1/g)$ or $g/(1/f)$ where defined, and check that the resulting quotient is $0/0$ or $\\infty/\\infty$ before applying the rule.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.difference",
+    "type": "theorem",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "How can an indeterminate $\\infty-\\infty$ form be transformed?",
+    "back": "Combine into one fraction, factor, or rationalize to obtain a quotient. Verify the quotient's form and hypotheses; differentiating the two separate terms is not L'Hopital's rule.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.powers",
+    "type": "theorem",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "How are $0^0$, $1^\\infty$ and $\\infty^0$ limit forms treated?",
+    "back": "For positive base $u(x)$ set $y=u(x)^{v(x)}$, so $\\ln y=v\\ln u$. Find the limit $\\ell$ of this logarithm, using a quotient if needed; then $y\\to e^\\ell$ for finite $\\ell$, to $0$ if $\\ell=-\\infty$, or to $+\\infty$ if $\\ell=+\\infty$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.example-exp",
+    "type": "example",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "Use L'Hopital to evaluate $\\lim_{x\\to0}(e^x-1-x)/x^2$.",
+    "back": "This is $0/0$. The derivative ratio is $(e^x-1)/(2x)$, again $0/0$; its derivative ratio is $e^x/2\\to1/2$. The hypotheses hold on each punctured side.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.example-power",
+    "type": "example",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\lim_{x\\to0^+}x^x$.",
+    "back": "$\\ln(x^x)=x\\ln x=\\ln x/(1/x)\\to0$ by L'Hopital, since the derivative ratio is $-x\\to0$. Thus $x^x\\to e^0=1$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  },
+  {
+    "id": "aim.calculus.lhopital.growth",
+    "type": "theorem",
+    "stage": 109,
+    "topic": "L'Hopital and indeterminate forms",
+    "difficulty": "foundation",
+    "front": "Compare logarithmic, positive-power and exponential growth at $+\\infty$.",
+    "back": "For $p>0$ and $a>1$, $\\ln x/x^p\\to0$ and $x^p/a^x\\to0$. These compare rates of growth, not numerical inequalities for every positive $x$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "lhopital"
+    ]
+  }
+]

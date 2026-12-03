@@ -1,0 +1,230 @@
+[
+  {
+    "id": "aim.calculus.integral-definitions.antiderivative",
+    "type": "definition",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "Define an antiderivative of $f$ on an interval.",
+    "back": "A differentiable function $F$ with $F'(x)=f(x)$ throughout the interval. The indefinite integral denotes the family of antiderivatives, when one exists.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-definitions.partition",
+    "type": "definition",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "Define a partition of $[a,b]$ and its mesh.",
+    "back": "A finite list $a=x_0<x_1<\\cdots<x_n=b$. Its mesh is $\\|P\\|=\\max_i(x_i-x_{i-1})$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-definitions.tag",
+    "type": "definition",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "Define a tagged Riemann sum.",
+    "back": "Choose $\\xi_i\\in[x_{i-1},x_i]$ in each part of a partition. The sum is $\\sum_{i=1}^n f(\\xi_i)(x_i-x_{i-1})$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-definitions.riemann",
+    "type": "definition",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "Define the Riemann integral of a bounded function on $[a,b]$.",
+    "back": "A number $I$ such that for every $\\varepsilon>0$ some $\\delta>0$ makes every tagged partition with mesh below $\\delta$ satisfy $|\\sum_i f(\\xi_i)\\Delta x_i-I|<\\varepsilon$. Write $I=\\int_a^b f(x)\\,dx$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-definitions.upper-lower",
+    "type": "definition",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "Define upper and lower Darboux sums for bounded $f$.",
+    "back": "On each subinterval let $M_i=\\sup f$ and $m_i=\\inf f$. Then $U(f,P)=\\sum_i M_i\\Delta x_i$ and $L(f,P)=\\sum_i m_i\\Delta x_i$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://www.jirka.org/ra/html/sec_rint.html"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-definitions.darboux",
+    "type": "theorem",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "State the Darboux criterion for Riemann integrability.",
+    "back": "A bounded function on $[a,b]$ is Riemann integrable iff for every $\\varepsilon>0$ some partition satisfies $U(f,P)-L(f,P)<\\varepsilon$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://www.jirka.org/ra/html/sec_rint.html"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-definitions.orientation",
+    "type": "definition",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "Define reversed and equal integration limits.",
+    "back": "For integrable $f$, $\\int_b^a f=-\\int_a^b f$ and $\\int_a^a f=0$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-definitions.signed-area",
+    "type": "definition",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "What area does a definite integral measure?",
+    "back": "Net signed area: area above the x-axis minus area below it. Total geometric area is $\\int_a^b|f(x)|\\,dx$ for integrable $f$ and $a<b$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-definitions.average",
+    "type": "definition",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "Define the average value of an integrable function on $[a,b]$, $a<b$.",
+    "back": "$f_{\\mathrm{avg}}=\\frac1{b-a}\\int_a^b f(x)\\,dx$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-definitions.accumulation",
+    "type": "definition",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "Define an accumulation function with base point $a$.",
+    "back": "$A(x)=\\int_a^x f(t)\\,dt$. The upper limit varies, and $t$ is a dummy integration variable.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-definitions.equal-width",
+    "type": "definition",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "Give left, right and midpoint Riemann sums with equal widths.",
+    "back": "Let $\\Delta x=(b-a)/n$ and $x_i=a+i\\Delta x$. Use tags $x_{i-1}$, $x_i$, or $(x_{i-1}+x_i)/2$, respectively, in $\\sum_i f(\\xi_i)\\Delta x$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.integral-definitions.distance",
+    "type": "theorem",
+    "stage": 113,
+    "topic": "Integral definitions and accumulation",
+    "difficulty": "foundation",
+    "front": "Distinguish displacement from distance traveled.",
+    "back": "For continuous velocity $v$ on $[a,b]$, displacement is $\\int_a^b v(t)\\,dt$ and total distance is $\\int_a^b|v(t)|\\,dt$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "integral-definitions"
+    ]
+  }
+]

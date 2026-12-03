@@ -1,0 +1,363 @@
+[
+  {
+    "id": "aim.calculus.extrema-tests.global-max",
+    "type": "definition",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "Define an absolute (global) maximum of $f$ on $D$.",
+    "back": "A point $c\\in D$ is a global maximizer if $f(c)\\ge f(x)$ for every $x\\in D$. The maximum value is $f(c)$; the minimum reverses the inequality.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.local-extremum",
+    "type": "definition",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "Define a local maximum and a local minimum.",
+    "back": "At $c\\in D$, some $\\delta>0$ makes $f(c)\\ge f(x)$ (maximum) or $f(c)\\le f(x)$ (minimum) for all $x\\in D$ with $|x-c|<\\delta$. Endpoints are interpreted relative to $D$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.strict",
+    "type": "definition",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "What makes a local extremum strict?",
+    "back": "The relevant inequality is strict for every nearby domain point $x\\ne c$. A locally constant function has non-strict extrema but no strict ones.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.critical",
+    "type": "definition",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "Define an interior critical number and a stationary point.",
+    "back": "An interior domain point $c$ is critical if $f'(c)=0$ or $f'(c)$ does not exist. It is stationary if $f'(c)=0$. Endpoints must also be checked separately in global optimization.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.increasing",
+    "type": "definition",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "Define increasing and nondecreasing on an interval.",
+    "back": "Strictly increasing means $x<y$ implies $f(x)<f(y)$. Nondecreasing means $x<y$ implies $f(x)\\le f(y)$. This deck distinguishes the two explicitly.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.decreasing",
+    "type": "definition",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "Define decreasing and nonincreasing on an interval.",
+    "back": "Strictly decreasing means $x<y$ implies $f(x)>f(y)$. Nonincreasing means $x<y$ implies $f(x)\\ge f(y)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.monotone",
+    "type": "definition",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "What does it mean for a function to be monotone on an interval?",
+    "back": "It is nondecreasing throughout the interval or nonincreasing throughout the interval. Strictly monotone means strictly increasing throughout or strictly decreasing throughout; the direction cannot switch inside the interval.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.positive-test",
+    "type": "theorem",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "State the positive-derivative test for monotonicity.",
+    "back": "If $f$ is differentiable on an interval and $f'(x)>0$ throughout its interior, then $f$ is strictly increasing (with continuity at included endpoints). If $f'<0$, it is strictly decreasing.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.nonnegative-test",
+    "type": "theorem",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "State the nonnegative-derivative criterion.",
+    "back": "For differentiable $f$ on an open interval, $f'\\ge0$ everywhere iff $f$ is nondecreasing there. Similarly $f'\\le0$ iff $f$ is nonincreasing.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.strict-converse",
+    "type": "example",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "Must a strictly increasing differentiable function have $f'>0$ everywhere?",
+    "back": "No. $f(x)=x^3$ is strictly increasing on $\\mathbb R$, but $f'(0)=0$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.first-max",
+    "type": "theorem",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "State the first derivative test for a strict local maximum at $c$.",
+    "back": "Assume $f$ is continuous at $c$ and differentiable on both sides nearby. If $f'>0$ just to the left and $f'<0$ just to the right, then $c$ is a strict local maximum.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.first-min",
+    "type": "theorem",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "State the first derivative test for a strict local minimum at $c$.",
+    "back": "Assume $f$ is continuous at $c$ and differentiable on both sides nearby. If $f'<0$ just to the left and $f'>0$ just to the right, then $c$ is a strict local minimum.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.first-neither",
+    "type": "theorem",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "What if the derivative has the same strict sign on both sides of $c$?",
+    "back": "If $f$ is continuous at $c$ and differentiable nearby except perhaps there, with $f'>0$ on both sides or $f'<0$ on both sides, then $c$ is neither a local maximum nor a local minimum.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.second-min",
+    "type": "theorem",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "State the second derivative test for a local minimum.",
+    "back": "If $f$ is twice differentiable near $c$, $f'(c)=0$, and $f''(c)>0$, then $c$ is a strict local minimum.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.second-max",
+    "type": "theorem",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "State the second derivative test for a local maximum.",
+    "back": "If $f$ is twice differentiable near $c$, $f'(c)=0$, and $f''(c)<0$, then $c$ is a strict local maximum.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.second-inconclusive",
+    "type": "example",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "Why is the second derivative test inconclusive when $f''(c)=0$?",
+    "back": "At zero, $x^4$ has a minimum, $-x^4$ a maximum, and $x^3$ neither; all have first and second derivatives zero there.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.closed-interval",
+    "type": "theorem",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "State the closed-interval method for absolute extrema.",
+    "back": "For continuous $f$ on $[a,b]$, compare values at both endpoints and all interior critical numbers. The largest is the absolute maximum and the smallest the absolute minimum. If there are infinitely many critical points, analyze their values rather than assuming a finite list.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.unbounded-domain",
+    "type": "theorem",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "How should global optimization on an open or unbounded interval be handled?",
+    "back": "Analyze interior critical points together with limiting behavior at excluded endpoints and infinity. A supremum or infimum approached only at an excluded boundary is not an attained extremum.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  },
+  {
+    "id": "aim.calculus.extrema-tests.stationary-not-extreme",
+    "type": "example",
+    "stage": 107,
+    "topic": "Extrema, monotonicity and derivative tests",
+    "difficulty": "foundation",
+    "front": "Give a stationary point that is not an extremum.",
+    "back": "For $f(x)=x^3$, $f'(0)=0$, but $f$ increases through zero, so zero is neither a local maximum nor a local minimum.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "extrema-tests"
+    ]
+  }
+]

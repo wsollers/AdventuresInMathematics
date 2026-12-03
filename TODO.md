@@ -106,8 +106,18 @@ Listing an item does not authorize work on it in an unrelated task.
   Kuratowski pair needs both terms in one type. A ZFC Kuratowski pair
   waits for SET-002. Tuples wait for the linear algebra notes. Pair
   binders, the other
-  views and operations of stage 1, and every later stage are not written.
-  `Aim/Functions` does not exist.
+  views and operations of stage 1 are not written.
+- **Progress (2 December 2026):** for IND-001 layer 2, a part of stages 2
+  and 3 is written ahead of the rest of stage 1: `Relation.SingleValued`
+  and `Relation.Total`
+  ([Interface/FunctionGraph.lean](Aim/Relations/Interface/FunctionGraph.lean)),
+  and `Aim/Functions` now exists with `graph`
+  ([Interface/Function.lean](Aim/Functions/Interface/Function.lean)), six
+  learner stubs ([Theorems/Graph.lean](Aim/Functions/Theorems/Graph.lean))
+  and its [aggregator](Aim/Functions/FunctionsAggregator.lean). Not
+  written: the converse, `Injective`, `SurjectiveOn`, `TotalOn`, the
+  duality theorems, `IsFunctionGraph`, the other views of a function, and
+  every later stage.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
@@ -187,13 +197,24 @@ Listing an item does not authorize work on it in an unrelated task.
   proved, and `recursion` in
   [Recursion.lean](Aim/PeanoSystem/Theorems/Recursion.lean) is proved from
   them.
-- **Progress (1 December 2026):** layer 1 is written in
+- **Progress (2 December 2026):** layer 1 is written and proved in
   [GeneratedSet.lean](Aim/Induction/GeneratedSet.lean): two definitions
-  (`IsMonotoneOperator`, `generatedSet`) and five learner stubs. Each stub
-  was proved in a scratch file, and so was the whole chain down to
-  `recursion`; no proof was added to the project. Checks are in
-  [tests/Induction.lean](tests/Induction.lean). Layers 2 and 3 are not
-  written.
+  (`IsMonotoneOperator`, `generatedSet`) and five theorems, compiled cleanly
+  with `lake build Aim.Induction.GeneratedSet`. Checks are in
+  [tests/Induction.lean](tests/Induction.lean). `#print axioms` on the five
+  theorems reports `propext` only, so none depends on an open statement.
+  Layer 2 is written and not proved: `Relation.SingleValued` and
+  `Relation.Total` in
+  [FunctionGraph.lean](Aim/Relations/Interface/FunctionGraph.lean), `graph`
+  in [Function.lean](Aim/Functions/Interface/Function.lean), and six learner
+  stubs in [Graph.lean](Aim/Functions/Theorems/Graph.lean) (`mem_graph_iff`,
+  `graph_singleValued`, `graph_total`, `graph_injective`,
+  `Relation.exists_graph_eq`, `Relation.total_and_singleValued_iff`). Each
+  was proved in a scratch file, so each is provable as stated; existence
+  uses unique choice (`Classical.choose`). Examples are in
+  [tests/Functions.lean](tests/Functions.lean). `Total` is totality on the
+  whole type; the design's `TotalOn A` waits for a statement that needs a
+  set. Layer 3 is not written.
 - **Deferred:** recursion on any freely generated set (Enderton, *A
   Mathematical Introduction to Logic*, §1.4, p. 39). Revisit trigger: a
   second consumer, such as the formulas of a language in LOGIC-001.

@@ -1,0 +1,344 @@
+[
+  {
+    "id": "aim.calculus.derivative-applications.related-rates",
+    "type": "definition",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "What is the method of related rates?",
+    "back": "Express a relation between quantities depending on time, differentiate that relation with the chain rule, then substitute the values at the requested instant and solve for the unknown rate.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.rate-example",
+    "type": "example",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "A circle has time-dependent radius $r(t)$. Relate its area rate to its radius rate.",
+    "back": "From $A=\\pi r^2$, $dA/dt=2\\pi r\\,dr/dt$. Substitute the instantaneous radius only after differentiating.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.optimization",
+    "type": "definition",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "What are the main steps in a one-variable optimization problem?",
+    "back": "Identify the objective and feasible domain, use constraints to reduce to one variable, find interior critical points, check boundaries and limiting behavior, and justify which value is globally optimal.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.linear-error",
+    "type": "theorem",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "Give a quadratic bound on linearization error.",
+    "back": "If $f\\in C^2$ on the segment between $a$ and $x$ and $|f''|\\le M$ there, then $|f(x)-f(a)-f'(a)(x-a)|\\le M|x-a|^2/2$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.relative-error",
+    "type": "definition",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "Define absolute, relative and percentage error.",
+    "back": "Absolute error is $|\\text{approximation}-\\text{true value}|$. Relative error divides this by the absolute true value, when nonzero. Percentage error is $100$ times relative error.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.newton",
+    "type": "definition",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "State Newton's iteration for solving $f(x)=0$.",
+    "back": "$x_{n+1}=x_n-f(x_n)/f'(x_n)$ when $f'(x_n)\\ne0$. The next iterate is the x-intercept of the tangent at $x_n$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-9-newtons-method"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.newton-local",
+    "type": "theorem",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "Give a sufficient local convergence condition for Newton's method.",
+    "back": "If $f\\in C^2$ near a root $r$ with $f'(r)\\ne0$, then for an initial guess sufficiently close to $r$, Newton's method is defined and converges to $r$, with $|x_{n+1}-r|\\le C|x_n-r|^2$ locally.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-9-newtons-method"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.newton-failure",
+    "type": "example",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "Can Newton's method cycle without reaching a root?",
+    "back": "Yes. For $f(x)=x^3-2x+2$, starting at $0$ gives $x_1=1$ and $x_2=0$, repeating forever. An arbitrary starting guess has no convergence guarantee.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-9-newtons-method"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.bisection",
+    "type": "theorem",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "State the bisection guarantee.",
+    "back": "If $f$ is continuous on $[a,b]$ and $f(a)f(b)<0$, repeatedly retain a half-interval with a sign change (or stop at an exact zero). After $n$ halvings its width is $(b-a)/2^n$, and its midpoint is within $(b-a)/2^{n+1}$ of a root in that bracket.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.curve-sketch",
+    "type": "definition",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "What information should a derivative-based curve sketch combine?",
+    "back": "Domain and discontinuities; intercepts and symmetry; endpoint and infinite limits/asymptotes; critical points and signs of $f'$; concavity and inflection via $f''$. Respect gaps in the domain when making sign intervals.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.rectangle",
+    "type": "example",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "Among rectangles with fixed perimeter $P>0$, which has maximum area?",
+    "back": "With side $x\\in[0,P/2]$, $A(x)=x(P/2-x)$. Then $A'=P/2-2x=0$ at $x=P/4$, and $A''=-2<0$. Endpoint areas are zero, so the square of side $P/4$ uniquely maximizes area at $P^2/16$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.box",
+    "type": "example",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "Cut squares of side $x$ from the corners of a square sheet of side $s>0$ and fold an open box. Which cut maximizes volume?",
+    "back": "$V(x)=x(s-2x)^2$ for $0\\le x\\le s/2$. Then $V'=(s-2x)(s-6x)$: positive before $s/6$, negative after. The endpoints have zero volume, so $x=s/6$ gives maximum $2s^3/27$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.closed-cylinder",
+    "type": "example",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "A closed cylinder has fixed volume $V>0$. What proportions minimize its surface area?",
+    "back": "With radius $r>0$, $h=V/(\\pi r^2)$ and $S(r)=2\\pi r^2+2V/r$. Then $S'=4\\pi r-2V/r^2=0$ gives $r^3=V/(2\\pi)$, hence $h=2r$. Since $S''=4\\pi+4V/r^3>0$, this is the unique global minimum.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.distance-square",
+    "type": "example",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "Find the point on $y=x$ closest to $(2,0)$ using optimization.",
+    "back": "Minimize squared distance $D(x)=(x-2)^2+x^2$. Since square root is increasing, this also minimizes distance. $D'=4x-4$ gives $x=1$; $D''=4>0$. The closest point is $(1,1)$, at distance $\\sqrt2$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.profit",
+    "type": "example",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "A product has price $p(q)=A-Bq$ and cost $C(q)=F+cq$, where $A>c\\ge0$, $B>0$. Maximize profit over $0\\le q\\le A/B$.",
+    "back": "Profit is $\\Pi(q)=(A-c)q-Bq^2-F$. Since $\\Pi'=A-c-2Bq$, the maximizer is $q=(A-c)/(2B)$; $\\Pi''=-2B<0$. This is a continuous-quantity model; integer quantities require checking neighboring feasible integers.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.marginal",
+    "type": "definition",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "Define marginal cost, marginal revenue and marginal profit in a differentiable model.",
+    "back": "They are $C'(q)$, $R'(q)$ and $\\Pi'(q)=R'(q)-C'(q)$. An interior differentiable profit optimum must satisfy $R'(q)=C'(q)$, but this alone does not prove a maximum.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.sign-chart",
+    "type": "example",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "Determine monotonicity and local extrema of $f(x)=x^3-3x$.",
+    "back": "$f'=3(x-1)(x+1)$ is positive on $(-\\infty,-1)$ and $(1,\\infty)$, negative on $(-1,1)$. Thus $f$ increases, decreases, then increases; it has a local maximum $f(-1)=2$ and local minimum $f(1)=-2$. Neither is global on $\\mathbb R$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-applications.absolute-extrema",
+    "type": "example",
+    "stage": 111,
+    "topic": "Derivative applications and numerical methods",
+    "difficulty": "foundation",
+    "front": "Find the absolute extrema of $f(x)=x^3-3x$ on $[-2,3]$.",
+    "back": "Candidates are endpoints $-2,3$ and critical numbers $-1,1$. Their values are $-2,18,2,-2$. The absolute maximum is $18$ at $3$; the absolute minimum is $-2$ at both $-2$ and $1$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-applications"
+    ]
+  }
+]

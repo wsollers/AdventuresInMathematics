@@ -1,0 +1,230 @@
+[
+  {
+    "id": "aim.calculus.derivative-theorems.continuity",
+    "type": "theorem",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "What continuity follows from differentiability at $a$?",
+    "back": "If $f'(a)$ exists finitely, then $f$ is continuous at $a$. The converse is false, as $f(x)=|x|$ at zero shows.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-theorems.fermat",
+    "type": "theorem",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "State Fermat's stationary-point theorem.",
+    "back": "If $f$ has a local maximum or minimum at an interior point $c$ and is differentiable there, then $f'(c)=0$. Endpoints and nondifferentiable extrema are excluded.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-theorems.rolle",
+    "type": "theorem",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "State Rolle's theorem.",
+    "back": "If $a<b$, $f$ is continuous on $[a,b]$, differentiable on $(a,b)$, and $f(a)=f(b)$, then some $c\\in(a,b)$ satisfies $f'(c)=0$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-theorems.mvt",
+    "type": "theorem",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "State the mean value theorem.",
+    "back": "If $a<b$, $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then some $c\\in(a,b)$ satisfies $f'(c)=[f(b)-f(a)]/(b-a)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-theorems.cauchy-mvt",
+    "type": "theorem",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "State Cauchy's mean value theorem without dividing.",
+    "back": "If $f,g$ are continuous on $[a,b]$ and differentiable on $(a,b)$, some $c\\in(a,b)$ satisfies $[f(b)-f(a)]g'(c)=[g(b)-g(a)]f'(c)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://www.jirka.org/ra/html/sec_mvt.html"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-theorems.zero-derivative",
+    "type": "theorem",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "What does a zero derivative throughout an interval imply?",
+    "back": "If $f'=0$ on an open interval $I$, then $f$ is constant on $I$. A domain consisting of separated intervals may have a different constant on each component.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-theorems.equal-derivatives",
+    "type": "theorem",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "What follows if two functions have the same derivative on an interval?",
+    "back": "If $f'=g'$ throughout an interval, then $f-g$ is constant there; thus two antiderivatives on one interval differ by a constant.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-theorems.derivative-bound",
+    "type": "theorem",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "State the bound on increments obtained from a bound on the derivative.",
+    "back": "If $f$ is continuous on $[a,b]$, differentiable inside, and $m\\le f'(x)\\le M$ there, then $m(b-a)\\le f(b)-f(a)\\le M(b-a)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-theorems.lipschitz",
+    "type": "theorem",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "What follows from $|f'|\\le M$ on an interval?",
+    "back": "If $f$ is differentiable there, $|f(x)-f(y)|\\le M|x-y|$ for all $x,y$ in the interval. In particular $f$ is uniformly continuous.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-theorems.mvt-counterexample",
+    "type": "example",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "Why does Rolle's theorem not apply to $|x|$ on $[-1,1]$?",
+    "back": "The endpoint values agree and the function is continuous, but it is not differentiable at zero. Its derivative is never zero where defined.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-theorems.darboux",
+    "type": "theorem",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "State the intermediate value property of derivatives (Darboux's theorem).",
+    "back": "If $f$ is differentiable on an interval and $a<b$ lie in it, every value strictly between $f'(a)$ and $f'(b)$ equals $f'(c)$ for some $c\\in(a,b)$, even if $f'$ is discontinuous.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://www.jirka.org/ra/html/sec_mvt.html"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  },
+  {
+    "id": "aim.calculus.derivative-theorems.derivative-discontinuous",
+    "type": "example",
+    "stage": 105,
+    "topic": "Mean-value and derivative theorems",
+    "difficulty": "foundation",
+    "front": "Can a differentiable function have a discontinuous derivative?",
+    "back": "Yes. Set $f(0)=0$ and $f(x)=x^2\\sin(1/x)$ otherwise. Then $f'(0)=0$, but for $x\\ne0$, $f'(x)=2x\\sin(1/x)-\\cos(1/x)$ does not tend to zero.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://www.jirka.org/ra/html/sec_mvt.html"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "derivative-theorems"
+    ]
+  }
+]

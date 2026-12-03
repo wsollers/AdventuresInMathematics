@@ -1,0 +1,230 @@
+[
+  {
+    "id": "aim.calculus.concavity.convex",
+    "type": "definition",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "Define convexity (concavity up) on an interval without derivatives.",
+    "back": "For all $x,y$ in the interval and $0\\le t\\le1$, $f((1-t)x+ty)\\le(1-t)f(x)+tf(y)$. The graph lies at or below each chord.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  },
+  {
+    "id": "aim.calculus.concavity.concave",
+    "type": "definition",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "Define concavity down on an interval without derivatives.",
+    "back": "For all $x,y$ in the interval and $0\\le t\\le1$, $f((1-t)x+ty)\\ge(1-t)f(x)+tf(y)$. The graph lies at or above each chord.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  },
+  {
+    "id": "aim.calculus.concavity.strict",
+    "type": "definition",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "Define strict convexity.",
+    "back": "The convexity inequality is strict whenever $x\\ne y$ and $0<t<1$. Strict concavity reverses that strict inequality.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  },
+  {
+    "id": "aim.calculus.concavity.first-derivative",
+    "type": "theorem",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "Characterize convexity using the first derivative.",
+    "back": "For differentiable $f$ on an open interval, $f$ is convex iff $f'$ is nondecreasing. It is concave iff $f'$ is nonincreasing.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  },
+  {
+    "id": "aim.calculus.concavity.second-derivative",
+    "type": "theorem",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "Characterize convexity using the second derivative.",
+    "back": "For twice differentiable $f$ on an open interval, $f$ is convex iff $f''\\ge0$ throughout, and concave iff $f''\\le0$ throughout.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  },
+  {
+    "id": "aim.calculus.concavity.strict-test",
+    "type": "theorem",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "What strict concavity conclusions follow from $f''>0$ or $f''<0$?",
+    "back": "If $f''>0$ throughout an interval, $f$ is strictly convex there; if $f''<0$, it is strictly concave. These are sufficient, not necessary: $x^4$ is strictly convex despite $f''(0)=0$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  },
+  {
+    "id": "aim.calculus.concavity.tangent-bound",
+    "type": "theorem",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "How does a differentiable convex function compare with its tangents?",
+    "back": "On a convexity interval, $f(x)\\ge f(a)+f'(a)(x-a)$ for all $x,a$ in the interval. For a concave function the inequality reverses.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  },
+  {
+    "id": "aim.calculus.concavity.inflection",
+    "type": "definition",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "Define an inflection point using a genuine change of concavity.",
+    "back": "A graph point $(c,f(c))$ where $f$ is continuous and changes from strictly concave up on one side to strictly concave down on the other, or conversely. A linear interval alone does not count as a change.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  },
+  {
+    "id": "aim.calculus.concavity.inflection-test",
+    "type": "theorem",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "Give a sufficient second-derivative sign test for an inflection point.",
+    "back": "If $f$ is continuous at $c$, twice differentiable on either side nearby, and $f''$ has opposite strict signs on the two sides, then $(c,f(c))$ is an inflection point.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  },
+  {
+    "id": "aim.calculus.concavity.necessary",
+    "type": "theorem",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "What must hold at an inflection point if $f''(c)$ exists?",
+    "back": "Under the differentiability and one-sided concavity assumptions, $f''(c)=0$. Thus candidates occur where $f''=0$ or is undefined, but a change of concavity must still be verified.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  },
+  {
+    "id": "aim.calculus.concavity.zero-not-enough",
+    "type": "example",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "Why does $f''(c)=0$ not prove an inflection point?",
+    "back": "For $f(x)=x^4$, $f''(0)=0$ but $f''(x)=12x^2>0$ on both sides. The concavity does not change.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  },
+  {
+    "id": "aim.calculus.concavity.undefined",
+    "type": "example",
+    "stage": 108,
+    "topic": "Concavity, convexity and inflection",
+    "difficulty": "foundation",
+    "front": "Can an inflection point occur where the derivative does not exist finitely?",
+    "back": "Yes: $x^{1/3}$ is continuous at zero, strictly concave up to the left and strictly concave down to the right, but has a vertical tangent there. This deck does not require a finite tangent in its definition of inflection.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "concavity"
+    ]
+  }
+]

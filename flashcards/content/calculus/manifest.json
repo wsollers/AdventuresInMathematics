@@ -377,6 +377,350 @@
         "aim.calculus.complex-exponentials.cos",
         "aim.calculus.complex-exponentials.sin"
       ]
+    },
+    {
+      "stage": 100,
+      "title": "Limit definitions and theorems",
+      "file": "limit-theory.json",
+      "card_ids": [
+        "aim.calculus.limit-theory.finite-limit",
+        "aim.calculus.limit-theory.accumulation",
+        "aim.calculus.limit-theory.punctured",
+        "aim.calculus.limit-theory.right-limit",
+        "aim.calculus.limit-theory.left-limit",
+        "aim.calculus.limit-theory.two-sided",
+        "aim.calculus.limit-theory.unique",
+        "aim.calculus.limit-theory.local-equality",
+        "aim.calculus.limit-theory.bounded",
+        "aim.calculus.limit-theory.positive",
+        "aim.calculus.limit-theory.positive-infinity",
+        "aim.calculus.limit-theory.negative-infinity",
+        "aim.calculus.limit-theory.at-positive-infinity",
+        "aim.calculus.limit-theory.at-negative-infinity",
+        "aim.calculus.limit-theory.infinite-at-infinity",
+        "aim.calculus.limit-theory.vertical-asymptote",
+        "aim.calculus.limit-theory.horizontal-asymptote",
+        "aim.calculus.limit-theory.slant-asymptote",
+        "aim.calculus.limit-theory.oscillation",
+        "aim.calculus.limit-theory.negation",
+        "aim.calculus.limit-theory.sequential",
+        "aim.calculus.limit-theory.epsilon-example"
+      ]
+    },
+    {
+      "stage": 101,
+      "title": "Limit laws and computation",
+      "file": "limit-rules.json",
+      "card_ids": [
+        "aim.calculus.limit-rules.constant",
+        "aim.calculus.limit-rules.linear",
+        "aim.calculus.limit-rules.product",
+        "aim.calculus.limit-rules.quotient",
+        "aim.calculus.limit-rules.power-root",
+        "aim.calculus.limit-rules.absolute",
+        "aim.calculus.limit-rules.order",
+        "aim.calculus.limit-rules.squeeze",
+        "aim.calculus.limit-rules.bounded-times-zero",
+        "aim.calculus.limit-rules.composition",
+        "aim.calculus.limit-rules.polynomial",
+        "aim.calculus.limit-rules.cancel",
+        "aim.calculus.limit-rules.zero-denominator",
+        "aim.calculus.limit-rules.rational-infinity",
+        "aim.calculus.limit-rules.reciprocal-infinity",
+        "aim.calculus.limit-rules.indeterminate"
+      ]
+    },
+    {
+      "stage": 102,
+      "title": "Continuity definitions and theorems",
+      "file": "continuity-theory.json",
+      "card_ids": [
+        "aim.calculus.continuity-theory.at-point",
+        "aim.calculus.continuity-theory.three-checks",
+        "aim.calculus.continuity-theory.right",
+        "aim.calculus.continuity-theory.interval",
+        "aim.calculus.continuity-theory.removable",
+        "aim.calculus.continuity-theory.jump",
+        "aim.calculus.continuity-theory.infinite",
+        "aim.calculus.continuity-theory.oscillatory",
+        "aim.calculus.continuity-theory.algebra",
+        "aim.calculus.continuity-theory.composition",
+        "aim.calculus.continuity-theory.elementary",
+        "aim.calculus.continuity-theory.piecewise",
+        "aim.calculus.continuity-theory.ivt",
+        "aim.calculus.continuity-theory.root",
+        "aim.calculus.continuity-theory.ivt-hypothesis",
+        "aim.calculus.continuity-theory.evt",
+        "aim.calculus.continuity-theory.boundedness",
+        "aim.calculus.continuity-theory.evt-hypotheses",
+        "aim.calculus.continuity-theory.inverse",
+        "aim.calculus.continuity-theory.uniform",
+        "aim.calculus.continuity-theory.heine-cantor",
+        "aim.calculus.continuity-theory.uniform-counterexample"
+      ]
+    },
+    {
+      "stage": 103,
+      "title": "Derivative definitions and local approximation",
+      "file": "derivative-definitions.json",
+      "card_ids": [
+        "aim.calculus.derivative-definitions.average-rate",
+        "aim.calculus.derivative-definitions.increment",
+        "aim.calculus.derivative-definitions.point-limit",
+        "aim.calculus.derivative-definitions.differentiable",
+        "aim.calculus.derivative-definitions.derivative-function",
+        "aim.calculus.derivative-definitions.one-sided",
+        "aim.calculus.derivative-definitions.tangent",
+        "aim.calculus.derivative-definitions.normal",
+        "aim.calculus.derivative-definitions.linearization",
+        "aim.calculus.derivative-definitions.little-o",
+        "aim.calculus.derivative-definitions.differential",
+        "aim.calculus.derivative-definitions.units",
+        "aim.calculus.derivative-definitions.corner",
+        "aim.calculus.derivative-definitions.vertical-tangent",
+        "aim.calculus.derivative-definitions.cusp"
+      ]
+    },
+    {
+      "stage": 104,
+      "title": "Differentiation rules with hypotheses",
+      "file": "differentiation-theory.json",
+      "card_ids": [
+        "aim.calculus.differentiation-theory.constant",
+        "aim.calculus.differentiation-theory.linearity",
+        "aim.calculus.differentiation-theory.product",
+        "aim.calculus.differentiation-theory.quotient",
+        "aim.calculus.differentiation-theory.chain",
+        "aim.calculus.differentiation-theory.inverse",
+        "aim.calculus.differentiation-theory.implicit",
+        "aim.calculus.differentiation-theory.logarithmic",
+        "aim.calculus.differentiation-theory.real-power",
+        "aim.calculus.differentiation-theory.arccot",
+        "aim.calculus.differentiation-theory.arcsec",
+        "aim.calculus.differentiation-theory.arccsc",
+        "aim.calculus.differentiation-theory.arccot-derivative",
+        "aim.calculus.differentiation-theory.arcsec-derivative",
+        "aim.calculus.differentiation-theory.arccsc-derivative"
+      ]
+    },
+    {
+      "stage": 105,
+      "title": "Mean-value and derivative theorems",
+      "file": "derivative-theorems.json",
+      "card_ids": [
+        "aim.calculus.derivative-theorems.continuity",
+        "aim.calculus.derivative-theorems.fermat",
+        "aim.calculus.derivative-theorems.rolle",
+        "aim.calculus.derivative-theorems.mvt",
+        "aim.calculus.derivative-theorems.cauchy-mvt",
+        "aim.calculus.derivative-theorems.zero-derivative",
+        "aim.calculus.derivative-theorems.equal-derivatives",
+        "aim.calculus.derivative-theorems.derivative-bound",
+        "aim.calculus.derivative-theorems.lipschitz",
+        "aim.calculus.derivative-theorems.mvt-counterexample",
+        "aim.calculus.derivative-theorems.darboux",
+        "aim.calculus.derivative-theorems.derivative-discontinuous"
+      ]
+    },
+    {
+      "stage": 106,
+      "title": "Higher derivatives and smoothness",
+      "file": "higher-derivatives.json",
+      "card_ids": [
+        "aim.calculus.higher-derivatives.second",
+        "aim.calculus.higher-derivatives.nth",
+        "aim.calculus.higher-derivatives.cn",
+        "aim.calculus.higher-derivatives.smooth",
+        "aim.calculus.higher-derivatives.position",
+        "aim.calculus.higher-derivatives.speed",
+        "aim.calculus.higher-derivatives.leibniz",
+        "aim.calculus.higher-derivatives.power",
+        "aim.calculus.higher-derivatives.exponential"
+      ]
+    },
+    {
+      "stage": 107,
+      "title": "Extrema, monotonicity and derivative tests",
+      "file": "extrema-tests.json",
+      "card_ids": [
+        "aim.calculus.extrema-tests.global-max",
+        "aim.calculus.extrema-tests.local-extremum",
+        "aim.calculus.extrema-tests.strict",
+        "aim.calculus.extrema-tests.critical",
+        "aim.calculus.extrema-tests.increasing",
+        "aim.calculus.extrema-tests.decreasing",
+        "aim.calculus.extrema-tests.monotone",
+        "aim.calculus.extrema-tests.positive-test",
+        "aim.calculus.extrema-tests.nonnegative-test",
+        "aim.calculus.extrema-tests.strict-converse",
+        "aim.calculus.extrema-tests.first-max",
+        "aim.calculus.extrema-tests.first-min",
+        "aim.calculus.extrema-tests.first-neither",
+        "aim.calculus.extrema-tests.second-min",
+        "aim.calculus.extrema-tests.second-max",
+        "aim.calculus.extrema-tests.second-inconclusive",
+        "aim.calculus.extrema-tests.closed-interval",
+        "aim.calculus.extrema-tests.unbounded-domain",
+        "aim.calculus.extrema-tests.stationary-not-extreme"
+      ]
+    },
+    {
+      "stage": 108,
+      "title": "Concavity, convexity and inflection",
+      "file": "concavity.json",
+      "card_ids": [
+        "aim.calculus.concavity.convex",
+        "aim.calculus.concavity.concave",
+        "aim.calculus.concavity.strict",
+        "aim.calculus.concavity.first-derivative",
+        "aim.calculus.concavity.second-derivative",
+        "aim.calculus.concavity.strict-test",
+        "aim.calculus.concavity.tangent-bound",
+        "aim.calculus.concavity.inflection",
+        "aim.calculus.concavity.inflection-test",
+        "aim.calculus.concavity.necessary",
+        "aim.calculus.concavity.zero-not-enough",
+        "aim.calculus.concavity.undefined"
+      ]
+    },
+    {
+      "stage": 109,
+      "title": "L'Hopital and indeterminate forms",
+      "file": "lhopital.json",
+      "card_ids": [
+        "aim.calculus.lhopital.zero-form",
+        "aim.calculus.lhopital.infinity-form",
+        "aim.calculus.lhopital.infinite-endpoint",
+        "aim.calculus.lhopital.not-quotient-rule",
+        "aim.calculus.lhopital.repeated",
+        "aim.calculus.lhopital.failure",
+        "aim.calculus.lhopital.wrong-form",
+        "aim.calculus.lhopital.product",
+        "aim.calculus.lhopital.difference",
+        "aim.calculus.lhopital.powers",
+        "aim.calculus.lhopital.example-exp",
+        "aim.calculus.lhopital.example-power",
+        "aim.calculus.lhopital.growth"
+      ]
+    },
+    {
+      "stage": 110,
+      "title": "Taylor polynomials, remainders and higher-order tests",
+      "file": "taylor-theory.json",
+      "card_ids": [
+        "aim.calculus.taylor-theory.polynomial",
+        "aim.calculus.taylor-theory.maclaurin",
+        "aim.calculus.taylor-theory.matching",
+        "aim.calculus.taylor-theory.remainder",
+        "aim.calculus.taylor-theory.lagrange",
+        "aim.calculus.taylor-theory.error-bound",
+        "aim.calculus.taylor-theory.integral-remainder",
+        "aim.calculus.taylor-theory.peano",
+        "aim.calculus.taylor-theory.series",
+        "aim.calculus.taylor-theory.remainder-criterion",
+        "aim.calculus.taylor-theory.analytic",
+        "aim.calculus.taylor-theory.power-series",
+        "aim.calculus.taylor-theory.radius",
+        "aim.calculus.taylor-theory.termwise-derivative",
+        "aim.calculus.taylor-theory.termwise-integral",
+        "aim.calculus.taylor-theory.smooth-not-analytic",
+        "aim.calculus.taylor-theory.higher-min",
+        "aim.calculus.taylor-theory.higher-max",
+        "aim.calculus.taylor-theory.higher-odd",
+        "aim.calculus.taylor-theory.all-zero",
+        "aim.calculus.taylor-theory.error-example"
+      ]
+    },
+    {
+      "stage": 111,
+      "title": "Derivative applications and numerical methods",
+      "file": "derivative-applications.json",
+      "card_ids": [
+        "aim.calculus.derivative-applications.related-rates",
+        "aim.calculus.derivative-applications.rate-example",
+        "aim.calculus.derivative-applications.optimization",
+        "aim.calculus.derivative-applications.linear-error",
+        "aim.calculus.derivative-applications.relative-error",
+        "aim.calculus.derivative-applications.newton",
+        "aim.calculus.derivative-applications.newton-local",
+        "aim.calculus.derivative-applications.newton-failure",
+        "aim.calculus.derivative-applications.bisection",
+        "aim.calculus.derivative-applications.curve-sketch",
+        "aim.calculus.derivative-applications.rectangle",
+        "aim.calculus.derivative-applications.box",
+        "aim.calculus.derivative-applications.closed-cylinder",
+        "aim.calculus.derivative-applications.distance-square",
+        "aim.calculus.derivative-applications.profit",
+        "aim.calculus.derivative-applications.marginal",
+        "aim.calculus.derivative-applications.sign-chart",
+        "aim.calculus.derivative-applications.absolute-extrema"
+      ]
+    },
+    {
+      "stage": 112,
+      "title": "Worked applications of differentiation rules",
+      "file": "derivative-rule-applications.json",
+      "card_ids": [
+        "aim.calculus.derivative-rule-applications.linearity",
+        "aim.calculus.derivative-rule-applications.product",
+        "aim.calculus.derivative-rule-applications.quotient",
+        "aim.calculus.derivative-rule-applications.chain-power",
+        "aim.calculus.derivative-rule-applications.chain-trig",
+        "aim.calculus.derivative-rule-applications.nested-chain",
+        "aim.calculus.derivative-rule-applications.product-chain",
+        "aim.calculus.derivative-rule-applications.reciprocal",
+        "aim.calculus.derivative-rule-applications.log-chain",
+        "aim.calculus.derivative-rule-applications.inverse",
+        "aim.calculus.derivative-rule-applications.inverse-trig",
+        "aim.calculus.derivative-rule-applications.implicit-circle",
+        "aim.calculus.derivative-rule-applications.implicit-second",
+        "aim.calculus.derivative-rule-applications.variable-power",
+        "aim.calculus.derivative-rule-applications.log-product",
+        "aim.calculus.derivative-rule-applications.second-chain",
+        "aim.calculus.derivative-rule-applications.leibniz"
+      ]
+    },
+    {
+      "stage": 113,
+      "title": "Integral definitions and accumulation",
+      "file": "integral-definitions.json",
+      "card_ids": [
+        "aim.calculus.integral-definitions.antiderivative",
+        "aim.calculus.integral-definitions.partition",
+        "aim.calculus.integral-definitions.tag",
+        "aim.calculus.integral-definitions.riemann",
+        "aim.calculus.integral-definitions.upper-lower",
+        "aim.calculus.integral-definitions.darboux",
+        "aim.calculus.integral-definitions.orientation",
+        "aim.calculus.integral-definitions.signed-area",
+        "aim.calculus.integral-definitions.average",
+        "aim.calculus.integral-definitions.accumulation",
+        "aim.calculus.integral-definitions.equal-width",
+        "aim.calculus.integral-definitions.distance"
+      ]
+    },
+    {
+      "stage": 114,
+      "title": "Integrability and the fundamental theorem",
+      "file": "integral-theorems.json",
+      "card_ids": [
+        "aim.calculus.integral-theorems.continuous",
+        "aim.calculus.integral-theorems.monotone",
+        "aim.calculus.integral-theorems.piecewise",
+        "aim.calculus.integral-theorems.linearity",
+        "aim.calculus.integral-theorems.additivity",
+        "aim.calculus.integral-theorems.comparison",
+        "aim.calculus.integral-theorems.bounds",
+        "aim.calculus.integral-theorems.absolute-bound",
+        "aim.calculus.integral-theorems.ftc-one",
+        "aim.calculus.integral-theorems.ftc-local",
+        "aim.calculus.integral-theorems.ftc-two",
+        "aim.calculus.integral-theorems.net-change",
+        "aim.calculus.integral-theorems.mean-value",
+        "aim.calculus.integral-theorems.variable-bounds",
+        "aim.calculus.integral-theorems.substitution",
+        "aim.calculus.integral-theorems.parts"
+      ]
     }
   ],
   "cards": [
@@ -2088,6 +2432,1440 @@
       "id": "aim.calculus.complex-exponentials.sin",
       "stage": 21,
       "topic": "Euler’s formula and complex exponentials",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-theory.finite-limit",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.accumulation",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.punctured",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.right-limit",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.left-limit",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.two-sided",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-theory.unique",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-theory.local-equality",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-theory.bounded",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-theory.positive",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-theory.positive-infinity",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.negative-infinity",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.at-positive-infinity",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.at-negative-infinity",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.infinite-at-infinity",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.vertical-asymptote",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.horizontal-asymptote",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.slant-asymptote",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.limit-theory.oscillation",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.limit-theory.negation",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-theory.sequential",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-theory.epsilon-example",
+      "stage": 100,
+      "topic": "Limit definitions and theorems",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.limit-rules.constant",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.linear",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.product",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.quotient",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.power-root",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.absolute",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.order",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.squeeze",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.bounded-times-zero",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.composition",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.polynomial",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.cancel",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.limit-rules.zero-denominator",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.limit-rules.rational-infinity",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.reciprocal-infinity",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.limit-rules.indeterminate",
+      "stage": 101,
+      "topic": "Limit laws and computation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.at-point",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.three-checks",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.right",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.interval",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.removable",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.jump",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.infinite",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.oscillatory",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.algebra",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.composition",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.elementary",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.piecewise",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.ivt",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.root",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.ivt-hypothesis",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.evt",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.boundedness",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.evt-hypotheses",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.inverse",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.uniform",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.heine-cantor",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.continuity-theory.uniform-counterexample",
+      "stage": 102,
+      "topic": "Continuity definitions and theorems",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.average-rate",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.increment",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.point-limit",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.differentiable",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.derivative-function",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.one-sided",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.tangent",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.normal",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.linearization",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.little-o",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.differential",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.units",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.corner",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.vertical-tangent",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-definitions.cusp",
+      "stage": 103,
+      "topic": "Derivative definitions and local approximation",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.constant",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.linearity",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.product",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.quotient",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.chain",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.inverse",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.implicit",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.logarithmic",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.real-power",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.arccot",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.arcsec",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.arccsc",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.arccot-derivative",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.arcsec-derivative",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.differentiation-theory.arccsc-derivative",
+      "stage": 104,
+      "topic": "Differentiation rules with hypotheses",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.continuity",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.fermat",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.rolle",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.mvt",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.cauchy-mvt",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.zero-derivative",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.equal-derivatives",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.derivative-bound",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.lipschitz",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.mvt-counterexample",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.darboux",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-theorems.derivative-discontinuous",
+      "stage": 105,
+      "topic": "Mean-value and derivative theorems",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.higher-derivatives.second",
+      "stage": 106,
+      "topic": "Higher derivatives and smoothness",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.higher-derivatives.nth",
+      "stage": 106,
+      "topic": "Higher derivatives and smoothness",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.higher-derivatives.cn",
+      "stage": 106,
+      "topic": "Higher derivatives and smoothness",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.higher-derivatives.smooth",
+      "stage": 106,
+      "topic": "Higher derivatives and smoothness",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.higher-derivatives.position",
+      "stage": 106,
+      "topic": "Higher derivatives and smoothness",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.higher-derivatives.speed",
+      "stage": 106,
+      "topic": "Higher derivatives and smoothness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.higher-derivatives.leibniz",
+      "stage": 106,
+      "topic": "Higher derivatives and smoothness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.higher-derivatives.power",
+      "stage": 106,
+      "topic": "Higher derivatives and smoothness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.higher-derivatives.exponential",
+      "stage": 106,
+      "topic": "Higher derivatives and smoothness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.global-max",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.local-extremum",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.strict",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.critical",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.increasing",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.decreasing",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.monotone",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.positive-test",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.nonnegative-test",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.strict-converse",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.first-max",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.first-min",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.first-neither",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.second-min",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.second-max",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.second-inconclusive",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.closed-interval",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.unbounded-domain",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.extrema-tests.stationary-not-extreme",
+      "stage": 107,
+      "topic": "Extrema, monotonicity and derivative tests",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.concavity.convex",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.concavity.concave",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.concavity.strict",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.concavity.first-derivative",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.concavity.second-derivative",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.concavity.strict-test",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.concavity.tangent-bound",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.concavity.inflection",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.concavity.inflection-test",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.concavity.necessary",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.concavity.zero-not-enough",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.concavity.undefined",
+      "stage": 108,
+      "topic": "Concavity, convexity and inflection",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.lhopital.zero-form",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.lhopital.infinity-form",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.lhopital.infinite-endpoint",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.lhopital.not-quotient-rule",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.lhopital.repeated",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.lhopital.failure",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.lhopital.wrong-form",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.lhopital.product",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.lhopital.difference",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.lhopital.powers",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.lhopital.example-exp",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.lhopital.example-power",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.lhopital.growth",
+      "stage": 109,
+      "topic": "L'Hopital and indeterminate forms",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.polynomial",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.maclaurin",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.matching",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.remainder",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.lagrange",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.error-bound",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.integral-remainder",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.peano",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.series",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.remainder-criterion",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.analytic",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.power-series",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.radius",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.termwise-derivative",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.termwise-integral",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.smooth-not-analytic",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.higher-min",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.higher-max",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.higher-odd",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.all-zero",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.taylor-theory.error-example",
+      "stage": 110,
+      "topic": "Taylor polynomials, remainders and higher-order tests",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.related-rates",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.rate-example",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.optimization",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.linear-error",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.relative-error",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.newton",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.newton-local",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.newton-failure",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.bisection",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.curve-sketch",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.rectangle",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.box",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.closed-cylinder",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.distance-square",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.profit",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.marginal",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.sign-chart",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-applications.absolute-extrema",
+      "stage": 111,
+      "topic": "Derivative applications and numerical methods",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.linearity",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.product",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.quotient",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.chain-power",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.chain-trig",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.nested-chain",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.product-chain",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.reciprocal",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.log-chain",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.inverse",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.inverse-trig",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.implicit-circle",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.implicit-second",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.variable-power",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.log-product",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.second-chain",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.derivative-rule-applications.leibniz",
+      "stage": 112,
+      "topic": "Worked applications of differentiation rules",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.antiderivative",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.partition",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.tag",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.riemann",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.upper-lower",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.darboux",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.orientation",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.signed-area",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.average",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.accumulation",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.equal-width",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "definition"
+    },
+    {
+      "id": "aim.calculus.integral-definitions.distance",
+      "stage": 113,
+      "topic": "Integral definitions and accumulation",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.continuous",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.monotone",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.piecewise",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.linearity",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.additivity",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.comparison",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.bounds",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.absolute-bound",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.ftc-one",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.ftc-local",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.ftc-two",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.net-change",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.mean-value",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.variable-bounds",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.substitution",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.integral-theorems.parts",
+      "stage": 114,
+      "topic": "Integrability and the fundamental theorem",
       "type": "theorem"
     }
   ]

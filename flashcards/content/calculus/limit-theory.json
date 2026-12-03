@@ -1,0 +1,420 @@
+[
+  {
+    "id": "aim.calculus.limit-theory.finite-limit",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Give the precise definition of $\\lim_{x\\to a}f(x)=L$ for $f:D\\to\\mathbb R$.",
+    "back": "Assume $a$ is an accumulation point of $D$. For every $\\varepsilon>0$ there is $\\delta>0$ such that for every $x\\in D$, $0<|x-a|<\\delta$ implies $|f(x)-L|<\\varepsilon$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.accumulation",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "What is an accumulation point $a$ of a domain $D\\subseteq\\mathbb R$?",
+    "back": "Every punctured neighborhood of $a$ contains a point of $D$: for every $\\delta>0$ some $x\\in D$ satisfies $0<|x-a|<\\delta$. The point $a$ need not belong to $D$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.punctured",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Why is $x=a$ excluded in the definition of a limit?",
+    "back": "A limit describes values arbitrarily near $a$, not the value at $a$. Changing or removing $f(a)$ cannot change the limit.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.right-limit",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define $\\lim_{x\\to a^+}f(x)=L$ precisely.",
+    "back": "Assume $D$ accumulates at $a$ from the right. For every $\\varepsilon>0$ there is $\\delta>0$ such that $x\\in D$ and $0<x-a<\\delta$ imply $|f(x)-L|<\\varepsilon$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.left-limit",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define $\\lim_{x\\to a^-}f(x)=L$ precisely.",
+    "back": "Assume $D$ accumulates at $a$ from the left. For every $\\varepsilon>0$ there is $\\delta>0$ such that $x\\in D$ and $0<a-x<\\delta$ imply $|f(x)-L|<\\varepsilon$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.two-sided",
+    "type": "theorem",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "When do one-sided limits determine a two-sided finite limit?",
+    "back": "If the domain accumulates from both sides, $\\lim_{x\\to a}f(x)=L$ exactly when both one-sided limits exist and equal $L$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.unique",
+    "type": "theorem",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "State uniqueness of a finite limit.",
+    "back": "At an accumulation point of the domain, if $f(x)\\to L$ and $f(x)\\to M$ as $x\\to a$, then $L=M$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.local-equality",
+    "type": "theorem",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "When may one replace a function by a simpler expression in a limit?",
+    "back": "If $f(x)=g(x)$ on a punctured neighborhood of $a$ in their common domain, their limits at $a$ agree whenever either exists. Equality at $a$ is unnecessary.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.bounded",
+    "type": "theorem",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "What local boundedness follows from a finite limit?",
+    "back": "If $f(x)\\to L\\in\\mathbb R$ as $x\\to a$, then some $\\delta>0$ and $M>0$ satisfy $|f(x)|\\le M$ whenever $0<|x-a|<\\delta$ in the domain.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.positive",
+    "type": "theorem",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "What sign information follows if $\\lim_{x\\to a}f(x)=L>0$?",
+    "back": "On some punctured neighborhood of $a$, $f(x)>0$; indeed one can ensure $f(x)>L/2$. Reverse signs if $L<0$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.positive-infinity",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define $\\lim_{x\\to a}f(x)=+\\infty$.",
+    "back": "For every $M>0$ there is $\\delta>0$ such that $x$ in the domain and $0<|x-a|<\\delta$ imply $f(x)>M$. This is divergence to infinity, not a finite real limit.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.negative-infinity",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define $\\lim_{x\\to a}f(x)=-\\infty$.",
+    "back": "For every $M>0$ there is $\\delta>0$ such that $x$ in the domain and $0<|x-a|<\\delta$ imply $f(x)<-M$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.at-positive-infinity",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define $\\lim_{x\\to+\\infty}f(x)=L$.",
+    "back": "The domain is unbounded above. For every $\\varepsilon>0$ there is $A\\in\\mathbb R$ such that $x\\in D$ and $x>A$ imply $|f(x)-L|<\\varepsilon$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.at-negative-infinity",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define $\\lim_{x\\to-\\infty}f(x)=L$.",
+    "back": "The domain is unbounded below. For every $\\varepsilon>0$ there is $A\\in\\mathbb R$ such that $x\\in D$ and $x<A$ imply $|f(x)-L|<\\varepsilon$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.infinite-at-infinity",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define $\\lim_{x\\to+\\infty}f(x)=+\\infty$.",
+    "back": "For every $M>0$ there is $A$ such that all domain points $x>A$ satisfy $f(x)>M$. For $-\\infty$ output use $f(x)<-M$; for input $-\\infty$ use $x<A$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.vertical-asymptote",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "When is $x=a$ a vertical asymptote?",
+    "back": "At least one one-sided limit of $f(x)$ as $x\\to a$ is $+\\infty$ or $-\\infty$. The two sides need not agree.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.horizontal-asymptote",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "When is $y=L$ a horizontal asymptote?",
+    "back": "$f(x)\\to L$ as $x\\to+\\infty$ or as $x\\to-\\infty$. The two directions can have different asymptotes, and the graph may cross one.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.slant-asymptote",
+    "type": "definition",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Define an oblique asymptote $y=mx+b$.",
+    "back": "Here $m\\ne0$ and $f(x)-(mx+b)\\to0$ in the chosen infinite direction. If these limits exist finitely, $m=\\lim f(x)/x$ and $b=\\lim(f(x)-mx)$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.oscillation",
+    "type": "example",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Why does $\\lim_{x\\to0}\\sin(1/x)$ not exist?",
+    "back": "Along $x_n=1/(\\pi/2+2\\pi n)$ the values are $1$; along $y_n=1/(3\\pi/2+2\\pi n)$ they are $-1$. Both sequences approach zero.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.negation",
+    "type": "theorem",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "State the negation of $\\lim_{x\\to a}f(x)=L$.",
+    "back": "There is $\\varepsilon_0>0$ such that for every $\\delta>0$ some domain point $x$ satisfies $0<|x-a|<\\delta$ and $|f(x)-L|\\ge\\varepsilon_0$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.sequential",
+    "type": "theorem",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "State the sequential criterion for a finite function limit.",
+    "back": "At a domain accumulation point $a$, $f(x)\\to L$ iff for every sequence $x_n$ in the domain with $x_n\\ne a$ and $x_n\\to a$, one has $f(x_n)\\to L$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  },
+  {
+    "id": "aim.calculus.limit-theory.epsilon-example",
+    "type": "example",
+    "stage": 100,
+    "topic": "Limit definitions and theorems",
+    "difficulty": "foundation",
+    "front": "Give a $\\delta$ choice proving $\\lim_{x\\to a}(3x+2)=3a+2$.",
+    "back": "For $\\varepsilon>0$, choose $\\delta=\\varepsilon/3$. Then $0<|x-a|<\\delta$ gives $|(3x+2)-(3a+2)|=3|x-a|<\\varepsilon$.",
+    "explanation": "Real-valued, single-variable calculus. Read all hypotheses as part of the statement.",
+    "source": {
+      "note": "Original Calculus I recall card. The reading reference provides related textbook discussion; this is not a claim of formal Lean verification.",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "limit-theory"
+    ]
+  }
+]

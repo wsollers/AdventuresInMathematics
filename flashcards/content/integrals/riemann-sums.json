@@ -1,0 +1,182 @@
+[
+  {
+    "id": "aim.integrals.riemann-sums.width",
+    "type": "theorem",
+    "stage": 200,
+    "topic": "Partitions and Riemann sums",
+    "difficulty": "foundation",
+    "front": "Divide $[a,b]$, $a<b$, into $n$ equal parts. What are $\\Delta x$ and $x_i$?",
+    "back": "$\\Delta x=(b-a)/n$ and $x_i=a+i\\Delta x$, for $i=0,\\ldots,n$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "riemann-sums"
+    ]
+  },
+  {
+    "id": "aim.integrals.riemann-sums.tagged",
+    "type": "theorem",
+    "stage": 200,
+    "topic": "Partitions and Riemann sums",
+    "difficulty": "foundation",
+    "front": "Write a Riemann sum for a partition $a=x_0<\\cdots<x_n=b$ with tags $\\xi_i$.",
+    "back": "$\\sum_{i=1}^n f(\\xi_i)\\Delta x_i$, where $\\Delta x_i=x_i-x_{i-1}$ and $\\xi_i\\in[x_{i-1},x_i]$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "riemann-sums"
+    ]
+  },
+  {
+    "id": "aim.integrals.riemann-sums.left",
+    "type": "theorem",
+    "stage": 200,
+    "topic": "Partitions and Riemann sums",
+    "difficulty": "foundation",
+    "front": "Write the equal-width left-endpoint sum for $f$ on $[a,b]$.",
+    "back": "$L_n=\\Delta x\\sum_{i=0}^{n-1}f(a+i\\Delta x)$, where $\\Delta x=(b-a)/n$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "riemann-sums"
+    ]
+  },
+  {
+    "id": "aim.integrals.riemann-sums.right",
+    "type": "theorem",
+    "stage": 200,
+    "topic": "Partitions and Riemann sums",
+    "difficulty": "foundation",
+    "front": "Write the equal-width right-endpoint sum for $f$ on $[a,b]$.",
+    "back": "$R_n=\\Delta x\\sum_{i=1}^{n}f(a+i\\Delta x)$, where $\\Delta x=(b-a)/n$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "riemann-sums"
+    ]
+  },
+  {
+    "id": "aim.integrals.riemann-sums.midpoint",
+    "type": "theorem",
+    "stage": 200,
+    "topic": "Partitions and Riemann sums",
+    "difficulty": "foundation",
+    "front": "Write the equal-width midpoint sum for $f$ on $[a,b]$.",
+    "back": "$M_n=\\Delta x\\sum_{i=1}^n f(a+(i-\\tfrac12)\\Delta x)$, where $\\Delta x=(b-a)/n$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "riemann-sums"
+    ]
+  },
+  {
+    "id": "aim.integrals.riemann-sums.mesh",
+    "type": "theorem",
+    "stage": 200,
+    "topic": "Partitions and Riemann sums",
+    "difficulty": "foundation",
+    "front": "What measures the fineness of a partition, and why is the number of pieces insufficient?",
+    "back": "The mesh $\\|P\\|=\\max_i\\Delta x_i$. The number of pieces can grow while one interval stays large; convergence requires the mesh to tend to zero.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "riemann-sums"
+    ]
+  },
+  {
+    "id": "aim.integrals.riemann-sums.increasing",
+    "type": "theorem",
+    "stage": 200,
+    "topic": "Partitions and Riemann sums",
+    "difficulty": "foundation",
+    "front": "For increasing $f$ on $[a,b]$, how do left and right sums bound the integral?",
+    "back": "$L_n\\le\\int_a^b f(x)\\,dx\\le R_n$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "riemann-sums"
+    ]
+  },
+  {
+    "id": "aim.integrals.riemann-sums.decreasing",
+    "type": "theorem",
+    "stage": 200,
+    "topic": "Partitions and Riemann sums",
+    "difficulty": "foundation",
+    "front": "For decreasing $f$ on $[a,b]$, how do left and right sums bound the integral?",
+    "back": "$R_n\\le\\int_a^b f(x)\\,dx\\le L_n$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "riemann-sums"
+    ]
+  },
+  {
+    "id": "aim.integrals.riemann-sums.gap",
+    "type": "theorem",
+    "stage": 200,
+    "topic": "Partitions and Riemann sums",
+    "difficulty": "foundation",
+    "front": "For equal widths, simplify $R_n-L_n$.",
+    "back": "$R_n-L_n=\\frac{b-a}{n}(f(b)-f(a))$, by cancellation of the interior terms.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "riemann-sums"
+    ]
+  },
+  {
+    "id": "aim.integrals.riemann-sums.signed",
+    "type": "theorem",
+    "stage": 200,
+    "topic": "Partitions and Riemann sums",
+    "difficulty": "foundation",
+    "front": "What does a Riemann-sum rectangle contribute when its sampled height is negative?",
+    "back": "A negative term $f(\\xi_i)\\Delta x_i$; the sum approximates signed accumulation.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "riemann-sums"
+    ]
+  }
+]

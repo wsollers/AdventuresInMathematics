@@ -1,0 +1,128 @@
+[
+  {
+    "id": "aim.integrals.worked-integrals.right",
+    "type": "example",
+    "stage": 204,
+    "topic": "Worked sums and integral algebra",
+    "difficulty": "foundation",
+    "front": "Compute the right sum for $f(x)=x^2$ on $[0,2]$ with $n=4$.",
+    "back": "$\\Delta x=1/2$ and $R_4=\\tfrac12[(1/2)^2+1^2+(3/2)^2+2^2]=15/4$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "worked-integrals"
+    ]
+  },
+  {
+    "id": "aim.integrals.worked-integrals.left",
+    "type": "example",
+    "stage": 204,
+    "topic": "Worked sums and integral algebra",
+    "difficulty": "foundation",
+    "front": "Compute the left sum for $f(x)=x^2$ on $[0,2]$ with $n=4$.",
+    "back": "$L_4=\\tfrac12[0^2+(1/2)^2+1^2+(3/2)^2]=7/4$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "worked-integrals"
+    ]
+  },
+  {
+    "id": "aim.integrals.worked-integrals.midpoint",
+    "type": "example",
+    "stage": 204,
+    "topic": "Worked sums and integral algebra",
+    "difficulty": "foundation",
+    "front": "Compute the midpoint sum for $f(x)=x^2$ on $[0,2]$ with $n=4$.",
+    "back": "$M_4=\\tfrac12[(1/4)^2+(3/4)^2+(5/4)^2+(7/4)^2]=21/8$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "worked-integrals"
+    ]
+  },
+  {
+    "id": "aim.integrals.worked-integrals.linear",
+    "type": "example",
+    "stage": 204,
+    "topic": "Worked sums and integral algebra",
+    "difficulty": "foundation",
+    "front": "If $\\int_0^2 f=3$ and $\\int_0^2 g=-1$, evaluate $\\int_0^2(2f-3g+4)$. Assume integrability.",
+    "back": "$2(3)-3(-1)+4(2-0)=17$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "worked-integrals"
+    ]
+  },
+  {
+    "id": "aim.integrals.worked-integrals.split",
+    "type": "example",
+    "stage": 204,
+    "topic": "Worked sums and integral algebra",
+    "difficulty": "foundation",
+    "front": "If $\\int_1^5 f=9$ and $\\int_1^3 f=4$, evaluate $\\int_5^3 f$. Assume integrability.",
+    "back": "$\\int_3^5 f=9-4=5$, so $\\int_5^3 f=-5$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "worked-integrals"
+    ]
+  },
+  {
+    "id": "aim.integrals.worked-integrals.area",
+    "type": "example",
+    "stage": 204,
+    "topic": "Worked sums and integral algebra",
+    "difficulty": "foundation",
+    "front": "Compute the signed integral and total area for $f(x)=x$ on $[-1,1]$.",
+    "back": "$\\int_{-1}^1 x\\,dx=0$, while $\\int_{-1}^1 |x|\\,dx=1$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "worked-integrals"
+    ]
+  },
+  {
+    "id": "aim.integrals.worked-integrals.average",
+    "type": "example",
+    "stage": 204,
+    "topic": "Worked sums and integral algebra",
+    "difficulty": "foundation",
+    "front": "Find the average value of $x^2$ on $[0,2]$.",
+    "back": "$\\frac12\\int_0^2 x^2\\,dx=\\frac12\\cdot\\frac83=4/3$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "worked-integrals"
+    ]
+  }
+]

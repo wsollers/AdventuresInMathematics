@@ -195,13 +195,21 @@ Statements are learner proof stubs.
    `mem_kuratowskiPair_iff`, `kuratowskiPair_eq_iff` (Feferman, exercise
    1(b), p. 53; Enderton, Theorem 3A, p. 36; Jech, Exercise 1.1).
 2. `Aim/SetTheory/Theorems/Product.lean`: `mem_prod_iff` (Feferman
-   (2:3-8), p. 38) and `prod_subset_prod` (Feferman (2:3-14), p. 40).
+   (2:3-8), p. 38) and `prod_mono` (Feferman (2:3-14), p. 40).
 3. `Aim/Relations/Theorems/Relation.lean`: `mem_domain_iff` and
    `mem_range_iff` (Feferman (2:3-15) and (2:3-16), p. 40; Enderton,
    p. 40; Jech, p. 10), `subset_domain_prod_range` (Feferman (2:3-17)),
    and `subset_prod_iff` (Feferman (2:3-18) and its converse).
 
-Steps 1 and 2 do not depend on one another. Step 3 needs step 2.
+4. `Aim/Functions/Theorems/Graph.lean`, with the definitions in
+   `Aim/Relations/Interface/FunctionGraph.lean` and
+   `Aim/Functions/Interface/Function.lean`: `mem_graph_iff`,
+   `graph_singleValued`, `graph_total`, `graph_injective`,
+   `Relation.exists_graph_eq` and `Relation.total_and_singleValued_iff`
+   (Feferman (2:3-32) and (2:3-33), p. 47; Enderton, p. 42; Jech, p. 11).
+
+Steps 1 and 2 do not depend on one another. Step 3 needs step 2. Step 4
+needs none of the first three.
 
 The design, the planned files and the stage order are in
 [architecture/relations-functions-maps.md](../../architecture/relations-functions-maps.md).

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "aim.integrals.definite-riemann.definition",
+    "type": "theorem",
+    "stage": 201,
+    "topic": "Definite Riemann integrals",
+    "difficulty": "foundation",
+    "front": "State the tagged-sum definition of $\\int_a^b f(x)\\,dx=I$ for bounded $f$ and $a<b$.",
+    "back": "For every $\\varepsilon>0$ there is $\\delta>0$ such that every partition with $\\|P\\|<\\delta$ and every choice of tags satisfies $\\left|\\sum_i f(\\xi_i)\\Delta x_i-I\\right|<\\varepsilon$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "definite-riemann"
+    ]
+  },
+  {
+    "id": "aim.integrals.definite-riemann.all-tags",
+    "type": "theorem",
+    "stage": 201,
+    "topic": "Definite Riemann integrals",
+    "difficulty": "foundation",
+    "front": "Why must the Riemann integral definition cover every sufficiently fine partition and every tag choice?",
+    "back": "One chosen sequence of sums may converge even for a nonintegrable function. The integral must be independent of the sampling choices.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "definite-riemann"
+    ]
+  },
+  {
+    "id": "aim.integrals.definite-riemann.continuous",
+    "type": "theorem",
+    "stage": 201,
+    "topic": "Definite Riemann integrals",
+    "difficulty": "foundation",
+    "front": "What guarantees Riemann integrability for a continuous function on $[a,b]$?",
+    "back": "Every real continuous function on a finite closed interval is bounded and Riemann integrable.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "definite-riemann"
+    ]
+  },
+  {
+    "id": "aim.integrals.definite-riemann.monotone",
+    "type": "theorem",
+    "stage": 201,
+    "topic": "Definite Riemann integrals",
+    "difficulty": "foundation",
+    "front": "Is a real monotone function on $[a,b]$ Riemann integrable?",
+    "back": "Yes. Monotonicity on the closed interval ensures boundedness and Riemann integrability, even with jump discontinuities.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "definite-riemann"
+    ]
+  },
+  {
+    "id": "aim.integrals.definite-riemann.finite-jumps",
+    "type": "theorem",
+    "stage": 201,
+    "topic": "Definite Riemann integrals",
+    "difficulty": "foundation",
+    "front": "Is a bounded function on $[a,b]$ with only finitely many discontinuities Riemann integrable?",
+    "back": "Yes; finitely many discontinuities do not prevent Riemann integrability.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "definite-riemann"
+    ]
+  },
+  {
+    "id": "aim.integrals.definite-riemann.darboux",
+    "type": "theorem",
+    "stage": 201,
+    "topic": "Definite Riemann integrals",
+    "difficulty": "foundation",
+    "front": "State the Darboux criterion for bounded $f$ on $[a,b]$.",
+    "back": "$f$ is Riemann integrable exactly when for every $\\varepsilon>0$ some partition $P$ satisfies $U(f,P)-L(f,P)<\\varepsilon$, using subinterval suprema and infima.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "definite-riemann"
+    ]
+  },
+  {
+    "id": "aim.integrals.definite-riemann.nonintegrable",
+    "type": "theorem",
+    "stage": 201,
+    "topic": "Definite Riemann integrals",
+    "difficulty": "foundation",
+    "front": "Why is the function equal to $1$ on rationals and $0$ on irrationals not Riemann integrable on $[0,1]$?",
+    "back": "Every nondegenerate subinterval contains both kinds of points. Every lower sum is $0$ and every upper sum is $1$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "definite-riemann"
+    ]
+  },
+  {
+    "id": "aim.integrals.definite-riemann.net-area",
+    "type": "theorem",
+    "stage": 201,
+    "topic": "Definite Riemann integrals",
+    "difficulty": "foundation",
+    "front": "How do signed integral and total geometric area differ for continuous $f$ on $[a,b]$?",
+    "back": "Signed integral is $\\int_a^b f(x)\\,dx$; total area between graph and axis is $\\int_a^b |f(x)|\\,dx$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "definite-riemann"
+    ]
+  },
+  {
+    "id": "aim.integrals.definite-riemann.ftc",
+    "type": "theorem",
+    "stage": 201,
+    "topic": "Definite Riemann integrals",
+    "difficulty": "foundation",
+    "front": "How does an antiderivative evaluate a definite integral of continuous $f$?",
+    "back": "If $F'=f$ on $[a,b]$, then $\\int_a^b f(x)\\,dx=F(b)-F(a)$. No arbitrary integration constant remains.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "definite-riemann"
+    ]
+  }
+]

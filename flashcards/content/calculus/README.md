@@ -1,9 +1,14 @@
 # Calculus reference flashcards
 
-285 atomic cards in 13 independent topics: angles; trigonometric definitions,
+524 cards in 28 independent topics: the original 285 reference cards cover angles; trigonometric definitions,
 identities and calculus; hyperbolic definitions and calculus; coordinate systems;
 exponential/logarithmic definitions and calculus; general calculus rules; algebra;
 limits and series; complex exponentials.
+
+The 239 added theory cards cover Calculus I definitions and theorems through
+definite integration/FTC, plus Taylor theory and higher-derivative tests.
+See [the coverage index](COVERAGE.md) for the complete scope, set counts,
+references and conventions. The new source is `theory.py`, called by `generate.py`.
 
 Every angle conversion has a separate reverse card. Coordinate conversions are
 split by direction and by output coordinate. Spherical coordinates use theta for
@@ -12,7 +17,7 @@ trigonometric limits use radians. Antiderivatives include the integration consta
 
 The app loads these topics alongside Foundations, with all calculus topics
 available immediately. Existing Foundations card IDs, progress storage and
-manual unlocks are unchanged. These cards do not claim formal Lean verification.
+backup compatibility are preserved. All cards are unlocked. These cards do not claim formal Lean verification.
 
 Edit `generate.py`, then run `python flashcards/content/calculus/generate.py`
 from the repository root. Generated JSON is checked in for review and deployment.

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "aim.integrals.sum-limits.unit",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "Convert $\\lim_{n\\to\\infty}\\frac1n\\sum_{i=1}^n f(i/n)$ to an integral, assuming $f$ is Riemann integrable on $[0,1]$.",
+    "back": "$\\int_0^1 f(x)\\,dx$; the width is $1/n$ and the right endpoints are $i/n$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  },
+  {
+    "id": "aim.integrals.sum-limits.general",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "Write $\\int_a^b f(x)\\,dx$ as a right-endpoint sum limit for integrable $f$ and $a<b$.",
+    "back": "$\\lim_{n\\to\\infty}\\frac{b-a}{n}\\sum_{i=1}^n f\\left(a+\\frac{(b-a)i}{n}\\right)$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  },
+  {
+    "id": "aim.integrals.sum-limits.missing-width",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "For integrable $f$ on $[a,b]$, $a<b$, what is $\\lim_{n\\to\\infty}\\frac1n\\sum_{i=1}^n f(a+(b-a)i/n)$?",
+    "back": "$\\frac1{b-a}\\int_a^b f(x)\\,dx$. The coefficient $1/n$ is the interval width divided by $b-a$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  },
+  {
+    "id": "aim.integrals.sum-limits.rewrite",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "What is the key first step in converting a sum limit to a definite integral?",
+    "back": "Rewrite each term as $f(x_i)\\Delta x$, identify the interval and sample points, and check integrability. Factor powers of $n$ before taking the limit.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  },
+  {
+    "id": "aim.integrals.sum-limits.squares",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\lim_{n\\to\\infty}\\frac1{n^3}\\sum_{i=1}^n i^2$ using an integral.",
+    "back": "$\\frac1n\\sum_{i=1}^n(i/n)^2\\to\\int_0^1 x^2\\,dx=1/3$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  },
+  {
+    "id": "aim.integrals.sum-limits.reciprocal",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\lim_{n\\to\\infty}\\sum_{i=1}^n\\frac1{n+i}$.",
+    "back": "Rewrite as $\\frac1n\\sum_{i=1}^n\\frac1{1+i/n}\\to\\int_0^1\\frac{dx}{1+x}=\\ln 2$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  },
+  {
+    "id": "aim.integrals.sum-limits.rational",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\lim_{n\\to\\infty}\\sum_{i=1}^n\\frac{n}{n^2+i^2}$.",
+    "back": "$\\frac1n\\sum_{i=1}^n\\frac1{1+(i/n)^2}\\to\\int_0^1\\frac{dx}{1+x^2}=\\pi/4$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  },
+  {
+    "id": "aim.integrals.sum-limits.root",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\lim_{n\\to\\infty}\\frac1{n^{3/2}}\\sum_{i=1}^n\\sqrt i$.",
+    "back": "$\\frac1n\\sum_{i=1}^n\\sqrt{i/n}\\to\\int_0^1\\sqrt{x}\\,dx=2/3$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  },
+  {
+    "id": "aim.integrals.sum-limits.shifted",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\lim_{n\\to\\infty}\\frac2n\\sum_{i=1}^n(1+2i/n)^2$.",
+    "back": "It is $\\int_1^3 x^2\\,dx=(27-1)/3=26/3$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  },
+  {
+    "id": "aim.integrals.sum-limits.average-shifted",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\lim_{n\\to\\infty}\\frac1n\\sum_{i=1}^n(1+2i/n)^2$.",
+    "back": "It is $\\tfrac12\\int_1^3 x^2\\,dx=13/3$. The interval width is $2/n$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  },
+  {
+    "id": "aim.integrals.sum-limits.sine",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\lim_{n\\to\\infty}\\frac\\pi n\\sum_{i=1}^n\\sin(\\pi i/n)$.",
+    "back": "$\\int_0^\\pi\\sin x\\,dx=2$ (angles in radians).",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  },
+  {
+    "id": "aim.integrals.sum-limits.midpoint",
+    "type": "theorem",
+    "stage": 203,
+    "topic": "Limits of sums as integrals",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\lim_{n\\to\\infty}\\frac1n\\sum_{i=1}^n((i-\\tfrac12)/n)^2$.",
+    "back": "These are midpoint sums for $\\int_0^1 x^2\\,dx=1/3$.",
+    "explanation": "Real-valued Riemann integration on finite closed intervals. Include all stated hypotheses.",
+    "source": {
+      "note": "Original reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "integrals",
+      "sum-limits"
+    ]
+  }
+]

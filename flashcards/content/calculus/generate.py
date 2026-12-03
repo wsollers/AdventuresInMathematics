@@ -299,6 +299,9 @@ cos | Express $\cos x$ using complex exponentials. | $\cos x=(e^{ix}+e^{-ix})/2$
 sin | Express $\sin x$ using complex exponentials. | $\sin x=(e^{ix}-e^{-ix})/(2i)$.
 ''')
 
+from theory import add_theory
+add_theory(topic, card, topics)
+
 def write(name, value):
     (ROOT/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
