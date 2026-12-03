@@ -103,7 +103,10 @@ Listing an item does not authorize work on it in an unrelated task.
   start of stage 1). Their six statements are learner stubs in
   [Theorems/Product.lean](Aim/SetTheory/Theorems/Product.lean) and
   [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean); each was
-  proved in a scratch file, so each is provable as stated. Examples are in
+  proved in a scratch file, so each is provable as stated. By 3 December
+  2026 the learner had proved all six (no `sorry` in either file; `lake
+  build` passes), and the monotonicity statement was renamed from
+  `prod_subset_prod` to `prod_mono`. Examples are in
   [tests/Relations.lean](tests/Relations.lean). Also written: the pair
   `{a, b}` in [Interface/Pair.lean](Aim/SetTheory/Interface/Pair.lean),
   with three learner stubs in

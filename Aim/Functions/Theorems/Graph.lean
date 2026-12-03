@@ -41,19 +41,6 @@ universe u v
 For a pair `p` that is not written out, use `x := p.1` and `y := p.2`. -/
 theorem mem_graph_iff {X : Type u} {Y : Type v} {f : X → Y} {x : X} {y : Y} :
     (x, y) ∈ graph f ↔ y = f x := by
-  constructor
-  . --
-    intro hGraph
-    unfold graph at hGraph
-    --have gg := mem_pair_iff hGraph
-    have gg := f x
-    have hequal : gg = y := by
-      sorry
-    have hPair := Set.pair
-
-    sorry
-  . --
-    intro hEqu
 
     sorry
 
