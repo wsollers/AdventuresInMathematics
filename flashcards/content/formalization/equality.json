@@ -2,7 +2,7 @@
   {
     "id": "aim.formalization.equality.rfl",
     "type": "example",
-    "stage": -5,
+    "stage": -6,
     "topic": "Equality and rewriting",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (a : X) : a = a := by\n  -- your proof",
@@ -26,7 +26,7 @@
   {
     "id": "aim.formalization.equality.rw",
     "type": "example",
-    "stage": -5,
+    "stage": -6,
     "topic": "Equality and rewriting",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a b : X) (h : a = b) (hb : P b) : P a := by\n  -- your proof",
@@ -50,7 +50,7 @@
   {
     "id": "aim.formalization.equality.rw-reverse",
     "type": "example",
-    "stage": -5,
+    "stage": -6,
     "topic": "Equality and rewriting",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a b : X) (h : a = b) (ha : P a) : P b := by\n  -- your proof",
@@ -74,7 +74,7 @@
   {
     "id": "aim.formalization.equality.rw-at",
     "type": "example",
-    "stage": -5,
+    "stage": -6,
     "topic": "Equality and rewriting",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a b : X) (h : a = b) (ha : P a) : P b := by\n  -- your proof",
@@ -98,7 +98,7 @@
   {
     "id": "aim.formalization.equality.calc",
     "type": "example",
-    "stage": -5,
+    "stage": -6,
     "topic": "Equality and rewriting",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (a b c : X) (hab : a = b) (hbc : b = c) : a = c := by\n  -- your proof",
@@ -122,7 +122,7 @@
   {
     "id": "aim.formalization.equality.subst",
     "type": "example",
-    "stage": -5,
+    "stage": -6,
     "topic": "Equality and rewriting",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a b : X) (h : a = b) (ha : P a) : P b := by\n  -- your proof",
@@ -146,7 +146,7 @@
   {
     "id": "aim.formalization.equality.iff-rw",
     "type": "example",
-    "stage": -5,
+    "stage": -6,
     "topic": "Equality and rewriting",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ↔ Q) (hq : Q) : P := by\n  -- your proof",
@@ -170,7 +170,7 @@
   {
     "id": "aim.formalization.equality.equality-iff",
     "type": "definition",
-    "stage": -5,
+    "stage": -6,
     "topic": "Equality and rewriting",
     "difficulty": "foundation",
     "front": "When should a statement use a = b, and when P ↔ Q?",

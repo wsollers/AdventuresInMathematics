@@ -1,0 +1,457 @@
+[
+  {
+    "id": "aim.formalization.pairs.type",
+    "type": "definition",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "What is the type of the ordered pair (a, b) when a : X and b : Y?",
+    "back": "X × Y, the structure Prod X Y. The pair (a, b) is Prod.mk a b.",
+    "explanation": "Prod has two fields, fst and snd, and one constructor, Prod.mk. This is Lean’s built-in ordered pair. The project uses it for relations: a relation is a set of such pairs.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.pairs.projections",
+    "type": "definition",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "For p : X × Y, how do you write its first and second entries?",
+    "back": "p.1 and p.2. Their full names are p.fst and p.snd.",
+    "explanation": "The InfoView shows the full names, as in h : (x, y).snd = f (x, y).fst.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.pairs.fst",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y : Type) (a : X) (b : Y) : (a, b).1 = a := by\n  -- your proof",
+    "back": "rfl",
+    "explanation": "The entries of a written-out pair are read by computation, so no lemma is needed.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (a : X) (b : Y)",
+      "goal": "(a, b).1 = a",
+      "proof": "rfl"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.exact-through",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y : Type) (a : X) (b c : Y) (h : (a, b).2 = c) : b = c := by\n  -- your proof",
+    "back": "exact h",
+    "explanation": "exact compares up to computation. Lean reduces (a, b).2 to b, so h already is the goal.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (a : X) (b c : Y) (h : (a, b).2 = c)",
+      "goal": "b = c",
+      "proof": "exact h"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.change-at",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof, first making h display as b = c.\n\nexample (X Y : Type) (a : X) (b c : Y) (h : (a, b).2 = c) : b = c := by\n  -- your proof",
+    "back": "change b = c at h\nexact h",
+    "explanation": "change restates a hypothesis as something equal to it by computation. After it, h shows as b = c.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (a : X) (b c : Y) (h : (a, b).2 = c)",
+      "goal": "b = c",
+      "proof": "change b = c at h\nexact h"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.eta",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y : Type) (p : X × Y) : (p.1, p.2) = p := by\n  -- your proof",
+    "back": "rfl",
+    "explanation": "A pair is the pair of its own entries, by computation. The named lemma is Prod.eta.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (p : X × Y)",
+      "goal": "(p.1, p.2) = p",
+      "proof": "rfl"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.injEq",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y : Type) (a c : X) (b d : Y) (h : (a, b) = (c, d)) : a = c ∧ b = d := by\n  -- your proof",
+    "back": "rw [Prod.mk.injEq] at h\nexact h",
+    "explanation": "Before the rewrite, h : (a, b) = (c, d). After it, h : a = c ∧ b = d. The rewrite replaces the whole proposition that h proves.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (a c : X) (b d : Y) (h : (a, b) = (c, d))",
+      "goal": "a = c ∧ b = d",
+      "proof": "rw [Prod.mk.injEq] at h\nexact h"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.injEq-name",
+    "type": "definition",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "What does the name Prod.mk.injEq say, and what does the lemma state?",
+    "back": "Prod.mk is the constructor of the pair; inj says it is injective; Eq says the fact is an equation between two propositions:\n((a, b) = (c, d)) = (a = c ∧ b = d).",
+    "explanation": "Because it is an equation, rw can use it: wherever the proposition (a, b) = (c, d) appears, rw replaces it by a = c ∧ b = d. Lean generates such a lemma for every constructor.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.pairs.inj-obtain",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y : Type) (a c : X) (b d : Y) (h : (a, b) = (c, d)) : b = d := by\n  -- your proof",
+    "back": "rw [Prod.mk.injEq] at h\nobtain ⟨hac, hbd⟩ := h\nexact hbd",
+    "explanation": "After the rewrite h is a conjunction. obtain splits it into hac : a = c and hbd : b = d.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (a c : X) (b d : Y) (h : (a, b) = (c, d))",
+      "goal": "b = d",
+      "proof": "rw [Prod.mk.injEq] at h\nobtain ⟨hac, hbd⟩ := h\nexact hbd"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.ext",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y : Type) (p q : X × Y) (h₁ : p.1 = q.1) (h₂ : p.2 = q.2) : p = q := by\n  -- your proof",
+    "back": "apply Prod.ext\n· exact h₁\n· exact h₂",
+    "explanation": "Prod.ext proves two pairs equal from equality of their first entries and of their second entries. It leaves those two goals.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (p q : X × Y) (h₁ : p.1 = q.1) (h₂ : p.2 = q.2)",
+      "goal": "p = q",
+      "proof": "apply Prod.ext\n· exact h₁\n· exact h₂"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.obtain-pair",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y : Type) (P : X × Y → Prop) (h : ∀ a b, P (a, b)) (p : X × Y) : P p := by\n  -- your proof",
+    "back": "obtain ⟨a, b⟩ := p\nexact h a b",
+    "explanation": "obtain replaces a pair that is not written out by a written-out pair (a, b), everywhere in the goal and the context.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (P : X × Y → Prop) (h : ∀ a b, P (a, b)) (p : X × Y)",
+      "goal": "P p",
+      "proof": "obtain ⟨a, b⟩ := p\nexact h a b"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.forall",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y : Type) (P : X × Y → Prop) (h : ∀ a b, P (a, b)) : ∀ p, P p := by\n  -- your proof",
+    "back": "rw [Prod.forall]\nexact h",
+    "explanation": "Prod.forall turns a statement about every pair into a statement about every a and every b.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (P : X × Y → Prop) (h : ∀ a b, P (a, b))",
+      "goal": "∀ p, P p",
+      "proof": "rw [Prod.forall]\nexact h"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.exists",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y : Type) (P : X × Y → Prop) (h : ∃ p, P p) : ∃ a b, P (a, b) := by\n  -- your proof",
+    "back": "rw [Prod.exists] at h\nexact h",
+    "explanation": "Prod.exists does for ∃ what Prod.forall does for ∀.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (P : X × Y → Prop) (h : ∃ p, P p)",
+      "goal": "∃ a b, P (a, b)",
+      "proof": "rw [Prod.exists] at h\nexact h"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.swap",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y : Type) (a : X) (b : Y) : (a, b).swap = (b, a) := by\n  -- your proof",
+    "back": "rfl",
+    "explanation": "Prod.swap exchanges the two entries. The converse of a relation is this, applied to each of its pairs.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (a : X) (b : Y)",
+      "goal": "(a, b).swap = (b, a)",
+      "proof": "rfl"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.map",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y Z W : Type) (f : X → Z) (g : Y → W) (a : X) (b : Y) : Prod.map f g (a, b) = (f a, g b) := by\n  -- your proof",
+    "back": "rfl",
+    "explanation": "Prod.map applies one function to each entry.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y Z W : Type) (f : X → Z) (g : Y → W) (a : X) (b : Y)",
+      "goal": "Prod.map f g (a, b) = (f a, g b)",
+      "proof": "rfl"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.uncurry",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y Z : Type) (f : X → Y → Z) (a : X) (b : Y) : Function.uncurry f (a, b) = f a b := by\n  -- your proof",
+    "back": "rfl",
+    "explanation": "Function.uncurry turns a function of two arguments into a function of one pair. Function.curry goes back.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y Z : Type) (f : X → Y → Z) (a : X) (b : Y)",
+      "goal": "Function.uncurry f (a, b) = f a b",
+      "proof": "rfl"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.triple",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y Z : Type) (a : X) (b : Y) (c : Z) : ((a, b, c) : X × Y × Z).2.1 = b := by\n  -- your proof",
+    "back": "rfl",
+    "explanation": "A triple nests to the right: (a, b, c) is (a, (b, c)). Its middle entry is p.2.1.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y Z : Type) (a : X) (b : Y) (c : Z)",
+      "goal": "((a, b, c) : X × Y × Z).2.1 = b",
+      "proof": "rfl"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.pair-in-setOf",
+    "type": "example",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X Y : Type) (a x : X) (y : Y) (h : (x, y) ∈ {p : X × Y | p.1 = a}) : x = a := by\n  -- your proof",
+    "back": "rw [mem_setOf_iff] at h\nexact h",
+    "explanation": "First open the set-builder with mem_setOf_iff. Then h : (x, y).fst = a, which is x = a by computation.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X Y : Type) (a x : X) (y : Y) (h : (x, y) ∈ {p : X × Y | p.1 = a})",
+      "goal": "x = a",
+      "proof": "rw [mem_setOf_iff] at h\nexact h"
+    }
+  },
+  {
+    "id": "aim.formalization.pairs.pair-vs-set",
+    "type": "definition",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "Is the ordered pair (a, b) the same thing as the set {a, b}?",
+    "back": "No. (a, b) is a term of the type X × Y, and its entries may have different types. {a, b} is a set with two elements of one type, Set.pair a b.",
+    "explanation": "Set.mem_pair_iff is about the set {a, b}. No set lemma is about the ordered pair; its entries are read by computation.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean"
+  },
+  {
+    "id": "aim.formalization.pairs.project-law",
+    "type": "definition",
+    "stage": -2,
+    "topic": "Ordered pairs",
+    "difficulty": "foundation",
+    "front": "In this project, which statement says when two ordered pairs are equal?",
+    "back": "orderedPair_eq_iff, in Aim/SetTheory/Constructions/LeanPair/LeanPair.lean:\n(a, b) = (c, d) ↔ a = c ∧ b = d.",
+    "explanation": "It is the one law of the ordered pair contract, OrderedPairInterface. Lean’s pair and the Kuratowski pair each have a certificate that they satisfy it.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "pairs"
+    ],
+    "format": "lean"
+  }
+]

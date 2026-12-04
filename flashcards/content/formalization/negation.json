@@ -2,7 +2,7 @@
   {
     "id": "aim.formalization.negation.not-definition",
     "type": "definition",
-    "stage": -6,
+    "stage": -7,
     "topic": "Negation and contradiction",
     "difficulty": "foundation",
     "front": "What does ¬ P mean in Lean?",
@@ -21,7 +21,7 @@
   {
     "id": "aim.formalization.negation.not-intro",
     "type": "example",
-    "stage": -6,
+    "stage": -7,
     "topic": "Negation and contradiction",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hnq : ¬ Q) : ¬ P := by\n  -- your proof",
@@ -45,7 +45,7 @@
   {
     "id": "aim.formalization.negation.false",
     "type": "example",
-    "stage": -6,
+    "stage": -7,
     "topic": "Negation and contradiction",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) (hp : P) (hnp : ¬ P) : False := by\n  -- your proof",
@@ -69,7 +69,7 @@
   {
     "id": "aim.formalization.negation.false-elim",
     "type": "example",
-    "stage": -6,
+    "stage": -7,
     "topic": "Negation and contradiction",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) (hf : False) : P := by\n  -- your proof",
@@ -93,7 +93,7 @@
   {
     "id": "aim.formalization.negation.exfalso",
     "type": "example",
-    "stage": -6,
+    "stage": -7,
     "topic": "Negation and contradiction",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) (hnp : ¬ P) : Q := by\n  -- your proof",
@@ -117,7 +117,7 @@
   {
     "id": "aim.formalization.negation.contradiction",
     "type": "example",
-    "stage": -6,
+    "stage": -7,
     "topic": "Negation and contradiction",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) (hnp : ¬ P) : Q := by\n  -- your proof",
@@ -141,7 +141,7 @@
   {
     "id": "aim.formalization.negation.classical",
     "type": "example",
-    "stage": -6,
+    "stage": -7,
     "topic": "Negation and contradiction",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) (hnn : ¬ ¬ P) : P := by\n  -- your proof",
@@ -165,7 +165,7 @@
   {
     "id": "aim.formalization.negation.contrapositive",
     "type": "example",
-    "stage": -6,
+    "stage": -7,
     "topic": "Negation and contradiction",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : ¬ Q → ¬ P) : P → Q := by\n  -- your proof",

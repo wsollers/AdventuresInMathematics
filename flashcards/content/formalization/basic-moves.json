@@ -2,7 +2,7 @@
   {
     "id": "aim.formalization.basic-moves.intro",
     "type": "example",
-    "stage": -9,
+    "stage": -10,
     "topic": "Basic proof moves",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) : P → P := by\n  -- your proof",
@@ -26,7 +26,7 @@
   {
     "id": "aim.formalization.basic-moves.application",
     "type": "example",
-    "stage": -9,
+    "stage": -10,
     "topic": "Basic proof moves",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  -- your proof",
@@ -50,7 +50,7 @@
   {
     "id": "aim.formalization.basic-moves.apply",
     "type": "example",
-    "stage": -9,
+    "stage": -10,
     "topic": "Basic proof moves",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  -- your proof",
@@ -74,7 +74,7 @@
   {
     "id": "aim.formalization.basic-moves.have",
     "type": "example",
-    "stage": -9,
+    "stage": -10,
     "topic": "Basic proof moves",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  -- your proof",
@@ -98,7 +98,7 @@
   {
     "id": "aim.formalization.basic-moves.have-block",
     "type": "example",
-    "stage": -9,
+    "stage": -10,
     "topic": "Basic proof moves",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  -- your proof",
@@ -122,7 +122,7 @@
   {
     "id": "aim.formalization.basic-moves.show",
     "type": "example",
-    "stage": -9,
+    "stage": -10,
     "topic": "Basic proof moves",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) (hp : P) : P := by\n  -- your proof",
@@ -146,7 +146,7 @@
   {
     "id": "aim.formalization.basic-moves.refine",
     "type": "example",
-    "stage": -9,
+    "stage": -10,
     "topic": "Basic proof moves",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n  -- your proof",
@@ -170,7 +170,7 @@
   {
     "id": "aim.formalization.basic-moves.forward-backward",
     "type": "definition",
-    "stage": -9,
+    "stage": -10,
     "topic": "Basic proof moves",
     "difficulty": "foundation",
     "front": "Compare have hq : Q := h hp with apply h when h : P → Q.",

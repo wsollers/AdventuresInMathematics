@@ -2,7 +2,7 @@
   {
     "id": "aim.formalization.quantifiers.forall-intro",
     "type": "example",
-    "stage": -7,
+    "stage": -8,
     "topic": "Quantifiers and witnesses",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (h : ∀ x, P x) : ∀ x, P x := by\n  -- your proof",
@@ -26,7 +26,7 @@
   {
     "id": "aim.formalization.quantifiers.forall-elim",
     "type": "example",
-    "stage": -7,
+    "stage": -8,
     "topic": "Quantifiers and witnesses",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (h : ∀ x, P x) (a : X) : P a := by\n  -- your proof",
@@ -50,7 +50,7 @@
   {
     "id": "aim.formalization.quantifiers.bounded",
     "type": "example",
-    "stage": -7,
+    "stage": -8,
     "topic": "Quantifiers and witnesses",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P Q : X → Prop) (h : ∀ x, P x → Q x) (a : X) (ha : P a) : Q a := by\n  -- your proof",
@@ -74,7 +74,7 @@
   {
     "id": "aim.formalization.quantifiers.exists-intro",
     "type": "example",
-    "stage": -7,
+    "stage": -8,
     "topic": "Quantifiers and witnesses",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a : X) (ha : P a) : ∃ x, P x := by\n  -- your proof",
@@ -98,7 +98,7 @@
   {
     "id": "aim.formalization.quantifiers.witness-refine",
     "type": "example",
-    "stage": -7,
+    "stage": -8,
     "topic": "Quantifiers and witnesses",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (a : X) (ha : P a) : ∃ x, P x := by\n  -- your proof",
@@ -122,7 +122,7 @@
   {
     "id": "aim.formalization.quantifiers.obtain",
     "type": "example",
-    "stage": -7,
+    "stage": -8,
     "topic": "Quantifiers and witnesses",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (h : ∃ x, P x) : ∃ x, P x := by\n  -- your proof",
@@ -146,7 +146,7 @@
   {
     "id": "aim.formalization.quantifiers.rcases-exists",
     "type": "example",
-    "stage": -7,
+    "stage": -8,
     "topic": "Quantifiers and witnesses",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P Q : X → Prop) (h : ∃ x, P x ∧ Q x) : ∃ x, Q x := by\n  -- your proof",
@@ -170,7 +170,7 @@
   {
     "id": "aim.formalization.quantifiers.use",
     "type": "definition",
-    "stage": -7,
+    "stage": -8,
     "topic": "Quantifiers and witnesses",
     "difficulty": "foundation",
     "front": "Is use a available with this repository’s current Lean imports? How can you supply a witness instead?",
@@ -189,7 +189,7 @@
   {
     "id": "aim.formalization.quantifiers.choose-spec",
     "type": "example",
-    "stage": -7,
+    "stage": -8,
     "topic": "Quantifiers and witnesses",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (P : X → Prop) (h : ∃ x, P x) : P (Classical.choose h) := by\n  -- your proof",
@@ -213,7 +213,7 @@
   {
     "id": "aim.formalization.quantifiers.choose-vs-obtain",
     "type": "definition",
-    "stage": -7,
+    "stage": -8,
     "topic": "Quantifiers and witnesses",
     "difficulty": "foundation",
     "front": "Given h : ∃ x, P x, when do you write Classical.choose h instead of obtain ⟨a, ha⟩ := h?",

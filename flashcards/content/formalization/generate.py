@@ -8,7 +8,7 @@ examples = []
 
 
 def group(slug, title):
-    groups.append(dict(slug=slug, title=title, stage=-10 + len(groups), cards=[]))
+    groups.append(dict(slug=slug, title=title, stage=-11 + len(groups), cards=[]))
 
 
 def card(key, front, back, explanation, *, binders=None, goal=None, proof=None):
@@ -124,6 +124,28 @@ ex('union-intro', '(X : Type) (S T : Set X) (x : X) (hs : x ∈ S)', 'x ∈ S �
 ex('union-elim', '(X : Type) (S T U : Set X) (x : X) (h : x ∈ S ∪ T) (hs : S ⊆ U) (ht : T ⊆ U)', 'x ∈ U', 'rcases mem_union_iff.mp h with hxS | hxT\n· exact (subset_def.mp hs) x hxS\n· exact (subset_def.mp ht) x hxT', 'Eliminate the disjunction and transport membership along the appropriate inclusion.')
 ex('indexed-union', '(X I : Type) (F : I → Set X) (x : X) (h : x ∈ ⋃ i, F i)', '∃ i, x ∈ F i', 'exact mem_iUnion_iff.mp h', 'Indexed-union membership gives an existential witness, the index of a containing set.')
 card('product', 'After rewriting product membership as x ∈ A ∧ y ∈ B, how do you obtain the two component proofs from h?', 'h.1 proves x ∈ A; h.2 proves y ∈ B.', 'The same conjunction-elimination pattern applies after using the product membership interface.')
+
+group('pairs', 'Ordered pairs')
+card('type', 'What is the type of the ordered pair (a, b) when a : X and b : Y?', 'X × Y, the structure Prod X Y. The pair (a, b) is Prod.mk a b.', 'Prod has two fields, fst and snd, and one constructor, Prod.mk. This is Lean’s built-in ordered pair. The project uses it for relations: a relation is a set of such pairs.')
+card('projections', 'For p : X × Y, how do you write its first and second entries?', 'p.1 and p.2. Their full names are p.fst and p.snd.', 'The InfoView shows the full names, as in h : (x, y).snd = f (x, y).fst.')
+ex('fst', '(X Y : Type) (a : X) (b : Y)', '(a, b).1 = a', 'rfl', 'The entries of a written-out pair are read by computation, so no lemma is needed.')
+ex('exact-through', '(X Y : Type) (a : X) (b c : Y) (h : (a, b).2 = c)', 'b = c', 'exact h', 'exact compares up to computation. Lean reduces (a, b).2 to b, so h already is the goal.')
+ex('change-at', '(X Y : Type) (a : X) (b c : Y) (h : (a, b).2 = c)', 'b = c', 'change b = c at h\nexact h', 'change restates a hypothesis as something equal to it by computation. After it, h shows as b = c.', prompt='Complete the proof, first making h display as b = c.')
+ex('eta', '(X Y : Type) (p : X × Y)', '(p.1, p.2) = p', 'rfl', 'A pair is the pair of its own entries, by computation. The named lemma is Prod.eta.')
+ex('injEq', '(X Y : Type) (a c : X) (b d : Y) (h : (a, b) = (c, d))', 'a = c ∧ b = d', 'rw [Prod.mk.injEq] at h\nexact h', 'Before the rewrite, h : (a, b) = (c, d). After it, h : a = c ∧ b = d. The rewrite replaces the whole proposition that h proves.')
+card('injEq-name', 'What does the name Prod.mk.injEq say, and what does the lemma state?', 'Prod.mk is the constructor of the pair; inj says it is injective; Eq says the fact is an equation between two propositions:\n((a, b) = (c, d)) = (a = c ∧ b = d).', 'Because it is an equation, rw can use it: wherever the proposition (a, b) = (c, d) appears, rw replaces it by a = c ∧ b = d. Lean generates such a lemma for every constructor.')
+ex('inj-obtain', '(X Y : Type) (a c : X) (b d : Y) (h : (a, b) = (c, d))', 'b = d', 'rw [Prod.mk.injEq] at h\nobtain ⟨hac, hbd⟩ := h\nexact hbd', 'After the rewrite h is a conjunction. obtain splits it into hac : a = c and hbd : b = d.')
+ex('ext', '(X Y : Type) (p q : X × Y) (h₁ : p.1 = q.1) (h₂ : p.2 = q.2)', 'p = q', 'apply Prod.ext\n· exact h₁\n· exact h₂', 'Prod.ext proves two pairs equal from equality of their first entries and of their second entries. It leaves those two goals.')
+ex('obtain-pair', '(X Y : Type) (P : X × Y → Prop) (h : ∀ a b, P (a, b)) (p : X × Y)', 'P p', 'obtain ⟨a, b⟩ := p\nexact h a b', 'obtain replaces a pair that is not written out by a written-out pair (a, b), everywhere in the goal and the context.')
+ex('forall', '(X Y : Type) (P : X × Y → Prop) (h : ∀ a b, P (a, b))', '∀ p, P p', 'rw [Prod.forall]\nexact h', 'Prod.forall turns a statement about every pair into a statement about every a and every b.')
+ex('exists', '(X Y : Type) (P : X × Y → Prop) (h : ∃ p, P p)', '∃ a b, P (a, b)', 'rw [Prod.exists] at h\nexact h', 'Prod.exists does for ∃ what Prod.forall does for ∀.')
+ex('swap', '(X Y : Type) (a : X) (b : Y)', '(a, b).swap = (b, a)', 'rfl', 'Prod.swap exchanges the two entries. The converse of a relation is this, applied to each of its pairs.')
+ex('map', '(X Y Z W : Type) (f : X → Z) (g : Y → W) (a : X) (b : Y)', 'Prod.map f g (a, b) = (f a, g b)', 'rfl', 'Prod.map applies one function to each entry.')
+ex('uncurry', '(X Y Z : Type) (f : X → Y → Z) (a : X) (b : Y)', 'Function.uncurry f (a, b) = f a b', 'rfl', 'Function.uncurry turns a function of two arguments into a function of one pair. Function.curry goes back.')
+ex('triple', '(X Y Z : Type) (a : X) (b : Y) (c : Z)', '((a, b, c) : X × Y × Z).2.1 = b', 'rfl', 'A triple nests to the right: (a, b, c) is (a, (b, c)). Its middle entry is p.2.1.')
+ex('pair-in-setOf', '(X Y : Type) (a x : X) (y : Y) (h : (x, y) ∈ {p : X × Y | p.1 = a})', 'x = a', 'rw [mem_setOf_iff] at h\nexact h', 'First open the set-builder with mem_setOf_iff. Then h : (x, y).fst = a, which is x = a by computation.')
+card('pair-vs-set', 'Is the ordered pair (a, b) the same thing as the set {a, b}?', 'No. (a, b) is a term of the type X × Y, and its entries may have different types. {a, b} is a set with two elements of one type, Set.pair a b.', 'Set.mem_pair_iff is about the set {a, b}. No set lemma is about the ordered pair; its entries are read by computation.')
+card('project-law', 'In this project, which statement says when two ordered pairs are equal?', 'orderedPair_eq_iff, in Aim/SetTheory/Constructions/LeanPair/LeanPair.lean:\n(a, b) = (c, d) ↔ a = c ∧ b = d.', 'It is the one law of the ordered pair contract, OrderedPairInterface. Lean’s pair and the Kuratowski pair each have a certificate that they satisfy it.')
 
 group('errors', 'Diagnosing proof errors')
 card('proposition', 'Goal: P. Why is exact P wrong when P : Prop?', 'P is a proposition, not a proof of P. Supply h : P, or construct such a proof.', 'Always compare the type of the supplied expression with the goal.')

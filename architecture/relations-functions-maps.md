@@ -65,10 +65,30 @@ Two rules make the three levels one API.
   `fiber`, `Injective`, `Surjective`, `Bijective`, `comp` and `restrict`
   exist at each level where they make sense. The table under
   [One vocabulary](#one-vocabulary) lists them.
-- **A bridge theorem for every name.** Each concept is defined at each level
-  in the form a textbook would write it, and a theorem states that the levels
-  agree. A proof at one level cites another level through the bridge and does
-  not unfold definitions, following the `cite-do-not-unfold` rule.
+- **One definition for every name.** Settled on 3 December 2026; it
+  replaces the earlier rule, "a bridge theorem for every name", under which
+  each concept was defined separately at each level. A concept is defined
+  once, on relations: as a set built from the pairs, or as a property of the
+  pairs. The name for a bare function is that definition applied to its
+  graph, so `range f` is `(graph f).range` and `Injective f` is
+  `(graph f).Injective`. One theorem then gives the form a textbook writes
+  for a function, `y ∈ range f ↔ ∃ x, f x = y`, and proofs cite that
+  theorem and do not unfold the definition, following the
+  `cite-do-not-unfold` rule. The name for a map is the same definition
+  applied to `φ.graph`.
+
+  The reason is that the project should hold one concept of range, of image
+  and of injectivity, not three that are proved equal. In set theory a
+  function is a relation that is total and single-valued, and its range is
+  the range of that relation. Lean's function is a rule and not a set of
+  pairs, which is why `graph` exists: it is the one conversion from the rule
+  to the pairs. `graph_total`, `graph_singleValued` and
+  `Relation.exists_graph_eq` say that the rule and the pairs carry the same
+  information.
+
+  Two things are not defined through the graph, because they are Lean's own:
+  composition `g ∘ f` and `id`. Their agreement with `Q.comp R` and
+  `Relation.id` stays a theorem.
 
 A shared name means a shared meaning, not always a shared formula. A law
 can need different hypotheses at different levels. An arbitrary relation
@@ -318,6 +338,9 @@ the relation is there when a statement is about the relation itself.
 ## Level 2: bare functions
 
 Nothing is wrapped. For `f : X → Y` the following are available directly.
+Each name is the relation's definition applied to `graph f`, with one
+theorem that states it in terms of `f x`
+(see [The design on one page](#the-design-on-one-page)).
 
 ### Views
 
@@ -331,6 +354,67 @@ Nothing is wrapped. For `f : X → Y` the following are available directly.
 
 The domain and codomain of a bare function are `Set.univ`. There is nothing
 to look up: the types say it.
+
+### Using a Lean function as a relation
+
+`graph f` is the conversion, and it is the only one. Three things then let
+a Lean function be used wherever the project's theory of relations applies.
+
+- **The relation.** `graph f : Relation X Y`. Inside a proof, name it with
+  `let R := graph f`. `have R := graph f` forgets what `R` is, and
+  `graph_total f` no longer has the type `R.Total`.
+- **Its two properties.** `graph_total f` and `graph_singleValued f`. A
+  theorem about total single-valued relations applies to `graph f` by citing
+  them.
+- **Rewriting between the two forms.** `rw [mem_graph_iff]` turns
+  `(x, y) ∈ graph f` into `y = f x`, and `rw [← mem_graph_iff]` turns it
+  back.
+
+Two shorter spellings were tried in a scratch file on 3 December 2026. They
+are recorded here and are not written.
+
+- A coercion, `instance : Coe (X → Y) (Relation X Y) := ⟨graph⟩`. It works
+  where a relation is expected: `(f : Relation X Y).domain`,
+  `(f : Relation X Y) ∪ g`, `R ⊆ f`. It fails where nothing says a relation
+  is wanted: `(x, y) ∈ f` and `Relation.domain f`. Lean replaces the
+  coercion by `graph f` when it elaborates, so a goal still shows `graph f`.
+  It is a way to type less and adds no concept. Recommended only when a
+  statement is clearer with it, and not settled.
+- Dot notation, `f.graph` or `f.range`. Lean looks for `Function.graph` in
+  the root namespace and does not find `Aim.Function.graph`. The root
+  namespace `Function` is Lean's own and already holds `Function.Injective`
+  and `Function.Surjective`, so `f.Injective` would mean Lean's definition
+  and not the project's. Not recommended.
+
+### Views that need an order
+
+Agreed on 3 December 2026 as part of the vocabulary. Not written; the first
+consumer is convexity, where a function is convex exactly when its epigraph
+is a convex set.
+
+| Name | Meaning |
+| --- | --- |
+| `epigraph f` | the pairs `(x, y)` with `f x ≤ y`: the points on or above the graph |
+| `hypograph f` | the pairs `(x, y)` with `y ≤ f x`: the points on or below the graph |
+
+Both need only `[LE Y]`, and both are relations, so every set operation and
+every relation view applies to them. Neither is single-valued in general.
+The definitions and the statements below were typechecked in a scratch
+file.
+
+- `(x, y) ∈ epigraph f ↔ f x ≤ y`, and the same for `hypograph`.
+- `graph f ⊆ epigraph f` and `graph f ⊆ hypograph f`, from reflexivity of
+  `≤`.
+- `epigraph f ∩ hypograph f = graph f`, from antisymmetry of `≤`.
+- `epigraph f ⊆ epigraph g ↔ ∀ x, g x ≤ f x`: comparing two functions
+  pointwise is inclusion of epigraphs.
+- The epigraph is the graph followed by the order: `epigraph f` is
+  `(Relation.ofPred (· ≤ ·)).comp (graph f)`. This is a theorem once `comp`
+  and `ofPred` are written, and it places the epigraph among the sets built
+  from the pairs of `graph f`.
+
+The strict forms, with `<` in place of `≤`, wait for a statement that
+needs them.
 
 ### Properties of the whole function
 
@@ -896,6 +980,14 @@ An operation is a function, so the earlier levels apply to it.
 
 These are the certificates that the three levels are one API. Each row of
 the vocabulary table gets the two that apply.
+
+Since 3 December 2026 a name at the function or map level is defined
+through the graph. A line below of the form `range f = (graph f).range`
+therefore holds by definition and is not a theorem to state. What is stated
+in its place is the textbook form, such as `y ∈ range f ↔ ∃ x, f x = y` and
+`Injective f ↔ ∀ a b, f a = f b → a = b`. The lines about `graph` itself,
+about `g ∘ f` and `id`, and about `Map.ofGraph` and `Map.ofFunction` remain
+theorems.
 
 **Bare function to relation.**
 - `(x, y) ∈ graph f ↔ f x = y`.

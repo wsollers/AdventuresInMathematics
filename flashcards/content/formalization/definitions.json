@@ -2,7 +2,7 @@
   {
     "id": "aim.formalization.definitions.change",
     "type": "example",
-    "stage": -4,
+    "stage": -5,
     "topic": "Definitions and simplification",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) (h : P → False) : ¬ P := by\n  -- your proof",
@@ -26,7 +26,7 @@
   {
     "id": "aim.formalization.definitions.unfold",
     "type": "example",
-    "stage": -4,
+    "stage": -5,
     "topic": "Definitions and simplification",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) (h : P → False) : ¬ P := by\n  -- your proof",
@@ -50,7 +50,7 @@
   {
     "id": "aim.formalization.definitions.simp",
     "type": "example",
-    "stage": -4,
+    "stage": -5,
     "topic": "Definitions and simplification",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) (hp : P) : P ∧ True := by\n  -- your proof",
@@ -74,7 +74,7 @@
   {
     "id": "aim.formalization.definitions.simpa",
     "type": "example",
-    "stage": -4,
+    "stage": -5,
     "topic": "Definitions and simplification",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) (hp : P) : P ∧ True := by\n  -- your proof",
@@ -98,7 +98,7 @@
   {
     "id": "aim.formalization.definitions.simp-only",
     "type": "example",
-    "stage": -4,
+    "stage": -5,
     "topic": "Definitions and simplification",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) (hp : P) : P ∧ True := by\n  -- your proof",
@@ -122,7 +122,7 @@
   {
     "id": "aim.formalization.definitions.simp-at",
     "type": "example",
-    "stage": -4,
+    "stage": -5,
     "topic": "Definitions and simplification",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) (h : P ∧ True) : P := by\n  -- your proof",
@@ -146,7 +146,7 @@
   {
     "id": "aim.formalization.definitions.rw-vs-simp",
     "type": "definition",
-    "stage": -4,
+    "stage": -5,
     "topic": "Definitions and simplification",
     "difficulty": "foundation",
     "front": "How do rw and simp differ as proof tools?",
@@ -165,7 +165,7 @@
   {
     "id": "aim.formalization.definitions.interface",
     "type": "definition",
-    "stage": -4,
+    "stage": -5,
     "topic": "Definitions and simplification",
     "difficulty": "foundation",
     "front": "For this project’s sets, should you unfold the predicate representation to prove a membership fact?",

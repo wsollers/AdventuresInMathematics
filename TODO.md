@@ -15,9 +15,15 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Completion condition:** the cards appear before Logic in the hosted app,
   their executable examples compile with project imports, and web checks pass.
 - **Evidence:** [Formalization deck](flashcards/content/formalization/README.md)
-  contains 84 cards across ten topics and 57 generated Lean examples. The examples
+  contains 104 cards across eleven topics and 72 generated Lean examples (the
+  ordered-pair topic, 20 cards and 15 examples, was added on 3 December 2026
+  and is not yet checked in the hosted app). The examples
   compile with Lean 4.32.1; all 25 web tests, static UI checks, and conventions
   checks pass. Set examples may depend on imported learner proof holes.
+- **Coverage report:** `python scripts/check_builtins.py` (added 3 December
+  2026) builds the project and lists the Lean built-ins its files write that no
+  card shows. On 3 December 2026 it listed 58 core declarations and 8 tactics.
+  The list is a report; it is not part of the completion condition.
 - **Publication:** automatic approval review rejected the Sites network retry,
   requesting explicit approval to publish this payload. The live app is unchanged.
 
@@ -92,6 +98,13 @@ Listing an item does not authorize work on it in an unrelated task.
   the bridge theorems, the laws of operations and of relations, products,
   partitions and refinement, and the stage order. It is a design, not authorization
   to implement; its deferred parts each wait for a first consumer.
+- **Decision (3 December 2026):** one definition per concept, on relations.
+  A name for a function is that definition applied to `graph f`, with one
+  theorem giving the textbook form. This replaces the design's rule of a
+  separate definition at each level joined by bridge theorems. No Lean file
+  changed: `Aim/Functions` defines only `graph` so far.
+  `epigraph` and `hypograph` were added to the design's vocabulary the same
+  day; they are not written and wait for convexity.
 - **Context:** [set reading and development sequence](Aim/SetTheory/READINGS.MD)
   and [relations reading guide](Aim/Relations/READINGS.MD) (Feferman,
   Enderton, Jech, Tarski, Givant; written 1 December 2026; Suppes,

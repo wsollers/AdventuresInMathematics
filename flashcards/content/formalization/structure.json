@@ -2,7 +2,7 @@
   {
     "id": "aim.formalization.structure.bullets",
     "type": "example",
-    "stage": -3,
+    "stage": -4,
     "topic": "Structuring proofs and arguments",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) (hq : Q) : Q ∧ P := by\n  -- your proof",
@@ -26,7 +26,7 @@
   {
     "id": "aim.formalization.structure.rcases-and",
     "type": "example",
-    "stage": -3,
+    "stage": -4,
     "topic": "Structuring proofs and arguments",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ∧ Q) : Q ∧ P := by\n  -- your proof",
@@ -50,7 +50,7 @@
   {
     "id": "aim.formalization.structure.obtain-fact",
     "type": "example",
-    "stage": -3,
+    "stage": -4,
     "topic": "Structuring proofs and arguments",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P → Q) (hp : P) : Q := by\n  -- your proof",
@@ -74,7 +74,7 @@
   {
     "id": "aim.formalization.structure.named",
     "type": "example",
-    "stage": -3,
+    "stage": -4,
     "topic": "Structuring proofs and arguments",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (X : Type) (a b : X) (h : a = b) : b = a := by\n  -- your proof",
@@ -98,7 +98,7 @@
   {
     "id": "aim.formalization.structure.implicit",
     "type": "definition",
-    "stage": -3,
+    "stage": -4,
     "topic": "Structuring proofs and arguments",
     "difficulty": "foundation",
     "front": "How do (x : X) and {x : X} differ in a declaration?",
@@ -117,7 +117,7 @@
   {
     "id": "aim.formalization.structure.underscore",
     "type": "definition",
-    "stage": -3,
+    "stage": -4,
     "topic": "Structuring proofs and arguments",
     "difficulty": "foundation",
     "front": "How do _ and ?_ differ in a proof term?",
@@ -136,7 +136,7 @@
   {
     "id": "aim.formalization.structure.cases",
     "type": "example",
-    "stage": -3,
+    "stage": -4,
     "topic": "Structuring proofs and arguments",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by\n  -- your proof",
@@ -160,7 +160,7 @@
   {
     "id": "aim.formalization.structure.scope",
     "type": "definition",
-    "stage": -3,
+    "stage": -4,
     "topic": "Structuring proofs and arguments",
     "difficulty": "foundation",
     "front": "Can a witness obtained inside one case automatically be used in a different case?",

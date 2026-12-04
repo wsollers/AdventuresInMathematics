@@ -11,6 +11,7 @@
     "formalization-definitions",
     "formalization-structure",
     "formalization-sets",
+    "formalization-pairs",
     "formalization-errors"
   ],
   "levels": [
@@ -150,6 +151,33 @@
         "aim.formalization.sets.union-elim",
         "aim.formalization.sets.indexed-union",
         "aim.formalization.sets.product"
+      ]
+    },
+    {
+      "id": "formalization-pairs",
+      "title": "Ordered pairs",
+      "requires": [],
+      "card_ids": [
+        "aim.formalization.pairs.type",
+        "aim.formalization.pairs.projections",
+        "aim.formalization.pairs.fst",
+        "aim.formalization.pairs.exact-through",
+        "aim.formalization.pairs.change-at",
+        "aim.formalization.pairs.eta",
+        "aim.formalization.pairs.injEq",
+        "aim.formalization.pairs.injEq-name",
+        "aim.formalization.pairs.inj-obtain",
+        "aim.formalization.pairs.ext",
+        "aim.formalization.pairs.obtain-pair",
+        "aim.formalization.pairs.forall",
+        "aim.formalization.pairs.exists",
+        "aim.formalization.pairs.swap",
+        "aim.formalization.pairs.map",
+        "aim.formalization.pairs.uncurry",
+        "aim.formalization.pairs.triple",
+        "aim.formalization.pairs.pair-in-setOf",
+        "aim.formalization.pairs.pair-vs-set",
+        "aim.formalization.pairs.project-law"
       ]
     },
     {

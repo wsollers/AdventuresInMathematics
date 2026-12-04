@@ -281,5 +281,75 @@ example (X : Type) (S T U : Set X) (x : X) (h : x ∈ S ∪ T) (hs : S ⊆ U) (h
 example (X I : Type) (F : I → Set X) (x : X) (h : x ∈ ⋃ i, F i) : ∃ i, x ∈ F i := by
   exact mem_iUnion_iff.mp h
 
+-- aim.formalization.pairs.fst
+example (X Y : Type) (a : X) (b : Y) : (a, b).1 = a := by
+  rfl
+
+-- aim.formalization.pairs.exact-through
+example (X Y : Type) (a : X) (b c : Y) (h : (a, b).2 = c) : b = c := by
+  exact h
+
+-- aim.formalization.pairs.change-at
+example (X Y : Type) (a : X) (b c : Y) (h : (a, b).2 = c) : b = c := by
+  change b = c at h
+  exact h
+
+-- aim.formalization.pairs.eta
+example (X Y : Type) (p : X × Y) : (p.1, p.2) = p := by
+  rfl
+
+-- aim.formalization.pairs.injEq
+example (X Y : Type) (a c : X) (b d : Y) (h : (a, b) = (c, d)) : a = c ∧ b = d := by
+  rw [Prod.mk.injEq] at h
+  exact h
+
+-- aim.formalization.pairs.inj-obtain
+example (X Y : Type) (a c : X) (b d : Y) (h : (a, b) = (c, d)) : b = d := by
+  rw [Prod.mk.injEq] at h
+  obtain ⟨hac, hbd⟩ := h
+  exact hbd
+
+-- aim.formalization.pairs.ext
+example (X Y : Type) (p q : X × Y) (h₁ : p.1 = q.1) (h₂ : p.2 = q.2) : p = q := by
+  apply Prod.ext
+  · exact h₁
+  · exact h₂
+
+-- aim.formalization.pairs.obtain-pair
+example (X Y : Type) (P : X × Y → Prop) (h : ∀ a b, P (a, b)) (p : X × Y) : P p := by
+  obtain ⟨a, b⟩ := p
+  exact h a b
+
+-- aim.formalization.pairs.forall
+example (X Y : Type) (P : X × Y → Prop) (h : ∀ a b, P (a, b)) : ∀ p, P p := by
+  rw [Prod.forall]
+  exact h
+
+-- aim.formalization.pairs.exists
+example (X Y : Type) (P : X × Y → Prop) (h : ∃ p, P p) : ∃ a b, P (a, b) := by
+  rw [Prod.exists] at h
+  exact h
+
+-- aim.formalization.pairs.swap
+example (X Y : Type) (a : X) (b : Y) : (a, b).swap = (b, a) := by
+  rfl
+
+-- aim.formalization.pairs.map
+example (X Y Z W : Type) (f : X → Z) (g : Y → W) (a : X) (b : Y) : Prod.map f g (a, b) = (f a, g b) := by
+  rfl
+
+-- aim.formalization.pairs.uncurry
+example (X Y Z : Type) (f : X → Y → Z) (a : X) (b : Y) : Function.uncurry f (a, b) = f a b := by
+  rfl
+
+-- aim.formalization.pairs.triple
+example (X Y Z : Type) (a : X) (b : Y) (c : Z) : ((a, b, c) : X × Y × Z).2.1 = b := by
+  rfl
+
+-- aim.formalization.pairs.pair-in-setOf
+example (X Y : Type) (a x : X) (y : Y) (h : (x, y) ∈ {p : X × Y | p.1 = a}) : x = a := by
+  rw [mem_setOf_iff] at h
+  exact h
+
 end Set
 end Aim

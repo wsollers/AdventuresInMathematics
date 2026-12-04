@@ -2,7 +2,7 @@
   {
     "id": "aim.formalization.proof-state.turnstile",
     "type": "definition",
-    "stage": -10,
+    "stage": -11,
     "topic": "Reading a proof state",
     "difficulty": "foundation",
     "front": "In a Lean proof state, what does ⊢ Q mean?",
@@ -21,7 +21,7 @@
   {
     "id": "aim.formalization.proof-state.hypothesis",
     "type": "definition",
-    "stage": -10,
+    "stage": -11,
     "topic": "Reading a proof state",
     "difficulty": "foundation",
     "front": "What does h : P mean when P : Prop?",
@@ -40,7 +40,7 @@
   {
     "id": "aim.formalization.proof-state.element",
     "type": "definition",
-    "stage": -10,
+    "stage": -11,
     "topic": "Reading a proof state",
     "difficulty": "foundation",
     "front": "How do x : X and hx : P x differ?",
@@ -59,7 +59,7 @@
   {
     "id": "aim.formalization.proof-state.prop",
     "type": "definition",
-    "stage": -10,
+    "stage": -11,
     "topic": "Reading a proof state",
     "difficulty": "foundation",
     "front": "How do P : Prop and h : P differ?",
@@ -78,7 +78,7 @@
   {
     "id": "aim.formalization.proof-state.context",
     "type": "definition",
-    "stage": -10,
+    "stage": -11,
     "topic": "Reading a proof state",
     "difficulty": "foundation",
     "front": "Does every hypothesis in the context have to appear in your proof?",
@@ -97,7 +97,7 @@
   {
     "id": "aim.formalization.proof-state.by",
     "type": "definition",
-    "stage": -10,
+    "stage": -11,
     "topic": "Reading a proof state",
     "difficulty": "foundation",
     "front": "What does := by introduce in a theorem declaration?",
@@ -116,7 +116,7 @@
   {
     "id": "aim.formalization.proof-state.sorry",
     "type": "definition",
-    "stage": -10,
+    "stage": -11,
     "topic": "Reading a proof state",
     "difficulty": "foundation",
     "front": "What does sorry mean in this project?",
@@ -135,7 +135,7 @@
   {
     "id": "aim.formalization.proof-state.exact",
     "type": "example",
-    "stage": -10,
+    "stage": -11,
     "topic": "Reading a proof state",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P : Prop) (h : P) : P := by\n  -- your proof",

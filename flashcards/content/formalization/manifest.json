@@ -3,7 +3,7 @@
   "title": "Formalization",
   "stages": [
     {
-      "stage": -10,
+      "stage": -11,
       "title": "Reading a proof state",
       "file": "proof-state.json",
       "card_ids": [
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "stage": -9,
+      "stage": -10,
       "title": "Basic proof moves",
       "file": "basic-moves.json",
       "card_ids": [
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "stage": -8,
+      "stage": -9,
       "title": "And, or, and iff",
       "file": "connectives.json",
       "card_ids": [
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "stage": -7,
+      "stage": -8,
       "title": "Quantifiers and witnesses",
       "file": "quantifiers.json",
       "card_ids": [
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "stage": -6,
+      "stage": -7,
       "title": "Negation and contradiction",
       "file": "negation.json",
       "card_ids": [
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "stage": -5,
+      "stage": -6,
       "title": "Equality and rewriting",
       "file": "equality.json",
       "card_ids": [
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "stage": -4,
+      "stage": -5,
       "title": "Definitions and simplification",
       "file": "definitions.json",
       "card_ids": [
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "stage": -3,
+      "stage": -4,
       "title": "Structuring proofs and arguments",
       "file": "structure.json",
       "card_ids": [
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "stage": -2,
+      "stage": -3,
       "title": "Set interfaces in Lean",
       "file": "sets.json",
       "card_ids": [
@@ -138,6 +138,33 @@
         "aim.formalization.sets.union-elim",
         "aim.formalization.sets.indexed-union",
         "aim.formalization.sets.product"
+      ]
+    },
+    {
+      "stage": -2,
+      "title": "Ordered pairs",
+      "file": "pairs.json",
+      "card_ids": [
+        "aim.formalization.pairs.type",
+        "aim.formalization.pairs.projections",
+        "aim.formalization.pairs.fst",
+        "aim.formalization.pairs.exact-through",
+        "aim.formalization.pairs.change-at",
+        "aim.formalization.pairs.eta",
+        "aim.formalization.pairs.injEq",
+        "aim.formalization.pairs.injEq-name",
+        "aim.formalization.pairs.inj-obtain",
+        "aim.formalization.pairs.ext",
+        "aim.formalization.pairs.obtain-pair",
+        "aim.formalization.pairs.forall",
+        "aim.formalization.pairs.exists",
+        "aim.formalization.pairs.swap",
+        "aim.formalization.pairs.map",
+        "aim.formalization.pairs.uncurry",
+        "aim.formalization.pairs.triple",
+        "aim.formalization.pairs.pair-in-setOf",
+        "aim.formalization.pairs.pair-vs-set",
+        "aim.formalization.pairs.project-law"
       ]
     },
     {
@@ -160,452 +187,572 @@
   "cards": [
     {
       "id": "aim.formalization.proof-state.turnstile",
-      "stage": -10,
+      "stage": -11,
       "topic": "Reading a proof state",
       "type": "definition"
     },
     {
       "id": "aim.formalization.proof-state.hypothesis",
-      "stage": -10,
+      "stage": -11,
       "topic": "Reading a proof state",
       "type": "definition"
     },
     {
       "id": "aim.formalization.proof-state.element",
-      "stage": -10,
+      "stage": -11,
       "topic": "Reading a proof state",
       "type": "definition"
     },
     {
       "id": "aim.formalization.proof-state.prop",
-      "stage": -10,
+      "stage": -11,
       "topic": "Reading a proof state",
       "type": "definition"
     },
     {
       "id": "aim.formalization.proof-state.context",
-      "stage": -10,
+      "stage": -11,
       "topic": "Reading a proof state",
       "type": "definition"
     },
     {
       "id": "aim.formalization.proof-state.by",
-      "stage": -10,
+      "stage": -11,
       "topic": "Reading a proof state",
       "type": "definition"
     },
     {
       "id": "aim.formalization.proof-state.sorry",
-      "stage": -10,
+      "stage": -11,
       "topic": "Reading a proof state",
       "type": "definition"
     },
     {
       "id": "aim.formalization.proof-state.exact",
-      "stage": -10,
+      "stage": -11,
       "topic": "Reading a proof state",
       "type": "example"
     },
     {
       "id": "aim.formalization.basic-moves.intro",
-      "stage": -9,
+      "stage": -10,
       "topic": "Basic proof moves",
       "type": "example"
     },
     {
       "id": "aim.formalization.basic-moves.application",
-      "stage": -9,
+      "stage": -10,
       "topic": "Basic proof moves",
       "type": "example"
     },
     {
       "id": "aim.formalization.basic-moves.apply",
-      "stage": -9,
+      "stage": -10,
       "topic": "Basic proof moves",
       "type": "example"
     },
     {
       "id": "aim.formalization.basic-moves.have",
-      "stage": -9,
+      "stage": -10,
       "topic": "Basic proof moves",
       "type": "example"
     },
     {
       "id": "aim.formalization.basic-moves.have-block",
-      "stage": -9,
+      "stage": -10,
       "topic": "Basic proof moves",
       "type": "example"
     },
     {
       "id": "aim.formalization.basic-moves.show",
-      "stage": -9,
+      "stage": -10,
       "topic": "Basic proof moves",
       "type": "example"
     },
     {
       "id": "aim.formalization.basic-moves.refine",
-      "stage": -9,
+      "stage": -10,
       "topic": "Basic proof moves",
       "type": "example"
     },
     {
       "id": "aim.formalization.basic-moves.forward-backward",
-      "stage": -9,
+      "stage": -10,
       "topic": "Basic proof moves",
       "type": "definition"
     },
     {
       "id": "aim.formalization.connectives.and-intro",
-      "stage": -8,
+      "stage": -9,
       "topic": "And, or, and iff",
       "type": "example"
     },
     {
       "id": "aim.formalization.connectives.and-left",
-      "stage": -8,
+      "stage": -9,
       "topic": "And, or, and iff",
       "type": "example"
     },
     {
       "id": "aim.formalization.connectives.and-right",
-      "stage": -8,
+      "stage": -9,
       "topic": "And, or, and iff",
       "type": "example"
     },
     {
       "id": "aim.formalization.connectives.or-left",
-      "stage": -8,
+      "stage": -9,
       "topic": "And, or, and iff",
       "type": "example"
     },
     {
       "id": "aim.formalization.connectives.or-right",
-      "stage": -8,
+      "stage": -9,
       "topic": "And, or, and iff",
       "type": "example"
     },
     {
       "id": "aim.formalization.connectives.or-elim",
-      "stage": -8,
+      "stage": -9,
       "topic": "And, or, and iff",
       "type": "example"
     },
     {
       "id": "aim.formalization.connectives.iff-intro",
-      "stage": -8,
+      "stage": -9,
       "topic": "And, or, and iff",
       "type": "example"
     },
     {
       "id": "aim.formalization.connectives.iff-mp",
-      "stage": -8,
+      "stage": -9,
       "topic": "And, or, and iff",
       "type": "example"
     },
     {
       "id": "aim.formalization.connectives.iff-mpr",
-      "stage": -8,
+      "stage": -9,
       "topic": "And, or, and iff",
       "type": "example"
     },
     {
       "id": "aim.formalization.quantifiers.forall-intro",
-      "stage": -7,
+      "stage": -8,
       "topic": "Quantifiers and witnesses",
       "type": "example"
     },
     {
       "id": "aim.formalization.quantifiers.forall-elim",
-      "stage": -7,
+      "stage": -8,
       "topic": "Quantifiers and witnesses",
       "type": "example"
     },
     {
       "id": "aim.formalization.quantifiers.bounded",
-      "stage": -7,
+      "stage": -8,
       "topic": "Quantifiers and witnesses",
       "type": "example"
     },
     {
       "id": "aim.formalization.quantifiers.exists-intro",
-      "stage": -7,
+      "stage": -8,
       "topic": "Quantifiers and witnesses",
       "type": "example"
     },
     {
       "id": "aim.formalization.quantifiers.witness-refine",
-      "stage": -7,
+      "stage": -8,
       "topic": "Quantifiers and witnesses",
       "type": "example"
     },
     {
       "id": "aim.formalization.quantifiers.obtain",
-      "stage": -7,
+      "stage": -8,
       "topic": "Quantifiers and witnesses",
       "type": "example"
     },
     {
       "id": "aim.formalization.quantifiers.rcases-exists",
-      "stage": -7,
+      "stage": -8,
       "topic": "Quantifiers and witnesses",
       "type": "example"
     },
     {
       "id": "aim.formalization.quantifiers.use",
-      "stage": -7,
+      "stage": -8,
       "topic": "Quantifiers and witnesses",
       "type": "definition"
     },
     {
       "id": "aim.formalization.quantifiers.choose-spec",
-      "stage": -7,
+      "stage": -8,
       "topic": "Quantifiers and witnesses",
       "type": "example"
     },
     {
       "id": "aim.formalization.quantifiers.choose-vs-obtain",
-      "stage": -7,
+      "stage": -8,
       "topic": "Quantifiers and witnesses",
       "type": "definition"
     },
     {
       "id": "aim.formalization.negation.not-definition",
-      "stage": -6,
+      "stage": -7,
       "topic": "Negation and contradiction",
       "type": "definition"
     },
     {
       "id": "aim.formalization.negation.not-intro",
-      "stage": -6,
+      "stage": -7,
       "topic": "Negation and contradiction",
       "type": "example"
     },
     {
       "id": "aim.formalization.negation.false",
-      "stage": -6,
+      "stage": -7,
       "topic": "Negation and contradiction",
       "type": "example"
     },
     {
       "id": "aim.formalization.negation.false-elim",
-      "stage": -6,
+      "stage": -7,
       "topic": "Negation and contradiction",
       "type": "example"
     },
     {
       "id": "aim.formalization.negation.exfalso",
-      "stage": -6,
+      "stage": -7,
       "topic": "Negation and contradiction",
       "type": "example"
     },
     {
       "id": "aim.formalization.negation.contradiction",
-      "stage": -6,
+      "stage": -7,
       "topic": "Negation and contradiction",
       "type": "example"
     },
     {
       "id": "aim.formalization.negation.classical",
-      "stage": -6,
+      "stage": -7,
       "topic": "Negation and contradiction",
       "type": "example"
     },
     {
       "id": "aim.formalization.negation.contrapositive",
-      "stage": -6,
+      "stage": -7,
       "topic": "Negation and contradiction",
       "type": "example"
     },
     {
       "id": "aim.formalization.equality.rfl",
-      "stage": -5,
+      "stage": -6,
       "topic": "Equality and rewriting",
       "type": "example"
     },
     {
       "id": "aim.formalization.equality.rw",
-      "stage": -5,
+      "stage": -6,
       "topic": "Equality and rewriting",
       "type": "example"
     },
     {
       "id": "aim.formalization.equality.rw-reverse",
-      "stage": -5,
+      "stage": -6,
       "topic": "Equality and rewriting",
       "type": "example"
     },
     {
       "id": "aim.formalization.equality.rw-at",
-      "stage": -5,
+      "stage": -6,
       "topic": "Equality and rewriting",
       "type": "example"
     },
     {
       "id": "aim.formalization.equality.calc",
-      "stage": -5,
+      "stage": -6,
       "topic": "Equality and rewriting",
       "type": "example"
     },
     {
       "id": "aim.formalization.equality.subst",
-      "stage": -5,
+      "stage": -6,
       "topic": "Equality and rewriting",
       "type": "example"
     },
     {
       "id": "aim.formalization.equality.iff-rw",
-      "stage": -5,
+      "stage": -6,
       "topic": "Equality and rewriting",
       "type": "example"
     },
     {
       "id": "aim.formalization.equality.equality-iff",
-      "stage": -5,
+      "stage": -6,
       "topic": "Equality and rewriting",
       "type": "definition"
     },
     {
       "id": "aim.formalization.definitions.change",
-      "stage": -4,
+      "stage": -5,
       "topic": "Definitions and simplification",
       "type": "example"
     },
     {
       "id": "aim.formalization.definitions.unfold",
-      "stage": -4,
+      "stage": -5,
       "topic": "Definitions and simplification",
       "type": "example"
     },
     {
       "id": "aim.formalization.definitions.simp",
-      "stage": -4,
+      "stage": -5,
       "topic": "Definitions and simplification",
       "type": "example"
     },
     {
       "id": "aim.formalization.definitions.simpa",
-      "stage": -4,
+      "stage": -5,
       "topic": "Definitions and simplification",
       "type": "example"
     },
     {
       "id": "aim.formalization.definitions.simp-only",
-      "stage": -4,
+      "stage": -5,
       "topic": "Definitions and simplification",
       "type": "example"
     },
     {
       "id": "aim.formalization.definitions.simp-at",
-      "stage": -4,
+      "stage": -5,
       "topic": "Definitions and simplification",
       "type": "example"
     },
     {
       "id": "aim.formalization.definitions.rw-vs-simp",
-      "stage": -4,
+      "stage": -5,
       "topic": "Definitions and simplification",
       "type": "definition"
     },
     {
       "id": "aim.formalization.definitions.interface",
-      "stage": -4,
+      "stage": -5,
       "topic": "Definitions and simplification",
       "type": "definition"
     },
     {
       "id": "aim.formalization.structure.bullets",
-      "stage": -3,
+      "stage": -4,
       "topic": "Structuring proofs and arguments",
       "type": "example"
     },
     {
       "id": "aim.formalization.structure.rcases-and",
-      "stage": -3,
+      "stage": -4,
       "topic": "Structuring proofs and arguments",
       "type": "example"
     },
     {
       "id": "aim.formalization.structure.obtain-fact",
-      "stage": -3,
+      "stage": -4,
       "topic": "Structuring proofs and arguments",
       "type": "example"
     },
     {
       "id": "aim.formalization.structure.named",
-      "stage": -3,
+      "stage": -4,
       "topic": "Structuring proofs and arguments",
       "type": "example"
     },
     {
       "id": "aim.formalization.structure.implicit",
-      "stage": -3,
+      "stage": -4,
       "topic": "Structuring proofs and arguments",
       "type": "definition"
     },
     {
       "id": "aim.formalization.structure.underscore",
-      "stage": -3,
+      "stage": -4,
       "topic": "Structuring proofs and arguments",
       "type": "definition"
     },
     {
       "id": "aim.formalization.structure.cases",
-      "stage": -3,
+      "stage": -4,
       "topic": "Structuring proofs and arguments",
       "type": "example"
     },
     {
       "id": "aim.formalization.structure.scope",
-      "stage": -3,
+      "stage": -4,
       "topic": "Structuring proofs and arguments",
       "type": "definition"
     },
     {
       "id": "aim.formalization.sets.subset-apply",
-      "stage": -2,
+      "stage": -3,
       "topic": "Set interfaces in Lean",
       "type": "example"
     },
     {
       "id": "aim.formalization.sets.subset-intro",
-      "stage": -2,
+      "stage": -3,
       "topic": "Set interfaces in Lean",
       "type": "example"
     },
     {
       "id": "aim.formalization.sets.inter-elim",
-      "stage": -2,
+      "stage": -3,
       "topic": "Set interfaces in Lean",
       "type": "example"
     },
     {
       "id": "aim.formalization.sets.inter-intro",
-      "stage": -2,
+      "stage": -3,
       "topic": "Set interfaces in Lean",
       "type": "example"
     },
     {
       "id": "aim.formalization.sets.union-intro",
-      "stage": -2,
+      "stage": -3,
       "topic": "Set interfaces in Lean",
       "type": "example"
     },
     {
       "id": "aim.formalization.sets.union-elim",
-      "stage": -2,
+      "stage": -3,
       "topic": "Set interfaces in Lean",
       "type": "example"
     },
     {
       "id": "aim.formalization.sets.indexed-union",
-      "stage": -2,
+      "stage": -3,
       "topic": "Set interfaces in Lean",
       "type": "example"
     },
     {
       "id": "aim.formalization.sets.product",
-      "stage": -2,
+      "stage": -3,
       "topic": "Set interfaces in Lean",
+      "type": "definition"
+    },
+    {
+      "id": "aim.formalization.pairs.type",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "definition"
+    },
+    {
+      "id": "aim.formalization.pairs.projections",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "definition"
+    },
+    {
+      "id": "aim.formalization.pairs.fst",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.exact-through",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.change-at",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.eta",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.injEq",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.injEq-name",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "definition"
+    },
+    {
+      "id": "aim.formalization.pairs.inj-obtain",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.ext",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.obtain-pair",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.forall",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.exists",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.swap",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.map",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.uncurry",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.triple",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.pair-in-setOf",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "example"
+    },
+    {
+      "id": "aim.formalization.pairs.pair-vs-set",
+      "stage": -2,
+      "topic": "Ordered pairs",
+      "type": "definition"
+    },
+    {
+      "id": "aim.formalization.pairs.project-law",
+      "stage": -2,
+      "topic": "Ordered pairs",
       "type": "definition"
     },
     {

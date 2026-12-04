@@ -41,26 +41,78 @@ universe u v
 For a pair `p` that is not written out, use `x := p.1` and `y := p.2`. -/
 theorem mem_graph_iff {X : Type u} {Y : Type v} {f : X → Y} {x : X} {y : Y} :
     (x, y) ∈ graph f ↔ y = f x := by
-
-    sorry
+    constructor
+    . --
+      unfold graph
+      intro hpair
+      rw [Set.mem_setOf_iff] at hpair
+      change y = f x at hpair
+      exact hpair
+    . --
+      intro hfunc
+      rw [hfunc]
+      unfold graph
+      rw [Set.mem_setOf_iff]
 
 /-- The graph of a function is single-valued. -/
 theorem graph_singleValued {X : Type u} {Y : Type v} (f : X → Y) :
     (graph f).SingleValued := by
-  sorry
+  rw [Relation.SingleValued]
+  rw [graph]
+  intro x y1 y2
+  intro hpair1 hpair2
+  rw [Set.mem_setOf_iff] at hpair1
+  rw [Set.mem_setOf_iff] at hpair2
+  have hfx := f x
+  change y1 = f x at hpair1
+  change y2 = f x at hpair2
+  have hpair2 := hpair2.symm
+  exact Eq.trans hpair1 hpair2
+
 
 /-- The graph of a function is total. -/
 theorem graph_total {X : Type u} {Y : Type v} (f : X → Y) :
     (graph f).Total := by
-  sorry
+  rw [Relation.Total]
+  rw [graph]
+  intro x
+  refine ⟨f x, ?_⟩
+  rw [Set.mem_setOf_iff]
 
 /-- **Uniqueness.** Two functions with the same graph are equal. -/
 theorem graph_injective {X : Type u} {Y : Type v} {f g : X → Y}
     (h : graph f = graph g) :
     f = g := by
-  sorry
+  rw [graph] at h
+  rw [graph] at h
+  funext x
+  have hx : (x, f x) ∈ {p | p.snd = f p.fst} := by
+    rw [Set.mem_setOf_iff]
+  rw [h] at hx
+  rw [Set.mem_setOf_iff] at hx
+  exact hx
+
 
 namespace Relation
+
+
+
+/-- A relation is total and single-valued exactly when it is the graph of a
+function. -/
+theorem total_and_singleValued_iff {X : Type u} {Y : Type v} {R : Relation X Y} :
+    R.Total ∧ R.SingleValued ↔ ∃ f : X → Y, graph f = R := by
+  --rw [Total, SingleValued]
+  constructor
+  . --
+    intro A
+    sorry
+  · --
+    intro hF
+    obtain ⟨f, hf⟩ := hF
+    rw [← hf]
+    constructor
+    · exact graph_total f
+    · exact graph_singleValued f
 
 /-- **Existence.** A total single-valued relation is the graph of a
 function.
@@ -73,13 +125,8 @@ the witness satisfies `p`. -/
 theorem exists_graph_eq {X : Type u} {Y : Type v} {R : Relation X Y}
     (hT : R.Total) (hS : R.SingleValued) :
     ∃ f : X → Y, graph f = R := by
-  sorry
-
-/-- A relation is total and single-valued exactly when it is the graph of a
-function. -/
-theorem total_and_singleValued_iff {X : Type u} {Y : Type v} {R : Relation X Y} :
-    R.Total ∧ R.SingleValued ↔ ∃ f : X → Y, graph f = R := by
-  sorry
+  have f := total_and_singleValued_iff.mp (And.intro hT hS)
+  exact f
 
 end Relation
 

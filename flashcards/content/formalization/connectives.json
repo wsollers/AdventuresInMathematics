@@ -2,7 +2,7 @@
   {
     "id": "aim.formalization.connectives.and-intro",
     "type": "example",
-    "stage": -8,
+    "stage": -9,
     "topic": "And, or, and iff",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n  -- your proof",
@@ -26,7 +26,7 @@
   {
     "id": "aim.formalization.connectives.and-left",
     "type": "example",
-    "stage": -8,
+    "stage": -9,
     "topic": "And, or, and iff",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ∧ Q) : P := by\n  -- your proof",
@@ -50,7 +50,7 @@
   {
     "id": "aim.formalization.connectives.and-right",
     "type": "example",
-    "stage": -8,
+    "stage": -9,
     "topic": "And, or, and iff",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ∧ Q) : Q := by\n  -- your proof",
@@ -74,7 +74,7 @@
   {
     "id": "aim.formalization.connectives.or-left",
     "type": "example",
-    "stage": -8,
+    "stage": -9,
     "topic": "And, or, and iff",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (hp : P) : P ∨ Q := by\n  -- your proof",
@@ -98,7 +98,7 @@
   {
     "id": "aim.formalization.connectives.or-right",
     "type": "example",
-    "stage": -8,
+    "stage": -9,
     "topic": "And, or, and iff",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (hq : Q) : P ∨ Q := by\n  -- your proof",
@@ -122,7 +122,7 @@
   {
     "id": "aim.formalization.connectives.or-elim",
     "type": "example",
-    "stage": -8,
+    "stage": -9,
     "topic": "And, or, and iff",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q R : Prop) (h : P ∨ Q) (hp : P → R) (hq : Q → R) : R := by\n  -- your proof",
@@ -146,7 +146,7 @@
   {
     "id": "aim.formalization.connectives.iff-intro",
     "type": "example",
-    "stage": -8,
+    "stage": -9,
     "topic": "And, or, and iff",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (hpq : P → Q) (hqp : Q → P) : P ↔ Q := by\n  -- your proof",
@@ -170,7 +170,7 @@
   {
     "id": "aim.formalization.connectives.iff-mp",
     "type": "example",
-    "stage": -8,
+    "stage": -9,
     "topic": "And, or, and iff",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ↔ Q) (hp : P) : Q := by\n  -- your proof",
@@ -194,7 +194,7 @@
   {
     "id": "aim.formalization.connectives.iff-mpr",
     "type": "example",
-    "stage": -8,
+    "stage": -9,
     "topic": "And, or, and iff",
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : P ↔ Q) (hq : Q) : P := by\n  -- your proof",

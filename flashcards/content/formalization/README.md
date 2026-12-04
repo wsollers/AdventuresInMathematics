@@ -1,12 +1,12 @@
 # Formalization
 
-84 cards in ten topics, displayed before Logic and mathematical language.
+104 cards in eleven topics, displayed before Logic and mathematical language.
 The deck covers proof states, basic moves, connective introduction and elimination,
 quantifiers, negation, equality, definitions, proof structure, set interfaces,
-and common errors. All cards are immediately available; existing review IDs and
+Lean's ordered pair, and common errors. All cards are immediately available; existing review IDs and
 storage remain unchanged.
 
-`generate.py` owns both the card JSON and `Examples.lean`. Its 57 executable
+`generate.py` owns both the card JSON and `Examples.lean`. Its 72 executable
 answers are checked in Lean 4.32.1 with Lean, `Aim.Common.Tactics`, and the set
 membership interface. Conceptual and intentionally incorrect snippets are
 explanations, not standalone proofs. The set examples may depend transitively on
@@ -28,6 +28,26 @@ lake env lean flashcards/content/formalization/Examples.lean
 python scripts/check_conventions.py
 node --test flashcards/web/tests/*.test.mjs
 ```
+
+## Built-ins the project writes that no card shows
+
+```text
+python scripts/check_builtins.py
+```
+
+This builds the project and, if the build succeeds, lists two kinds of Lean
+built-in that the project's files write and no card of this deck shows:
+declarations of Lean's core library, such as `congrArg` or `if_pos`, and
+tactics, such as `by_cases`. Each line gives the number of uses and the first
+place. For a core declaration it also gives the statement as Lean prints it.
+`--known` adds the built-ins a card already shows. `--all` adds the core
+declarations a proof depends on without writing them, which a tactic or a
+notation put there.
+
+Lean reports which core declarations each project declaration depends on, from
+the compiled project. Whether the name is written, and whether a card shows
+it, are text matches. The list is a report and not a rule: the command exits
+with status 0 unless `--strict` is given, and CI does not run it.
 
 The web test suite needs jsdom and KaTeX, as for the existing decks. The web app
 renders Lean cards as plain, whitespace-preserving text. The grader gives
