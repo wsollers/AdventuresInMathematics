@@ -59,6 +59,7 @@ $A \times B$ & \texttt{A $\times^{s}$ B} & $\times$ is the product of two types;
 $(a, b) = \{\{a\}, \{a, b\}\}$ & \texttt{Set.kuratowskiPair a b} & (a, b) is Lean's ordered pair of the type X $\times$ Y, whose terms may have different types; the Kuratowski pair needs one type and has its own name \\
 $\langle a, b \rangle$ & \texttt{(a, b)} & Enderton's angle brackets are Lean's general constructor brackets; the ordered pair is written with parentheses, as Feferman writes it \\
 $\operatorname{dom} R,\ \operatorname{ran} R$ & \texttt{R.domain, R.range} & the domain and the range are named in words \\
+$R^{-1}$ & \texttt{R.converse} & $^{-1}$ is kept for the inverse in a field; the converse of a relation is named in words \\
 $X \text{ (as a set)}$ & \texttt{Set.univ} & a type is not a set; the set of all its elements has a name \\
 $|x|$ & \texttt{abs x} & no bar notation yet \\
 $a = \sup S$ & \texttt{IsLeastUpperBound S a} & the supremum is a relation until a function is defined \\

@@ -20,13 +20,17 @@ because it needs the graph of a function.
 which pairs belong to it, one shows that the set of pairs is total and
 single-valued.
 
-`Total` is about every element of the type `X`. Totality on a set `A` of
-elements of `X`, and the two mirror properties (no `y` is the output of two
-inputs; every `y` is an output), are in the design and are not written yet.
+`Total` is about every element of the type `X`. `R.TotalOn A` asks for an
+output only at the elements of a set `A`. It is the form needed when the
+inputs are a set and not a whole type, as for a function defined on the
+carrier set of a Peano system. `R.Total` is `R.TotalOn Set.univ`.
+
+The two mirror properties (no `y` is the output of two inputs; every `y` is
+an output) are in the design and are not written yet.
 
 Throughout, `X` and `Y` are types, `R` is a relation between elements of `X`
-and elements of `Y`, `x` is an element of `X`, and `y`, `y₁` and `y₂` are
-elements of `Y`.
+and elements of `Y`, `A` is a set of elements of `X`, `x` is an element of
+`X`, and `y`, `y₁` and `y₂` are elements of `Y`.
 
 Sources: Feferman, *The Number Systems*, §2.3, (2:3-32) and (2:3-33),
 p. 47; Enderton, *Elements of Set Theory*, chapter 3, p. 42; Jech, *Set
@@ -47,6 +51,11 @@ def SingleValued {X : Type u} {Y : Type v} (R : Relation X Y) : Prop :=
 /-- `R` is total: every `x` has at least one output. -/
 def Total {X : Type u} {Y : Type v} (R : Relation X Y) : Prop :=
   ∀ x : X, ∃ y : Y, (x, y) ∈ R
+
+/-- `R` is total on `A`: every `x ∈ A` has at least one output. Nothing is
+said about the elements outside `A`. -/
+def TotalOn {X : Type u} {Y : Type v} (R : Relation X Y) (A : Set X) : Prop :=
+  ∀ x : X, x ∈ A → ∃ y : Y, (x, y) ∈ R
 
 end Relation
 

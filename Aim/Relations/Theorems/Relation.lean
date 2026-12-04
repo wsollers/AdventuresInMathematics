@@ -2,7 +2,7 @@ import Aim.SetTheory.Theorems.Product
 import Aim.Relations.Interface.Relation
 
 /-!
-# Domain and range of a relation
+# Domain, range and converse of a relation
 
 Statements are exercises for the learner, ordered by dependency.
 
@@ -10,7 +10,9 @@ Throughout, `X` and `Y` are types, `R` is a relation between elements of `X`
 and elements of `Y`, `A` is a set of elements of `X`, `B` is a set of
 elements of `Y`, `x` is an element of `X` and `y` is an element of `Y`.
 
-Source: Feferman, *The Number Systems*, §2.3, p. 40.
+Sources: Feferman, *The Number Systems*, §2.3, p. 40, for the domain and the
+range; Givant, *Introduction to Relation Algebras*, §1.2, p. 6, for the
+converse.
 -/
 
 namespace Aim
@@ -101,6 +103,21 @@ theorem subset_prod_iff {X : Type u} {Y : Type v} {R : Relation X Y}
       have gg := Set.prod_mono llhs.1 llhs.2
       exact gg
     exact Set.subset_trans rInProd hProd
+
+-- ## The converse
+
+/-- The pair `(y, x)` belongs to the converse of `R` exactly when `(x, y)`
+belongs to `R`.
+
+For a pair `p` that is not written out, use `y := p.1` and `x := p.2`. -/
+theorem mem_converse_iff {X : Type u} {Y : Type v} {R : Relation X Y} {x : X} {y : Y} :
+    (y, x) ∈ R.converse ↔ (x, y) ∈ R := by
+  sorry
+
+/-- The converse of the converse of `R` is `R`. -/
+theorem converse_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
+    R.converse.converse = R := by
+  sorry
 
 end Relation
 end Aim

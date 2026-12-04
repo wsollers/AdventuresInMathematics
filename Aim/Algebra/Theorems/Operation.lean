@@ -9,6 +9,14 @@ import Aim.Algebra.Laws.Operation
 
 Each lemma assumes only the laws it uses, so it holds in every structure that
 has those laws: the natural numbers, the integers, and any field.
+
+Some lemmas prove one law from others: `add_zero` proves the right identity
+from the left identity and commutativity, and `add_left_cancel` proves
+cancellation from negation. Each such lemma is followed by an instance of
+the law's class in `Aim/Algebra/Laws/Operation.lean`, so a structure that
+has the hypotheses has the law. A structure that is given the law, or proves
+it another way, supplies the class itself: the natural numbers have
+`a + 0 = a` by definition and cancellation by induction.
 -/
 
 namespace Aim
@@ -43,6 +51,12 @@ corollary add_zero {R : Type u}
   [Zero R] [Add R] [IsZeroAdd R] [IsAddComm R] (x : R) : x + 0 = x := by
   rw [IsAddComm.add_comm x]
   rw [IsZeroAdd.zero_add]
+
+/-- With commutativity, a left identity for addition is a right identity.
+`add_zero` is the proof. -/
+instance {R : Type u} [Zero R] [Add R] [IsZeroAdd R] [IsAddComm R] :
+    IsAddZero R :=
+  ⟨add_zero⟩
 
 -- | `zero_add` | `0 + x = x` | `zero_add` (ax) | Z a |
 corollary zero_add {R : Type u}
@@ -114,6 +128,13 @@ proposition add_left_cancel {R : Type u}
   rw [add_zero] at h2
   exact h2
 
+/-- A structure with negation has cancellation on the left.
+`add_left_cancel` is the proof. -/
+instance {R : Type u}
+    [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R] :
+    IsAddLeftCancel R :=
+  ⟨add_left_cancel⟩
+
 -- | `proposition` | `add_right_cancel` | `y + x = z + x → y = z` | `add_left_cancel` | Z a.3° |
 proposition add_right_cancel {R : Type u}
   [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R]
@@ -127,6 +148,13 @@ proposition add_right_cancel {R : Type u}
   rw [add_zero] at h2
   rw [add_zero] at h2
   exact h2
+
+/-- A structure with negation has cancellation on the right.
+`add_right_cancel` is the proof. -/
+instance {R : Type u}
+    [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R] :
+    IsAddRightCancel R :=
+  ⟨add_right_cancel⟩
 
 -- | `proposition` | `add_eq_iff_eq_sub` | `x + a = b ↔ x = b - a` | `a + x = b ↔ x = b - a` | Z a.3° |
 proposition add_eq_iff_eq_sub {R : Type u}
@@ -332,6 +360,12 @@ corollary mul_one {R : Type u}
   rw [IsMulComm.mul_comm x]
   rw [IsOneMul.one_mul]
 
+/-- With commutativity, a left identity for multiplication is a right
+identity. `mul_one` is the proof. -/
+instance {R : Type u} [One R] [Mul R] [IsOneMul R] [IsMulComm R] :
+    IsMulOne R :=
+  ⟨mul_one⟩
+
 -- | `proposition` | `one_unique` (right) | `(∀ x, x * e = x) → e = 1` | `one_unique_left` | Z b.1° |
 proposition one_unique {R : Type u}
   [One R] [Mul R] [IsOneMul R]
@@ -512,5 +546,11 @@ corollary add_mul {R : Type u}
   rw [IsMulAdd.mul_add]
   rw [IsMulComm.mul_comm]
   rw [IsMulComm.mul_comm b c]
+
+/-- With commutativity, distributivity from the left gives distributivity
+from the right. `add_mul` is the proof. -/
+instance {R : Type u} [Add R] [Mul R] [IsMulComm R] [IsMulAdd R] :
+    IsAddMul R :=
+  ⟨add_mul⟩
 
 end Aim

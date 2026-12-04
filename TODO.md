@@ -139,6 +139,21 @@ Listing an item does not authorize work on it in an unrelated task.
   written: the converse, `Injective`, `SurjectiveOn`, `TotalOn`, the
   duality theorems, `IsFunctionGraph`, the other views of a function, and
   every later stage.
+- **Progress (3 December 2026):** the user limited this pass to what the
+  natural numbers use. Written: `Relation.converse`
+  ([Interface/Relation.lean](Aim/Relations/Interface/Relation.lean)) and
+  `Relation.TotalOn`
+  ([Interface/FunctionGraph.lean](Aim/Relations/Interface/FunctionGraph.lean)),
+  with four learner stubs: `mem_converse_iff` and `converse_converse` in
+  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean), and
+  `totalOn_iff_subset_domain` and `totalOn_univ_iff` in the new
+  [Theorems/FunctionGraph.lean](Aim/Relations/Theorems/FunctionGraph.lean).
+  All four were proved in a scratch file. `lake build` passes. The
+  deviation `R⁻¹` → `R.converse` is in `Aim/Common/conventions.json`.
+  Still not written: image, preimage, composition, identity, restrictions,
+  `Injective`, `SurjectiveOn`, the duality theorems, `IsFunctionGraph`,
+  the other views of a function, and every later stage. The six stubs in
+  `Aim/Functions/Theorems/Graph.lean` are still open.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
@@ -273,8 +288,10 @@ Listing an item does not authorize work on it in an unrelated task.
 ## NAT-001 — Peano systems, iteration, and arithmetic on the natural numbers
 
 - **Status:** planned (plan written 30 November 2026 and revised 3 December
-  2026; of its ten decisions, 1, 2, 3, 4, 5, 7, 8 and 9 are settled and 6
-  and 10 are open; writing the Lean files needs explicit authorization).
+  2026; of its ten decisions, 1, 2, 3, 4, 5, 7, 8, 9 and 10 are settled
+  and 6 is open; stage 4 and step L0 were written on 3 December 2026 on
+  the user's instruction, and each later step needs the one before it
+  proved).
   **Direction since 3 December 2026: formalize Landau, *Foundations of
   Analysis*, Chapter I, as closely as possible, at base 0.**
 - **Scope:** eleven stages, numbered 0 to 9 with 1b. The Peano system shown
@@ -302,8 +319,39 @@ Listing an item does not authorize work on it in an unrelated task.
   relation is a generated set of pairs, so the proof of the iteration
   theorem waits for layer 2 of IND-001. Stage 0 now also needs
   `Relation.converse`, and stage 2 on a carrier set needs
-  `Relation.TotalOn` (decision 6, open); both are in the SET-001 design and
-  are not written.
+  `Relation.TotalOn` (decision 6, open); both were written on 3 December
+  2026 (see SET-001).
+- **Progress (3 December 2026): stage 4 written, the first Lean of this
+  plan.** Seven one-sided law classes were added to
+  [Laws/Operation.lean](Aim/Algebra/Laws/Operation.lean): `IsAddZero`,
+  `IsMulOne`, `IsZeroMul`, `IsMulZero`, `IsAddMul`, `IsAddLeftCancel`,
+  `IsAddRightCancel`. The bundles the natural numbers will certify against
+  are in [Structures/Monoid.lean](Aim/Algebra/Structures/Monoid.lean) and
+  [Structures/Semiring.lean](Aim/Algebra/Structures/Semiring.lean). A field
+  has each new law by an instance that cites the lemma already proved for
+  it; no existing lemma was changed. Evidence: `lake build` passes, and
+  [tests/Algebra.lean](tests/Algebra.lean) inhabits the bundles and derives
+  `CommSemiring` and `AddCancelCommMonoid` for any field. This adds no
+  proof hole. Not written: any certificate for the natural numbers, and
+  every other stage. The general laws for an arbitrary operation (track A
+  in full) are not written; the user asked to discuss them next.
+- **Progress (3 December 2026, later): step L0 written on the user's
+  instruction; its proofs are open.** The contract
+  ([Interface/NaturalNumbers.lean](Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean))
+  carries `+` and `*` with the four equations `add_base`, `add_succ`,
+  `mul_base` and `mul_succ` (decision 10), and writes the base `0` through
+  a `Zero` instance (stage 5). The
+  [LeanNat certificate](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/Satisfies/NaturalNumbers.lean)
+  supplies `Nat.add` and `Nat.mul`; its seven proof fields are learner
+  stubs (three were there before, four are new).
+  [Theorems/Axioms.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Axioms.lean)
+  maps Landau's five axioms to the contract and states Axiom 5 for a set
+  as one stub. All eight were proved in a scratch file. `lake build`
+  passes. Also recorded in the plan: one contract with the algebra proved
+  from it and no further split now; three readings of the contract (model
+  theory, universal algebra, flat) as context only; and the discussion of
+  general operation laws, where plain `op a b` is recommended and not
+  settled. Next, when L0 is proved: L1, Landau's Theorems 1–3.
 - **Design change (3 December 2026):** the Peano system is a triple of
   carrier set, step and start, `IsPeanoSystem S f a`, with the class
   `PeanoSystem N` as the triple on the whole type. Induction is stated once
@@ -343,9 +391,10 @@ Listing an item does not authorize work on it in an unrelated task.
   needs neither [Graph.lean](Aim/Functions/Theorems/Graph.lean), the
   triple nor the iteration theorem: Landau proves that `+` and `·` exist
   directly (Theorems 4 and 28). Both parts of Theorem 4 were proved in a
-  scratch file on an abstract `PeanoSystem`. Open and needed first:
-  decision 10, whether `+` is defined from Theorem 4 or carried by the
-  contract.
+  scratch file on an abstract `PeanoSystem`. Decision 10 was settled
+  later the same day: the contract carries `+` and `·`, the construction
+  supplies them, and Theorems 4 and 28 are kept as existence and uniqueness
+  theorems, not as the definitions. Nothing is open ahead of step L0.
 - **Design change (3 December 2026, fourth): base 0.** The user chose to
   formalize the chapter for the zero-based system, so Lean's `Nat` is the
   model directly. This supersedes "his base `1`" in the third change.

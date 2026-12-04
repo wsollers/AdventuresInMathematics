@@ -43,6 +43,14 @@ proposition zero_mul {F : Type u} [Field F] (a : F) : 0 * a = 0 := by
   rw [IsMulComm.mul_comm]
   exact mul_zero a
 
+/-- In a field zero is absorbing on the right. `mul_zero` is the proof. -/
+instance {F : Type u} [Field F] : IsMulZero F :=
+  ⟨mul_zero⟩
+
+/-- In a field zero is absorbing on the left. `zero_mul` is the proof. -/
+instance {F : Type u} [Field F] : IsZeroMul F :=
+  ⟨zero_mul⟩
+
 /-- A negated left factor negates the product. -/
 lemma neg_mul {F : Type u} [Field F] (a b : F) : (-a) * b = -(a * b) := by
   have h : b * 0 = 0 := mul_zero b

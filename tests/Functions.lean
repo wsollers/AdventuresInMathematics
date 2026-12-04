@@ -1,5 +1,6 @@
 import Aim.SetTheory.Theorems.Subset
 import Aim.Functions.Theorems.Graph
+import Aim.Relations.Theorems.FunctionGraph
 
 /-! Checks for single-valued and total relations and for the graph of a
 function: what each definition denotes, that the graph is a relation, and
@@ -23,6 +24,15 @@ example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) :
 example {X : Type u} {Y : Type v} (f : X → Y) :
     Aim.graph f = {p | p.2 = f p.1} := by
   rfl
+
+example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) (A : Aim.Set X) :
+    R.TotalOn A = ∀ x : X, x ∈ A → ∃ y : Y, (x, y) ∈ R := by
+  rfl
+
+-- Every relation is total on the empty set, including the empty relation.
+example {X : Type u} {Y : Type v} : (∅ : Aim.Relation X Y).TotalOn ∅ := by
+  intro x hx
+  exact absurd hx Aim.Set.notMem_empty
 
 -- The graph of a function is a relation, and so a set of pairs.
 example {X : Type u} {Y : Type v} (f : X → Y) : Aim.Relation X Y :=

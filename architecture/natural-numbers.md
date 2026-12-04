@@ -74,7 +74,7 @@ not depend on the system of natural numbers.
 
 Written 30 November 2026 and tracked as NAT-001 in the root `TODO.md`. It is
 a plan, not authorization to write the Lean files. Of its ten decisions,
-eight were settled on 3 December 2026 and two are open; see
+nine were settled on 3 December 2026 and one is open; see
 [open decisions](#open-decisions). The definitions below and the statements
 marked *checked* were typechecked in a scratch file; no Lean file was added.
 
@@ -141,7 +141,7 @@ The chapter has no exponentiation and no recursion theorem.
 | Zero-based system first (the recommendation of decision 1) | Kept. For a few hours this plan said one-based first; the user then chose base `0` for the Landau work too |
 | `+` exists by the iteration theorem (stages 2 and 6) | `+` exists by Landau's Theorem 4. The iteration theorem is not on the path to arithmetic |
 | Exponentiation as stage 9 | Deferred again; it is not in Chapter I |
-| The contract carries `+` and the construction supplies it | Open again as decision 10: Landau defines `+` from the axioms alone |
+| The contract carries `+` and the construction supplies it | Kept (decision 10, settled). Landau's Theorem 4 is a theorem about that `+`, not its definition |
 
 **What it does not change.** The triple, the generated sets, the iteration
 theorem and the isomorphism of Peano systems are not in Landau. They stay
@@ -163,6 +163,25 @@ the stage of the [earlier table](#stages) that held the same material.
 | L2 | Theorem 4 and Definition 1; Theorems 5–9 | L1 | 6 |
 | L3 | Definitions 2–5; Theorems 10–27 | L2 | 1b |
 | L4 | Theorem 28 and Definition 6; Theorems 29–36 | L3 | 8 |
+
+**L0 was written on 3 December 2026; its proofs are open.**
+
+- The contract
+  `Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean` now
+  carries `+` and `*` with four equations as fields: `add_base`,
+  `add_succ`, `mul_base`, `mul_succ`. The base is written `0` through a
+  `Zero` instance, which replaces the earlier `OfNat` instance (stage 5).
+  `add_base` and `mul_base` are also the laws `IsAddZero` and `IsMulZero`,
+  by instances.
+- The `LeanNat` certificate supplies `Nat.add` and `Nat.mul`. Its seven
+  proof fields are learner stubs: the three Peano axioms and the four
+  equations.
+- `Theorems/Axioms.lean` maps Landau's five axioms to the contract and
+  states Axiom 5 for a set, `mem_of_zero_mem_of_succ_mem`, as a stub.
+- All eight were proved in a scratch file, so each is provable as stated.
+  `lake build` passes.
+
+L1 (Theorems 1–3) is not written. It starts when L0 is proved.
 
 Each step is definitions, then statements, then proofs, and the next step
 starts when the one before it is proved. None of L0 to L4 needs
@@ -504,9 +523,10 @@ For `+` the defining statements are the two equations of
 [the base and addition](#the-base-and-addition). Every other law belongs to
 step 2.
 
-**The contract carries the operations.** *Open again as decision 10 since
-the direction to follow Landau, who defines `+` from the axioms by
-Theorem 4.* Step 2 cannot state that `+` is
+**The contract carries the operations.** *Reopened as decision 10 when the
+direction became to follow Landau, who defines `+` from the axioms by
+Theorem 4, and settled the same day: the contract carries them.* Step 2
+cannot state that `+` is
 associative unless the contract has a `+`. So the operations are data that
 the construction supplies, and the contract adds a statement that pins each
 one down. The iteration theorem then shows two things about that statement:
@@ -518,6 +538,54 @@ define it by recursion on every model: a model must have exactly one `+`.
 If `+` were defined by `recurse` for every model, Lean's `Nat` would carry
 two additions, its own and the recursive one, equal by a theorem and not by
 definition. Rewriting would then fail between them.
+
+**One contract, two kinds of fact.** Agreed with the user on 3 December
+2026, after decision 10.
+
+- The contract is one class. It holds the Peano system, the operations
+  `+` and `*`, and the two equations that define each operation. Nothing
+  else is asked of a model.
+- The algebra is not a second set of requirements. Each law is one of
+  Landau's theorems, proved once from the contract, and it arrives as an
+  instance of its adjective. Whoever assumes `[NaturalNumbers N]` has the
+  nouns as well, so from the outside there is one requirement.
+- The Peano facts and the algebra facts are different in kind, and the
+  difference is what happens in a larger number system.
+
+  | Kind | Examples | In the integers, the rationals, the reals |
+  | --- | --- | --- |
+  | Algebra facts | associative, commutative, identities, distributive, cancellation for `+` | still true |
+  | Peano facts | induction, `0` is not a successor, the least-element principle | false |
+
+  So a lemma is stated on the laws it uses and not on the natural numbers.
+  It is then already proved for the number systems the natural numbers are
+  embedded in.
+- No further split is made now. The user's words: it can be split later if
+  that is needed.
+- Exponentiation is not part of a monoid. It is neither associative nor
+  commutative, and `1` is an identity for it on the right only. When it is
+  written it joins the contract as a third operation with two equations,
+  and its laws relate it to `+` and `*`.
+
+**Three readings of one contract.** Raised by the user on 3 December 2026.
+Recorded as context; none of it is planned or authorized.
+
+| Reading | The language is | A law is |
+| --- | --- | --- |
+| Model theory | data: the symbols `0`, `S`, `+`, `·`, `<` with their arities | a sentence; "the structure satisfies it" is a defined relation |
+| Universal algebra | data: operation symbols with arities, and no relations | an equation between terms |
+| Flat algebraic | Lean itself | a Lean proposition in a class |
+
+The contract above is the third reading and is the one proofs use. The
+other two would each be a certificate built from it, in that direction
+only. They are not equivalent to it. First-order Peano arithmetic has
+models that are not the natural numbers, so satisfying its sentences does
+not give the contract. Universal algebra states only equations, so it
+covers "commutative semiring" and not cancellation, injectivity of the
+successor or induction; what it adds is that the natural numbers are the
+initial algebra for one constant and one unary operation, which is the
+iteration theorem. What this asks of the present work is already done:
+operations are plain data and each law is its own proposition.
 
 **The default model.** One fixed type is the natural numbers for every
 subject that does not need to be generic. It is `LeanNat`, which is Lean's
@@ -738,23 +806,45 @@ proves. For the zero-based natural numbers:
 
 | Law | Natural numbers | Field | Class today |
 | --- | --- | --- | --- |
-| `a + 0 = a` | defining equation | theorem, from commutativity | missing |
+| `a + 0 = a` | defining equation | theorem, from commutativity | `IsAddZero` |
 | `0 + a = a` | theorem, by induction | axiom | `IsZeroAdd` |
 | `+` associative, commutative | theorems | axioms | present |
-| cancellation for `+`, left and right | theorems | theorems, from inverses | missing |
-| `a * 0 = 0` | defining equation | theorem | missing |
-| `0 * a = 0` | theorem | theorem | missing |
-| `a * 1 = a` | theorem | theorem, from commutativity | missing |
+| cancellation for `+`, left and right | theorems | theorems, from inverses | `IsAddLeftCancel`, `IsAddRightCancel` |
+| `a * 0 = 0` | defining equation | theorem | `IsMulZero` |
+| `0 * a = 0` | theorem | theorem | `IsZeroMul` |
+| `a * 1 = a` | theorem | theorem, from commutativity | `IsMulOne` |
 | `1 * a = a` | theorem | axiom | `IsOneMul` |
 | `a * (b + c) = a * b + a * c` | theorem | axiom | `IsMulAdd` |
-| `(a + b) * c = a * c + b * c` | theorem | theorem, from commutativity | missing |
+| `(a + b) * c = a * c + b * c` | theorem | theorem, from commutativity | `IsAddMul` |
 
 Each law exists once for `+` and once for `*`. The
 [operations design](relations-functions-maps.md#operations) states each
 law once for any operation, with these classes as its instances. That is
 not taken up until the duplication costs something.
 
-The laws that `Aim/Algebra/Laws/Operation.lean` lacks and stage 6 needs:
+**Written on 3 December 2026.** The seven classes marked in the table
+above are in `Aim/Algebra/Laws/Operation.lean`. The bundles are in
+`Aim/Algebra/Structures/Monoid.lean` (`AddSemigroup`, `AddMonoid`,
+`AddCommMonoid`, `AddCancelCommMonoid`, `Semigroup`, `Monoid`,
+`CommMonoid`) and `Aim/Algebra/Structures/Semiring.lean` (`CommSemiring`).
+Each is written twice, for `+` and for `*`, because the laws are stated at
+a notation.
+
+A field has every one of the new laws. The lemmas that already proved them
+(`add_zero`, `mul_one`, `add_mul`, `add_left_cancel`, `add_right_cancel`,
+`mul_zero`, `zero_mul`) are unchanged, and each is now followed by an
+instance of the law's class. `tests/Algebra.lean` checks that the bundles
+can be inhabited and that a field satisfies `CommSemiring` and
+`AddCancelCommMonoid` with nothing filled in by hand.
+
+Not written: the certificates that the natural numbers satisfy these
+bundles. They belong to stages 6 and 8. Also not done: the existing lemmas
+still assume the laws a field is given. `zero_unique`, for example, assumes
+a left identity and commutativity where a right identity alone would do.
+The flashcard deck teaches those hypotheses and proofs, so they were left
+as they are.
+
+The laws that `Aim/Algebra/Laws/Operation.lean` lacked and stage 6 needs:
 
 | Law | Statement | Why now |
 | --- | --- | --- |
@@ -783,6 +873,13 @@ class IsAddSucc (N : Type u) [PeanoSystem N] [Add N] : Prop where
   add_succ : ∀ m n : N, m + succ n = succ (m + n)
 ```
 
+*Written differently on 3 December 2026.* There is no `IsAddSucc` class.
+The equation is the field `add_succ` of the contract `NaturalNumbers`,
+beside `add_base`, `mul_base` and `mul_succ`. A separate class was for
+sharing the equation between a zero-based and a one-based system. Landau's
+one-based system is now a certificate on the nonzero elements and has no
+class of its own, so nothing shares it.
+
 The other equation is where the two bases differ.
 
 | | Base equation | Is a general law |
@@ -806,8 +903,8 @@ instance; the two zeros agree by `rfl`.
 
 ### Open decisions
 
-Each has a recommendation. Decisions 1, 2, 3, 4, 5, 7, 8 and 9 were settled
-with the user on 3 December 2026. Decisions 6 and 10 are open.
+Each has a recommendation. Decisions 1, 2, 3, 4, 5, 7, 8, 9 and 10 were
+settled with the user on 3 December 2026. Decision 6 is open.
 
 1. **Where the choice of base sits.** Recommended: `IsAddSucc` on
    `PeanoSystem`, the base equation on the marker, the laws proved for the
@@ -921,9 +1018,28 @@ with the user on 3 December 2026. Decisions 6 and 10 are open.
       but reads as "such a `+` exists and is unique". The default model
       computes. The cost: Definition 1 is no longer a definition.
 
-    Theorems 5 to 36 and their proofs are the same either way. Recommended:
-    the faithful form, since the direction is to formalize the book. Not
-    settled; the same choice applies to `·` in Theorem 28.
+    Theorems 5 to 36 and their proofs are the same either way. First
+    recommended: the faithful form, since the direction is to formalize
+    the book.
+
+    *Settled by the user on 3 December 2026:* the contract form, for `+`
+    and for `·`. The construction supplies the operation, and two equations
+    pin it down: `a + 0 = a`, which is the general law `IsAddZero`, and
+    `m + succ n = succ (m + n)`, the class `IsAddSucc`. Theorem 4 is kept
+    as a theorem in two parts. Uniqueness: any `g` satisfying the two
+    equations equals `+`. Existence: every Peano system has such an
+    operation, by Landau's proof. So Definition 1 is not a definition here,
+    his theorem and its proof are kept, `+` computes on the default model,
+    and the AGENTS.md rule that a construction supplies `+` has no
+    exception. The recommendation changed after the sketch below.
+
+    *Checked in a scratch file, on an abstract `PeanoSystem` with `0` the
+    base:* from the two equations alone, the uniqueness half of Theorem 4,
+    `0 + n = n`, `succ m + n = succ (m + n)`, Theorems 5, 6 and 8,
+    Theorem 7 with `x ≠ 0` and its counterexample, and `a + b ≠ 0` when
+    `b ≠ 0`. With those five laws as instances, `AddCancelCommMonoid N`
+    holds with nothing filled in by hand. On Lean's `Nat` with `Nat.add`
+    both equations hold by `rfl`. None of this is in the repository.
 
 ### Files
 
@@ -943,9 +1059,10 @@ Aim/PeanoSystem/Theorems/Iteration.lean         3.4 on a triple
 Aim/PeanoSystem/Theorems/Recursion.lean         recursion and recurse (present)
 Aim/PeanoSystem/Theorems/Isomorphism.lean       3.5
 Aim/PeanoSystem/Theorems/IndexedRecursion.lean  3.4′
-Aim/PeanoSystem/Interface/Addition.lean         IsAddSucc
+(not needed)                                    IsAddSucc: add_succ is a field of the contract
 Aim/NumberSystems/NaturalNumbers/Theorems/      the Landau track, one file for each of his sections:
-                                                Axioms (Theorems 1–3), Addition, Ordering, Multiplication
+                                                Axioms (present; Theorems 1–3 to come), Addition,
+                                                Ordering, Multiplication
 Aim/NumberSystems/NaturalNumbers/Satisfies/     step 2: the contract satisfies the algebra and the order
 Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/
                                                 the default model: its operations, the computable

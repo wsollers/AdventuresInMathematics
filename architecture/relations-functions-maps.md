@@ -673,6 +673,39 @@ and identity laws are the typed statements listed for maps under
 
 Below, `a ∗ b` abbreviates `op a b`.
 
+Discussed with the user on 3 December 2026, and tried in a scratch file.
+None of the general laws is written.
+
+- A law takes the operation alone: `Commutative op` is
+  `∀ a b, op a b = op b a`. The type `X → X → X` already names the three
+  sets. A set appears only when the carrier is a subset, and then it is a
+  separate argument: `ClosedUnder op A`, `CommutativeOn op A`. The
+  operation, the set and the closure proof are not bundled into one
+  object, so `+`, `*`, `∪` and `∩` are operations as they stand. This is
+  the shape of `IsPeanoSystem S f a`.
+- A noun can be a statement about an operation and its identity,
+  `IsCommMonoid op e`, used once for `+` with `0` and once for `*` with
+  `1`. Whether this replaces the doubled bundles in
+  `Aim/Algebra/Structures/Monoid.lean` is not decided.
+- The notation mixins stay. A general law at `+` reads
+  `(fun a b => a + b) a 0 = a`. `exact` accepts it for `a + 0 = a`, and
+  `rw` does not find it in the goal.
+- `op.Associative` works only when `op` is declared with the type
+  `BinaryOperation X`. On a bare function the name is written in front:
+  `BinaryOperation.Associative (fun a b => a + b)`.
+- Notation for an abstract operation. A local infix can stand for a
+  section variable `op`, which needs `variable {X} (op : X → X → X)` and so
+  breaks the rule that a theorem writes its own type binders; it cannot
+  pick up a theorem's own binder. A notation that carries the operation,
+  `a ⋆[op] b`, keeps the rule and is no shorter than `op a b`.
+  Recommended, and not settled: write `op a b` and `f a` in the general
+  laws. Prefix, postfix and infix notation belong to the concrete
+  operations, which have them already. Landau's `x'` cannot be a postfix,
+  because Lean reads `x'` as a name.
+- Commutativity needs only the two inputs alike. A distance has
+  `d a b = d b a` with values in another type. The laws are stated for
+  `X → X → X` first; the form for `X → X → Y` waits for the metric.
+
 ### Laws of one operation
 
 Three laws have no sides.
@@ -782,6 +815,14 @@ The field axioms are one-sided: a left identity, a right inverse and left
 distributivity. `add_zero`, `neg_add` and `add_mul` supply the other side
 from commutativity. That is one general theorem about sides, proved three
 times today.
+
+Since 3 December 2026 the other sides have mixins of their own, for the
+natural numbers: `IsAddZero`, `IsMulOne`, `IsZeroMul`, `IsMulZero`,
+`IsAddMul`, `IsAddLeftCancel` and `IsAddRightCancel`. In the general
+vocabulary they are `IsRightIdentity 0` for `+`, `IsRightIdentity 1` for
+`*`, `IsLeftAbsorbing 0` and `IsRightAbsorbing 0` for `*`,
+`RightDistributiveOver`, `LeftCancellative` and `RightCancellative`. The
+general laws themselves are still not written.
 
 The set theorems already proved are instances too.
 

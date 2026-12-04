@@ -125,6 +125,12 @@
       "source": "Aim/Relations/Interface/Relation.lean"
     },
     {
+      "standard": "R^{-1}",
+      "lean": "R.converse",
+      "why": "⁻¹ is kept for the inverse in a field; the converse of a relation is named in words",
+      "source": "Aim/Relations/Interface/Relation.lean"
+    },
+    {
       "standard": "X \\text{ (as a set)}",
       "lean": "Set.univ",
       "why": "a type is not a set; the set of all its elements has a name",

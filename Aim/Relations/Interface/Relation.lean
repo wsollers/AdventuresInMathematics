@@ -20,8 +20,10 @@ Lean has no type of relations. It writes a relation as a two-place predicate
 part of the design in `architecture/relations-functions-maps.md`.
 
 Sources: Feferman, *The Number Systems*, §2.3, pp. 39–40; Enderton,
-*Elements of Set Theory*, chapter 3, p. 40; Jech, *Set Theory*, 3rd edition,
-chapter 1, p. 10. The reading guide is `Aim/Relations/READINGS.MD`.
+*Elements of Set Theory*, chapter 3, p. 40, and p. 44 for the converse,
+which he calls the inverse; Jech, *Set Theory*, 3rd edition, chapter 1,
+p. 10; Givant, *Introduction to Relation Algebras*, §1.2, p. 6, for the
+converse. The reading guide is `Aim/Relations/READINGS.MD`.
 -/
 
 namespace Aim
@@ -44,6 +46,15 @@ def domain {X : Type u} {Y : Type v} (R : Relation X Y) : Set X :=
 `x`. Feferman (2:3-16). -/
 def range {X : Type u} {Y : Type v} (R : Relation X Y) : Set Y :=
   {y | ∃ x : X, (x, y) ∈ R}
+
+/-- The converse of `R`: the pairs of `R` with their entries exchanged. The
+pair `(y, x)` belongs to the converse exactly when `(x, y) ∈ R`.
+
+The converse of a relation between elements of `X` and elements of `Y` is a
+relation between elements of `Y` and elements of `X`. Textbooks write it
+`R⁻¹`; here `⁻¹` is kept for the inverse in a field. -/
+def converse {X : Type u} {Y : Type v} (R : Relation X Y) : Relation Y X :=
+  {p | (p.2, p.1) ∈ R}
 
 end Relation
 

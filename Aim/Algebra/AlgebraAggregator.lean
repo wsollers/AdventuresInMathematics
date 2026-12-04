@@ -3,6 +3,8 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Laws.Operation
 import Aim.Algebra.Laws.Ordered
+import Aim.Algebra.Structures.Monoid
+import Aim.Algebra.Structures.Semiring
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Structures.PositiveCone
 import Aim.Algebra.Numerals
@@ -24,14 +26,20 @@ analysis is stated over. The layout was settled with the user on
 
 | Folder | Holds | Today |
 |---|---|---|
-| `Laws/` | one class per axiom | `Operation.lean`: associativity, commutativity, identity, inverse, distributivity. `Ordered.lean`: the order compatible with `+` and `*` |
-| `Structures/` | the bundles of laws | `Field.lean`: `Field`, `OrderedField`, `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
+| `Laws/` | one class per law, and one per side where a law has two | `Operation.lean`: associativity, commutativity, identity, absorbing element, inverse, distributivity, cancellation. `Ordered.lean`: the order compatible with `+` and `*` |
+| `Structures/` | the bundles of laws | `Monoid.lean`: semigroup, monoid and commutative monoid, written with `+` and with `*`. `Semiring.lean`: `CommSemiring`. `Field.lean`: `Field`, `OrderedField`, `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
 | `Theorems/` | the lemmas derived from the laws | `Operation`, `Field`, `OrderedField`, `AbsoluteValue`, `CompleteOrderedField`, `PositiveCone` |
 
 A structure is a noun (`Field`) and its adjectives (ordered, complete). An
 adjective is one or more law classes, so it applies to every structure that
 has the operations it mentions. A structure file is added when the first
-number system certifies against it.
+number system certifies against it. `Monoid.lean` and `Semiring.lean` hold
+the nouns the natural numbers will certify against. Their certificates are
+not written yet, and `Field` is not built from them.
+
+A law with a left and a right form is two classes. Where one side follows
+from other laws, `Theorems/` proves it and gives the instance, so a lemma
+may assume either side.
 
 A lemma assumes only the laws it uses. `Theorems/Operation.lean` holds the
 lemmas that need no whole structure, so they hold for the natural numbers

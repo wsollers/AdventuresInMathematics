@@ -70,6 +70,20 @@ example {X : Type u} {Y : Type v} (C : Aim.Collection (X × Y)) : Aim.Relation X
 example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) : R ⊆ R :=
   Aim.Set.subset_refl R
 
+-- ## The converse
+
+-- The converse exchanges the two types.
+example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) : Aim.Relation Y X :=
+  R.converse
+
+example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) :
+    R.converse = {p | (p.2, p.1) ∈ R} := by
+  rfl
+
+-- The converse is a relation, so it is a set and has a domain and a range.
+example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) : Aim.Set Y :=
+  R.converse.domain
+
 -- A product of two sets is a relation.
 example {X : Type u} {Y : Type v} (A : Aim.Set X) (B : Aim.Set Y) : Aim.Relation X Y :=
   A ×ˢ B
