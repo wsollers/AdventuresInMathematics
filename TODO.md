@@ -8,6 +8,19 @@ Statuses: **planned** (agreed, not started), **active** (under way),
 **deferred** (wait for the stated trigger), **done** (completion condition met).
 Listing an item does not authorize work on it in an unrelated task.
 
+## TRIG-001 — Flashcards at every 15-degree increment
+
+- **Status:** done (4 December 2026; local content, not published).
+- **Scope:** degree/radian conversions both ways, exact sine and cosine, and
+  unit-circle arc length from 0° through 360° inclusive.
+- **Completion condition:** generated cards cover every 15° step, navigation
+  includes them, existing IDs remain stable, and web checks pass.
+- **Evidence:** [generator](flashcards/content/calculus/generate.py),
+  [angle cards](flashcards/content/calculus/angles.json), and
+  [exact values](flashcards/content/calculus/trig-definitions.json). Added 83
+  cards; all 25 web tests pass, including KaTeX rendering. All 50 sine/cosine
+  answers were numerically checked. Hosted publication is not part of this item.
+
 ## FORM-001 — Formalization flashcards before Logic
 
 - **Status:** active (3 December 2026; local implementation complete, publication pending).
@@ -304,9 +317,11 @@ Listing an item does not authorize work on it in an unrelated task.
   2026; of its ten decisions, 1, 2, 3, 4, 5, 7, 8, 9 and 10 are settled
   and 6 is open; stage 4 and step L0 were written on 3 December 2026 on
   the user's instruction, and each later step needs the one before it
-  proved).
-  **Direction since 3 December 2026: formalize Landau, *Foundations of
-  Analysis*, Chapter I, as closely as possible, at base 0.**
+  proved; of L0's eight proofs, seven were proved on 4 December 2026).
+  **Direction since 4 December 2026: formalize Landau, *Foundations of
+  Analysis*, Chapter I, exactly, at his base 1, on a one-based system of
+  its own, the counting numbers; the zero-based natural numbers are kept
+  beside it.**
 - **Scope:** eleven stages, numbered 0 to 9 with 1b. The Peano system shown
   to be sound (it exists, its axioms are independent). Induction and the
   successor. Order and well order from the successor, with strong induction
@@ -365,6 +380,15 @@ Listing an item does not authorize work on it in an unrelated task.
   theory, universal algebra, flat) as context only; and the discussion of
   general operation laws, where plain `op a b` is recommended and not
   settled. Next, when L0 is proved: L1, Landau's Theorems 1–3.
+- **Progress (4 December 2026): the `LeanNat` certificate is proved by the
+  user.** All seven proof fields of
+  [Satisfies/NaturalNumbers.lean](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/Satisfies/NaturalNumbers.lean)
+  are closed, and the file builds with no `sorry`. `add_succ`, `mul_base`
+  and `mul_succ` are closed by computation; proving them again by induction
+  is NAT-002. One L0 proof is still open: Axiom 5 for a set,
+  `mem_of_zero_mem_of_succ_mem` in
+  [Theorems/Axioms.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Axioms.lean).
+  L1 is not written.
 - **Design change (3 December 2026):** the Peano system is a triple of
   carrier set, step and start, `IsPeanoSystem S f a`, with the class
   `PeanoSystem N` as the triple on the whole type. Induction is stated once
@@ -419,10 +443,186 @@ Listing an item does not authorize work on it in an unrelated task.
   elements (stage 7), not a second development. The analysis was done by
   hand and is not checked in Lean. See
   [base 0](architecture/natural-numbers.md#base-0-what-changes-in-landaus-chapter).
+- **Design change (4 December 2026, fifth): Landau on his own one-based
+  system.** The user decided to separate Landau's chapter from the
+  zero-based natural numbers: it is formalized exactly, at base `1`, for a
+  system the user calls the whole numbers, `W`, so that no statement needs
+  adjusting and each proof maps back to the book. This supersedes the
+  fourth change for the Landau track, and the part of the second and third
+  changes that made Landau's system one certificate on the nonzero
+  elements. The zero-based contract, the `LeanNat` certificate and
+  `mem_of_zero_mem_of_succ_mem` are unchanged. The Landau track is now: L0,
+  the one-based contract, a model with its certificate, and Axiom 5 for a
+  set; L1 to L4 as before, in his statements. A contract, a model and
+  Theorems 1 and 2 were typechecked in a scratch file; no Lean file was
+  changed. Open, each with a recommendation in the design: the name (in
+  common usage "whole numbers" start at `0`); the model; whether Axiom 5
+  and Theorems 1–3 are stated once on `PeanoSystem`; decision 10 for `W`;
+  and where the arithmetic and order of the zero-based system now come
+  from, which the consumers below need. See
+  [Landau on his own one-based system](architecture/natural-numbers.md#landau-on-his-own-one-based-system).
+- **Progress (4 December 2026, later): Landau's axioms read on
+  `PeanoSystem`.** Settled by the user: the axioms are stated on the Peano
+  system, with the first number written `base`, so one statement serves
+  the zero-based and the one-based system. Added
+  [PeanoSystem/Theorems/Axioms.lean](Aim/PeanoSystem/Theorems/Axioms.lean)
+  with Axiom 5 for a set, `PeanoSystem.mem_of_base_mem_of_succ_mem`, as a
+  stub. The zero-based `mem_of_zero_mem_of_succ_mem` is kept as that
+  theorem with `base` written `0`, also a stub. Both were proved in a
+  scratch file; `lake build` passes. These two are the open proofs of L0.
+  The user also said that both systems are kept for teaching, because many
+  textbooks are one-based. The name of the one-based system was settled
+  by the user the same day: **the counting numbers**; the natural numbers
+  are the zero-based system. The contract for the counting numbers is not
+  written, and its Lean names and its entry in
+  [conventions.json](Aim/Common/conventions.json) are chosen when it is.
+  Also settled by the user that day: the contract has the same shape as
+  `NaturalNumbers` (a `PeanoSystem` with `+` and `*` and four equations,
+  so decision 10 holds for it too), and the two systems differ in which
+  law classes they have instances of; the counting numbers have no
+  additive identity. The shape was typechecked in a scratch file. The
+  model was settled last: a construction of its own that supports
+  induction (an inductive type with the constructors `one` and `succ` was
+  typechecked in scratch), not `LeanNat`, which is a construction of the
+  natural numbers only. Still open: where the arithmetic and order of the
+  zero-based system come from, and the Lean names.
+- **Decided (4 December 2026, last): two bases, and numerals as sets.**
+  By the user: a distinguished element is a base and nothing else, `0`
+  for the natural numbers and `1` for the counting numbers, so the natural
+  numbers get no `1`. The natural numbers are implemented by Lean's `Nat`
+  (`LeanNat`, done). The counting numbers are constructed as sets, by
+  Zermelo's or von Neumann's numerals, not by an inductive type; this
+  supersedes the model recorded just above. The construction needs a type
+  of sets whose elements are sets (SET-002, deferred), the triple, the
+  step from a carrier set to the contract (decision 6), and `+` and `*`
+  from Landau's Theorems 4 and 28. A Zermelo-style carrier with Axiom 5
+  was typechecked in a scratch file from the proved generated-set
+  theorems. Landau's theorems on the contract do not wait for it. See
+  [numerals as sets](architecture/natural-numbers.md#numerals-as-sets-for-the-counting-numbers).
+- **Order of work (set by the user on 4 December 2026).** It replaces the
+  Landau track as the order, and answers what follows L0.
+  1. Finish L0: Axiom 5 for a set, on `PeanoSystem` and with `0`. The
+     form with `0` was proved by the user on 4 December 2026; the form on
+     `PeanoSystem` is the one proof left.
+  2. Addition on the natural numbers, at base `0`. Read here as Landau's
+     §2 with the
+     [base 0](architecture/natural-numbers.md#base-0-what-changes-in-landaus-chapter)
+     section as the guide, and with what it needs of Theorems 1–3. Not
+     written.
+  3. The order `≤` on the natural numbers (added by the user later the
+     same day). Not written.
+  4. The algebra hooked up to the natural numbers (ALG-001).
+  5. The rational numbers as a declared contract (RAT-001).
+  6. The start of analysis (ANA-001).
+
+  The multiplication of the natural numbers, and the counting numbers
+  with Landau's chapter in his own form, are not ahead of analysis. They
+  are written when a later subject needs them or when the user returns to
+  them.
+
+  **No new statements until the proofs catch up** (the user, 4 December
+  2026): nothing more is added to the Lean sources until the proof side
+  has caught up, because the night that doubled the stubs in algebra and
+  arithmetic left too large a backlog. Steps 2 to 6 are an order, not an
+  authorization to write their statements. On that day
+  `python scripts/proof_status.py` counted 268 of 532 declarations with a
+  proof hole, 75 of them in `Aim/Algebra` and 90 in `Aim/OrderTheory`.
+- **Raised (4 December 2026): named constants in a construction.** The
+  user proposed that a construction name its distinguished element and
+  operations as its own constants (for `LeanNat`: `zero`, `succ`, `add`,
+  `mul`), which the certificate hands to the contract. On a scratch copy
+  the user's seven certificate proofs pass unchanged. Not applied. The
+  user's wish to build the number systems through model theory later, with
+  a language of `+`, `·`, `0` and `1`, is recorded as context in the
+  design; it belongs to LOGIC-001 and is not planned here.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.
 - **Readings:** [number systems](Aim/NumberSystems/READINGS.MD).
+
+## NAT-002 — Prove the certificate's computed equations by induction
+
+- **Status:** deferred (asked for by the user on 4 December 2026, for
+  later).
+- **Scope:** three fields of the `LeanNat` certificate,
+  [Satisfies/NaturalNumbers.lean](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/Satisfies/NaturalNumbers.lean):
+  `add_succ`, `mul_base` and `mul_succ`. The user closed each with `rfl`
+  and wants a proof by induction in its place, as `add_base` has. A learner
+  exercise: the proofs are the user's to write.
+- **Completion condition:** each of the three fields is proved by
+  `induction` on a variable, and the file builds with no `sorry`.
+- **Revisit trigger:** step L2 of NAT-001 is proved, or the user asks
+  sooner. (The trigger is a suggestion; the user said only "later".)
+- **Note:** the three equations are the defining clauses of `Nat.add` and
+  `Nat.mul`, so each case of such an induction closes by computation and
+  does not use the induction hypothesis. The statements where induction is
+  needed are the ones with the recursion on the other side: `0 + a = a`,
+  `succ a + b = succ (a + b)`, `0 * a = 0` and `succ a * b = a * b + b`.
+  Landau's forms of the first two, `1 + y = succ y` and
+  `succ x + y = succ (x + y)`, are proved in step L2 of NAT-001 on `W`.
+  The zero-based forms wait for the zero-based arithmetic, which since
+  4 December 2026 is not on the Landau track.
+
+## ALG-001 — The algebra hooked up to the number systems
+
+- **Status:** deferred (direction given by the user on 4 December 2026).
+- **Scope:** the certificates that connect a number system to the
+  algebra. The natural numbers satisfy the highest bundle their proved
+  theorems allow, and each bundle satisfies the bundles below it, so that
+  one certificate at the top supplies the rest. With it, the laws that are
+  still missing for a side or for an inverse, and the laws stated for an
+  operation and an element in general. The user expects this to drive
+  changes to the algebra, which is why it comes before analysis.
+- **Completion condition:** the natural numbers, with `+` and `≤`, have
+  an instance of the highest bundle that exists for that much, proved by
+  citing their theorems; every lower bundle follows with no instance
+  written by hand; a file under `tests/` shows it; and no stub is added
+  that this does not need.
+- **Revisit trigger:** the user says the proof side has caught up, and
+  steps 1 to 3 of the order of work in NAT-001 are proved.
+- **What exists (4 December 2026).**
+  [Laws/Operation.lean](Aim/Algebra/Laws/Operation.lean) has both sides
+  of the identity laws, the absorbing laws, the distributive laws and the
+  cancellation laws. [Structures/Monoid.lean](Aim/Algebra/Structures/Monoid.lean)
+  and [Structures/Semiring.lean](Aim/Algebra/Structures/Semiring.lean)
+  build each bundle by `extends`, so an instance of a bundle already gives
+  the bundles under it. A field has each law by an instance, and
+  [tests/Algebra.lean](tests/Algebra.lean) derives `CommSemiring` and
+  `AddCancelCommMonoid` for any field.
+- **What is missing.** Any certificate for the natural numbers; it needs
+  the theorems of steps 2 and 3. The inverse laws on the other side: only
+  `a + -a = 0` and `a * a⁻¹ = 1` are classes. A bundle that has an order:
+  [Laws/Ordered.lean](Aim/Algebra/Laws/Ordered.lean) has two laws and no
+  bundle below `OrderedField`. The laws for an arbitrary operation and
+  element (identity element, inverse operation), which are track A of
+  SET-001 and were discussed and not settled.
+- **Dependencies:** NAT-001 for the theorems; SET-001 track A for the
+  general laws.
+
+## RAT-001 — The rational numbers as a declared contract
+
+- **Status:** deferred (direction given by the user on 4 December 2026).
+- **Scope:** do for the rational numbers what was done for the real
+  numbers: declare a contract and prove against it, and construct the
+  rational numbers later. The user's words for the contract: an ordered,
+  Archimedean field.
+- **Completion condition:** to be set with the design. The first step is
+  to settle what the contract says.
+- **Revisit trigger:** the user says the proof side has caught up, and
+  steps 1 to 4 of the order of work in NAT-001 are proved.
+- **Open in it.** "Ordered Archimedean field" does not single out the
+  rational numbers: the real numbers are one too, and so is every field
+  between them. Two ways to say what is special. Recommended: an ordered
+  field in which every element is a quotient of a difference of two casts
+  of natural numbers by a nonzero cast; the Archimedean property is then
+  a theorem. Or no separate type: the rational elements of any ordered
+  field as a set, which is enough to state density in the real numbers.
+  Not settled.
+- **Dependencies:** `OrderedField` in
+  [Structures/Field.lean](Aim/Algebra/Structures/Field.lean), whose
+  lemmas are partly open; `natCast` in
+  [Archimedean.lean](Aim/Algebra/Archimedean.lean), which rests on the
+  open theorem `recursion`.
 
 ## ANA-001 — Analysis on the real line: sequences and the metric topology of ℝ
 
@@ -434,19 +634,36 @@ Listing an item does not authorize work on it in an unrelated task.
   with `ℝ¹`. The metric topology of the real line, limited to what a first
   course in analysis uses and with nothing deeply topological. It is not
   built all at once.
+- **Starting point (set by the user on 4 December 2026).** Euclidean
+  space, `ℝ` and then `ℝⁿ`, and the metric topology of `ℝ`: intervals,
+  open and closed sets, diameter. In the same stretch: bounds from the
+  order alone and bounds in `ℝ`, the Archimedean property, and density.
+  The foundations under it are partly proved and are filled in as the work
+  goes on, so a statement here may rest on an open proof below it;
+  statement coverage is not to be reported as proof completion.
 - **Completion condition:** to be set when the design is written. The
   first step is a design that names the definitions and theorems of the
   first unit (sequences and convergence on the real line) and their
   sources.
-- **Revisit trigger:** the Landau track of NAT-001 (steps L0 to L4) is
-  proved, so that sequences have a proved index set.
+- **Revisit trigger:** steps 1 to 5 of the order of work in NAT-001 are
+  proved or declared as that order says: L0, addition and the order on
+  the natural numbers, ALG-001 and RAT-001 (set by the user on 4 December
+  2026; before, all of steps L0 to L4).
 - **Dependencies:** NAT-001 for the natural numbers and their order; the
   [field bundles](Aim/Algebra/Structures/Field.lean) for
   `CompleteOrderedField`, whose lemmas are partly open;
   [order completeness](Aim/OrderTheory/Completeness.lean) and
   [intervals](Aim/OrderTheory/Intervals.lean). Per AGENTS.md, analysis is
   developed over the abstract interface; a construction of the real
-  numbers instantiates it later.
+  numbers instantiates it later. Open below the starting point on
+  4 December 2026: `natCast` in
+  [Archimedean.lean](Aim/Algebra/Archimedean.lean) is defined by
+  `recurse`, which rests on the open theorem `recursion`; by
+  `python scripts/proof_status.py`, 90 of 129 declarations in
+  `Aim/OrderTheory` and 75 of 156 in `Aim/Algebra` have a proof hole; the
+  natural numbers will have addition and an order and no multiplication;
+  and there are no integers or rational numbers, so density of the
+  rationals waits for RAT-001.
 - **Files today:** stubs with a docstring and no declarations in
   [Aim/Analysis](Aim/Analysis/AnalysisAggregator.lean) (sequences, series,
   limits, derivative, integral) and

@@ -126,6 +126,42 @@
     ]
   },
   {
+    "id": "aim.calculus.angles.deg-15",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $15^\\circ$ to radians.",
+    "back": "$\\pi/12$ radians.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.rad-15",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $\\pi/12$ radians to degrees.",
+    "back": "$15^\\circ$.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
     "id": "aim.calculus.angles.deg-30",
     "type": "example",
     "stage": 9,
@@ -234,6 +270,42 @@
     ]
   },
   {
+    "id": "aim.calculus.angles.deg-75",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $75^\\circ$ to radians.",
+    "back": "$5\\pi/12$ radians.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.rad-75",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $5\\pi/12$ radians to degrees.",
+    "back": "$75^\\circ$.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
     "id": "aim.calculus.angles.deg-90",
     "type": "example",
     "stage": 9,
@@ -259,6 +331,42 @@
     "difficulty": "foundation",
     "front": "Convert $\\pi/2$ radians to degrees.",
     "back": "$90^\\circ$.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.deg-105",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $105^\\circ$ to radians.",
+    "back": "$7\\pi/12$ radians.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.rad-105",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $7\\pi/12$ radians to degrees.",
+    "back": "$105^\\circ$.",
     "explanation": "Recall this single fact, including its domain restrictions.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
@@ -378,6 +486,42 @@
     ]
   },
   {
+    "id": "aim.calculus.angles.deg-165",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $165^\\circ$ to radians.",
+    "back": "$11\\pi/12$ radians.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.rad-165",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $11\\pi/12$ radians to degrees.",
+    "back": "$165^\\circ$.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
     "id": "aim.calculus.angles.deg-180",
     "type": "example",
     "stage": 9,
@@ -403,6 +547,42 @@
     "difficulty": "foundation",
     "front": "Convert $\\pi$ radians to degrees.",
     "back": "$180^\\circ$.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.deg-195",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $195^\\circ$ to radians.",
+    "back": "$13\\pi/12$ radians.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.rad-195",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $13\\pi/12$ radians to degrees.",
+    "back": "$195^\\circ$.",
     "explanation": "Recall this single fact, including its domain restrictions.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
@@ -522,6 +702,42 @@
     ]
   },
   {
+    "id": "aim.calculus.angles.deg-255",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $255^\\circ$ to radians.",
+    "back": "$17\\pi/12$ radians.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.rad-255",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $17\\pi/12$ radians to degrees.",
+    "back": "$255^\\circ$.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
     "id": "aim.calculus.angles.deg-270",
     "type": "example",
     "stage": 9,
@@ -547,6 +763,42 @@
     "difficulty": "foundation",
     "front": "Convert $3\\pi/2$ radians to degrees.",
     "back": "$270^\\circ$.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.deg-285",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $285^\\circ$ to radians.",
+    "back": "$19\\pi/12$ radians.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.rad-285",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $19\\pi/12$ radians to degrees.",
+    "back": "$285^\\circ$.",
     "explanation": "Recall this single fact, including its domain restrictions.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
@@ -666,6 +918,42 @@
     ]
   },
   {
+    "id": "aim.calculus.angles.deg-345",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $345^\\circ$ to radians.",
+    "back": "$23\\pi/12$ radians.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.rad-345",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "Convert $23\\pi/12$ radians to degrees.",
+    "back": "$345^\\circ$.",
+    "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
     "id": "aim.calculus.angles.deg-360",
     "type": "example",
     "stage": 9,
@@ -692,6 +980,492 @@
     "front": "Convert $2\\pi$ radians to degrees.",
     "back": "$360^\\circ$.",
     "explanation": "Recall this single fact, including its domain restrictions.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc",
+    "type": "theorem",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "What is the arc length on the unit circle for a nonnegative swept angle $\\theta$ in radians?",
+    "back": "$s=\\theta$, since $r=1$ and $s=r\\theta$.",
+    "explanation": "Arc length measures distance traveled along the circle, not the straight-line chord.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-signed",
+    "type": "theorem",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "What distance is traveled on the unit circle by a single sweep through a signed angle $\\theta$ in radians?",
+    "back": "$s=|\\theta|$.",
+    "explanation": "The sign specifies direction; distance is nonnegative. Include full turns in the swept angle.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-0",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $0^\\circ$, starting at $(1,0)$?",
+    "back": "$0$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-15",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $15^\\circ$, starting at $(1,0)$?",
+    "back": "$\\pi/12$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-30",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $30^\\circ$, starting at $(1,0)$?",
+    "back": "$\\pi/6$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-45",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $45^\\circ$, starting at $(1,0)$?",
+    "back": "$\\pi/4$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-60",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $60^\\circ$, starting at $(1,0)$?",
+    "back": "$\\pi/3$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-75",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $75^\\circ$, starting at $(1,0)$?",
+    "back": "$5\\pi/12$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-90",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $90^\\circ$, starting at $(1,0)$?",
+    "back": "$\\pi/2$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-105",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $105^\\circ$, starting at $(1,0)$?",
+    "back": "$7\\pi/12$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-120",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $120^\\circ$, starting at $(1,0)$?",
+    "back": "$2\\pi/3$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-135",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $135^\\circ$, starting at $(1,0)$?",
+    "back": "$3\\pi/4$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-150",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $150^\\circ$, starting at $(1,0)$?",
+    "back": "$5\\pi/6$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-165",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $165^\\circ$, starting at $(1,0)$?",
+    "back": "$11\\pi/12$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-180",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $180^\\circ$, starting at $(1,0)$?",
+    "back": "$\\pi$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-195",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $195^\\circ$, starting at $(1,0)$?",
+    "back": "$13\\pi/12$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-210",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $210^\\circ$, starting at $(1,0)$?",
+    "back": "$7\\pi/6$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-225",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $225^\\circ$, starting at $(1,0)$?",
+    "back": "$5\\pi/4$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-240",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $240^\\circ$, starting at $(1,0)$?",
+    "back": "$4\\pi/3$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-255",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $255^\\circ$, starting at $(1,0)$?",
+    "back": "$17\\pi/12$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-270",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $270^\\circ$, starting at $(1,0)$?",
+    "back": "$3\\pi/2$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-285",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $285^\\circ$, starting at $(1,0)$?",
+    "back": "$19\\pi/12$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-300",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $300^\\circ$, starting at $(1,0)$?",
+    "back": "$5\\pi/3$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-315",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $315^\\circ$, starting at $(1,0)$?",
+    "back": "$7\\pi/4$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-330",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $330^\\circ$, starting at $(1,0)$?",
+    "back": "$11\\pi/6$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-345",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $345^\\circ$, starting at $(1,0)$?",
+    "back": "$23\\pi/12$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "angles"
+    ]
+  },
+  {
+    "id": "aim.calculus.angles.unit-arc-360",
+    "type": "example",
+    "stage": 9,
+    "topic": "Degrees and radians",
+    "difficulty": "foundation",
+    "front": "On the unit circle, how far do you travel counterclockwise through $360^\\circ$, starting at $(1,0)$?",
+    "back": "$2\\pi$ units.",
+    "explanation": "Use $s=r\\theta=\\theta$ with the swept angle in radians. A full turn has length $2\\pi$, even though its endpoints coincide.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
     },

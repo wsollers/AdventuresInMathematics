@@ -221,9 +221,27 @@
     "stage": 10,
     "topic": "Trigonometric definitions and exact values",
     "difficulty": "foundation",
-    "front": "Evaluate $\\sin(0)$ exactly.",
+    "front": "Evaluate $\\sin(0)$ exactly ($0^\\circ$).",
     "back": "$0$.",
-    "explanation": "Recall this single fact, including its domain restrictions.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-15",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(\\pi/12)$ exactly ($15^\\circ$).",
+    "back": "$\\tfrac{\\sqrt6-\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
     },
@@ -239,9 +257,9 @@
     "stage": 10,
     "topic": "Trigonometric definitions and exact values",
     "difficulty": "foundation",
-    "front": "Evaluate $\\sin(\\pi/6)$ exactly.",
+    "front": "Evaluate $\\sin(\\pi/6)$ exactly ($30^\\circ$).",
     "back": "$\\tfrac12$.",
-    "explanation": "Recall this single fact, including its domain restrictions.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
     },
@@ -257,9 +275,9 @@
     "stage": 10,
     "topic": "Trigonometric definitions and exact values",
     "difficulty": "foundation",
-    "front": "Evaluate $\\sin(\\pi/4)$ exactly.",
+    "front": "Evaluate $\\sin(\\pi/4)$ exactly ($45^\\circ$).",
     "back": "$\\tfrac{\\sqrt2}{2}$.",
-    "explanation": "Recall this single fact, including its domain restrictions.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
     },
@@ -275,9 +293,27 @@
     "stage": 10,
     "topic": "Trigonometric definitions and exact values",
     "difficulty": "foundation",
-    "front": "Evaluate $\\sin(\\pi/3)$ exactly.",
+    "front": "Evaluate $\\sin(\\pi/3)$ exactly ($60^\\circ$).",
     "back": "$\\tfrac{\\sqrt3}{2}$.",
-    "explanation": "Recall this single fact, including its domain restrictions.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-75",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(5\\pi/12)$ exactly ($75^\\circ$).",
+    "back": "$\\tfrac{\\sqrt6+\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
     },
@@ -293,9 +329,333 @@
     "stage": 10,
     "topic": "Trigonometric definitions and exact values",
     "difficulty": "foundation",
-    "front": "Evaluate $\\sin(\\pi/2)$ exactly.",
+    "front": "Evaluate $\\sin(\\pi/2)$ exactly ($90^\\circ$).",
     "back": "$1$.",
-    "explanation": "Recall this single fact, including its domain restrictions.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-105",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(7\\pi/12)$ exactly ($105^\\circ$).",
+    "back": "$\\tfrac{\\sqrt6+\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-120",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(2\\pi/3)$ exactly ($120^\\circ$).",
+    "back": "$\\tfrac{\\sqrt3}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-135",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(3\\pi/4)$ exactly ($135^\\circ$).",
+    "back": "$\\tfrac{\\sqrt2}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-150",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(5\\pi/6)$ exactly ($150^\\circ$).",
+    "back": "$\\tfrac12$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-165",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(11\\pi/12)$ exactly ($165^\\circ$).",
+    "back": "$\\tfrac{\\sqrt6-\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-180",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(\\pi)$ exactly ($180^\\circ$).",
+    "back": "$0$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-195",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(13\\pi/12)$ exactly ($195^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt6-\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-210",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(7\\pi/6)$ exactly ($210^\\circ$).",
+    "back": "$-\\tfrac12$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-225",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(5\\pi/4)$ exactly ($225^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt2}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-240",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(4\\pi/3)$ exactly ($240^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt3}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-255",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(17\\pi/12)$ exactly ($255^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt6+\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-270",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(3\\pi/2)$ exactly ($270^\\circ$).",
+    "back": "$-1$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-285",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(19\\pi/12)$ exactly ($285^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt6+\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-300",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(5\\pi/3)$ exactly ($300^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt3}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-315",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(7\\pi/4)$ exactly ($315^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt2}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-330",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(11\\pi/6)$ exactly ($330^\\circ$).",
+    "back": "$-\\tfrac12$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-345",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(23\\pi/12)$ exactly ($345^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt6-\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.sin-360",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\sin(2\\pi)$ exactly ($360^\\circ$).",
+    "back": "$0$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
     },
@@ -311,9 +671,27 @@
     "stage": 10,
     "topic": "Trigonometric definitions and exact values",
     "difficulty": "foundation",
-    "front": "Evaluate $\\cos(0)$ exactly.",
+    "front": "Evaluate $\\cos(0)$ exactly ($0^\\circ$).",
     "back": "$1$.",
-    "explanation": "Recall this single fact, including its domain restrictions.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-15",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(\\pi/12)$ exactly ($15^\\circ$).",
+    "back": "$\\tfrac{\\sqrt6+\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
     },
@@ -329,9 +707,9 @@
     "stage": 10,
     "topic": "Trigonometric definitions and exact values",
     "difficulty": "foundation",
-    "front": "Evaluate $\\cos(\\pi/6)$ exactly.",
+    "front": "Evaluate $\\cos(\\pi/6)$ exactly ($30^\\circ$).",
     "back": "$\\tfrac{\\sqrt3}{2}$.",
-    "explanation": "Recall this single fact, including its domain restrictions.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
     },
@@ -347,9 +725,9 @@
     "stage": 10,
     "topic": "Trigonometric definitions and exact values",
     "difficulty": "foundation",
-    "front": "Evaluate $\\cos(\\pi/4)$ exactly.",
+    "front": "Evaluate $\\cos(\\pi/4)$ exactly ($45^\\circ$).",
     "back": "$\\tfrac{\\sqrt2}{2}$.",
-    "explanation": "Recall this single fact, including its domain restrictions.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
     },
@@ -365,9 +743,27 @@
     "stage": 10,
     "topic": "Trigonometric definitions and exact values",
     "difficulty": "foundation",
-    "front": "Evaluate $\\cos(\\pi/3)$ exactly.",
+    "front": "Evaluate $\\cos(\\pi/3)$ exactly ($60^\\circ$).",
     "back": "$\\tfrac12$.",
-    "explanation": "Recall this single fact, including its domain restrictions.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-75",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(5\\pi/12)$ exactly ($75^\\circ$).",
+    "back": "$\\tfrac{\\sqrt6-\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
     },
@@ -383,9 +779,333 @@
     "stage": 10,
     "topic": "Trigonometric definitions and exact values",
     "difficulty": "foundation",
-    "front": "Evaluate $\\cos(\\pi/2)$ exactly.",
+    "front": "Evaluate $\\cos(\\pi/2)$ exactly ($90^\\circ$).",
     "back": "$0$.",
-    "explanation": "Recall this single fact, including its domain restrictions.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-105",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(7\\pi/12)$ exactly ($105^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt6-\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-120",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(2\\pi/3)$ exactly ($120^\\circ$).",
+    "back": "$-\\tfrac12$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-135",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(3\\pi/4)$ exactly ($135^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt2}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-150",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(5\\pi/6)$ exactly ($150^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt3}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-165",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(11\\pi/12)$ exactly ($165^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt6+\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-180",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(\\pi)$ exactly ($180^\\circ$).",
+    "back": "$-1$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-195",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(13\\pi/12)$ exactly ($195^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt6+\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-210",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(7\\pi/6)$ exactly ($210^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt3}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-225",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(5\\pi/4)$ exactly ($225^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt2}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-240",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(4\\pi/3)$ exactly ($240^\\circ$).",
+    "back": "$-\\tfrac12$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-255",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(17\\pi/12)$ exactly ($255^\\circ$).",
+    "back": "$-\\tfrac{\\sqrt6-\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-270",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(3\\pi/2)$ exactly ($270^\\circ$).",
+    "back": "$0$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-285",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(19\\pi/12)$ exactly ($285^\\circ$).",
+    "back": "$\\tfrac{\\sqrt6-\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-300",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(5\\pi/3)$ exactly ($300^\\circ$).",
+    "back": "$\\tfrac12$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-315",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(7\\pi/4)$ exactly ($315^\\circ$).",
+    "back": "$\\tfrac{\\sqrt2}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-330",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(11\\pi/6)$ exactly ($330^\\circ$).",
+    "back": "$\\tfrac{\\sqrt3}{2}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-345",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(23\\pi/12)$ exactly ($345^\\circ$).",
+    "back": "$\\tfrac{\\sqrt6+\\sqrt2}{4}$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
+    "source": {
+      "note": "Calculus reference card; not a claim of formal Lean verification."
+    },
+    "prerequisites": [],
+    "tags": [
+      "calculus",
+      "trig-definitions"
+    ]
+  },
+  {
+    "id": "aim.calculus.trig-definitions.cos-360",
+    "type": "example",
+    "stage": 10,
+    "topic": "Trigonometric definitions and exact values",
+    "difficulty": "foundation",
+    "front": "Evaluate $\\cos(2\\pi)$ exactly ($360^\\circ$).",
+    "back": "$1$.",
+    "explanation": "Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.",
     "source": {
       "note": "Calculus reference card; not a claim of formal Lean verification."
     },

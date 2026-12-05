@@ -50,10 +50,10 @@ test("study app loads real cards, reveals an answer and saves review locally", a
     }
     const $ = id => win.document.getElementById(id);
     assert.equal($("load-error").hidden,true, $("load-error").textContent);
-    assert.equal($("stat-total").textContent,"1283");
-    assert.equal($("stat-unlocked").textContent,"1283");
+    assert.equal($("stat-total").textContent,"1386");
+    assert.equal($("stat-unlocked").textContent,"1386");
     assert.equal(win.document.querySelectorAll("#level-list button").length,0);
-    assert.equal($("stat-new").textContent,"1282");
+    assert.equal($("stat-new").textContent,"1385");
     assert.equal($("card-category").textContent,"Reading a proof state · definition");
     assert.ok($("card-front").classList.contains("lean-text"));
     $("stage").value="topic:formalization-basic-moves";

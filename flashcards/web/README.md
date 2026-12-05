@@ -4,13 +4,13 @@ The public entry point at https://wsollers.dev/AdventuresInMath/flashcards/ send
 
 The source JSON remains under flashcards/content/ordered-fields. The Sites Worker serves the app and deck behind the platform authorization boundary. Do not publish personal review histories in GitHub.
 
-The calculus supplement in flashcards/content/calculus contains 524 cards in 28 topic groups, available immediately through the Topic selector. Angle conversions have separate cards in both directions; coordinate conversions are split by direction and output coordinate. The app and grading Worker load all five collections, preserving existing Foundations IDs and browser review history.
+The calculus supplement in flashcards/content/calculus contains 607 cards in 28 topic groups, available immediately through the Topic selector. Angle conversions have separate cards in both directions; coordinate conversions are split by direction and output coordinate. The app and grading Worker load all five collections, preserving existing Foundations IDs and browser review history.
 
 The integrals supplement in `flashcards/content/integrals` adds 51 cards covering Riemann sums, definite integrals, integral algebra, limits of sums, and worked examples. All five topics are immediately available under Integrals.
 
-The geometry supplement adds 239 cards. The Formalization deck adds 84 cards
-and 57 checked Lean examples; see [its source and validation notes](../content/formalization/README.md).
-The complete app has 1,283 cards, with
+The geometry supplement adds 239 cards. The Formalization deck adds 104 cards
+and 72 checked Lean examples; see [its source and validation notes](../content/formalization/README.md).
+The complete app has 1,386 cards, with
 navigation defined separately in flashcards/content/curriculum.json. Subjects
 begin with Formalization, Logic, Euclidean Geometry, Analytic Geometry, Vectors, Sets, Relations,
 and Functions. Derivative and integral rules are separated from standard formulas;
@@ -36,7 +36,7 @@ The worker requires OPENAI_API_KEY as a Sites runtime secret; GRADING_MODEL defa
 
 Voice starts only after tapping Speak answer. It stops on reveal, navigation, hiding the tab, or Stop microphone. Speech recognition depends on browser support, permission and service availability; it may send audio to the browser vendor and require internet. Unsupported browsers can use keyboard dictation in the answer field. Real Samsung S Pen hardware and microphone service behavior need device verification.
 
-All 1,199 cards are available immediately in new and practice modes, regardless of level or prerequisite history. Due mode still follows review dates. Existing backups retain their format; old unlock lists no longer restrict study. Browse mode does not grade cards.
+All 1,386 cards are available immediately in new and practice modes, regardless of level or prerequisite history. Due mode still follows review dates. Existing backups retain their format; old unlock lists no longer restrict study. Browse mode does not grade cards.
 
 Run checks from repository root:
 

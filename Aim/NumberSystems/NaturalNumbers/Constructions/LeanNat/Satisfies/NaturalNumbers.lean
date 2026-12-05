@@ -27,27 +27,59 @@ instance : NaturalNumbers LeanNat where
   succ := Nat.succ
 
   base_not_succ := by
-    sorry
+    intro n
+    exact (Nat.succ_ne_zero n).symm
 
   succ_injective := by
-    sorry
+    intro m n hSuccEqual
+    induction m generalizing n with
+    | zero =>
+      cases n with
+      | zero =>
+        rfl
+      | succ j =>
+        injection hSuccEqual with h
+    | succ k ih =>
+      cases n with
+      | zero =>
+        injection hSuccEqual with h
+      | succ j =>
+        injection hSuccEqual with h
 
   induction := by
-    sorry
+    intro P hBase step
+    intro num
+    have hans := (step num)
+    --exact
+    induction num with
+    | zero =>
+      exact hBase
+    | succ j ih =>
+      have qq := step j
+      have ll := ih qq
+      exact qq ll
 
   add := Nat.add
   mul := Nat.mul
 
   add_base := by
-    sorry
+    intro ha
+    induction ha with
+    | zero =>
+      rfl
+    | succ j ih =>
+      congr 1
 
   add_succ := by
-    sorry
+    intro a b
+    rfl
 
   mul_base := by
-    sorry
+    intro ha
+    rfl
 
   mul_succ := by
-    sorry
+    intro a b
+    rfl
 
 end Aim

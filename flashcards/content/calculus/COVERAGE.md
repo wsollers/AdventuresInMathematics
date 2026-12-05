@@ -1,8 +1,10 @@
 # Calculus I theory coverage
 
 Completed 2 December 2026: 239 new cards in 15 sets, added to the 285 existing
-reference cards. The calculus collection now contains 524 cards; the whole app
-contains 1,148. Every card remains immediately available.
+reference cards. At that milestone, the calculus collection contained 524 cards and the whole app
+contained 1,148. On 4 December 2026, 83 reference cards were added for 15°
+angle increments, exact sine/cosine values, and unit-circle arc length; the
+calculus collection now contains 607 cards. Every card remains immediately available.
 
 The scope is single-variable real Calculus I through definite integration and
 the fundamental theorem, plus the requested Taylor and higher-derivative material.

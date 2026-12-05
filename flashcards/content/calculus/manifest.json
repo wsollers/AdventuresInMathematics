@@ -14,38 +14,81 @@
         "aim.calculus.angles.sector",
         "aim.calculus.angles.deg-0",
         "aim.calculus.angles.rad-0",
+        "aim.calculus.angles.deg-15",
+        "aim.calculus.angles.rad-15",
         "aim.calculus.angles.deg-30",
         "aim.calculus.angles.rad-30",
         "aim.calculus.angles.deg-45",
         "aim.calculus.angles.rad-45",
         "aim.calculus.angles.deg-60",
         "aim.calculus.angles.rad-60",
+        "aim.calculus.angles.deg-75",
+        "aim.calculus.angles.rad-75",
         "aim.calculus.angles.deg-90",
         "aim.calculus.angles.rad-90",
+        "aim.calculus.angles.deg-105",
+        "aim.calculus.angles.rad-105",
         "aim.calculus.angles.deg-120",
         "aim.calculus.angles.rad-120",
         "aim.calculus.angles.deg-135",
         "aim.calculus.angles.rad-135",
         "aim.calculus.angles.deg-150",
         "aim.calculus.angles.rad-150",
+        "aim.calculus.angles.deg-165",
+        "aim.calculus.angles.rad-165",
         "aim.calculus.angles.deg-180",
         "aim.calculus.angles.rad-180",
+        "aim.calculus.angles.deg-195",
+        "aim.calculus.angles.rad-195",
         "aim.calculus.angles.deg-210",
         "aim.calculus.angles.rad-210",
         "aim.calculus.angles.deg-225",
         "aim.calculus.angles.rad-225",
         "aim.calculus.angles.deg-240",
         "aim.calculus.angles.rad-240",
+        "aim.calculus.angles.deg-255",
+        "aim.calculus.angles.rad-255",
         "aim.calculus.angles.deg-270",
         "aim.calculus.angles.rad-270",
+        "aim.calculus.angles.deg-285",
+        "aim.calculus.angles.rad-285",
         "aim.calculus.angles.deg-300",
         "aim.calculus.angles.rad-300",
         "aim.calculus.angles.deg-315",
         "aim.calculus.angles.rad-315",
         "aim.calculus.angles.deg-330",
         "aim.calculus.angles.rad-330",
+        "aim.calculus.angles.deg-345",
+        "aim.calculus.angles.rad-345",
         "aim.calculus.angles.deg-360",
-        "aim.calculus.angles.rad-360"
+        "aim.calculus.angles.rad-360",
+        "aim.calculus.angles.unit-arc",
+        "aim.calculus.angles.unit-arc-signed",
+        "aim.calculus.angles.unit-arc-0",
+        "aim.calculus.angles.unit-arc-15",
+        "aim.calculus.angles.unit-arc-30",
+        "aim.calculus.angles.unit-arc-45",
+        "aim.calculus.angles.unit-arc-60",
+        "aim.calculus.angles.unit-arc-75",
+        "aim.calculus.angles.unit-arc-90",
+        "aim.calculus.angles.unit-arc-105",
+        "aim.calculus.angles.unit-arc-120",
+        "aim.calculus.angles.unit-arc-135",
+        "aim.calculus.angles.unit-arc-150",
+        "aim.calculus.angles.unit-arc-165",
+        "aim.calculus.angles.unit-arc-180",
+        "aim.calculus.angles.unit-arc-195",
+        "aim.calculus.angles.unit-arc-210",
+        "aim.calculus.angles.unit-arc-225",
+        "aim.calculus.angles.unit-arc-240",
+        "aim.calculus.angles.unit-arc-255",
+        "aim.calculus.angles.unit-arc-270",
+        "aim.calculus.angles.unit-arc-285",
+        "aim.calculus.angles.unit-arc-300",
+        "aim.calculus.angles.unit-arc-315",
+        "aim.calculus.angles.unit-arc-330",
+        "aim.calculus.angles.unit-arc-345",
+        "aim.calculus.angles.unit-arc-360"
       ]
     },
     {
@@ -66,15 +109,55 @@
         "aim.calculus.trig-definitions.q3",
         "aim.calculus.trig-definitions.q4",
         "aim.calculus.trig-definitions.sin-0",
+        "aim.calculus.trig-definitions.sin-15",
         "aim.calculus.trig-definitions.sin-30",
         "aim.calculus.trig-definitions.sin-45",
         "aim.calculus.trig-definitions.sin-60",
+        "aim.calculus.trig-definitions.sin-75",
         "aim.calculus.trig-definitions.sin-90",
+        "aim.calculus.trig-definitions.sin-105",
+        "aim.calculus.trig-definitions.sin-120",
+        "aim.calculus.trig-definitions.sin-135",
+        "aim.calculus.trig-definitions.sin-150",
+        "aim.calculus.trig-definitions.sin-165",
+        "aim.calculus.trig-definitions.sin-180",
+        "aim.calculus.trig-definitions.sin-195",
+        "aim.calculus.trig-definitions.sin-210",
+        "aim.calculus.trig-definitions.sin-225",
+        "aim.calculus.trig-definitions.sin-240",
+        "aim.calculus.trig-definitions.sin-255",
+        "aim.calculus.trig-definitions.sin-270",
+        "aim.calculus.trig-definitions.sin-285",
+        "aim.calculus.trig-definitions.sin-300",
+        "aim.calculus.trig-definitions.sin-315",
+        "aim.calculus.trig-definitions.sin-330",
+        "aim.calculus.trig-definitions.sin-345",
+        "aim.calculus.trig-definitions.sin-360",
         "aim.calculus.trig-definitions.cos-0",
+        "aim.calculus.trig-definitions.cos-15",
         "aim.calculus.trig-definitions.cos-30",
         "aim.calculus.trig-definitions.cos-45",
         "aim.calculus.trig-definitions.cos-60",
-        "aim.calculus.trig-definitions.cos-90"
+        "aim.calculus.trig-definitions.cos-75",
+        "aim.calculus.trig-definitions.cos-90",
+        "aim.calculus.trig-definitions.cos-105",
+        "aim.calculus.trig-definitions.cos-120",
+        "aim.calculus.trig-definitions.cos-135",
+        "aim.calculus.trig-definitions.cos-150",
+        "aim.calculus.trig-definitions.cos-165",
+        "aim.calculus.trig-definitions.cos-180",
+        "aim.calculus.trig-definitions.cos-195",
+        "aim.calculus.trig-definitions.cos-210",
+        "aim.calculus.trig-definitions.cos-225",
+        "aim.calculus.trig-definitions.cos-240",
+        "aim.calculus.trig-definitions.cos-255",
+        "aim.calculus.trig-definitions.cos-270",
+        "aim.calculus.trig-definitions.cos-285",
+        "aim.calculus.trig-definitions.cos-300",
+        "aim.calculus.trig-definitions.cos-315",
+        "aim.calculus.trig-definitions.cos-330",
+        "aim.calculus.trig-definitions.cos-345",
+        "aim.calculus.trig-definitions.cos-360"
       ]
     },
     {
@@ -767,6 +850,18 @@
       "type": "example"
     },
     {
+      "id": "aim.calculus.angles.deg-15",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.rad-15",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
       "id": "aim.calculus.angles.deg-30",
       "stage": 9,
       "topic": "Degrees and radians",
@@ -803,6 +898,18 @@
       "type": "example"
     },
     {
+      "id": "aim.calculus.angles.deg-75",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.rad-75",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
       "id": "aim.calculus.angles.deg-90",
       "stage": 9,
       "topic": "Degrees and radians",
@@ -810,6 +917,18 @@
     },
     {
       "id": "aim.calculus.angles.rad-90",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.deg-105",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.rad-105",
       "stage": 9,
       "topic": "Degrees and radians",
       "type": "example"
@@ -851,6 +970,18 @@
       "type": "example"
     },
     {
+      "id": "aim.calculus.angles.deg-165",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.rad-165",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
       "id": "aim.calculus.angles.deg-180",
       "stage": 9,
       "topic": "Degrees and radians",
@@ -858,6 +989,18 @@
     },
     {
       "id": "aim.calculus.angles.rad-180",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.deg-195",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.rad-195",
       "stage": 9,
       "topic": "Degrees and radians",
       "type": "example"
@@ -899,6 +1042,18 @@
       "type": "example"
     },
     {
+      "id": "aim.calculus.angles.deg-255",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.rad-255",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
       "id": "aim.calculus.angles.deg-270",
       "stage": 9,
       "topic": "Degrees and radians",
@@ -906,6 +1061,18 @@
     },
     {
       "id": "aim.calculus.angles.rad-270",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.deg-285",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.rad-285",
       "stage": 9,
       "topic": "Degrees and radians",
       "type": "example"
@@ -947,6 +1114,18 @@
       "type": "example"
     },
     {
+      "id": "aim.calculus.angles.deg-345",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.rad-345",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
       "id": "aim.calculus.angles.deg-360",
       "stage": 9,
       "topic": "Degrees and radians",
@@ -954,6 +1133,168 @@
     },
     {
       "id": "aim.calculus.angles.rad-360",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-signed",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-0",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-15",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-30",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-45",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-60",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-75",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-90",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-105",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-120",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-135",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-150",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-165",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-180",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-195",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-210",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-225",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-240",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-255",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-270",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-285",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-300",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-315",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-330",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-345",
+      "stage": 9,
+      "topic": "Degrees and radians",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.angles.unit-arc-360",
       "stage": 9,
       "topic": "Degrees and radians",
       "type": "example"
@@ -1037,6 +1378,12 @@
       "type": "example"
     },
     {
+      "id": "aim.calculus.trig-definitions.sin-15",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
       "id": "aim.calculus.trig-definitions.sin-30",
       "stage": 10,
       "topic": "Trigonometric definitions and exact values",
@@ -1055,13 +1402,133 @@
       "type": "example"
     },
     {
+      "id": "aim.calculus.trig-definitions.sin-75",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
       "id": "aim.calculus.trig-definitions.sin-90",
       "stage": 10,
       "topic": "Trigonometric definitions and exact values",
       "type": "example"
     },
     {
+      "id": "aim.calculus.trig-definitions.sin-105",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-120",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-135",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-150",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-165",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-180",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-195",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-210",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-225",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-240",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-255",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-270",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-285",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-300",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-315",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-330",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-345",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.sin-360",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
       "id": "aim.calculus.trig-definitions.cos-0",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-15",
       "stage": 10,
       "topic": "Trigonometric definitions and exact values",
       "type": "example"
@@ -1085,7 +1552,121 @@
       "type": "example"
     },
     {
+      "id": "aim.calculus.trig-definitions.cos-75",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
       "id": "aim.calculus.trig-definitions.cos-90",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-105",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-120",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-135",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-150",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-165",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-180",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-195",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-210",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-225",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-240",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-255",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-270",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-285",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-300",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-315",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-330",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-345",
+      "stage": 10,
+      "topic": "Trigonometric definitions and exact values",
+      "type": "example"
+    },
+    {
+      "id": "aim.calculus.trig-definitions.cos-360",
       "stage": 10,
       "topic": "Trigonometric definitions and exact values",
       "type": "example"

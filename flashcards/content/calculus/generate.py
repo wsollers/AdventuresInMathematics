@@ -1,5 +1,6 @@
 """Generate the independently reviewable calculus reference topics (no Lean claims)."""
 import json
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -29,10 +30,26 @@ radians-to-degrees | Convert an angle $\theta$ in radians to degrees. | $d=180\t
 arc | Arc length for angle $\theta$ in radians? | $s=r\theta$ for a nonnegative swept angle.
 sector | Circular sector area for angle $\theta$ in radians? | $A=\tfrac12r^2\theta$ for a nonnegative swept angle.
 ''')
-angles = [(0,'0'),(30,r'\pi/6'),(45,r'\pi/4'),(60,r'\pi/3'),(90,r'\pi/2'),(120,r'2\pi/3'),(135,r'3\pi/4'),(150,r'5\pi/6'),(180,r'\pi'),(210,r'7\pi/6'),(225,r'5\pi/4'),(240,r'4\pi/3'),(270,r'3\pi/2'),(300,r'5\pi/3'),(315,r'7\pi/4'),(330,r'11\pi/6'),(360,r'2\pi')]
+def radians(degrees):
+    coefficient = Fraction(degrees, 180)
+    if not coefficient:
+        return '0'
+    numerator = (str(coefficient.numerator) if coefficient.numerator != 1 else '') + r'\pi'
+    return numerator if coefficient.denominator == 1 else f'{numerator}/{coefficient.denominator}'
+
+angles = [(d, radians(d)) for d in range(0, 361, 15)]
 for d, r in angles:
     card(f'deg-{d}', f'Convert ${d}^\\circ$ to radians.', f'${r}$ radians.',kind='example')
     card(f'rad-{d}', f'Convert ${r}$ radians to degrees.', f'${d}^\\circ$.',kind='example')
+
+card('unit-arc', r'What is the arc length on the unit circle for a nonnegative swept angle $\theta$ in radians?',
+     r'$s=\theta$, since $r=1$ and $s=r\theta$.',
+     'Arc length measures distance traveled along the circle, not the straight-line chord.')
+card('unit-arc-signed', r'What distance is traveled on the unit circle by a single sweep through a signed angle $\theta$ in radians?',
+     r'$s=|\theta|$.', 'The sign specifies direction; distance is nonnegative. Include full turns in the swept angle.')
+for d, r in angles:
+    card(f'unit-arc-{d}', r'On the unit circle, how far do you travel counterclockwise through $%s^\circ$, starting at $(1,0)$?' % d,
+         '$%s$ units.' % r, r'Use $s=r\theta=\theta$ with the swept angle in radians. A full turn has length $2\pi$, even though its endpoints coincide.', kind='example')
 
 topic('trig-definitions', 'Trigonometric definitions and exact values')
 rows(r'''
@@ -49,9 +66,27 @@ q2 | Signs of sine, cosine and tangent in quadrant II? | Sine is positive; cosin
 q3 | Signs of sine, cosine and tangent in quadrant III? | Tangent is positive; sine and cosine are negative.
 q4 | Signs of sine, cosine and tangent in quadrant IV? | Cosine is positive; sine and tangent are negative.
 ''')
-for fn, vals in [('sin',['0',r'\tfrac12',r'\tfrac{\sqrt2}{2}',r'\tfrac{\sqrt3}{2}','1']),('cos',['1',r'\tfrac{\sqrt3}{2}',r'\tfrac{\sqrt2}{2}',r'\tfrac12','0'])]:
-    for (d,r),v in zip(angles[:5], vals):
-        card(f'{fn}-{d}',f'Evaluate $\\{fn}({r})$ exactly.',f'${v}$.',kind='example')
+# First-quadrant values; reflection and signs give all four quadrants.
+sine = ['0', r'\tfrac{\sqrt6-\sqrt2}{4}', r'\tfrac12',
+        r'\tfrac{\sqrt2}{2}', r'\tfrac{\sqrt3}{2}',
+        r'\tfrac{\sqrt6+\sqrt2}{4}', '1']
+
+def sine_value(step):
+    step %= 24
+    sign = '-' if step > 12 else ''
+    reference = step % 12
+    if reference > 6:
+        reference = 12 - reference
+    value = sine[reference]
+    return sign + value if value != '0' else value
+
+for fn, offset in [('sin', 0), ('cos', 6)]:
+    for d, r in angles:
+        value = sine_value(d // 15 + offset)
+        card(f'{fn}-{d}', r'Evaluate $\%s(%s)$ exactly ($%s^\circ$).' % (fn, r, d),
+             '$%s$.' % value,
+             'Use the reference angle and quadrant sign. The 15° and 75° values follow from the angle difference and sum formulas for 45° and 30°.',
+             kind='example')
 
 topic('trig-identities', 'Trigonometric identities')
 rows(r'''

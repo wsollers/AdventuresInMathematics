@@ -12,7 +12,7 @@ const cards = manifest.stages.flatMap(s => read(s.file));
 
 test('calculus topics have consistent IDs, levels and independently reviewable cards', () => {
   assert.equal(manifest.stages.length, 28);
-  assert.equal(cards.length, 524);
+  assert.equal(cards.length, 607);
   assert.equal(new Set(cards.map(c => c.id)).size, cards.length);
   assert.deepEqual(cards.map(c => c.id), manifest.cards.map(c => c.id));
   for (const stage of manifest.stages) {
@@ -39,8 +39,8 @@ test('angle conversions have separate cards in both directions', () => {
   const angles = cards.filter(c => c.topic === 'Degrees and radians');
   const forward = angles.filter(c => /\.deg-/.test(c.id));
   const reverse = angles.filter(c => /\.rad-/.test(c.id));
-  assert.equal(forward.length, 17);
-  assert.equal(reverse.length, 17);
+  assert.equal(forward.length, 25);
+  assert.equal(reverse.length, 25);
   for (const card of forward) {
     const partner = reverse.find(c => c.id === card.id.replace('.deg-', '.rad-'));
     assert.ok(partner);

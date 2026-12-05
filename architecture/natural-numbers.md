@@ -113,7 +113,10 @@ The chapter has no exponentiation and no recursion theorem.
   Theorem 15, the right distributive law after Theorem 30), it is not a
   numbered theorem here either; it is added as a lemma only when a proof
   needs it.
-- **Not his base.** Decided by the user later on 3 December 2026: the
+- **Not his base.** *Superseded on 4 December 2026: his base, on a system
+  of its own; see
+  [Landau on his own one-based system](#landau-on-his-own-one-based-system).*
+  Decided by the user later on 3 December 2026: the
   system starts at `0`, so that Lean's `Nat` is the model directly and
   the natural numbers are the ones every other subject uses. What this
   does to the chapter is in
@@ -164,7 +167,7 @@ the stage of the [earlier table](#stages) that held the same material.
 | L3 | Definitions 2–5; Theorems 10–27 | L2 | 1b |
 | L4 | Theorem 28 and Definition 6; Theorems 29–36 | L3 | 8 |
 
-**L0 was written on 3 December 2026; its proofs are open.**
+**L0 was written on 3 December 2026; one of its eight proofs is open.**
 
 - The contract
   `Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean` now
@@ -181,16 +184,242 @@ the stage of the [earlier table](#stages) that held the same material.
 - All eight were proved in a scratch file, so each is provable as stated.
   `lake build` passes.
 
+On 4 December 2026 the user proved the seven fields of the `LeanNat`
+certificate; that file builds with no `sorry`. Axiom 5 for a set is still
+open. Later the same day it was stated on `PeanoSystem`, as
+`PeanoSystem.mem_of_base_mem_of_succ_mem`, and the zero-based
+`mem_of_zero_mem_of_succ_mem` is that theorem with `base` written `0`; see
+[Landau on his own one-based system](#landau-on-his-own-one-based-system).
+
 L1 (Theorems 1–3) is not written. It starts when L0 is proved.
 
 Each step is definitions, then statements, then proofs, and the next step
 starts when the one before it is proved. None of L0 to L4 needs
 `Aim/Functions/Theorems/Graph.lean`, the triple or the iteration theorem.
 
+**Order of work since 4 December 2026.** Set by the user: finish L0, then
+addition on the natural numbers at base `0`, then their order `≤`, then
+the algebra hooked up (ALG-001), then the rational numbers as a declared
+contract (RAT-001), then the start of analysis (ANA-001). The list with
+its conditions is under NAT-001 in root `TODO.md`. The table above is no
+longer the order. The multiplication of the natural numbers, and Landau's
+chapter in his own form on the counting numbers, come when a later
+subject needs them or when the user returns to them. Nothing new is
+stated in Lean until the proof side has caught up.
+
 **After Chapter I.** Landau's later chapters are the fractions, the cuts,
 the real numbers and the complex numbers. They are outside this file.
 
+### Landau on his own one-based system
+
+Decided by the user on 4 December 2026: Landau's chapter is separated from
+the zero-based natural numbers. It is formalized exactly as he wrote it,
+for a one-based system, first called the whole numbers, `W`, and named the
+counting numbers later the same day (open point 1 below). No statement
+gains a hypothesis and no counterexample is needed, so each Lean
+declaration maps back to one statement of the book.
+
+**What this supersedes.**
+
+| Earlier | Now |
+| --- | --- |
+| The chapter at base `0` (decision 1 as last settled; "not his base" above) | The chapter at his base `1`, on `W` |
+| Landau's system is one later certificate on the nonzero elements, not a second development (decision 4, stage 7) | Landau's system is the development. Its relation to the nonzero elements of the zero-based system is a later theorem |
+| The seven theorems with a nonzero hypothesis, each with a counterexample | Not on the Landau track. The [base 0](#base-0-what-changes-in-landaus-chapter) section stays as the guide for the zero-based arithmetic, when that is written |
+| Landau track L0: the zero-based contract and the `LeanNat` certificate | L0: the one-based contract, a model with its certificate, Axiom 5 for a set. L1 to L4 are as in the table above, in his statements |
+
+**What it does not change.** The zero-based contract `NaturalNumbers`,
+the `LeanNat` certificate (proved on 4 December 2026) and
+`mem_of_zero_mem_of_succ_mem` stay as they are. The zero-based system is
+still the one other subjects are planned to use.
+
+**What it leaves without a source.** The arithmetic and the order of the
+zero-based system were to come from the Landau track. They no longer do.
+Three ways to supply them, none chosen:
+
+1. Prove them again for the zero-based contract after the chapter, by the
+   same proofs, with the base 0 section as the list of what differs.
+   Recommended: it needs nothing new.
+2. Build the zero-based system from `W` by adding a zero. Landau does not
+   do this in Chapter I.
+3. Let the later subjects use `W`. Sequences indexed from `1` are common
+   in analysis; counting finite sets wants `0`.
+
+**Checked in a scratch file on 4 December 2026**, none of it in the
+repository:
+
+- A contract for `W`: a `PeanoSystem` with `+` and `*` and Landau's four
+  equations, `x + 1 = succ x`, `x + succ y = succ (x + y)`, `x * 1 = x`
+  and `x * succ y = x * y + x`, with the base written `1` through a `One`
+  instance.
+- A model: an inductive type of its own with the constructors `one` and
+  `succ`, and `+` and `*` defined by recursion on the second argument by
+  those four equations. The three Peano fields are proved as for
+  `LeanNat`, and the four equations hold by `rfl`.
+- Theorems 1 and 2 stated and proved on `PeanoSystem`, and Theorem 3
+  stated there. They use only the base and the successor, so one statement
+  serves both systems, and on `W` the base reads `1`.
+
+**Open, with a recommendation each.**
+
+1. **The name.** The user's first words were "the whole numbers" and
+   `W`. In common school usage the whole numbers are `0, 1, 2, …` and the
+   natural numbers are `1, 2, 3, …`, which is the reverse. Landau calls his
+   numbers the natural numbers; Feferman calls them the positive integers.
+   *Later on 4 December 2026* the user said he is torn and named "counting
+   numbers" as a candidate. He also said why both systems are kept: many
+   textbooks are one-based, so for teaching there is a one-based system and
+   a zero-based system. Recommended: "counting numbers". It is the one
+   candidate that every reader takes to start at `1`, and it does not use
+   the integers, which are not built.
+   *Settled by the user on 4 December 2026:* the counting numbers. The
+   natural numbers are the zero-based system and the counting numbers are
+   the one-based system. Where this section says `W` or "the whole
+   numbers", read the counting numbers. The Lean names (the contract, the
+   letter for a system of counting numbers, the model) are chosen when the
+   contract is written, and `Aim/Common/conventions.json` gains its entry
+   then.
+2. **The model.** The inductive type above (recommended: its definitions
+   are Landau's equations and it does not depend on the zero-based system);
+   the nonzero elements of `LeanNat` as a subtype; or Lean's `Nat` read
+   shifted by one.
+   *Note, 4 December 2026:* the user said the counting numbers should be
+   "the same as NaturalNumber just with a different Base". For the model
+   this cannot be Lean's `Nat` itself with base `1`: on the whole type
+   induction fails, because the property `n ≠ 0` holds at `1` and passes to
+   successors and is false at `0` (*checked*). Read here as the inductive
+   type above, which is `Nat` with its first constructor named `one`, and
+   whose certificate has the same seven fields and the same proofs. Not
+   confirmed by the user.
+   *Settled by the user, later on 4 December 2026:* the counting numbers
+   are not built on `LeanNat`, neither as its nonzero elements nor read
+   shifted. `LeanNat` is the construction that is Lean's `Nat`, and it is
+   a construction of the natural numbers only. The counting numbers get a
+   construction of their own that supports induction, with a certificate,
+   and more constructions may follow, as for the integers and the real
+   numbers later. The inductive type above is such a construction: Lean
+   generates its induction principle, so none has to be written by hand.
+   By the existing layout it goes in a folder of its own under
+   `Aim/NumberSystems/CountingNumbers/Constructions/`, beside an
+   `Interface/` and a `Theorems/` folder. Its name is chosen when it is
+   written. That the counting numbers are the nonzero natural numbers is
+   then a later theorem between two contracts, not a construction.
+   *Decided by the user, later again the same day:* the construction of
+   the counting numbers is set-based, "like Zermelo or von Neumann"
+   numerals, and not the inductive type. The natural numbers are the
+   system implemented by Lean's `Nat`. This is the kind of construction
+   whose induction has to be written, which is what the user meant
+   earlier. See
+   [numerals as sets](#numerals-as-sets-for-the-counting-numbers).
+3. **Where Axiom 5 for a set and Theorems 1–3 are stated.** On
+   `PeanoSystem`, once for both systems (recommended), or on `W` only, with
+   `1` in the statement as the book has it.
+   *Settled by the user on 4 December 2026 for the axioms:* on
+   `PeanoSystem`, with the first number written `base`. Written the same
+   day: `Aim/PeanoSystem/Theorems/Axioms.lean` reads Landau's five axioms
+   on any Peano system and states Axiom 5 for a set,
+   `PeanoSystem.mem_of_base_mem_of_succ_mem`, as a stub. The zero-based
+   `mem_of_zero_mem_of_succ_mem` is kept as that theorem with `base`
+   written `0`, also a stub. Both were proved in a scratch file. The user
+   spoke of the axioms; Theorems 1–3 are read here as going the same way
+   and are not written.
+4. **Decision 10 for `W`.** The contract carries `+` and `*` and Theorem 4
+   is an existence and uniqueness theorem (recommended: it is settled and
+   Theorems 5 to 36 are the same either way), or, since the aim is now the
+   book exactly, `+` is defined from Theorem 4 as Definition 1 says.
+   *Settled by the user on 4 December 2026:* the contract, with the same
+   shape as `NaturalNumbers`: a `PeanoSystem` with `+` and `*` and four
+   equations. The two successor equations are the same in both contracts.
+   The two base equations differ, and not only in the name of the base:
+
+   | | Natural numbers | Counting numbers |
+   | --- | --- | --- |
+   | `add_base` | `a + 0 = a` | `a + 1 = succ a` |
+   | `mul_base` | `a * 0 = 0` | `a * 1 = a` |
+
+   *Checked in a scratch file:* the contract in this shape, the base
+   written `1` through a `One` instance, and `mul_base` as the law
+   `IsMulOne` by an instance.
+5. **The algebra `W` certifies.** `W` under `+` has no identity, so it is
+   a commutative semigroup with cancellation and not a monoid; under `*`
+   it is a commutative monoid. The bundles written in stage 4 for the
+   zero-based system (`AddCancelCommMonoid`, `CommSemiring`) do not apply
+   to `W`.
+   *Settled by the user on 4 December 2026:* the two systems differ only
+   in which law classes they have instances of. With the classes of
+   `Aim/Algebra/Laws/Operation.lean`:
+
+   | Law class | Natural numbers | Counting numbers |
+   | --- | --- | --- |
+   | `IsAddAssoc`, `IsAddComm` | yes | yes |
+   | `IsAddLeftCancel`, `IsAddRightCancel` | yes | yes |
+   | `IsMulAssoc`, `IsMulComm` | yes | yes |
+   | `IsMulAdd`, `IsAddMul` | yes | yes |
+   | `IsMulOne`, `IsOneMul` | yes | yes; `IsMulOne` is the contract's `mul_base` |
+   | `IsAddZero`, `IsZeroAdd` | yes; `IsAddZero` is the contract's `add_base` | no: there is no `0` |
+   | `IsMulZero`, `IsZeroMul` | yes; `IsMulZero` is the contract's `mul_base` | no: there is no `0` |
+
+   The base equation `a + 1 = succ a` of the counting numbers is not one
+   of the general laws. Of the bundles that exist, the counting numbers
+   are an `AddSemigroup` and a `CommMonoid`. No bundle exists for a
+   commutative semigroup with cancellation, and none is added until a
+   theorem needs it.
+
+No Lean file was changed for this decision.
+
+### Numerals as sets, for the counting numbers
+
+Decided by the user on 4 December 2026: the counting numbers are
+constructed as sets, by Zermelo's or von Neumann's numerals. Which of the
+two is not decided.
+
+| | Successor of `x` | Axiom 4, `succ` is injective | The numeral as a set |
+| --- | --- | --- | --- |
+| Zermelo | `{x}` | immediate: `{x} = {y}` gives `x = y` | has one element |
+| von Neumann | `x ∪ {x}` | needs that no numeral is an element of itself, by regularity or by induction | the set of all smaller numerals |
+
+The carrier is the smallest set that contains the base and is closed
+under the successor. That is a generated set, and its induction principle
+is `generatedSet_induction`, which is proved.
+
+*Checked in a scratch file:* for any type of sets with a base `b` and a
+singleton operation, the set generated from `b` by the singleton contains
+`b`, is closed under the singleton, and satisfies Axiom 5 for a set. The
+proofs cite only `Aim/Induction/GeneratedSet.lean` and the membership
+lemmas. Axioms 3 and 4 are then two facts about that type of sets: a
+singleton is not the base, and the singleton is injective.
+
+**What the construction needs that does not exist.**
+
+1. A type of sets in which a set can be an element of a set, with the
+   empty set and singletons. `Aim.Set X` is a set of elements of a type
+   `X`, so `{x}` for a set `x` is of another type. This is SET-002, which
+   is deferred; `ZFCSet.lean` has no declarations.
+2. The carrier as a generated set and the triple `IsPeanoSystem S f a`
+   ([the triple](#the-triple-carrier-set-step-and-start)); neither is
+   written.
+3. The step from a carrier set to the contract, which is a class on a
+   type. This is decision 6 and the adapters of SET-002.
+4. `+` and `*` on the carrier. A set-based construction cannot define
+   them by recursion on a constructor. They come from the existence half
+   of Landau's Theorems 4 and 28, or from the iteration theorem. So this
+   certificate is where the existence half is used.
+
+**What does not wait for it.** Landau's theorems are proved from the
+contract, so they need the contract and no construction. A contract with
+no certificate is not known to be satisfiable; the inductive type checked
+on 4 December 2026 shows that this one is, and it stays in scratch.
+
+Recommended: Zermelo's numerals for the first certificate, because its
+three Peano proofs are short, and von Neumann's as a second construction
+when counting wants a numeral that is a set of that many elements. Not
+settled.
+
 ### Base 0: what changes in Landau's chapter
+
+*Since 4 December 2026 this section is not on the Landau track; see
+[Landau on his own one-based system](#landau-on-his-own-one-based-system).
+It is kept as the guide for the zero-based arithmetic.*
 
 Decided by the user on 3 December 2026. The chapter is formalized for a
 system that starts at `0`. The analysis below was done by hand against the
@@ -587,6 +816,85 @@ initial algebra for one constant and one unary operation, which is the
 iteration theorem. What this asks of the present work is already done:
 operations are plain data and each law is its own proposition.
 
+**Named constants in a construction.** Raised by the user on 4 December
+2026. A construction names its distinguished element and its operations
+as its own constants, and the certificate hands those names to the
+contract. Today the `LeanNat` certificate writes `base := Nat.zero`,
+`succ := Nat.succ`, `add := Nat.add` and `mul := Nat.mul` directly. With
+named constants the construction file would hold, for example,
+`LeanNat.zero`, `LeanNat.succ`, `LeanNat.add` and `LeanNat.mul`, and the
+certificate would read `base := LeanNat.zero`. Recommended, with those
+names: a constant is named for what it is in the construction, and the
+certificate says which field of the contract it fills. For an inductive
+construction of the counting numbers the constructors `one` and `succ`
+are already such constants.
+
+*Checked in a scratch file:* on a copy of `LeanNat` with the four
+constants, the user's seven proofs of the certificate pass unchanged. The
+goals then show the construction's names, for example
+`LeanNat.zero ≠ n.succ`. Not applied to the repository.
+
+**What is data and what is determined.** Asked by the user on 4 December
+2026: is `1` needed as a constant, and does the successor determine the
+base?
+
+- The successor determines everything else. The base is the one element
+  that is not a successor: if induction holds from `a` and `b` is not a
+  successor, then `a = b` (*checked in a scratch file*). `+` and `*` are
+  determined by Landau's Theorems 4 and 28. `1` on the natural numbers is
+  `succ 0`.
+- The base, `+` and `*` are still fields, of `PeanoSystem` and of the
+  contract, so that they are named and compute. Defining the base from
+  the successor would need "the element that is not a successor", which
+  does not compute, and the axioms would have to say that there is
+  exactly one. That they were the only possible choice is a theorem in
+  each case.
+- `1` on the natural numbers is not a field and not a constant of a
+  construction. Recommended: one `One` instance on the contract, `succ 0`,
+  for every construction at once, with `a * 1 = a` a theorem (*checked in
+  a scratch file* from `mul_succ`, `mul_base` and `0 + a = a`). A
+  construction that supplied its own `1` would also have to prove
+  `1 = succ 0`. Not written. On the counting numbers `1` is the base, and
+  `a * 1 = a` is the contract's `mul_base`.
+- Two levels, then. The role is a field: `PeanoSystem.base`. The thing
+  that fills it is a constant of the construction: `LeanNat.zero`.
+- The identity also determines the base, as the user added. On the
+  natural numbers an element `e` with `a + e = a` for every `a` is `0`.
+  On the counting numbers an element `e` with `a * e = a` for every `a`
+  is `1` (*both checked in a scratch file*). This is the one difference
+  between the two contracts in a sentence: the natural numbers are the
+  Peano system whose base is the identity for `+`, and the counting
+  numbers are the Peano system whose base is the identity for `*`. It is
+  a theorem and not the definition, because `+` and `*` are pinned down
+  by equations that mention the base.
+- What would be a different design, and is not taken: the operations as
+  the data and the successor derived, that is `0`, `1`, `+` and `*` with
+  `succ x` defined as `x + 1`. It describes the same numbers. It is not
+  Landau's order, which starts from the successor, and it is the form a
+  model-theory layer would later state as a certificate about the
+  contract.
+- Nothing above asks for a change to a file that exists. A `One` instance
+  on the natural-number contract is an addition, and each uniqueness
+  statement is a new theorem.
+- *Decided by the user, later on 4 December 2026:* no `1` on the natural
+  numbers. A distinguished element is a base and nothing else, and there
+  are two bases: `0` for the natural numbers and `1` for the counting
+  numbers. The `One` instance recommended above is not written. Where a
+  statement about the natural numbers needs the successor of the base, it
+  writes `succ 0`.
+
+This is the model-theory reading in small. A structure is a carrier with
+an interpretation of each symbol of the language; the named constants are
+that interpretation, one constant for each symbol. The user would like,
+eventually, to build the number systems that way, as he had planned in
+`lra-lean`: a language with `+`, `·`, `0` and `1`, and each construction
+a structure for it. Recorded as context; it belongs to LOGIC-001 and is
+not planned here. Two facts it will meet. With `0`, `1` and `+` in the
+language the successor is not a symbol: it is `x + 1`. And Landau's
+Axiom 5 speaks of every set, so it is a second-order sentence; the
+first-order induction scheme has models that are not the natural numbers,
+as the paragraph above says.
+
 **The default model.** One fixed type is the natural numbers for every
 subject that does not need to be generic. It is `LeanNat`, which is Lean's
 `Nat` inside. This is Feferman's convention 3.6: fix one Peano system and
@@ -920,6 +1228,10 @@ settled with the user on 3 December 2026. Decision 6 is open.
    nonzero part; see [base 0](#base-0-what-changes-in-landaus-chapter).
    `IsAddSucc` stays on `PeanoSystem`; the base equation is `x + 0 = x`,
    the right-identity adjective.
+   *Changed by the user on 4 December 2026:* Landau's chapter is
+   formalized at base `1` on a system of its own, `W`, and the zero-based
+   system is kept beside it; see
+   [Landau on his own one-based system](#landau-on-his-own-one-based-system).
 2. **How the iteration data are abstracted.** Recommended: the predicate
    `IsIteration a f g` with plain arguments. Alternative: a structure for
    a type with an element and a function to itself, with homomorphisms
@@ -965,6 +1277,9 @@ settled with the user on 3 December 2026. Decision 6 is open.
    certificate on the nonzero elements and that his theorems are not
    proved again. The shift is not used. It is stage 7 and comes after the
    chapter. The marker's name is still open.
+   *Changed by the user on 4 December 2026:* the one-based system is a
+   development of its own, `W`, on which Landau's theorems are proved. The
+   positive part becomes a later theorem relating the two systems.
 5. **Categoricity moves into scope.** Recommended: state 3.5 as a pair of
    homomorphisms that are inverse to each other, which needs no vocabulary
    from `Aim/Functions`.

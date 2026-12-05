@@ -386,6 +386,30 @@ are recorded here and are not written.
   and `Function.Surjective`, so `f.Injective` would mean Lean's definition
   and not the project's. Not recommended.
 
+Two larger devices were tried the same day, also in scratch and also not
+written.
+
+- A wrapper type, `structure Fn X Y` with the one field `toFun : X → Y`,
+  made from a Lean function by `Fn.mk`. With a `CoeFun` instance `F x`
+  applies it, `(Fn.mk f) x = f x` and `Fn.mk ⇑F = F` hold by `rfl`, and dot
+  notation works because `Fn` is the project's type: `F.range`. It holds no
+  information that `f` does not, and every Lean function, `fun`, `g ∘ f`
+  and algebra operation would have to be wrapped to use it, against
+  requirement 1. Not recommended for functions on whole types. The wrapper
+  that does add information is `Map A B`, which carries the domain and
+  codomain sets; `Map.ofFunction` is its `mk`.
+- A class, `class HasGraph F X Y` with the one field `graphOf : F →
+  Relation X Y`, and instances for `X → Y`, for `Relation X Y` and for a
+  wrapper. A name is then defined once for every level,
+  `rangeOf φ := (HasGraph.graphOf φ).range`, and a theorem stated once
+  applies to a function and to a relation. Instance search was not
+  ambiguous, because `Set` is a `def` and does not unfold to a function
+  type. The cost is that a goal shows `(HasGraph.graphOf f).range` after
+  unfolding, where a definition for functions alone shows
+  `(graph f).range`. Recommended when `Map` is written and there are three
+  levels to serve; with two levels a one-line definition for functions is
+  simpler. Not settled.
+
 ### Views that need an order
 
 Agreed on 3 December 2026 as part of the vocabulary. Not written; the first
@@ -399,8 +423,9 @@ is a convex set.
 
 Both need only `[LE Y]`, and both are relations, so every set operation and
 every relation view applies to them. Neither is single-valued in general.
-The definitions and the statements below were typechecked in a scratch
-file.
+The definitions and the first four statements below were typechecked in a
+scratch file. The last statement was not: `comp` and `ofPred` do not exist
+yet.
 
 - `(x, y) ∈ epigraph f ↔ f x ≤ y`, and the same for `hypograph`.
 - `graph f ⊆ epigraph f` and `graph f ⊆ hypograph f`, from reflexivity of
