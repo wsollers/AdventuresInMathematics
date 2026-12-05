@@ -522,8 +522,12 @@ Listing an item does not authorize work on it in an unrelated task.
      it. All six were proved in a scratch file, so each is provable as
      stated. Not stated: Theorem 4, Theorem 7, Theorem 9 and
      `a + 1 = succ a`. Evidence: `lake build` and every file under
-     `tests/` pass. **Progress:** `zero_add` proved by the user on
-     5 December 2026; the file builds and the other five are open.
+     `tests/` pass. **Proved on 5 December 2026:** the user proved
+     `zero_add`, `succ_add` and `add_assoc`; `add_comm`,
+     `add_left_cancel` and `add_right_cancel` were written by Claude on
+     the user's instruction ("Complete the proofs in addition"). The file
+     has no `sorry`. Evidence: `lake build` and every file under `tests/`
+     pass, and `#print axioms` reports no axioms for any of the six.
   3. The order `≤` on the natural numbers (added by the user later the
      same day). **Stated on 4 December 2026, on the user's instruction;
      the proofs are open.** The contract in
@@ -543,9 +547,12 @@ Listing an item does not authorize work on it in an unrelated task.
      Theorem 10 as "exactly one of three", and Theorem 27. Evidence:
      `lake build`, every file under `tests/` and
      `python scripts/check_conventions.py` pass.
-  4. The algebra hooked up to the natural numbers (ALG-001).
-  5. The rational numbers as a declared contract (RAT-001).
-  6. The start of analysis (ANA-001).
+  4. After addition, light metric topology, then analysis, concrete
+     linear algebra over `R^n`, and ODE together (ANA-001; revised by the
+     user on 5 December 2026). Bring in the natural-number order facts
+     needed for indexing and sequences as they arise.
+  5. ALG-001 and RAT-001 remain separate deferred work, not prerequisites
+     to starting ANA-001. Rational-specific results wait for RAT-001.
 
   The multiplication of the natural numbers, and the counting numbers
   with Landau's chapter in his own form, are not ahead of analysis. They
@@ -654,7 +661,8 @@ Listing an item does not authorize work on it in an unrelated task.
   bundle are the contract's, that a statement proved for a bundle applies
   to the natural numbers, that `ac_rfl` works, and that `LeanNat` has the
   bundle. The certificate has no `sorry` of its own and is as proved as
-  the six theorems it rests on, which are open.
+  the six theorems it rests on, which were open on that day. They are
+  proved as of 5 December 2026 (order of work, step 2).
 - **Design feedback:** [Algebra/ERRATA.md](Aim/Algebra/ERRATA.md), given
   by the user on 4 December 2026; it authorizes nothing. Its finding E-01
   was checked against the natural numbers that day. In the namespace
@@ -806,52 +814,68 @@ Listing an item does not authorize work on it in an unrelated task.
   [Archimedean.lean](Aim/Algebra/Archimedean.lean), which rests on the
   open theorem `recursion`.
 
-## ANA-001 — Analysis on the real line: sequences and the metric topology of ℝ
+## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 
-- **Status:** deferred (agreed with the user on 3 December 2026; no design
-  written).
-- **Scope:** analysis proper, started once the natural numbers are built and
-  proved. Sequences as functions from the natural numbers. The real line,
-  over the complete-ordered-field interface. Euclidean `n`-space, starting
-  with `ℝ¹`. The metric topology of the real line, limited to what a first
-  course in analysis uses and with nothing deeply topological. It is not
-  built all at once.
-- **Starting point (set by the user on 4 December 2026).** Euclidean
-  space, `ℝ` and then `ℝⁿ`, and the metric topology of `ℝ`: intervals,
-  open and closed sets, diameter. In the same stretch: bounds from the
-  order alone and bounds in `ℝ`, the Archimedean property, and density.
-  The foundations under it are partly proved and are filled in as the work
-  goes on, so a statement here may rest on an open proof below it;
-  statement coverage is not to be reported as proof completion.
-- **Completion condition:** to be set when the design is written. The
-  first step is a design that names the definitions and theorems of the
-  first unit (sequences and convergence on the real line) and their
-  sources.
-- **Revisit trigger:** steps 1 to 5 of the order of work in NAT-001 are
-  proved or declared as that order says: L0, addition and the order on
-  the natural numbers, ALG-001 and RAT-001 (set by the user on 4 December
-  2026; before, all of steps L0 to L4).
-- **Dependencies:** NAT-001 for the natural numbers and their order; the
-  [field bundles](Aim/Algebra/Structures/Field.lean) for
-  `CompleteOrderedField`, whose lemmas are partly open;
-  [order completeness](Aim/OrderTheory/Completeness.lean) and
-  [intervals](Aim/OrderTheory/Intervals.lean). Per AGENTS.md, analysis is
-  developed over the abstract interface; a construction of the real
-  numbers instantiates it later. Open below the starting point on
-  4 December 2026: `natCast` in
-  [Archimedean.lean](Aim/Algebra/Archimedean.lean) is defined by
-  `recurse`, which rests on the open theorem `recursion`; by
-  `python scripts/proof_status.py`, 90 of 129 declarations in
-  `Aim/OrderTheory` and 75 of 156 in `Aim/Algebra` have a proof hole; the
-  natural numbers will have addition and an order and no multiplication;
-  and there are no integers or rational numbers, so density of the
-  rationals waits for RAT-001.
-- **Files today:** stubs with a docstring and no declarations in
-  [Aim/Analysis](Aim/Analysis/AnalysisAggregator.lean) (sequences, series,
-  limits, derivative, integral) and
-  [Aim/Topology](Aim/Topology/TopologyAggregator.lean);
-  [MetricSpace.lean](Aim/Topology/MetricSpace.lean) has one structure,
-  `Distance`.
+- **Status:** deferred (sequence revised by the user on 5 December 2026;
+  this update records the plan, not implementation).
+- **Revisit trigger:** addition on the natural numbers in NAT-001 is proved.
+  Then begin light metric topology; do not require completion of ALG-001,
+  RAT-001, natural-number multiplication, or the whole foundational backlog.
+- **Scope and order:**
+  1. Light metric topology over the project's complete ordered field `R`:
+     intervals, distance on `R`, concrete `R^n`, Euclidean distance, balls,
+     elementary open and closed sets, and diameter. No broad topology
+     development in advance of use.
+  2. Study analysis, concrete `R^n` linear algebra, and ODE together.
+     Add definitions, LaTeX notes, and worked examples as the material is
+     studied. Analysis is a refresher; ODE practice also refreshes
+     computational differentiation and integration.
+- **Linear algebra sequence:** vectors and vector operations; lengths,
+  angles and dot products; matrix operations; linear transformations;
+  systems of linear equations; matrix inverses; subspaces; spans; linear
+  independence; bases and rank. Start with coordinates over `R`, not an
+  abstract vector-space hierarchy. All scalars are in `R` for now.
+- **ODE sequence:** first-order homogeneous linear equations, separation,
+  general/singular/trivial solutions and coefficient restrictions, initial
+  value problems, then nonhomogeneous linear equations. Continue with
+  separable equations, substitutions, exact equations, integrating factors,
+  `y'' = f(y)`, direction fields and orthogonal families as studied.
+  Record named equations and examples incrementally. Heat and wave equations
+  are PDEs; recording their definitions does not commit to their solution
+  theory. Logistic and predator-prey equations supply scalar/system examples.
+- **Existence and uniqueness:** for linear equations with continuous
+  coefficients, use integrating factors, Riemann integration, FTC, and
+  elementary differentiation/mean-value results. No sequences of functions
+  are required for those proofs. Study uniform convergence and successive
+  approximations when the later general existence/uniqueness chapter needs
+  them, rather than building that infrastructure first.
+- **Minimal infrastructure:** introduce finite indices/sums, coordinate
+  operations, square roots, trigonometry, limits, derivatives and integrals
+  only as the current definitions or examples require. Euclidean distance
+  needs finite sums and square roots; exact ODEs need partial derivatives.
+  Natural-number order/index facts are supplied as needed for sequences.
+  Do not scaffold a large abstract hierarchy or solve learner proofs under
+  this plan. Distinguish mathematical notes, Lean definitions, open proofs,
+  and verified examples; underlying proof holes remain visible.
+- **Completion condition:** the initial light metric-topology unit has
+  definitions and examples in the notes, and each of the three parallel
+  subjects has an initial set of definitions and worked examples, with
+  sources and formalization status recorded. This is a startup milestone,
+  not completion of the courses or a claim that all foundations are proved.
+- **Dependencies and destinations:** the
+  [field interface](Aim/Algebra/Structures/Field.lean),
+  [order completeness](Aim/OrderTheory/Completeness.lean),
+  [intervals](Aim/OrderTheory/Intervals.lean),
+  [metric interface](Aim/Topology/MetricSpace.lean),
+  [analysis](Aim/Analysis/AnalysisAggregator.lean), and
+  [first-order ODEs](Aim/DifferentialEquations/ODE/FirstOrder/FirstOrder.lean).
+  Concrete constructions of `R` can come later. Rational density still
+  waits for a suitable rational interface (RAT-001); an Archimedean ordered
+  field alone does not characterize the rationals.
+- **Boundary:** no change to the Mathlib isolation policy is made here.
+  Temporary Mathlib worked examples were discussed, but are not authorized
+  by this roadmap update. No Lean declarations or LaTeX examples are added
+  by this planning task.
 
 ## Existing subject plans
 

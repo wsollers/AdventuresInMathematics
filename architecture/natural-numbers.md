@@ -216,15 +216,18 @@ with no field written by hand. The theorems about `<`, Theorem 10 as
 "exactly one of three" and Theorem 27 are not stated. The details are in
 [writing with Lean's notation](#writing-with-leans-notation-numerals-and-the-order).
 
-**Order of work since 4 December 2026.** Set by the user: finish L0, then
-addition on the natural numbers at base `0`, then their order `≤`, then
-the algebra hooked up (ALG-001), then the rational numbers as a declared
-contract (RAT-001), then the start of analysis (ANA-001). The list with
-its conditions is under NAT-001 in root `TODO.md`. The table above is no
-longer the order. The multiplication of the natural numbers, and Landau's
-chapter in his own form on the counting numbers, come when a later
-subject needs them or when the user returns to them. Nothing new is
-stated in Lean until the proof side has caught up.
+**Order of work revised 5 December 2026.** Finish addition on the natural
+numbers at base `0`, then begin light metric topology over the project's
+complete ordered field `R`, followed by analysis, concrete `R^n` linear
+algebra, and ODE together. Supply the natural-number order/index facts
+needed for sequences as they arise. ALG-001 and RAT-001 remain separate
+work, not prerequisites to this start. Introduce definitions and examples
+incrementally, with only the infrastructure the current material needs.
+The scope and conditions are recorded under NAT-001 and ANA-001 in root
+`TODO.md`. The table above is no longer the order. Natural-number
+multiplication and Landau's chapter on the counting numbers come when a
+later subject needs them or when the user returns to them. This roadmap
+update does not authorize adding Lean statements or solving learner proofs.
 
 **After Chapter I.** Landau's later chapters are the fractions, the cuts,
 the real numbers and the complex numbers. They are outside this file.

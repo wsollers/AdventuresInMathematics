@@ -82,8 +82,16 @@ theorem succ_add {N : Type u} [NaturalNumbers N] (a b : N) :
 /-- **Theorem 5.** Addition is associative. -/
 theorem add_assoc {N : Type u} [NaturalNumbers N] (a b c : N) :
     a + b + c = a + (b + c) := by
+  refine zero_induction (fun c => a + b + c = a + (b + c)) ?_ ?_ c
+  · -- zero
+    rw [IsAddZero.add_zero, IsAddZero.add_zero]
+  · -- step
+    intro n ih
+    rw [add_succ]
+    rw [add_succ]
+    rw [add_succ]
+    rw [ih]
 
-  sorry
 
 /-- Addition is associative, as a law. -/
 instance {N : Type u} [NaturalNumbers N] : IsAddAssoc N :=
@@ -92,7 +100,15 @@ instance {N : Type u} [NaturalNumbers N] : IsAddAssoc N :=
 /-- **Theorem 6.** Addition is commutative. -/
 theorem add_comm {N : Type u} [NaturalNumbers N] (a b : N) :
     a + b = b + a := by
-  sorry
+  refine zero_induction (fun b => a + b = b + a) ?_ ?_ b
+  · -- zero
+    rw [IsAddZero.add_zero]
+    rw [zero_add]
+  · -- step
+    intro n ih
+    rw [add_succ]
+    rw [succ_add]
+    rw [ih]
 
 /-- Addition is commutative, as a law. -/
 instance {N : Type u} [NaturalNumbers N] : IsAddComm N :=
@@ -104,7 +120,16 @@ instance {N : Type u} [NaturalNumbers N] : IsAddComm N :=
 it with `≠`: if `b ≠ c` then `a + b ≠ a + c`. -/
 theorem add_left_cancel {N : Type u} [NaturalNumbers N] (a b c : N) :
     a + b = a + c → b = c := by
-  sorry
+  refine zero_induction (fun a => a + b = a + c → b = c) ?_ ?_ a
+  · -- zero
+    intro h
+    rw [zero_add, zero_add] at h
+    exact h
+  · -- step
+    intro n ih h
+    rw [succ_add, succ_add] at h
+    have h' := PeanoSystem.succ_injective h
+    exact ih h'
 
 /-- A summand on the left can be cancelled, as a law. -/
 instance {N : Type u} [NaturalNumbers N] : IsAddLeftCancel N :=
@@ -113,7 +138,9 @@ instance {N : Type u} [NaturalNumbers N] : IsAddLeftCancel N :=
 /-- A summand on the right can be cancelled. -/
 theorem add_right_cancel {N : Type u} [NaturalNumbers N] (a b c : N) :
     b + a = c + a → b = c := by
-  sorry
+  intro h
+  rw [add_comm b a, add_comm c a] at h
+  exact add_left_cancel a b c h
 
 /-- A summand on the right can be cancelled, as a law. -/
 instance {N : Type u} [NaturalNumbers N] : IsAddRightCancel N :=
