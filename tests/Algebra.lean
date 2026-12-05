@@ -86,3 +86,23 @@ example {F : Type u} [Aim.Field F] : Aim.CommSemiring F :=
 
 example {F : Type u} [Aim.Field F] : Aim.AddCancelCommMonoid F :=
   { }
+
+-- ## The short name of a law asks only for the law
+
+-- A structure with the law and nothing else.
+example {X : Type u} [Add X] [Aim.IsAddLeftCancel X] (a b c : X)
+    (h : a + b = a + c) : b = c := by
+  exact Aim.add_left_cancel a b c h
+
+example {X : Type u} [Zero X] [Add X] [Aim.IsAddZero X] (a : X) : a + 0 = a := by
+  exact Aim.add_zero a
+
+-- A field has the law by an instance, so the short name still applies.
+example {F : Type u} [Aim.Field F] (a b c : F) (h : a + b = a + c) : b = c := by
+  exact Aim.add_left_cancel a b c h
+
+example {F : Type u} [Aim.Field F] (a b c : F) (h : b + a = c + a) : b = c := by
+  exact Aim.add_right_cancel a b c h
+
+example {F : Type u} [Aim.Field F] (a : F) : a + 0 = a := by
+  exact Aim.add_zero a

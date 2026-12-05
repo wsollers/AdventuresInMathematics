@@ -15,8 +15,14 @@ The fields are exercises for the learner.
 * `+` and `*` are handed to `Nat.add` and `Nat.mul`. Each of the four
   equations holds by computation: `Nat.add` and `Nat.mul` are defined by
   recursion on their second argument, by these same equations.
+* `≤` and `<` are handed to `Nat.le` and `Nat.lt`, and the decision of
+  `a ≤ b` to `Nat.decLe`, so the order of this construction computes.
+  The two statements about the order are facts about `Nat`. Lean's core
+  library has them in nearly this form: `Nat.le.dest` and
+  `Nat.le_add_right` for `≤`, and `Nat.lt_iff_le_and_not_ge` for `<`.
 
-Every other law of arithmetic is proved from the contract and not here.
+Every other law of arithmetic and of the order is proved from the contract
+and not here.
 -/
 
 namespace Aim
@@ -81,5 +87,15 @@ instance : NaturalNumbers LeanNat where
   mul_succ := by
     intro a b
     rfl
+
+  le := Nat.le
+  lt := Nat.lt
+  decLE := fun a b => Nat.decLe a b
+
+  le_iff_exists_add := by
+    sorry
+
+  lt_iff_le_not_le := by
+    sorry
 
 end Aim

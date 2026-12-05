@@ -1,14 +1,22 @@
 import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
 import Aim.NumberSystems.NaturalNumbers.Theorems.Axioms
+import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
+import Aim.NumberSystems.NaturalNumbers.Theorems.Ordering
+import Aim.NumberSystems.NaturalNumbers.Satisfies.AddCancelCommMonoid
+import Aim.NumberSystems.NaturalNumbers.Satisfies.TotalOrder
 import Aim.NumberSystems.NaturalNumbers.Constructions.LeanNat.Satisfies.NaturalNumbers
+import Aim.NumberSystems.NaturalNumbers.Constructions.Zermelo.Satisfies.NaturalNumbers
 
 /-!
 # Natural Numbers
 
-Exports the natural-number contract, the theorems proved from it, and the
-certificates of the available constructions.
+Exports the natural-number contract, the theorems proved from it, the
+certificates that the contract satisfies an algebraic structure or an
+order structure, and the certificates of the available constructions.
 
 The theorems follow Landau, *Foundations of Analysis*, Chapter I, one file
-for each of his sections. `Theorems/Axioms.lean` is §1. The plan and the
-order of work are in `architecture/natural-numbers.md`.
+for each of his sections. `Theorems/Axioms.lean` is §1,
+`Theorems/Addition.lean` is §2 and `Theorems/Ordering.lean` is §3.
+`Satisfies/` holds what the contract satisfies. The plan and the order of work are in
+`architecture/natural-numbers.md`.
 -/

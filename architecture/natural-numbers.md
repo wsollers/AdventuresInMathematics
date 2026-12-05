@@ -167,7 +167,7 @@ the stage of the [earlier table](#stages) that held the same material.
 | L3 | Definitions 2–5; Theorems 10–27 | L2 | 1b |
 | L4 | Theorem 28 and Definition 6; Theorems 29–36 | L3 | 8 |
 
-**L0 was written on 3 December 2026; one of its eight proofs is open.**
+**L0 was written on 3 December 2026 and proved by the user on 4 December 2026.**
 
 - The contract
   `Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean` now
@@ -185,8 +185,8 @@ the stage of the [earlier table](#stages) that held the same material.
   `lake build` passes.
 
 On 4 December 2026 the user proved the seven fields of the `LeanNat`
-certificate; that file builds with no `sorry`. Axiom 5 for a set is still
-open. Later the same day it was stated on `PeanoSystem`, as
+certificate; that file builds with no `sorry`. Axiom 5 for a set was
+proved last, in both forms. It was stated on `PeanoSystem` that day, as
 `PeanoSystem.mem_of_base_mem_of_succ_mem`, and the zero-based
 `mem_of_zero_mem_of_succ_mem` is that theorem with `base` written `0`; see
 [Landau on his own one-based system](#landau-on-his-own-one-based-system).
@@ -196,6 +196,25 @@ L1 (Theorems 1–3) is not written. It starts when L0 is proved.
 Each step is definitions, then statements, then proofs, and the next step
 starts when the one before it is proved. None of L0 to L4 needs
 `Aim/Functions/Theorems/Graph.lean`, the triple or the iteration theorem.
+
+**Addition stated on 4 December 2026.** On the user's instruction,
+`Theorems/Addition.lean` states six theorems as learner stubs
+(`zero_add`, `succ_add`, `add_assoc`, `add_comm`, `add_left_cancel`,
+`add_right_cancel`), each of the five laws is an instance beside its
+theorem, and `Satisfies/AddCancelCommMonoid.lean` declares the bundle
+with no field written by hand. Theorems 4, 7 and 9 are not stated.
+`zero_add` was proved by the user on 5 December 2026.
+
+**Order stated on 4 December 2026.** On the user's instruction, the
+contract carries `≤`, `<` and the decision of `a ≤ b`, with two
+statements that pin the order; the `LeanNat` certificate supplies Lean's
+own and has the two statements as learner stubs. `Theorems/Ordering.lean`
+states five theorems as learner stubs (`le_refl`, `le_trans`,
+`le_antisymm`, `le_total`, `add_le_add_right`), each is a law by an
+instance beside it, and `Satisfies/TotalOrder.lean` declares the bundle
+with no field written by hand. The theorems about `<`, Theorem 10 as
+"exactly one of three" and Theorem 27 are not stated. The details are in
+[writing with Lean's notation](#writing-with-leans-notation-numerals-and-the-order).
 
 **Order of work since 4 December 2026.** Set by the user: finish L0, then
 addition on the natural numbers at base `0`, then their order `≤`, then
@@ -366,6 +385,167 @@ repository:
    theorem needs it.
 
 No Lean file was changed for this decision.
+
+### Writing with Lean's notation: numerals and the order
+
+Asked by the user on 4 December 2026, before addition is built: can one
+write `m + 4 = n` for natural numbers `m` and `n`, and should the order
+be carried by the contract as `+` is. Everything below was run in a
+scratch file against the repository; nothing was added to it.
+
+**As the repository stands.**
+
+| Written | On any system `N` | On `LeanNat` |
+| --- | --- | --- |
+| `m + 0 = n`, `m + succ (succ 0) = n` | elaborates | elaborates |
+| `m + 4 = n`, `m + 1 = n` | fails: no numeral `4` or `1` | fails the same way |
+| `m + succ (succ 0) = succ (succ m)` by `rfl` | not by `rfl`; from the contract | holds by `rfl` |
+| a Lean fact with `exact`, such as `Nat.add_comm a b` | does not apply | accepted |
+| `omega`, `simp` with Lean's lemmas | do not apply | fail: they do not see through `LeanNat` |
+| a Lean `Nat` used as a `LeanNat`, and back | does not apply | accepted |
+
+The last three rows are by design: outside its construction `LeanNat` is
+known only through the contract, so Lean's own library for `Nat` is not
+meant to reach it.
+
+**What makes `m + 4 = n` elaborate.** One instance on the contract,
+`One N` as `succ 0`. `Aim/Algebra/Numerals.lean` then gives every literal
+from `2` upward to any type with a `1` and a `+`, as that many ones added.
+*Checked:* with that instance `m + 4 = n` and `m + 1 = n` elaborate on any
+system and on `LeanNat`; `(1 : N) = succ 0` and `(2 : N) = 1 + 1` hold by
+`rfl`; on `LeanNat`, `2 + 2 = 4` and `m + 2 = succ (succ m)` hold by
+`rfl`. On an abstract system `2 + 2 = 4` is not `rfl`: it is proved from
+the contract, and the general fact is `numeral_add` in the numerals file,
+which is an open proof.
+
+This is the `1` that the user decided against earlier the same day. The
+instance is not a second base, not a field of the contract and not a
+constant of a construction: it is notation for `succ 0`, declared once.
+It is also what `Monoid` and `CommSemiring` need. Whether to allow it is
+the user's decision; without it there are no numerals on the natural
+numbers.
+
+*Later on 4 December 2026* the user said he sees no issue with a `1` on
+the natural numbers that is `succ` of the base, and asked where it and
+the numerals should live. Checked then:
+
+- No import cycle. `Aim/Algebra/Numerals.lean` imports only
+  `Aim/Algebra/Laws/Operation.lean`, which imports nothing from the
+  project, and the contract already imports that laws file. The one file
+  of `Aim/Algebra` that imports a number system is `Archimedean.lean`.
+  So the two folders refer to each other, and no file does.
+- Where `1` is declared. Recommended: in the contract file, beside the
+  `Zero` instance, as `succ 0`. That is where the base gets its name
+  today; a construction supplies the base and the successor, and the
+  names `0` and `1` are given once for every construction. A `1` supplied
+  by each construction would be a field with the law `1 = succ 0` to
+  prove each time.
+- Where the numerals are defined. Recommended: where they are, once, for
+  any type with a `1` and a `+`. A second definition inside a
+  construction would give that type two readings of the literal `4`,
+  equal and not the same term, so a theorem stated with one would not
+  rewrite a goal written with the other. Moving the definition and its
+  instance to `Aim/Common` is possible, since they need only Lean's `One`
+  and `Add`; `numeral_add` would stay in `Aim/Algebra`, since it needs
+  associativity. Nothing needs the move.
+
+*Settled by the user the same day, and written:* `1` is declared in the
+contract file beside `0`, once for every construction, as `succ 0`. The
+contract file now has the `One` instance and `one_eq_succ_zero`, proved by
+`rfl`, and imports the numerals file, so `m + 4 = n` can be written on
+any system. `tests/NaturalNumbers.lean` checks that it elaborates, what
+the numerals denote, and that `2 + 2 = 4` holds by `rfl` on `LeanNat`.
+This reverses "no `1` on the natural numbers" of earlier that day; `1` is
+still not a base, a field or a constant of a construction. The numerals
+are not moved and no construction defines its own.
+
+**The order carried by the contract.** Recommended, for the same reasons
+as `+` (decision 10): the contract has `≤` and `<` as data, a construction
+supplies them, and laws pin them down. Landau's Definitions 2 to 5 are
+then laws and not definitions, as his Definition 1 already is.
+
+*Checked* with a scratch class that adds to the contract `≤`, `<`, the law
+`a ≤ b ↔ ∃ u, b = a + u` and the law `a < b ↔ a ≤ b ∧ a ≠ b`:
+
+- `LeanNat` supplies Lean's `Nat.le` and `Nat.lt` and proves both laws in
+  a few lines.
+- On `LeanNat` the order is decidable, so `2 ≤ 4` holds by `decide` and
+  `if a ≤ b then a else b` is accepted.
+- On any system, `a ≤ a` and "`m + 4 = n` gives `m ≤ n`" are proved from
+  the law.
+
+The alternative is to define `≤` from `+` in the contract file, with no
+field. *Checked:* that order on `LeanNat` is not Lean's (`Nat.le_refl`
+is rejected) and is not decidable, so `if` and `decide` do not work until
+decidability is supplied separately. Which two laws pin the order is not
+settled; the base 0 form of Landau's Definition 2 is
+`a < b ↔ ∃ u, u ≠ 0 ∧ b = a + u`.
+
+*Settled by the user, later on 4 December 2026:* the contract carries the
+order. The natural numbers are `(N, +, *, <, ≤)`, with equality taken
+from the logic. Not written. Still open inside it: which laws pin `≤` and
+`<`.
+
+*Settled by the user the same day:* the decision of `a ≤ b` is treated
+like `+`. The contract carries it as data and a construction supplies it;
+for `LeanNat` it is Lean's own. So `if a ≤ b` and `max` work on any
+system of natural numbers. Not written.
+
+*Written later on 4 December 2026, on the user's instruction.* The
+contract is now
+
+```lean
+class NaturalNumbers (N : Type u)
+    extends PeanoSystem N, Add N, Mul N, LE N, LT N, LEDecidable N where
+  ...
+  le_iff_exists_add : ∀ a b : N, a ≤ b ↔ ∃ d : N, b = a + d
+  lt_iff_le_not_le : ∀ a b : N, a < b ↔ a ≤ b ∧ ¬b ≤ a
+```
+
+The two statements that pin the order were chosen when it was written,
+and the choice is open to the user's review:
+
+- `≤` is pinned by Landau's Definition 3 read at base `0`: `b = a + d`
+  for some `d`, where `d` may be `0`. Every theorem about `≤` is proved
+  from this one statement and addition.
+- `<` is pinned by the statement that `Preorder` asks for,
+  `a < b ↔ a ≤ b ∧ ¬b ≤ a`, so the contract supplies that law directly and
+  no theorem is needed for it. Landau's own form for base `0`,
+  `a < b ↔ ∃ d, d ≠ 0 ∧ b = a + d`, and the form `a ≤ b ∧ a ≠ b`, are
+  then theorems, not yet stated.
+
+The two statements determine the order: two orders that both satisfy them
+hold of the same pairs.
+
+What was written with it:
+
+- `LeanNat` supplies `Nat.le`, `Nat.lt` and `Nat.decLe`. Its two new
+  proof fields are learner stubs, so the certificate, which the user had
+  finished, has two open fields again.
+- `Theorems/Ordering.lean`: five learner stubs, `le_refl`, `le_trans`
+  (Theorem 17), `le_antisymm` and `le_total` (the two halves of
+  Theorem 10 for `≤`) and `add_le_add_right` (Theorem 19 for `≤`), each
+  followed by its law instance.
+- `Satisfies/TotalOrder.lean`: any system of natural numbers is a
+  `TotalOrder`, with no field written by hand. `PartialOrder` and
+  `Preorder` follow.
+- `tests/NaturalNumbers.lean` checks that `≤` and `<` can be written,
+  that `if a ≤ b`, `max` and `min` are accepted on any system, that
+  `2 ≤ 4` holds by `decide` and `max 2 4 = 4` by `rfl` on `LeanNat`,
+  that the bundles follow, that the `≤` and `<` of the bundle are the
+  contract's, and that the short names `le_refl`, `le_trans`,
+  `le_antisymm`, `le_total` and `le_max_left` apply to the natural
+  numbers.
+
+All seven stubs were proved in a scratch file against the contract as it
+now stands, so each is provable as stated. `le_antisymm` and `le_total`
+each use an induction inside the proof: that `a + b = 0` gives `b = 0`,
+and that a number is `0` or a successor (Landau's Theorem 3). Neither is
+stated as its own theorem.
+
+Not written: the theorems about `<`; Theorem 10 as "exactly one of
+three", for which no form is fixed; Theorem 27; a bundle that joins `+`
+and `≤`; and anything for `*`.
 
 ### Numerals as sets, for the counting numbers
 
@@ -882,6 +1062,11 @@ base?
   numbers. The `One` instance recommended above is not written. Where a
   statement about the natural numbers needs the successor of the base, it
   writes `succ 0`.
+  *Reversed by the user later the same day,* once it was checked that no
+  numeral above `0` can be written without it: the instance is in the
+  contract file; see
+  [writing with Lean's notation](#writing-with-leans-notation-numerals-and-the-order).
+  The bases are still `0` and `1` and nothing else is a base.
 
 This is the model-theory reading in small. A structure is a carrier with
 an interpretation of each symbol of the language; the named constants are
@@ -1376,9 +1561,10 @@ Aim/PeanoSystem/Theorems/Isomorphism.lean       3.5
 Aim/PeanoSystem/Theorems/IndexedRecursion.lean  3.4′
 (not needed)                                    IsAddSucc: add_succ is a field of the contract
 Aim/NumberSystems/NaturalNumbers/Theorems/      the Landau track, one file for each of his sections:
-                                                Axioms (present; Theorems 1–3 to come), Addition,
-                                                Ordering, Multiplication
+                                                Axioms (present; Theorems 1–3 to come), Addition
+                                                (present), Ordering (present), Multiplication
 Aim/NumberSystems/NaturalNumbers/Satisfies/     step 2: the contract satisfies the algebra and the order
+                                                (AddCancelCommMonoid and TotalOrder present)
 Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/
                                                 the default model: its operations, the computable
                                                 iteration, and step 1 under Satisfies/ (present in part)

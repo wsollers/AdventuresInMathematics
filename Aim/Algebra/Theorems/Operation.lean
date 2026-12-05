@@ -10,13 +10,21 @@ import Aim.Algebra.Laws.Operation
 Each lemma assumes only the laws it uses, so it holds in every structure that
 has those laws: the natural numbers, the integers, and any field.
 
-Some lemmas prove one law from others: `add_zero` proves the right identity
-from the left identity and commutativity, and `add_left_cancel` proves
-cancellation from negation. Each such lemma is followed by an instance of
-the law's class in `Aim/Algebra/Laws/Operation.lean`, so a structure that
-has the hypotheses has the law. A structure that is given the law, or proves
-it another way, supplies the class itself: the natural numbers have
-`a + 0 = a` by definition and cancellation by induction.
+Some lemmas prove one law from others: `add_zero_of_add_comm` proves the
+right identity from the left identity and commutativity, and
+`add_left_cancel_of_add_neg` proves cancellation from negation. Each such
+lemma is followed by an instance of the law's class in
+`Aim/Algebra/Laws/Operation.lean`, so a structure that has the hypotheses
+has the law. A structure that is given the law, or proves it another way,
+supplies the class itself: the natural numbers have `a + 0 = a` by
+definition and cancellation by induction.
+
+The short name of a law asks for the law's class and nothing else. For the
+laws of addition, `add_zero`, `zero_add`, `add_left_cancel` and
+`add_right_cancel` hold in every structure that has the law, however the
+structure came to have it: a field through the instances in this file, the
+natural numbers through their own theorems. The short names of the laws
+of multiplication (`mul_one`, `add_mul`) still assume commutativity.
 -/
 
 namespace Aim
@@ -46,23 +54,32 @@ theorem identity {R : Type u} (x : R) : x = x := by
 
 -- ## Addition and subtraction: identities, inverses, cancellation
 
--- | `add_zero` | `x + 0 = x` | `zero_add` (ax) | Z a |
-corollary add_zero {R : Type u}
+/-- A left identity for addition is a right identity when addition is
+commutative. This derives the law; to use the law, cite `add_zero`. -/
+corollary add_zero_of_add_comm {R : Type u}
   [Zero R] [Add R] [IsZeroAdd R] [IsAddComm R] (x : R) : x + 0 = x := by
   rw [IsAddComm.add_comm x]
   rw [IsZeroAdd.zero_add]
 
 /-- With commutativity, a left identity for addition is a right identity.
-`add_zero` is the proof. -/
+`add_zero_of_add_comm` is the proof. -/
 instance {R : Type u} [Zero R] [Add R] [IsZeroAdd R] [IsAddComm R] :
     IsAddZero R :=
-  ⟨add_zero⟩
+  ⟨add_zero_of_add_comm⟩
+
+-- | `add_zero` | `x + 0 = x` | `zero_add` (ax) | Z a |
+/-- `x + 0 = x`, in every structure where zero is a right identity for
+addition. -/
+corollary add_zero {R : Type u}
+  [Zero R] [Add R] [IsAddZero R] (x : R) : x + 0 = x := by
+  exact IsAddZero.add_zero x
 
 -- | `zero_add` | `0 + x = x` | `zero_add` (ax) | Z a |
+/-- `0 + x = x`, in every structure where zero is a left identity for
+addition. -/
 corollary zero_add {R : Type u}
-  [Zero R] [Add R] [IsZeroAdd R] [IsAddComm R] (x : R) : 0 + x = x := by
-  rw [IsAddComm.add_comm]
-  rw [add_zero]
+  [Zero R] [Add R] [IsZeroAdd R] (x : R) : 0 + x = x := by
+  exact IsZeroAdd.zero_add x
 
 -- | `zero_unique` (left) | `(∀ x, z + x = x) → z = 0` | `(∀ x, x + z = x) → z = 0` | Z a.1° |
 proposition zero_unique {R : Type u}
@@ -112,8 +129,9 @@ proposition neg_unique_left {R : Type u}
   rw [add_zero] at h2
   exact h2
 
--- | `proposition` | `add_left_cancel` | `x + y = x + z → y = z` | `add_right_cancel` | Z a.3° |
-proposition add_left_cancel {R : Type u}
+/-- With negation, a summand on the left can be cancelled. This derives
+the law; to use the law, cite `add_left_cancel`. -/
+proposition add_left_cancel_of_add_neg {R : Type u}
   [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R]
   (x y z : R) : x + y = x + z → y = z := by
   intro h
@@ -129,14 +147,22 @@ proposition add_left_cancel {R : Type u}
   exact h2
 
 /-- A structure with negation has cancellation on the left.
-`add_left_cancel` is the proof. -/
+`add_left_cancel_of_add_neg` is the proof. -/
 instance {R : Type u}
     [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R] :
     IsAddLeftCancel R :=
-  ⟨add_left_cancel⟩
+  ⟨add_left_cancel_of_add_neg⟩
 
--- | `proposition` | `add_right_cancel` | `y + x = z + x → y = z` | `add_left_cancel` | Z a.3° |
-proposition add_right_cancel {R : Type u}
+-- | `proposition` | `add_left_cancel` | `x + y = x + z → y = z` | `add_right_cancel` | Z a.3° |
+/-- A summand on the left can be cancelled, in every structure that has
+cancellation on the left. -/
+proposition add_left_cancel {R : Type u}
+  [Add R] [IsAddLeftCancel R] (x y z : R) : x + y = x + z → y = z := by
+  exact IsAddLeftCancel.add_left_cancel x y z
+
+/-- With negation, a summand on the right can be cancelled. This derives
+the law; to use the law, cite `add_right_cancel`. -/
+proposition add_right_cancel_of_add_neg {R : Type u}
   [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R]
   (x y z : R) : y + x = z + x → y = z := by
   intro h
@@ -150,11 +176,18 @@ proposition add_right_cancel {R : Type u}
   exact h2
 
 /-- A structure with negation has cancellation on the right.
-`add_right_cancel` is the proof. -/
+`add_right_cancel_of_add_neg` is the proof. -/
 instance {R : Type u}
     [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R] :
     IsAddRightCancel R :=
-  ⟨add_right_cancel⟩
+  ⟨add_right_cancel_of_add_neg⟩
+
+-- | `proposition` | `add_right_cancel` | `y + x = z + x → y = z` | `add_left_cancel` | Z a.3° |
+/-- A summand on the right can be cancelled, in every structure that has
+cancellation on the right. -/
+proposition add_right_cancel {R : Type u}
+  [Add R] [IsAddRightCancel R] (x y z : R) : y + x = z + x → y = z := by
+  exact IsAddRightCancel.add_right_cancel x y z
 
 -- | `proposition` | `add_eq_iff_eq_sub` | `x + a = b ↔ x = b - a` | `a + x = b ↔ x = b - a` | Z a.3° |
 proposition add_eq_iff_eq_sub {R : Type u}

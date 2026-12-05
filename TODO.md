@@ -317,7 +317,7 @@ Listing an item does not authorize work on it in an unrelated task.
   2026; of its ten decisions, 1, 2, 3, 4, 5, 7, 8, 9 and 10 are settled
   and 6 is open; stage 4 and step L0 were written on 3 December 2026 on
   the user's instruction, and each later step needs the one before it
-  proved; of L0's eight proofs, seven were proved on 4 December 2026).
+  proved; step L0 was proved by the user on 4 December 2026).
   **Direction since 4 December 2026: formalize Landau, *Foundations of
   Analysis*, Chapter I, exactly, at his base 1, on a one-based system of
   its own, the counting numbers; the zero-based natural numbers are kept
@@ -501,16 +501,48 @@ Listing an item does not authorize work on it in an unrelated task.
   [numerals as sets](architecture/natural-numbers.md#numerals-as-sets-for-the-counting-numbers).
 - **Order of work (set by the user on 4 December 2026).** It replaces the
   Landau track as the order, and answers what follows L0.
-  1. Finish L0: Axiom 5 for a set, on `PeanoSystem` and with `0`. The
-     form with `0` was proved by the user on 4 December 2026; the form on
-     `PeanoSystem` is the one proof left.
+  1. Finish L0: Axiom 5 for a set, on `PeanoSystem` and with `0`.
+     **Done on 4 December 2026:** the user proved both forms. Evidence:
+     `lake build` passes, and the contract, the `LeanNat` certificate,
+     [PeanoSystem/Theorems/Axioms.lean](Aim/PeanoSystem/Theorems/Axioms.lean)
+     and
+     [NaturalNumbers/Theorems/Axioms.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Axioms.lean)
+     have no `sorry`.
   2. Addition on the natural numbers, at base `0`. Read here as Landau's
      §2 with the
      [base 0](architecture/natural-numbers.md#base-0-what-changes-in-landaus-chapter)
-     section as the guide, and with what it needs of Theorems 1–3. Not
-     written.
+     section as the guide, and with what it needs of Theorems 1–3.
+     **Stated on 4 December 2026, on the user's instruction ("addition
+     layer only"); the proofs are open.**
+     [Theorems/Addition.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Addition.lean)
+     has six learner stubs: `zero_add`, `succ_add`, `add_assoc`
+     (Theorem 5), `add_comm` (Theorem 6), `add_left_cancel` (Theorem 8)
+     and `add_right_cancel`. Five of them are each followed by the law
+     instance that cites it; `succ_add` is there because `add_comm` needs
+     it. All six were proved in a scratch file, so each is provable as
+     stated. Not stated: Theorem 4, Theorem 7, Theorem 9 and
+     `a + 1 = succ a`. Evidence: `lake build` and every file under
+     `tests/` pass. **Progress:** `zero_add` proved by the user on
+     5 December 2026; the file builds and the other five are open.
   3. The order `≤` on the natural numbers (added by the user later the
-     same day). Not written.
+     same day). **Stated on 4 December 2026, on the user's instruction;
+     the proofs are open.** The contract in
+     [Interface/NaturalNumbers.lean](Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean)
+     now carries `≤`, `<` and the decision of `a ≤ b`, with two
+     statements: `a ≤ b ↔ ∃ d, b = a + d` and `a < b ↔ a ≤ b ∧ ¬b ≤ a`.
+     The choice of these two is recorded as open to the user's review.
+     The `LeanNat` certificate supplies `Nat.le`, `Nat.lt` and
+     `Nat.decLe`, and its two new proof fields are learner stubs, so that
+     certificate has open fields again.
+     [Theorems/Ordering.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Ordering.lean)
+     has five learner stubs: `le_refl`, `le_trans` (Theorem 17),
+     `le_antisymm`, `le_total` (Theorem 10 for `≤`) and
+     `add_le_add_right` (Theorem 19 for `≤`), each followed by its law
+     instance. All seven were proved in a scratch file against the
+     contract as it now stands. Not stated: the theorems about `<`,
+     Theorem 10 as "exactly one of three", and Theorem 27. Evidence:
+     `lake build`, every file under `tests/` and
+     `python scripts/check_conventions.py` pass.
   4. The algebra hooked up to the natural numbers (ALG-001).
   5. The rational numbers as a declared contract (RAT-001).
   6. The start of analysis (ANA-001).
@@ -527,6 +559,31 @@ Listing an item does not authorize work on it in an unrelated task.
   authorization to write their statements. On that day
   `python scripts/proof_status.py` counted 268 of 532 declarations with a
   proof hole, 75 of them in `Aim/Algebra` and 90 in `Aim/OrderTheory`.
+  The statements of steps 2 and 3 were each written on a separate
+  instruction from the user the same day; the rule stands for everything
+  else. After them the count is 278 of 561, with 12 of the 34 in
+  `Aim/NumberSystems` open: six for addition, five for the order, and the
+  `LeanNat` certificate. On 5 December 2026, with `zero_add` proved, it
+  is 277 of 561, with 11 of the 34 open.
+- **Checked (4 December 2026): Lean's notation on the natural numbers.**
+  Asked by the user before addition is built. As the repository stands,
+  `m + 4 = n` does not elaborate, on any system or on `LeanNat`: there are
+  no numerals above `0`. One `One` instance on the contract, `succ 0`,
+  makes every literal work through
+  [Numerals.lean](Aim/Algebra/Numerals.lean); this is the `1` the user
+  decided against the same day, and it is his to reopen. An order carried
+  by the contract as `+` is, with the construction supplying Lean's, is
+  decidable and computes on `LeanNat`; an order defined from `+` does not.
+  All of it was run in a scratch file. **Settled and written the same
+  day:** the user chose `1` in the contract file beside `0`, as `succ 0`,
+  once for every construction; this reverses "no `1`" in the entry below.
+  [Interface/NaturalNumbers.lean](Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean)
+  has the `One` instance and `one_eq_succ_zero` and imports the numerals;
+  [tests/NaturalNumbers.lean](tests/NaturalNumbers.lean) checks that
+  `m + 4 = n` elaborates. Evidence: `lake build` and the test file pass,
+  and no proof hole was added. The contract carries the order: settled
+  and written later the same day (step 3 above). See
+  [writing with Lean's notation](architecture/natural-numbers.md#writing-with-leans-notation-numerals-and-the-order).
 - **Raised (4 December 2026): named constants in a construction.** The
   user proposed that a construction name its distinguished element and
   operations as its own constants (for `LeanNat`: `zero`, `succ`, `add`,
@@ -565,7 +622,65 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ALG-001 — The algebra hooked up to the number systems
 
-- **Status:** deferred (direction given by the user on 4 December 2026).
+- **Status:** active (direction given by the user on 4 December 2026; the
+  additive layer and the order layer were hooked up the same day on his
+  instruction, and the rest is deferred with the trigger below).
+- **Progress (4 December 2026): the order certificate.**
+  [Satisfies/TotalOrder.lean](Aim/NumberSystems/NaturalNumbers/Satisfies/TotalOrder.lean)
+  declares any system of natural numbers a `TotalOrder`, with no field
+  written by hand; four laws are instances in
+  [Theorems/Ordering.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Ordering.lean)
+  and the law for `<` is an instance in the contract. The same file gives
+  the instance of `IsAddLEAddRight`, which no bundle below `OrderedField`
+  contains. [tests/NaturalNumbers.lean](tests/NaturalNumbers.lean) checks
+  that `PartialOrder` and `Preorder` follow, that the `≤` and `<` of the
+  bundle are the contract's, that `if a ≤ b`, `max` and `min` are
+  accepted on any system, that the order computes on `LeanNat`, and that
+  the short names of the order laws and `le_max_left` apply to the
+  natural numbers. The certificate has no `sorry` of its own and is as
+  proved as the theorems it rests on, which are open. With this the
+  natural numbers have the highest bundle that exists for `+` and the
+  highest that exists for `≤`. The completion condition is not met while
+  the theorems cited are open. Not written: anything for `*`
+  (`CommSemiring` needs eight more theorems), and a bundle that joins `+`
+  and `≤`.
+- **Progress (4 December 2026): the additive certificate.**
+  [Satisfies/AddCancelCommMonoid.lean](Aim/NumberSystems/NaturalNumbers/Satisfies/AddCancelCommMonoid.lean)
+  declares any system of natural numbers an `AddCancelCommMonoid`, with no
+  field written by hand; the six laws are instances, five in
+  [Theorems/Addition.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Addition.lean)
+  and one in the contract. [tests/NaturalNumbers.lean](tests/NaturalNumbers.lean)
+  checks that the bundles under it follow, that the `+` and `0` of the
+  bundle are the contract's, that a statement proved for a bundle applies
+  to the natural numbers, that `ac_rfl` works, and that `LeanNat` has the
+  bundle. The certificate has no `sorry` of its own and is as proved as
+  the six theorems it rests on, which are open.
+- **Design feedback:** [Algebra/ERRATA.md](Aim/Algebra/ERRATA.md), given
+  by the user on 4 December 2026; it authorizes nothing. Its finding E-01
+  was checked against the natural numbers that day. In the namespace
+  `Aim`, the short name `add_left_cancel` is the theorem of
+  [Theorems/Operation.lean](Aim/Algebra/Theorems/Operation.lean), which
+  asks for negation, so it fails on the natural numbers, also after
+  `open NaturalNumbers`; `IsAddLeftCancel.add_left_cancel` and
+  `NaturalNumbers.add_left_cancel` work. The short names `zero_add` and
+  `add_zero` work on the natural numbers through commutativity. With
+  E-01 corrected, the short names would reach the natural numbers through
+  the law instances.
+- **Progress (4 December 2026, later): E-01 corrected for addition
+  only**, on the user's instruction, to keep the change small. In
+  [Theorems/Operation.lean](Aim/Algebra/Theorems/Operation.lean) the short
+  names `add_zero`, `zero_add`, `add_left_cancel` and `add_right_cancel`
+  ask only for their law class; the derivations are
+  `add_zero_of_add_comm`, `add_left_cancel_of_add_neg` and
+  `add_right_cancel_of_add_neg`, with their proofs unchanged, and the
+  instances cite them. Evidence: `lake build`, every file under `tests/`
+  and the flashcard examples pass; the short names now apply to the
+  natural numbers, also for cancellation. Not done: `mul_one`, `add_mul`
+  and findings E-02 to E-04.
+- **Comparison errata:** [algebraic operations review](Aim/Algebra/ERRATA.md)
+  (4 December 2026) records API limitations, missing statement families and
+  intentional differences from Mathlib. Recommendations only; this item's
+  scope, status and revisit trigger are unchanged.
 - **Scope:** the certificates that connect a number system to the
   algebra. The natural numbers satisfy the highest bundle their proved
   theorems allow, and each bundle satisfies the bundles below it, so that
@@ -589,8 +704,8 @@ Listing an item does not authorize work on it in an unrelated task.
   the bundles under it. A field has each law by an instance, and
   [tests/Algebra.lean](tests/Algebra.lean) derives `CommSemiring` and
   `AddCancelCommMonoid` for any field.
-- **What is missing.** Any certificate for the natural numbers; it needs
-  the theorems of steps 2 and 3. The inverse laws on the other side: only
+- **What is missing.** The proofs of the theorems the two certificates
+  cite, and a certificate for `*`. The inverse laws on the other side: only
   `a + -a = 0` and `a * a⁻¹ = 1` are classes. A bundle that has an order:
   [Laws/Ordered.lean](Aim/Algebra/Laws/Ordered.lean) has two laws and no
   bundle below `OrderedField`. The laws for an arbitrary operation and
@@ -598,6 +713,73 @@ Listing an item does not authorize work on it in an unrelated task.
   SET-001 and were discussed and not settled.
 - **Dependencies:** NAT-001 for the theorems; SET-001 track A for the
   general laws.
+- **Audit (4 December 2026), asked for by the user before addition.**
+  What addition and the order on the natural numbers cite is present and
+  has no proof hole: the contract, Axiom 5 for a set, the membership
+  lemmas, [Laws/Operation.lean](Aim/Algebra/Laws/Operation.lean),
+  [Structures/Monoid.lean](Aim/Algebra/Structures/Monoid.lean), and the
+  order classes up to
+  [TotalOrder.lean](Aim/OrderTheory/TotalOrder.lean). The imports have no
+  cycle: the laws import nothing, the bundles import the laws, and the
+  contract imports the laws and not the bundles. Run end to end in a
+  scratch file against the repository, none of it added: from the
+  contract and induction, `0 + a = a`, `succ a + b = succ (a + b)`,
+  associativity, commutativity and both cancellations; each as one law
+  instance; `AddCancelCommMonoid N` with no field written by hand, and the
+  bundles under it by inference; the `+` and `0` inside the bundle equal
+  to the contract's by `rfl`; a lemma proved for `AddCommMonoid` applied
+  to the natural numbers and to `LeanNat` by `rw`; and `≤` and `<` defined
+  from `+` as an instance of `Preorder`. Not run: `PartialOrder` and
+  `TotalOrder`, which need Landau's Theorems 10 to 17. Both were run
+  later the same day, when the order was written (Progress above).
+- **The user's aim (4 December 2026).** The natural numbers are
+  `(N, +, *, <, ≤)`, the order carried by the contract. Every algebraic
+  structure they satisfy is certified, with `sorry` allowed in the
+  theorems, and each structure is certified to satisfy the structures
+  under it. Checked in a scratch file the same day:
+  - Bundle to bundle already holds wherever one bundle `extends` another,
+    with nothing to state: `AddCancelCommMonoid` gives `AddCommMonoid`,
+    `AddMonoid`, `AddSemigroup` and both cancellation laws; `CommSemiring`
+    gives `AddCommMonoid`, `CommMonoid` and `Monoid`.
+  - Two links do not hold. A field has every law of `CommSemiring` and of
+    `AddCancelCommMonoid`, and [tests/Algebra.lean](tests/Algebra.lean)
+    builds both from a field with no field filled in, but neither is a
+    declared instance, so a lemma proved for `CommSemiring` does not apply
+    to a field. And a monoid written with `+` is not a monoid written with
+    `*`: the two hierarchies are separate classes, and joining them is the
+    question of laws for an arbitrary operation.
+  - The stub pattern works: the numbered theorems carry the `sorry`, each
+    law instance cites one theorem, and the bundle instance has no field
+    written by hand and no `sorry` of its own.
+  - A bundle with an order under `OrderedField` can be written as
+    `CommSemiring`, `TotalOrder`, `IsAddLEAddRight` and `IsMulPos`, and an
+    ordered field is an instance of it with no field filled in.
+  - The count of theorems to state for the whole of it: 5 for `+`, 5 for
+    the order, 1 or 2 joining `+` and the order, and 8 for `*`.
+
+  The user chose the `+` layer only, and it is written (Progress above).
+  The order layer was to follow when `+` is proved; the user asked for it
+  the same day, before that, and it is written. `*` is not.
+- **Gaps the audit found.** None stops addition.
+  1. No bundle joins `+` and `≤`. Only the law `IsAddLEAddRight` exists,
+     for `≤` and for the right side; nothing for `<`.
+  2. `Preorder` asks for `a < b ↔ a ≤ b ∧ ¬ b ≤ a`. Landau does not number
+     that statement, and it needs the added lemma that `a + b = 0` gives
+     `b = 0`. Closed for the natural numbers the same day: the statement
+     is a field of the contract, so no theorem is needed for it. The
+     lemma is still used, inside the proof of `le_antisymm`.
+  3. `CommSemiring` and `Monoid` contain `One`. Closed the same day:
+     the contract has a `One` instance, `succ 0`.
+  4. No form is fixed for "exactly one of three", which Landau's
+     Theorems 9 and 10 state.
+     [PositiveCone.lean](Aim/Algebra/Theorems/PositiveCone.lean) writes
+     it as a disjunction of three conjunctions.
+  5. Nothing is named for a set closed under an operation, and the laws
+     for an arbitrary operation are not written. Neither is needed on a
+     type, where `+` is a function from `N` and `N` to `N`; both are
+     needed for a construction on a carrier set.
+  6. The order uses Lean's `≤` and `<` with law classes, not the
+     project's `Relation`. No theorem connects the two.
 
 ## RAT-001 — The rational numbers as a declared contract
 

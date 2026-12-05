@@ -1,0 +1,189 @@
+import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
+import Aim.NumberSystems.NaturalNumbers.Satisfies.AddCancelCommMonoid
+import Aim.NumberSystems.NaturalNumbers.Satisfies.TotalOrder
+import Aim.OrderTheory.MinMax
+import Aim.Algebra.Theorems.Operation
+import Aim.NumberSystems.NaturalNumbers.Constructions.LeanNat.Satisfies.NaturalNumbers
+
+/-! Checks for the natural-number contract: that `0`, `1` and the larger
+numerals can be written for any system of natural numbers, what they
+denote, that they compute on the default model, and that the algebraic
+structures and the order structures the contract satisfies are connected. These check definitions
+and instances, not learner theorem exercises: the certificates checked
+here cite theorems that may still be open. -/
+
+open scoped Aim
+open Aim (succ)
+
+universe u
+
+-- ## Numerals can be written on any system
+
+example {N : Type u} [Aim.NaturalNumbers N] (m n : N) : Prop :=
+  m + 4 = n
+
+example {N : Type u} [Aim.NaturalNumbers N] (m n : N) : Prop :=
+  m + 1 = n
+
+-- ## What the numerals denote
+
+-- `0` is the base.
+example {N : Type u} [Aim.NaturalNumbers N] : (0 : N) = Aim.PeanoSystem.base := by
+  rfl
+
+-- `1` is the successor of `0`.
+example {N : Type u} [Aim.NaturalNumbers N] : (1 : N) = succ 0 := by
+  rfl
+
+-- A larger numeral is that many ones added.
+example {N : Type u} [Aim.NaturalNumbers N] : (4 : N) = 1 + 1 + 1 + 1 := by
+  rfl
+
+-- ## On the default model the numerals compute
+
+example (m n : Aim.LeanNat) : Prop :=
+  m + 4 = n
+
+example : (2 : Aim.LeanNat) + 2 = 4 := by
+  rfl
+
+example (m : Aim.LeanNat) : m + 2 = succ (succ m) := by
+  rfl
+
+-- ## The contract satisfies the additive bundles
+
+-- The top bundle, and the bundles under it with nothing more stated.
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.AddCancelCommMonoid N :=
+  inferInstance
+
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.AddCommMonoid N :=
+  inferInstance
+
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.AddMonoid N :=
+  inferInstance
+
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.AddSemigroup N :=
+  inferInstance
+
+-- The `+` and the `0` inside the bundle are the contract's own.
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N) :
+    (Aim.AddSemigroup.toAdd.add a b : N) = a + b := by
+  rfl
+
+example {N : Type u} [Aim.NaturalNumbers N] :
+    (Aim.AddMonoid.toZero.zero : N) = 0 := by
+  rfl
+
+-- A statement proved once for a bundle applies to the natural numbers.
+example {X : Type u} [Aim.AddCommMonoid X] (a b : X) : a + b + 0 = b + a := by
+  rw [Aim.IsAddZero.add_zero, Aim.IsAddComm.add_comm]
+
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N) : a + b + 0 = b + a := by
+  rw [Aim.IsAddZero.add_zero, Aim.IsAddComm.add_comm]
+
+-- `ac_rfl` works on the natural numbers.
+example {N : Type u} [Aim.NaturalNumbers N] (a b c : N) :
+    a + (b + c) = c + (a + b) := by
+  ac_rfl
+
+-- The default model has the bundle through the contract.
+example : Aim.AddCancelCommMonoid Aim.LeanNat :=
+  inferInstance
+
+-- ## The short names of the laws of addition reach the natural numbers
+
+-- Each short name asks only for its law, and the natural numbers have the
+-- law as an instance. None of these needs negation.
+example {N : Type u} [Aim.NaturalNumbers N] (a : N) : 0 + a = a := by
+  exact Aim.zero_add a
+
+example {N : Type u} [Aim.NaturalNumbers N] (a : N) : a + 0 = a := by
+  exact Aim.add_zero a
+
+example {N : Type u} [Aim.NaturalNumbers N] (a b c : N)
+    (h : a + b = a + c) : b = c := by
+  exact Aim.add_left_cancel a b c h
+
+example {N : Type u} [Aim.NaturalNumbers N] (a b c : N)
+    (h : b + a = c + a) : b = c := by
+  exact Aim.add_right_cancel a b c h
+
+example {N : Type u} [Aim.NaturalNumbers N] (a : N) : a + 0 + 0 = a := by
+  rw [Aim.add_zero, Aim.add_zero]
+
+-- ## The order can be written and decided on any system
+
+example {N : Type u} [Aim.NaturalNumbers N] (m n : N) : Prop :=
+  m ≤ n ∧ m < n + 4
+
+-- The contract carries the decision of `a ≤ b`, so `if` and `max` work.
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N) : N :=
+  if a ≤ b then a else b
+
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N) : N :=
+  max a b + min a b
+
+-- What `≤` means, from the contract.
+example {N : Type u} [Aim.NaturalNumbers N] (m n : N) (h : m + 4 = n) : m ≤ n := by
+  rw [Aim.NaturalNumbers.le_iff_exists_add]
+  exact ⟨4, h.symm⟩
+
+-- ## On the default model the order computes
+
+example : (2 : Aim.LeanNat) ≤ 4 := by
+  decide
+
+example : ¬(4 : Aim.LeanNat) ≤ 2 := by
+  decide
+
+example : max (2 : Aim.LeanNat) 4 = 4 := by
+  rfl
+
+-- ## The contract satisfies the order bundles
+
+-- The top bundle, and the bundles under it with nothing more stated.
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.TotalOrder N :=
+  inferInstance
+
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.PartialOrder N :=
+  inferInstance
+
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.Preorder N :=
+  inferInstance
+
+-- The `≤` and the `<` inside the bundle are the contract's own.
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N) :
+    (Aim.Preorder.toLE.le a b : Prop) = (a ≤ b) := by
+  rfl
+
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N) :
+    (Aim.Preorder.toLT.lt a b : Prop) = (a < b) := by
+  rfl
+
+-- Adding on the right keeps `≤`, as a law.
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.IsAddLEAddRight N :=
+  inferInstance
+
+-- The default model has the bundle through the contract.
+example : Aim.TotalOrder Aim.LeanNat :=
+  inferInstance
+
+-- ## The short names of the laws of the order reach the natural numbers
+
+example {N : Type u} [Aim.NaturalNumbers N] (a : N) : a ≤ a := by
+  exact Aim.le_refl a
+
+example {N : Type u} [Aim.NaturalNumbers N] (a b c : N)
+    (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := by
+  exact Aim.le_trans hab hbc
+
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N)
+    (hab : a ≤ b) (hba : b ≤ a) : a = b := by
+  exact Aim.le_antisymm hab hba
+
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N) : a ≤ b ∨ b ≤ a := by
+  exact Aim.le_total a b
+
+-- A statement proved once for a total order applies to the natural numbers.
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N) : a ≤ max a b := by
+  exact Aim.le_max_left a b

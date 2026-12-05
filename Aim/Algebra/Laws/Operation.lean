@@ -33,9 +33,10 @@ is the class `IsAddZero`.
 
 This file states the laws and proves nothing. Where one law follows from
 others, the theorem and the instance it gives are in
-`Aim/Algebra/Theorems/`. For example `add_zero` proves `a + 0 = a` from
-`0 + a = a` and commutativity, and the instance after it makes every
-commutative structure with a left identity an `IsAddZero`.
+`Aim/Algebra/Theorems/`. For example `add_zero_of_add_comm` proves
+`a + 0 = a` from `0 + a = a` and commutativity, and the instance after it
+makes every commutative structure with a left identity an `IsAddZero`.
+The short name `add_zero` is the law for any structure that has it.
 
 This file imports nothing from the project. The natural numbers and the
 field files can both import it without depending on each other.
