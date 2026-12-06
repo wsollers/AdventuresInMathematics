@@ -203,7 +203,10 @@ starts when the one before it is proved. None of L0 to L4 needs
 `add_right_cancel`), each of the five laws is an instance beside its
 theorem, and `Satisfies/AddCancelCommMonoid.lean` declares the bundle
 with no field written by hand. Theorems 4, 7 and 9 are not stated.
-`zero_add` was proved by the user on 5 December 2026.
+All six were proved on 5 December 2026: `zero_add`, `succ_add` and
+`add_assoc` by the user, and `add_comm`, `add_left_cancel` and
+`add_right_cancel` by Claude on the user's instruction. The file has no
+`sorry`.
 
 **Order stated on 4 December 2026.** On the user's instruction, the
 contract carries `≤`, `<` and the decision of `a ≤ b`, with two

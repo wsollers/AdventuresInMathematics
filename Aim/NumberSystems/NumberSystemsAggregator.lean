@@ -1,4 +1,5 @@
 import Aim.NumberSystems.NaturalNumbers.NaturalNumbersAggregator
+import Aim.NumberSystems.CountingNumbers.CountingNumbersAggregator
 
 /-!
 # Number Systems
