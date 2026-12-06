@@ -915,6 +915,15 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 
+- **Discussion (6 December 2026):** [spaces and Euclidean notes](architecture/spaces-and-euclidean-notes.md)
+  records the intended notes, the shared coordinate-space idea, the five
+  source books (Sutherland sets the order for metric spaces, Johnston for
+  linear algebra), and the organization settled that day: no `Spaces/`
+  folder, vector spaces and `Rn` under algebra, the metric apart from
+  topology, and separate `MetricSpace` and `TopologicalSpace` namespaces.
+  Its last section separates what the user decided from what is recommended
+  and what is open. This is a discussion snapshot, not authorization to
+  implement; no Lean changes from this discussion are retained.
 - **Status:** deferred (sequence revised by the user on 5 December 2026;
   this update records the plan, not implementation).
 - **Revisit trigger:** addition on the natural numbers in NAT-001 is proved.
