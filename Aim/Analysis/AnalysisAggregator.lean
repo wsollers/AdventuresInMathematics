@@ -8,10 +8,11 @@ import Aim.Analysis.Derivative
 import Aim.Analysis.Integral
 import Aim.Analysis.Discrete.DiscreteAggregator
 import Aim.Analysis.Calculus.CalculusAggregator
+import Aim.Analysis.Euclidean.EuclideanAggregator
 
 /-!
 # Real Analysis Module Aggregator
 
 Exports sequences, series, functional limits, continuity, differentiation, integration,
-discrete analysis, and the calculus scaffold.
+discrete analysis, the calculus scaffold, and the Euclidean-space scaffold.
 -/

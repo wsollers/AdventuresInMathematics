@@ -126,14 +126,17 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/ModelTheory/Satisfaction.lean`](Aim/ModelTheory/Satisfaction.lean) — Tarski's truth definition ($\mathfrak{M} \models \varphi$) and Soundness.
    - [`Aim/ModelTheory/Completeness.lean`](Aim/ModelTheory/Completeness.lean) — Henkin construction, Gödel's Completeness Theorem, and Compactness.
    - [`Aim/ModelTheory/ModelTheoryAggregator.lean`](Aim/ModelTheory/ModelTheoryAggregator.lean) — Aggregator.
-15. **Topology & Metric Spaces** (`namespace Aim.Topology`)
-   - [`Aim/Topology/MetricSpace.lean`](Aim/Topology/MetricSpace.lean) — Metric axioms, open balls, Cauchy sequences, complete metric spaces.
+15. **Metric Spaces** (declarations in `namespace Aim`; the type's own operations will be in `Aim.MetricSpace`)
+   - [`Aim/MetricSpaces/MetricSpace.lean`](Aim/MetricSpaces/MetricSpace.lean) — Everything stated with a distance: metric axioms, balls, open and closed sets, bounded sets, Cauchy sequences, complete metric spaces. It does not depend on topology. So far it holds only the `Distance` structure.
+   - [`Aim/MetricSpaces/MetricSpacesAggregator.lean`](Aim/MetricSpaces/MetricSpacesAggregator.lean) — Aggregator.
+   - Design: [`architecture/spaces-and-euclidean-notes.md`](architecture/spaces-and-euclidean-notes.md).
+16. **Topology** (`namespace Aim.Topology`; stubs)
    - [`Aim/Topology/TopologicalSpace.lean`](Aim/Topology/TopologicalSpace.lean) — Open/closed sets, bases, interior, closure, Hausdorff spaces.
    - [`Aim/Topology/Continuity.lean`](Aim/Topology/Continuity.lean) — Continuous maps, homeomorphisms, subspaces, products.
-   - [`Aim/Topology/Compactness.lean`](Aim/Topology/Compactness.lean) — Open covers, sequential compactness, Heine-Borel Theorem.
+   - [`Aim/Topology/Compactness.lean`](Aim/Topology/Compactness.lean) — Open covers, finite subcovers, compact subsets.
    - [`Aim/Topology/Connectedness.lean`](Aim/Topology/Connectedness.lean) — Connected and path-connected spaces.
    - [`Aim/Topology/TopologyAggregator.lean`](Aim/Topology/TopologyAggregator.lean) — Aggregator.
-16. **Real Analysis** (stubs)
+17. **Real Analysis** (stubs)
    - [`Aim/Analysis/Sequences.lean`](Aim/Analysis/Sequences.lean) — Real sequences, Monotone Convergence, Bolzano-Weierstrass.
    - [`Aim/Analysis/Series.lean`](Aim/Analysis/Series.lean) — Infinite series, Root/Ratio/Comparison tests.
    - [`Aim/Analysis/Limits.lean`](Aim/Analysis/Limits.lean) — $\varepsilon$-$\delta$ functional limits, continuity, IVT, EVT.
@@ -141,14 +144,15 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Analysis/Integral.lean`](Aim/Analysis/Integral.lean) — Darboux/Riemann integration and the Fundamental Theorem of Calculus.
    - [`Aim/Analysis/Discrete/Discrete.lean`](Aim/Analysis/Discrete/Discrete.lean) — Discrete analysis scaffold.
    - [`Aim/Analysis/Discrete/DiscreteAggregator.lean`](Aim/Analysis/Discrete/DiscreteAggregator.lean) — Discrete analysis aggregator.
+   - [`Aim/Analysis/Euclidean/Euclidean.lean`](Aim/Analysis/Euclidean/Euclidean.lean) — Euclidean-space scaffold: lengths, distance, angles and projections on the coordinate space.
    - [`Aim/Analysis/AnalysisAggregator.lean`](Aim/Analysis/AnalysisAggregator.lean) — Aggregator.
-17. **Differential Equations** (placeholders)
+18. **Differential Equations** (placeholders)
    - A sibling of analysis, because it depends on both analysis and linear algebra. Each theorem has one home: Picard's theorem lives here and cites the contraction mapping theorem in analysis.
    - [`Aim/DifferentialEquations/ODE/`](Aim/DifferentialEquations/ODE/) — Ordinary differential equations, one placeholder file per subfolder: `FirstOrder`, `LinearHigherOrder`, `Systems`, `ExistenceUniqueness`, `Qualitative`, `Series`, `Laplace`.
    - [`Aim/DifferentialEquations/ODE/ODEAggregator.lean`](Aim/DifferentialEquations/ODE/ODEAggregator.lean) and [`Aim/DifferentialEquations/DifferentialEquationsAggregator.lean`](Aim/DifferentialEquations/DifferentialEquationsAggregator.lean) — Aggregators. The second states the prerequisites.
    - Partial differential equations and delay equations will be siblings of `ODE/`; Fourier series and transforms will be a subject of their own. None is started.
 
-## Calculus, linear algebra, and computational vectors
+## Calculus, linear algebra, and coordinate vectors
 
 - [`Aim/Analysis/Calculus/Calculus.lean`](Aim/Analysis/Calculus/Calculus.lean)
   is the scaffold for calculus definitions, theorem statements, and computational
@@ -158,10 +162,12 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
   is the scaffold for linear algebra theory: vector spaces, subspaces, span,
   independence, bases, dimension, and linear maps. "Finite" means finite-dimensional,
   not a finite underlying set.
-- [`Aim/Vectors/Vectors.lean`](Aim/Vectors/Vectors.lean) is a temporary top-level
-  subject for computational vectors, separate from algebra. Its eventual home is
-  undecided: possibly analytic geometry within a Euclid/Hilbert/analytic geometry
-  development, or Euclidean space after constructing the real numbers.
+- [`Aim/Algebra/CoordinateSpace/CoordinateSpace.lean`](Aim/Algebra/CoordinateSpace/CoordinateSpace.lean)
+  is the scaffold for tuples over a field and their coordinate operations. It
+  holds what works over any field. Lengths, angles and the Euclidean distance
+  need the order of the scalars and are in
+  [`Aim/Analysis/Euclidean/Euclidean.lean`](Aim/Analysis/Euclidean/Euclidean.lean).
+  These two replace the former top-level `Aim/Vectors` scaffold.
 
 These are organizational scaffolds, not implemented mathematical theories. Existing
 calculus and geometry flashcards retain their current locations. Source-book notes

@@ -17,9 +17,9 @@ import Aim.PeanoSystem.PeanoSystemAggregator
 import Aim.NumberSystems.NumberSystemsAggregator
 import Aim.ProofTheory.ProofTheoryAggregator
 import Aim.ModelTheory.ModelTheoryAggregator
+import Aim.MetricSpaces.MetricSpacesAggregator
 import Aim.Topology.TopologyAggregator
 import Aim.Analysis.AnalysisAggregator
-import Aim.Vectors.VectorsAggregator
 import Aim.DifferentialEquations.DifferentialEquationsAggregator
 
 /-!

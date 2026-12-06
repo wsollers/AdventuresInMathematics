@@ -921,17 +921,35 @@ Listing an item does not authorize work on it in an unrelated task.
   linear algebra), and the organization settled that day: no `Spaces/`
   folder, vector spaces and `Rn` under algebra, the metric apart from
   topology, and separate `MetricSpace` and `TopologicalSpace` namespaces.
-  Its last section separates what the user decided from what is recommended
-  and what is open. This is a discussion snapshot, not authorization to
-  implement; no Lean changes from this discussion are retained.
-- **Status:** deferred (sequence revised by the user on 5 December 2026;
-  this update records the plan, not implementation).
+  It separates what the user decided from what is recommended and what is
+  open, and its last section lists the questions for the implementation
+  discussion. It is a discussion snapshot, not authorization to write
+  definitions or statements.
+- **Status:** active since 6 December 2026, for the folder layout only
+  (sequence revised by the user on 5 December 2026). The user asked for the
+  folders to be moved and created up to the point where an implementation
+  discussion can begin. Definitions and theorem statements wait for that
+  discussion.
+- **Progress (6 December 2026), folder layout:**
+  `Aim/Topology/MetricSpace.lean` moved to
+  [Aim/MetricSpaces/MetricSpace.lean](Aim/MetricSpaces/MetricSpace.lean),
+  its `Distance` structure unchanged, and `Aim/Topology/` no longer imports
+  it. The top-level `Aim/Vectors/` scaffold was retired into
+  [Aim/Algebra/CoordinateSpace/CoordinateSpace.lean](Aim/Algebra/CoordinateSpace/CoordinateSpace.lean)
+  (what works over any field) and the new
+  [Aim/Analysis/Euclidean/Euclidean.lean](Aim/Analysis/Euclidean/Euclidean.lean)
+  (what needs the order of the scalars); both are scaffolds with no
+  declarations. The empty leftover folders under `Aim/Spaces/` were removed.
+  The folder names were chosen when the folders were made and are not
+  confirmed by the user. Evidence: `lake build` passes and
+  `python scripts/proof_status.py` counts the same 266 of 586 declarations
+  with a hole.
 - **Revisit trigger:** addition on the natural numbers in NAT-001 is proved.
   Then begin light metric topology; do not require completion of ALG-001,
   RAT-001, natural-number multiplication, or the whole foundational backlog.
   **Trigger met on 5 December 2026** (NAT-001, order of work, step 2; the
-  order, step 3, is proved as well). Not started: the item stays deferred
-  until the user says to begin.
+  order, step 3, is proved as well). Begun on 6 December 2026 with the
+  folder layout; see Status and Progress.
 - **Scope and order:**
   1. Light metric topology over the project's complete ordered field `R`:
      intervals, distance on `R`, concrete `R^n`, Euclidean distance, balls,
@@ -977,7 +995,7 @@ Listing an item does not authorize work on it in an unrelated task.
   [field interface](Aim/Algebra/Structures/Field.lean),
   [order completeness](Aim/OrderTheory/Completeness.lean),
   [intervals](Aim/OrderTheory/Intervals.lean),
-  [metric interface](Aim/Topology/MetricSpace.lean),
+  [metric interface](Aim/MetricSpaces/MetricSpace.lean),
   [analysis](Aim/Analysis/AnalysisAggregator.lean), and
   [first-order ODEs](Aim/DifferentialEquations/ODE/FirstOrder/FirstOrder.lean).
   Concrete constructions of `R` can come later. Rational density still

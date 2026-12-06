@@ -16,6 +16,7 @@ import Aim.Algebra.Theorems.CompleteOrderedField
 import Aim.Algebra.Theorems.PositiveCone
 import Aim.Algebra.Archimedean
 import Aim.Algebra.FiniteVectorSpaces.FiniteVectorSpacesAggregator
+import Aim.Algebra.CoordinateSpace.CoordinateSpaceAggregator
 
 /-!
 # Algebra
@@ -55,6 +56,9 @@ Outside the three folders:
 * `Archimedean.lean`: the cast `natCast` from the natural numbers, and the
   Archimedean property. It is the one file that imports a number system.
 * `FiniteVectorSpaces/`: the linear-algebra scaffold, with no declarations.
+* `CoordinateSpace/`: the scaffold for tuples over a field and their
+  coordinate operations, with no declarations. It holds what works over any
+  field; lengths and angles are in `Aim/Analysis/Euclidean`.
 
 Order completeness is a property of an order and is defined in
 `Aim/OrderTheory/Completeness.lean`. `CompleteOrderedField` uses it.

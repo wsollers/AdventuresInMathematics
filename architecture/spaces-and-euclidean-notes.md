@@ -1,8 +1,10 @@
 # Linear algebra, metric topology, and Euclidean space
 
 Discussion snapshot: 6 December 2026. Revised later the same day: the
-section "Repository organization" was rewritten, and "Decisions of
-6 December 2026" at the end lists what was settled and what is still open.
+section "Repository organization" was rewritten, "Decisions of
+6 December 2026" lists what was settled and what is still open, and "Layout
+prepared for the implementation discussion" at the end records the folders
+put in place and the questions that discussion has to settle.
 
 ## What I hope to accomplish
 
@@ -171,11 +173,16 @@ Whatever needs the order or the completeness of the scalars is not.
 
 | Structure | Folder | State on 6 December 2026 |
 | --- | --- | --- |
-| Vector space; the coordinate space `Rn` with its coordinate operations | `Aim/Algebra/` | the [vector-space scaffold](../Aim/Algebra/FiniteVectorSpaces/FiniteVectorSpaces.lean) only |
-| Metric space, and everything stated with a distance | a folder of its own beside `Aim/Topology/`; name not chosen | `Distance` in [MetricSpace.lean](../Aim/Topology/MetricSpace.lean) |
-| Topological space | `Aim/Topology/` | scaffolds with no declarations |
-| Normed, inner-product and Euclidean structure; Banach and Hilbert spaces | `Aim/Analysis/` | nothing |
+| Vector space, and linear algebra theory | `Aim/Algebra/FiniteVectorSpaces/` | [scaffold](../Aim/Algebra/FiniteVectorSpaces/FiniteVectorSpaces.lean), no declarations |
+| The coordinate space `Rn` with its coordinate operations | `Aim/Algebra/CoordinateSpace/` | [scaffold](../Aim/Algebra/CoordinateSpace/CoordinateSpace.lean), no declarations |
+| Metric space, and everything stated with a distance | `Aim/MetricSpaces/` | `Distance` in [MetricSpace.lean](../Aim/MetricSpaces/MetricSpace.lean) |
+| Topological space | `Aim/Topology/` | scaffolds, no declarations |
+| Euclidean structure | `Aim/Analysis/Euclidean/` | [scaffold](../Aim/Analysis/Euclidean/Euclidean.lean), no declarations |
+| Normed and inner-product structure; Banach and Hilbert spaces | `Aim/Analysis/` | nothing; no folder yet |
 | Measurable structure | decided when measure theory starts | nothing |
+
+The folders in this table were put in place on 6 December 2026; see
+"Layout prepared for the implementation discussion" below.
 
 Imports run one way. The metric folder imports sets and algebra. `Topology/`
 imports sets only. One joining file imports both. `Analysis/` imports the
@@ -234,9 +241,11 @@ declarations stay in `namespace Aim`, whatever the folder.
 The dot product as a sum of products is algebra. That
 \(\langle x,x\rangle\ge 0\), with equality only for the zero vector, needs the
 order, and the length needs a square root; those belong to the Euclidean
-side. The [computational-vector scaffold](../Aim/Vectors/Vectors.lean) splits
-along the same line: coordinate operations and the cross product to algebra,
-lengths and angles to Euclidean.
+side. The former top-level `Aim/Vectors` scaffold was split along the same
+line: coordinate operations and the cross product to
+[CoordinateSpace.lean](../Aim/Algebra/CoordinateSpace/CoordinateSpace.lean),
+lengths and angles to
+[Euclidean.lean](../Aim/Analysis/Euclidean/Euclidean.lean).
 
 ### Notes
 
@@ -272,9 +281,11 @@ The relevant existing repository material is:
 - [Field interfaces](../Aim/Algebra/Structures/Field.lean), including
   `CompleteOrderedField`.
 - [Intervals](../Aim/OrderTheory/Intervals.lean).
-- [Metric-space file](../Aim/Topology/MetricSpace.lean), currently containing
-  a nonnegative `Distance` structure rather than the full metric-space axioms.
-- [Computational-vector scaffold](../Aim/Vectors/Vectors.lean).
+- [Metric-space file](../Aim/MetricSpaces/MetricSpace.lean), currently
+  containing a nonnegative `Distance` structure rather than the full
+  metric-space axioms.
+- [Coordinate-space scaffold](../Aim/Algebra/CoordinateSpace/CoordinateSpace.lean).
+- [Euclidean-space scaffold](../Aim/Analysis/Euclidean/Euclidean.lean).
 - [Finite-dimensional vector-space scaffold](../Aim/Algebra/FiniteVectorSpaces/FiniteVectorSpaces.lean).
 - [ANA-001 in the project backlog](../TODO.md#ana-001--light-metric-topology-then-analysis-concrete-linear-algebra-and-ode),
   which remains the broader study plan.
@@ -310,6 +321,9 @@ what is still open, is listed next.
 
 ### Recommended in the discussion, not yet confirmed by the user
 
+The first two items are the layout the user then asked to have put in place;
+the folders exist, as recorded in the last section.
+
 - No `Spaces/` folder. The metric gets a folder of its own beside
   `Aim/Topology/`; normed, inner-product and Euclidean structure go under
   `Aim/Analysis/`. The user had first proposed putting the spaces under
@@ -341,10 +355,67 @@ what is still open, is listed next.
 
 ### Still open
 
-- The name of the metric folder, and whether `Distance` moves there or is
-  replaced.
-- The form of the structures: classes or bundled structures, and how the
-  scalar field enters as a parameter.
 - Where measurable structure goes.
 - The final note layout.
-- ANA-001 stays deferred until the user says to begin.
+- The questions for the implementation discussion, listed in the next
+  section.
+
+## Layout prepared for the implementation discussion
+
+On 6 December 2026 the user asked for the folders to be moved and created, up
+to the point where an implementation discussion can begin. No definition or
+theorem statement was added.
+
+What was done:
+
+- `Aim/Topology/MetricSpace.lean` moved to
+  [Aim/MetricSpaces/MetricSpace.lean](../Aim/MetricSpaces/MetricSpace.lean),
+  with a new aggregator. Its one declaration, `Distance`, is unchanged.
+  `Aim/Topology/` no longer imports it.
+- The top-level `Aim/Vectors/` scaffold was retired. Its file became
+  [Aim/Algebra/CoordinateSpace/CoordinateSpace.lean](../Aim/Algebra/CoordinateSpace/CoordinateSpace.lean),
+  and a new scaffold
+  [Aim/Analysis/Euclidean/Euclidean.lean](../Aim/Analysis/Euclidean/Euclidean.lean)
+  takes the part that needs the order of the scalars. Both have aggregators
+  and no declarations.
+- Two empty folders left by the undone implementation, `Aim/Spaces/Rn` and
+  `Aim/Spaces/Euclidean`, were removed.
+- The module descriptions of the four `Aim/Topology/` scaffolds no longer
+  claim the metric material.
+- No folder was made for normed or inner-product structure, and no file for
+  the theorem joining metric and topology. Neither is needed for the first
+  notes.
+
+The folder names `MetricSpaces`, `CoordinateSpace` and `Euclidean` were
+chosen when the folders were made and have not been confirmed by the user.
+
+Questions for the implementation discussion:
+
+1. The metric structure. Is it a class or a bundled structure, and how does
+   the field of values enter: as a second parameter, as `Distance` has it
+   now, or fixed by the space? Is `Distance` extended to the full axioms or
+   replaced?
+2. The axioms as Lean fields. Sutherland's (M1) joins nonnegativity and
+   "zero exactly when equal" in one axiom; the fields can be joined or
+   separate.
+3. The tuple. `Fin n → F`, or a structure wrapped around it, and the name of
+   the type (`Rn` is provisional).
+4. Euclidean space. Is it a type of its own wrapped around the coordinate
+   space, so that the same tuples can carry the max distance as well?
+5. The vector-space structure. Is one stated now, with the coordinate space
+   as its first certificate, or do the coordinate operations stand alone
+   until the theory needs the structure? The Algebra rule is that a structure
+   file is added when the first construction certifies against it.
+6. Prerequisites not in the repository: a finite sum over `Fin n` (needed
+   from the dot product on), a square root (needed for the length), and
+   which of the open statements about absolute value and intervals the first
+   section uses.
+7. Where the joining theorem lives. If it sits in `Aim/Topology/`, that
+   folder imports the metric; if in `Aim/MetricSpaces/`, that folder imports
+   the topology.
+8. Namespaces of the existing scaffolds. The four `Aim/Topology/` files use
+   `namespace Aim.Topology`, which mirrors the folder. The decided names are
+   `Aim.TopologicalSpace` and `Aim.MetricSpace` for the types' own
+   operations and `Aim` for everything else.
+9. Scope of the first sitting. Johnston 1.1 and the opening of Sutherland
+   chapter 5, definitions and named theorems only.
