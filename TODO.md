@@ -242,7 +242,7 @@ Listing an item does not authorize work on it in an unrelated task.
   Equinumerosity and domination, with Cantor's theorem and
   Schröder–Bernstein. Counting with natural numbers and the pigeonhole
   principle. Countable and uncountable sets. Cardinal numbers as objects are
-  outside the scope.
+  outside the scope; they are ORD-001.
 - **Completion condition:** the five decisions are settled with the user, and
   layers 0 to 3 are present, documented, and compile with their statements.
   Learner proofs may remain explicit stubs; statement coverage must not be
@@ -258,7 +258,87 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Consumers:** finite chains in order theory
   ([order readings](Aim/OrderTheory/READINGS.MD)), finite subcovers in
   topology, and countability of the rationals and uncountability of a
-  complete ordered field.
+  complete ordered field. Later, measure theory: see
+  [what measure theory uses](architecture/cardinality.md#what-measure-theory-uses).
+- **Next area (6 December 2026):** the user named cardinality and the
+  ordinal numbers as the next area, as preparation for measure theory, and
+  agreed to where each part goes. Layers 0 to 3 stay as designed: finite
+  sets in `Aim/SetTheory`, the rest in `Aim/Cardinality`. Cardinal numbers
+  as objects (layer 4) are placed with the ordinals, under ORD-001. This
+  records the placement only: the status, the five open decisions and the
+  dependencies above are unchanged, and no Lean file was added.
+
+## ORD-001 — Well-ordered sets, ordinals, and cardinal numbers as objects
+
+- **Status:** planned (layout agreed with the user on 6 December 2026; no
+  design of definitions or statements exists, and implementation needs
+  explicit authorization).
+- **Scope:** three parts. Well-ordered sets, initial segments and
+  transfinite induction in `Aim/OrderTheory/WellOrder.lean`, with Zorn's
+  lemma, the Hausdorff maximal principle and the well-ordering theorem in
+  `Aim/OrderTheory`, marked as using choice. Ordinals as objects in a new
+  sibling folder `Aim/Ordinals` with `Interface`, `Constructions` and
+  `Theorems`: successor and limit ordinals, arithmetic, `ω₁`. Cardinal
+  numbers as objects, the alephs and cardinal arithmetic, also in
+  `Aim/Ordinals`, as initial ordinals; this is layer 4 of CARD-001.
+- **Completion condition:** to be set with the design. The first step is a
+  design file for the three parts, with its decisions settled with the
+  user.
+- **Layout and reasons:**
+  [where ordinals and cardinal numbers go](architecture/cardinality.md#where-ordinals-and-cardinal-numbers-go).
+- **Open in it.** A cardinal number as an initial ordinal is the recorded
+  route; the alternative, a quotient of sets by equinumerosity, is noted
+  there with its cost. Which construction of the ordinals comes first:
+  order types of well-ordered sets on the typed set, or the von Neumann
+  ordinals, which wait for SET-002. Whether transfinite recursion is proved
+  from IND-001 or on its own. None is settled.
+- **Dependencies:** a total order
+  ([TotalOrder.lean](Aim/OrderTheory/TotalOrder.lean)) and chains
+  ([Chains.lean](Aim/OrderTheory/Chains.lean)), present as exercises, for
+  the first part; the axiom of choice as a named statement
+  ([Choice.lean](Aim/Logic/Choice.lean) is empty) for Zorn's lemma and the
+  well-ordering theorem; CARD-001 layers 1 to 3 for countable ordinals,
+  `ω₁` and the alephs; SET-002 for the von Neumann ordinals.
+- **Consumers:** measure theory needs CARD-001 layers 0 to 3 and not this
+  item, except for the Borel hierarchy, the number of Borel sets and
+  counterexamples on `ω₁`. Zorn's lemma is also used by the comparability
+  of any two sets under domination (CARD-001) and later by Hahn–Banach.
+- **Constraint:** the rule of 4 December 2026 in NAT-001, no new
+  statements until the proofs catch up, applies here.
+
+## LAT-001 — Lattices in order theory
+
+- **Status:** deferred (placement agreed with the user on 6 December 2026;
+  no design exists).
+- **Scope:** lattices as a subfolder of order theory,
+  `Aim/OrderTheory/Lattices/`, with its aggregator
+  `LatticesAggregator.lean`: lattice, complete lattice, distributive
+  lattice and Boolean algebra, and fixed points of a monotone function. A
+  lattice is defined as a partial order in which every pair has a least
+  upper bound and a greatest lower bound; the form with two operations and
+  the absorption laws is a theorem, not a second definition, so nothing is
+  added to `Aim/Algebra`.
+- **Completion condition:** to be set with the design.
+- **Revisit trigger:** measure theory starts, or a second proof needs a
+  fixed point of a monotone function, whichever comes first. (The trigger
+  is Claude's suggestion, recorded on the user's "Yes, record it".)
+- **Not a prerequisite for CARD-001 or ORD-001.** Countable sets use no
+  lattice. Well-ordered sets need a total order. The fixed-point lemma
+  that one proof of Schröder–Bernstein uses is the least fixed point of a
+  monotone operator on sets, proved in
+  [GeneratedSet.lean](Aim/Induction/GeneratedSet.lean) (IND-001, layer 1);
+  that it serves that proof is not checked in Lean.
+- **Expected consumers:** measure theory (a σ-algebra is a Boolean algebra
+  of sets closed under countable unions, and the σ-algebra generated by a
+  collection is a meet of σ-algebras); integration later (functions
+  ordered pointwise); topology (the open sets under inclusion); and
+  `IsOrderComplete` in
+  [Completeness.lean](Aim/OrderTheory/Completeness.lean), which is the
+  conditionally complete case. Each can be done on sets or on the order
+  directly first; the lattice is the general statement written once there
+  are instances to join.
+- **Context:** [order theory readings](Aim/OrderTheory/READINGS.MD)
+  (Davey and Priestley, then Grätzer; no lattice chapter is page-checked).
 
 ## IND-001 — Generated sets, well-defined functions, and recursion proved once
 
@@ -944,11 +1024,18 @@ Listing an item does not authorize work on it in an unrelated task.
   open, and its last section lists the questions for the implementation
   discussion. It is a discussion snapshot, not authorization to write
   definitions or statements.
-- **Status:** active since 6 December 2026, for the folder layout only
-  (sequence revised by the user on 5 December 2026). The user asked for the
-  folders to be moved and created up to the point where an implementation
-  discussion can begin. Definitions and theorem statements wait for that
-  discussion.
+- **Status:** active since 6 December 2026 (sequence revised by the user on
+  5 December 2026). The folder layout is in place and the implementation
+  discussion has been held. The user writes the definitions, statements and
+  proofs, one step at a time, in the order of the list named under "Order
+  of work" below; Claude verifies and coaches and does not write into
+  `Aim/` unless asked.
+- **Order of work (6 December 2026):** the section "Order of work: the gaps
+  sorted by dependence" of the
+  [spaces and Euclidean notes](architecture/spaces-and-euclidean-notes.md)
+  lists 58 steps across order, sets, sums, vectors, matrices and metric
+  spaces, each needing only earlier steps. No step is done yet. The
+  dependences are an estimate and were not compiled.
 - **Progress (6 December 2026), folder layout:**
   `Aim/Topology/MetricSpace.lean` moved to
   [Aim/MetricSpaces/MetricSpace.lean](Aim/MetricSpaces/MetricSpace.lean),
@@ -1064,6 +1151,18 @@ Listing an item does not authorize work on it in an unrelated task.
   the root and in `validation/mathlib`, with every file under `tests/`
   and `python scripts/check_conventions.py`; and each name that differs
   from Mathlib's is either changed or listed in the validation file.
+
+## REF-001 — Separate mathematical reference sheets
+
+- **Status:** done (6 December 2026).
+- **Scope:** Set Theory, Order Theory, and a calculus-style Table of Integrals,
+  modeled on the existing Ordered Field Axioms reference.
+- **Completion condition:** three separate PDFs, with retained LaTeX sources
+  in `notes/references/`, compiled and visually inspected.
+- **Evidence:** [reference index and build commands](notes/references/README.md).
+  Set Theory and Order Theory each have two pages; the integral table has
+  four. These are statement references, not completed Lean proofs or new
+  formalization. No learner proof holes were changed.
 
 ## Existing subject plans
 

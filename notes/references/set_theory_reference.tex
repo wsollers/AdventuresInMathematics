@@ -1,0 +1,68 @@
+\documentclass[10pt]{article}
+\usepackage{aim-reference}
+\begin{document}
+\reftitle{Set Theory: Interface, Definitions \& Laws}{Typed sets in the project-owned interface}
+\note{Fix an ambient type $X$. Elements $x,a,b\in X$; sets $S,T,U\subseteq X$; collections $C,D\subseteq\Pow(X)$; families $F:I\to\Pow(X)$. All free variables in identities are universally quantified. Complements and empty intersections are relative to $X$.}
+\band{I. Primitive contract: comprehension and extensionality}
+\begin{reftable}
+Comprehension & For each predicate $p$ on $X$, a set $\{x\in X\mid p(x)\}$ exists, with $x\in\{y\in X\mid p(y)\}\iff p(x)$.\newline\lean{SetInterface.ofPredicate / mem_ofPredicate}\\
+Extensionality & $(\forall x\in X,\ x\in S\iff x\in T)\ \Longrightarrow\ S=T$.\newline\lean{SetInterface.ext}; consumer names: \lean{Set.ext / Set.mem_setOf_iff}\\
+\end{reftable}
+\note{This is the typed-set contract, not the axioms of ZFC. The ambient type is fixed; $X$ is not a universal set of all sets. The operations below are derived by comprehension.}
+\band[blue]{II. Membership dictionary (definitions)}
+\begin{reftable}
+Inclusion & $S\subseteq T\iff\forall x\in X,\ x\in S\Rightarrow x\in T$.\\
+Empty / universal & $x\in\varnothing\iff\bot$;\qquad $x\in X\iff\top$. In Lean: \lean{Set.univ}.\\
+Singleton / pair & $x\in\{a\}\iff x=a$;\quad $x\in\{a,b\}\iff(x=a\lor x=b)$.\\
+Union / intersection & $x\in S\cup T\iff(x\in S\lor x\in T)$;\newline $x\in S\cap T\iff(x\in S\land x\in T)$.\\
+Complement / difference & $x\in S^c\iff x\notin S$;\quad $x\in S\setminus T\iff(x\in S\land x\notin T)$.\\
+Symmetric difference & $S\mathbin{\triangle}T=(S\setminus T)\cup(T\setminus S)$.\\
+Power set & $\Pow(S)=\{T\subseteq X\mid T\subseteq S\}$;\quad $T\in\Pow(S)\iff T\subseteq S$.\\
+Cartesian product & For $S\subseteq X$, $T\subseteq Y$: $(x,y)\in S\times T\iff(x\in S\land y\in T)$. Lean writes $\times^{\mathrm{s}}$.\\
+\end{reftable}
+\band[teal]{III. Predicates on sets}
+\begin{reftable}
+Nonempty & $\exists x\in X,\ x\in S$.\quad\lean{Set.Nonempty}\\
+Disjoint & $\forall x\in X,\ \neg(x\in S\land x\in T)$.\quad\lean{Set.Disjoint}\\
+Overlapping & $\exists x\in X,\ x\in S\land x\in T$.\quad\lean{Set.Overlaps}\\
+Partially overlapping & $S\cap T\ne\varnothing$, $S\setminus T\ne\varnothing$, and $T\setminus S\ne\varnothing$.\newline\lean{Set.PartiallyOverlaps}\\
+\end{reftable}
+\band[amber]{IV. Indexed families and collections (membership definitions)}
+\begin{reftable}
+Indexed operations & $x\in\bigcup_{i\in I}F_i\iff\exists i\in I,\ x\in F_i$;\newline $x\in\bigcap_{i\in I}F_i\iff\forall i\in I,\ x\in F_i$.\\
+Restricted indices & $x\in\bigcup_{i\in J}F_i\iff\exists i\in I,\ i\in J\land x\in F_i$;\newline $x\in\bigcap_{i\in J}F_i\iff\forall i\in I,\ i\in J\Rightarrow x\in F_i$, where $J\subseteq I$.\\
+Collections & $x\in\bigcup C\iff\exists T\in C,\ x\in T$;\quad $x\in\bigcap C\iff\forall T\in C,\ x\in T$.\\
+Empty index / collection & $\bigcup\varnothing=\varnothing$;\quad $\bigcap\varnothing=X$. Same conventions for an empty index type.\\
+\end{reftable}
+\newpage
+\reftitle{Set Theory: Derived Laws}{Classical set algebra over a fixed ambient type}
+\band{V. Inclusion and equality}
+\begin{reftable}
+Partial order & $S\subseteq S$;\quad $S\subseteq T\land T\subseteq U\Rightarrow S\subseteq U$;\newline $S\subseteq T\land T\subseteq S\iff S=T$.\\
+Bounds & $\varnothing\subseteq S\subseteq X$;\quad $S\cap T\subseteq S\subseteq S\cup T$.\\
+Universal properties & $U\subseteq S\cap T\iff(U\subseteq S\land U\subseteq T)$;\newline $S\cup T\subseteq U\iff(S\subseteq U\land T\subseteq U)$.\\
+Monotonicity & $S\subseteq T\Rightarrow S\cup U\subseteq T\cup U$ and $S\cap U\subseteq T\cap U$.\\
+\end{reftable}
+\band[blue]{VI. Binary algebra and complements}
+\begin{reftable}
+Commutativity & $S\cup T=T\cup S$;\quad $S\cap T=T\cap S$.\\
+Associativity & $(S\cup T)\cup U=S\cup(T\cup U)$;\newline $(S\cap T)\cap U=S\cap(T\cap U)$.\\
+Idempotence / identities & $S\cup S=S\cap S=S$;\quad $S\cup\varnothing=S$;\quad $S\cap X=S$.\\
+Absorption & $S\cup(S\cap T)=S$;\quad $S\cap(S\cup T)=S$.\\
+Distributivity & $S\cap(T\cup U)=(S\cap T)\cup(S\cap U)$;\newline $S\cup(T\cap U)=(S\cup T)\cap(S\cup U)$.\\
+Complement laws & $S\cup S^c=X$;\quad $S\cap S^c=\varnothing$;\quad $(S^c)^c=S$.\\
+De Morgan & $(S\cup T)^c=S^c\cap T^c$;\quad $(S\cap T)^c=S^c\cup T^c$.\\
+Order reversal & $S\subseteq T\iff T^c\subseteq S^c$.\\
+Difference & $S\setminus T=S\cap T^c$;\quad $S\setminus T=\varnothing\iff S\subseteq T$;\newline $S\setminus(T\cup U)=(S\setminus T)\cap(S\setminus U)$.\\
+Symmetric difference & $S\triangle T=T\triangle S$;\quad $(S\triangle T)\triangle U=S\triangle(T\triangle U)$;\newline $S\triangle\varnothing=S$;\quad $S\triangle S=\varnothing$;\newline $S\cap(T\triangle U)=(S\cap T)\triangle(S\cap U)$.\\
+\end{reftable}
+\band[teal]{VII. Arbitrary families, power sets, and products}
+\begin{reftable}
+Universal properties & $\bigcup_i F_i\subseteq T\iff\forall i,\ F_i\subseteq T$;\newline $T\subseteq\bigcap_i F_i\iff\forall i,\ T\subseteq F_i$.\\
+Distribution & $S\cap\bigcup_i F_i=\bigcup_i(S\cap F_i)$;\newline $S\cup\bigcap_i F_i=\bigcap_i(S\cup F_i)$.\\
+Indexed De Morgan & $(\bigcup_i F_i)^c=\bigcap_i F_i^c$;\quad $(\bigcap_i F_i)^c=\bigcup_i F_i^c$.\\
+Power-set laws & $S\subseteq T\iff\Pow(S)\subseteq\Pow(T)$;\newline $\Pow(S\cap T)=\Pow(S)\cap\Pow(T)$;\quad $\bigcup\Pow(S)=S$.\\
+Product laws & $(S\cup T)\times U=(S\times U)\cup(T\times U)$;\newline $(S\cap T)\times U=(S\times U)\cap(T\times U)$;\newline $S\times T=\varnothing\iff(S=\varnothing\lor T=\varnothing)$.\\
+\end{reftable}
+\note{Scope and provenance: \texttt{Aim/SetTheory/Interface/} and \texttt{Aim/SetTheory/Theorems/}. The product rows allow a different ambient type for the second factor. These are statement references, with no proofs supplied and no claim that every Lean proof is complete. ZFC/NBG, cardinality, and general function-image laws are outside this sheet.}
+\end{document}

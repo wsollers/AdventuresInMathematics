@@ -4,8 +4,10 @@ Discussion snapshot: 6 December 2026. Revised later the same day: the
 section "Repository organization" was rewritten, "Decisions of
 6 December 2026" lists what was settled and what is still open, "Layout
 prepared for the implementation discussion" records the folders put in place
-and the questions that discussion has to settle, and "Implementation
-discussion: decided so far" at the end records the answers reached.
+and the questions that discussion has to settle, "Implementation
+discussion: decided so far" records the answers reached, and "Order of work:
+the gaps sorted by dependence" at the end is the list of steps to work
+through.
 
 ## What I hope to accomplish
 
@@ -525,3 +527,117 @@ an interval is connected, and a bounded set has a diameter.
 ### Questions still to settle
 
 Questions 2 (the exact fields), 3, 5, 6, 7, 8 and 9 above.
+
+## Order of work: the gaps sorted by dependence
+
+Recorded on 6 December 2026. The user's goals for the day were Johnston
+1.1 to 1.3 and Sutherland up to open and closed sets, interior, boundary
+and exterior. Every definition and theorem statement for those goals was
+compiled against the project in a scratch file, except the angle between two
+vectors, which needs arccos. The list below is what has to be put in, in one
+order across all subjects.
+
+How the work is done: the user writes each definition, statement and proof.
+Claude verifies (builds the file, runs the convention check, compares the
+statement with the book) and coaches when asked. Claude does not write into
+`Aim/` unless asked in words.
+
+How to read the list:
+
+- Each step needs only steps with a smaller number. Steps 1 to 7 need
+  nothing and can be done in any order.
+- "Today" marks the steps on the path to the two goals above.
+- "Hole" means the statement is in Lean with `sorry`. "English only" means
+  it is listed in a comment and not yet written in Lean.
+- The "Needs" column is Claude's reading of the standard proofs and of the
+  axioms `mul_pos` and `add_le_add_right`. It was not compiled. Correct it
+  when a proof shows otherwise.
+
+Files: the order lemmas are in
+[Theorems/OrderedField.lean](../Aim/Algebra/Theorems/OrderedField.lean),
+[Theorems/AbsoluteValue.lean](../Aim/Algebra/Theorems/AbsoluteValue.lean)
+and [MinMax.lean](../Aim/OrderTheory/MinMax.lean), with the worklist in
+[OrderedField_Lemmas.md](../Aim/Algebra/OrderedField_Lemmas.md). The set
+lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).
+
+| # | Subject | Step | Needs | Today |
+| --- | --- | --- | --- | --- |
+| 1 | Metric | `IsMetric`, `MetricSpace` (the pair), `dist_self`; replaces `Distance` | none | yes |
+| 2 | Vectors | `Tuple F n`, zero, `+`, `-x`, `•`, `ext`, apply lemmas, standard basis | none | yes |
+| 3 | Sums | Finite sum over `Fin n`; sum of a sum; constant factor | none | yes |
+| 4 | Order | `add_le_add`, `add_lt_add_right`, `add_lt_add_left`, `lt_of_add_lt_add_right`, `lt_of_add_lt_add_left`, `add_lt_add` (holes) | none | yes |
+| 5 | Order | `lt_min`, `max_lt` (not stated) | none | yes |
+| 6 | Sets | `compl_iUnion`, `compl_iInter` (holes) | none | yes |
+| 7 | Functions | Preimage of a set, membership lemma (not written) | none | |
+| 8 | Vectors | Johnston Theorems 1.1.1, 1.1.2 | 2 | yes |
+| 9 | Metric | Open ball, open set, Proposition 5.41 | 1 | yes |
+| 10 | Metric | Bounded set, diameter as a relation (`IsLUB`), Proposition 5.26 | 1, 4 | |
+| 11 | Metric | Subspace; continuity (Definition 5.3) | 1 | |
+| 12 | Sums | Swapping two sums; sum against the entries of the identity matrix | 3 | yes |
+| 13 | Order | `sub_nonneg`, `sub_pos` (holes) | 4 | yes |
+| 14 | Order | Negation and order: `neg_le_neg`, `neg_pos`, `neg_lt_zero` and the rest (holes) | 4 | yes |
+| 15 | Vectors | Dot product, Theorem 1.2.1 (algebraic parts), orthogonality | 2, 3 | yes |
+| 16 | Matrices | Matrix, sum, scalar multiple, Theorem 1.3.1, transpose | 2 | yes |
+| 17 | Metric | Proposition 5.31: an open ball is open | 9, 13 | yes |
+| 18 | Metric | Proposition 5.39: finite intersections, for a family indexed by `Fin m` or for two sets | 5, 9 | yes |
+| 19 | Vectors | Linear combination (Definition 1.1.3), basis expansion | 2, 12 | yes |
+| 20 | Matrices | Product, Theorems 1.3.2 to 1.3.4, identity, powers | 12, 16 | yes |
+| 21 | Order | Absolute value basics: `abs_nonneg`, `abs_of_nonneg`, `abs_of_neg`, `abs_neg`, `le_abs_self`, `neg_le_abs_self`, `abs_eq_zero_iff`, `abs_sub_comm` (English only) | 14 | yes |
+| 22 | Order | `mul_nonneg`, `mul_lt_mul_of_pos_right`, `mul_lt_mul_of_pos_left`, `mul_le_mul_of_nonneg_right`, `mul_le_mul_of_nonneg_left` (holes) | 13 | yes |
+| 23 | Metric | Closed set, Propositions 6.3 to 6.5 | 6, 9, 18 | yes |
+| 24 | Metric | Interior, Proposition 6.21 | 17 | yes |
+| 25 | Matrices | Theorems 1.3.5, 1.3.6 by columns | 19, 20 | yes |
+| 26 | Order | `abs_add_le` (hole) | 4, 21 | yes |
+| 27 | Order | `abs_le_iff`, `abs_lt_iff`, `abs_sub_lt_iff`, `abs_le_of_le_of_neg_le` (English only) | 5, 13, 21 | |
+| 28 | Order | Multiplying by a negative or nonpositive element (holes) | 14, 22 | |
+| 29 | Order | `mul_self_nonneg`, `mul_self_pos`, `zero_lt_one`, `zero_le_one` (holes) | 14, 22 | yes |
+| 30 | Metric | Closure, dense, Proposition 6.11 | 17, 23 | yes |
+| 31 | Metric | Exterior (not in Sutherland) | 24 | yes |
+| 32 | Metric | Propositions 5.37, 6.6: continuity by open and closed sets | 7, 11, 23 | |
+| 33 | Metric | `line F` is a metric space; `realLine` | 1, 21, 26 | yes |
+| 34 | Metric | Discrete space | 1, 29 | |
+| 35 | Vectors | `0 ≤ v·v`, and `v·v = 0` only for `v = 0` | 4, 15, 29 | yes |
+| 36 | Order | `inv_pos`, `inv_neg`, `div_pos`, `div_nonneg`, `div_le_iff` and the rest (holes) | 28, 29 | yes |
+| 37 | Metric | Max and taxicab distance on tuples (Example 5.7) | 1, 2, 3, 26 | |
+| 38 | Metric | Limit point, Propositions 6.17, 6.18 | 30 | yes |
+| 39 | Metric | Boundary, Proposition 6.24 | 24, 30 | yes |
+| 40 | Metric | Intervals of the line are open or closed | 23, 27, 33 | |
+| 41 | Vectors | Cauchy–Schwarz, squared form | 22, 35 | yes |
+| 42 | Order | Halves: `two_pos`, `half_pos`, `add_halves`, `midpoint_between` (English only) | 4, 29, 36 | yes |
+| 43 | Order | `le_of_forall_pos_le_add` (English only) | 13, 42 | |
+| 44 | Analysis | Square root: `exists_sqrt`, `sqrt`, its lemmas, over `[CompleteOrderedField F]` | 22, 29, 42 | yes |
+| 45 | Order | `eq_of_forall_pos_abs_sub_lt` (hole) | 27, 43 | |
+| 46 | Vectors | Length, Theorem 1.2.2, unit vectors, triangle inequality 1.2.4 | 21, 36, 41, 44 | yes |
+| 47 | Metric | Euclidean space as a metric space (Example 5.4) | 1, 46 | |
+| 48 | Vectors | Lines, planes, cross product (Hirst) | 15 | |
+| 49 | Metric | Sequences and convergence, 6.25 to 6.30 | 30, 45 | |
+| 50 | Order | `natCast` lemmas, `archimedean_of_complete` (English only) | 4, 29 | |
+| 51 | Order | A supremum operation; diameter as a number | 10 | |
+| 52 | Metric | Complete metric space; the theorem joining the two meanings of complete | 49, 50 | |
+| 53 | Metric | Products of spaces; continuity results 5.17 to 5.22 | 11, 37 | |
+| 54 | Sets | A notion of "finitely many" | none | |
+| 55 | Numbers | Rationals; density of the rationals (6.10) | 50 | |
+| 56 | Numbers | Complex numbers as a metric space (5.5) | 44 | |
+| 57 | Metric | Function-space distances (5.13, 5.14, 5.16) | 51 | |
+| 58 | Vectors | Angle (Definition 1.2.3) | 46, 52 | |
+
+Steps 54 to 58 each also need something the project does not have at all: a
+notion of a finite set, the rationals, the complex numbers, integrals (for
+5.14 and 5.16), and the trigonometric functions.
+
+Not in the list: the other holes in `Complement.lean` (4), `Indexed.lean`
+(25) and `IndexSets.lean` (28). No step needs them.
+
+Choices to make when the step is reached:
+
+- Step 1: Sutherland requires a metric space to be nonempty. The pair above
+  does not.
+- Step 30: Sutherland proves 6.11(d) with `ε / 2`. The argument of
+  Proposition 5.31 proves it with `sub_pos` alone, so step 42 is needed only
+  for the square root.
+- Step 31: which book is the source for "exterior".
+
+Not verified: the inventories of the two books came from two subagents.
+Claude read Sutherland's Definitions 5.2, 5.23 and 5.24 itself and not the
+rest, and some of Sutherland's displays were reconstructed from garbled scan
+text. Each statement is to be compared with the page when its step is done.

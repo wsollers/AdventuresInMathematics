@@ -1,0 +1,74 @@
+\documentclass[10pt]{article}
+\usepackage{aim-reference}
+\begin{document}
+\reftitle{Order Theory: Axioms \& Basic Laws}{Project-owned preorders, partial orders, and total orders}
+\note{Elements $a,b,c,x\in X$ and sets $S,T\subseteq X$. Free element variables are universally quantified. Strict order is linked to non-strict order by the asymmetric-part law below.}
+\band{I. Individual axioms and structure bundles}
+\begin{reftable}
+Reflexivity & $a\le a$.\quad\lean{IsLERefl.le_refl}\\
+Transitivity & $a\le b\land b\le c\Rightarrow a\le c$.\quad\lean{IsLETrans.le_trans}\\
+Antisymmetry & $a\le b\land b\le a\Rightarrow a=b$.\quad\lean{IsLEAntisymm.le_antisymm}\\
+Totality & $a\le b\lor b\le a$.\quad\lean{IsLETotal.le_total}\\
+Strict-order link & $a<b\iff(a\le b\land\neg(b\le a))$.\quad\lean{IsLTIffLENotLE}\\
+Preorder & Reflexivity + transitivity + linked strict comparison.\quad\lean{Preorder}\\
+Partial order & Preorder + antisymmetry.\quad\lean{PartialOrder}\\
+Total order & Partial order + totality.\quad\lean{TotalOrder}\\
+Decidability (data) & Decide $a\le b$ for each $a,b$. Separate from the order laws.\newline\lean{LEDecidable.decLE}; required by the project's computational min/max.\\
+\end{reftable}
+\band[blue]{II. Consequences in every preorder}
+\begin{reftable}
+Irreflexivity & $\neg(a<a)$.\quad\lean{lt_irrefl}\\
+Strict-order unpacking & $a<b\Rightarrow a\le b$, $a\ne b$, and $\neg(b\le a)$.\newline\lean{le_of_lt / ne_of_lt / not_le_of_lt}\\
+Asymmetry & $a<b\Rightarrow\neg(b<a)$.\quad\lean{lt_asymm}\\
+Strict transitivity & $a<b\land b<c\Rightarrow a<c$.\quad\lean{lt_trans}\\
+Mixed transitivity & $a<b\land b\le c\Rightarrow a<c$;\quad $a\le b\land b<c\Rightarrow a<c$.\newline\lean{lt_of_lt_of_le / lt_of_le_of_lt}\\
+\end{reftable}
+\band[teal]{III. Consequences requiring antisymmetry or totality}
+\begin{reftable}
+Partial order & $a<b\iff(a\le b\land a\ne b)$.\quad\lean{lt_iff_le_and_ne}\\
+Partial order & $a\le b\iff(a<b\lor a=b)$.\quad\lean{le_iff_lt_or_eq}\\
+Total order & Exactly one of $a<b$, $a=b$, $b<a$ holds.\quad\lean{lt_trichotomy}\\
+Total order & $\neg(a\le b)\iff b<a$;\quad $\neg(a<b)\iff b\le a$.\newline\lean{not_le / not_lt}\\
+\end{reftable}
+\band[amber]{IV. Comparability, chains, and antichains}
+\begin{reftable}
+Comparable & $a\le b\lor b\le a$.\quad\lean{Comparable}\\
+Incomparable & $a\parallel b\iff\neg(a\le b)\land\neg(b\le a)$.\quad\lean{Incomparable}\\
+Chain & $\forall a,b\in S,\ a\le b\lor b\le a$.\quad\lean{IsChain}\\
+Antichain & $\forall a,b\in S,\ a\le b\Rightarrow a=b$.\quad\lean{IsAntichain}\\
+Useful consequences & Subsets of chains are chains; subsets of antichains are antichains. A set that is both has at most one element. In a total order every set is a chain.\\
+\end{reftable}
+\note{Antisymmetry is not asymmetry. A preorder can have distinct $a,b$ with $a\le b$ and $b\le a$; neither $a<b$ nor $b<a$ then holds.}
+\newpage
+\reftitle{Order Theory: Bounds, Intervals \& Completeness}{Definitions first; existence is a separate assertion}
+\band{V. Bounds and extrema (definitions using $\le$)}
+\begin{reftable}
+Upper / lower bound & $\operatorname{UB}(S,a)\iff\forall x\in S,\ x\le a$;\newline $\operatorname{LB}(S,a)\iff\forall x\in S,\ a\le x$.\quad\lean{IsUpperBound / IsLowerBound}\\
+Bounded above / below & $\exists a,\operatorname{UB}(S,a)$;\quad $\exists a,\operatorname{LB}(S,a)$.\newline\lean{BddAbove / BddBelow}; both together: \lean{Bounded}.\\
+Greatest / least & $a\in S\land\operatorname{UB}(S,a)$;\quad $a\in S\land\operatorname{LB}(S,a)$.\newline\lean{IsGreatest / IsLeast}\\
+Maximal / minimal & $a\in S\land\forall x\in S,\ a\le x\Rightarrow a=x$;\newline $a\in S\land\forall x\in S,\ x\le a\Rightarrow a=x$.\newline\lean{IsMaximal / IsMinimal}\\
+Supremum (LUB) & $\operatorname{UB}(S,a)\land\forall b,\operatorname{UB}(S,b)\Rightarrow a\le b$.\newline\lean{IsLUB / IsLeastUpperBound}\\
+Infimum (GLB) & $\operatorname{LB}(S,a)\land\forall b,\operatorname{LB}(S,b)\Rightarrow b\le a$.\newline\lean{IsGLB / IsGreatestLowerBound}\\
+\end{reftable}
+\band[blue]{VI. Relationships (in a partial order)}
+\begin{reftable}
+Uniqueness & Greatest, least, LUB, and GLB elements are unique when they exist.\\
+Membership matters & Greatest $\Rightarrow$ maximal and LUB; least $\Rightarrow$ minimal and GLB.\newline A LUB in $S$ is greatest; a GLB in $S$ is least.\\
+On a chain & Maximal $\iff$ greatest; minimal $\iff$ least.\\
+Distinguish the notions & A maximal element need not be greatest; a supremum need not belong to $S$. Example in $\R$: $\sup(0,1)=1$, but $(0,1)$ has no greatest element.\\
+\end{reftable}
+\band[teal]{VII. Intervals (definitions)}
+\begin{reftable}
+Bounded intervals & $[a,b]=\{x\mid a\le x\le b\}$;\quad $(a,b)=\{x\mid a<x<b\}$;\newline $[a,b)=\{x\mid a\le x<b\}$;\quad $(a,b]=\{x\mid a<x\le b\}$.\newline\lean{Set.Icc / Set.Ioo / Set.Ico / Set.Ioc}\\
+Rays & $[a,\infty)=\{x\mid a\le x\}$;\quad $(a,\infty)=\{x\mid a<x\}$;\newline $(-\infty,b]=\{x\mid x\le b\}$;\quad $(-\infty,b)=\{x\mid x<b\}$.\newline\lean{Set.Ici / Set.Ioi / Set.Iic / Set.Iio}\\
+Closed interval test & In a preorder: $[a,b]\ne\varnothing\iff a\le b$. Infinity symbols name unbounded rays, not elements of $X$.\\
+\end{reftable}
+\band[amber]{VIII. Completeness and density (separate properties)}
+\begin{reftable}
+Order completeness & $\forall S\subseteq X$, if $S\ne\varnothing$ and $S$ is bounded above, then $\exists a\in X,\operatorname{IsLUB}(S,a)$.\quad\lean{IsOrderComplete}\\
+Dual consequence & Every nonempty set bounded below has a GLB.\quad\lean{exists_isGLB}\\
+LUB approximation & In a total order: if $a$ is a LUB of $S$ and $b<a$, then $\exists x\in S,\ b<x$. Completeness is not needed once the LUB is given.\\
+Density & $\forall a,b\in X,\ a<b\Rightarrow\exists c\in X,\ a<c<b$.\quad\lean{DenselyOrdered}\\
+\end{reftable}
+\note{Scope and provenance: \texttt{Aim/OrderTheory/}, especially \texttt{OrderRelations}, \texttt{Bounds}, \texttt{Intervals}, \texttt{Chains}, and \texttt{Completeness}. These sheets record statements, not proof completion. Lattices remain deferred. Order completeness differs from metric completeness; the Archimedean property additionally needs arithmetic.}
+\end{document}

@@ -13,7 +13,9 @@ material is studied; none are assigned here yet.
 ## Current scope
 
 Start with preorders and partial orders, alongside the existing total-order
-development. Lattice interfaces are deferred for now. Bounds and completeness
+development. Lattice interfaces are deferred for now; their place is the
+subfolder `Lattices/` of this folder (LAT-001 in the root `TODO.md`, which
+has the revisit trigger). Bounds and completeness
 proofs can be revisited as they arise in the later real-number constructions.
 
 ## References recorded so far
@@ -36,7 +38,9 @@ Davey and Priestley, *Introduction to Lattices and Order*, chapter 1:
 
 Waiting on other subjects: finite chains, width and height need finite sets
 ([cardinality design](../../architecture/cardinality.md)); Zorn's lemma and
-the Hausdorff maximal principle need the axiom of choice.
+the Hausdorff maximal principle need the axiom of choice. Well-ordered sets
+and transfinite induction are placed in this folder, in `WellOrder.lean`,
+and are not written (ORD-001 in the root `TODO.md`).
 
 Keep source-specific definitions and conventions explicit when translating
 statements into the project-owned Lean interfaces. Preserve proof stubs for

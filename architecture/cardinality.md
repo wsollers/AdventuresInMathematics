@@ -45,7 +45,7 @@ prerequisites.
 | 1. Equinumerosity | `Equinumerous`, `Dominated`, `StrictlyDominated`; Cantor's theorem; Schröder–Bernstein | relations and functions (SET-001) |
 | 2. Counting | `HasCard S n`, the pigeonhole principle, a finite set has exactly one size | layers 0 and 1, and an order on the naturals |
 | 3. Countable sets | `Countable`, `CountablyInfinite`, `Uncountable` | layers 1 and 2, addition on the naturals, choice for some results |
-| 4. Cardinal numbers | `card S` as an object, `ℵ₀`, cardinal arithmetic | deferred |
+| 4. Cardinal numbers | `card S` as an object, `ℵ₀`, cardinal arithmetic | deferred; placed with the ordinals (ORD-001) |
 
 ```
   sets ───────────────▶ 0. finite sets ──────────────┐
@@ -252,7 +252,11 @@ countable, and a complete ordered field is uncountable.
 Deferred. A cardinal number is what equinumerous sets have in common. Making
 it an object needs either a quotient of sets by equinumerosity, with the
 bridge to Lean's `Quotient` that SET-001 defers and care about universes, or
-the ordinals. Neither is needed by anything planned. Until then:
+the ordinals. Neither is needed by anything planned. Since 6 December 2026
+the recorded route is the ordinals: a cardinal number is an initial ordinal,
+and the layer is written in `Aim/Ordinals`, not here (see
+[where ordinals and cardinal numbers go](#where-ordinals-and-cardinal-numbers-go)).
+Until then:
 
 | Written | Stated as |
 | --- | --- |
@@ -275,7 +279,7 @@ from the uniqueness theorem of layer 2.
 | Finite subcovers and compactness | `Aim/Topology` | layer 0 |
 | Images and preimages of finite sets | layer 1 | SET-001 stage 3 |
 | Cantor's theorem | layer 1 | SET-001 stages 3 and 4 |
-| Schröder–Bernstein | layer 1 | `recurse`, or a fixed-point lemma in order theory |
+| Schröder–Bernstein | layer 1 | `recurse`, or the fixed point of a monotone operator on sets (`generatedSet`, proved) |
 | Pigeonhole principle | layer 2 | order on the naturals |
 | Width, height, Dilworth's and Mirsky's theorems | `Aim/OrderTheory` | layer 2 |
 | Sums and products over a finite set | `Aim/Analysis` | layer 2 and recursion |
@@ -283,9 +287,11 @@ from the uniqueness theorem of layer 2.
 | Sequences, subsequences, enumerations | `Aim/Analysis` | layer 3 |
 | The rationals are countable | the rationals | layer 3 |
 | The reals are uncountable | `CompleteOrderedField` theorems | layer 3 |
+| Well-ordered sets, initial segments, transfinite induction | `Aim/OrderTheory/WellOrder.lean` (ORD-001) | a total order (present) |
 | Zorn's lemma, Hausdorff maximal principle, well-ordering theorem | `Aim/OrderTheory`, with choice | chains (present), the axiom of choice |
 | Any two sets are comparable under domination | layer 1 | Zorn's lemma |
-| Ordinals, cardinal arithmetic, the continuum hypothesis | not planned | layer 4 |
+| Ordinals, cardinal numbers as objects, cardinal arithmetic | `Aim/Ordinals` (ORD-001) | well-ordered sets; layers 1 to 3 for `ω₁` and the alephs |
+| The continuum hypothesis | not planned | cardinal numbers |
 
 ## Dependencies
 
@@ -306,7 +312,7 @@ What each prerequisite is, where it is tracked, and its state on
 | Any two systems of naturals are isomorphic | natural-numbers.md, plan stage 3 | planned, not written | `Countable` does not depend on `N` |
 | The axiom of choice, as a named statement | SET-001, the indexed product; `Aim/Logic/Choice.lean` is empty | designed, not written | the results marked choice |
 | Chains, maximal elements | `Aim/OrderTheory/Chains.lean`, `Bounds.lean` | present, as exercises | finite chains, Zorn's lemma |
-| A fixed point of a monotone function on `𝒫 S` | order theory | not stated | Schröder–Bernstein (other proof) |
+| A fixed point of a monotone function on `𝒫 S` | IND-001, layer 1: `Aim/Induction/GeneratedSet.lean` | the least fixed point of a monotone operator on sets is proved there (noted 6 December 2026); its use in this proof is not checked in Lean. The general lemma for a complete lattice is LAT-001, deferred | Schröder–Bernstein (other proof) |
 | Bridge from classes to Lean's `Quotient` | SET-001, deferred | deferred | layer 4 |
 
 Layer 0 depends on nothing that is missing. Layer 1 is blocked by SET-001.
@@ -355,6 +361,65 @@ functions and the natural numbers, and none of those import it.
 The definitions are properties of a set and are declared in `Aim.Set`, as
 `Set.Nonempty` and `Set.Disjoint` are, so that `S.Finite` and
 `S.Countable N` can be written.
+
+## Where ordinals and cardinal numbers go
+
+Recorded on 6 December 2026, when the user named cardinality and the ordinal
+numbers as the next area, as preparation for measure theory. The user agreed
+to this layout. It is a layout only: no definition or statement of
+well-ordered sets or ordinals is designed, nothing was typechecked, and no
+Lean file was added. It is tracked as ORD-001.
+
+| Content | Where |
+| --- | --- |
+| Finite and infinite sets | `Aim/SetTheory/Interface/Finite.lean`, `Theorems/Finite.lean` (layer 0, above) |
+| Equinumerosity, domination, counting, countable sets | `Aim/Cardinality/` (layers 1 to 3, above) |
+| Well-ordered sets, initial segments, transfinite induction | `Aim/OrderTheory/WellOrder.lean` |
+| Zorn's lemma, Hausdorff maximal principle, well-ordering theorem | `Aim/OrderTheory/`, marked as using choice |
+| Ordinals as objects: successor and limit ordinals, arithmetic, `ω₁` | `Aim/Ordinals/`, with `Interface`, `Constructions` and `Theorems` |
+| Cardinal numbers as objects, the alephs, cardinal arithmetic (layer 4) | `Aim/Ordinals/`, as initial ordinals |
+
+Reasons:
+
+- **Not in `Aim/SetTheory`.** Enderton treats all of it as set theory, but
+  the set layer excludes relations, functions and order
+  ([set interfaces](set-interfaces.md#rules)), and these topics need all
+  three and the natural numbers.
+- **Well-ordered sets are order theory.** Being well ordered is a property
+  of an order, and transfinite induction is stated on any well-ordered set
+  before an ordinal exists. `Aim/Ordinals` adds the ordinals as objects.
+- **Cardinal numbers go with the ordinals.** A cardinal number is an initial
+  ordinal: the least ordinal equinumerous to the set (Enderton, chapter 7;
+  not page-checked). The imports then run one way, `Aim/Cardinality` into
+  `Aim/Ordinals`, and layers 1 to 3 never mention an ordinal. The
+  alternative is the quotient of sets by equinumerosity, which needs the
+  deferred bridge to Lean's `Quotient` and care about universes; it would
+  keep layer 4 in `Aim/Cardinality` and not need the ordinals. Every set
+  has a cardinal number only with the well-ordering theorem, so the
+  initial-ordinal route uses choice.
+- **Two constructions of the ordinals.** The order types of well-ordered
+  sets can be built on the typed set. The von Neumann ordinals need sets
+  whose elements are sets, so they wait for SET-002.
+
+Import order: sets, then relations and functions, then `Aim/Cardinality`
+layers 1 to 3; well-ordered sets in `Aim/OrderTheory` beside them;
+`Aim/Ordinals` after both.
+
+### What measure theory uses
+
+This is a reading of the standard development, not checked against a
+measure theory book in the library.
+
+| Used for | What it needs |
+| --- | --- |
+| σ-algebras, countable additivity, null sets | countable and uncountable sets, a countable union of countable sets (layer 3, with choice) |
+| The σ-algebra generated by a collection | the set generated by a monotone operator (IND-001, layer 1); not checked against this use |
+| A set that is not measurable (Vitali) | the axiom of choice, no ordinals |
+| Hahn–Banach, later | Zorn's lemma |
+| The Borel hierarchy, the number of Borel sets, counterexamples on `ω₁` | ordinals |
+
+So layers 0 to 3 are the prerequisite for measure theory. The ordinals are
+needed only for the last row and can follow at their own pace.
 
 ## Conventions to record
 
@@ -417,4 +482,5 @@ Each has a recommendation, which the design above follows. None is settled.
   holds lists and multisets for the metalanguage. A finite set here is a set
   with a property, and no algorithm enumerates it.
 - **Cardinal numbers before a consumer.** The table under layer 4 states
-  every comparison without them.
+  every comparison without them. Their place is recorded (ORD-001); writing
+  them still waits for a consumer or the user's instruction.

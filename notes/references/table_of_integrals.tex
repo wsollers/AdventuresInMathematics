@@ -1,0 +1,135 @@
+\documentclass[10pt]{article}
+\usepackage{aim-reference}
+\newcommand{\Int}[2]{$\displaystyle\int #1\dd x$ & $\displaystyle #2$\\}
+\begin{document}
+\reftitle{Table of Integrals}{1. Elementary functions and basic methods}
+\note{Real-variable formulas. $C$ is an arbitrary real constant, separately chosen on each connected interval of the domain. Every displayed antiderivative holds on an open interval where its integrand and formula are defined. Angles are in radians; $\ln$ is the natural logarithm.}
+\band{I. Powers and affine expressions}
+\note{In this section $a\ne0$, $u=ax+b$. For arbitrary real powers use $x>0$ or $u>0$; integer powers also allow other points where defined.}
+\begin{reftable}
+\Int{1}{x+C}
+\Int{x^n}{\frac{x^{n+1}}{n+1}+C\qquad(n\ne-1)}
+\Int{\frac1x}{\ln|x|+C\qquad(x\ne0)}
+\Int{(ax+b)^n}{\frac{(ax+b)^{n+1}}{a(n+1)}+C\qquad(n\ne-1)}
+\Int{\frac1{ax+b}}{\frac1a\ln|ax+b|+C\qquad(ax+b\ne0)}
+\Int{\frac1{\sqrt{ax+b}}}{\frac2a\sqrt{ax+b}+C\qquad(ax+b>0)}
+\end{reftable}
+\band[blue]{II. Exponentials and logarithms}
+\begin{reftable}
+\Int{e^{ax+b}}{\frac1a e^{ax+b}+C\qquad(a\ne0)}
+\Int{q^{ax+b}}{\frac{q^{ax+b}}{a\ln q}+C\qquad(q>0,\ q\ne1,\ a\ne0)}
+\Int{\ln|x|}{x\ln|x|-x+C\qquad(x\ne0)}
+\Int{\ln|ax+b|}{\frac{(ax+b)\ln|ax+b|-(ax+b)}a+C\qquad(a\ne0)}
+\Int{\frac{\ln x}{x}}{\frac12(\ln x)^2+C\qquad(x>0)}
+\Int{\frac1{x\ln x}}{\ln|\ln x|+C\qquad(x>0,\ x\ne1)}
+\Int{x^n\ln x}{x^{n+1}\left(\frac{\ln x}{n+1}-\frac1{(n+1)^2}\right)+C\quad(x>0,\ n\ne-1)}
+\end{reftable}
+\band[teal]{III. Structural rules}
+\begin{reftable}
+Linearity & $\displaystyle\int(\alpha f+\beta g)\dd x=\alpha F+\beta G+C$, where $F'=f$, $G'=g$ and $\alpha,\beta$ are constants.\\
+Substitution & $\displaystyle\int f(g(x))g'(x)\dd x=F(g(x))+C$, where $F'=f$.\\
+Logarithmic derivative & $\displaystyle\int\frac{g'(x)}{g(x)}\dd x=\ln|g(x)|+C$ on intervals with $g\ne0$.\\
+Integration by parts & $\displaystyle\int u v'\dd x=uv-\int u'v\dd x$ (up to a constant).\\
+Affine substitution & If $F'=f$, $\displaystyle\int f(ax+b)\dd x=\frac1aF(ax+b)+C$ for $a\ne0$.\\
+\end{reftable}
+\note{For the rules above, take functions continuously differentiable as needed on the interval. An indefinite integral denotes a family of antiderivatives, not a single chosen function.}
+\newpage
+\reftitle{Table of Integrals}{2. Trigonometric and hyperbolic functions}
+\band{IV. Basic trigonometric functions}
+\note{Throughout this section $a\ne0$, $u=ax+b$. Exclude zeros of any denominator: $\cos u\ne0$ for $\tan,\sec$; $\sin u\ne0$ for $\cot,\csc$.}
+\begin{reftable}
+\Int{\sin u}{-\frac{\cos u}{a}+C}
+\Int{\cos u}{\frac{\sin u}{a}+C}
+\Int{\sec^2 u}{\frac{\tan u}{a}+C}
+\Int{\csc^2 u}{-\frac{\cot u}{a}+C}
+\Int{\sec u\tan u}{\frac{\sec u}{a}+C}
+\Int{\csc u\cot u}{-\frac{\csc u}{a}+C}
+\Int{\tan u}{-\frac1a\ln|\cos u|+C}
+\Int{\cot u}{\frac1a\ln|\sin u|+C}
+\Int{\sec u}{\frac1a\ln|\sec u+\tan u|+C}
+\Int{\csc u}{\frac1a\ln|\csc u-\cot u|+C}
+\end{reftable}
+\band[blue]{V. Squares and useful products}
+\begin{reftable}
+\Int{\sin^2(ax)}{\frac x2-\frac{\sin(2ax)}{4a}+C\qquad(a\ne0)}
+\Int{\cos^2(ax)}{\frac x2+\frac{\sin(2ax)}{4a}+C\qquad(a\ne0)}
+\Int{\sin(ax)\cos(ax)}{\frac{\sin^2(ax)}{2a}+C\qquad(a\ne0)}
+\Int{\tan^2(ax)}{\frac{\tan(ax)}a-x+C\qquad(a\ne0)}
+\Int{\cot^2(ax)}{-\frac{\cot(ax)}a-x+C\qquad(a\ne0)}
+\end{reftable}
+\band[teal]{VI. Hyperbolic functions}
+\note{Here $a\ne0$, $u=ax+b$, $\operatorname{sech}u=1/\cosh u$, $\operatorname{csch}u=1/\sinh u$. Require $u\ne0$ for $\coth$ and $\operatorname{csch}$.}
+\begin{reftable}
+\Int{\sinh u}{\frac{\cosh u}{a}+C}
+\Int{\cosh u}{\frac{\sinh u}{a}+C}
+\Int{\tanh u}{\frac1a\ln(\cosh u)+C}
+\Int{\coth u}{\frac1a\ln|\sinh u|+C}
+\Int{\operatorname{sech}^2 u}{\frac{\tanh u}{a}+C}
+\Int{\operatorname{csch}^2 u}{-\frac{\coth u}{a}+C}
+\end{reftable}
+\newpage
+\reftitle{Table of Integrals}{3. Rational expressions, radicals, and inverse functions}
+\note{Throughout this page $a>0$. Square roots are the nonnegative real roots. Restrictions listed beside each formula are essential; logarithmic absolute values allow both domain components where appropriate.}
+\band{VII. Quadratic denominators}
+\begin{reftable}
+\Int{\frac1{a^2+x^2}}{\frac1a\arctan\frac xa+C}
+\Int{\frac1{a^2-x^2}}{\frac1{2a}\ln\left|\frac{a+x}{a-x}\right|+C\qquad(x\ne\pm a)}
+\Int{\frac1{x^2-a^2}}{\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C\qquad(x\ne\pm a)}
+\Int{\frac{x}{x^2+a^2}}{\frac12\ln(x^2+a^2)+C}
+\Int{\frac{x}{x^2-a^2}}{\frac12\ln|x^2-a^2|+C\qquad(x\ne\pm a)}
+\Int{\frac1{(x^2+a^2)^2}}{\frac{x}{2a^2(x^2+a^2)}+\frac1{2a^3}\arctan\frac xa+C}
+\end{reftable}
+\band[blue]{VIII. Reciprocal radicals}
+\begin{reftable}
+\Int{\frac1{\sqrt{a^2-x^2}}}{\arcsin\frac xa+C\qquad(|x|<a)}
+\Int{\frac1{\sqrt{x^2+a^2}}}{\ln\left(x+\sqrt{x^2+a^2}\right)+C}
+\Int{\frac1{\sqrt{x^2-a^2}}}{\ln\left|x+\sqrt{x^2-a^2}\right|+C\qquad(|x|>a)}
+\Int{\frac{x}{\sqrt{a^2-x^2}}}{-\sqrt{a^2-x^2}+C\qquad(|x|<a)}
+\Int{\frac{x}{\sqrt{x^2+a^2}}}{\sqrt{x^2+a^2}+C}
+\Int{\frac{x}{\sqrt{x^2-a^2}}}{\sqrt{x^2-a^2}+C\qquad(|x|>a)}
+\Int{\frac1{x\sqrt{x^2-a^2}}}{\frac1a\arccos\frac a{|x|}+C\qquad(|x|>a)}
+\end{reftable}
+\band[teal]{IX. Radicals and inverse trigonometric functions}
+\begin{reftable}
+\Int{\sqrt{a^2-x^2}}{\frac x2\sqrt{a^2-x^2}+\frac{a^2}2\arcsin\frac xa+C\quad(|x|<a)}
+\Int{\sqrt{x^2+a^2}}{\frac x2\sqrt{x^2+a^2}+\frac{a^2}2\ln\left(x+\sqrt{x^2+a^2}\right)+C}
+\Int{\sqrt{x^2-a^2}}{\frac x2\sqrt{x^2-a^2}-\frac{a^2}2\ln\left|x+\sqrt{x^2-a^2}\right|+C\quad(|x|>a)}
+\Int{\arcsin(x/a)}{x\arcsin(x/a)+\sqrt{a^2-x^2}+C\qquad(|x|<a)}
+\Int{\arccos(x/a)}{x\arccos(x/a)-\sqrt{a^2-x^2}+C\qquad(|x|<a)}
+\Int{\arctan(x/a)}{x\arctan(x/a)-\frac a2\ln(x^2+a^2)+C}
+\end{reftable}
+\note{Inverse functions use their principal real branches: $\arcsin\in[-\pi/2,\pi/2]$, $\arccos\in[0,\pi]$, $\arctan\in(-\pi/2,\pi/2)$. The absolute value in $\arccos(a/|x|)$ handles both $x>a$ and $x<-a$.}
+\newpage
+\reftitle{Table of Integrals}{4. Products, reductions, substitutions, and definite integrals}
+\band{X. Exponential products}
+\begin{reftable}
+\Int{x e^{ax}}{\frac{e^{ax}(ax-1)}{a^2}+C\qquad(a\ne0)}
+\Int{e^{ax}\sin(bx)}{\frac{e^{ax}\bigl(a\sin(bx)-b\cos(bx)\bigr)}{a^2+b^2}+C\qquad(a^2+b^2>0)}
+\Int{e^{ax}\cos(bx)}{\frac{e^{ax}\bigl(a\cos(bx)+b\sin(bx)\bigr)}{a^2+b^2}+C\qquad(a^2+b^2>0)}
+\end{reftable}
+\band[blue]{XI. Reduction formulas (equalities up to an additive constant)}
+\note{For integers $n\ge2$, set $S_n=\int\sin^n x\dd x$, $T_n=\int\cos^n x\dd x$, $E_n=\int\sec^n x\dd x$. Use each recurrence on a common interval of definition.}
+\begin{reftable}
+Sine powers & $\displaystyle S_n=-\frac{\sin^{n-1}x\cos x}{n}+\frac{n-1}{n}S_{n-2}$.\\
+Cosine powers & $\displaystyle T_n=\frac{\cos^{n-1}x\sin x}{n}+\frac{n-1}{n}T_{n-2}$.\\
+Secant powers & $\displaystyle E_n=\frac{\sec^{n-2}x\tan x}{n-1}+\frac{n-2}{n-1}E_{n-2}$.\\
+Initial cases & $S_0=T_0=E_0=x$; $S_1=-\cos x$; $T_1=\sin x$;\newline $E_1=\ln|\sec x+\tan x|$. Constants are understood.\\
+Polynomial times exp. & $\displaystyle\int x^ne^{ax}\dd x=\frac{x^ne^{ax}}a-\frac na\int x^{n-1}e^{ax}\dd x$\newline for integers $n\ge1$, $a\ne0$.\\
+\end{reftable}
+\band[teal]{XII. Substitution guide and algebraic preparation}
+\begin{reftable}
+$\sqrt{a^2-x^2}$ & $x=a\sin\theta$, $-\pi/2<\theta<\pi/2$, $a>0$.\\
+$\sqrt{x^2+a^2}$ & $x=a\tan\theta$, $-\pi/2<\theta<\pi/2$, $a>0$; alternatively $x=a\sinh t$.\\
+$\sqrt{x^2-a^2}$ & $x=a\sec\theta$ for $x>a$, $0<\theta<\pi/2$, $a>0$. For $x<-a$ use $x=-a\sec\theta$ and track the sign of $\dd x$.\\
+Rational expressions & Divide polynomials first if needed, then use partial fractions. For an irreducible quadratic, complete the square and separate a multiple of its derivative.\\
+Trigonometric powers & $\sin^2x=(1-\cos2x)/2$; $\cos^2x=(1+\cos2x)/2$;\newline $\tan^2x=\sec^2x-1$; $\cot^2x=\csc^2x-1$.\\
+\end{reftable}
+\band[amber]{XIII. Definite integrals and convergence}
+\begin{reftable}
+Fundamental theorem & If $f$ is continuous on $[a,b]$ and $F'=f$, then $\displaystyle\int_a^b f(x)\dd x=F(b)-F(a)$.\\
+Substitution / symmetry & $\displaystyle\int_a^b f(g(x))g'(x)\dd x=\int_{g(a)}^{g(b)}f(u)\dd u$ for continuous $f$, $C^1$ $g$. On $[-a,a]$, an integrable odd function integrates to $0$; an even one to $2\int_0^a f$.\\
+Power convergence & $\displaystyle\int_1^\infty x^{-p}\dd x=\frac1{p-1}$ for $p>1$; diverges for $p\le1$.\newline $\displaystyle\int_0^1 x^{-p}\dd x=\frac1{1-p}$ for $p<1$; diverges for $p\ge1$.\\
+Exponential decay & $\displaystyle\int_0^\infty e^{-ax}\dd x=\frac1a$ for $a>0$.\\
+\end{reftable}
+\note{Improper integrals are limits; split at every interior singularity and require each part to converge. This is a classical calculus reference, not a Lean formalization or a claim that these functions and integration theorems have been implemented in Aim.}
+\end{document}
