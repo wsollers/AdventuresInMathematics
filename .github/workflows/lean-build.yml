@@ -8,6 +8,7 @@ on:
       - "Aim.lean"
       - "AdventuresInMathematics.lean"
       - "tests/**"
+      - "validation/**"
       - "lakefile.lean"
       - "lake-manifest.json"
       - "lean-toolchain"
@@ -20,6 +21,7 @@ on:
       - "Aim.lean"
       - "AdventuresInMathematics.lean"
       - "tests/**"
+      - "validation/**"
       - "lakefile.lean"
       - "lake-manifest.json"
       - "lean-toolchain"
@@ -51,5 +53,21 @@ jobs:
       - uses: actions/checkout@v4
       # Installs the toolchain named in lean-toolchain and runs `lake build`.
       # The Mathlib validation package under validation/mathlib is a separate
-      # Lake package and is not built here.
+      # Lake package; the job below builds it.
       - uses: leanprover/lean-action@v1
+
+  validation:
+    name: lake build (validation against Mathlib)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Builds the separate Lake package under validation/mathlib, the one
+      # place where Mathlib is imported. That package requires the root
+      # package, so this job also fails when a name in Aim/ clashes with a
+      # name in Mathlib. Mathlib itself is not compiled here: its prebuilt
+      # files are downloaded with `lake exe cache get`.
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: validation/mathlib
+          use-mathlib-cache: "true"
+          build: "true"

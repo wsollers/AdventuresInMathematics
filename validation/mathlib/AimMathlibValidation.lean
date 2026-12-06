@@ -1,5 +1,6 @@
 import AimMathlibValidation.Set
 import AimMathlibValidation.NaturalNumbers
+import AimMathlibValidation.NaturalNumbersIsomorphism
 
 /-!
 # Aim–Mathlib Validation

@@ -37,7 +37,7 @@ Mathlib, does not provide it. -/
 syntax (name := lemmaCommand) declModifiers
   group("lemma " declId ppIndent(declSig) declVal) : command
 
-@[macro lemmaCommand] def expandLemma : Macro := fun stx =>
+@[macro lemmaCommand] def Aim.Common.expandLemma : Macro := fun stx =>
   let stx := stx.modifyArg 1 fun stx =>
     let stx := stx.modifyArg 0 (mkAtomFrom · "theorem" (canonical := true))
     stx.setKind ``Parser.Command.theorem
@@ -47,7 +47,7 @@ syntax (name := lemmaCommand) declModifiers
 syntax (name := propositionCommand) declModifiers
   group("proposition " declId ppIndent(declSig) declVal) : command
 
-@[macro propositionCommand] def expandProposition : Macro := fun stx =>
+@[macro propositionCommand] def Aim.Common.expandProposition : Macro := fun stx =>
   let stx := stx.modifyArg 1 fun stx =>
     let stx := stx.modifyArg 0 (mkAtomFrom · "theorem" (canonical := true))
     stx.setKind ``Parser.Command.theorem
@@ -57,7 +57,7 @@ syntax (name := propositionCommand) declModifiers
 syntax (name := corollaryCommand) declModifiers
   group("corollary " declId ppIndent(declSig) declVal) : command
 
-@[macro corollaryCommand] def expandCorollary : Macro := fun stx =>
+@[macro corollaryCommand] def Aim.Common.expandCorollary : Macro := fun stx =>
   let stx := stx.modifyArg 1 fun stx =>
     let stx := stx.modifyArg 0 (mkAtomFrom · "theorem" (canonical := true))
     stx.setKind ``Parser.Command.theorem
@@ -68,7 +68,7 @@ exercise whose result later declarations cite. -/
 syntax (name := namedExerciseCommand) declModifiers
   group("named_exercise " declId ppIndent(declSig) declVal) : command
 
-@[macro namedExerciseCommand] def expandNamedExercise : Macro := fun stx =>
+@[macro namedExerciseCommand] def Aim.Common.expandNamedExercise : Macro := fun stx =>
   let stx := stx.modifyArg 1 fun stx =>
     let stx := stx.modifyArg 0 (mkAtomFrom · "theorem" (canonical := true))
     stx.setKind ``Parser.Command.theorem
@@ -79,7 +79,7 @@ exercise checked once and never cited. Use `named_exercise` for one that is. -/
 syntax (name := exerciseCommand) declModifiers
   group("exercise " ppIndent(optDeclSig) declVal) : command
 
-@[macro exerciseCommand] def expandExercise : Macro := fun stx =>
+@[macro exerciseCommand] def Aim.Common.expandExercise : Macro := fun stx =>
   let stx := stx.modifyArg 1 fun stx =>
     let stx := stx.modifyArg 0 (mkAtomFrom · "example" (canonical := true))
     stx.setKind ``Parser.Command.example

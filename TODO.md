@@ -550,10 +550,16 @@ Listing an item does not authorize work on it in an unrelated task.
      5 December 2026:** all five; the file has no `sorry`. Evidence:
      `lake build`, every file under `tests/` and
      `python scripts/check_conventions.py` pass, and `#print axioms`
-     reports only `propext` for each of the five. Still open in this
-     step: the two order fields of the `LeanNat` certificate,
-     `le_iff_exists_add` and `lt_iff_le_not_le`, the only proof holes
-     left in `Aim/NumberSystems`.
+     reports only `propext` for each of the five. **Certificate closed
+     by the user (verified 6 December 2026):** the two order fields of
+     the `LeanNat` certificate, `le_iff_exists_add` and
+     `lt_iff_le_not_le`, are proved from Lean's core lemmas about `Nat`,
+     so
+     [Satisfies/NaturalNumbers.lean](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/Satisfies/NaturalNumbers.lean)
+     has no `sorry` and `Aim/NumberSystems` has no proof hole. Evidence:
+     `lake build`, every file under `tests/` and
+     `python scripts/check_conventions.py` pass, and `#print axioms` on
+     the instance reports only `propext`.
   4. After addition, light metric topology, then analysis, concrete
      linear algebra over `R^n`, and ODE together (ANA-001; revised by the
      user on 5 December 2026). Bring in the natural-number order facts
@@ -578,7 +584,10 @@ Listing an item does not authorize work on it in an unrelated task.
   else. After them the count is 278 of 561, with 12 of the 34 in
   `Aim/NumberSystems` open: six for addition, five for the order, and the
   `LeanNat` certificate. On 5 December 2026, with `zero_add` proved, it
-  is 277 of 561, with 11 of the 34 open.
+  is 277 of 561, with 11 of the 34 open. On 6 December 2026, with
+  addition, the order and the certificate proved, it is 266 of 561, with
+  none of the 34 open; 75 remain in `Aim/Algebra` and 90 in
+  `Aim/OrderTheory`.
 - **Checked (4 December 2026): Lean's notation on the natural numbers.**
   Asked by the user before addition is built. As the repository stands,
   `m + 4 = n` does not elaborate, on any system or on `LeanNat`: there are
@@ -606,6 +615,50 @@ Listing an item does not authorize work on it in an unrelated task.
   user's wish to build the number systems through model theory later, with
   a language of `+`, `·`, `0` and `1`, is recorded as context in the
   design; it belongs to LOGIC-001 and is not planned here.
+- **Progress (6 December 2026): the natural numbers checked against
+  Mathlib's `ℕ`.** Asked for by the user, who wants each number system to
+  be testable against Mathlib's, and who said the proofs in the validation
+  package are Claude's to write, not exercises.
+  [validation/mathlib/AimMathlibValidation/NaturalNumbers.lean](validation/mathlib/AimMathlibValidation/NaturalNumbers.lean)
+  now shows that the conversion between `Aim.LeanNat` and `ℕ` respects
+  `0`, `1`, the successor, `+`, `*`, `≤` and `<`; states the eleven
+  theorems of `Theorems/Addition.lean` and `Theorems/Ordering.lean` and
+  the four defining equations of the contract again on `ℕ` (namespace
+  `FromContract`), each proved from the project's theorem and the
+  conversion lemmas only; and compares each with Lean's core theorem and
+  with Mathlib's general theorem by an equation of proofs, which Lean
+  accepts only when the statements are the same. Found: the project's
+  `add_le_add_right` has the statement of Lean core's
+  `Nat.add_le_add_right` and of Mathlib's `add_le_add_left`; Mathlib's
+  `add_le_add_right` at this version adds on the left. Not changed.
+  Also found: the validation package did not build, because
+  [Aim/Common/Common.lean](Aim/Common/Common.lean) declared `expandLemma`
+  at the root, the name Mathlib uses. The five macro functions are now
+  `Aim.Common.expandLemma` and so on; the keywords and their syntax names
+  are unchanged. Evidence: `lake build` in `validation/mathlib` and at the
+  root, every file under `tests/` and
+  `python scripts/check_conventions.py` pass. Not done: anything for the
+  reals.
+- **Progress (6 December 2026, later): `ℕ` and any system.** On the
+  user's instruction ("get that last theorem in place for full
+  interoperability"), written and proved by Claude in the validation
+  package.
+  [validation/mathlib/AimMathlibValidation/NaturalNumbersIsomorphism.lean](validation/mathlib/AimMathlibValidation/NaturalNumbersIsomorphism.lean)
+  defines `fromNat N : ℕ → N` for any `[Aim.NaturalNumbers N]` by Lean's
+  recursion on `ℕ`, and proves that it respects `0`, `1`, the successor,
+  `+`, `*`, `≤` and `<`, that it is one-to-one and onto, and that it is
+  the only map respecting `0` and the successor. `toNat N` is its inverse
+  (chosen, so it does not compute) with the same lemmas, and
+  `exists_isomorphism` collects them. The namespace `FromMathlib` carries
+  five theorems of `ℕ` to any system: `add_comm`, which is compared with
+  the project's own, and `mul_comm`, `mul_assoc`, `left_distrib` and
+  `lt_succ_self`, which are not yet proved from the contract. Evidence:
+  `lake build` in `validation/mathlib` and at the root, every file under
+  `tests/` and `python scripts/check_conventions.py` pass; `#print axioms`
+  shows no `sorryAx` (only `propext` and `Classical.choice`). This is not
+  stage 3: the isomorphism of two arbitrary Peano systems, from the
+  project's own `recursion`, is still unwritten in `Aim/`, and nothing in
+  `Aim/` may cite the validation package.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.
@@ -888,6 +941,45 @@ Listing an item does not authorize work on it in an unrelated task.
   Temporary Mathlib worked examples were discussed, but are not authorized
   by this roadmap update. No Lean declarations or LaTeX examples are added
   by this planning task.
+
+## VAL-001 — Keep the validation package on a current Mathlib
+
+- **Status:** planned (raised by the user on 6 December 2026: "we should
+  track Mathlib and keep the version up to date. But it will drive some
+  rework"). Nothing is changed yet.
+- **State on 6 December 2026:** [lean-toolchain](lean-toolchain) and
+  [validation/mathlib/lean-toolchain](validation/mathlib/lean-toolchain)
+  are both `v4.32.1`, and
+  [validation/mathlib/lakefile.lean](validation/mathlib/lakefile.lean)
+  pins Mathlib at the tag `v4.32.1` (commit of 23 July 2026). The newest
+  stable Mathlib tag is `v4.36.0`. The validation package requires the
+  root package, so the two share one Lean version: moving Mathlib moves
+  the Lean toolchain of the whole project.
+  [lean-build.yml](.github/workflows/lean-build.yml) did not build the
+  validation package, which is how the `expandLemma` clash (NAT-001,
+  progress of 6 December) went unseen. **Added the same day, on the
+  user's instruction:** a job `validation` in that workflow, which builds
+  `validation/mathlib` with `leanprover/lean-action` and Mathlib's
+  prebuilt files, and `validation/**` in the workflow's paths. The file
+  parses; the job has not run on GitHub yet.
+- **Where rework comes from:** a new Lean version can change the core
+  lemmas the certificates cite and the Lean internals used in
+  [Tactics.lean](Aim/Common/Tactics.lean); a Mathlib rename breaks only a
+  comparison in the validation package; a rename in `Aim/` to follow
+  Mathlib is a choice.
+- **Open decisions (the user's):** how often to update; whether a name in
+  `Aim/` follows Mathlib when the two differ. (Whether CI builds the
+  validation package was decided on 6 December 2026: it does.) First case: `add_le_add_right` and `IsAddLEAddRight`
+  (15 occurrences in four files under `Aim/`) have the statement Mathlib
+  now calls `add_le_add_left`. In
+  [conventions.json](Aim/Common/conventions.json) the rule for
+  `_left, _right` ("the side that varies") gives Mathlib's name, and the
+  example `le_of_add_le_add_right` in the same file gives the present one.
+- **Completion condition:** the open decisions are recorded; the
+  toolchain and Mathlib are at the agreed version; `lake build` passes at
+  the root and in `validation/mathlib`, with every file under `tests/`
+  and `python scripts/check_conventions.py`; and each name that differs
+  from Mathlib's is either changed or listed in the validation file.
 
 ## Existing subject plans
 
