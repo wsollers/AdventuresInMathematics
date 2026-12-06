@@ -68,6 +68,25 @@ Listing an item does not authorize work on it in an unrelated task.
   `abbrev`. It reverses "There is no `MetaNat`" in the metalanguage
   aggregator. Not written; see
   [the metalanguage note](architecture/natural-numbers.md#contract-default-model-and-certificates).
+  **Superseded on 6 December 2026:** the user asked instead for `MetaNat`
+  as a natural number written as text ("the Quine text version"), with the
+  algorithms for cutting and replacing text under `Algorithms`. Written
+  that day: `MetaNat` is an `abbrev` for `MetaList Stroke` in
+  [MetaLanguage/Nat.lean](Aim/MetaLanguage/Nat.lean), with `succ`, `+`,
+  `*`, `sub?`, `≤`, literals, and `toNat` and `ofNat` to and from Lean's
+  `Nat`; `MetaList.cutPrefix?` and `MetaList.substitute` are in
+  [Algorithms/Text.lean](Aim/MetaLanguage/Algorithms/Text.lean). No new
+  collection was needed. The definitions are written; all 24 theorems (17
+  and 7) are learner stubs, each proved in a scratch file. Evidence:
+  `lake build`, every file under `tests/` (new:
+  [tests/MetaLanguage.lean](tests/MetaLanguage.lean)) and
+  `python scripts/check_conventions.py` pass;
+  `python scripts/proof_status.py` counts 290 of 615 with a hole, the 266
+  of before and these 24. Not done: replacing one text by another; `<`;
+  any use of `MetaNat` in place of `Nat` (`MetaTuple X k` still takes
+  `k : Nat`), which is not decided. The reading of "Quine" as his 1946
+  paper on concatenation is Claude's; the paper is not in the library and
+  was not read.
 - **Context:** [metalanguage boundary](Aim/MetaLanguage/MetaLanguageAggregator.lean),
   [logic checklist](Aim/Logic/logic-todo.md), [logic readings](Aim/Logic/READINGS.MD),
   [identity/equality architecture](architecture/identity-and-equality.md).

@@ -1153,6 +1153,15 @@ metalanguage's counting, the other is the mathematical object. The bridge
 between them that LOGIC-001 expects is then the identity. Not written; it
 belongs to LOGIC-001.
 
+Superseded on 6 December 2026. The user asked for `MetaNat` as a number
+written as text. It is an `abbrev` for `MetaList Stroke`, a text of
+strokes, in `Aim/MetaLanguage/Nat.lean`: `+` joins two texts, `*` puts a
+text in place of each stroke, `sub?` cuts a text off the front, and `≤` is
+"begins". `toNat` and `ofNat` go to and from Lean's `Nat`, so the bridge is
+no longer the identity; the statements that it respects the successor,
+`+`, `*` and `≤` are learner stubs in that file. Logic's bookkeeping still
+uses Lean's `Nat`, and whether it moves to `MetaNat` is not decided.
+
 ### Order before addition
 
 **Not the route taken.** Later on 3 December 2026 the user chose to follow

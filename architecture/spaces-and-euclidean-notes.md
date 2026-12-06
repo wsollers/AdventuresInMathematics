@@ -2,9 +2,10 @@
 
 Discussion snapshot: 6 December 2026. Revised later the same day: the
 section "Repository organization" was rewritten, "Decisions of
-6 December 2026" lists what was settled and what is still open, and "Layout
-prepared for the implementation discussion" at the end records the folders
-put in place and the questions that discussion has to settle.
+6 December 2026" lists what was settled and what is still open, "Layout
+prepared for the implementation discussion" records the folders put in place
+and the questions that discussion has to settle, and "Implementation
+discussion: decided so far" at the end records the answers reached.
 
 ## What I hope to accomplish
 
@@ -207,6 +208,12 @@ bare set, `[CompleteOrderedField F]` is the field, and a metric structure on
 same tuples, needs separate types: Euclidean space is a type wrapped around
 `Rn`. Mathlib does the same (`n → ℝ` carries the max distance and
 `EuclideanSpace` is a wrapper).
+
+That paragraph describes structures as classes on a type. The user later
+chose the pair form, in which a metric space is a structure with its carrier
+as the first component; see "Implementation discussion: decided so far".
+Several distances on the same tuples are then several pairs, and no wrapper
+type is needed.
 
 ### What belongs to the metric folder
 
@@ -419,3 +426,102 @@ Questions for the implementation discussion:
    operations and `Aim` for everything else.
 9. Scope of the first sitting. Johnston 1.1 and the opening of Sutherland
    chapter 5, definitions and named theorems only.
+
+## Implementation discussion: decided so far
+
+Decided by the user on 6 December 2026, after the layout was in place. The
+Lean below is a sketch that was compiled against the project in a scratch
+file. None of it is in `Aim/` yet, and the exact fields are not fixed.
+
+### A metric space is the pair `(X, d)`
+
+This answers question 1, and question 4 falls away.
+
+```lean
+/-- `d` is a metric on `X`. -/
+structure IsMetric {R : Type v} [OrderedField R] (X : Type u) (d : X → X → R) : Prop where
+  nonneg : ∀ x y : X, 0 ≤ d x y
+  eq_zero_iff : ∀ x y : X, d x y = 0 ↔ x = y
+  symm : ∀ x y : X, d x y = d y x
+  triangle : ∀ x y z : X, d x z ≤ d x y + d y z
+
+/-- A metric space is a pair `(X, d)` in which `d` is a metric on `X`. -/
+structure MetricSpace (R : Type v) [OrderedField R] where
+  carrier : Type u
+  dist : carrier → carrier → R
+  isMetric : IsMetric carrier dist
+```
+
+- The carrier is the first component of a structure, not a parameter of a
+  class. A particular space is the tuple `⟨X, d, h⟩`. The existing
+  `Distance X R` has the carrier as a parameter and is the halfway form.
+- This is the books' definition: Ó Searcóid's Definition 1.1.1 first says
+  when `d` is a metric on `X` and then calls `(X, d)` a metric space.
+- Several distances on one set are several pairs with the same carrier, so
+  Euclidean space needs no type of its own.
+- "A space is a set with additional structure" is a convention for every
+  kind of space: a structure whose first field is `carrier`. No general
+  `Space` class is written, because it would have no fields and no theorems.
+  (The last sentence is the recommendation of the discussion; the user asked
+  for the pair form and did not ask for a base class.)
+- Costs accepted: nothing is found by instance search, so a distance is
+  written `M.dist x y` for a named space `M`; a structure that is also a
+  metric space (a normed space) needs an explicit map to `MetricSpace`; and a
+  space with points in `Type u` lives in `Type (u + 1)`.
+
+### Named spaces
+
+A named space is a definition of type `MetricSpace R`, placed in the
+`MetricSpace` namespace, which is the register: `MetricSpace.discrete`,
+`MetricSpace.subspace`, and so on. A general theorem is applied to one by
+name, as in `dist_self (line F) x`.
+
+- `MetricSpace.line F`, for `[OrderedField F]`: the field with the distance
+  `|x - y|`. It needs no completeness. Over the rational numbers it is the
+  line with gaps, and `line ℚ` needs no definition of its own.
+- `MetricSpace.realLine F`, for `[CompleteOrderedField F]`: an abbreviation
+  for `line F`.
+- The names are lowercase because each is a value and not a type.
+- Found while compiling: a named space has to be an `abbrev`, not a `def`.
+  With `def`, Lean does not see that a point of `line F` is an element of
+  `F`, and `Set.Icc 0 1` fails for lack of `0`, `1` and `≤`. And where a
+  statement mentions a space without fixing its carrier, the universe levels
+  have to be written out, as in `MetricSpace.{u, v} R`.
+- `C[0, 1]`: the carrier can be written from `subspace`, `line` and
+  continuity between two spaces. Its distance is a supremum, which needs a
+  supremum operation and the theorem that a continuous function on `[0, 1]`
+  is bounded. Neither exists yet.
+
+### "Complete" has two meanings and two names
+
+| Meaning | Name | State |
+| --- | --- | --- |
+| every nonempty set bounded above has a least upper bound | `IsOrderComplete` | exists, in [Completeness.lean](../Aim/OrderTheory/Completeness.lean) |
+| every Cauchy sequence converges | `MetricSpace.IsComplete` | to be defined |
+
+In the metric folder "complete" means the second. For the field, the notes
+say "order complete"; the class name `CompleteOrderedField` uses the word in
+the order sense.
+
+One theorem joins them: an ordered field is order complete exactly when it
+is Archimedean and its line is a complete metric space. Both conditions on
+the right are needed.
+
+### The hypothesis for theorems about the real numbers
+
+A definition or theorem that needs the real numbers takes the one hypothesis
+`[CompleteOrderedField F]`. The Archimedean property is then available by
+`archimedean_of_complete` in [Archimedean.lean](../Aim/Algebra/Archimedean.lean)
+and is not assumed separately. The longer form (an ordered field that is
+Archimedean and whose line is a complete metric space) is stated once, in
+the joining theorem above.
+
+The general theory of a metric space (open sets, closure, convergence)
+assumes only `[OrderedField R]` for the values of the distance. The
+statements that need the stronger hypothesis are those about the real line
+and `Rn`: the real line is complete, a closed bounded interval is compact,
+an interval is connected, and a bounded set has a diameter.
+
+### Questions still to settle
+
+Questions 2 (the exact fields), 3, 5, 6, 7, 8 and 9 above.

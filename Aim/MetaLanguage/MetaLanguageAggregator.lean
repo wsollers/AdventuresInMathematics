@@ -4,6 +4,7 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 import Aim.MetaLanguage.Set
 import Aim.MetaLanguage.Collections.CollectionsAggregator
 import Aim.MetaLanguage.Algorithms.AlgorithmsAggregator
+import Aim.MetaLanguage.Nat
 
 /-!
 # The metalanguage
@@ -28,13 +29,18 @@ everything here is assumed machinery, not a construction under study.
 | List | `MetaList X` | `Collections/List.lean` | Lean's `List X` |
 | Multiset | `MetaMultiset X` | `Collections/Multiset.lean` | lists up to permutation |
 | Tree | `MetaTree X` | `Collections/Tree.lean` | a host inductive type |
-| Text algorithms | | `Algorithms/Text.lean` | append, cut, replace and substitute on strings of symbols; no declarations yet |
+| Text algorithms | `MetaList.cutPrefix?`, `MetaList.substitute` | `Algorithms/Text.lean` | cut a text off the front of another; put a text in place of each occurrence of a symbol |
+| Natural number | `MetaNat` | `Nat.lean` | a text of strokes, `MetaList Stroke`; arithmetic by the text algorithms |
 
-Every type here carries the prefix `Meta`. A logic file that needs a set, a
-tuple, a list, a multiset or a tree uses the `Meta` name.
+Every type here carries the prefix `Meta`, except `Stroke`, the one symbol a
+`MetaNat` is written with. A logic file that needs a set, a tuple, a list, a
+multiset or a tree uses the `Meta` name.
 
-Natural numbers are Lean's `Nat`, used directly for arities, variable indices
-and lengths. There is no `MetaNat`.
+Arities, variable indices and lengths are Lean's `Nat`, used directly:
+`MetaTuple X k` takes `k : Nat`. `MetaNat` (added 6 December 2026) is a
+natural number written as text, with `toNat` and `ofNat` to and from
+Lean's `Nat`. Nothing uses it in place of `Nat` yet; whether logic's
+bookkeeping moves to it is not decided.
 
 Identity is Lean's `=`, used directly. On a type of formulas it is syntactic
 identity: two formulas are equal exactly when they are the same formula.
@@ -50,7 +56,7 @@ An item is added when a proof first needs it.
 | | Metalanguage (this module) | Object-level build-out |
 |---|---|---|
 | Where | `Logic`, `ProofTheory`, `ModelTheory` only | `Set`, `Number`, `Algebra`, `Topology`, `Analysis` |
-| ℕ | Lean's `Nat` | Peano axioms + one construction, nothing skipped |
+| ℕ | Lean's `Nat`; `MetaNat` as text | Peano axioms + one construction, nothing skipped |
 | Sequences | Lean's `List` | whatever the object theory builds |
 | Sets | `MetaSet`, borrowed from the typed set | set theory: axioms + one development |
 | `=` | Lean's `Eq` | the `=` symbol of first-order logic, with its axioms |
