@@ -161,6 +161,12 @@
       "source": "Aim/Algebra/Archimedean.lean"
     },
     {
+      "standard": "i \\cdot a,\\ a \\le n \\text{ for an index } i \\text{ or a dimension } n",
+      "lean": "↑i * a, a ≤ ↑n",
+      "why": "an index or a dimension is an element of Lean's own Nat, not of the project's natural numbers; Lean reads it in another type by itself, as 0 with 1 added that many times, and shows the map as ↑",
+      "source": "Aim/Algebra/Numerals.lean"
+    },
+    {
       "standard": "n + 1",
       "lean": "succ n",
       "why": "successor is primitive; addition is defined from it",

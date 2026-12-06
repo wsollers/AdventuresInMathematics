@@ -15,11 +15,15 @@ What is checked now:
   and compares it with the theorem of the same content in Lean's core
   library and in Mathlib.
 - **Any system of natural numbers.**
-  `AimMathlibValidation/NaturalNumbersIsomorphism.lean` shows that every
-  type satisfying the project's contract is `ℕ` relabelled: `fromNat N` and
-  `toNat N` go between `ℕ` and `N`, each undoes the other, and they respect
-  `0`, `1`, the successor, `+`, `*`, `≤` and `<`. It then carries theorems
-  of `ℕ` to an arbitrary `N`.
+  `AimMathlibValidation/NaturalNumbersIsomorphism.lean` states that every
+  type satisfying the project's contract is `ℕ` relabelled, and carries
+  theorems of `ℕ` to an arbitrary `N`. The maps between `ℕ` and `N` and the
+  theorems that they respect `0`, `1`, the successor, `+`, `*`, `≤` and `<`
+  are in the project itself
+  (`Aim/NumberSystems/NaturalNumbers/Theorems/LeanNatCast.lean`); this file
+  uses them. It also records that a literal from `2` upward in a project
+  type is read Mathlib's way in this package, and proves that the two
+  readings are equal.
 
 Together the last two give both directions: a theorem proved from the
 contract holds on Mathlib's `ℕ`, and a theorem about `ℕ` holds on every

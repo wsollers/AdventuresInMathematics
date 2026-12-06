@@ -644,7 +644,9 @@ Listing an item does not authorize work on it in an unrelated task.
   interoperability"), written and proved by Claude in the validation
   package.
   [validation/mathlib/AimMathlibValidation/NaturalNumbersIsomorphism.lean](validation/mathlib/AimMathlibValidation/NaturalNumbersIsomorphism.lean)
-  defines `fromNat N : ℕ → N` for any `[Aim.NaturalNumbers N]` by Lean's
+  (superseded later the same day: the maps and their lemmas moved into
+  `Aim/`, see the next entry) defined `fromNat N : ℕ → N` for any
+  `[Aim.NaturalNumbers N]` by Lean's
   recursion on `ℕ`, and proves that it respects `0`, `1`, the successor,
   `+`, `*`, `≤` and `<`, that it is one-to-one and onto, and that it is
   the only map respecting `0` and the successor. `toNat N` is its inverse
@@ -659,6 +661,41 @@ Listing an item does not authorize work on it in an unrelated task.
   stage 3: the isomorphism of two arbitrary Peano systems, from the
   project's own `recursion`, is still unwritten in `Aim/`, and nothing in
   `Aim/` may cite the validation package.
+- **Progress (6 December 2026, last): Lean's `Nat` used with a system of
+  natural numbers, in `Aim/`.** Decided by the user: indices and
+  dimensions (`Fin n`) are Lean's own `Nat`, and a Lean `Nat` must be
+  usable in a computation with the project's numbers ("Do it, proved": the
+  proofs are Claude's, moved from the validation package and restated).
+  [Aim/Algebra/Numerals.lean](Aim/Algebra/Numerals.lean) has
+  `leanNatCast`, which reads `n : Nat` in any type with `0`, `1` and `+`
+  as `0` with `1` added `n` times, a low-priority `NatCast` instance so
+  that Lean inserts it (shown `↑n`), and `leanNatCast_zero`,
+  `leanNatCast_add_one`, `leanNatCast_one` and `numeral_eq_leanNatCast`.
+  [Theorems/LeanNatCast.lean](Aim/NumberSystems/NaturalNumbers/Theorems/LeanNatCast.lean)
+  is new: `add_one` (`a + 1 = succ a`, which NAT-001 had left unstated);
+  that `↑` respects the successor, `+`, `*`, `≤` and `<`, is one-to-one
+  and onto, and is the only map respecting `0` and the successor; and
+  the inverse `toLeanNat` (chosen, so it does not compute) with the same
+  theorems. So `a + n ≤ b` is accepted for `a b : N` and `n : Nat`.
+  The validation file
+  [NaturalNumbersIsomorphism.lean](validation/mathlib/AimMathlibValidation/NaturalNumbersIsomorphism.lean)
+  no longer has its own `fromNat` and `toNat`; it uses these. Evidence:
+  `lake build` at the root and in `validation/mathlib`, every file under
+  `tests/`, the flashcard examples, `python scripts/check_conventions.py`
+  and `python scripts/build_notation.py --check` pass; `#print axioms`
+  shows no `sorryAx` for any of the new theorems;
+  `python scripts/proof_status.py` counts 266 of 586 with a hole, the
+  same 266 as before. Known limits: an element of `N` is not accepted
+  where Lean asks for a `Nat` (write `toLeanNat a`); on `Aim.LeanNat`
+  itself `a + n` is rejected, because a `Nat` is already a `LeanNat` and
+  Lean inserts no map (write `Nat.cast n`); in a file that imports
+  Mathlib a literal from `2` upward in a project type is read as `↑2`
+  and not as `1 + 1` (equal, by `numeral_eq_leanNatCast`). Not done, and
+  not started: the same theorems for an ordered field, a sum over
+  `Fin n`, that `Fin n` has `n` elements in the sense of CARD-001, and
+  the relation of `↑` to `natCast` of
+  [Archimedean.lean](Aim/Algebra/Archimedean.lean), which starts from
+  the project's natural numbers.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.
@@ -960,8 +997,9 @@ Listing an item does not authorize work on it in an unrelated task.
   progress of 6 December) went unseen. **Added the same day, on the
   user's instruction:** a job `validation` in that workflow, which builds
   `validation/mathlib` with `leanprover/lean-action` and Mathlib's
-  prebuilt files, and `validation/**` in the workflow's paths. The file
-  parses; the job has not run on GitHub yet.
+  prebuilt files, and `validation/**` in the workflow's paths. Evidence:
+  the job passed on its first run on GitHub, for commit `db45d28`, in
+  2 minutes 27 seconds.
 - **Where rework comes from:** a new Lean version can change the core
   lemmas the certificates cite and the Lean internals used in
   [Tactics.lean](Aim/Common/Tactics.lean); a Mathlib rename breaks only a

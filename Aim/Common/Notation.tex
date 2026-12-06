@@ -65,6 +65,7 @@ $|x|$ & \texttt{abs x} & no bar notation yet \\
 $a = \sup S$ & \texttt{IsLeastUpperBound S a} & the supremum is a relation until a function is defined \\
 $0^{-1} \text{ undefined}$ & \texttt{0$^{-1}$} & the inverse is a total function; its value at 0 is unspecified, so inverse lemmas assume a nonzero element \\
 $n \in \mathbb{N} \subseteq \mathbb{R}$ & \texttt{natCast n} & a natural number is sent into a field by an explicit map \\
+$i \cdot a,\ a \le n \text{ for an index } i \text{ or a dimension } n$ & \texttt{$\uparrow$i * a, a $\le$ $\uparrow$n} & an index or a dimension is an element of Lean's own Nat, not of the project's natural numbers; Lean reads it in another type by itself, as 0 with 1 added that many times, and shows the map as $\uparrow$ \\
 $n + 1$ & \texttt{succ n} & successor is primitive; addition is defined from it \\
 $\mathbb{N} = \{1, 2, 3, \dots\}$ & \texttt{0} & the natural numbers here start at 0; Landau's and Feferman's start at 1 \\
 \bottomrule

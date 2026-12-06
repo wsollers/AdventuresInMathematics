@@ -1128,6 +1128,14 @@ itself. What stands in for that:
 | A numeral such as `5` in an abstract `N` | an `OfNat` instance through the map from `Nat` |
 | A computation in an abstract `N` | lemmas that the map respects `succ`, `+` and `*`; rewrite to the default, then `rfl` |
 
+Written on 6 December 2026. The map from Lean's `Nat` is `leanNatCast` in
+`Aim/Algebra/Numerals.lean`, for any type with `0`, `1` and `+`; Lean
+inserts it by itself and shows it as `↑n`. The lemmas for a system of
+natural numbers, and the inverse `toLeanNat`, are in
+`Aim/NumberSystems/NaturalNumbers/Theorems/LeanNatCast.lean`. Literals
+are not read through this map: a literal keeps the meaning given in
+`Numerals.lean`, and `numeral_eq_leanNatCast` says that the two agree.
+
 **Other constructions.** Von Neumann's and Zermelo's natural numbers are
 sets inside a universe of sets, not types, and the typed set cannot build
 them: there a set and its elements have different types. They wait for
