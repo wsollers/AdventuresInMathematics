@@ -546,7 +546,14 @@ Listing an item does not authorize work on it in an unrelated task.
      contract as it now stands. Not stated: the theorems about `<`,
      Theorem 10 as "exactly one of three", and Theorem 27. Evidence:
      `lake build`, every file under `tests/` and
-     `python scripts/check_conventions.py` pass.
+     `python scripts/check_conventions.py` pass. **Proved by the user on
+     5 December 2026:** all five; the file has no `sorry`. Evidence:
+     `lake build`, every file under `tests/` and
+     `python scripts/check_conventions.py` pass, and `#print axioms`
+     reports only `propext` for each of the five. Still open in this
+     step: the two order fields of the `LeanNat` certificate,
+     `le_iff_exists_add` and `lt_iff_le_not_le`, the only proof holes
+     left in `Aim/NumberSystems`.
   4. After addition, light metric topology, then analysis, concrete
      linear algebra over `R^n`, and ODE together (ANA-001; revised by the
      user on 5 December 2026). Bring in the natural-number order facts
@@ -645,7 +652,9 @@ Listing an item does not authorize work on it in an unrelated task.
   accepted on any system, that the order computes on `LeanNat`, and that
   the short names of the order laws and `le_max_left` apply to the
   natural numbers. The certificate has no `sorry` of its own and is as
-  proved as the theorems it rests on, which are open. With this the
+  proved as the theorems it rests on, which were open on that day and
+  are proved as of 5 December 2026 (NAT-001, order of work, step 3). With
+  this the
   natural numbers have the highest bundle that exists for `+` and the
   highest that exists for `≤`. The completion condition is not met while
   the theorems cited are open. Not written: anything for `*`
@@ -821,6 +830,9 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Revisit trigger:** addition on the natural numbers in NAT-001 is proved.
   Then begin light metric topology; do not require completion of ALG-001,
   RAT-001, natural-number multiplication, or the whole foundational backlog.
+  **Trigger met on 5 December 2026** (NAT-001, order of work, step 2; the
+  order, step 3, is proved as well). Not started: the item stays deferred
+  until the user says to begin.
 - **Scope and order:**
   1. Light metric topology over the project's complete ordered field `R`:
      intervals, distance on `R`, concrete `R^n`, Euclidean distance, balls,

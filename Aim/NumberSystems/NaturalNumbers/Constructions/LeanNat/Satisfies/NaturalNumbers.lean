@@ -93,9 +93,26 @@ instance : NaturalNumbers LeanNat where
   decLE := fun a b => Nat.decLe a b
 
   le_iff_exists_add := by
-    sorry
+    intro a b
+    constructor
+    . --
+      intro haleb
+      obtain ⟨d, hd⟩ := Nat.le.dest haleb
+      exact ⟨d, hd.symm⟩
+    . --
+      intro haleb
+      obtain ⟨d, hd⟩ := haleb
+      rw [hd]
+      exact Nat.le_add_right a d
 
   lt_iff_le_not_le := by
-    sorry
+    intro a b
+    constructor
+    . --
+      intro haltb
+      exact ⟨Nat.le_of_lt haltb, Nat.not_le_of_gt haltb⟩
+    . --
+      intro hand
+      exact Nat.lt_of_not_le hand.2
 
 end Aim
