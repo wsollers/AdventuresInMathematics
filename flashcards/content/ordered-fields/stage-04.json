@@ -185,7 +185,7 @@
     "back": "$A\\ne B$, equivalently $A<B\\lor B<A$. In Mathlib: `ne_iff_lt_or_gt`.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean",
       "declaration": "ne_iff_lt_or_gt"
     },
     "prerequisites": [
@@ -210,7 +210,7 @@
     "back": "$A=B$. In Mathlib: `not_ne_iff` (classically, double-negation elimination).",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean",
       "declaration": "not_ne_iff"
     },
     "prerequisites": [

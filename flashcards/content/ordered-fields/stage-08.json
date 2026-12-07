@@ -2357,7 +2357,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_le_add_right"
     },
     "prerequisites": [
@@ -2379,7 +2379,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_le_add_right"
     },
     "prerequisites": [
@@ -2402,7 +2402,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_le_add_left"
     },
     "prerequisites": [
@@ -2424,7 +2424,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_le_add_left"
     },
     "prerequisites": [
@@ -2447,7 +2447,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "le_of_add_le_add_right"
     },
     "prerequisites": [
@@ -2469,7 +2469,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "le_of_add_le_add_right"
     },
     "prerequisites": [
@@ -2492,7 +2492,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "le_of_add_le_add_left"
     },
     "prerequisites": [
@@ -2514,7 +2514,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "le_of_add_le_add_left"
     },
     "prerequisites": [
@@ -2537,7 +2537,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_le_add"
     },
     "prerequisites": [
@@ -2559,7 +2559,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_le_add"
     },
     "prerequisites": [
@@ -2582,7 +2582,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_lt_add_right"
     },
     "prerequisites": [
@@ -2604,7 +2604,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_lt_add_right"
     },
     "prerequisites": [
@@ -2627,7 +2627,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_lt_add_left"
     },
     "prerequisites": [
@@ -2649,7 +2649,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_lt_add_left"
     },
     "prerequisites": [
@@ -2672,7 +2672,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "lt_of_add_lt_add_right"
     },
     "prerequisites": [
@@ -2694,7 +2694,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "lt_of_add_lt_add_right"
     },
     "prerequisites": [
@@ -2717,7 +2717,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "lt_of_add_lt_add_left"
     },
     "prerequisites": [
@@ -2739,7 +2739,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "lt_of_add_lt_add_left"
     },
     "prerequisites": [
@@ -2762,7 +2762,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_lt_add"
     },
     "prerequisites": [
@@ -2784,7 +2784,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Addition.lean",
       "declaration": "add_lt_add"
     },
     "prerequisites": [
@@ -2807,7 +2807,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction.lean",
       "declaration": "sub_nonneg"
     },
     "prerequisites": [
@@ -2829,7 +2829,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction.lean",
       "declaration": "sub_nonneg"
     },
     "prerequisites": [
@@ -2852,7 +2852,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction.lean",
       "declaration": "sub_pos"
     },
     "prerequisites": [
@@ -2874,7 +2874,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction.lean",
       "declaration": "sub_pos"
     },
     "prerequisites": [
@@ -2897,7 +2897,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Negation.lean",
       "declaration": "neg_le_neg_iff"
     },
     "prerequisites": [
@@ -2919,7 +2919,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Negation.lean",
       "declaration": "neg_le_neg_iff"
     },
     "prerequisites": [
@@ -2942,7 +2942,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Negation.lean",
       "declaration": "neg_lt_neg_iff"
     },
     "prerequisites": [
@@ -2964,7 +2964,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Negation.lean",
       "declaration": "neg_lt_neg_iff"
     },
     "prerequisites": [
@@ -2987,7 +2987,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Negation.lean",
       "declaration": "neg_pos_of_neg"
     },
     "prerequisites": [
@@ -3009,7 +3009,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Negation.lean",
       "declaration": "neg_pos_of_neg"
     },
     "prerequisites": [
@@ -3032,7 +3032,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_nonneg"
     },
     "prerequisites": [
@@ -3054,7 +3054,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_nonneg"
     },
     "prerequisites": [
@@ -3077,7 +3077,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_lt_mul_of_pos_right"
     },
     "prerequisites": [
@@ -3099,7 +3099,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_lt_mul_of_pos_right"
     },
     "prerequisites": [
@@ -3122,7 +3122,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_lt_mul_of_pos_left"
     },
     "prerequisites": [
@@ -3144,7 +3144,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_lt_mul_of_pos_left"
     },
     "prerequisites": [
@@ -3167,7 +3167,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_le_mul_of_nonneg_right"
     },
     "prerequisites": [
@@ -3189,7 +3189,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_le_mul_of_nonneg_right"
     },
     "prerequisites": [
@@ -3212,7 +3212,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_le_mul_of_nonneg_left"
     },
     "prerequisites": [
@@ -3234,7 +3234,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_le_mul_of_nonneg_left"
     },
     "prerequisites": [
@@ -3257,7 +3257,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_lt_mul_of_neg_right"
     },
     "prerequisites": [
@@ -3279,7 +3279,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_lt_mul_of_neg_right"
     },
     "prerequisites": [
@@ -3302,7 +3302,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_lt_mul_of_neg_left"
     },
     "prerequisites": [
@@ -3324,7 +3324,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_lt_mul_of_neg_left"
     },
     "prerequisites": [
@@ -3347,7 +3347,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_le_mul_of_nonpos_right"
     },
     "prerequisites": [
@@ -3369,7 +3369,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_le_mul_of_nonpos_right"
     },
     "prerequisites": [
@@ -3392,7 +3392,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_le_mul_of_nonpos_left"
     },
     "prerequisites": [
@@ -3414,7 +3414,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication.lean",
       "declaration": "mul_le_mul_of_nonpos_left"
     },
     "prerequisites": [

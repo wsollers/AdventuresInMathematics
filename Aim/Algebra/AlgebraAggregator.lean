@@ -10,7 +10,7 @@ import Aim.Algebra.Structures.PositiveCone
 import Aim.Algebra.Numerals
 import Aim.Algebra.Theorems.Operation
 import Aim.Algebra.Theorems.Field
-import Aim.Algebra.Theorems.OrderedField
+import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
 import Aim.Algebra.Theorems.AbsoluteValue
 import Aim.Algebra.Theorems.CompleteOrderedField
 import Aim.Algebra.Theorems.PositiveCone
@@ -29,7 +29,7 @@ analysis is stated over. The layout was settled with the user on
 |---|---|---|
 | `Laws/` | one class per law, and one per side where a law has two | `Operation.lean`: associativity, commutativity, identity, absorbing element, inverse, distributivity, cancellation. `Ordered.lean`: the order compatible with `+` and `*` |
 | `Structures/` | the bundles of laws | `Monoid.lean`: semigroup, monoid and commutative monoid, written with `+` and with `*`. `Semiring.lean`: `CommSemiring`. `Field.lean`: `Field`, `OrderedField`, `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
-| `Theorems/` | the lemmas derived from the laws | `Operation`, `Field`, `OrderedField`, `AbsoluteValue`, `CompleteOrderedField`, `PositiveCone` |
+| `Theorems/` | the lemmas derived from the laws | `Operation`, `Field`, `OrderedField/` (split by topic), `AbsoluteValue`, `CompleteOrderedField`, `PositiveCone` |
 
 A structure is a noun (`Field`) and its adjectives (ordered, complete). An
 adjective is one or more law classes, so it applies to every structure that

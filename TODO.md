@@ -987,6 +987,65 @@ Listing an item does not authorize work on it in an unrelated task.
   6. The order uses Lean's `≤` and `<` with law classes, not the
      project's `Relation`. No theorem connects the two.
 
+## ALG-003 — Split ordered-field theorems by topic
+
+- **Status:** done (6 December 2026).
+- **Completion condition:** replace the monolithic theorem file with topic
+  modules, rewire consumers and source links, and build the algebra target.
+- **Evidence:** [OrderedFieldAggregator](Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean)
+  imports Addition, Negation, Subtraction, Multiplication, Signs, Inverse,
+  Division and Halves. Existing mathematical statements and proof holes
+  are preserved. The [worklist](Aim/Algebra/OrderedField_Lemmas.md) links
+  each topic; flashcard sources and their schema use the new paths.
+  Follow-up: smoke tests are now named evaluation lemmas in
+  [MinMax.lean](Aim/OrderTheory/MinMax.lean) and
+  [AbsoluteValue.lean](Aim/Algebra/Theorems/AbsoluteValue.lean), with
+  `add_add_rev` in [Operation.lean](Aim/Algebra/Theorems/Operation.lean).
+  Redundant associativity, reflexivity, and decidability checks were removed
+  in favor of the existing law, `le_refl`, and comparison instance.
+  The algebra modules compile and conventions checks pass. The full build
+  is blocked by the existing unfinished `dist_self` proof in
+  [Metric.lean](Aim/MetricSpaces/Metric/Metric.lean), not by the split.
+
+## ALG-002 — Absolute value below an ordered field
+
+- **Status:** deferred (raised by the user on 6 December 2026: "They don't
+  need an ordered field do they? like abs works on integers"; recorded on
+  his instruction the same day: "We will eventually hit the need for it").
+  Nothing is changed.
+- **State on 6 December 2026:** `abs` is defined for `[OrderedField F]` in
+  [Structures/Field.lean](Aim/Algebra/Structures/Field.lean), and every
+  statement in
+  [Theorems/AbsoluteValue.lean](Aim/Algebra/Theorems/AbsoluteValue.lean)
+  assumes the same. So do the order lemmas their proofs cite, in
+  [Theorems/OrderedField/OrderedFieldAggregator.lean](Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean). No
+  ordered class exists between `TotalOrder` and `OrderedField` (ALG-001,
+  gap 1), and the project has no integers.
+- **Scope:** state `abs` and its lemmas with the weakest hypothesis each
+  needs. Claude's reading of the standard proofs, not compiled:
+  - a total order and negation: the definition `abs x = max x (-x)`,
+    `le_abs_self`, `neg_le_abs_self`, `abs_le_of_le_of_neg_le`, and
+    `abs_neg` (which also needs `-(-x) = x`);
+  - an ordered additive group (`+`, `0`, `-x`, and `a ≤ b → a + c ≤ b + c`):
+    `abs_of_nonneg`, `abs_of_neg`, `abs_zero`, `abs_nonneg`,
+    `abs_eq_zero_iff`, `abs_sub_comm`, `abs_le_iff`, `abs_lt_iff`,
+    `abs_sub_lt_iff`, `abs_add_le`, `abs_abs_sub_abs_le_abs_sub`;
+  - an ordered ring: `abs_mul`.
+
+  Not in scope: `eq_of_forall_pos_abs_sub_lt`, whose usual proof halves
+  `ε` and stays with the ordered field.
+- **Completion condition:** `abs` and each statement above assume only the
+  class named for it; an ordered field is an instance of those classes
+  with no field written by hand, so the statements still apply to an
+  ordered field under their short names; and a file under `tests/` applies
+  one of them to a structure that is not a field.
+- **Revisit trigger:** the integers, or another ordered ring that is not a
+  field, are declared or constructed and a statement about them needs
+  `abs`; or ALG-001 adds a bundle that joins `+` and `≤`.
+- **Dependencies:** ALG-001, gap 1 (the bundle that joins `+` and `≤`).
+  The order lemmas the proofs cite would be restated with the same weaker
+  hypothesis; they are steps 4, 13 and 14 of the order of work in ANA-001.
+
 ## RAT-001 — The rational numbers as a declared contract
 
 - **Status:** deferred (direction given by the user on 4 December 2026).
@@ -1015,9 +1074,9 @@ Listing an item does not authorize work on it in an unrelated task.
 ## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 
 - **Discussion (6 December 2026):** [spaces and Euclidean notes](architecture/spaces-and-euclidean-notes.md)
-  records the intended notes, the shared coordinate-space idea, the five
+  records the intended notes, the shared coordinate-space idea, the six
   source books (Sutherland sets the order for metric spaces, Johnston for
-  linear algebra), and the organization settled that day: no `Spaces/`
+  linear algebra; Ash was added to the metric-space reading later that day), and the organization settled that day: no `Spaces/`
   folder, vector spaces and `Rn` under algebra, the metric apart from
   topology, and separate `MetricSpace` and `TopologicalSpace` namespaces.
   It separates what the user decided from what is recommended and what is
@@ -1038,9 +1097,12 @@ Listing an item does not authorize work on it in an unrelated task.
   dependences are an estimate and were not compiled.
 - **Progress (6 December 2026), folder layout:**
   `Aim/Topology/MetricSpace.lean` moved to
-  [Aim/MetricSpaces/MetricSpace.lean](Aim/MetricSpaces/MetricSpace.lean),
+  `Aim/MetricSpaces/MetricSpace.lean`,
   its `Distance` structure unchanged, and `Aim/Topology/` no longer imports
-  it. The top-level `Aim/Vectors/` scaffold was retired into
+  it. (Later the same day the user moved that file to
+  [Aim/MetricSpaces/Metric/Metric.lean](Aim/MetricSpaces/Metric/Metric.lean)
+  and made an empty folder `Aim/MetricSpaces/Spaces/`; the folder `Metric/`
+  has its own aggregator, which `MetricSpacesAggregator` imports.) The top-level `Aim/Vectors/` scaffold was retired into
   [Aim/Algebra/CoordinateSpace/CoordinateSpace.lean](Aim/Algebra/CoordinateSpace/CoordinateSpace.lean)
   (what works over any field) and the new
   [Aim/Analysis/Euclidean/Euclidean.lean](Aim/Analysis/Euclidean/Euclidean.lean)
@@ -1101,7 +1163,7 @@ Listing an item does not authorize work on it in an unrelated task.
   [field interface](Aim/Algebra/Structures/Field.lean),
   [order completeness](Aim/OrderTheory/Completeness.lean),
   [intervals](Aim/OrderTheory/Intervals.lean),
-  [metric interface](Aim/MetricSpaces/MetricSpace.lean),
+  [metric interface](Aim/MetricSpaces/Metric/Metric.lean),
   [analysis](Aim/Analysis/AnalysisAggregator.lean), and
   [first-order ODEs](Aim/DifferentialEquations/ODE/FirstOrder/FirstOrder.lean).
   Concrete constructions of `R` can come later. Rational density still

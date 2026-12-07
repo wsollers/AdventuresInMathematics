@@ -21,6 +21,11 @@ instance {X : Type u} [LE X] [LEDecidable X] : Max X :=
 instance {X : Type u} [LE X] [LEDecidable X] : Min X :=
   ⟨fun a b => if a ≤ b then a else b⟩
 
+/-- Maximum chooses the second element when the first is at most it. -/
+lemma max_def {X : Type u} [LE X] [LEDecidable X] (a b : X) :
+    max a b = if a ≤ b then b else a := by
+  rfl
+
 /-- Maximum is commutative. -/
 lemma max_comm {X : Type u} [TotalOrder X] [LEDecidable X] (a b : X) : max a b = max b a := by
   change (if a ≤ b then b else a) =

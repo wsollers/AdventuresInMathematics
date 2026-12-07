@@ -27,6 +27,17 @@ theorem subset_trans {X : Type u} {S T U : Set X} (hST : S ⊆ T) (hTU : T ⊆ U
   have hxu := hTU hxt
   exact hxu
 
+-- Bridge to core Lean: `calc` joins the steps of a chain of inclusions with
+-- an instance of core Lean's `Trans` class. This one is `subset_trans`.
+--
+--   calc S ⊆ T := hST
+--     _ ⊆ U := hTU
+
+/-- A step `S ⊆ T` followed by a step `T ⊆ U` gives `S ⊆ U`. For `calc`. -/
+instance {X : Type u} :
+    Trans (α := Set X) (· ⊆ ·) (· ⊆ ·) (· ⊆ ·) :=
+  ⟨subset_trans⟩
+
 /-- Mutual inclusion gives equality. -/
 theorem subset_antisymm {X : Type u} {S T : Set X} (hST : S ⊆ T) (hTS : T ⊆ S) :
     S = T := by

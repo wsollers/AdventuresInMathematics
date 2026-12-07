@@ -62,4 +62,31 @@ lemma le_antisymm {F : Type u} [LE F] [IsLEAntisymm F] {a b : F}
 lemma le_total {F : Type u} [LE F] [IsLETotal F] (a b : F) : a ≤ b ∨ b ≤ a := by
   exact IsLETotal.le_total a b
 
+-- ## Bridge to core Lean: chains with `calc`
+--
+-- `calc` joins the steps of a chain `a ≤ b`, `b ≤ c` with an instance of
+-- core Lean's `Trans` class. The first instance below tells it that `≤`
+-- followed by `≤` gives `≤`, by `le_trans`. The instances for chains that
+-- contain `<` or `>` are in `Preorder.lean`, after the lemmas they use.
+--
+--   calc a ≤ b := hab
+--     _ ≤ c := hbc
+--
+-- `a ≥ b` is notation for `b ≤ a`, but `calc` looks for an instance on `≥`
+-- itself and does not unfold it. So a descending chain has its own instance,
+-- which is `le_trans` with the two steps in the other order.
+--
+--   calc a ≥ b := hab
+--     _ ≥ c := hbc
+
+/-- A step `a ≤ b` followed by a step `b ≤ c` gives `a ≤ c`. For `calc`. -/
+instance {F : Type u} [LE F] [IsLETrans F] :
+    Trans (α := F) (· ≤ ·) (· ≤ ·) (· ≤ ·) :=
+  ⟨le_trans⟩
+
+/-- A step `a ≥ b` followed by a step `b ≥ c` gives `a ≥ c`. For `calc`. -/
+instance {F : Type u} [LE F] [IsLETrans F] :
+    Trans (α := F) (· ≥ ·) (· ≥ ·) (· ≥ ·) :=
+  ⟨fun hab hbc => le_trans hbc hab⟩
+
 end Aim

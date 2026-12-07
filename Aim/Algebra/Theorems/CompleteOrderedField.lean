@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField
+import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
 
 /-!
 # Statements about complete ordered fields

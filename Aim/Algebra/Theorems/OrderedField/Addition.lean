@@ -1,0 +1,89 @@
+/-
+Copyright (c) 2026 William Sollers. All rights reserved.
+-/
+import Aim.Algebra.Theorems.Field
+
+/-!
+# Addition and order
+
+Ordered-field results, in namespace `Aim`.
+-/
+
+namespace Aim
+
+universe u
+
+-- ## Order with addition
+
+/-- Adding the same element on the right preserves `≤`. -/
+corollary add_le_add_right {F : Type u} [OrderedField F] {a b : F}
+    (hab : a ≤ b) (c : F) : a + c ≤ b + c := by
+  have hadd : a + c ≤ b + c := IsAddLEAddRight.add_le_add_right a b hab c
+  exact hadd
+
+/-- Adding the same element on the left preserves `≤`. -/
+corollary add_le_add_left {F : Type u} [OrderedField F] {a b : F}
+    (hab : a ≤ b) (c : F) : c + a ≤ c + b := by
+  have hadd : a + c ≤ b + c := IsAddLEAddRight.add_le_add_right a b hab c
+  rw [IsAddComm.add_comm a c] at hadd
+  rw [IsAddComm.add_comm b c] at hadd
+  exact hadd
+
+/-- Adding the same element on the right reflects `≤`. -/
+lemma le_of_add_le_add_right {F : Type u} [OrderedField F] {a b c : F}
+    (h : a + c ≤ b + c) : a ≤ b := by
+  have hadd : a + c + (-c) ≤ b + c + (-c) :=
+    IsAddLEAddRight.add_le_add_right (a + c) (b + c) h (-c)
+  rw [IsAddAssoc.add_assoc a c (-c)] at hadd
+  rw [IsAddAssoc.add_assoc b c (-c)] at hadd
+  rw [IsAddNeg.add_neg] at hadd
+  rw [add_zero, add_zero]  at hadd -- do two add_zero rw on current
+  exact hadd
+
+/-- Adding the same element on the left reflects `≤`. -/
+lemma le_of_add_le_add_left {F : Type u} [OrderedField F] {a b c : F}
+    (h : c + a ≤ c + b) : a ≤ b := by
+  have hadd : -c + (c + a) ≤ -c + (c + b) :=
+    add_le_add_left h (-c)
+  rw [<-IsAddAssoc.add_assoc (-c) c a] at hadd
+  rw [<-IsAddAssoc.add_assoc (-c) c b] at hadd
+  rw [neg_add c] at hadd
+  rw [IsZeroAdd.zero_add, IsZeroAdd.zero_add]  at hadd -- do two add_zero rw on current
+  exact hadd
+
+/-- Adding two non-strict inequalities preserves `≤`. -/
+proposition add_le_add {F : Type u} [OrderedField F] {a b c d : F}
+    (hab : a ≤ b) (hcd : c ≤ d) : a + c ≤ b + d := by
+  have hadd1 : a + c ≤ b + c := add_le_add_right hab c
+  have hadd2 : b + c ≤ b + d := add_le_add_left hcd b
+  have qq := le_trans hadd1 hadd2
+  exact qq
+
+/-- Adding the same element on the right preserves `<`. -/
+proposition add_lt_add_right {F : Type u} [OrderedField F] {a b : F}
+    (hab : a < b) (c : F) : a + c < b + c := by
+  rw [IsLTIffLENotLE.lt_iff_le_not_le] at hab
+  rw [IsLTIffLENotLE.lt_iff_le_not_le]
+  sorry
+
+/-- Adding the same element on the left preserves `<`. -/
+proposition add_lt_add_left {F : Type u} [OrderedField F] {a b : F}
+    (hab : a < b) (c : F) : c + a < c + b := by
+  sorry
+
+/-- Adding the same element on the right reflects `<`. -/
+lemma lt_of_add_lt_add_right {F : Type u} [OrderedField F] {a b c : F}
+    (h : a + c < b + c) : a < b := by
+  sorry
+
+/-- Adding the same element on the left reflects `<`. -/
+lemma lt_of_add_lt_add_left {F : Type u} [OrderedField F] {a b c : F}
+    (h : c + a < c + b) : a < b := by
+  sorry
+
+/-- Adding two strict inequalities preserves `<`. -/
+proposition add_lt_add {F : Type u} [OrderedField F] {a b c d : F}
+    (hab : a < b) (hcd : c < d) : a + c < b + d := by
+  sorry
+
+end Aim

@@ -127,7 +127,7 @@ Source counts from `python scripts/proof_status.py --folder Algebra --files`:
 |---|---:|---:|
 | `Theorems/Operation.lean` | 46 | 0 |
 | `Theorems/Field.lean` | 13 | 0 |
-| `Theorems/OrderedField.lean` | 6 | 45 |
+| `Theorems/OrderedField/` (formerly `OrderedField.lean`) | 6 | 45 |
 | All of `Aim/Algebra` | 81 | 75 |
 
 These counts include instances and smoke-test theorems. They exclude statements

@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Structures.PositiveCone
-import Aim.Algebra.Theorems.OrderedField
+import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
 
 /-!
 # The positive cone and the order it defines

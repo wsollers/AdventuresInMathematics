@@ -1,7 +1,18 @@
 # Derived lemmas up to `OrderedField`
 
-Statement-only worklist for `Theorems/Operation.lean`, `Theorems/Field.lean`, `Theorems/OrderedField.lean`, `Theorems/AbsoluteValue.lean` and `OrderTheory/TotalOrder.lean`. Each row is a declaration to be proved from the
+Statement-only worklist for `Theorems/Operation.lean`, `Theorems/Field.lean`, `Theorems/OrderedField/OrderedFieldAggregator.lean`, `Theorems/AbsoluteValue.lean` and `OrderTheory/TotalOrder.lean`. Each row is a declaration to be proved from the
 axiom mixins in those files; nothing here needs `IsOrderComplete` or `ArchimedeanProperty`.
+
+The ordered-field lemmas are split by topic in `Theorems/OrderedField/`:
+
+- [Addition](Theorems/OrderedField/Addition.lean)
+- [Negation](Theorems/OrderedField/Negation.lean)
+- [Subtraction](Theorems/OrderedField/Subtraction.lean)
+- [Multiplication](Theorems/OrderedField/Multiplication.lean)
+- [Signs](Theorems/OrderedField/Signs.lean)
+- [Inverse](Theorems/OrderedField/Inverse.lean)
+- [Division](Theorems/OrderedField/Division.lean)
+- [Halves](Theorems/OrderedField/Halves.lean)
 
 Conventions
 - Variables `x y z w a b c : F`, `n m : Nat`. Sections 1–3 assume `[Field F]`; sections 4–8 assume `[OrderedField F]`.
@@ -154,7 +165,7 @@ Conventions
 | `corollary` | `abs_sub_lt_iff` | `\|x - y\| < ε ↔ y - ε < x ∧ x < y + ε` | `abs_sub_le_iff` | — |
 | `proposition` | `abs_mul` | `\|x * y\| = \|x\| * \|y\|` | `abs_inv`, `abs_div` | LS |
 | `theorem` | `abs_add` (triangle) | `\|x + y\| ≤ \|x\| + \|y\|` | `abs_sub : \|x - y\| ≤ \|x\| + \|y\|` | LS |
-| `corollary` | `abs_sub_abs_le_abs_sub` (reverse triangle) | `\|\|x\| - \|y\|\| ≤ \|x - y\|` | `abs_abs_sub_abs_le` | LS |
+| `corollary` | `abs_abs_sub_abs_le_abs_sub` (reverse triangle) | `\|\|x\| - \|y\|\| ≤ \|x - y\|` | `abs_abs_sub_abs_le` | LS |
 | `lemma` | `abs_le_of_le_of_neg_le` | `x ≤ a → -x ≤ a → \|x\| ≤ a` | converse direction of `abs_le_iff` | — |
 | `lemma` | `abs_eq_iff` | `\|x\| = a ↔ x = a ∨ x = -a` (with `0 ≤ a`) | `abs_eq_abs_iff` | — |
 

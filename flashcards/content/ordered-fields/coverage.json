@@ -1232,37 +1232,37 @@
       ]
     },
     {
-      "declaration": "field_smoke_test",
+      "declaration": "IsAddAssoc.add_assoc",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": []
     },
     {
-      "declaration": "field_ac_smoke_test",
+      "declaration": "add_add_rev",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": []
     },
     {
-      "declaration": "ordered_field_smoke_test",
+      "declaration": "le_refl",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": []
     },
     {
-      "declaration": "max_smoke_test",
+      "declaration": "max_def",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": []
     },
     {
-      "declaration": "abs_smoke_test",
+      "declaration": "abs_eq_max",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": []
     },
     {
-      "declaration": "abs_branch_pos_smoke_test",
+      "declaration": "abs_eq_neg_of_le_neg",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": []
     },
     {
-      "declaration": "abs_branch_neg_smoke_test",
+      "declaration": "abs_eq_self_of_not_le_neg",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": []
     }
@@ -1283,32 +1283,32 @@
       "reason": "Logical equality reflexivity, taught in Stage 0."
     },
     {
-      "declaration": "field_smoke_test",
-      "reason": "Lean instance smoke test, not an additional mathematical theorem."
+      "declaration": "IsAddAssoc.add_assoc",
+      "reason": "Associativity is already supplied by the additive associativity law."
     },
     {
-      "declaration": "field_ac_smoke_test",
-      "reason": "Lean associativity/commutativity automation smoke test."
+      "declaration": "add_add_rev",
+      "reason": "A three-term reordering identity derived from associativity and commutativity."
     },
     {
-      "declaration": "ordered_field_smoke_test",
-      "reason": "Lean inherited order instance smoke test."
+      "declaration": "le_refl",
+      "reason": "Reflexivity is already supplied by the order law."
     },
     {
-      "declaration": "max_smoke_test",
-      "reason": "Lean implementation unfolding check for max."
+      "declaration": "max_def",
+      "reason": "Definitional evaluation rule for max."
     },
     {
-      "declaration": "abs_smoke_test",
-      "reason": "Lean implementation unfolding check for abs."
+      "declaration": "abs_eq_max",
+      "reason": "Definitional equality for absolute value."
     },
     {
-      "declaration": "abs_branch_pos_smoke_test",
-      "reason": "Lean implementation branch check."
+      "declaration": "abs_eq_neg_of_le_neg",
+      "reason": "Evaluation rule for absolute value."
     },
     {
-      "declaration": "abs_branch_neg_smoke_test",
-      "reason": "Lean implementation branch check."
+      "declaration": "abs_eq_self_of_not_le_neg",
+      "reason": "Evaluation rule for absolute value."
     }
   ],
   "proof_reconstruction": {

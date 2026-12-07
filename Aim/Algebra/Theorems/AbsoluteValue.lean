@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField
+import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
 
 /-!
 # Absolute Value
@@ -9,8 +9,12 @@ import Aim.Algebra.Theorems.OrderedField
 Statements about `abs`, which is defined in `Structures/Field.lean` by
 `abs x = max x (-x)`.
 
-Each statement below is given in English and in quantified form. The Lean
-statement and proof are to be written beneath it.
+Each statement is given in English and in quantified form in its docstring.
+The proofs are open.
+
+The statements are in order of dependence: each one comes after the
+statements its usual proof uses, because a proof can use only what stands
+above it. Move a statement if its proof turns out to need something else.
 
 Throughout, `F` is an ordered field, `x`, `y`, `a`, `ε` are elements of `F`,
 and `|x|` denotes `abs x`. There is no `|x|` notation in Lean yet.
@@ -20,143 +24,186 @@ namespace Aim
 
 universe u
 
--- ## The triangle inequality
+-- ## Definition and evaluation
+--
+-- These come first so that the proofs below can use them to open up `abs`.
 
-/-- The triangle inequality. -/
-theorem abs_add_le {F : Type u} [OrderedField F] (x y : F) :
-    abs (x + y) ≤ abs x + abs y := by
+/-- `abs` is defined through `max`. -/
+theorem abs_eq_max {F : Type u} [OrderedField F] (x : F) :
+    abs x = max x (-x) := by
+  rfl
+
+/-- Absolute value is the negation when the element is at most its negation. -/
+theorem abs_eq_neg_of_le_neg {F : Type u} [OrderedField F] (x : F)
+    (h : x ≤ -x) : abs x = -x := by
+  show (if x ≤ -x then -x else x) = -x
+  exact if_pos h
+
+/-- Absolute value is the element when it is not at most its negation. -/
+theorem abs_eq_self_of_not_le_neg {F : Type u} [OrderedField F] (x : F)
+    (h : ¬ x ≤ -x) : abs x = x := by
+  show (if x ≤ -x then -x else x) = x
+  exact if_neg h
+
+-- ## Comparison with the element
+
+/-- Every element is at most its absolute value.
+
+  ∀ x : F,  x ≤ |x| -/
+lemma le_abs_self {F : Type u} [OrderedField F] (x : F) :
+    x ≤ abs x := by
+  sorry
+
+/-- The negation of every element is at most its absolute value.
+
+  ∀ x : F,  -x ≤ |x|
+
+Mathlib's name for this is `neg_le_abs`; the name here is the twin of
+`le_abs_self`. -/
+lemma neg_le_abs_self {F : Type u} [OrderedField F] (x : F) :
+    -x ≤ abs x := by
   sorry
 
 -- ## Sign and value
 
-/-
-`abs_nonneg`
+/-- The absolute value of a non-negative element is the element itself.
 
-The absolute value of every element is non-negative.
+  ∀ x : F,  0 ≤ x → |x| = x -/
+lemma abs_of_nonneg {F : Type u} [OrderedField F] {x : F}
+    (h : 0 ≤ x) : abs x = x := by
+  sorry
 
-  ∀ x : F,  0 ≤ |x|
--/
+/-- The absolute value of a negative element is its negation.
 
-/-
-`abs_of_nonneg`
+  ∀ x : F,  x < 0 → |x| = -x -/
+lemma abs_of_neg {F : Type u} [OrderedField F] {x : F}
+    (h : x < 0) : abs x = -x := by
+  sorry
 
-The absolute value of a non-negative element is the element itself.
+/-- The absolute value of zero is zero.
 
-  ∀ x : F,  0 ≤ x → |x| = x
--/
+  |0| = 0 -/
+theorem abs_zero {F : Type u} [OrderedField F] :
+    abs (0 : F) = 0 := by
+  sorry
 
-/-
-`abs_of_neg`
+/-- The absolute value of every element is non-negative.
 
-The absolute value of a negative element is its negation.
+  ∀ x : F,  0 ≤ |x| -/
+proposition abs_nonneg {F : Type u} [OrderedField F] (x : F) :
+    0 ≤ abs x := by
+  by_cases hpos : 0 ≤ x
+  . -- pos
+    --congrArg
+    sorry
+  . -- neg
 
-  ∀ x : F,  x < 0 → |x| = -x
--/
+    sorry
 
-/-
-`abs_eq_zero_iff`
-
-An element has absolute value zero if and only if it is zero.
+/-- An element has absolute value zero if and only if it is zero.
 
   ∀ x : F,  |x| = 0 ↔ x = 0
--/
 
-/-
-`abs_neg`
+Mathlib's name for this is `abs_eq_zero`, without `_iff`. -/
+proposition abs_eq_zero_iff {F : Type u} [OrderedField F] {x : F} :
+    abs x = 0 ↔ x = 0 := by
+  sorry
 
-An element and its negation have the same absolute value.
+/-- An element and its negation have the same absolute value.
 
-  ∀ x : F,  |-x| = |x|
--/
+  ∀ x : F,  |-x| = |x| -/
+lemma abs_neg {F : Type u} [OrderedField F] (x : F) :
+    abs (-x) = abs x := by
+  sorry
 
-/-
-`abs_sub_comm`
+/-- The absolute value of a difference does not depend on the order of the
+two terms.
 
-The absolute value of a difference does not depend on the order of the two
-terms.
-
-  ∀ x y : F,  |x - y| = |y - x|
--/
-
--- ## Comparison with the element
-
-/-
-`le_abs_self`
-
-Every element is at most its absolute value.
-
-  ∀ x : F,  x ≤ |x|
--/
-
-/-
-`neg_le_abs_self`
-
-The negation of every element is at most its absolute value.
-
-  ∀ x : F,  -x ≤ |x|
--/
+  ∀ x y : F,  |x - y| = |y - x| -/
+lemma abs_sub_comm {F : Type u} [OrderedField F] (x y : F) :
+    abs (x - y) = abs (y - x) := by
+  sorry
 
 -- ## Absolute value and inequalities
 
-/-
-`abs_le_iff`
+/-- If both `x` and `-x` are at most `a`, then the absolute value of `x` is
+at most `a`.
 
-The absolute value of `x` is at most `a` if and only if `x` lies between
+  ∀ x a : F,  x ≤ a → -x ≤ a → |x| ≤ a
+
+Mathlib has this as the two-way statement `abs_le'`. -/
+lemma abs_le_of_le_of_neg_le {F : Type u} [OrderedField F] {x a : F}
+    (hx : x ≤ a) (hneg : -x ≤ a) : abs x ≤ a := by
+  sorry
+
+/-- The absolute value of `x` is at most `a` if and only if `x` lies between
 `-a` and `a`, endpoints included.
 
   ∀ x a : F,  |x| ≤ a ↔ -a ≤ x ∧ x ≤ a
--/
 
-/-
-`abs_lt_iff`
+Mathlib's name for this is `abs_le`, without `_iff`. -/
+proposition abs_le_iff {F : Type u} [OrderedField F] {x a : F} :
+    abs x ≤ a ↔ -a ≤ x ∧ x ≤ a := by
+  sorry
 
-The absolute value of `x` is less than `a` if and only if `x` lies strictly
-between `-a` and `a`.
+/-- The absolute value of `x` is less than `a` if and only if `x` lies
+strictly between `-a` and `a`.
 
   ∀ x a : F,  |x| < a ↔ -a < x ∧ x < a
--/
 
-/-
-`abs_sub_lt_iff`
+Mathlib's name for this is `abs_lt`, without `_iff`. -/
+proposition abs_lt_iff {F : Type u} [OrderedField F] {x a : F} :
+    abs x < a ↔ -a < x ∧ x < a := by
+  sorry
 
-`x` is within distance `ε` of `y` if and only if `x` lies strictly between
-`y - ε` and `y + ε`. This is the form in which limit definitions are used.
+/-- `x` is within distance `ε` of `y` if and only if `x` lies strictly
+between `y - ε` and `y + ε`. This is the form in which limit definitions are
+used.
 
   ∀ x y ε : F,  |x - y| < ε ↔ y - ε < x ∧ x < y + ε
--/
 
-/-
-`abs_le_of_le_of_neg_le`
+Mathlib's lemma of the same name has a different right-hand side:
+`x - y < ε ∧ y - x < ε`. -/
+corollary abs_sub_lt_iff {F : Type u} [OrderedField F] {x y ε : F} :
+    abs (x - y) < ε ↔ y - ε < x ∧ x < y + ε := by
+  sorry
 
-If both `x` and `-x` are at most `a`, then the absolute value of `x` is at
-most `a`.
+-- ## The triangle inequality
 
-  ∀ x a : F,  x ≤ a → -x ≤ a → |x| ≤ a
--/
+/-- The triangle inequality: the absolute value of a sum is at most the sum
+of the absolute values.
+
+  ∀ x y : F,  |x + y| ≤ |x| + |y| -/
+theorem abs_add_le {F : Type u} [OrderedField F] (x y : F) :
+    abs (x + y) ≤ abs x + abs y := by
+  sorry
 
 -- ## Absolute value and arithmetic
 
-/-
-`abs_mul`
+/-- The absolute value of a product is the product of the absolute values.
 
-The absolute value of a product is the product of the absolute values.
+  ∀ x y : F,  |x * y| = |x| * |y| -/
+proposition abs_mul {F : Type u} [OrderedField F] (x y : F) :
+    abs (x * y) = abs x * abs y := by
+  sorry
 
-  ∀ x y : F,  |x * y| = |x| * |y|
--/
-
-/-
-`abs_sub_abs_le_abs_sub`  (reverse triangle inequality)
-
-The distance between two absolute values is at most the distance between
-the elements.
+/-- The reverse triangle inequality: the distance between two absolute
+values is at most the distance between the elements.
 
   ∀ x y : F,  | |x| - |y| | ≤ |x - y|
--/
+
+The name has `abs` twice at the front because the left-hand side is an
+absolute value of a difference of absolute values. It is Mathlib's name.
+Without the first `abs` the name is Mathlib's for the weaker statement
+`|x| - |y| ≤ |x - y|`. -/
+corollary abs_abs_sub_abs_le_abs_sub {F : Type u} [OrderedField F] (x y : F) :
+    abs (abs x - abs y) ≤ abs (x - y) := by
+  sorry
 
 -- ## The ε-principle for equality
 --
--- The companion of `le_of_forall_pos_le_add` in `Theorems/OrderedField.lean`. That
--- one removes an `ε` from an inequality; this one removes it from a
+-- The companion of `le_of_forall_pos_le_add` in `Theorems/OrderedField/Halves.lean`.
+-- That one removes an `ε` from an inequality; this one removes it from a
 -- distance. It is the last step in proving that a limit is unique.
 
 /-- Two elements that are closer together than every positive `ε` are equal.
@@ -168,24 +215,5 @@ antisymmetry. Each use needs one half of `abs_sub_lt_iff`. -/
 theorem eq_of_forall_pos_abs_sub_lt {F : Type u} [OrderedField F]
   {x y : F} (h : ∀ ε : F, 0 < ε → abs (x - y) < ε) : x = y := by
   sorry
-
--- ## Smoke tests
-
-/-- `abs` is defined through `max`. -/
-theorem abs_smoke_test {F : Type u} [OrderedField F] (x : F) :
-    abs x = max x (-x) := by
-  rfl
-
-/-- The negative branch of `abs` is reachable with core's `if_pos`. -/
-theorem abs_branch_pos_smoke_test {F : Type u} [OrderedField F] (x : F)
-    (h : x ≤ -x) : abs x = -x := by
-  show (if x ≤ -x then -x else x) = -x
-  exact if_pos h
-
-/-- The positive branch of `abs` is reachable with core's `if_neg`. -/
-theorem abs_branch_neg_smoke_test {F : Type u} [OrderedField F] (x : F)
-    (h : ¬ x ≤ -x) : abs x = x := by
-  show (if x ≤ -x then -x else x) = x
-  exact if_neg h
 
 end Aim

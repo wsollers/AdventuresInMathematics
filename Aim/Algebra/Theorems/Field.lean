@@ -122,16 +122,4 @@ No hypothesis `z ≠ 0` is needed: division is multiplication by the inverse,
 so the identity is an instance of distributivity.
 -/
 
--- ## Smoke tests
-
-/-- The mixin projections are found through `extends`. -/
-theorem field_smoke_test {F : Type u} [Field F] (a b c : F) :
-    a + b + c = a + (b + c) := by
-  exact IsAddAssoc.add_assoc a b c
-
-/-- The `Std.Associative` / `Std.Commutative` bridges let `ac_rfl` work. -/
-theorem field_ac_smoke_test {F : Type u} [Field F] (a b c : F) :
-    a + b + c = c + (b + a) := by
-  ac_rfl
-
 end Aim

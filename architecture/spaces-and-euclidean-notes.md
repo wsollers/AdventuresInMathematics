@@ -178,7 +178,7 @@ Whatever needs the order or the completeness of the scalars is not.
 | --- | --- | --- |
 | Vector space, and linear algebra theory | `Aim/Algebra/FiniteVectorSpaces/` | [scaffold](../Aim/Algebra/FiniteVectorSpaces/FiniteVectorSpaces.lean), no declarations |
 | The coordinate space `Rn` with its coordinate operations | `Aim/Algebra/CoordinateSpace/` | [scaffold](../Aim/Algebra/CoordinateSpace/CoordinateSpace.lean), no declarations |
-| Metric space, and everything stated with a distance | `Aim/MetricSpaces/` | `Distance` in [MetricSpace.lean](../Aim/MetricSpaces/MetricSpace.lean) |
+| Metric space, and everything stated with a distance | `Aim/MetricSpaces/` | [Metric/Metric.lean](../Aim/MetricSpaces/Metric/Metric.lean); `Spaces/` is empty |
 | Topological space | `Aim/Topology/` | scaffolds, no declarations |
 | Euclidean structure | `Aim/Analysis/Euclidean/` | [scaffold](../Aim/Analysis/Euclidean/Euclidean.lean), no declarations |
 | Normed and inner-product structure; Banach and Hilbert spaces | `Aim/Analysis/` | nothing; no folder yet |
@@ -290,7 +290,7 @@ The relevant existing repository material is:
 - [Field interfaces](../Aim/Algebra/Structures/Field.lean), including
   `CompleteOrderedField`.
 - [Intervals](../Aim/OrderTheory/Intervals.lean).
-- [Metric-space file](../Aim/MetricSpaces/MetricSpace.lean), currently
+- [Metric-space file](../Aim/MetricSpaces/Metric/Metric.lean), currently
   containing a nonnegative `Distance` structure rather than the full
   metric-space axioms.
 - [Coordinate-space scaffold](../Aim/Algebra/CoordinateSpace/CoordinateSpace.lean).
@@ -319,7 +319,8 @@ what is still open, is listed next.
 - Metric spaces and topological spaces are in different namespaces.
 - Sources. Metric spaces: Sutherland, *Introduction to Metric and Topological
   Spaces*; Kaplansky, *Set Theory and Metric Spaces*; Ó Searcóid, *Metric
-  Spaces*. Linear algebra: Johnston, *Introduction to Linear and Matrix
+  Spaces*; Ash, *Real Variables with Basic Metric Space Topology* (added
+  later the same day; its role is not stated). Linear algebra: Johnston, *Introduction to Linear and Matrix
   Algebra*; Hirst, *Vectors in 2 or 3 Dimensions*, a mostly computational book
   that pairs with the early part of Johnston.
 - Sutherland sets the order of the metric-space Lean file. Kaplansky and
@@ -378,9 +379,12 @@ theorem statement was added.
 What was done:
 
 - `Aim/Topology/MetricSpace.lean` moved to
-  [Aim/MetricSpaces/MetricSpace.lean](../Aim/MetricSpaces/MetricSpace.lean),
+  `Aim/MetricSpaces/MetricSpace.lean`,
   with a new aggregator. Its one declaration, `Distance`, is unchanged.
-  `Aim/Topology/` no longer imports it.
+  `Aim/Topology/` no longer imports it. (Later the same day the user moved
+  the file to
+  [Aim/MetricSpaces/Metric/Metric.lean](../Aim/MetricSpaces/Metric/Metric.lean)
+  and made an empty folder `Aim/MetricSpaces/Spaces/`.)
 - The top-level `Aim/Vectors/` scaffold was retired. Its file became
   [Aim/Algebra/CoordinateSpace/CoordinateSpace.lean](../Aim/Algebra/CoordinateSpace/CoordinateSpace.lean),
   and a new scaffold
@@ -554,7 +558,7 @@ How to read the list:
   when a proof shows otherwise.
 
 Files: the order lemmas are in
-[Theorems/OrderedField.lean](../Aim/Algebra/Theorems/OrderedField.lean),
+[Theorems/OrderedField/OrderedFieldAggregator.lean](../Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean),
 [Theorems/AbsoluteValue.lean](../Aim/Algebra/Theorems/AbsoluteValue.lean)
 and [MinMax.lean](../Aim/OrderTheory/MinMax.lean), with the worklist in
 [OrderedField_Lemmas.md](../Aim/Algebra/OrderedField_Lemmas.md). The set
@@ -582,13 +586,13 @@ lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).
 | 18 | Metric | Proposition 5.39: finite intersections, for a family indexed by `Fin m` or for two sets | 5, 9 | yes |
 | 19 | Vectors | Linear combination (Definition 1.1.3), basis expansion | 2, 12 | yes |
 | 20 | Matrices | Product, Theorems 1.3.2 to 1.3.4, identity, powers | 12, 16 | yes |
-| 21 | Order | Absolute value basics: `abs_nonneg`, `abs_of_nonneg`, `abs_of_neg`, `abs_neg`, `le_abs_self`, `neg_le_abs_self`, `abs_eq_zero_iff`, `abs_sub_comm` (English only) | 14 | yes |
+| 21 | Order | Absolute value basics: `abs_nonneg`, `abs_of_nonneg`, `abs_of_neg`, `abs_neg`, `le_abs_self`, `neg_le_abs_self`, `abs_eq_zero_iff`, `abs_sub_comm`; `abs_zero` (added 6 December: step 33 uses it for `dist_self`, and it needs no earlier step) (holes) | 14 | yes |
 | 22 | Order | `mul_nonneg`, `mul_lt_mul_of_pos_right`, `mul_lt_mul_of_pos_left`, `mul_le_mul_of_nonneg_right`, `mul_le_mul_of_nonneg_left` (holes) | 13 | yes |
 | 23 | Metric | Closed set, Propositions 6.3 to 6.5 | 6, 9, 18 | yes |
 | 24 | Metric | Interior, Proposition 6.21 | 17 | yes |
 | 25 | Matrices | Theorems 1.3.5, 1.3.6 by columns | 19, 20 | yes |
 | 26 | Order | `abs_add_le` (hole) | 4, 21 | yes |
-| 27 | Order | `abs_le_iff`, `abs_lt_iff`, `abs_sub_lt_iff`, `abs_le_of_le_of_neg_le` (English only) | 5, 13, 21 | |
+| 27 | Order | `abs_le_iff`, `abs_lt_iff`, `abs_sub_lt_iff`, `abs_le_of_le_of_neg_le` (holes) | 5, 13, 21 | |
 | 28 | Order | Multiplying by a negative or nonpositive element (holes) | 14, 22 | |
 | 29 | Order | `mul_self_nonneg`, `mul_self_pos`, `zero_lt_one`, `zero_le_one` (holes) | 14, 22 | yes |
 | 30 | Metric | Closure, dense, Proposition 6.11 | 17, 23 | yes |
@@ -603,8 +607,8 @@ lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).
 | 39 | Metric | Boundary, Proposition 6.24 | 24, 30 | yes |
 | 40 | Metric | Intervals of the line are open or closed | 23, 27, 33 | |
 | 41 | Vectors | Cauchy–Schwarz, squared form | 22, 35 | yes |
-| 42 | Order | Halves: `two_pos`, `half_pos`, `add_halves`, `midpoint_between` (English only) | 4, 29, 36 | yes |
-| 43 | Order | `le_of_forall_pos_le_add` (English only) | 13, 42 | |
+| 42 | Order | Halves: `two_pos`, `half_pos`, `add_halves`, `midpoint_between` (holes) | 4, 29, 36 | yes |
+| 43 | Order | `le_of_forall_pos_le_add` (hole) | 13, 42 | |
 | 44 | Analysis | Square root: `exists_sqrt`, `sqrt`, its lemmas, over `[CompleteOrderedField F]` | 22, 29, 42 | yes |
 | 45 | Order | `eq_of_forall_pos_abs_sub_lt` (hole) | 27, 43 | |
 | 46 | Vectors | Length, Theorem 1.2.2, unit vectors, triangle inequality 1.2.4 | 21, 36, 41, 44 | yes |

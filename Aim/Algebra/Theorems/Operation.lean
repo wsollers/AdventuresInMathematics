@@ -31,6 +31,13 @@ namespace Aim
 
 universe u
 
+-- ## Reordering addition
+
+/-- Reversing three summands does not change their sum. -/
+lemma add_add_rev {R : Type u} [Add R] [IsAddAssoc R] [IsAddComm R]
+    (a b c : R) : a + b + c = c + (b + a) := by
+  ac_rfl
+
 -- ## Subtraction and division as derived operations
 
 /-- Addition of a negation is subtraction. -/

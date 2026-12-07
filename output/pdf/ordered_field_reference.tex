@@ -24,13 +24,13 @@
   colorlinks=true,
   linkcolor=blue,
   urlcolor=blue,
-  pdftitle={Ordered Field Axioms and Theorem Reference (Numbers.lean)},
+  pdftitle={Ordered Field Axioms and Theorem Reference (Aim.Algebra)},
   pdfauthor={William Sollers}
 }
 
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\footnotesize\sffamily\textbf{\color{navy}Adventures in Mathematics} \;|\; \texttt{Aim.Analysis.Numbers} Reference Card}
+\lhead{\footnotesize\sffamily\textbf{\color{navy}Adventures in Mathematics} \;|\; \texttt{Aim.Algebra} Reference Card}
 \rhead{\footnotesize\sffamily\color{muted}Page \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height \headrulewidth\hfill}}
@@ -65,7 +65,8 @@
 % ============================================================================
 \begin{center}
   {\Large\sffamily\bfseries\color{navy} Axioms of an Ordered Field (\texttt{Field} \& \texttt{OrderedField})}\\[1pt]
-  {\footnotesize\sffamily\color{muted} Carrier $F : \texttt{Type } u$ with primitives $0, 1 \in F$, operations $+, \cdot, -, {}^{-1}$, and relations $\le, <$. Derived operations: $a - b := a + (-b)$ and $a / b := a \cdot b^{-1}$.}
+  {\footnotesize\sffamily\color{muted} Carrier $F : \texttt{Type } u$ with primitives $0, 1 \in F$, operations $+, \cdot, -, {}^{-1}$, and relations $\le, <$. Derived operations: $a - b := a + (-b)$ and $a / b := a \cdot b^{-1}$.}\\[1pt]
+  {\footnotesize\sffamily\color{muted} Bundles: \texttt{Aim/Algebra/Structures/Field.lean}. Laws: \texttt{Aim/Algebra/Laws/} and \texttt{Aim/OrderTheory/OrderRelations.lean}.}
 \end{center}
 \vspace{-2pt}
 
@@ -128,10 +129,10 @@
 \begin{axbox}[title={VII. Order Completeness and the Separate Archimedean Property}]{teal}
 \footnotesize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}X r@{}}
-\textbf{Upper Bound Definition} & For $s : F \to \texttt{Prop}$ and $a \in F,\quad \forall x \in F,\; s(x) \to x \le a$ & \lean{IsUpperBound} \\
-\textbf{Least Upper Bound ($\sup$)} & $\texttt{IsUpperBound } s\; a \;\land\; \forall b \in F,\; \texttt{IsUpperBound } s\; b \to a \le b$ & \lean{IsLeastUpperBound} \\
-\textbf{Order Completeness (LUB)} & Every nonempty $s : F \to \texttt{Prop}$ bounded above has a least upper bound $a \in F$ & \lean{IsOrderComplete} \\
-\textbf{Archimedean Property} & For all $x \in F,\quad \exists n \in \mathbb{N},\; x < \texttt{natCast}(n)$ (separate mixin; follows from completeness) & \lean{ArchimedeanProperty.archimedean} \\
+\textbf{Upper Bound Definition} & For $S : \texttt{Set } F$ and $a \in F,\quad \forall x \in F,\; x \in S \to x \le a$ & \lean{IsUpperBound} \\
+\textbf{Least Upper Bound ($\sup$)} & $\texttt{IsUpperBound } S\; a \;\land\; \forall b \in F,\; \texttt{IsUpperBound } S\; b \to a \le b$ & \lean{IsLUB} / \lean{IsLeastUpperBound} \\
+\textbf{Order Completeness (LUB)} & Every nonempty $S : \texttt{Set } F$ bounded above has a least upper bound $a \in F$ & \lean{IsOrderComplete} \\
+\textbf{Archimedean Property} & For all $x \in F,\quad \exists n \in N,\; x < \texttt{natCast}(n)$, with $N$ a system of natural numbers (separate mixin; follows from completeness) & \lean{ArchimedeanProperty.archimedean} \\
 \end{tabularx}
 \end{axbox}
 
@@ -222,17 +223,72 @@
 \textbf{Addition Reflects $<$ (Cancel)} & For all $a, b, c \in F,\quad a + c < b + c \to a < b$ \quad and \quad $c + a < c + b \to a < b$ & \lean{lt\_of\_add\_lt\_add\_right} / \lean{\_left} \kind{lem} \\
 \textbf{Adding Two $<$ Inequalities} & For all $a, b, c, d \in F,\quad a < b \to c < d \to a + c < b + d$ & \lean{add\_lt\_add} \kind{prop} \\
 \textbf{Subtraction Detects Order} & For all $a, b \in F,\quad (0 \le a - b \leftrightarrow b \le a)$ \quad and \quad $(0 < a - b \leftrightarrow b < a)$ & \lean{sub\_nonneg} / \lean{sub\_pos} \kind{lem} \\
-\textbf{Negation Reverses Order} & For all $a, b \in F,\quad (-a \le -b \leftrightarrow b \le a),\;\; (-a < -b \leftrightarrow b < a),\;\; (a < 0 \to 0 < -a)$ & \lean{neg\_le\_neg\_iff} / \lean{neg\_lt\_neg\_iff} \kind{lem} \\
+\textbf{Negation Reverses Order} & For all $a, b \in F,\quad a \le b \to -b \le -a$ \quad and \quad $a < b \to -b < -a$ & \lean{neg\_le\_neg} / \lean{neg\_lt\_neg} \kind{lem} \\
+\textbf{Negation Reverses Order (iff)} & For all $a, b \in F,\quad (-a \le -b \leftrightarrow b \le a)$ \quad and \quad $(-a < -b \leftrightarrow b < a)$ & \lean{neg\_le\_neg\_iff} / \lean{neg\_lt\_neg\_iff} \kind{lem} \\
+\textbf{Sign of a Negation, Strict (iff)} & For all $a \in F,\quad (-a < 0 \leftrightarrow 0 < a)$ \quad and \quad $(0 < -a \leftrightarrow a < 0)$ & \lean{neg\_lt\_zero} / \lean{neg\_pos} \kind{lem} \\
+\textbf{Sign of a Negation, Non-Strict (iff)} & For all $a \in F,\quad (-a \le 0 \leftrightarrow 0 \le a)$ \quad and \quad $(0 \le -a \leftrightarrow a \le 0)$ & \lean{neg\_le\_zero} / \lean{neg\_nonneg} \kind{lem} \\
+\textbf{Sign of a Negation, Strict} & For all $a \in F,\quad 0 < a \to -a < 0$ \quad and \quad $a < 0 \to 0 < -a$ & \lean{neg\_neg\_of\_pos} \kind{cor} / \lean{neg\_pos\_of\_neg} \kind{lem} \\
+\textbf{Sign of a Negation, Non-Strict} & For all $a \in F,\quad 0 \le a \to -a \le 0$ \quad and \quad $a \le 0 \to 0 \le -a$ & \lean{neg\_nonpos\_of\_nonneg} / \lean{neg\_nonneg\_of\_nonpos} \kind{lem} \\
 \end{tabularx}
 \end{axbox}
 
-\begin{axbox}[title={Group 6: Order, Multiplication, Maximum \& Absolute Value}]{blue}
+\newpage
+
+% ============================================================================
+% PAGE 3: MULTIPLICATION, DIVISION, HALVES AND ABSOLUTE VALUE
+% ============================================================================
+\begin{center}
+  {\Large\sffamily\bfseries\color{navy} Derived Theorems, Continued: Products, Quotients \& Absolute Value}\\[1pt]
+  {\footnotesize\sffamily\color{muted} Order lemmas of \texttt{Aim/Algebra/Theorems/OrderedField/} and \texttt{Aim/Algebra/Theorems/AbsoluteValue.lean}, in the order of the files.}
+\end{center}
+\vspace{-4pt}
+
+\begin{axbox}[title={Group 6: Order \& Multiplication (Products, Squares \& Inverses)}]{blue}
 \scriptsize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X r@{}}
 \textbf{Product of Nonnegatives} & For all $a, b \in F,\quad 0 \le a \to 0 \le b \to 0 \le a \cdot b$ & \lean{mul\_nonneg} \kind{lem} \\
-\textbf{Positive Factor Preserves $<, \le$} & For all $a, b, c \in F,\quad (a < b \to 0 < c \to a c < b c,\; c a < c b)$ and $(a \le b \to 0 \le c \to a c \le b c,\; c a \le c b)$ & \lean{mul\_lt\_mul\_of\_pos\_*} / \lean{mul\_le\_*} \kind{prop} \\
-\textbf{Negative Factor Reverses $<, \le$} & For all $a, b, c \in F,\quad (a < b \to c < 0 \to b c < a c,\; c b < c a)$ and $(a \le b \to c \le 0 \to b c \le a c,\; c b \le c a)$ & \lean{mul\_lt\_mul\_of\_neg\_*} / \lean{mul\_le\_*} \kind{prop} \\
-\textbf{Max Commutativity \& Triangle} & For all $x, y \in F,\quad \max(x, y) = \max(y, x)$ \quad and \quad $|x + y| \le |x| + |y|$ \quad where $|x| := \max(x, -x)$ & \lean{max\_comm} \kind{lem} / \lean{abs\_add\_le} \kind{thm} \\
+\textbf{Positive Factor Preserves $<, \le$} & For all $a, b, c \in F,\quad (a < b \to 0 < c \to a c < b c,\; c a < c b)$ and $(a \le b \to 0 \le c \to a c \le b c,\; c a \le c b)$ & \lean{mul\_lt\_mul\_of\_pos\_*} / \lean{mul\_le\_mul\_of\_nonneg\_*} \kind{prop} \\
+\textbf{Negative Factor Reverses $<, \le$} & For all $a, b, c \in F,\quad (a < b \to c < 0 \to b c < a c,\; c b < c a)$ and $(a \le b \to c \le 0 \to b c \le a c,\; c b \le c a)$ & \lean{mul\_lt\_mul\_of\_neg\_*} / \lean{mul\_le\_mul\_of\_nonpos\_*} \kind{prop} \\
+\textbf{Squares} & For all $a \in F,\quad a \neq 0 \to 0 < a \cdot a$ \quad and \quad $0 \le a \cdot a$ & \lean{mul\_self\_pos} / \lean{mul\_self\_nonneg} \kind{lem} \\
+\textbf{One is Positive} & $(0 : F) < 1$ \quad and \quad $(0 : F) \le 1$ & \lean{zero\_lt\_one} / \lean{zero\_le\_one} \kind{lem} \\
+\textbf{Sign of an Inverse} & For all $a \in F,\quad 0 < a \to 0 < a^{-1}$ \quad and \quad $a < 0 \to a^{-1} < 0$ & \lean{inv\_pos} / \lean{inv\_neg} \kind{lem} \\
+\end{tabularx}
+\end{axbox}
+
+\begin{axbox}[title={Group 7: Order \& Division, Halves \& the $\varepsilon$-Principle}]{teal}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X r@{}}
+\textbf{Sign of a Quotient} & For all $a, b \in F,\quad 0 < a \to 0 < b \to 0 < a / b$ \quad and \quad $0 \le a \to 0 < b \to 0 \le a / b$ & \lean{div\_pos} / \lean{div\_nonneg} \kind{lem} \\
+\textbf{Positive Divisor Preserves $\le, <$} & For all $a, b, c \in F,\quad 0 < c \to (a / c \le b / c \leftrightarrow a \le b)$ \quad and \quad $(a / c < b / c \leftrightarrow a < b)$ & \lean{div\_le\_div\_right} / \lean{div\_lt\_div\_right} \kind{lem} \\
+\textbf{Negative Divisor Reverses $\le$} & For all $a, b, c \in F,\quad c < 0 \to (a / c \le b / c \leftrightarrow b \le a)$ & \lean{div\_le\_div\_right\_of\_neg} \kind{lem} \\
+\textbf{Negative Divisor Reverses $<$} & For all $a, b, c \in F,\quad c < 0 \to (a / c < b / c \leftrightarrow b < a)$ & \lean{div\_lt\_div\_right\_of\_neg} \kind{lem} \\
+\textbf{Clear a Divisor on the Left} & For all $a, b, c \in F,\quad 0 < c \to (a / c \le b \leftrightarrow a \le b \cdot c)$ \quad and \quad $(a / c < b \leftrightarrow a < b \cdot c)$ & \lean{div\_le\_iff} / \lean{div\_lt\_iff} \kind{lem} \\
+\textbf{Clear a Divisor on the Right} & For all $a, b, c \in F,\quad 0 < c \to (a \le b / c \leftrightarrow a \cdot c \le b)$ \quad and \quad $(a < b / c \leftrightarrow a \cdot c < b)$ & \lean{le\_div\_iff} / \lean{lt\_div\_iff} \kind{lem} \\
+\textbf{Two \& Halves are Positive} & $(0 : F) < 2$ \quad and, for all $\varepsilon \in F,\quad 0 < \varepsilon \to 0 < \varepsilon / 2$ & \lean{two\_pos} \kind{cor} / \lean{half\_pos} \kind{lem} \\
+\textbf{Sum of the Two Halves} & For all $x \in F,\quad x / 2 + x / 2 = x$ & \lean{add\_halves} \kind{lem} \\
+\textbf{Midpoint Lies Between} & For all $x, y \in F,\quad x < y \to x < (x + y) / 2 \;\land\; (x + y) / 2 < y$ & \lean{midpoint\_between} \kind{thm} \\
+\textbf{$\varepsilon$-Principle for $\le$} & For all $x, y \in F,\quad (\forall \varepsilon,\; 0 < \varepsilon \to x \le y + \varepsilon) \to x \le y$ & \lean{le\_of\_forall\_pos\_le\_add} \kind{thm} \\
+\end{tabularx}
+\end{axbox}
+
+\begin{axbox}[title={Group 8: Maximum \& Absolute Value ($|x| := \max(x, -x)$)}]{amber}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X r@{}}
+\textbf{Max is Commutative} & For all $x, y \in F,\quad \max(x, y) = \max(y, x)$ & \lean{max\_comm} \kind{lem} \\
+\textbf{The Definition} & For all $x \in F,\quad |x| = \max(x, -x)$ & \lean{abs\_eq\_max} \kind{thm} \\
+\textbf{The Two Branches of the Definition} & For all $x \in F,\quad x \le -x \to |x| = -x$ \quad and \quad $\lnot(x \le -x) \to |x| = x$ & \lean{abs\_eq\_neg\_of\_le\_neg} / \lean{abs\_eq\_self\_of\_not\_le\_neg} \kind{thm} \\
+\textbf{An Element is at most its Absolute Value} & For all $x \in F,\quad x \le |x|$ \quad and \quad $-x \le |x|$ & \lean{le\_abs\_self} / \lean{neg\_le\_abs\_self} \kind{lem} \\
+\textbf{Value by Sign} & For all $x \in F,\quad 0 \le x \to |x| = x$ \quad and \quad $x < 0 \to |x| = -x$ & \lean{abs\_of\_nonneg} / \lean{abs\_of\_neg} \kind{lem} \\
+\textbf{Zero \& Nonnegativity} & $|0| = 0$ \quad and, for all $x \in F,\quad 0 \le |x|$ & \lean{abs\_zero} \kind{thm} / \lean{abs\_nonneg} \kind{prop} \\
+\textbf{Zero Test} & For all $x \in F,\quad |x| = 0 \leftrightarrow x = 0$ & \lean{abs\_eq\_zero\_iff} \kind{prop} \\
+\textbf{Symmetry} & For all $x, y \in F,\quad |-x| = |x|$ \quad and \quad $|x - y| = |y - x|$ & \lean{abs\_neg} / \lean{abs\_sub\_comm} \kind{lem} \\
+\textbf{Bound from Both Sides} & For all $x, a \in F,\quad x \le a \to -x \le a \to |x| \le a$ & \lean{abs\_le\_of\_le\_of\_neg\_le} \kind{lem} \\
+\textbf{Bounds as Intervals} & For all $x, a \in F,\quad (|x| \le a \leftrightarrow -a \le x \land x \le a)$ \quad and \quad $(|x| < a \leftrightarrow -a < x \land x < a)$ & \lean{abs\_le\_iff} / \lean{abs\_lt\_iff} \kind{prop} \\
+\textbf{$\varepsilon$-Neighbourhood} & For all $x, y, \varepsilon \in F,\quad |x - y| < \varepsilon \leftrightarrow y - \varepsilon < x \land x < y + \varepsilon$ & \lean{abs\_sub\_lt\_iff} \kind{cor} \\
+\textbf{Triangle Inequality} & For all $x, y \in F,\quad |x + y| \le |x| + |y|$ & \lean{abs\_add\_le} \kind{thm} \\
+\textbf{Absolute Value of a Product} & For all $x, y \in F,\quad |x \cdot y| = |x| \cdot |y|$ & \lean{abs\_mul} \kind{prop} \\
+\textbf{Reverse Triangle Inequality} & For all $x, y \in F,\quad \bigl|\,|x| - |y|\,\bigr| \le |x - y|$ & \lean{abs\_abs\_sub\_abs\_le\_abs\_sub} \kind{cor} \\
+\textbf{$\varepsilon$-Principle for $=$} & For all $x, y \in F,\quad (\forall \varepsilon,\; 0 < \varepsilon \to |x - y| < \varepsilon) \to x = y$ & \lean{eq\_of\_forall\_pos\_abs\_sub\_lt} \kind{thm} \\
 \end{tabularx}
 \end{axbox}
 

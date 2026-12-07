@@ -99,7 +99,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Algebra/Laws/`](Aim/Algebra/Laws/) — One class per axiom. [`Operation.lean`](Aim/Algebra/Laws/Operation.lean): associativity, commutativity, identity, inverse, distributivity. [`Ordered.lean`](Aim/Algebra/Laws/Ordered.lean): the order compatible with `+` and `*`.
    - [`Aim/Algebra/Structures/Field.lean`](Aim/Algebra/Structures/Field.lean) — The bundles `Field`, `OrderedField` and `CompleteOrderedField` (the axiomatic interface for the real numbers), with subtraction, division and absolute value as derived operations.
    - [`Aim/Algebra/Structures/PositiveCone.lean`](Aim/Algebra/Structures/PositiveCone.lean) — The positive cone, a second basis for "ordered": a set of positive elements, and the order it defines. The statements that it agrees with `OrderedField` are learner exercises in [`Theorems/PositiveCone.lean`](Aim/Algebra/Theorems/PositiveCone.lean).
-   - [`Aim/Algebra/Theorems/`](Aim/Algebra/Theorems/) — The derived lemmas: [`Operation`](Aim/Algebra/Theorems/Operation.lean) (lemmas that assume only the laws they use), [`Field`](Aim/Algebra/Theorems/Field.lean), [`OrderedField`](Aim/Algebra/Theorems/OrderedField.lean), [`AbsoluteValue`](Aim/Algebra/Theorems/AbsoluteValue.lean), [`CompleteOrderedField`](Aim/Algebra/Theorems/CompleteOrderedField.lean).
+   - [`Aim/Algebra/Theorems/`](Aim/Algebra/Theorems/) — The derived lemmas: [`Operation`](Aim/Algebra/Theorems/Operation.lean) (lemmas that assume only the laws they use), [`Field`](Aim/Algebra/Theorems/Field.lean), [`OrderedField`](Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean), [`AbsoluteValue`](Aim/Algebra/Theorems/AbsoluteValue.lean), [`CompleteOrderedField`](Aim/Algebra/Theorems/CompleteOrderedField.lean).
    - [`Aim/Algebra/Numerals.lean`](Aim/Algebra/Numerals.lean) — What a numeral such as `2` means in a type with `1` and addition.
    - [`Aim/Algebra/Archimedean.lean`](Aim/Algebra/Archimedean.lean) — The cast from the natural numbers and the Archimedean property. The one Algebra file that imports a number system.
    - [`Aim/Algebra/OrderedField_Lemmas.md`](Aim/Algebra/OrderedField_Lemmas.md) — Statement-only worklist of derived lemmas.
@@ -128,7 +128,9 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/ModelTheory/Completeness.lean`](Aim/ModelTheory/Completeness.lean) — Henkin construction, Gödel's Completeness Theorem, and Compactness.
    - [`Aim/ModelTheory/ModelTheoryAggregator.lean`](Aim/ModelTheory/ModelTheoryAggregator.lean) — Aggregator.
 15. **Metric Spaces** (declarations in `namespace Aim`; the type's own operations will be in `Aim.MetricSpace`)
-   - [`Aim/MetricSpaces/MetricSpace.lean`](Aim/MetricSpaces/MetricSpace.lean) — Everything stated with a distance: metric axioms, balls, open and closed sets, bounded sets, Cauchy sequences, complete metric spaces. It does not depend on topology. So far it holds only the `Distance` structure.
+   - [`Aim/MetricSpaces/Metric/Metric.lean`](Aim/MetricSpaces/Metric/Metric.lean) — What a metric is, the theorems that hold for every metric, and examples of metrics. It does not depend on topology. The first definitions are being written.
+   - [`Aim/MetricSpaces/Metric/MetricAggregator.lean`](Aim/MetricSpaces/Metric/MetricAggregator.lean) — Aggregator.
+   - `Aim/MetricSpaces/Spaces/` — Metric spaces: a set together with a metric on it. Empty so far.
    - [`Aim/MetricSpaces/MetricSpacesAggregator.lean`](Aim/MetricSpaces/MetricSpacesAggregator.lean) — Aggregator.
    - Design: [`architecture/spaces-and-euclidean-notes.md`](architecture/spaces-and-euclidean-notes.md).
 16. **Topology** (`namespace Aim.Topology`; stubs)

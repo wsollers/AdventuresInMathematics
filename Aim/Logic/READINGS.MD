@@ -81,6 +81,7 @@
 | [Enderton](https://drive.google.com/file/d/1F6Qas73DDhcLVogF0uXLcYOZT8M0co0i/view) | Ch. 2 **§2.2**, p. **80** onward, and **§§2.4–2.6**, from pp. **109, 131, 147** | Models, deductive calculus, soundness/completeness, models of theories. |
 | [Hodel — *An Introduction to Mathematical Logic*](https://drive.google.com/file/d/1dvvow8WnYv6OmlWJVlGxiHpq8Mg4bLpx/view) | Ch. 1 **§1.3** p. **7**, Ch. 2 **§2.1** p. **48**, Ch. 3 **§3.6** p. **117** | The notion of a formal system, propositional grammar, and Gentzen-style proof systems. |
 | [van Dalen](https://drive.google.com/file/d/1XtPJCdPPMM2MjAOBal4U81A-lXEU9ud0/view) | Ch. 1 **§1.4** p. **30**, Ch. 2 **§2.8** p. **91** | Natural deduction introduction/elimination rules. |
+| Prawitz — *Natural Deduction: A Proof-Theoretical Study* (no Drive link recorded yet) | Sections not yet assigned | Natural deduction for minimal, intuitionistic and classical logic; the inversion principle; normal deductions. Added on 6 December 2026. |
 
 **Mastery checkpoint:** Explain separately: is this text a WFF? is it true in a model? does it follow from assumptions in all models? does a derivation prove it? A proof *checker* and proof *searcher* are not the same operation.
 

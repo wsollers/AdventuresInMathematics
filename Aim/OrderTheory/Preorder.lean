@@ -106,6 +106,53 @@ lemma lt_of_le_of_lt {F : Type u} [Preorder F] {a b c : F}
     rw [IsLTIffLENotLE.lt_iff_le_not_le] at hbc
     exact hbc.2 hcb
 
+-- ## Bridges to core Lean: chains with `calc` that contain `<`
+--
+-- `calc` joins two steps of a chain with an instance of core Lean's `Trans`
+-- class. The instance for `≤` followed by `≤` is in `OrderRelations.lean`.
+-- These three cover the chains in which a step is strict; the result is
+-- strict as soon as one step is.
+--
+--   calc a ≤ b := hab
+--     _ < c := hbc        -- the chain proves a < c
+
+/-- A step `a < b` followed by a step `b < c` gives `a < c`. For `calc`. -/
+instance {F : Type u} [Preorder F] :
+    Trans (α := F) (· < ·) (· < ·) (· < ·) :=
+  ⟨lt_trans⟩
+
+/-- A step `a < b` followed by a step `b ≤ c` gives `a < c`. For `calc`. -/
+instance {F : Type u} [Preorder F] :
+    Trans (α := F) (· < ·) (· ≤ ·) (· < ·) :=
+  ⟨lt_of_lt_of_le⟩
+
+/-- A step `a ≤ b` followed by a step `b < c` gives `a < c`. For `calc`. -/
+instance {F : Type u} [Preorder F] :
+    Trans (α := F) (· ≤ ·) (· < ·) (· < ·) :=
+  ⟨lt_of_le_of_lt⟩
+
+-- The same three for a descending chain. `a > b` is notation for `b < a`,
+-- so each is the lemma above with the two steps in the other order. The
+-- instance for `≥` followed by `≥` is in `OrderRelations.lean`.
+--
+--   calc a ≥ b := hab
+--     _ > c := hbc        -- the chain proves a > c
+
+/-- A step `a > b` followed by a step `b > c` gives `a > c`. For `calc`. -/
+instance {F : Type u} [Preorder F] :
+    Trans (α := F) (· > ·) (· > ·) (· > ·) :=
+  ⟨fun hab hbc => lt_trans hbc hab⟩
+
+/-- A step `a > b` followed by a step `b ≥ c` gives `a > c`. For `calc`. -/
+instance {F : Type u} [Preorder F] :
+    Trans (α := F) (· > ·) (· ≥ ·) (· > ·) :=
+  ⟨fun hab hbc => lt_of_le_of_lt hbc hab⟩
+
+/-- A step `a ≥ b` followed by a step `b > c` gives `a > c`. For `calc`. -/
+instance {F : Type u} [Preorder F] :
+    Trans (α := F) (· ≥ ·) (· > ·) (· > ·) :=
+  ⟨fun hab hbc => lt_of_lt_of_le hbc hab⟩
+
 -- 1. Relation Refinement (Two preorders on the same carrier type `P`)
 /-- `B` dominates/refines `A` as a preorder relation on `P`: every comparison in `A` holds in `B`. -/
 def PreorderDominates {P : Type u} (A B : Preorder P) : Prop :=

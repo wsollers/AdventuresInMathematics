@@ -180,7 +180,7 @@
     "back": "For all $x, y \\in F,\\; x = x$ \\; and \\; $x = y \\to y = x$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean",
       "declaration": "rfl"
     },
     "prerequisites": [],
@@ -199,7 +199,7 @@
     "back": "For all $x, y \\in F,\\; x = y \\to f(x) = f(y)$ \\; (e.g.\\ add $-a$ to both sides)",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean",
       "declaration": "congrArg (· + -a) h"
     },
     "prerequisites": [],
@@ -218,7 +218,7 @@
     "back": "Replace left-hand side of $=$ or $\\leftrightarrow$ with right-hand side (or reverse with $\\leftarrow$)",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField.lean",
+      "lean": "Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean",
       "declaration": "rw [thm]"
     },
     "prerequisites": [],
