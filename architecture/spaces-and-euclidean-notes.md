@@ -1870,6 +1870,27 @@ are unchanged, and the "Needs" column was not revisited.
 - No step states a vector space or a normed space. Their form is recorded
   under "Decisions of 7 December 2026" for when Johnston reaches them.
 
+Sequence for step 1, given by the user on 7 December 2026 after the designs
+were merged into `main`: "establish Topology and topological space then
+pivot to Metric spaces and then to vector spaces to get things laid in to
+start proving". Step 1 is therefore done in three parts, in this order. The
+step numbers are unchanged.
+
+- **1a. Topology.** `IsTopology`, `TopologicalSpace` and
+  `TopologicalSpace.IsOpen`, in
+  [Aim/Topology/TopologicalSpace.lean](../Aim/Topology/TopologicalSpace.lean).
+  The three declarations compile with the single import
+  `Aim.SetTheory.Interface.Collection`.
+- **1b. Metric space.** The class `MetricSpace`, which replaces the
+  structure `Metric` in
+  [Aim/MetricSpaces/Metric/Metric.lean](../Aim/MetricSpaces/Metric/Metric.lean).
+- **1c. Vector space.** `AddCommGroup` and `VectorSpace`. This replaces the
+  line above that says no step states a vector space. The normed space is
+  not part of it.
+
+The set coercion is first needed by the subspace of step 11. Where it is
+written, and whether with part 1a, is the user's choice.
+
 Choices to make when the step is reached:
 
 - Step 1: Sutherland requires a metric space to be nonempty. The class does

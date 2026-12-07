@@ -1154,6 +1154,12 @@ Listing an item does not authorize work on it in an unrelated task.
   structure `Metric X R` and `lake build` was not rerun. The design is a
   record, not authorization to write the definitions; the vector space and
   the normed space are not in the order of work.
+- **Sequence for step 1 (7 December 2026):** the designs were merged into
+  `main` and the user set the order for laying in the definitions:
+  topology and topological space, then the metric space, then the vector
+  space, "to get things laid in to start proving". The order of work
+  records this as parts 1a, 1b and 1c of step 1. Nothing is written in
+  `Aim/` yet.
 - **Status:** active since 6 December 2026 (sequence revised by the user on
   5 December 2026). The folder layout is in place and the implementation
   discussion has been held. The user writes the definitions, statements and
