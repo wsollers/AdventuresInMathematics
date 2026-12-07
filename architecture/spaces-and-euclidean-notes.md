@@ -9,6 +9,11 @@ discussion: decided so far" records the answers reached, and "Order of work:
 the gaps sorted by dependence" at the end is the list of steps to work
 through.
 
+Revised on 7 December 2026: the user replaced the pair design of a metric
+space with a class on the set of points. "Decisions of 7 December 2026",
+placed before the order of work, records the new design with the Lean that
+was compiled for it. The passages it supersedes are marked where they stand.
+
 ## What I hope to accomplish
 
 I want to begin taking coherent notes on linear algebra and metric topology,
@@ -191,6 +196,11 @@ Imports run one way. The metric folder imports sets and algebra. `Topology/`
 imports sets only. One joining file imports both. `Analysis/` imports the
 metric folder.
 
+Changed on 7 December 2026: a metric space now carries its topology, so the
+file that defines a metric space imports the definition of a topological
+space (the class and `IsOpen`, not the theory). `Topology/` still imports
+sets only. Which files hold what is not settled.
+
 ### A metric space and a topology are independent structures on a set
 
 | Layer | What it is | What it needs |
@@ -204,6 +214,12 @@ The two meet in one theorem: the open sets of a metric space form a topology.
 It points one way, from the metric to the topology. Mathlib builds the
 topology into its metric space; this project derives it instead.
 
+Changed on 7 December 2026: the project now stores the topology in the
+metric space as well, filled in from the distance unless it is given. The
+theorem above is still stated; it is the proof that the stored topology is
+the one the distance gives. The reason is the diamond described under
+"Decisions of 7 December 2026".
+
 In Lean the layers are one type with structures attached. `F` alone is the
 bare set, `[CompleteOrderedField F]` is the field, and a metric structure on
 `F` is the real line. Only `Rn`, which is to carry several distances on the
@@ -216,6 +232,11 @@ chose the pair form, in which a metric space is a structure with its carrier
 as the first component; see "Implementation discussion: decided so far".
 Several distances on the same tuples are then several pairs, and no wrapper
 type is needed.
+
+On 7 December 2026 the user returned to structures as classes on a type; see
+"Decisions of 7 December 2026". A second distance on the same tuples then
+needs a second name for the type of points, as the paragraph before this one
+says.
 
 ### What belongs to the metric folder
 
@@ -290,9 +311,11 @@ The relevant existing repository material is:
 - [Field interfaces](../Aim/Algebra/Structures/Field.lean), including
   `CompleteOrderedField`.
 - [Intervals](../Aim/OrderTheory/Intervals.lean).
-- [Metric-space file](../Aim/MetricSpaces/Metric/Metric.lean), currently
-  containing a nonnegative `Distance` structure rather than the full
-  metric-space axioms.
+- [Metric-space file](../Aim/MetricSpaces/Metric/Metric.lean). On
+  6 December 2026 it contained a nonnegative `Distance` structure rather
+  than the full metric-space axioms. On 7 December 2026 it contains the
+  structure `Metric X R`, with the metric axioms as five fields, and the
+  absolute-value metric on an ordered field with its five proofs open.
 - [Coordinate-space scaffold](../Aim/Algebra/CoordinateSpace/CoordinateSpace.lean).
 - [Euclidean-space scaffold](../Aim/Analysis/Euclidean/Euclidean.lean).
 - [Finite-dimensional vector-space scaffold](../Aim/Algebra/FiniteVectorSpaces/FiniteVectorSpaces.lean).
@@ -439,6 +462,13 @@ Decided by the user on 6 December 2026, after the layout was in place. The
 Lean below is a sketch that was compiled against the project in a scratch
 file. None of it is in `Aim/` yet, and the exact fields are not fixed.
 
+Superseded in part on 7 December 2026. The next two sections, on the pair
+and on named spaces, are replaced by "Decisions of 7 December 2026": the set
+of points is a type, the structure is a class on it, and a named space is an
+instance. They are kept here as the record of what was decided on
+6 December and why. The two sections after them, on the two meanings of
+"complete" and on the hypothesis for theorems about the real numbers, stand.
+
 ### A metric space is the pair `(X, d)`
 
 This answers question 1, and question 4 falls away.
@@ -532,6 +562,965 @@ an interval is connected, and a bounded set has a diameter.
 
 Questions 2 (the exact fields), 3, 5, 6, 7, 8 and 9 above.
 
+After 7 December 2026: question 1 has a new answer (a class, with the field
+of values as a second parameter). Question 4 returns: Euclidean space needs
+a name of its own for its type of points if the same tuples are also to
+carry the max distance. Question 5 is answered as to form (an abelian group
+with a scalar multiplication), not as to when it is written. Question 7
+changes: the theorem joining the two meanings of "open" is stated in the
+metric folder, which now imports the definition of a topological space.
+Questions 2, 3, 6, 8 and 9 are as they were.
+
+## Decisions of 7 December 2026
+
+The user judged that the pair of 6 December would hit a wall and force a
+rewrite later, and asked for a design that follows Lean and Mathlib: a class
+on a type, with a topological space under a metric space under a normed
+space. The design below was reached in discussion that day. Every piece of
+Lean in this section was compiled against the project with Lean 4.32.1 in a
+scratch file. None of it is in `Aim/`. Its law proofs are `sorry`; the
+equalities between instances listed under "What was checked" are proved.
+
+This section is a record of decisions. It does not authorize writing the
+definitions. The user writes them, in the order of work.
+
+### Decided by the user
+
+- **The set of points is a type and the structure is a class on it.**
+  `X : Type u` is the set, `x : X` is a point, `S : Set X` is a subset, and
+  `C : Collection X` is a collection of subsets. "Let \((X,d)\) be a metric
+  space" is `{X : Type u} [MetricSpace X R]`. This replaces the pair, in
+  which the set was the field `carrier`.
+- **A set becomes a set of points by one coercion.** A subset `S : Set X`
+  written where a type is expected stands for its elements. So any set, an
+  interval, a relation or the graph of a function can be given a topology or
+  a metric, and then more structure. "Let \(S\) be a set and \(T\) a
+  topology on \(S\)" is `(S : Set X) [TopologicalSpace S]`.
+- **A topology is defined as in the books.** `IsTopology T` says that the
+  collection `T` is a topology on `X`. A topological space is a set for
+  which a topology has been specified. An open set is a member of it.
+- **A metric space carries its topology.** It is filled in from the
+  distance unless it is given, and it is given only for spaces built from
+  other spaces (a subset, later a product). The user's words: the standard
+  topology and metric, "deviating only when circumstances change".
+- **Each shared notion has two definitions, joined by a stated theorem.**
+  `MetricSpace.IsOpen` is Sutherland's definition with balls.
+  `TopologicalSpace.IsOpen` is membership in the topology. The theorem that
+  they agree is a textbook theorem and is stated as one. This is the
+  decision of 6 December, kept.
+- **A vector space is an abelian group with a scalar multiplication.** It is
+  written `[AddCommGroup V] [VectorSpace F V]`. The class of a vector space
+  holds only the four axioms that mention scalars.
+
+### The adapter
+
+```lean
+/-- A set used where a set of points is expected: its elements. -/
+instance {X : Type u} : CoeSort (Set X) (Type u) :=
+  ⟨fun S => {x : X // x ∈ S}⟩
+```
+
+A point `p` of `S` is an element `p.val` of `X` together with a proof
+`p.property` that it belongs to `S`. The coercion uses membership only, so
+it does not treat a set as a predicate. The project has no such instance
+yet.
+
+### Topology
+
+```lean
+/-- `T` is a topology on `X`. -/
+structure IsTopology {X : Type u} (T : Collection X) : Prop where
+  empty_mem : ∅ ∈ T
+  univ_mem : Set.univ ∈ T
+  sUnion_mem : ∀ C : Collection X, C ⊆ T → ⋃₀ C ∈ T
+  inter_mem : ∀ U V : Set X, U ∈ T → V ∈ T → U ∩ V ∈ T
+
+/-- A topological space: a set `X` for which a topology has been specified. -/
+class TopologicalSpace (X : Type u) where
+  opens : Collection X
+  isTopology : IsTopology opens
+
+/-- A subset `U` of `X` is open: it belongs to the topology. -/
+def TopologicalSpace.IsOpen {X : Type u} [TopologicalSpace X] (U : Set X) : Prop :=
+  U ∈ opens
+
+/-- A subset of a topological space is a topological space. -/
+instance TopologicalSpace.subspace {X : Type u} [TopologicalSpace X] (S : Set X) :
+    TopologicalSpace S where
+  opens := {U | ∃ V : Set X, IsOpen V ∧ U = {p | p.val ∈ V}}
+  isTopology := sorry
+```
+
+Sources, both read on 7 December 2026:
+
+| Lean | Munkres, *Topology*, p. 76 | Sutherland, Definition 7.1, p. 77 |
+| --- | --- | --- |
+| `empty_mem`, `univ_mem` | (1) \(\varnothing\) and \(X\) are in \(T\) | (T1) |
+| `sUnion_mem` | (2) the union of any subcollection | (T3) |
+| `inter_mem` | (3) the intersection of any finite subcollection | (T2) the intersection of any two sets |
+| `TopologicalSpace` | "A set \(X\) for which a topology \(T\) has been specified" | the pair \((X,T)\) |
+| `IsOpen` | "\(U\) belongs to the collection \(T\)" | the members of \(T\) are the open sets |
+
+- The intersection axiom is Sutherland's, for two sets. Munkres's form needs
+  a notion of "finitely many" (step 54). Sutherland notes that the finite
+  case follows by induction.
+- Sutherland requires \(X\) to be non-empty; Munkres does not. The class
+  does not require it.
+- Two topologies on one set are two collections, with no second type:
+  `IsTopology T₁` and `IsTopology T₂`, compared by inclusion.
+
+### Metric space
+
+```lean
+/-- Open by balls, stated for a bare distance function. -/
+def TopologicalSpace.BallOpen {X : Type u} {R : Type v} [OrderedField R]
+    (d : X → X → R) (U : Set X) : Prop :=
+  ∀ x : X, x ∈ U → ∃ r : R, 0 < r ∧ {y | d x y < r} ⊆ U
+
+/-- The topology of a distance function. -/
+@[reducible] def TopologicalSpace.ofDist {X : Type u} {R : Type v} [OrderedField R]
+    (d : X → X → R) : TopologicalSpace X where
+  opens := {U | BallOpen d U}
+  isTopology := sorry
+
+class MetricSpace (X : Type u) (R : outParam (Type v)) [OrderedField R] where
+  dist : X → X → R
+  dist_self : ∀ x : X, dist x x = 0
+  dist_nonneg : ∀ x y : X, 0 ≤ dist x y
+  eq_of_dist_eq_zero : ∀ x y : X, dist x y = 0 → x = y
+  dist_triangle : ∀ x y z : X, dist x z ≤ dist x y + dist y z
+  dist_comm : ∀ x y : X, dist x y = dist y x
+  /-- The topology of the space. Filled in from `dist` unless given. -/
+  toTopologicalSpace : TopologicalSpace X := TopologicalSpace.ofDist dist
+  /-- The stored topology is the one the distance gives. -/
+  isOpen_iff_ballOpen : ∀ U : Set X, toTopologicalSpace.IsOpen U ↔ BallOpen dist U := by
+    intro U; exact Set.mem_setOf_iff
+
+export MetricSpace (dist)
+attribute [reducible] MetricSpace.toTopologicalSpace
+attribute [instance] MetricSpace.toTopologicalSpace
+
+def MetricSpace.ball {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (x : X) (r : R) : Set X :=
+  {y | dist x y < r}
+
+/-- Sutherland's definition of an open set of a metric space. -/
+def MetricSpace.IsOpen {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (U : Set X) : Prop :=
+  ∀ x : X, x ∈ U → ∃ r : R, 0 < r ∧ ball x r ⊆ U
+
+/-- The joining theorem. -/
+theorem MetricSpace.isOpen_iff_isOpen {X : Type u} {R : Type v} [OrderedField R]
+    [MetricSpace X R] (U : Set X) :
+    MetricSpace.IsOpen U ↔ TopologicalSpace.IsOpen U :=
+  (isOpen_iff_ballOpen U).symm
+
+/-- The line: an ordered field with the usual distance. Its topology is the default. -/
+instance MetricSpace.line {F : Type u} [OrderedField F] : MetricSpace F F where
+  dist x y := abs (x - y)
+  ...
+
+/-- A subset of a metric space is a metric space. Its topology is given, and
+the agreement is proved once, here. -/
+instance MetricSpace.subspace {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (S : Set X) : MetricSpace S R where
+  dist p q := dist p.val q.val
+  dist_self p := dist_self p.val
+  dist_nonneg p q := dist_nonneg p.val q.val
+  eq_of_dist_eq_zero p q h := Subtype.ext (eq_of_dist_eq_zero p.val q.val h)
+  dist_triangle p q r := dist_triangle p.val q.val r.val
+  dist_comm p q := dist_comm p.val q.val
+  toTopologicalSpace := TopologicalSpace.subspace S
+  isOpen_iff_ballOpen := sorry
+```
+
+- The five axioms are the five fields of the structure `Metric X R` in
+  [Metric.lean](../Aim/MetricSpaces/Metric/Metric.lean), unchanged.
+- `R` is an `outParam`: the set of points fixes the field of values. Without
+  it `dist x y = 0` does not elaborate, because nothing says where `0`
+  lives. The price is one field of values for each set of points.
+- A named space is an instance. `MetricSpace.line` is the instance on `F`
+  for `[OrderedField F]`. A complete ordered field is an ordered field, so
+  the real line needs no instance of its own.
+- The two `sorry` fields are real theorems: that the sets open by balls
+  form a topology, and that the subspace topology of a subset is the
+  topology of the restricted distance.
+
+### Why the metric space carries its topology: the diamond
+
+A subset `S` of a metric space `X` reaches a topology by two routes.
+
+```
+            MetricSpace X
+           /             \
+  TopologicalSpace X    MetricSpace S
+           \             /
+          TopologicalSpace S
+```
+
+Route 1 takes the topology of `X` and cuts it down to `S`. Route 2 cuts the
+distance down to `S` and takes its topology. The two collections are equal,
+by a theorem. Lean compares instances by unfolding definitions, not by
+theorems, so when the topology is derived from the distance by an instance
+the two routes are different objects. This was compiled:
+
+- `route1 S = route2 S := rfl` fails.
+- "An open ball is open", proved for every metric space, is rejected for a
+  ball of `S`. The goal's `IsOpen` uses route 1 and the theorem's uses
+  route 2. Both print as `IsOpen (ball p r)`.
+
+With the topology stored, the subspace instance hands in route 1 and proves
+the agreement once. Route 2 then reads the stored field, which is route 1,
+and both statements above compile. The same shape will appear for products,
+for tuples, and for the line once it has an order topology.
+
+### Vector space
+
+```lean
+/-- An abelian group written with `+`. -/
+class AddCommGroup (X : Type u) extends AddCommMonoid X, Neg X, IsAddNeg X
+
+/-- A field is an abelian group under `+`. -/
+instance {F : Type u} [Field F] : AddCommGroup F := {}
+
+/-- A vector space over `F`: an abelian group `V` with a scalar multiplication. -/
+class VectorSpace (F : Type u) (V : Type v) [Field F] [AddCommGroup V] extends SMul F V where
+  smul_add : ∀ (a : F) (v w : V), a • (v + w) = a • v + a • w
+  add_smul : ∀ (a b : F) (v : V), (a + b) • v = a • v + b • v
+  mul_smul : ∀ (a b : F) (v : V), (a * b) • v = a • (b • v)
+  one_smul : ∀ v : V, (1 : F) • v = v
+```
+
+- `+` on `V` comes from `AddCommGroup V`, which names no field. A statement
+  about `+` alone is stated once for an abelian group and serves a field and
+  a vector space alike.
+- One set can be a vector space over two fields with one `+`.
+- `AddCommGroup` is the next bundle after `AddCommMonoid` in
+  [Monoid.lean](../Aim/Algebra/Structures/Monoid.lean). A field is an
+  instance with no new proof; the instance needs
+  [Theorems/Field.lean](../Aim/Algebra/Theorems/Field.lean) for the law
+  `a + 0 = a`.
+- `SMul` and `•` are Lean's own, as `Add` and `+` are.
+- A subspace is a subset that contains zero and is closed under `+` and
+  `•`. It is a vector space through the coercion, given that hypothesis.
+  This was compiled with the earlier form of the class, not with this one.
+
+### Recommended in the discussion, not confirmed by the user
+
+- **`IsMetric d` beside the class**, as `IsTopology T` is beside
+  `TopologicalSpace`. The class of a metric space has two fields that are in
+  no textbook. A predicate holding Sutherland's axioms and nothing else
+  would be the textbook definition, and two metrics on one set could be
+  compared as plain functions. The same for a norm.
+- **A normed space carries its metric**, as a metric space carries its
+  topology:
+
+  ```lean
+  class NormedSpace (F : outParam (Type u)) (V : Type v) [OrderedField F] [AddCommGroup V]
+      [VectorSpace F V] extends MetricSpace V F where
+    norm : V → F
+    norm_nonneg : ∀ v : V, 0 ≤ norm v
+    eq_zero_of_norm_eq_zero : ∀ v : V, norm v = 0 → v = 0
+    norm_smul : ∀ (a : F) (v : V), norm (a • v) = abs a * norm v
+    norm_add_le : ∀ v w : V, norm (v + w) ≤ norm v + norm w
+    /-- The stored distance is the one the norm gives. -/
+    dist_eq : ∀ v w : V, dist v w = norm (v + -w)
+
+  /-- The line as a normed space. It is given the metric the line already has. -/
+  instance NormedSpace.line {F : Type u} [OrderedField F] : NormedSpace F F where
+    toMetricSpace := MetricSpace.line
+    norm := abs
+    dist_eq _ _ := rfl
+    ...
+  ```
+
+  The user asked for this as a stress test and for opinions on it, and did
+  not say yes or no. The scalar field is an `outParam`, as the field of
+  values of a metric is: the test with tuples showed it has to be.
+- **Write only what step 1 needs now.** The vector space and the normed
+  space wait until Johnston reaches them.
+
+### What was checked
+
+On the line, with all of the above in one file:
+
+| Check | Result |
+| --- | --- |
+| The metric of the normed line is the line's metric | `rfl` |
+| The `+` of the abelian group on `F` is the field's `+` | `rfl` |
+| Theorems about a normed space prove `abs x = dist x 0` and `dist (a * x) (a * y) = abs a * dist x y` | apply directly |
+| `MetricSpace.IsOpen U` gives `TopologicalSpace.IsOpen U` | the joining theorem |
+| `dist p q` for points of `Set.Icc 0 1` | found with nothing declared |
+| The two topologies of `Set.Icc 0 1` are one | `rfl` |
+| A set `S` with a topology of its own | `(S : Set X) [TopologicalSpace S]` |
+
+Each `rfl` was run with `with_reducible_and_instances`, the setting Lean
+uses when it compares instances. Also compiled, in other files: a relation
+and the graph of a function as topological spaces, and a second metric on
+the same points through a second name for the type
+(`def Discrete (X : Type u) : Type u := X`).
+
+### Tuples and coordinate systems
+
+Asked by the user later on 7 December 2026, before accepting the design:
+does it still work with tuples and coordinate systems? It does. This
+subsection records a test, not decisions. The finite sum, the finite
+maximum and the square root in it are stand-ins for steps 3 and 44.
+
+What was built on top of the design:
+
+```lean
+/-- A tuple with `n` coordinates in `F`. Algebra, and no distance. -/
+abbrev Tuple (F : Type u) (n : Nat) : Type u := Fin n → F
+
+instance Tuple.addCommGroup {F : Type u} [Field F] {n : Nat} : AddCommGroup (Tuple F n) where
+  add v w := fun i => v i + w i
+  zero := fun _ => 0
+  neg v := fun i => -v i
+  ...
+
+instance Tuple.vectorSpace {F : Type u} [Field F] {n : Nat} : VectorSpace F (Tuple F n) where
+  smul a v := fun i => a * v i
+  ...
+
+/-- The standard coordinate vector `e i`. -/
+def Tuple.basis {F : Type u} [Field F] {n : Nat} (i : Fin n) : Tuple F n :=
+  fun j => if i = j then 1 else 0
+
+/-- The dot product. -/
+def Tuple.dot {F : Type u} [Field F] {n : Nat} (v w : Tuple F n) : F :=
+  finSum fun i => v i * w i
+
+/-- The product topology on tuples of points of a topological space. -/
+instance TopologicalSpace.tuple {X : Type u} [TopologicalSpace X] {n : Nat} :
+    TopologicalSpace (Fin n → X) where
+  opens := {U | ∀ x : Fin n → X, x ∈ U → ∃ V : Fin n → Set X,
+    (∀ i, TopologicalSpace.IsOpen (V i)) ∧ (∀ i, x i ∈ V i) ∧ {y | ∀ i, y i ∈ V i} ⊆ U}
+  isTopology := sorry
+
+/-- The tuples with the Euclidean norm; with the max norm; with the taxicab norm. -/
+def Euclidean (F : Type u) (n : Nat) : Type u := Tuple F n
+def MaxSpace (F : Type u) (n : Nat) : Type u := Tuple F n
+def Taxicab (F : Type u) (n : Nat) : Type u := Tuple F n
+
+/-- A tuple, read as a point of Euclidean space; and back. -/
+def Euclidean.of {F : Type u} {n : Nat} (v : Tuple F n) : Euclidean F n := v
+def Euclidean.toTuple {F : Type u} {n : Nat} (v : Euclidean F n) : Tuple F n := v
+
+-- each named space takes its algebra from the tuples
+instance [Field F] : AddCommGroup (Euclidean F n) := inferInstanceAs (AddCommGroup (Tuple F n))
+instance [Field F] : VectorSpace F (Euclidean F n) := inferInstanceAs (VectorSpace F (Tuple F n))
+
+/-- The max norm. An ordered field is enough. -/
+instance MaxSpace.normedSpace [OrderedField F] : NormedSpace F (MaxSpace F n) where
+  dist v w := finMax fun i => abs (v i - w i)
+  toTopologicalSpace := (TopologicalSpace.tuple : TopologicalSpace (Tuple F n))
+  isOpen_iff_ballOpen := sorry
+  norm v := finMax fun i => abs (v i)
+  dist_eq _ _ := rfl
+  ...
+
+/-- The Euclidean norm. It needs a square root, so a complete ordered field. -/
+noncomputable instance Euclidean.normedSpace [CompleteOrderedField F] :
+    NormedSpace F (Euclidean F n) where
+  dist v w := sqrt (finSum fun i => (v i - w i) * (v i - w i))
+  norm v := sqrt (finSum fun i => v i * v i)
+  dist_eq _ _ := rfl
+  ...
+
+/-- A coordinate system on `V`: a linear bijection between `V` and the tuples. -/
+structure CoordinateSystem (F : Type u) (V : Type v) (n : Nat)
+    [Field F] [AddCommGroup V] [VectorSpace F V] where
+  coords : V → Tuple F n
+  point : Tuple F n → V
+  point_coords : ∀ v : V, point (coords v) = v
+  coords_point : ∀ t : Tuple F n, coords (point t) = t
+  coords_add : ∀ v w : V, coords (v + w) = coords v + coords w
+  coords_smul : ∀ (a : F) (v : V), coords (a • v) = a • coords v
+
+/-- A chart: coordinates on a part of a space only (polar coordinates, for one). -/
+structure Chart (X : Type u) (F : Type v) (n : Nat) where
+  domain : Set X
+  coords : domain → Tuple F n
+```
+
+"Coordinate system" was read in these two ways by Claude; the user did not
+say which was meant. Also built: Cartesian coordinates (a tuple is its own
+coordinates), the change of coordinates between two systems, and the
+Euclidean distance that a coordinate system gives a vector space, as a value
+and not an instance, because it depends on the system chosen.
+
+What held:
+
+| Check | Result |
+| --- | --- |
+| `(a • v + w) i` on Euclidean vectors | compiles |
+| Coordinates of a sum and of a scalar multiple | `rfl` |
+| Each named space takes its algebra from the tuples | one line each |
+| The distance is the norm of the difference, for all three norms | `rfl` |
+| The three named spaces and the bare tuples have the same open sets, as one object | `Iff.rfl` |
+| A theorem about every normed space, used on Euclidean space | applies directly |
+| A ball and the unit sphere of Euclidean space as metric spaces | found with nothing declared |
+| Cartesian coordinates of a tuple are the tuple | `rfl` |
+| A coordinate system on a vector space gives it a distance | used with `letI` |
+| A chart on the plane without the origin | compiles |
+
+What the test turned up:
+
+- **The scalar field of a normed space must be fixed by the space.**
+  `norm v = 1` failed: nothing fixed the scalar field, and Lean read `1` as
+  a natural number. The class now has `(F : outParam (Type u))`. The checks
+  on the line still pass, and the scalar field no longer has to be written
+  out when the instance is named. The sketch above under "Recommended" has
+  the corrected form.
+- **A type annotation does not choose the space.** `(v : MaxSpace F n)`
+  written on a tuple leaves it a tuple. The crossing is an explicit
+  function, `MaxSpace.of v`. Forgetting it is an error, because the bare
+  tuples have no distance.
+- **The named spaces are not sealed.** A Euclidean point is accepted where
+  a point of the max space is expected, with no conversion and no warning,
+  and the distance changes with it. Sealed, a named space is a structure
+  with one field around the tuple; then a coordinate is `v.toTuple i` and
+  the algebra instances are written out by hand.
+- **The Euclidean distance is noncomputable**, because of the square root.
+  A definition that returns one as a value is marked `noncomputable`.
+- **Storing the product topology in the named spaces is a choice, not a
+  need.** The named spaces are types of their own, so the product topology
+  on tuples does not reach them and there is no diamond to close. The test
+  stored it to see that the three then have the same open sets as one
+  object; each then owes the proof that the product topology agrees with
+  its distance. Left at the default, each has the topology of its own
+  distance, and "the three distances give the same open sets" is a theorem
+  to state.
+
+Open, for the user:
+
+- Plain names or sealed structures for the spaces on tuples. Recommended by
+  Claude: plain names, always crossing through `of` and `toTuple`, so that a
+  later change to structures touches the definitions and those functions and
+  not the theorems.
+- Whether the named spaces store the product topology or keep the default.
+
+### Costs known
+
+- A point of a subset is wrapped. A statement that mixes points of `S` with
+  elements of `X` says `p.val`.
+- One type has one metric as an instance. A second metric on the same
+  points needs a second name for the type. This is where the max, taxicab
+  and Euclidean distances on tuples will meet (steps 37 and 47).
+- The class of a metric space mentions `TopologicalSpace`.
+- Each space built from other spaces owes the proof that its topology
+  agrees with its distance.
+- When the instance itself was named, as in "the metric of the normed
+  space", the scalar field had to be written out (`(F := F)`). This
+  happened only in the checks that compare instances, and it went away when
+  the scalar field of a normed space became an `outParam`; see "Tuples and
+  coordinate systems".
+- The spaces on tuples cross through explicit functions, and anything that
+  returns a Euclidean distance is noncomputable.
+
+### Considered and set aside
+
+- **The pair of 6 December.** Every use of a point goes through
+  `M.carrier`, and each named space has to be an `abbrev`. It gets heavy
+  where one set carries two structures.
+- **An ambient type with the space as a subset** (a field
+  `space : Set X`). An interval is then a space directly. But Lean no
+  longer knows a point is in the space, so every axiom and theorem carries
+  a membership hypothesis for each point. It also does not close the
+  diamond.
+- **One definition of open, on the topological space only.** Set aside by
+  the user: the equivalences are standard theorems and the books state
+  them. With two definitions the bare name `IsOpen` is ambiguous when both
+  namespaces are open, so the full name is written.
+
+### Not tested
+
+- The proofs. Every law in the sketch is `sorry`.
+- Products of two spaces. (Tuples were tested later the same day; see
+  "Tuples and coordinate systems".)
+- Polar coordinates themselves, which need trigonometry; a basis of an
+  abstract vector space and dimension; matrices; a class for an inner
+  product.
+- Scale: the sketch has about twenty instances.
+
+### The file that was compiled
+
+The blocks above are excerpts. This is the whole file, as it compiled on
+7 December 2026 from the repository root with `lake env lean`: the design,
+the checks on the line, then the tuples and coordinate systems with their
+checks. It has 66 `sorry`s. It is kept here because the scratch copy is
+temporary. It is not part of the build.
+
+<details>
+<summary>The compiled sketch (461 lines)</summary>
+
+```lean
+import Aim.Algebra.Structures.Field
+import Aim.Algebra.Structures.Monoid
+import Aim.Algebra.Theorems.Field
+import Aim.Algebra.Theorems.AbsoluteValue
+import Aim.OrderTheory.Intervals
+import Aim.OrderTheory.MinMax
+import Aim.SetTheory.Interface.Set
+import Aim.SetTheory.Interface.Collection
+import Aim.SetTheory.Theorems.Membership
+
+namespace Aim
+universe u v
+
+-- ## The adapter: a set used as a set of points
+
+instance {X : Type u} : CoeSort (Set X) (Type u) :=
+  ⟨fun S => {x : X // x ∈ S}⟩
+
+-- ## Topology
+
+/-- `T` is a topology on `X`. -/
+structure IsTopology {X : Type u} (T : Collection X) : Prop where
+  empty_mem : ∅ ∈ T
+  univ_mem : Set.univ ∈ T
+  sUnion_mem : ∀ C : Collection X, C ⊆ T → ⋃₀ C ∈ T
+  inter_mem : ∀ U V : Set X, U ∈ T → V ∈ T → U ∩ V ∈ T
+
+/-- A topological space: a set `X` for which a topology has been specified. -/
+class TopologicalSpace (X : Type u) where
+  opens : Collection X
+  isTopology : IsTopology opens
+
+namespace TopologicalSpace
+
+/-- A subset `U` of `X` is open: it belongs to the topology. -/
+def IsOpen {X : Type u} [TopologicalSpace X] (U : Set X) : Prop :=
+  U ∈ opens
+
+/-- A subset of a topological space is a topological space. -/
+instance subspace {X : Type u} [TopologicalSpace X] (S : Set X) : TopologicalSpace S where
+  opens := {U | ∃ V : Set X, IsOpen V ∧ U = {p | p.val ∈ V}}
+  isTopology := sorry
+
+/-- Open by balls, stated for a bare distance function. -/
+def BallOpen {X : Type u} {R : Type v} [OrderedField R] (d : X → X → R) (U : Set X) : Prop :=
+  ∀ x : X, x ∈ U → ∃ r : R, 0 < r ∧ {y | d x y < r} ⊆ U
+
+/-- The topology of a distance function. -/
+@[reducible] def ofDist {X : Type u} {R : Type v} [OrderedField R] (d : X → X → R) :
+    TopologicalSpace X where
+  opens := {U | BallOpen d U}
+  isTopology := sorry
+
+end TopologicalSpace
+open TopologicalSpace (BallOpen)
+
+-- ## Metric space, carrying its topology
+
+class MetricSpace (X : Type u) (R : outParam (Type v)) [OrderedField R] where
+  dist : X → X → R
+  dist_self : ∀ x : X, dist x x = 0
+  dist_nonneg : ∀ x y : X, 0 ≤ dist x y
+  eq_of_dist_eq_zero : ∀ x y : X, dist x y = 0 → x = y
+  dist_triangle : ∀ x y z : X, dist x z ≤ dist x y + dist y z
+  dist_comm : ∀ x y : X, dist x y = dist y x
+  /-- The topology of the space. Filled in from `dist` unless given. -/
+  toTopologicalSpace : TopologicalSpace X := TopologicalSpace.ofDist dist
+  /-- The stored topology is the one the distance gives. -/
+  isOpen_iff_ballOpen : ∀ U : Set X, toTopologicalSpace.IsOpen U ↔ BallOpen dist U := by
+    intro U; exact Set.mem_setOf_iff
+
+export MetricSpace (dist)
+attribute [reducible] MetricSpace.toTopologicalSpace
+attribute [instance] MetricSpace.toTopologicalSpace
+
+namespace MetricSpace
+
+def ball {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R] (x : X) (r : R) : Set X :=
+  {y | dist x y < r}
+
+/-- Sutherland's definition of an open set of a metric space. -/
+def IsOpen {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R] (U : Set X) : Prop :=
+  ∀ x : X, x ∈ U → ∃ r : R, 0 < r ∧ ball x r ⊆ U
+
+/-- The joining theorem. -/
+theorem isOpen_iff_isOpen {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (U : Set X) : MetricSpace.IsOpen U ↔ TopologicalSpace.IsOpen U :=
+  (isOpen_iff_ballOpen U).symm
+
+/-- The line: an ordered field with the usual distance. Its topology is the default. -/
+instance line {F : Type u} [OrderedField F] : MetricSpace F F where
+  dist x y := abs (x - y)
+  dist_self := sorry
+  dist_nonneg := sorry
+  eq_of_dist_eq_zero := sorry
+  dist_triangle := sorry
+  dist_comm := sorry
+
+/-- A subset of a metric space is a metric space. Its topology is given, and
+the agreement is proved once, here. -/
+instance subspace {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R] (S : Set X) :
+    MetricSpace S R where
+  dist p q := dist p.val q.val
+  dist_self p := dist_self p.val
+  dist_nonneg p q := dist_nonneg p.val q.val
+  eq_of_dist_eq_zero p q h := Subtype.ext (eq_of_dist_eq_zero p.val q.val h)
+  dist_triangle p q r := dist_triangle p.val q.val r.val
+  dist_comm p q := dist_comm p.val q.val
+  toTopologicalSpace := TopologicalSpace.subspace S
+  isOpen_iff_ballOpen := sorry
+
+end MetricSpace
+
+-- ## Vector space, on top of an abelian group
+
+/-- An abelian group written with `+`. -/
+class AddCommGroup (X : Type u) extends AddCommMonoid X, Neg X, IsAddNeg X
+
+/-- A field is an abelian group under `+`. -/
+instance {F : Type u} [Field F] : AddCommGroup F := {}
+
+/-- A vector space over `F`: an abelian group `V` with a scalar multiplication. -/
+class VectorSpace (F : Type u) (V : Type v) [Field F] [AddCommGroup V] extends SMul F V where
+  smul_add : ∀ (a : F) (v w : V), a • (v + w) = a • v + a • w
+  add_smul : ∀ (a b : F) (v : V), (a + b) • v = a • v + b • v
+  mul_smul : ∀ (a b : F) (v : V), (a * b) • v = a • (b • v)
+  one_smul : ∀ v : V, (1 : F) • v = v
+
+/-- A field is a vector space over itself. -/
+instance VectorSpace.self {F : Type u} [Field F] : VectorSpace F F where
+  smul a v := a * v
+  smul_add := sorry
+  add_smul := sorry
+  mul_smul := sorry
+  one_smul := sorry
+
+-- ## Normed space, carrying its metric (recommended, not confirmed)
+
+class NormedSpace (F : outParam (Type u)) (V : Type v) [OrderedField F] [AddCommGroup V] [VectorSpace F V]
+    extends MetricSpace V F where
+  norm : V → F
+  norm_nonneg : ∀ v : V, 0 ≤ norm v
+  eq_zero_of_norm_eq_zero : ∀ v : V, norm v = 0 → v = 0
+  norm_smul : ∀ (a : F) (v : V), norm (a • v) = abs a * norm v
+  norm_add_le : ∀ v w : V, norm (v + w) ≤ norm v + norm w
+  /-- The stored distance is the one the norm gives. -/
+  dist_eq : ∀ v w : V, dist v w = norm (v + -w)
+
+export NormedSpace (norm)
+
+namespace NormedSpace
+
+/-- The line as a normed space. It is given the metric the line already has. -/
+instance line {F : Type u} [OrderedField F] : NormedSpace F F where
+  toMetricSpace := MetricSpace.line
+  norm := abs
+  norm_nonneg := sorry
+  eq_zero_of_norm_eq_zero := sorry
+  norm_smul := sorry
+  norm_add_le := sorry
+  dist_eq _ _ := rfl
+
+theorem norm_eq_dist_zero {F : Type u} {V : Type v} [OrderedField F] [AddCommGroup V]
+    [VectorSpace F V] [NormedSpace F V] (v : V) : norm v = dist v 0 := sorry
+
+theorem dist_smul {F : Type u} {V : Type v} [OrderedField F] [AddCommGroup V]
+    [VectorSpace F V] [NormedSpace F V] (a : F) (v w : V) :
+    dist (a • v) (a • w) = abs a * dist v w := sorry
+
+end NormedSpace
+
+-- ## Checks on the line
+
+section
+variable {F : Type u} [OrderedField F]
+
+-- 1. the metric of the normed line is the line's metric
+example : (NormedSpace.toMetricSpace : MetricSpace F F) = MetricSpace.line := by
+  with_reducible_and_instances rfl
+
+-- 2. the group `+` on `F` is the field's `+`
+example : (AddSemigroup.toAdd : Add F) = (Field.toAdd : Add F) := by
+  with_reducible_and_instances rfl
+
+-- 3. normed-space theorems prove statements about `abs` and the usual distance
+example (x : F) : abs x = dist x 0 := NormedSpace.norm_eq_dist_zero x
+example (a x y : F) : dist (a * x) (a * y) = abs a * dist x y := NormedSpace.dist_smul a x y
+example (x y : F) : dist x y = abs (x - y) := NormedSpace.dist_eq x y
+
+-- 4. metric-open and topology-open, joined by the stated theorem
+example (U : Set F) (h : MetricSpace.IsOpen U) : TopologicalSpace.IsOpen U :=
+  (MetricSpace.isOpen_iff_isOpen U).mp h
+
+-- 5. the interval [0,1]: a distance, and its two topologies are one
+example (p q : Set.Icc (0 : F) 1) : F := dist p q
+example : (TopologicalSpace.subspace (Set.Icc (0 : F) 1))
+    = (MetricSpace.subspace (Set.Icc (0 : F) 1)).toTopologicalSpace := by
+  with_reducible_and_instances rfl
+end
+
+-- 6. any set, with a topology of its own choosing
+example {X : Type u} (S : Set X) [TopologicalSpace S] (U : Set S) : Prop :=
+  TopologicalSpace.IsOpen U
+
+-- ## Finite sums and maxima over `Fin n` (stand-ins for steps 3 and 44)
+
+def finSum {V : Type v} [Zero V] [Add V] {n : Nat} (f : Fin n → V) : V :=
+  Fin.foldr n (fun i acc => f i + acc) 0
+
+def finMax {F : Type u} [OrderedField F] {n : Nat} (f : Fin n → F) : F :=
+  Fin.foldr n (fun i acc => max (f i) acc) 0
+
+noncomputable def sqrt {F : Type u} [CompleteOrderedField F] (x : F) : F := sorry
+
+-- ## Tuples: coordinates and algebra, no distance
+
+/-- A tuple with `n` coordinates in `F`. -/
+abbrev Tuple (F : Type u) (n : Nat) : Type u := Fin n → F
+
+namespace Tuple
+
+instance addCommGroup {F : Type u} [Field F] {n : Nat} : AddCommGroup (Tuple F n) where
+  add v w := fun i => v i + w i
+  zero := fun _ => 0
+  neg v := fun i => -v i
+  add_assoc := sorry
+  zero_add := sorry
+  add_zero := sorry
+  add_comm := sorry
+  add_neg := sorry
+
+instance vectorSpace {F : Type u} [Field F] {n : Nat} : VectorSpace F (Tuple F n) where
+  smul a v := fun i => a * v i
+  smul_add := sorry
+  add_smul := sorry
+  mul_smul := sorry
+  one_smul := sorry
+
+/-- The standard coordinate vector `e i`. -/
+def basis {F : Type u} [Field F] {n : Nat} (i : Fin n) : Tuple F n :=
+  fun j => if i = j then 1 else 0
+
+/-- The dot product. -/
+def dot {F : Type u} [Field F] {n : Nat} (v w : Tuple F n) : F :=
+  finSum fun i => v i * w i
+
+-- apply lemmas: coordinates of a sum and of a scalar multiple
+theorem add_apply {F : Type u} [Field F] {n : Nat} (v w : Tuple F n) (i : Fin n) :
+    (v + w) i = v i + w i := rfl
+theorem smul_apply {F : Type u} [Field F] {n : Nat} (a : F) (v : Tuple F n) (i : Fin n) :
+    (a • v) i = a * v i := rfl
+
+/-- Every tuple is the sum of its coordinates times the standard vectors. -/
+theorem eq_sum_basis {F : Type u} [Field F] {n : Nat} (v : Tuple F n) :
+    v = finSum fun i => v i • basis i := sorry
+
+end Tuple
+
+/-- The product topology on tuples of points of a topological space. -/
+instance TopologicalSpace.tuple {X : Type u} [TopologicalSpace X] {n : Nat} :
+    TopologicalSpace (Fin n → X) where
+  opens := {U | ∀ x : Fin n → X, x ∈ U → ∃ V : Fin n → Set X,
+    (∀ i, TopologicalSpace.IsOpen (V i)) ∧ (∀ i, x i ∈ V i) ∧ {y | ∀ i, y i ∈ V i} ⊆ U}
+  isTopology := sorry
+
+-- ## Three spaces on the same tuples: one name each
+
+/-- The tuples with the Euclidean norm. -/
+def Euclidean (F : Type u) (n : Nat) : Type u := Tuple F n
+/-- The tuples with the max norm. -/
+def MaxSpace (F : Type u) (n : Nat) : Type u := Tuple F n
+/-- The tuples with the taxicab norm. -/
+def Taxicab (F : Type u) (n : Nat) : Type u := Tuple F n
+
+/-- A tuple, read as a point of Euclidean space; and back. -/
+def Euclidean.of {F : Type u} {n : Nat} (v : Tuple F n) : Euclidean F n := v
+def Euclidean.toTuple {F : Type u} {n : Nat} (v : Euclidean F n) : Tuple F n := v
+def MaxSpace.of {F : Type u} {n : Nat} (v : Tuple F n) : MaxSpace F n := v
+def Taxicab.of {F : Type u} {n : Nat} (v : Tuple F n) : Taxicab F n := v
+
+section
+variable {F : Type u} {n : Nat}
+
+-- each takes its algebra from the tuples
+instance [Field F] : AddCommGroup (Euclidean F n) := inferInstanceAs (AddCommGroup (Tuple F n))
+instance [Field F] : VectorSpace F (Euclidean F n) := inferInstanceAs (VectorSpace F (Tuple F n))
+instance [Field F] : AddCommGroup (MaxSpace F n) := inferInstanceAs (AddCommGroup (Tuple F n))
+instance [Field F] : VectorSpace F (MaxSpace F n) := inferInstanceAs (VectorSpace F (Tuple F n))
+instance [Field F] : AddCommGroup (Taxicab F n) := inferInstanceAs (AddCommGroup (Tuple F n))
+instance [Field F] : VectorSpace F (Taxicab F n) := inferInstanceAs (VectorSpace F (Tuple F n))
+
+/-- The max norm. An ordered field is enough. -/
+instance MaxSpace.normedSpace [OrderedField F] : NormedSpace F (MaxSpace F n) where
+  dist v w := finMax fun i => abs (v i - w i)
+  dist_self := sorry
+  dist_nonneg := sorry
+  eq_of_dist_eq_zero := sorry
+  dist_triangle := sorry
+  dist_comm := sorry
+  toTopologicalSpace := (TopologicalSpace.tuple : TopologicalSpace (Tuple F n))
+  isOpen_iff_ballOpen := sorry
+  norm v := finMax fun i => abs (v i)
+  norm_nonneg := sorry
+  eq_zero_of_norm_eq_zero := sorry
+  norm_smul := sorry
+  norm_add_le := sorry
+  dist_eq _ _ := rfl
+
+/-- The taxicab norm. -/
+instance Taxicab.normedSpace [OrderedField F] : NormedSpace F (Taxicab F n) where
+  dist v w := finSum fun i => abs (v i - w i)
+  dist_self := sorry
+  dist_nonneg := sorry
+  eq_of_dist_eq_zero := sorry
+  dist_triangle := sorry
+  dist_comm := sorry
+  toTopologicalSpace := (TopologicalSpace.tuple : TopologicalSpace (Tuple F n))
+  isOpen_iff_ballOpen := sorry
+  norm v := finSum fun i => abs (v i)
+  norm_nonneg := sorry
+  eq_zero_of_norm_eq_zero := sorry
+  norm_smul := sorry
+  norm_add_le := sorry
+  dist_eq _ _ := rfl
+
+/-- The Euclidean norm. It needs a square root, so a complete ordered field. -/
+noncomputable instance Euclidean.normedSpace [CompleteOrderedField F] :
+    NormedSpace F (Euclidean F n) where
+  dist v w := sqrt (finSum fun i => (v i - w i) * (v i - w i))
+  dist_self := sorry
+  dist_nonneg := sorry
+  eq_of_dist_eq_zero := sorry
+  dist_triangle := sorry
+  dist_comm := sorry
+  toTopologicalSpace := (TopologicalSpace.tuple : TopologicalSpace (Tuple F n))
+  isOpen_iff_ballOpen := sorry
+  norm v := sqrt (finSum fun i => v i * v i)
+  norm_nonneg := sorry
+  eq_zero_of_norm_eq_zero := sorry
+  norm_smul := sorry
+  norm_add_le := sorry
+  dist_eq _ _ := rfl
+end
+
+-- ## Coordinate systems
+
+/-- A coordinate system on `V`: a linear bijection between `V` and the tuples. -/
+structure CoordinateSystem (F : Type u) (V : Type v) (n : Nat)
+    [Field F] [AddCommGroup V] [VectorSpace F V] where
+  coords : V → Tuple F n
+  point : Tuple F n → V
+  point_coords : ∀ v : V, point (coords v) = v
+  coords_point : ∀ t : Tuple F n, coords (point t) = t
+  coords_add : ∀ v w : V, coords (v + w) = coords v + coords w
+  coords_smul : ∀ (a : F) (v : V), coords (a • v) = a • coords v
+
+namespace CoordinateSystem
+
+/-- Cartesian coordinates: a tuple is its own coordinates. -/
+def cartesian (F : Type u) (n : Nat) [Field F] : CoordinateSystem F (Tuple F n) n where
+  coords v := v
+  point t := t
+  point_coords _ := rfl
+  coords_point _ := rfl
+  coords_add _ _ := rfl
+  coords_smul _ _ := rfl
+
+/-- Change of coordinates from one system to another. -/
+def change {F : Type u} {V : Type v} {n : Nat} [Field F] [AddCommGroup V] [VectorSpace F V]
+    (c₁ c₂ : CoordinateSystem F V n) : Tuple F n → Tuple F n :=
+  fun t => c₂.coords (c₁.point t)
+
+/-- A coordinate system gives `V` the Euclidean distance of its coordinates.
+A value, not an instance: it depends on the system chosen. -/
+@[reducible] noncomputable def euclideanMetric {F : Type u} {V : Type v} {n : Nat}
+    [CompleteOrderedField F] [AddCommGroup V] [VectorSpace F V]
+    (c : CoordinateSystem F V n) : MetricSpace V F where
+  dist v w := dist (Euclidean.of (c.coords v)) (Euclidean.of (c.coords w))
+  dist_self := sorry
+  dist_nonneg := sorry
+  eq_of_dist_eq_zero := sorry
+  dist_triangle := sorry
+  dist_comm := sorry
+
+end CoordinateSystem
+
+/-- A chart: coordinates on a part of a space only (polar coordinates, for one). -/
+structure Chart (X : Type u) (F : Type v) (n : Nat) where
+  domain : Set X
+  coords : domain → Tuple F n
+
+-- ## Checks on tuples and coordinate systems
+
+noncomputable section
+variable {F : Type u} {n : Nat}
+
+-- 1. coordinates, sums and scalar multiples on a named space
+example [Field F] (v w : Euclidean F n) (a : F) (i : Fin n) : F := (a • v + w) i
+
+-- 2. the dot product of the tuples, used on Euclidean vectors
+example [CompleteOrderedField F] (v : Euclidean F n) : norm v = sqrt (Tuple.dot v v) := rfl
+
+-- 3. the same points, three distances
+example [CompleteOrderedField F] (v w : Tuple F n) : Prop :=
+  dist (MaxSpace.of v) (MaxSpace.of w) ≤ dist (Euclidean.of v) (Euclidean.of w) ∧
+  dist (Euclidean.of v) (Euclidean.of w) ≤ dist (Taxicab.of v) (Taxicab.of w)
+
+-- 4. theorems about every normed space, on Euclidean space
+example [CompleteOrderedField F] (a : F) (v w : Euclidean F n) :
+    dist (a • v) (a • w) = abs a * dist v w := NormedSpace.dist_smul a v w
+
+-- 5. a ball of Euclidean space is a metric space and a topological space
+example [CompleteOrderedField F] (p q : MetricSpace.ball (0 : Euclidean F n) 1) : F := dist p q
+example [CompleteOrderedField F] (U : Set (MetricSpace.ball (0 : Euclidean F n) 1)) : Prop :=
+  TopologicalSpace.IsOpen U
+
+-- 6. open sets of Euclidean space, both definitions
+example [CompleteOrderedField F] (v : Euclidean F n) (r : F) : Prop :=
+  MetricSpace.IsOpen (MetricSpace.ball v r) ∧ TopologicalSpace.IsOpen (MetricSpace.ball v r)
+
+-- 7. the line and one-coordinate Euclidean space: the statement of the isometry
+example [CompleteOrderedField F] (x y : F) : Prop :=
+  dist x y = dist (Euclidean.of (fun _ : Fin 1 => x)) (Euclidean.of (fun _ : Fin 1 => y))
+
+-- 8. a coordinate system on any vector space, and the distance it gives
+example [CompleteOrderedField F] {V : Type v} [AddCommGroup V] [VectorSpace F V]
+    (c : CoordinateSystem F V n) (v w : V) : F :=
+  letI := c.euclideanMetric
+  dist (v + w) w
+
+-- 9. Cartesian coordinates of a tuple are the tuple
+example [Field F] (v : Tuple F n) (i : Fin n) :
+    (CoordinateSystem.cartesian F n).coords v i = v i := rfl
+
+-- 10. a chart on the plane without the origin
+example [Field F] : Chart (Tuple F 2) F 2 where
+  domain := {p | p ≠ 0}
+  coords := sorry
+
+-- 11. a relation between tuples, as a space
+example [CompleteOrderedField F] (p q : ({v | norm v = 1} : Set (Euclidean F n))) : F := dist p q
+
+-- 12. the bare tuples: the product topology, and no distance
+example [OrderedField F] (U : Set (Tuple F n)) : Prop := TopologicalSpace.IsOpen U
+
+-- 13. the three spaces have the same open sets, as one object
+example [CompleteOrderedField F] (U : Set (Tuple F n)) :
+    TopologicalSpace.IsOpen (X := Euclidean F n) U ↔ TopologicalSpace.IsOpen (X := MaxSpace F n) U :=
+  Iff.rfl
+example [CompleteOrderedField F] (U : Set (Tuple F n)) :
+    TopologicalSpace.IsOpen (X := Euclidean F n) U ↔ TopologicalSpace.IsOpen (X := Tuple F n) U :=
+  Iff.rfl
+
+-- 14. a theorem of topology about tuples serves Euclidean space
+theorem TopologicalSpace.isOpen_univ {X : Type u} [TopologicalSpace X] :
+    TopologicalSpace.IsOpen (Set.univ : Set X) := TopologicalSpace.isTopology.univ_mem
+example [CompleteOrderedField F] : TopologicalSpace.IsOpen (Set.univ : Set (Euclidean F n)) :=
+  TopologicalSpace.isOpen_univ
+end
+
+end Aim
+```
+
+</details>
+
 ## Order of work: the gaps sorted by dependence
 
 Recorded on 6 December 2026. The user's goals for the day were Johnston
@@ -566,7 +1555,7 @@ lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).
 
 | # | Subject | Step | Needs | Today |
 | --- | --- | --- | --- | --- |
-| 1 | Metric | `IsMetric`, `MetricSpace` (the pair), `dist_self`; replaces `Distance` | none | yes |
+| 1 | Metric | `MetricSpace` as a class carrying its topology (design of 7 December 2026), and with it the set coercion, `IsTopology`, `TopologicalSpace` and `TopologicalSpace.IsOpen`; replaces the structure `Metric` | none | yes |
 | 2 | Vectors | `Tuple F n`, zero, `+`, `-x`, `•`, `ext`, apply lemmas, standard basis | none | yes |
 | 3 | Sums | Finite sum over `Fin n`; sum of a sum; constant factor | none | yes |
 | 4 | Order | `add_le_add`, `add_lt_add_right`, `add_lt_add_left`, `lt_of_add_lt_add_right`, `lt_of_add_lt_add_left`, `add_lt_add` (holes) | none | yes |
@@ -574,9 +1563,9 @@ lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).
 | 6 | Sets | `compl_iUnion`, `compl_iInter` (holes) | none | yes |
 | 7 | Functions | Preimage of a set, membership lemma (not written) | none | |
 | 8 | Vectors | Johnston Theorems 1.1.1, 1.1.2 | 2 | yes |
-| 9 | Metric | Open ball, open set, Proposition 5.41 | 1 | yes |
+| 9 | Metric | Open ball, open set (`MetricSpace.IsOpen`, with the theorem joining it to `TopologicalSpace.IsOpen`), Proposition 5.41 | 1 | yes |
 | 10 | Metric | Bounded set, diameter as a relation (`IsLUB`), Proposition 5.26 | 1, 4 | |
-| 11 | Metric | Subspace; continuity (Definition 5.3) | 1 | |
+| 11 | Metric | Subspace (an instance on a subset, through the coercion); continuity (Definition 5.3) | 1 | |
 | 12 | Sums | Swapping two sums; sum against the entries of the identity matrix | 3 | yes |
 | 13 | Order | `sub_nonneg`, `sub_pos` (holes) | 4 | yes |
 | 14 | Order | Negation and order: `neg_le_neg`, `neg_pos`, `neg_lt_zero` and the rest (holes) | 4 | yes |
@@ -598,7 +1587,7 @@ lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).
 | 30 | Metric | Closure, dense, Proposition 6.11 | 17, 23 | yes |
 | 31 | Metric | Exterior (not in Sutherland) | 24 | yes |
 | 32 | Metric | Propositions 5.37, 6.6: continuity by open and closed sets | 7, 11, 23 | |
-| 33 | Metric | `line F` is a metric space; `realLine` | 1, 21, 26 | yes |
+| 33 | Metric | The line: the instance `MetricSpace F F` for an ordered field | 1, 21, 26 | yes |
 | 34 | Metric | Discrete space | 1, 29 | |
 | 35 | Vectors | `0 ≤ v·v`, and `v·v = 0` only for `v = 0` | 4, 15, 29 | yes |
 | 36 | Order | `inv_pos_of_pos`, `inv_neg_of_neg`, `div_pos`, `div_nonneg`, `div_le_iff₀` and the rest (holes) | 28, 29 | yes |
@@ -632,10 +1621,27 @@ notion of a finite set, the rationals, the complex numbers, integrals (for
 Not in the list: the other holes in `Complement.lean` (4), `Indexed.lean`
 (25) and `IndexSets.lean` (28). No step needs them.
 
+Changed on 7 December 2026, with the design of that day. The step numbers
+are unchanged, and the "Needs" column was not revisited.
+
+- Steps 1, 9, 11 and 33 are reworded in the table.
+- Step 1 owes one proof that can stay open at first: the sets open by balls
+  form a topology. Its intersection part is Proposition 5.39 (step 18).
+- Step 11 owes one more: the subspace topology of a subset is the topology
+  of the restricted distance.
+- Steps 34, 37 and 47 each need a name for their type of points, because
+  one type carries one metric as an instance. For the spaces on tuples
+  (37 and 47) the crossing from a tuple is an explicit function; see
+  "Tuples and coordinate systems".
+- No step states a vector space or a normed space. Their form is recorded
+  under "Decisions of 7 December 2026" for when Johnston reaches them.
+
 Choices to make when the step is reached:
 
-- Step 1: Sutherland requires a metric space to be nonempty. The pair above
-  does not.
+- Step 1: Sutherland requires a metric space to be nonempty. The class does
+  not.
+- Step 1: whether `IsMetric d` is stated beside the class (recommended on
+  7 December 2026, not confirmed).
 - Step 30: Sutherland proves 6.11(d) with `ε / 2`. The argument of
   Proposition 5.31 proves it with `sub_pos` alone, so step 42 is needed only
   for the square root.

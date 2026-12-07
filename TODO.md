@@ -1101,11 +1101,49 @@ Listing an item does not authorize work on it in an unrelated task.
   source books (Sutherland sets the order for metric spaces, Johnston for
   linear algebra; Ash was added to the metric-space reading later that day), and the organization settled that day: no `Spaces/`
   folder, vector spaces and `Rn` under algebra, the metric apart from
-  topology, and separate `MetricSpace` and `TopologicalSpace` namespaces.
+  topology (changed on 7 December 2026, see the design change below), and
+  separate `MetricSpace` and `TopologicalSpace` namespaces.
   It separates what the user decided from what is recommended and what is
   open, and its last section lists the questions for the implementation
   discussion. It is a discussion snapshot, not authorization to write
   definitions or statements.
+- **Design change (7 December 2026):** the user replaced the pair design of
+  a metric space ("a metric space is the pair `(X, d)`", with the set as the
+  field `carrier`), judging that it would force a rewrite later. Decided by
+  the user that day: the set of points is a type and the structure is a
+  class on it; a subset becomes a set of points through one coercion, so an
+  interval, a relation or a graph can be a space; a topology is
+  `IsTopology T` and a topological space is a set with a topology specified
+  (Munkres p. 76, Sutherland Definition 7.1); a metric space carries its
+  topology, filled in from the distance unless given, which closes the
+  diamond for subsets and products; `MetricSpace.IsOpen` and
+  `TopologicalSpace.IsOpen` stay two definitions joined by a stated
+  theorem; a vector space is `[AddCommGroup V] [VectorSpace F V]`.
+  Recommended and not confirmed: `IsMetric d` beside the class, a normed
+  space that carries its metric, and writing only what step 1 needs now.
+  The record, the reasons, what was set aside and the Lean that was
+  compiled are in
+  [Decisions of 7 December 2026](architecture/spaces-and-euclidean-notes.md#decisions-of-7-december-2026).
+  Tested later the same day at the user's request, before accepting the
+  design: tuples `Fin n → F` with coordinate algebra and no distance; the
+  Euclidean, max and taxicab norms on them, each on a name of its own for
+  the tuples; the product topology on tuples; a coordinate system as a
+  linear bijection with the tuples, and a chart. All of it compiled on the
+  design. The test changed one thing: the scalar field of a normed space
+  is fixed by the space (an `outParam`). It left two choices open for the
+  user: plain names or sealed structures for the spaces on tuples, and
+  whether those spaces store the product topology. These are findings, not
+  decisions; see
+  [Tuples and coordinate systems](architecture/spaces-and-euclidean-notes.md#tuples-and-coordinate-systems).
+  Evidence: one scratch file with all of it compiled against the project
+  with Lean 4.32.1; it has 66 `sorry`s, with stand-ins for the finite sum,
+  the finite maximum and the square root, and its equalities between
+  instances are proved; the file is copied into the notes. No file under
+  `Aim/` was changed, so
+  [Metric.lean](Aim/MetricSpaces/Metric/Metric.lean) still holds the
+  structure `Metric X R` and `lake build` was not rerun. The design is a
+  record, not authorization to write the definitions; the vector space and
+  the normed space are not in the order of work.
 - **Status:** active since 6 December 2026 (sequence revised by the user on
   5 December 2026). The folder layout is in place and the implementation
   discussion has been held. The user writes the definitions, statements and
@@ -1117,7 +1155,9 @@ Listing an item does not authorize work on it in an unrelated task.
   [spaces and Euclidean notes](architecture/spaces-and-euclidean-notes.md)
   lists 58 steps across order, sets, sums, vectors, matrices and metric
   spaces, each needing only earlier steps. No step is done yet. The
-  dependences are an estimate and were not compiled.
+  dependences are an estimate and were not compiled. On 7 December 2026
+  steps 1, 9, 11 and 33 were reworded for the design of that day; the step
+  numbers are unchanged and the dependences were not revisited.
 - **Progress (6 December 2026), folder layout:**
   `Aim/Topology/MetricSpace.lean` moved to
   `Aim/MetricSpaces/MetricSpace.lean`,
