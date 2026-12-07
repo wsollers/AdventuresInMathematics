@@ -1001,6 +1001,105 @@ Open, for the user:
   not the theorems.
 - Whether the named spaces store the product topology or keep the default.
 
+### Sequences, bounds and the diameter
+
+Asked by the user as the last test on 7 December 2026: the sequence
+\(1/n\) as a Cauchy sequence that converges, the supremum and infimum of its
+set of terms, and the diameter of a ball. It all compiles on the design.
+This subsection records a test, not decisions, and does not state steps 10,
+49 or 52 of the order of work in `Aim/`.
+
+Definitions, all with a distance and no topology:
+
+```lean
+/-- The sequence `a` converges to `l`. A sequence is indexed by Lean's `Nat`. -/
+def MetricSpace.ConvergesTo {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (a : Nat → X) (l : X) : Prop :=
+  ∀ ε : R, 0 < ε → ∃ N : Nat, ∀ n : Nat, N ≤ n → dist (a n) l < ε
+
+/-- The sequence `a` is a Cauchy sequence. -/
+def MetricSpace.IsCauchy {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (a : Nat → X) : Prop :=
+  ∀ ε : R, 0 < ε → ∃ N : Nat, ∀ m n : Nat, N ≤ m → N ≤ n → dist (a m) (a n) < ε
+
+/-- Every Cauchy sequence of `X` converges in `X`. -/
+def MetricSpace.IsComplete (X : Type u) {R : Type v} [OrderedField R] [MetricSpace X R] : Prop :=
+  ∀ a : Nat → X, IsCauchy a → ∃ l : X, ConvergesTo a l
+
+/-- `S` is bounded (Sutherland, Definition 5.23). -/
+def MetricSpace.IsBounded {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (S : Set X) : Prop :=
+  ∃ (x₀ : X) (K : R), ∀ x : X, x ∈ S → dist x x₀ ≤ K
+
+/-- The distances between two points of `S`. -/
+def MetricSpace.distances {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (S : Set X) : Set R :=
+  {t | ∃ x y : X, x ∈ S ∧ y ∈ S ∧ t = dist x y}
+
+/-- `d` is the diameter of `S`: the least upper bound of the distances in `S`. -/
+def MetricSpace.IsDiam {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (S : Set X) (d : R) : Prop :=
+  IsLUB (distances S) d
+
+/-- `harmonic n` is `1 / (n + 1)`, so the terms are `1, 1/2, 1/3, ...`. -/
+def harmonic (F : Type u) [OrderedField F] : Nat → F :=
+  fun n => 1 / ((n : F) + 1)
+
+/-- The set of terms of the sequence. -/
+def harmonicSet (F : Type u) [OrderedField F] : Set F :=
+  {t | ∃ n : Nat, t = harmonic F n}
+
+/-- The same sequence, as a sequence of points of the interval `(0, 1]`. -/
+def harmonicIn (F : Type u) [OrderedField F] : Nat → Set.Ioc (0 : F) 1 :=
+  fun n => ⟨harmonic F n, harmonic_mem_Ioc n⟩
+```
+
+`IsLUB` and `IsGLB` are the project's own, from
+[Bounds.lean](../Aim/OrderTheory/Bounds.lean). The cast `(n : F)` is the one
+in [Numerals.lean](../Aim/Algebra/Numerals.lean).
+
+| Statement | Hypothesis on `F` | Status in the sketch |
+| --- | --- | --- |
+| `ConvergesTo (harmonic F) 0` | complete ordered field | stated |
+| `IsCauchy (harmonic F)` | complete ordered field | derived from the row above by "a convergent sequence is Cauchy" (stated) |
+| `IsLUB (harmonicSet F) 1`, and `1` is a term | ordered field | stated |
+| `IsGLB (harmonicSet F) 0` | complete ordered field | stated |
+| `0` is not a term | ordered field | stated |
+| `IsCauchy (harmonicIn F)` | complete ordered field | proved from the second row |
+| `harmonicIn F` has no limit in `(0, 1]` | complete ordered field | stated |
+| `¬ IsComplete (Set.Ioc (0 : F) 1)` | complete ordered field | proved from the two rows above |
+| `IsComplete F` | complete ordered field | stated |
+| Two points of `ball x r` are less than `r + r` apart | any metric space | proved |
+| The diameter of `ball x r` is at most `r + r` | any metric space | stated |
+| `IsDiam (ball x r) (2 * r)` for `0 < r` on the line | complete ordered field | stated |
+| A nonempty bounded set has a diameter | complete ordered field of distances | stated |
+
+What it shows:
+
+- **A sequence of points of a subset needs nothing declared.** `harmonicIn`
+  is a sequence in the metric space `(0, 1]`, through the coercion. "Cauchy
+  in the subset" and "Cauchy in the whole space" are the same statement by
+  unfolding (`Iff.rfl`), so the sixth row is one line.
+- **The hypotheses fall where the mathematics puts them.** The supremum
+  needs an ordered field. Convergence to `0` and the infimum need the
+  Archimedean property, which a complete ordered field has.
+- **A proof with the class reads like the book's.** The ball statement is
+  the triangle inequality, symmetry, `lt_of_le_of_lt` and
+  `add_lt_add_of_lt_of_le`.
+
+Caveats:
+
+- `#print axioms` on the ball statement reports `sorryAx`: its steps check,
+  but `add_lt_add_of_lt_of_le` in
+  [Addition.lean](../Aim/Algebra/Theorems/OrderedField/Addition.lean) is
+  still a hole. The two statements about `(0, 1]` marked proved rest on the
+  stated rows they cite.
+- The user's last item read "the diameter of the ball B (r < 2)" and was
+  cut short. Claude read it as "at most `2r`". Strictly less than `2r` is
+  false on the line, where the diameter is exactly `2r`.
+- `IsBounded` follows the wording of Definition 5.23 as already described
+  under "Diameter requires a convention"; the page was not read again.
+
 ### Costs known
 
 - A point of a subset is wrapped. A statement that mixes points of `S` with
@@ -1048,12 +1147,13 @@ Open, for the user:
 
 The blocks above are excerpts. This is the whole file, as it compiled on
 7 December 2026 from the repository root with `lake env lean`: the design,
-the checks on the line, then the tuples and coordinate systems with their
-checks. It has 66 `sorry`s. It is kept here because the scratch copy is
-temporary. It is not part of the build.
+the checks on the line, the tuples and coordinate systems with their
+checks, then the sequences, bounds and diameter. It has 80 `sorry`s. It is
+kept here because the scratch copy is temporary. It is not part of the
+build.
 
 <details>
-<summary>The compiled sketch (461 lines)</summary>
+<summary>The compiled sketch (592 lines)</summary>
 
 ```lean
 import Aim.Algebra.Structures.Field
@@ -1062,6 +1162,11 @@ import Aim.Algebra.Theorems.Field
 import Aim.Algebra.Theorems.AbsoluteValue
 import Aim.OrderTheory.Intervals
 import Aim.OrderTheory.MinMax
+import Aim.OrderTheory.Bounds
+import Aim.OrderTheory.Preorder
+import Aim.Algebra.Numerals
+import Aim.Algebra.Theorems.OrderedField.Addition
+import Aim.SetTheory.Interface.Predicates
 import Aim.SetTheory.Interface.Set
 import Aim.SetTheory.Interface.Collection
 import Aim.SetTheory.Theorems.Membership
@@ -1516,6 +1621,132 @@ example [CompleteOrderedField F] : TopologicalSpace.IsOpen (Set.univ : Set (Eucl
   TopologicalSpace.isOpen_univ
 end
 
+-- ## Sequences, Cauchy sequences and convergence (stated with a distance)
+
+namespace MetricSpace
+
+/-- The sequence `a` converges to `l`. A sequence is indexed by Lean's `Nat`. -/
+def ConvergesTo {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (a : Nat → X) (l : X) : Prop :=
+  ∀ ε : R, 0 < ε → ∃ N : Nat, ∀ n : Nat, N ≤ n → dist (a n) l < ε
+
+/-- The sequence `a` is a Cauchy sequence. -/
+def IsCauchy {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (a : Nat → X) : Prop :=
+  ∀ ε : R, 0 < ε → ∃ N : Nat, ∀ m n : Nat, N ≤ m → N ≤ n → dist (a m) (a n) < ε
+
+/-- Every Cauchy sequence of `X` converges in `X`. -/
+def IsComplete (X : Type u) {R : Type v} [OrderedField R] [MetricSpace X R] : Prop :=
+  ∀ a : Nat → X, IsCauchy a → ∃ l : X, ConvergesTo a l
+
+/-- A convergent sequence is a Cauchy sequence. -/
+theorem isCauchy_of_convergesTo {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    {a : Nat → X} {l : X} (h : ConvergesTo a l) : IsCauchy a := sorry
+
+/-- A sequence of points of a subset, read as a sequence of points of the whole space. -/
+theorem isCauchy_val_iff {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (S : Set X) (a : Nat → S) : IsCauchy (fun n => (a n).val) ↔ IsCauchy a := Iff.rfl
+
+-- ## Bounded sets and the diameter
+
+/-- `S` is bounded (Sutherland, Definition 5.23). -/
+def IsBounded {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R] (S : Set X) : Prop :=
+  ∃ (x₀ : X) (K : R), ∀ x : X, x ∈ S → dist x x₀ ≤ K
+
+/-- The distances between two points of `S`. -/
+def distances {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R] (S : Set X) : Set R :=
+  {t | ∃ x y : X, x ∈ S ∧ y ∈ S ∧ t = dist x y}
+
+/-- `d` is the diameter of `S`: the least upper bound of the distances in `S`. -/
+def IsDiam {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R] (S : Set X) (d : R) : Prop :=
+  IsLUB (distances S) d
+
+/-- Two points of a ball of radius `r` are less than `r + r` apart. PROVED. -/
+theorem dist_lt_of_mem_ball {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    {x p q : X} {r : R} (hp : p ∈ ball x r) (hq : q ∈ ball x r) : dist p q < r + r := by
+  have hp' : dist x p < r := Set.mem_setOf_iff.mp hp
+  have hq' : dist x q < r := Set.mem_setOf_iff.mp hq
+  have htri : dist p q ≤ dist p x + dist x q := dist_triangle p x q
+  rw [dist_comm p x] at htri
+  exact lt_of_le_of_lt htri (add_lt_add_of_lt_of_le hp' (le_of_lt hq'))
+
+/-- A ball is bounded. -/
+theorem isBounded_ball {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    (x : X) (r : R) : IsBounded (ball x r) := sorry
+
+/-- The diameter of a ball of radius `r` is at most `r + r`. -/
+theorem IsDiam.le_of_ball {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R]
+    {x : X} {r d : R} (h : IsDiam (ball x r) d) : d ≤ r + r := sorry
+
+/-- A nonempty bounded set has a diameter, when the distances are real numbers. -/
+theorem exists_isDiam {X : Type u} {R : Type v} [CompleteOrderedField R] [MetricSpace X R]
+    {S : Set X} (hne : S.Nonempty) (hb : IsBounded S) : ∃ d : R, IsDiam S d := sorry
+
+end MetricSpace
+
+-- ## The sequence 1, 1/2, 1/3, ... on the line
+
+open MetricSpace
+
+section
+variable {F : Type u}
+
+/-- `harmonic n` is `1 / (n + 1)`, so the terms are `1, 1/2, 1/3, ...`. -/
+def harmonic (F : Type u) [OrderedField F] : Nat → F :=
+  fun n => 1 / ((n : F) + 1)
+
+/-- The set of terms of the sequence. -/
+def harmonicSet (F : Type u) [OrderedField F] : Set F :=
+  {t | ∃ n : Nat, t = harmonic F n}
+
+-- 1. it converges to 0 on the real line
+theorem harmonic_convergesTo_zero [CompleteOrderedField F] : ConvergesTo (harmonic F) 0 := sorry
+
+-- 2. so it is a Cauchy sequence: the general theorem, applied
+theorem harmonic_isCauchy [CompleteOrderedField F] : IsCauchy (harmonic F) :=
+  isCauchy_of_convergesTo harmonic_convergesTo_zero
+
+-- 3. the supremum of its set of terms is 1, and it is attained
+theorem isLUB_harmonicSet [OrderedField F] : IsLUB (harmonicSet F) 1 := sorry
+theorem one_mem_harmonicSet [OrderedField F] : (1 : F) ∈ harmonicSet F := sorry
+
+-- 4. the infimum is 0, and it is not attained
+theorem isGLB_harmonicSet [CompleteOrderedField F] : IsGLB (harmonicSet F) 0 := sorry
+theorem zero_not_mem_harmonicSet [OrderedField F] : (0 : F) ∉ harmonicSet F := sorry
+
+-- 5. the same sequence inside the interval (0, 1], a metric space through the adapter
+theorem harmonic_mem_Ioc [OrderedField F] (n : Nat) : harmonic F n ∈ Set.Ioc (0 : F) 1 := sorry
+
+def harmonicIn (F : Type u) [OrderedField F] : Nat → Set.Ioc (0 : F) 1 :=
+  fun n => ⟨harmonic F n, harmonic_mem_Ioc n⟩
+
+--    it is still a Cauchy sequence there: PROVED from 2, the distance is the same
+theorem harmonicIn_isCauchy [CompleteOrderedField F] : IsCauchy (harmonicIn F) :=
+  (isCauchy_val_iff (Set.Ioc (0 : F) 1) (harmonicIn F)).mp harmonic_isCauchy
+
+--    but it has no limit there, so (0, 1] is not complete
+theorem harmonicIn_no_limit [CompleteOrderedField F] :
+    ¬ ∃ l : Set.Ioc (0 : F) 1, ConvergesTo (harmonicIn F) l := sorry
+
+theorem not_isComplete_Ioc [CompleteOrderedField F] : ¬ IsComplete (Set.Ioc (0 : F) 1) :=
+  fun h => harmonicIn_no_limit (h (harmonicIn F) harmonicIn_isCauchy)
+
+-- 6. the real line is complete
+theorem isComplete_line [CompleteOrderedField F] : IsComplete F := sorry
+
+-- 7. the diameter of a ball of the line is twice its radius
+theorem isDiam_ball_line [CompleteOrderedField F] (x r : F) (hr : 0 < r) :
+    IsDiam (ball x r) (2 * r) := sorry
+
+--    in general it is at most that, and can be less: a statement for any metric space
+example {X : Type u} {R : Type v} [OrderedField R] [MetricSpace X R] (x : X) (r d : R)
+    (h : IsDiam (ball x r) d) : d ≤ r + r := h.le_of_ball
+
+-- 8. the set of terms is bounded and has a diameter
+example [CompleteOrderedField F] : ∃ d : F, IsDiam (harmonicSet F) d :=
+  exists_isDiam ⟨1, one_mem_harmonicSet⟩ sorry
+end
+
 end Aim
 ```
 
@@ -1633,6 +1864,9 @@ are unchanged, and the "Needs" column was not revisited.
   one type carries one metric as an instance. For the spaces on tuples
   (37 and 47) the crossing from a tuple is an explicit function; see
   "Tuples and coordinate systems".
+- Steps 10, 49 and 52 (bounded sets and the diameter, sequences and
+  convergence, complete metric spaces) were sketched on the design; see
+  "Sequences, bounds and the diameter". They are not stated in `Aim/`.
 - No step states a vector space or a normed space. Their form is recorded
   under "Decisions of 7 December 2026" for when Johnston reaches them.
 

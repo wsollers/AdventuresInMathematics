@@ -1135,8 +1135,18 @@ Listing an item does not authorize work on it in an unrelated task.
   whether those spaces store the product topology. These are findings, not
   decisions; see
   [Tuples and coordinate systems](architecture/spaces-and-euclidean-notes.md#tuples-and-coordinate-systems).
+  Last test that day, also at the user's request: the sequence `1/n` as a
+  Cauchy sequence that converges on the line and has no limit in `(0, 1]`,
+  the supremum `1` and infimum `0` of its set of terms, and the diameter
+  of a ball (at most `2r`, and exactly `2r` on the line). All of it
+  compiles on the design, with `IsLUB` and `IsGLB` from
+  [Bounds.lean](Aim/OrderTheory/Bounds.lean) and Lean's `Nat` as the index.
+  One statement was proved in full (two points of a ball of radius `r` are
+  less than `r + r` apart); it still depends on the open lemma
+  `add_lt_add_of_lt_of_le`. See
+  [Sequences, bounds and the diameter](architecture/spaces-and-euclidean-notes.md#sequences-bounds-and-the-diameter).
   Evidence: one scratch file with all of it compiled against the project
-  with Lean 4.32.1; it has 66 `sorry`s, with stand-ins for the finite sum,
+  with Lean 4.32.1; it has 80 `sorry`s, with stand-ins for the finite sum,
   the finite maximum and the square root, and its equalities between
   instances are proved; the file is copied into the notes. No file under
   `Aim/` was changed, so
