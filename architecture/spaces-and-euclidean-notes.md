@@ -7,7 +7,8 @@ prepared for the implementation discussion" records the folders put in place
 and the questions that discussion has to settle, "Implementation
 discussion: decided so far" records the answers reached, and "Order of work:
 the gaps sorted by dependence" at the end is the list of steps to work
-through.
+through. On 7 December 2026 the section "Vector space plan: decisions of
+7 December 2026" was added before it.
 
 ## What I hope to accomplish
 
@@ -531,6 +532,157 @@ an interval is connected, and a bounded set has a diameter.
 ### Questions still to settle
 
 Questions 2 (the exact fields), 3, 5, 6, 7, 8 and 9 above.
+
+## Vector space plan: decisions of 7 December 2026
+
+Recorded from a discussion on 7 December 2026. It answers questions 3 and 5
+of "Questions for the implementation discussion" and adds a plan for the
+vector-space structure. The Lean in this section is a sketch. It was not
+compiled, and none of it is in `Aim/`. The names of new classes and laws are
+provisional.
+
+### Decided by the user
+
+- Working rhythm. Cycle between the two tracks: completing the arithmetic
+  proofs, and moving forward in analysis and linear algebra. The arithmetic
+  proofs are to be taken as seriously as analysis proofs.
+- The tuple is `Fin n → F` (question 3). Indices are Lean's `Nat`; the
+  existing interop between `Nat` and the project's natural numbers covers
+  any statement that needs the project's own.
+- A coordinate system on a set is a bijection from the set to tuples. A
+  space may have many coordinate systems, and they can be mapped to one
+  another. A coordinate system is a map from one object to another; an
+  isometry is another such map. The spaces are the data and the maps are
+  the processing.
+- A vector-space structure is stated now (question 5): `VectorSpace F V`
+  over a field `F`, with the coordinate space as a certificate. A vector is
+  an element of any type that has the structure, so a tuple is one kind of
+  vector and not the definition of one.
+- The additive part of a vector space is a commutative group. The project
+  has no such noun yet; `AddCommGroup` is to be added to
+  [Structures/Monoid.lean](../Aim/Algebra/Structures/Monoid.lean) or beside
+  it.
+- Layering of operations and laws: a bare operation (`+` or `×`) or a
+  distinguished element (`0`, `1`) is data with no laws, and the laws
+  (identity, associativity, commutativity, cancellation and the rest) are
+  mixed in. A law requires the data it mentions to exist and does not add
+  it.
+- The zero vector is required by an existence statement. The field's zero
+  does not supply it, and the definition does not put the field inside the
+  space.
+- "A vector space is nonempty" is to be stated as a proposition, since the
+  existence of the zero vector is the only axiom that excludes the empty
+  set.
+- The field of the entries and the field of the scalars need not be the
+  same.
+- Tuples are not the only model. The spaces of continuous functions, of
+  sequences and of polynomials have to be representable as vector spaces.
+
+### Recommended in the discussion, not yet confirmed by the user
+
+- The bare layer is Lean's own `Add`, `Mul`, `Zero`, `One`, `Neg`, `Inv`
+  and `SMul`, which carry no axioms, and the law layer is the existing
+  `Is…` classes of
+  [Laws/Operation.lean](../Aim/Algebra/Laws/Operation.lean). The user
+  proposed the names `Additive` and `Multiplicative` for the bare
+  operations; the recommendation is to keep those words for the notes,
+  because Mathlib uses `Additive` for a different thing.
+- No separate class for the zero vector. `Zero V` and `Zero F` are the same
+  class at two types.
+- Two layers joined by a theorem, to honour the existence statement and
+  still have `0` and `-v` as notation:
+  1. `IsVectorSpace F V : Prop`, the book definition, over `[Field F]`,
+     `[Add V]` and `[SMul F V]`. The identity and the negatives are one
+     clause, because the second has to name the element of the first:
+     `∃ z, (∀ v, v + z = v) ∧ (∀ v, ∃ w, v + w = z)`.
+  2. `VectorSpace F V`, the working class: `AddCommGroup V`, `SMul F V` and
+     four scalar laws.
+  3. A bridge in both directions between the two.
+- `AddCommGroup X` is `AddCommMonoid X` with `Neg X` and `IsAddNeg X`.
+  `Field` lists its own laws, so "every field is an additive commutative
+  group" is a certificate in the style of the natural numbers' `Satisfies/`
+  files. The additive-group part of
+  [OrderedField_Lemmas.md](../Aim/Algebra/OrderedField_Lemmas.md) can then
+  be proved once at `AddCommGroup`.
+- The four scalar laws are law classes over `[SMul F V]`, apart from the
+  group laws on `V`:
+  `a • (u + v) = a • u + a • v`, `(a + b) • v = a • v + b • v`,
+  `(a * b) • v = a • (b • v)`, `1 • v = v`.
+- The scalars are a field. The eight laws need only a ring (a module);
+  division is first used for `a • v = 0 → a = 0 ∨ v = 0`. Theorems that do
+  not use the inverse of a scalar should be noted as such.
+- The first certificate is stated for functions, not for tuples only: for
+  any type `X`, if `K` is a vector space over `F` then `X → K` is one, with
+  the operations taken at each argument. With "a field is a vector space
+  over itself", tuples (`X = Fin n`), sequences (`X = Nat`) and all
+  functions follow. Johnston's Theorem 1.1.1 is this certificate for
+  tuples.
+- Subspaces: a subset containing zero and closed under `+` and `•`, with
+  the theorem that a subspace is a vector space. Polynomials (sequences
+  that are eventually zero), bounded sequences, convergent sequences and
+  continuous functions are then subspaces. The last three need a result
+  from analysis for the closure, so they are unlocked with that track.
+- The coordinate system is kept outside the object. One space with two
+  coordinate systems is one space, and the change of coordinates
+  `ψ ∘ φ⁻¹` is a bijection from tuples to tuples. "Respects the structure"
+  (order, addition, distance) is a separate predicate added when the
+  structure exists. For a metric space the target is the tuples with a
+  named distance, and the map is an isometry.
+- "Space" keeps its standard meaning, a set with structure. It does not
+  mean a set with a chosen bijection.
+
+### Still open
+
+- `def` or `abbrev` for the tuple type, and its name. With `def` the
+  operations attach to tuples only and the apply lemmas do the unfolding;
+  with `abbrev` tuples inherit the certificate for functions directly.
+- Whether `IsVectorSpace` is one structure or a bundle of `Is…` classes.
+- Whether `Field` is rewritten to extend `AddCommGroup` or certifies
+  against it.
+
+### Sketch
+
+```lean
+def Tuple (F : Type u) (n : Nat) := Fin n → F
+
+structure IsVectorSpace (F : Type u) (V : Type v)
+    [Field F] [Add V] [SMul F V] : Prop where
+  add_assoc : ∀ u v w : V, u + v + w = u + (v + w)
+  add_comm : ∀ u v : V, u + v = v + u
+  exists_zero_neg : ∃ z : V, (∀ v, v + z = v) ∧ (∀ v, ∃ w, v + w = z)
+  smul_add : ∀ (a : F) (u v : V), a • (u + v) = a • u + a • v
+  add_smul : ∀ (a b : F) (v : V), (a + b) • v = a • v + b • v
+  mul_smul : ∀ (a b : F) (v : V), (a * b) • v = a • (b • v)
+  one_smul : ∀ v : V, (1 : F) • v = v
+
+class AddCommGroup (X : Type u)
+    extends AddCommMonoid X, Neg X, IsAddNeg X
+
+class VectorSpace (F : Type u) (V : Type v) [Field F]
+    extends AddCommGroup V, SMul F V,
+      IsSMulAdd F V, IsAddSMul F V, IsMulSMul F V, IsOneSMul F V
+```
+
+### Steps this adds to the order of work
+
+These are lettered so that the numbers of the list below do not change.
+Step 2 of that list (the tuple and its operations) is unchanged; step 8
+(Johnston Theorems 1.1.1, 1.1.2) becomes step F for tuples. The "Needs"
+column is Claude's estimate and was not compiled. The user writes each
+definition, statement and proof, as for the numbered steps.
+
+| # | Step | Needs |
+| --- | --- | --- |
+| A | `AddCommGroup`; the certificate that a field is one | none |
+| B | The four scalar law classes over `SMul` | none |
+| C | `IsVectorSpace`; the zero vector is unique; negatives are unique | none |
+| D | A vector space is nonempty; counterexample: on `Empty` the six laws that only say "for all" hold | C |
+| E | `VectorSpace`; the bridge to and from `IsVectorSpace` | A, B, C |
+| F | A field is a vector space over itself; functions `X → K`; tuples (Johnston 1.1.1) | E, step 2 |
+| G | `0 • v = 0`, `a • 0 = 0`, `(-1) • v = -v`; `a • v = 0 → a = 0 ∨ v = 0` (uses the inverse) | E |
+| H | Subspace; a subspace is a vector space; sequences that are eventually zero | E, G |
+| I | Coordinate system as a bijection to tuples; the identity on tuples is one; the change of coordinates is a bijection | step 2, inverse and composition of bijections |
+| J | `IsIsometry`; isometries compose; a coordinate system of a metric space | I, step 1 |
 
 ## Order of work: the gaps sorted by dependence
 

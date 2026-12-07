@@ -1106,6 +1106,15 @@ Listing an item does not authorize work on it in an unrelated task.
   open, and its last section lists the questions for the implementation
   discussion. It is a discussion snapshot, not authorization to write
   definitions or statements.
+- **Discussion (7 December 2026), vector spaces:** the section "Vector space
+  plan: decisions of 7 December 2026" of the
+  [spaces and Euclidean notes](architecture/spaces-and-euclidean-notes.md)
+  records that the tuple is `Fin n → F`, that a `VectorSpace F V` structure
+  is stated now with the zero vector required by an existence statement,
+  that `AddCommGroup` is to be added, and that a coordinate system is a
+  bijection to tuples. It adds ten lettered steps (A to J) to the order of
+  work and lists what is recommended and what is still open. Nothing was
+  written into `Aim/`.
 - **Status:** active since 6 December 2026 (sequence revised by the user on
   5 December 2026). The folder layout is in place and the implementation
   discussion has been held. The user writes the definitions, statements and
