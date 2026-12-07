@@ -1213,6 +1213,8 @@ Listing an item does not authorize work on it in an unrelated task.
   Record named equations and examples incrementally. Heat and wave equations
   are PDEs; recording their definitions does not commit to their solution
   theory. Logistic and predator-prey equations supply scalar/system examples.
+  A design for the linear equations of Coddington's chapters 2 and 3 is
+  recorded and deferred as ODE-001 (7 December 2026).
 - **Existence and uniqueness:** for linear equations with continuous
   coefficients, use integrating factors, Riemann integration, FTC, and
   elementary differentiation/mean-value results. No sequences of functions
@@ -1246,6 +1248,45 @@ Listing an item does not authorize work on it in an unrelated task.
   Temporary Mathlib worked examples were discussed, but are not authorized
   by this roadmap update. No Lean declarations or LaTeX examples are added
   by this planning task.
+
+## ODE-001 — Linear ordinary differential equations for Coddington, chapters 2 and 3
+
+- **Status:** deferred (scope given by the user on 7 December 2026, and
+  recorded that day at the user's request: "Record it but we wont be doing
+  this for awhile, a lot to work to").
+- **Scope:** ordinary differential equations only, linear, "just enough for
+  Coddington Chapter 2 and 3", "mostly computational". A declared linear
+  differential equation of order `n`, a predicate saying that a function is
+  a solution of it on a set, initial value problems, the characteristic
+  polynomial, linear independence and the Wronskian for order 2, and the
+  first-pass statements of the two chapters. Partial differential equations
+  are outside the scope. So are, for the first pass, complex-valued
+  solutions, repeated roots of order `n`, the annihilator method, the
+  formulas with integrals, and power series (sections 3.7 to 3.9).
+- **Design:** [linear ODE notes](architecture/linear-ode-notes.md). Apart
+  from the scope, it is Claude's recommendation and the user has not
+  confirmed it; its four open choices are not settled. Its sketch compiled
+  as one scratch file against the project (Lean 4.32.1) with 12 statements
+  left as `sorry`; nothing is proved and no Lean file was added. Coddington
+  is not in the Librarian index, so the section list is from memory and has
+  to be checked against the book.
+- **Dependencies:** a derivative with its rules for sums, constant
+  multiples and products; continuity on a set; a finite sum and
+  natural-number powers; the exponential, sine and cosine, at least as
+  interfaces. None of these exists:
+  [Aim/Analysis/Derivative.lean](Aim/Analysis/Derivative.lean) and
+  [Aim/Analysis/Limits.lean](Aim/Analysis/Limits.lean) have no declarations.
+- **Completion condition:** the open choices are settled with the user, and
+  the definitions and the first-pass statements of chapters 2 and 3 are in
+  [Aim/DifferentialEquations/ODE](Aim/DifferentialEquations/ODE/ODEAggregator.lean),
+  written by the user, and compile, with at least one worked example for
+  each chapter. Learner proofs may remain explicit stubs; statement coverage
+  must not be reported as proof completion.
+- **Revisit trigger:** the derivative is defined in `Aim/Analysis` with the
+  rules above and the user begins Coddington's chapter 1 or 2, or the user
+  asks.
+- **Relation to ANA-001:** this is the linear part of the ODE sequence
+  listed there. It does not change that sequence or its order.
 
 ## VAL-001 — Keep the validation package on a current Mathlib
 
@@ -1332,6 +1373,7 @@ Listing an item does not authorize work on it in an unrelated task.
 - [Order theory readings and deferred lattice/completeness work](Aim/OrderTheory/READINGS.MD).
 - [Natural-number architecture and deferred laws](architecture/natural-numbers.md).
 - [Algebra statement worklist](Aim/Algebra/OrderedField_Lemmas.md).
+- [Linear ODE scope and design, deferred](architecture/linear-ode-notes.md).
 - [Project map and deferred real-number constructions](README.md).
 
 ## TRACK-001 — Lightweight TODO policy and proof reporting
