@@ -106,3 +106,45 @@ example {F : Type u} [Aim.Field F] (a b c : F) (h : b + a = c + a) : b = c := by
 
 example {F : Type u} [Aim.Field F] (a : F) : a + 0 = a := by
   exact Aim.add_zero a
+
+-- ## `push_neg` knows the order of an ordered field
+
+-- `not_le` and `not_lt` are tagged `@[push]` in `Aim/OrderTheory/TotalOrder.lean`.
+example {F : Type u} [Aim.OrderedField F] (a b : F) (h : ¬ a ≤ b) : b < a := by
+  push_neg at h
+  guard_hyp h : b < a
+  exact h
+
+example {F : Type u} [Aim.OrderedField F] (a b : F) (h : ¬ a < b) : b ≤ a := by
+  push_neg at h
+  guard_hyp h : b ≤ a
+  exact h
+
+example {F : Type u} [Aim.OrderedField F] (a b c : F) (h : c + a ≤ c + b) :
+    ¬ c + b < c + a := by
+  push_neg
+  guard_target = c + a ≤ c + b
+  exact h
+
+-- Inside a larger statement, and through `≥` and `>`.
+example {F : Type u} [Aim.OrderedField F] (a b c : F)
+    (h : ¬ (a ≥ b ∨ b > c)) : a < b ∧ b ≤ c := by
+  push_neg at h
+  guard_hyp h : a < b ∧ b ≤ c
+  exact h
+
+-- The negation of "every element has a strictly larger one".
+example {F : Type u} [Aim.OrderedField F]
+    (h : ¬ ∀ a : F, ∃ b : F, a < b) : ∃ a : F, ∀ b : F, b ≤ a := by
+  push_neg at h
+  guard_hyp h : ∃ a : F, ∀ b : F, b ≤ a
+  exact h
+
+-- The shape of "not continuous at a point": the quantifiers swap, each
+-- bound stays with its variable, and the last comparison reverses.
+example {F : Type u} [Aim.OrderedField F] (f : F → F)
+    (h : ¬ ∀ ε : F, 0 < ε → ∃ δ : F, 0 < δ ∧ ∀ x : F, x < δ → f x < ε) :
+    ∃ ε : F, 0 < ε ∧ ∀ δ : F, 0 < δ → ∃ x : F, x < δ ∧ ε ≤ f x := by
+  push_neg at h
+  guard_hyp h : ∃ ε : F, 0 < ε ∧ ∀ δ : F, 0 < δ → ∃ x : F, x < δ ∧ ε ≤ f x
+  exact h

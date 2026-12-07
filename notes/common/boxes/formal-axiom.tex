@@ -1,0 +1,32 @@
+% Axiom box - warm amber (unproven primitives)
+\providecolor{axiombox}{HTML}{fff7ed}
+\providecolor{axiomborder}{HTML}{c47a2c}
+
+\newcommand{\LraLogicalAxiomIcon}{%
+  \tikz[baseline=-0.55ex]{
+    \node[
+      circle,
+      draw=axiomborder,
+      fill=white,
+      inner sep=0.45pt,
+      minimum size=1.35em,
+      line width=0.35pt
+    ] {\scriptsize$\vdash$};
+  }%
+}
+
+\newcommand{\LraLogicalAxiomTitle}[1]{%
+  \LraLogicalAxiomIcon\hspace{0.45em}Logical axiom: #1%
+}
+
+\newtcolorbox{axiombox}[1]{
+  colback=axiombox,
+  colframe=axiomborder,
+  arc=2pt,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt,
+  title={\small\textbf{#1}},
+  fonttitle=\small\bfseries
+}

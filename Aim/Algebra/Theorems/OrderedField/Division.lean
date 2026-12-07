@@ -26,12 +26,12 @@ lemma div_nonneg {F : Type u} [OrderedField F] {a b : F}
   sorry
 
 /-- Division by a positive element preserves and reflects non-strict order. -/
-lemma div_le_div_right {F : Type u} [OrderedField F] {a b c : F}
+lemma div_le_div_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a / c ≤ b / c ↔ a ≤ b := by
   sorry
 
 /-- Division by a positive element preserves and reflects strict order. -/
-lemma div_lt_div_right {F : Type u} [OrderedField F] {a b c : F}
+lemma div_lt_div_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a / c < b / c ↔ a < b := by
   sorry
 
@@ -46,23 +46,32 @@ lemma div_lt_div_right_of_neg {F : Type u} [OrderedField F] {a b c : F}
   sorry
 
 /-- A positive denominator can be moved across a non-strict inequality. -/
-lemma div_le_iff {F : Type u} [OrderedField F] {a b c : F}
+lemma div_le_iff₀ {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a / c ≤ b ↔ a ≤ b * c := by
   sorry
 
 /-- A positive denominator can be moved across a strict inequality. -/
-lemma div_lt_iff {F : Type u} [OrderedField F] {a b c : F}
+lemma div_lt_iff₀ {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a / c < b ↔ a < b * c := by
   sorry
 
 /-- A positive denominator on the right can be moved across non-strict order. -/
-lemma le_div_iff {F : Type u} [OrderedField F] {a b c : F}
+lemma le_div_iff₀ {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a ≤ b / c ↔ a * c ≤ b := by
   sorry
 
 /-- A positive denominator on the right can be moved across strict order. -/
-lemma lt_div_iff {F : Type u} [OrderedField F] {a b c : F}
+lemma lt_div_iff₀ {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a < b / c ↔ a * c < b := by
+  sorry
+
+-- ## A negative quotient
+
+/-- A negative element divided by a positive one is negative.
+
+  ∀ a b : F,  a < 0 → 0 < b → a / b < 0 -/
+lemma div_neg_of_neg_of_pos {F : Type u} [OrderedField F] {a b : F}
+    (ha : a < 0) (hb : 0 < b) : a / b < 0 := by
   sorry
 
 end Aim

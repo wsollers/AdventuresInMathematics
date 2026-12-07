@@ -63,3 +63,114 @@ example (P Q : Prop) (h : ¬ Q → ¬ P) : (P → Q) ∧ True := by
   · contrapositive
     exact h
   · trivial
+
+-- `push_neg`: the logical rules, at the goal and at a hypothesis.
+example (P : Prop) (h : P) : ¬ ¬ P := by
+  push_neg
+  guard_target = P
+  exact h
+
+example (P : Prop) (h : ¬ ¬ ¬ P) : ¬ P := by
+  push_neg at h
+  guard_hyp h : ¬ P
+  exact h
+
+example (P Q : Prop) (h : ¬ (P ∧ Q)) : P → ¬ Q := by
+  push_neg at h
+  guard_hyp h : P → ¬ Q
+  exact h
+
+example (P Q : Prop) (h : ¬ (P ∧ Q)) : ¬ P ∨ ¬ Q := by
+  push_neg +distrib at h
+  guard_hyp h : ¬ P ∨ ¬ Q
+  exact h
+
+example (P Q : Prop) (h : ¬ (P ∨ Q)) : ¬ P ∧ ¬ Q := by
+  push_neg at h
+  guard_hyp h : ¬ P ∧ ¬ Q
+  exact h
+
+example (P Q : Prop) (h : ¬ (P → Q)) : P ∧ ¬ Q := by
+  push_neg at h
+  guard_hyp h : P ∧ ¬ Q
+  exact h
+
+example (P Q : Prop) (h : ¬ (P ↔ Q)) : (P ∧ ¬ Q) ∨ (¬ P ∧ Q) := by
+  push_neg at h
+  guard_hyp h : (P ∧ ¬ Q) ∨ (¬ P ∧ Q)
+  exact h
+
+-- Quantifiers swap, and the bound-variable names are kept.
+example (p : Nat → Nat → Prop) (h : ¬ ∀ x, ∃ y, p x y) : ∃ x, ∀ y, ¬ p x y := by
+  push_neg at h
+  guard_hyp h : ∃ x, ∀ y, ¬ p x y
+  exact h
+
+example (p : Nat → Prop) (h : ∀ n, ¬ p n) : ¬ ∃ n, p n := by
+  push_neg
+  guard_target = ∀ n, ¬ p n
+  exact h
+
+-- A bounded quantifier: `∀ n, n > 0 → _` becomes `∃ n, n > 0 ∧ _`.
+example (p : Nat → Prop) (h : ¬ ∀ n, n > 0 → p n) : ∃ n, n > 0 ∧ ¬ p n := by
+  push_neg at h
+  guard_hyp h : ∃ n, n > 0 ∧ ¬ p n
+  exact h
+
+-- Equality and its negation.
+example (a b : Nat) (h : ¬ a = b) : a ≠ b := by
+  fail_if_success push_neg
+  exact h
+
+example (a b : Nat) (h : ¬ a ≠ b) : a = b := by
+  push_neg at h
+  guard_hyp h : a = b
+  exact h
+
+example (P : Prop) (a b : Nat) (h : ¬ (P ∨ a = b)) : ¬ P ∧ a ≠ b := by
+  push_neg at h
+  guard_hyp h : ¬ P ∧ a ≠ b
+  exact h
+
+-- `at *` rewrites every hypothesis and the goal that it can.
+example (P Q : Prop) (h : ¬ (P ∨ Q)) : ¬ ¬ ¬ P := by
+  push_neg at *
+  guard_hyp h : ¬ P ∧ ¬ Q
+  guard_target = ¬ P
+  exact h.1
+
+-- Nothing to push is an error, and the proof state is unchanged.
+example (P : Prop) (h : ¬ P) : ¬ P := by
+  fail_if_success push_neg
+  fail_if_success push_neg at h
+  exact h
+
+-- No rule is built in for a relation: `¬ a ≤ b` on `Nat` is left alone here.
+-- A tagged lemma supplies the rule. The project's own `not_le` and `not_lt`
+-- are tagged in Aim/OrderTheory/TotalOrder.lean and tested in tests/Algebra.lean.
+example (a b : Nat) (h : ¬ a ≤ b) : ¬ a ≤ b := by
+  fail_if_success push_neg at h
+  exact h
+
+theorem Nat.test_not_le (a b : Nat) : ¬ a ≤ b ↔ b < a := by
+  exact Nat.not_le
+
+attribute [local push] Nat.test_not_le
+
+example (a b : Nat) (h : ¬ a ≤ b) : b < a := by
+  push_neg at h
+  guard_hyp h : b < a
+  exact h
+
+example (h : ¬ ∀ a : Nat, ∃ b, a ≤ b) : ∃ a : Nat, ∀ b, b < a := by
+  push_neg at h
+  guard_hyp h : ∃ a : Nat, ∀ b, b < a
+  exact h
+
+-- `@[push]` refuses a lemma whose left-hand side is not a negation.
+theorem Nat.test_not_a_negation (a : Nat) : a + 0 = a := by
+  rfl
+
+/-- error: `@[push]` expects an equation or equivalence whose left-hand side is a negation -/
+#guard_msgs in
+attribute [local push] Nat.test_not_a_negation

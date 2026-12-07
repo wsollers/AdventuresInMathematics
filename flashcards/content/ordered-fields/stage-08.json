@@ -2088,7 +2088,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/OrderTheory/TotalOrder.lean",
-      "declaration": "not_le_of_lt"
+      "declaration": "not_le_of_gt"
     },
     "prerequisites": [
       "aim.orderedfields.07.lean-not_le_of_lt"
@@ -2096,11 +2096,11 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "not_le_of_lt"
+      "not_le_of_gt"
     ],
     "id": "aim.orderedfields.08.dependency-not_le_of_lt",
     "type": "dependency",
-    "front": "Which results are needed to prove not le of lt?",
+    "front": "Which results are needed to prove not le of gt?",
     "back": "Definition of strict order as le and not reverse-le"
   },
   {
@@ -2110,7 +2110,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/OrderTheory/TotalOrder.lean",
-      "declaration": "not_le_of_lt"
+      "declaration": "not_le_of_gt"
     },
     "prerequisites": [
       "aim.orderedfields.07.lean-not_le_of_lt"
@@ -2118,7 +2118,7 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "not_le_of_lt"
+      "not_le_of_gt"
     ],
     "id": "aim.orderedfields.08.proof-not_le_of_lt",
     "type": "proof",

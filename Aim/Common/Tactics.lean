@@ -10,6 +10,30 @@ Modifications (2026): import Lean directly instead of Mathlib.Init, use the
 Aim.Common.Tactics namespace, and shorten the documentation. The macros retain
 the upstream implementation. No Mathlib dependency is introduced.
 The accompanying LICENSE applies to this adapted file.
+
+The `push_neg` tactic and the `@[push]` attribute are adapted from three
+Mathlib files, each released under the Apache 2.0 license:
+
+* Mathlib/Tactic/Push.lean
+  Copyright (c) 2019 Patrick Massot. All rights reserved.
+  Authors: Jovan Gerbscheid, Patrick Massot, Simon Hudon, Alice Laroche,
+  Frédéric Dupuis, Jireh Loreaux
+  https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Tactic/Push.lean
+* Mathlib/Tactic/Push/Attr.lean
+  Copyright (c) 2025 Jovan Gerbscheid. All rights reserved.
+  Authors: Jovan Gerbscheid
+  https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Tactic/Push/Attr.lean
+* Mathlib/Util/AtLocation.lean
+  Copyright (c) 2022 Mario Carneiro. All rights reserved.
+  Authors: Mario Carneiro, Heather Macbeth
+  https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Util/AtLocation.lean
+
+Modifications (2026), from the Mathlib tag v4.32.1: import Lean only; keep
+the negation case alone (no general `push c`, no `pull`, no `conv` form, no
+discharger, no `#push` commands); move the logical rules that Mathlib adds
+with `attribute [push]` into the built-in step, because an attribute cannot
+be used in the file that declares it; make `@[push]` accept negation lemmas
+only; and drop the unused simp-context parameter of the location helpers.
 -/
 import Lean
 
@@ -20,14 +44,21 @@ import Lean
 Both accept rewrite direction (`←`), configuration options, and locations (`at h`).
 `nth_rw` also attempts reflexivity, like core Lean's `rw`.
 
+`push_neg` pushes negations inward, at the goal or `at h` or `at *`:
+`¬ ∀ x, ∃ y, p x y` becomes `∃ x, ∀ y, ¬ p x y`, and bound-variable names are
+kept. The logical rules are built in. A rule about a relation is added by
+tagging its lemma: `attribute [push] not_le` makes `push_neg` turn `¬ a ≤ b`
+into `b < a`. `push_neg +distrib` turns `¬ (p ∧ q)` into `¬ p ∨ ¬ q` in place
+of `p → ¬ q`.
+
 `contrapositive` changes a goal `P → Q` to `¬ Q → ¬ P`, using classical
 reasoning. `contrapositive at h` replaces `h : P → Q` with its contrapositive
 constructively. Negations are kept literally (including double negations).
 Introduce any outer quantified variables first. A hypothesis cannot be replaced
 if the target or another hypothesis depends on its proof.
 
-The contrapositive tactic is project-owned; only the rewriting macros above
-are adapted from Mathlib.
+The contrapositive tactic is project-owned; the rewriting macros and
+`push_neg` are adapted from Mathlib.
 -/
 
 namespace Aim.Common.Tactics
@@ -81,5 +112,229 @@ elab_rules : tactic
       mkLambdaFVars #[hp] (← mkAppM ``Classical.byContradiction #[contradiction])
     goal.assign proof
     replaceMainGoal [newGoal.mvarId!]
+
+-- ## `push_neg`
+
+universe u
+
+-- The logical rules, as equations. `p` and `q` are propositions and `s` is a
+-- predicate on `α`.
+
+theorem not_not_eq (p : Prop) : (¬ ¬ p) = p := by
+  exact propext Classical.not_not
+
+theorem not_and_eq (p q : Prop) : (¬ (p ∧ q)) = (p → ¬ q) := by
+  exact propext not_and
+
+theorem not_and_or_eq (p q : Prop) : (¬ (p ∧ q)) = (¬ p ∨ ¬ q) := by
+  exact propext Classical.not_and_iff_not_or_not
+
+theorem not_or_eq (p q : Prop) : (¬ (p ∨ q)) = (¬ p ∧ ¬ q) := by
+  exact propext not_or
+
+theorem not_imp_eq (p q : Prop) : (¬ (p → q)) = (p ∧ ¬ q) := by
+  exact propext Classical.not_imp
+
+theorem not_iff_eq (p q : Prop) : (¬ (p ↔ q)) = ((p ∧ ¬ q) ∨ (¬ p ∧ q)) := by
+  apply propext
+  constructor
+  · intro h
+    by_cases hp : p
+    · by_cases hq : q
+      · exact absurd ⟨fun _ => hq, fun _ => hp⟩ h
+      · exact Or.inl ⟨hp, hq⟩
+    · by_cases hq : q
+      · exact Or.inr ⟨hp, hq⟩
+      · exact absurd ⟨fun hp' => absurd hp' hp, fun hq' => absurd hq' hq⟩ h
+  · intro h hpq
+    cases h with
+    | inl h => exact h.2 (hpq.mp h.1)
+    | inr h => exact h.1 (hpq.mpr h.2)
+
+theorem not_forall_eq {α : Sort u} (s : α → Prop) : (¬ ∀ x, s x) = (∃ x, ¬ s x) := by
+  exact propext Classical.not_forall
+
+theorem not_exists_eq {α : Sort u} (s : α → Prop) : (¬ ∃ x, s x) = (∀ x, ¬ s x) := by
+  exact propext not_exists
+
+theorem not_eq_eq {α : Sort u} (a b : α) : (¬ a = b) = (a ≠ b) := by
+  rfl
+
+theorem not_ne_eq {α : Sort u} (a b : α) : (¬ a ≠ b) = (a = b) := by
+  exact propext Classical.not_not
+
+/-- The lemmas tagged `@[push]`, indexed by their left-hand sides. -/
+initialize pushNegExt : SimpleScopedEnvExtension SimpTheorem (DiscrTree SimpTheorem) ←
+  registerSimpleScopedEnvExtension {
+    initial  := {}
+    addEntry := fun d e => d.insertKeyValue e.keys e
+  }
+
+/-- Whether the left-hand side of the equation or equivalence `declName` is a
+negation (the right-hand side, when `inv` is set). -/
+private def isNegationLemma (declName : Name) (inv : Bool) : MetaM Bool := do
+  let cinfo ← getConstInfo declName
+  forallTelescope cinfo.type fun _ type => do
+    let some (lhs, rhs) := type.eqOrIff? | return false
+    let lhs := if inv then rhs else lhs
+    return (← whnfR lhs).not?.isSome
+
+/--
+The `push` attribute tags a lemma that `push_neg` uses to remove a negation,
+for example
+```lean
+@[push] theorem not_le : ¬ a ≤ b ↔ b < a
+```
+The lemma is an equation or an equivalence whose left-hand side is a negation.
+To use the reverse direction of the lemma, write `@[push ←]`.
+
+This is the negation case of Mathlib's `@[push]`.
+-/
+syntax (name := pushAttr) "push" (" ←" <|> " <-")? (ppSpace prio)? : attr
+
+@[inherit_doc pushAttr]
+initialize registerBuiltinAttribute {
+  name := `pushAttr
+  descr := "attribute for push_neg"
+  add := fun declName stx kind => MetaM.run' do
+    let inv := !stx[1].isNone
+    let prio ← getAttrParamOptPrio stx[2]
+    unless ← isNegationLemma declName inv do
+      throwError "`@[push]` expects an equation or equivalence whose left-hand side is a negation"
+    let #[thm] ← mkSimpTheoremFromConst declName (inv := inv) (prio := prio) |
+      throwError "couldn't generate a simp theorem for `push_neg`"
+    pushNegExt.add thm kind
+}
+
+/-- The configuration options for the `push_neg` tactic. -/
+structure PushNegConfig where
+  /-- If `true` (default `false`), rewrite `¬ (p ∧ q)` into `¬ p ∨ ¬ q` instead of `p → ¬ q`. -/
+  distrib : Bool := false
+
+/-- Function elaborating `PushNegConfig`. -/
+declare_config_elab elabPushNegConfig PushNegConfig
+
+/--
+`pushNegBuiltin` rewrites `¬ e`, given `e`, by the logical rules.
+- `¬ ¬ p` turns into `p`.
+- `¬ (p ∧ q)` turns into `p → ¬ q` or `¬ p ∨ ¬ q`, depending on the `distrib` configuration.
+- `¬ (p ∨ q)` turns into `¬ p ∧ ¬ q`, and `¬ (p → q)` into `p ∧ ¬ q`.
+- `¬ (p ↔ q)` turns into `(p ∧ ¬ q) ∨ (¬ p ∧ q)`.
+- `¬ ∀ a, p` turns into `∃ a, ¬ p` and `¬ ∃ a, p` into `∀ a, ¬ p`, where the
+  binder name `a` is preserved.
+- `¬ a = b` turns into `a ≠ b`, and `¬ a ≠ b` into `a = b`.
+-/
+private def pushNegBuiltin (cfg : PushNegConfig) : Simp.Simproc := fun e => do
+  let e := (← instantiateMVars e).cleanupAnnotations
+  match e with
+  | .app (.const ``Not _) p =>
+    -- `.visit`, because after a double negation is removed the result may
+    -- itself be a negation to push.
+    return Simp.Step.visit { expr := p, proof? := some (mkApp (.const ``not_not_eq []) p) }
+  | .app (.app (.const ``And _) p) q =>
+    if cfg.distrib then
+      return mkSimpStep (mkOr (mkNot p) (mkNot q)) (mkApp2 (.const ``not_and_or_eq []) p q)
+    else
+      return mkSimpStep (.forallE `_ p (mkNot q) .default) (mkApp2 (.const ``not_and_eq []) p q)
+  | .app (.app (.const ``Or _) p) q =>
+    return mkSimpStep (mkAnd (mkNot p) (mkNot q)) (mkApp2 (.const ``not_or_eq []) p q)
+  | .app (.app (.const ``Iff _) p) q =>
+    return mkSimpStep (mkOr (mkAnd p (mkNot q)) (mkAnd (mkNot p) q))
+      (mkApp2 (.const ``not_iff_eq []) p q)
+  | .app (.app (.const ``Exists _) _) (.lam name ty body binfo) =>
+    return mkSimpStep (.forallE name ty (mkNot body) binfo)
+      (← mkAppM ``not_exists_eq #[.lam name ty body binfo])
+  | .app (.app (.app (.const ``Eq _) _) a) b =>
+    return mkSimpStep (← mkAppM ``Ne #[a, b]) (← mkAppM ``not_eq_eq #[a, b])
+  | .app (.app (.app (.const ``Ne _) _) a) b =>
+    return mkSimpStep (← mkEq a b) (← mkAppM ``not_ne_eq #[a, b])
+  | .const ``True _ =>
+    return mkSimpStep (.const ``False []) (.const ``not_true_eq_false [])
+  | .const ``False _ =>
+    return mkSimpStep (.const ``True []) (.const ``not_false_eq_true [])
+  | .forallE name ty body binfo =>
+    if (← isProp ty) && !body.hasLooseBVars then
+      return mkSimpStep (mkAnd ty (mkNot body)) (mkApp2 (.const ``not_imp_eq []) ty body)
+    else
+      let body' : Expr := .lam name ty (mkNot body) binfo
+      let body'' : Expr := .lam name ty body binfo
+      return mkSimpStep (← mkAppM ``Exists #[body']) (← mkAppM ``not_forall_eq #[body''])
+  | _ =>
+    return Simp.Step.continue
+where
+  mkSimpStep (e : Expr) (pf : Expr) : Simp.Step :=
+    Simp.Step.continue (some { expr := e, proof? := some pf })
+
+/-- The `simp` configuration used in `push_neg`. -/
+def pushNegSimpConfig : Simp.Config where
+  zeta := false
+  proj := false
+
+/-- Try to rewrite a negation, first with a `@[push]` lemma, then by the logical rules. -/
+def pushNegStep (cfg : PushNegConfig) : Simp.Simproc := fun e => do
+  let e_whnf ← whnf e
+  let some body := e_whnf.not? | return Simp.Step.continue
+  let thms := pushNegExt.getState (← getEnv)
+  if let some r ← Simp.rewrite? e thms {} "push_neg" false then
+    -- We return `.visit r` instead of `.continue r`, because in the case of a triple negation,
+    -- after rewriting `¬ ¬ ¬ p` into `¬ p`, we may want to rewrite `¬ p` again.
+    return Simp.Step.visit r
+  pushNegBuiltin cfg body
+
+/-- Common entry point to the implementation of `push_neg`. -/
+def pushNegCore (cfg : PushNegConfig) (tgt : Expr) : MetaM Simp.Result := do
+  let ctx : Simp.Context ← Simp.mkContext pushNegSimpConfig
+      (simpTheorems := #[])
+      (congrTheorems := ← getSimpCongrTheorems)
+  let methods : Simp.Methods := { pre := pushNegStep cfg, post _ := return .continue }
+  (·.1) <$> Simp.main tgt ctx (methods := methods)
+
+/-- Use the procedure `m` to rewrite the provided goal. -/
+private def pushNegAtTarget (m : Expr → MetaM Simp.Result) (goal : MVarId) :
+    MetaM (Option MVarId) := do
+  let tgt ← instantiateMVars (← goal.getType)
+  let r ← m tgt
+  -- we use expression equality here (rather than defeq) to be consistent with, e.g.,
+  -- `applySimpResultToTarget`
+  if tgt.cleanupAnnotations == r.expr.cleanupAnnotations then
+    throwError "`push_neg` made no progress on the goal"
+  if r.expr.isTrue then
+    goal.assign (← mkOfEqTrue (← r.getProof))
+    pure none
+  else
+    applySimpResultToTarget goal tgt r
+
+/-- Use the procedure `m` to rewrite hypothesis `fvarId`. -/
+private def pushNegAtLocalDecl (m : Expr → MetaM Simp.Result) (fvarId : FVarId) (goal : MVarId) :
+    MetaM (Option MVarId) := do
+  let ldecl ← fvarId.getDecl
+  if ldecl.isImplementationDetail then
+    throwError "Cannot run `push_neg` at `{Expr.fvar fvarId}`, it is an implementation detail"
+  let tgt ← instantiateMVars (← fvarId.getType)
+  let r ← m tgt
+  if tgt.cleanupAnnotations == r.expr.cleanupAnnotations then
+    throwError "`push_neg` made no progress at `{Expr.fvar fvarId}`"
+  return (← applySimpResultToLocalDecl goal fvarId r false).map Prod.snd
+
+/--
+`push_neg` rewrites the goal by pushing negations deeper into an expression.
+For instance, the goal `¬ ∀ x, ∃ y, x ≤ y` will be transformed by `push_neg` into
+`∃ x, ∀ y, y < x`, once `not_le` is tagged `@[push]`. Binder names are preserved.
+
+* `push_neg at l1 l2 ...` rewrites at the given locations.
+* `push_neg at *` rewrites at each hypothesis and the goal.
+* `push_neg +distrib` rewrites `¬ (p ∧ q)` into `¬ p ∨ ¬ q` (by default, the tactic rewrites it
+  into `p → ¬ q` instead).
+
+The tactic fails when it changes nothing. Mathlib now writes this tactic
+`push Not`; this copy keeps the one spelling `push_neg`.
+-/
+elab (name := pushNeg) "push_neg" cfg:optConfig loc:(location)? : tactic => do
+  let cfg ← elabPushNegConfig cfg
+  let loc := (loc.map expandLocation).getD (.targets #[] true)
+  withLocation loc
+    (fun fvarId => liftMetaTactic1 (pushNegAtLocalDecl (pushNegCore cfg) fvarId))
+    (liftMetaTactic1 (pushNegAtTarget (pushNegCore cfg)))
+    fun _ => throwError "`push_neg` made no progress anywhere"
 
 end Aim.Common.Tactics

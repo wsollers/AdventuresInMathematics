@@ -1,0 +1,509 @@
+% ============================================================
+% Structure cards
+%
+% Canonical card layer for chapter openers, topic signatures, axiom avatars,
+% categorical shadows, toolbelt summaries, and proof-pattern tables.
+%
+% Older structural presentation environments remain in
+% common/structural-presentations.tex as legacy compatibility macros.
+% ============================================================
+
+% ------------------------------------------------------------
+% Outer cards
+% ------------------------------------------------------------
+
+\newtcolorbox{lrachaptercard}[1]{%
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=signatureborder,
+  coltitle=black,
+  colbacktitle=signatureborder!18!white,
+  fonttitle=\bfseries,
+  title={#1},
+  boxrule=0.8pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=8pt,
+  after skip=10pt
+}
+
+\newtcolorbox{lratopiccard}[1]{%
+  enhanced,
+  breakable,
+  colback=classificationbox,
+  colframe=classificationborder,
+  coltitle=white,
+  colbacktitle=classificationborder,
+  fonttitle=\bfseries,
+  title={#1},
+  boxrule=0.7pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=8pt,
+  after skip=8pt
+}
+
+\newtcolorbox{lraaxiomavatarcard}[1]{%
+  enhanced,
+  breakable,
+  colback=structuretheorybox,
+  colframe=structuretheoryborder,
+  coltitle=black,
+  colbacktitle=structuretheoryborder!14!white,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  left=7pt,
+  right=7pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=6pt,
+  after skip=8pt
+}
+
+\newtcolorbox{lracategoricalshadowcard}[1]{%
+  enhanced,
+  colback=structureusesbox,
+  colframe=structureusesborder,
+  coltitle=black,
+  colbacktitle=structureusesborder!16!white,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  left=7pt,
+  right=7pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=6pt,
+  after skip=8pt
+}
+
+\newtcolorbox{lraprimitiveinterfacecard}[1]{%
+  enhanced,
+  colback=classificationbox,
+  colframe=structurenewborder,
+  coltitle=black,
+  colbacktitle=structurenewborder!16!white,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  left=7pt,
+  right=7pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=6pt,
+  after skip=8pt
+}
+
+% ------------------------------------------------------------
+% Model-theory chapter opener blocks
+% ------------------------------------------------------------
+
+\NewDocumentEnvironment{lracardtoprow}{}{%
+  \begin{tcbraster}[
+    raster columns=2,
+    raster equal height=rows,
+    raster column skip=8pt,
+    raster row skip=8pt
+  ]%
+}{%
+  \end{tcbraster}%
+}
+
+\newtcolorbox{lralanguageblock}{%
+  enhanced,
+  colback=signaturebox,
+  colframe=signatureborder,
+  coltitle=black,
+  colbacktitle=signatureborder!18!white,
+  fonttitle=\bfseries\small,
+  title={Language},
+  boxrule=0.5pt,
+  arc=2pt,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{lrastructureblock}{%
+  enhanced,
+  colback=structurebox,
+  colframe=structureborder,
+  coltitle=black,
+  colbacktitle=structureborder!14!white,
+  fonttitle=\bfseries\small,
+  title={Structure},
+  boxrule=0.5pt,
+  arc=2pt,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{lratheoryblock}{%
+  enhanced,
+  breakable,
+  colback=structuretheorybox,
+  colframe=structuretheoryborder,
+  coltitle=black,
+  colbacktitle=structuretheoryborder!14!white,
+  fonttitle=\bfseries\small,
+  title={Theory},
+  boxrule=0.5pt,
+  arc=2pt,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt,
+  before skip=8pt,
+  after skip=6pt
+}
+
+\newcommand{\LraCardRow}[3]{%
+  \par\smallskip\noindent
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries}p{0.28\linewidth}X@{}}
+  #1 & #2\\[-0.1em]
+  \multicolumn{2}{@{}p{\linewidth}@{}}{\footnotesize\itshape #3}
+  \end{tabularx}%
+  \par\smallskip
+}
+
+\newcommand{\LraCardMathRow}[3]{%
+  \LraCardRow{#1}{\(\displaystyle #2\)}{#3}%
+}
+
+% ------------------------------------------------------------
+% Primitive-interface cards
+% ------------------------------------------------------------
+
+\newcommand{\LraPrimitiveExplainer}[1]{%
+  \par\smallskip\noindent
+  \footnotesize #1%
+  \par\smallskip
+}
+
+\NewDocumentEnvironment{lraprimitivegrid}{O{2}}{%
+  \begin{tcbraster}[
+    raster columns=#1,
+    raster equal height=rows,
+    raster column skip=6pt,
+    raster row skip=6pt
+  ]%
+}{%
+  \end{tcbraster}%
+}
+
+\NewDocumentCommand{\LraPrimitiveTwoColumnRow}{+m +m}{%
+  \par\smallskip\noindent
+  \begin{minipage}[t]{0.492\linewidth}
+  \vspace{0pt}%
+  #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.492\linewidth}
+  \vspace{0pt}%
+  #2
+  \end{minipage}%
+  \par\smallskip
+}
+
+\newtcolorbox{lraprimitiveobjectsblock}{%
+  enhanced,
+  colback=signaturebox,
+  colframe=signatureborder,
+  coltitle=black,
+  colbacktitle=signatureborder!18!white,
+  fonttitle=\bfseries\scriptsize,
+  title={Objects},
+  boxrule=0.45pt,
+  arc=2pt,
+  left=5pt,
+  right=5pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{lraprimitiverelationblock}{%
+  enhanced,
+  colback=structurenewbox,
+  colframe=structurenewborder,
+  coltitle=black,
+  colbacktitle=structurenewborder!16!white,
+  fonttitle=\bfseries\scriptsize,
+  title={Native Relation},
+  boxrule=0.45pt,
+  arc=2pt,
+  left=5pt,
+  right=5pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{lraprimitivelogicblock}{%
+  enhanced,
+  colback=structuretheorybox,
+  colframe=structuretheoryborder,
+  coltitle=black,
+  colbacktitle=structuretheoryborder!14!white,
+  fonttitle=\bfseries\scriptsize,
+  title={Native Logic},
+  boxrule=0.45pt,
+  arc=2pt,
+  left=5pt,
+  right=5pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{lraprimitiveinclusionblock}{%
+  enhanced,
+  colback=structureusesbox,
+  colframe=structureusesborder,
+  coltitle=black,
+  colbacktitle=structureusesborder!16!white,
+  fonttitle=\bfseries\scriptsize,
+  title={Inclusion},
+  boxrule=0.45pt,
+  arc=2pt,
+  left=5pt,
+  right=5pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{lraprimitivepictureblock}{%
+  enhanced,
+  colback=classificationbox,
+  colframe=classificationborder,
+  coltitle=black,
+  colbacktitle=classificationborder!15!white,
+  fonttitle=\bfseries\scriptsize,
+  title={Primitive Picture},
+  boxrule=0.45pt,
+  arc=2pt,
+  left=5pt,
+  right=5pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newcommand{\LraPrimitiveRow}[3]{%
+  \par\smallskip\noindent
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries\footnotesize}p{0.30\linewidth}X@{}}
+  #1 & #2\\[-0.1em]
+  \multicolumn{2}{@{}p{\linewidth}@{}}{\scriptsize\itshape #3}
+  \end{tabularx}%
+  \par\smallskip
+}
+
+\newcommand{\LraPrimitiveMathRow}[3]{%
+  \LraPrimitiveRow{#1}{\(\displaystyle #2\)}{#3}%
+}
+
+\newcommand{\LraPrimitiveLogicRow}[4]{%
+  \par\smallskip\noindent
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries\footnotesize}p{0.30\linewidth}X@{}}
+  #1 & \(\displaystyle #2\)\\[-0.1em]
+  \multicolumn{2}{@{}p{\linewidth}@{}}{\scriptsize\itshape #3}\\[-0.1em]
+  \multicolumn{2}{@{}p{\linewidth}@{}}{\(\displaystyle #4\)}
+  \end{tabularx}%
+  \par\smallskip
+}
+
+\newcommand{\LraPrimitiveMembershipPicture}[2]{%
+  \begin{center}
+  \begin{tikzpicture}[baseline=(rel.base), x=1cm, y=1cm]
+    \node[lra cat native object, minimum width=2.2cm, minimum height=0.85cm] (x) at (0,0)
+      {\LraCatObjectText{#1}{candidate element}};
+    \node[lra cat result object, minimum width=1.4cm, minimum height=0.7cm] (rel) at (2.8,0)
+      {\LraCatObjectPlain{\in}};
+    \node[lra cat native object, minimum width=2.2cm, minimum height=0.85cm] (A) at (5.6,0)
+      {\LraCatObjectText{#2}{set being tested}};
+    \draw[lra cat result arrow] (x) -- node[lra cat label,above]{membership test} (rel);
+    \draw[lra cat result arrow] (rel) -- (A);
+  \end{tikzpicture}
+  \end{center}
+}
+
+% ------------------------------------------------------------
+% Axiom inventory lists
+% ------------------------------------------------------------
+
+\NewDocumentEnvironment{lraaxiomlist}{O{2}}{%
+  \begin{multicols}{#1}
+  \begin{description}[leftmargin=0pt, labelsep=0.35em, style=nextline, font=\normalfont\bfseries]
+}{%
+  \end{description}
+  \end{multicols}
+}
+
+\newcommand{\LraAxiomItem}[2]{%
+  \item[{#1}] {\footnotesize #2}%
+}
+
+% ------------------------------------------------------------
+% Toolbelt summaries
+% ------------------------------------------------------------
+
+\NewDocumentEnvironment{lratoolbelt}{O{4}}{%
+  \begin{tcbraster}[
+    raster columns=#1,
+    raster equal height=rows,
+    raster column skip=6pt,
+    raster row skip=6pt
+  ]%
+}{%
+  \end{tcbraster}%
+}
+
+\newtcolorbox{lratoolnative}[1]{%
+  enhanced,
+  colback=signaturebox,
+  colframe=signatureborder,
+  coltitle=black,
+  colbacktitle=signatureborder!18!white,
+  fonttitle=\bfseries\scriptsize,
+  title={#1},
+  boxrule=0.45pt,
+  arc=2pt,
+  left=5pt,
+  right=5pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{lratoolaxiom}[1]{%
+  enhanced,
+  colback=structurenewbox,
+  colframe=structurenewborder,
+  coltitle=black,
+  colbacktitle=structurenewborder!16!white,
+  fonttitle=\bfseries\scriptsize,
+  title={#1},
+  boxrule=0.45pt,
+  arc=2pt,
+  left=5pt,
+  right=5pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{lratoolderived}[1]{%
+  enhanced,
+  colback=structureusesbox,
+  colframe=structureusesborder,
+  coltitle=black,
+  colbacktitle=structureusesborder!16!white,
+  fonttitle=\bfseries\scriptsize,
+  title={#1},
+  boxrule=0.45pt,
+  arc=2pt,
+  left=5pt,
+  right=5pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{lratoollater}[1]{%
+  enhanced,
+  colback=classificationbox,
+  colframe=classificationborder,
+  coltitle=black,
+  colbacktitle=classificationborder!15!white,
+  fonttitle=\bfseries\scriptsize,
+  title={#1},
+  boxrule=0.45pt,
+  arc=2pt,
+  left=5pt,
+  right=5pt,
+  top=4pt,
+  bottom=4pt
+}
+
+% ------------------------------------------------------------
+% Signature and proof-pattern tables
+% ------------------------------------------------------------
+
+\newenvironment{lrasignaturetable}{%
+  \par\smallskip\noindent
+  \tabularx{\linewidth}{@{}>{\bfseries}p{0.24\linewidth}X@{}}
+  \toprule
+  Layer & Content\\
+  \midrule
+}{%
+  \bottomrule
+  \endtabularx
+  \par\smallskip
+}
+
+\newcommand{\LraSignatureRow}[2]{#1 & #2\\}
+
+\newenvironment{lraproofpatterntable}{%
+  \par\smallskip\noindent
+  \tabularx{\linewidth}{@{}>{\bfseries}p{0.34\linewidth}X@{}}
+  \toprule
+  Goal Type & Standard Move\\
+  \midrule
+}{%
+  \bottomrule
+  \endtabularx
+  \par\smallskip
+}
+
+\newcommand{\LraProofPatternRow}[2]{#1 & #2\\}
+
+\newenvironment{lraproofechotable}{%
+  \par\smallskip\noindent
+  \tabularx{\linewidth}{@{}>{\bfseries}p{0.24\linewidth}X X@{}}
+  \toprule
+  Goal Shape & Native Proof Move & Structural Echo\\
+  \midrule
+}{%
+  \bottomrule
+  \endtabularx
+  \par\smallskip
+}
+
+\newcommand{\LraProofEchoRow}[3]{#1 & #2 & #3\\}
+
+\newtcolorbox{lraproofpatterncard}[1]{%
+  enhanced,
+  breakable,
+  colback=formationbox,
+  colframe=formationborder,
+  coltitle=black,
+  colbacktitle=formationborder!14!white,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  left=7pt,
+  right=7pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=6pt,
+  after skip=8pt
+}
+
+\NewDocumentEnvironment{lrauniversalsignaturecard}{m}{%
+  \begin{lratopiccard}{#1}%
+}{%
+  \end{lratopiccard}%
+}
+
+\NewDocumentEnvironment{lracategoricalcard}{m}{%
+  \begin{lracategoricalshadowcard}{#1}%
+}{%
+  \end{lracategoricalshadowcard}%
+}

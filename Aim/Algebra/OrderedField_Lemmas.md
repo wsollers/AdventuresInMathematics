@@ -124,10 +124,10 @@ Conventions
 | `proposition` | `mul_self_nonneg` | `0 ≤ x * x` | `mul_self_pos : x ≠ 0 → 0 < x * x` | — |
 | `proposition` | `zero_lt_one` | `0 < 1` | `zero_le_one`, `neg_one_lt_zero` | Z f.6° |
 | `corollary` | `two_pos` | `0 < 1 + 1` | `two_ne_zero` (char ≠ 2) | — |
-| `proposition` | `inv_pos` | `0 < x → 0 < x⁻¹` | `inv_neg_of_neg`; `inv_pos_iff` | Z f.7° |
+| `proposition` | `inv_pos_of_pos` | `0 < x → 0 < x⁻¹` | `inv_neg_of_neg`; `inv_pos_iff` | Z f.7° |
 | `proposition` | `inv_lt_inv_of_lt` | `0 < x → x < y → y⁻¹ < x⁻¹` | `inv_le_inv_of_le` | Z f.8° |
 | `lemma` | `div_pos` | `0 < x → 0 < y → 0 < x / y` | `div_nonneg` | — |
-| `lemma` | `le_div_iff` | `0 < c → (a ≤ b / c ↔ a * c ≤ b)` | `div_le_iff`, `lt_div_iff`, `div_lt_iff` | — |
+| `lemma` | `le_div_iff₀` | `0 < c → (a ≤ b / c ↔ a * c ≤ b)` | `div_le_iff₀`, `lt_div_iff₀`, `div_lt_iff₀` | — |
 | `lemma` | `add_halves` | `x / 2 + x / 2 = x` (with `2 := 1 + 1`) | `half_pos : 0 < x → 0 < x / 2` | — |
 | `theorem` | `midpoint_between` | `x < y → x < (x + y) / 2 ∧ (x + y) / 2 < y` | `exists_between : x < y → ∃ z, x < z ∧ z < y` | LS (no ordered field is discrete) |
 | `theorem` | `le_of_forall_pos_lt_add` | `(∀ ε, 0 < ε → x ≤ y + ε) → x ≤ y` | `eq_of_forall_dist_le` (after `abs`) | LS (the ε-lemma) |

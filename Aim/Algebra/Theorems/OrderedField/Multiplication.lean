@@ -60,4 +60,52 @@ proposition mul_le_mul_of_nonpos_left {F : Type u} [OrderedField F] {a b c : F}
     (hab : a ≤ b) (hc : c ≤ 0) : c * b ≤ c * a := by
   sorry
 
+-- ## Multiplying two inequalities, and cancelling a factor
+--
+-- Throughout, `F` is an ordered field and `a`, `b`, `c`, `d` are elements
+-- of `F`.
+
+/-- Multiplying a strict inequality by a non-strict one. The two sign
+hypotheses are on the factors that stay fixed in each step.
+
+  ∀ a b c d : F,  a < b → c ≤ d → 0 < c → 0 ≤ b → a * c < b * d -/
+lemma mul_lt_mul {F : Type u} [OrderedField F] {a b c d : F}
+    (hab : a < b) (hcd : c ≤ d) (hc : 0 < c) (hb : 0 ≤ b) : a * c < b * d := by
+  sorry
+
+/-- Multiplying a non-strict inequality by a strict one.
+
+  ∀ a b c d : F,  a ≤ b → c < d → 0 ≤ c → 0 < b → a * c < b * d -/
+lemma mul_lt_mul' {F : Type u} [OrderedField F] {a b c d : F}
+    (hab : a ≤ b) (hcd : c < d) (hc : 0 ≤ c) (hb : 0 < b) : a * c < b * d := by
+  sorry
+
+/-- A nonnegative left factor can be cancelled from `<`.
+
+  ∀ a b c : F,  a * b < a * c → 0 ≤ a → b < c -/
+lemma lt_of_mul_lt_mul_left {F : Type u} [OrderedField F] {a b c : F}
+    (h : a * b < a * c) (ha : 0 ≤ a) : b < c := by
+  sorry
+
+/-- A nonnegative right factor can be cancelled from `<`.
+
+  ∀ a b c : F,  b * a < c * a → 0 ≤ a → b < c -/
+lemma lt_of_mul_lt_mul_right {F : Type u} [OrderedField F] {a b c : F}
+    (h : b * a < c * a) (ha : 0 ≤ a) : b < c := by
+  sorry
+
+/-- A positive left factor can be cancelled from `<`, both ways.
+
+  ∀ a b c : F,  0 < a → (a * b < a * c ↔ b < c) -/
+lemma mul_lt_mul_iff_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
+    (ha : 0 < a) : a * b < a * c ↔ b < c := by
+  sorry
+
+/-- A positive right factor can be cancelled from `<`, both ways.
+
+  ∀ a b c : F,  0 < a → (b * a < c * a ↔ b < c) -/
+lemma mul_lt_mul_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
+    (ha : 0 < a) : b * a < c * a ↔ b < c := by
+  sorry
+
 end Aim

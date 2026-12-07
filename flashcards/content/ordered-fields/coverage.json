@@ -862,7 +862,7 @@
       ]
     },
     {
-      "declaration": "not_le_of_lt",
+      "declaration": "not_le_of_gt",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.07.tex-052",

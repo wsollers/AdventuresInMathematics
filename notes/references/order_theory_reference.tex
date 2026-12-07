@@ -18,7 +18,7 @@ Decidability (data) & Decide $a\le b$ for each $a,b$. Separate from the order la
 \band[blue]{II. Consequences in every preorder}
 \begin{reftable}
 Irreflexivity & $\neg(a<a)$.\quad\lean{lt_irrefl}\\
-Strict-order unpacking & $a<b\Rightarrow a\le b$, $a\ne b$, and $\neg(b\le a)$.\newline\lean{le_of_lt / ne_of_lt / not_le_of_lt}\\
+Strict-order unpacking & $a<b\Rightarrow a\le b$, $a\ne b$, and $\neg(b\le a)$.\newline\lean{le_of_lt / ne_of_lt / not_le_of_gt}\\
 Asymmetry & $a<b\Rightarrow\neg(b<a)$.\quad\lean{lt_asymm}\\
 Strict transitivity & $a<b\land b<c\Rightarrow a<c$.\quad\lean{lt_trans}\\
 Mixed transitivity & $a<b\land b\le c\Rightarrow a<c$;\quad $a\le b\land b<c\Rightarrow a<c$.\newline\lean{lt_of_lt_of_le / lt_of_le_of_lt}\\

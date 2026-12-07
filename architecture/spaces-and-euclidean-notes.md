@@ -601,7 +601,7 @@ lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).
 | 33 | Metric | `line F` is a metric space; `realLine` | 1, 21, 26 | yes |
 | 34 | Metric | Discrete space | 1, 29 | |
 | 35 | Vectors | `0 ≤ v·v`, and `v·v = 0` only for `v = 0` | 4, 15, 29 | yes |
-| 36 | Order | `inv_pos`, `inv_neg`, `div_pos`, `div_nonneg`, `div_le_iff` and the rest (holes) | 28, 29 | yes |
+| 36 | Order | `inv_pos_of_pos`, `inv_neg_of_neg`, `div_pos`, `div_nonneg`, `div_le_iff₀` and the rest (holes) | 28, 29 | yes |
 | 37 | Metric | Max and taxicab distance on tuples (Example 5.7) | 1, 2, 3, 26 | |
 | 38 | Metric | Limit point, Propositions 6.17, 6.18 | 30 | yes |
 | 39 | Metric | Boundary, Proposition 6.24 | 24, 30 | yes |

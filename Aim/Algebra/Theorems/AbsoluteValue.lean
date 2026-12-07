@@ -80,6 +80,20 @@ lemma abs_of_neg {F : Type u} [OrderedField F] {x : F}
     (h : x < 0) : abs x = -x := by
   sorry
 
+/-- The absolute value of a positive element is positive.
+
+  ∀ x : F,  0 < x → 0 < |x| -/
+lemma abs_pos_of_pos {F : Type u} [OrderedField F] {x : F}
+    (h : 0 < x) : 0 < abs x := by
+  sorry
+
+/-- The absolute value of a negative element is positive.
+
+  ∀ x : F,  x < 0 → 0 < |x| -/
+lemma abs_pos_of_neg {F : Type u} [OrderedField F] {x : F}
+    (h : x < 0) : 0 < abs x := by
+  sorry
+
 /-- The absolute value of zero is zero.
 
   |0| = 0 -/
@@ -107,6 +121,14 @@ proposition abs_nonneg {F : Type u} [OrderedField F] (x : F) :
 Mathlib's name for this is `abs_eq_zero`, without `_iff`. -/
 proposition abs_eq_zero_iff {F : Type u} [OrderedField F] {x : F} :
     abs x = 0 ↔ x = 0 := by
+  sorry
+
+/-- The absolute value of an element is positive exactly when the element
+is not zero.
+
+  ∀ x : F,  0 < |x| ↔ x ≠ 0 -/
+lemma abs_pos {F : Type u} [OrderedField F] {x : F} :
+    0 < abs x ↔ x ≠ 0 := by
   sorry
 
 /-- An element and its negation have the same absolute value.
@@ -154,6 +176,14 @@ strictly between `-a` and `a`.
 Mathlib's name for this is `abs_lt`, without `_iff`. -/
 proposition abs_lt_iff {F : Type u} [OrderedField F] {x a : F} :
     abs x < a ↔ -a < x ∧ x < a := by
+  sorry
+
+/-- An element is strictly below an absolute value exactly when it is
+strictly below the element or strictly below its negation.
+
+  ∀ a x : F,  a < |x| ↔ a < x ∨ a < -x -/
+lemma lt_abs {F : Type u} [OrderedField F] {a x : F} :
+    a < abs x ↔ a < x ∨ a < -x := by
   sorry
 
 /-- `x` is within distance `ε` of `y` if and only if `x` lies strictly

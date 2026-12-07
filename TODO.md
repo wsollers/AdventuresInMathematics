@@ -1006,6 +1006,29 @@ Listing an item does not authorize work on it in an unrelated task.
   The algebra modules compile and conventions checks pass. The full build
   is blocked by the existing unfinished `dist_self` proof in
   [Metric.lean](Aim/MetricSpaces/Metric/Metric.lean), not by the split.
+- **Added on 7 December 2026, for parity with Mathlib on strict order:**
+  68 statements with open proofs, placed by topic. In the ordered-field
+  folder: the new file
+  [AdditionSigns.lean](Aim/Algebra/Theorems/OrderedField/AdditionSigns.lean)
+  (it sits between Addition and Negation in the import chain) and further
+  statements in Addition, Negation, Subtraction, Multiplication, Signs,
+  Division and Halves. In order theory:
+  [Preorder.lean](Aim/OrderTheory/Preorder.lean),
+  [PartialOrder.lean](Aim/OrderTheory/PartialOrder.lean),
+  [TotalOrder.lean](Aim/OrderTheory/TotalOrder.lean) and the new file
+  [MinMaxComparisons.lean](Aim/OrderTheory/MinMaxComparisons.lean). Four in
+  [AbsoluteValue.lean](Aim/Algebra/Theorems/AbsoluteValue.lean). Ten
+  lemmas were renamed to the names the pinned Mathlib uses
+  (`not_le_of_gt`, `not_lt_of_ge`, `div_le_div_iff_of_pos_right`,
+  `div_lt_div_iff_of_pos_right`, `div_le_iff₀`, `div_lt_iff₀`,
+  `le_div_iff₀`, `lt_div_iff₀`, `inv_pos_of_pos`, `neg_nonpos`). The old
+  `inv_neg` is now `inv_neg_of_neg`: Mathlib has no one-way lemma for it,
+  and its `inv_neg` is the different statement `(-a)⁻¹ = -a⁻¹`, so the name
+  follows `inv_pos_of_pos`. The whole project builds. The order of
+  work for the folder is
+  [WORK_ORDER.md](Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md); the
+  older [worklist](Aim/Algebra/OrderedField_Lemmas.md), the reference sheet
+  and the flashcard coverage do not list the added statements.
 
 ## ALG-002 — Absolute value below an ordered field
 
@@ -1199,7 +1222,15 @@ Listing an item does not authorize work on it in an unrelated task.
   lemmas the certificates cite and the Lean internals used in
   [Tactics.lean](Aim/Common/Tactics.lean); a Mathlib rename breaks only a
   comparison in the validation package; a rename in `Aim/` to follow
-  Mathlib is a choice.
+  Mathlib is a choice. **Added on 7 December 2026:** `push_neg` and the
+  `@[push]` attribute, copied from the Mathlib tag `v4.32.1`, use Lean's
+  simplifier internals (`Simp.rewrite?`, `Simp.main`, `DiscrTree`), so
+  that file now depends on more of Lean than before. At that tag Mathlib
+  itself warns that `push_neg` is deprecated in favour of `push Not`; the
+  copy keeps the one spelling `push_neg`. `not_le` and `not_lt` are tagged
+  in [TotalOrder.lean](Aim/OrderTheory/TotalOrder.lean); checks are in
+  [tests/Tactics.lean](tests/Tactics.lean) and
+  [tests/Algebra.lean](tests/Algebra.lean).
 - **Open decisions (the user's):** how often to update; whether a name in
   `Aim/` follows Mathlib when the two differ. (Whether CI builds the
   validation package was decided on 6 December 2026: it does.) First case: `add_le_add_right` and `IsAddLEAddRight`
@@ -1225,6 +1256,23 @@ Listing an item does not authorize work on it in an unrelated task.
   Set Theory and Order Theory each have two pages; the integral table has
   four. These are statement references, not completed Lean proofs or new
   formalization. No learner proof holes were changed.
+
+## NOTES-001 — Multi-volume TeX notes framework
+
+- **Status:** done (7 December 2026).
+- **Scope:** replace the old source-note setup with a locally owned LRA TeX
+  framework in `notes/common/`, portraits in `notes/images/`, and independent
+  volume and book roots. Volume I, Book I is **The Natural Numbers**, reserved
+  for William's natural-number constructions; its body starts empty.
+- **Completion condition:** the empty volume and book roots compile, rendered
+  pages are inspected, and the shared layout and build commands are documented.
+- **Evidence:** all six roots compile with LuaLaTeX/latexmk; all 16 rendered
+  pages were inspected, including the volume contents links and book dividers.
+- **Files:** [series layout and provenance](notes/README.md),
+  [first book](notes/volume-i-the-natural-numbers.tex), and
+  [construction chapter inputs](notes/volume-i/the-natural-numbers/index.tex).
+- **Boundary:** reference sheets and the Lean operator-precedence note are
+  retained. No mathematical content or learner proofs are added.
 
 ## Existing subject plans
 

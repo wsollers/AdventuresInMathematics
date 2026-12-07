@@ -48,7 +48,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/OrderTheory/TotalOrder.lean",
-      "declaration": "not_le_of_lt"
+      "declaration": "not_le_of_gt"
     },
     "prerequisites": [],
     "tags": [
@@ -423,12 +423,12 @@
     "stage": 7,
     "topic": "Derived order theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of not le of lt.",
+    "front": "Recall the statement of not le of gt.",
     "back": "$a<b\\Rightarrow\\neg(b\\le a)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/OrderTheory/TotalOrder.lean",
-      "declaration": "not_le_of_lt"
+      "declaration": "not_le_of_gt"
     },
     "prerequisites": [],
     "tags": [

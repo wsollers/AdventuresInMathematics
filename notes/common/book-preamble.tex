@@ -1,0 +1,32 @@
+% AIM series setup shared by all volume and standalone book roots.
+\input{common/volume-preamble}
+\graphicspath{{images/}}
+\newcommand{\AimTitle}[1]{%
+  \title{Adventures in Mathematics\\[1em]\large #1}%
+  \author{William E. Sollers III}%
+  \date{}%
+  \hypersetup{pdftitle={Adventures in Mathematics},pdfauthor={William E. Sollers III}}%
+}
+\newcommand{\AimFrontMatter}{%
+  \frontmatter
+  \hypersetup{pageanchor=false}
+  \maketitle
+  \hypersetup{pageanchor=true}
+  \tableofcontents
+  \mainmatter
+}
+% Books are parts of a volume; chapter numbering restarts within each book.
+\newcounter{aimbook}
+\renewcommand{\theHchapter}{\arabic{aimbook}.\arabic{chapter}}
+\newcommand{\AimBook}[1]{%
+  \stepcounter{aimbook}%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{part}{Book #1}%
+  \thispagestyle{plain}%
+  \vspace*{\fill}
+  \begin{center}\Huge\bfseries Book #1\end{center}
+  \vspace*{\fill}
+  \clearpage
+  \setcounter{chapter}{0}%
+}

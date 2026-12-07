@@ -40,12 +40,12 @@ lemma ne_of_lt {F : Type u} [Preorder F] {a b : F} (h : a < b) : a ≠ b := by
   exact (lt_irrefl b) h
 
 /-- A strict inequality rules out the reverse non-strict inequality. -/
-lemma not_le_of_lt {F : Type u} [Preorder F] {a b : F} (h : a < b) : ¬ b ≤ a := by
+lemma not_le_of_gt {F : Type u} [Preorder F] {a b : F} (h : a < b) : ¬ b ≤ a := by
   rw [IsLTIffLENotLE.lt_iff_le_not_le] at h
   exact h.2
 
 /-- A non-strict inequality rules out the reverse strict inequality. -/
-lemma not_lt_of_le {F : Type u} [Preorder F] {a b : F} (h : a ≤ b) : ¬ b < a := by
+lemma not_lt_of_ge {F : Type u} [Preorder F] {a b : F} (h : a ≤ b) : ¬ b < a := by
   rw [IsLTIffLENotLE.lt_iff_le_not_le]
   intro hneg
   have h1 := hneg.1
@@ -55,7 +55,7 @@ lemma not_lt_of_le {F : Type u} [Preorder F] {a b : F} (h : a ≤ b) : ¬ b < a 
 /-- Strict order is asymmetric. -/
 lemma lt_asymm {F : Type u} [Preorder F] {a b : F} (h : a < b) : ¬ b < a := by
   intro hba
-  have h1 : ¬ b ≤ a := not_le_of_lt h
+  have h1 : ¬ b ≤ a := not_le_of_gt h
   have h2 : b ≤ a   := le_of_lt hba
   exact h1 h2
 
@@ -105,6 +105,52 @@ lemma lt_of_le_of_lt {F : Type u} [Preorder F] {a b c : F}
     have hcb : c ≤ b := IsLETrans.le_trans c a b h hab
     rw [IsLTIffLENotLE.lt_iff_le_not_le] at hbc
     exact hbc.2 hcb
+
+-- ## More ways to build and to read a comparison
+--
+-- Statements to prove. Throughout, `F` is a preorder and `a`, `b`, `c` are
+-- elements of `F`.
+
+/-- A strict inequality, read from the larger side, makes the elements unequal.
+
+  ∀ a b : F,  b < a → a ≠ b -/
+lemma ne_of_gt {F : Type u} [Preorder F] {a b : F} (h : b < a) : a ≠ b := by
+  sorry
+
+/-- Equal elements are comparable.
+
+  ∀ a b : F,  a = b → a ≤ b -/
+lemma le_of_eq {F : Type u} [Preorder F] {a b : F} (h : a = b) : a ≤ b := by
+  sorry
+
+/-- An element that is strictly less than or equal to another is at most it.
+
+  ∀ a b : F,  a < b ∨ a = b → a ≤ b -/
+lemma le_of_lt_or_eq {F : Type u} [Preorder F] {a b : F}
+    (h : a < b ∨ a = b) : a ≤ b := by
+  sorry
+
+/-- The two halves of the definition of `<` give a strict inequality. This
+builds `a < b` without unfolding the definition.
+
+  ∀ a b : F,  a ≤ b → ¬ b ≤ a → a < b -/
+lemma lt_of_le_not_ge {F : Type u} [Preorder F] {a b : F}
+    (hab : a ≤ b) (hba : ¬ b ≤ a) : a < b := by
+  sorry
+
+/-- A strict inequality followed by an equality.
+
+  ∀ a b c : F,  a < b → b = c → a < c -/
+lemma lt_of_lt_of_eq {F : Type u} [LT F] {a b c : F}
+    (hab : a < b) (hbc : b = c) : a < c := by
+  sorry
+
+/-- An equality followed by a strict inequality.
+
+  ∀ a b c : F,  a = b → b < c → a < c -/
+lemma lt_of_eq_of_lt {F : Type u} [LT F] {a b c : F}
+    (hab : a = b) (hbc : b < c) : a < c := by
+  sorry
 
 -- ## Bridges to core Lean: chains with `calc` that contain `<`
 --

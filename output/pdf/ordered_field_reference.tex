@@ -3,6 +3,7 @@
 \usepackage[letterpaper,margin=0.42in,top=0.48in,bottom=0.42in,headheight=19pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2080}{\textsubscript{0}}% the subscript zero in names such as div_lt_iff₀
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{xcolor}
@@ -204,7 +205,7 @@
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X r@{}}
 \textbf{Strict Order is Irreflexive} & For all $a \in F,\quad \lnot(a < a)$ & \lean{lt\_irrefl} \kind{lem} \\
 \textbf{Strict Implies Non-Strict ($\le$)} & For all $a, b \in F,\quad a < b \to a \le b$ \quad (\textbf{Unpacker 1:} extracts positive half of $a < b$) & \lean{le\_of\_lt} \kind{lem} \\
-\textbf{Strict Rules Out Reverse $\le$} & For all $a, b \in F,\quad a < b \to \lnot(b \le a)$ \quad (\textbf{Unpacker 2:} extracts roadblock of $a < b$) & \lean{not\_le\_of\_lt} \kind{lem} \\
+\textbf{Strict Rules Out Reverse $\le$} & For all $a, b \in F,\quad a < b \to \lnot(b \le a)$ \quad (\textbf{Unpacker 2:} extracts roadblock of $a < b$) & \lean{not\_le\_of\_gt} \kind{lem} \\
 \textbf{Strict Order is Asymmetric} & For all $a, b \in F,\quad a < b \to \lnot(b < a)$ & \lean{lt\_asymm} \kind{lem} \\
 \textbf{Strict Order is Transitive} & For all $a, b, c \in F,\quad a < b \to b < c \to a < c$ & \lean{lt\_trans} \kind{prop} \\
 \textbf{Mixed Transitivity ($<$ and $\le$)} & For all $a, b, c \in F,\quad (a < b \to b \le c \to a < c)$ \quad and \quad $(a \le b \to b < c \to a < c)$ & \lean{lt\_of\_lt\_of\_le} / \lean{lt\_of\_le\_of\_lt} \kind{lem} \\
@@ -226,7 +227,7 @@
 \textbf{Negation Reverses Order} & For all $a, b \in F,\quad a \le b \to -b \le -a$ \quad and \quad $a < b \to -b < -a$ & \lean{neg\_le\_neg} / \lean{neg\_lt\_neg} \kind{lem} \\
 \textbf{Negation Reverses Order (iff)} & For all $a, b \in F,\quad (-a \le -b \leftrightarrow b \le a)$ \quad and \quad $(-a < -b \leftrightarrow b < a)$ & \lean{neg\_le\_neg\_iff} / \lean{neg\_lt\_neg\_iff} \kind{lem} \\
 \textbf{Sign of a Negation, Strict (iff)} & For all $a \in F,\quad (-a < 0 \leftrightarrow 0 < a)$ \quad and \quad $(0 < -a \leftrightarrow a < 0)$ & \lean{neg\_lt\_zero} / \lean{neg\_pos} \kind{lem} \\
-\textbf{Sign of a Negation, Non-Strict (iff)} & For all $a \in F,\quad (-a \le 0 \leftrightarrow 0 \le a)$ \quad and \quad $(0 \le -a \leftrightarrow a \le 0)$ & \lean{neg\_le\_zero} / \lean{neg\_nonneg} \kind{lem} \\
+\textbf{Sign of a Negation, Non-Strict (iff)} & For all $a \in F,\quad (-a \le 0 \leftrightarrow 0 \le a)$ \quad and \quad $(0 \le -a \leftrightarrow a \le 0)$ & \lean{neg\_nonpos} / \lean{neg\_nonneg} \kind{lem} \\
 \textbf{Sign of a Negation, Strict} & For all $a \in F,\quad 0 < a \to -a < 0$ \quad and \quad $a < 0 \to 0 < -a$ & \lean{neg\_neg\_of\_pos} \kind{cor} / \lean{neg\_pos\_of\_neg} \kind{lem} \\
 \textbf{Sign of a Negation, Non-Strict} & For all $a \in F,\quad 0 \le a \to -a \le 0$ \quad and \quad $a \le 0 \to 0 \le -a$ & \lean{neg\_nonpos\_of\_nonneg} / \lean{neg\_nonneg\_of\_nonpos} \kind{lem} \\
 \end{tabularx}
@@ -251,7 +252,7 @@
 \textbf{Negative Factor Reverses $<, \le$} & For all $a, b, c \in F,\quad (a < b \to c < 0 \to b c < a c,\; c b < c a)$ and $(a \le b \to c \le 0 \to b c \le a c,\; c b \le c a)$ & \lean{mul\_lt\_mul\_of\_neg\_*} / \lean{mul\_le\_mul\_of\_nonpos\_*} \kind{prop} \\
 \textbf{Squares} & For all $a \in F,\quad a \neq 0 \to 0 < a \cdot a$ \quad and \quad $0 \le a \cdot a$ & \lean{mul\_self\_pos} / \lean{mul\_self\_nonneg} \kind{lem} \\
 \textbf{One is Positive} & $(0 : F) < 1$ \quad and \quad $(0 : F) \le 1$ & \lean{zero\_lt\_one} / \lean{zero\_le\_one} \kind{lem} \\
-\textbf{Sign of an Inverse} & For all $a \in F,\quad 0 < a \to 0 < a^{-1}$ \quad and \quad $a < 0 \to a^{-1} < 0$ & \lean{inv\_pos} / \lean{inv\_neg} \kind{lem} \\
+\textbf{Sign of an Inverse} & For all $a \in F,\quad 0 < a \to 0 < a^{-1}$ \quad and \quad $a < 0 \to a^{-1} < 0$ & \lean{inv\_pos\_of\_pos} / \lean{inv\_neg\_of\_neg} \kind{lem} \\
 \end{tabularx}
 \end{axbox}
 
@@ -259,11 +260,11 @@
 \scriptsize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X r@{}}
 \textbf{Sign of a Quotient} & For all $a, b \in F,\quad 0 < a \to 0 < b \to 0 < a / b$ \quad and \quad $0 \le a \to 0 < b \to 0 \le a / b$ & \lean{div\_pos} / \lean{div\_nonneg} \kind{lem} \\
-\textbf{Positive Divisor Preserves $\le, <$} & For all $a, b, c \in F,\quad 0 < c \to (a / c \le b / c \leftrightarrow a \le b)$ \quad and \quad $(a / c < b / c \leftrightarrow a < b)$ & \lean{div\_le\_div\_right} / \lean{div\_lt\_div\_right} \kind{lem} \\
+\textbf{Positive Divisor Preserves $\le, <$} & For all $a, b, c \in F,\quad 0 < c \to (a / c \le b / c \leftrightarrow a \le b)$ \quad and \quad $(a / c < b / c \leftrightarrow a < b)$ & \lean{div\_le\_div\_iff\_of\_pos\_right} / \lean{div\_lt\_div\_iff\_of\_pos\_right} \kind{lem} \\
 \textbf{Negative Divisor Reverses $\le$} & For all $a, b, c \in F,\quad c < 0 \to (a / c \le b / c \leftrightarrow b \le a)$ & \lean{div\_le\_div\_right\_of\_neg} \kind{lem} \\
 \textbf{Negative Divisor Reverses $<$} & For all $a, b, c \in F,\quad c < 0 \to (a / c < b / c \leftrightarrow b < a)$ & \lean{div\_lt\_div\_right\_of\_neg} \kind{lem} \\
-\textbf{Clear a Divisor on the Left} & For all $a, b, c \in F,\quad 0 < c \to (a / c \le b \leftrightarrow a \le b \cdot c)$ \quad and \quad $(a / c < b \leftrightarrow a < b \cdot c)$ & \lean{div\_le\_iff} / \lean{div\_lt\_iff} \kind{lem} \\
-\textbf{Clear a Divisor on the Right} & For all $a, b, c \in F,\quad 0 < c \to (a \le b / c \leftrightarrow a \cdot c \le b)$ \quad and \quad $(a < b / c \leftrightarrow a \cdot c < b)$ & \lean{le\_div\_iff} / \lean{lt\_div\_iff} \kind{lem} \\
+\textbf{Clear a Divisor on the Left} & For all $a, b, c \in F,\quad 0 < c \to (a / c \le b \leftrightarrow a \le b \cdot c)$ \quad and \quad $(a / c < b \leftrightarrow a < b \cdot c)$ & \lean{div\_le\_iff₀} / \lean{div\_lt\_iff₀} \kind{lem} \\
+\textbf{Clear a Divisor on the Right} & For all $a, b, c \in F,\quad 0 < c \to (a \le b / c \leftrightarrow a \cdot c \le b)$ \quad and \quad $(a < b / c \leftrightarrow a \cdot c < b)$ & \lean{le\_div\_iff₀} / \lean{lt\_div\_iff₀} \kind{lem} \\
 \textbf{Two \& Halves are Positive} & $(0 : F) < 2$ \quad and, for all $\varepsilon \in F,\quad 0 < \varepsilon \to 0 < \varepsilon / 2$ & \lean{two\_pos} \kind{cor} / \lean{half\_pos} \kind{lem} \\
 \textbf{Sum of the Two Halves} & For all $x \in F,\quad x / 2 + x / 2 = x$ & \lean{add\_halves} \kind{lem} \\
 \textbf{Midpoint Lies Between} & For all $x, y \in F,\quad x < y \to x < (x + y) / 2 \;\land\; (x + y) / 2 < y$ & \lean{midpoint\_between} \kind{thm} \\

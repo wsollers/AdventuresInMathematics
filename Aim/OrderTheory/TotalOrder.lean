@@ -67,7 +67,7 @@ lemma not_le {F : Type u} [TotalOrder F] (a b : F) : ¬ a ≤ b ↔ b < a := by
   . --
     intro h
     have hlt := le_of_lt h
-    exact  not_le_of_lt h
+    exact  not_le_of_gt h
 
 /-- Failure of a strict comparison is the reverse non-strict comparison. -/
 lemma not_lt {F : Type u} [TotalOrder F] (a b : F) : ¬ a < b ↔ b ≤ a := by
@@ -77,7 +77,51 @@ lemma not_lt {F : Type u} [TotalOrder F] (a b : F) : ¬ a < b ↔ b ≤ a := by
     exact le_of_not_gt h
   . --
     intro h
-    have hle := not_lt_of_le h
+    have hle := not_lt_of_ge h
     exact hle
+
+-- `push_neg` uses these two: it turns `¬ a ≤ b` into `b < a` and `¬ a < b`
+-- into `b ≤ a`.
+attribute [push] not_le not_lt
+
+-- ## Dichotomy, and strict order from `≠`
+--
+-- Statements to prove. Throughout, `F` is a total order and `a`, `b` are
+-- elements of `F`.
+
+/-- Any two elements: the first is strictly less, or the second is at most
+the first.
+
+  ∀ a b : F,  a < b ∨ b ≤ a -/
+lemma lt_or_ge {F : Type u} [TotalOrder F] (a b : F) : a < b ∨ b ≤ a := by
+  sorry
+
+/-- Any two elements: the first is at most the second, or the second is
+strictly less.
+
+  ∀ a b : F,  a ≤ b ∨ b < a -/
+lemma le_or_gt {F : Type u} [TotalOrder F] (a b : F) : a ≤ b ∨ b < a := by
+  sorry
+
+/-- In a total order a strict inequality is one fact: the reverse non-strict
+comparison fails.
+
+  ∀ a b : F,  a < b ↔ ¬ b ≤ a -/
+lemma lt_iff_not_ge {F : Type u} [TotalOrder F] {a b : F} : a < b ↔ ¬ b ≤ a := by
+  sorry
+
+/-- Unequal elements are strictly ordered one way or the other.
+
+  ∀ a b : F,  a ≠ b → a < b ∨ b < a -/
+lemma lt_or_gt_of_ne {F : Type u} [TotalOrder F] {a b : F}
+    (h : a ≠ b) : a < b ∨ b < a := by
+  sorry
+
+/-- Two elements are unequal exactly when one is strictly less than the other.
+
+  ∀ a b : F,  a ≠ b ↔ a < b ∨ b < a -/
+lemma ne_iff_lt_or_gt {F : Type u} [TotalOrder F] {a b : F} :
+    a ≠ b ↔ a < b ∨ b < a := by
+  sorry
 
 end Aim

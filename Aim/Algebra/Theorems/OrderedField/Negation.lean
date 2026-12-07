@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Addition
+import Aim.Algebra.Theorems.OrderedField.AdditionSigns
 
 /-!
 # Negation and order
@@ -44,7 +44,7 @@ lemma neg_pos {F : Type u} [OrderedField F] {a : F} :
   sorry
 
 /-- A negation is nonpositive exactly when the original element is nonnegative. -/
-lemma neg_le_zero {F : Type u} [OrderedField F] {a : F} :
+lemma neg_nonpos {F : Type u} [OrderedField F] {a : F} :
     -a ≤ 0 ↔ 0 ≤ a := by
   sorry
 
@@ -70,6 +70,29 @@ lemma neg_nonpos_of_nonneg {F : Type u} [OrderedField F] {a : F}
 /-- A nonpositive element has a nonnegative negation. -/
 lemma neg_nonneg_of_nonpos {F : Type u} [OrderedField F] {a : F}
     (h : a ≤ 0) : 0 ≤ -a := by
+  sorry
+
+-- ## Moving a negation across `<`
+
+/-- A negation on the left of `<` can be moved to the right.
+
+  ∀ a b : F,  -a < b ↔ -b < a -/
+lemma neg_lt {F : Type u} [OrderedField F] {a b : F} :
+    -a < b ↔ -b < a := by
+  sorry
+
+/-- A negation on the right of `<` can be moved to the left.
+
+  ∀ a b : F,  a < -b ↔ b < -a -/
+lemma lt_neg {F : Type u} [OrderedField F] {a b : F} :
+    a < -b ↔ b < -a := by
+  sorry
+
+/-- The negation of a positive element is strictly below the element.
+
+  ∀ a : F,  0 < a → -a < a -/
+lemma neg_lt_self {F : Type u} [OrderedField F] {a : F}
+    (h : 0 < a) : -a < a := by
   sorry
 
 end Aim

@@ -2781,7 +2781,7 @@
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
         "lean": "Aim/OrderTheory/TotalOrder.lean",
-        "declaration": "not_le_of_lt"
+        "declaration": "not_le_of_gt"
       },
       "prerequisites": []
     },
@@ -3041,7 +3041,7 @@
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
         "lean": "Aim/OrderTheory/TotalOrder.lean",
-        "declaration": "not_le_of_lt"
+        "declaration": "not_le_of_gt"
       },
       "prerequisites": []
     },
@@ -4880,7 +4880,7 @@
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
         "lean": "Aim/OrderTheory/TotalOrder.lean",
-        "declaration": "not_le_of_lt"
+        "declaration": "not_le_of_gt"
       },
       "prerequisites": [
         "aim.orderedfields.07.lean-not_le_of_lt"
@@ -4895,7 +4895,7 @@
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
         "lean": "Aim/OrderTheory/TotalOrder.lean",
-        "declaration": "not_le_of_lt"
+        "declaration": "not_le_of_gt"
       },
       "prerequisites": [
         "aim.orderedfields.07.lean-not_le_of_lt"

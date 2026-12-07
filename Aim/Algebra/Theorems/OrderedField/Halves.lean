@@ -27,6 +27,13 @@ corollary two_pos {F : Type u} [OrderedField F] :
     (0 : F) < 2 := by
   sorry
 
+/-- One is strictly below two.
+
+  1 < 2 -/
+lemma one_lt_two {F : Type u} [OrderedField F] :
+    (1 : F) < 2 := by
+  sorry
+
 /-- Half of a positive element is positive.
 
   ∀ ε : F,  0 < ε → 0 < ε / 2 -/
@@ -39,6 +46,13 @@ lemma half_pos {F : Type u} [OrderedField F] {ε : F}
   ∀ x : F,  x / 2 + x / 2 = x -/
 lemma add_halves {F : Type u} [OrderedField F] (x : F) :
     x / 2 + x / 2 = x := by
+  sorry
+
+/-- Half of a positive element is strictly below the element.
+
+  ∀ x : F,  0 < x → x / 2 < x -/
+lemma half_lt_self {F : Type u} [OrderedField F] {x : F}
+    (h : 0 < x) : x / 2 < x := by
   sorry
 
 /-- The midpoint of two distinct elements lies strictly between them. In

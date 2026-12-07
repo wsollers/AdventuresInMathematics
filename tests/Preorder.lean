@@ -30,7 +30,7 @@ example : Two.left ≠ Two.right := by
 
 -- Distinct elements can be mutually below each other without either being strict.
 example : ¬ Two.left < Two.right := by
-  exact Aim.not_lt_of_le (show Two.right ≤ Two.left from True.intro)
+  exact Aim.not_lt_of_ge (show Two.right ≤ Two.left from True.intro)
 
 example {X : Type} [Aim.Preorder X] {a b c : X}
     (hab : a < b) (hbc : b ≤ c) : a < c := by

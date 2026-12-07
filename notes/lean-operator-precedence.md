@@ -617,7 +617,7 @@ Two differences from Zorich (p. 37–38, PDF 58–59, and p. 41, PDF 62):
 | `mul_lt_mul_of_pos_left` | `mul_pos`, L | No | Mirror with `mul_sub` |
 | `mul_self_nonneg : 0 ≤ x * x` | trichotomy, sign rules | No | Case on the sign of `x` |
 | `zero_lt_one : 0 < 1` | trichotomy, `0 ≠ 1` | No | If `1 < 0` then `0 < 1 * 1`. Zorich e. 3°, p. 43 |
-| `inv_pos : 0 < x → 0 < x⁻¹` | sign rules, `zero_lt_one` | No | If `x⁻¹ < 0` then `x * x⁻¹ < 0`. Zorich e. 4°, p. 43 |
+| `inv_pos_of_pos : 0 < x → 0 < x⁻¹` | sign rules, `zero_lt_one` | No | If `x⁻¹ < 0` then `x * x⁻¹ < 0`. Zorich e. 4°, p. 43 |
 
 ---
 

@@ -7,6 +7,7 @@ import Aim.OrderTheory.PartialOrder
 import Aim.OrderTheory.TotalOrder
 import Aim.OrderTheory.Comparability
 import Aim.OrderTheory.MinMax
+import Aim.OrderTheory.MinMaxComparisons
 import Aim.OrderTheory.Between
 import Aim.OrderTheory.Bounds
 import Aim.OrderTheory.Chains
