@@ -1,6 +1,6 @@
 import Aim.OrderTheory.PartialOrder
 import Aim.OrderTheory.Bounds
-import Aim.SetTheory.Interface.Predicates
+import Aim.SetTheory.Predicates
 
 /-!
 # Ordered Comparisons of Sets

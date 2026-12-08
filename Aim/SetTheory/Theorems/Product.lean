@@ -1,5 +1,5 @@
 import Aim.SetTheory.Theorems.Subset
-import Aim.SetTheory.Interface.Product
+import Aim.SetTheory.Product
 
 /-!
 # The product of two sets

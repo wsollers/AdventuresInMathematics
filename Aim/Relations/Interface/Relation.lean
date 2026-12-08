@@ -1,4 +1,4 @@
-import Aim.SetTheory.Interface.Product
+import Aim.SetTheory.Product
 
 /-!
 # Relations

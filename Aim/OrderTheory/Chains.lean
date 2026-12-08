@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.SetTheory.Interface.Collection
+import Aim.SetTheory.Collection
 import Aim.SetTheory.Theorems.Subset
 import Aim.OrderTheory.Comparability
 import Aim.OrderTheory.Bounds

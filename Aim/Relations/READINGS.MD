@@ -14,7 +14,7 @@ it is cited in notes.
 
 | Source | Used for | Lean |
 |---|---|---|
-| Feferman — *The Number Systems: Foundations of Algebra and Analysis* | The order of the definitions: pair, product, relation, domain, range, function | `Aim/SetTheory/Interface/Pair.lean`, `Aim/SetTheory/Interface/OrderedPairInterface.lean` with its two constructions, `Aim/SetTheory/Interface/Product.lean`, `Aim/Relations/` |
+| Feferman — *The Number Systems: Foundations of Algebra and Analysis* | The order of the definitions: pair, product, relation, domain, range, function | `Aim/SetTheory/Pair.lean`, `Aim/SetTheory/OrderedPairInterface.lean` with its two constructions, `Aim/SetTheory/Product.lean`, `Aim/Relations/` |
 | Enderton — *Elements of Set Theory* | The Kuratowski pair and its theorem; relations and functions as sets of pairs; inverse, composition, restriction, image | the same files |
 | Jech — *Set Theory*, 3rd edition | The same definitions stated in a few lines, from the axioms | the same files |
 | Suppes — *Axiomatic Set Theory* (Van Nostrand, 1960; Dover reprint, 1972) | Not in the library, so nothing is page-checked (**verify**). Ordered pairs and the product from the axioms; a chapter on relations and functions | the same files; the later stages of `Aim/Relations/`; `Aim/Functions` when it starts |

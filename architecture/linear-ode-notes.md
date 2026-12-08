@@ -170,8 +170,8 @@ import Aim.Algebra.Theorems.Field
 import Aim.Algebra.Theorems.AbsoluteValue
 import Aim.OrderTheory.Intervals
 import Aim.Algebra.Numerals
-import Aim.SetTheory.Interface.Set
-import Aim.SetTheory.Interface.Predicates
+import Aim.SetTheory.Set
+import Aim.SetTheory.Predicates
 
 namespace Aim
 universe u

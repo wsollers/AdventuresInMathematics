@@ -21,7 +21,7 @@ pdflatex -interaction=nonstopmode -halt-on-error order_theory_reference.tex
 pdflatex -interaction=nonstopmode -halt-on-error table_of_integrals.tex
 ```
 
-Set-theory provenance: `Aim/SetTheory/Interface/` and
+Set-theory provenance: `Aim/SetTheory/` and
 `Aim/SetTheory/Theorems/`. Order-theory provenance: `Aim/OrderTheory/`.
 The references describe mathematical statements and distinguish their
 hypotheses; they do not certify that existing learner proofs are complete.

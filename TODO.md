@@ -118,6 +118,15 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## SET-001 — General relations and functions interfaces
 
+- **Layout maintenance (7 December 2026):** the set interface files now live
+  directly under `Aim/SetTheory/`, so consumers import, for example,
+  `Aim.SetTheory.Collection`. Imports and documentation follow the new paths;
+  constructions and certificates remain separate. See
+  [set interfaces](architecture/set-interfaces.md).
+  Evidence: `lake build`, all 12 files under `tests/`, conventions checks
+  and notation generation checks pass. The Mathlib set comparison builds;
+  the full validation package fails in `NaturalNumbers.lean` on a duplicate
+  `pushAttr` registration, outside this path change.
 - **Status:** active (started 1 December 2026 with the type of relations).
 - **Scope:** introduce sibling `Aim/Relations` and `Aim/Functions` developments
   when their first definitions are needed, including composition and identities;
@@ -148,7 +157,7 @@ Listing an item does not authorize work on it in an unrelated task.
   and no `Constructions` folder: a relation is a set of pairs, so the set
   contract already covers it. Written so far, following Feferman §2.3: the
   product of two sets `×ˢ`
-  ([Interface/Product.lean](Aim/SetTheory/Interface/Product.lean), stage 0
+  ([Product.lean](Aim/SetTheory/Product.lean), stage 0
   of the design), and the type `Relation` with `domain` and `range` (the
   start of stage 1). Their six statements are learner stubs in
   [Theorems/Product.lean](Aim/SetTheory/Theorems/Product.lean) and
@@ -158,11 +167,11 @@ Listing an item does not authorize work on it in an unrelated task.
   build` passes), and the monotonicity statement was renamed from
   `prod_subset_prod` to `prod_mono`. Examples are in
   [tests/Relations.lean](tests/Relations.lean). Also written: the pair
-  `{a, b}` in [Interface/Pair.lean](Aim/SetTheory/Interface/Pair.lean),
+  `{a, b}` in [Pair.lean](Aim/SetTheory/Pair.lean),
   with three learner stubs in
   [Theorems/Pair.lean](Aim/SetTheory/Theorems/Pair.lean); and the ordered
   pair contract
-  ([Interface/OrderedPairInterface.lean](Aim/SetTheory/Interface/OrderedPairInterface.lean))
+  ([OrderedPairInterface.lean](Aim/SetTheory/OrderedPairInterface.lean))
   with two constructions, each with a certificate: Lean's `(a, b)`
   ([LeanPair](Aim/SetTheory/Constructions/LeanPair/LeanPair.lean), one
   stub) and the Kuratowski pair `{ {a}, {a, b} }`
@@ -1158,8 +1167,19 @@ Listing an item does not authorize work on it in an unrelated task.
   `main` and the user set the order for laying in the definitions:
   topology and topological space, then the metric space, then the vector
   space, "to get things laid in to start proving". The order of work
-  records this as parts 1a, 1b and 1c of step 1. Nothing is written in
-  `Aim/` yet.
+  records this as parts 1a, 1b and 1c of step 1. Part 1a is written by the
+  user in [Topology/Topology.lean](Aim/Topology/Topology/Topology.lean) and
+  [TopologicalSpaces/TopologicalSpace.lean](Aim/Topology/TopologicalSpaces/TopologicalSpace.lean)
+  (the folder was renamed from `TopologicalSpace/` that day). Part 1b is
+  written, at the user's request by Claude, in
+  [Spaces/MetricSpaces.lean](Aim/MetricSpaces/Spaces/MetricSpaces.lean):
+  `TopologicalSpace.BallOpen`, `TopologicalSpace.ofDist`, the class
+  `MetricSpace` and the instance `MetricSpaces.RealLine`, whose distance is
+  `absolute_value_metric` and whose topology is `TopologicalSpaces.RealLine`.
+  The structure `Metric` was kept, not replaced. Evidence:
+  `lake build Aim.MetricSpaces.MetricSpacesAggregator Aim.Topology.TopologyAggregator`
+  succeeds; two fields are `sorry` (`ofDist.isTopology`,
+  `RealLine.isOpen_iff_ballOpen`). Part 1c is not written.
 - **Status:** active since 6 December 2026 (sequence revised by the user on
   5 December 2026). The folder layout is in place and the implementation
   discussion has been held. The user writes the definitions, statements and
@@ -1174,6 +1194,15 @@ Listing an item does not authorize work on it in an unrelated task.
   dependences are an estimate and were not compiled. On 7 December 2026
   steps 1, 9, 11 and 33 were reworded for the design of that day; the step
   numbers are unchanged and the dependences were not revisited.
+- **Progress (7 December 2026), topology wiring:** the user's split into
+  [Topology/Topology.lean](Aim/Topology/Topology/Topology.lean) and
+  [TopologicalSpaces/TopologicalSpace.lean](Aim/Topology/TopologicalSpaces/TopologicalSpace.lean)
+  is wired through folder aggregators. All topology scaffolds have copyright
+  headers, module documentation and `namespace Aim`; documentation links
+  follow the new paths. No mathematical declarations or proofs were added;
+  Subsequently the user added `IsTopology`; its collection-interface import
+  and universe declaration are in place. Topological spaces and `IsOpen`
+  remain unwritten, so step 1a is still incomplete.
 - **Progress (6 December 2026), folder layout:**
   `Aim/Topology/MetricSpace.lean` moved to
   `Aim/MetricSpaces/MetricSpace.lean`,
@@ -1293,6 +1322,33 @@ Listing an item does not authorize work on it in an unrelated task.
   asks.
 - **Relation to ANA-001:** this is the linear part of the ODE sequence
   listed there. It does not change that sequence or its order.
+
+## TOPO-001 — Rename the folder `Aim/Topology/Topology/`
+
+- **Status:** deferred (the user, 7 December 2026: "We will rename Topology
+  later add it to the todo").
+- **Scope:** the folder
+  [Aim/Topology/Topology/](Aim/Topology/Topology/TopologyAggregator.lean),
+  which holds `Topology.lean` (`IsTopology` and the first topologies),
+  `Examples.lean` and the working notes `NOTES.md`. Its sibling
+  `TopologicalSpace/` became `TopologicalSpaces/` on 7 December 2026 to
+  match `Aim/MetricSpaces`; this folder was left. The new name is not
+  settled; `Topologies/` is the candidate that matches the two plurals.
+- **What the rename touches:** the folder's aggregator, which has to be
+  named after the folder and so shares a base name with
+  [Aim/Topology/TopologyAggregator.lean](Aim/Topology/TopologyAggregator.lean)
+  today; the imports `Aim.Topology.Topology.*` in
+  [TopologicalSpace.lean](Aim/Topology/TopologicalSpaces/TopologicalSpace.lean),
+  `Examples.lean` and the two aggregators; and the links in `README.md`,
+  this file, the notes in the folder and
+  [the design notes](architecture/spaces-and-euclidean-notes.md).
+- **Completion condition:** the user has named the folder; the folder and
+  its aggregator carry that name; no import or link uses the old path;
+  `lake build Aim.Topology.TopologyAggregator Aim.MetricSpaces.MetricSpacesAggregator`
+  succeeds and `python scripts/check_conventions.py` passes.
+- **Revisit trigger:** the user asks for it.
+- **Relation to ANA-001:** a naming matter only. It changes no declaration
+  and no step of the order of work.
 
 ## VAL-001 — Keep the validation package on a current Mathlib
 

@@ -58,6 +58,7 @@ lemma mul_self_nonneg {F : Type u} [OrderedField F] (a : F) : 0 ≤ a * a := by
 
 /-- One is strictly positive. -/
 lemma zero_lt_one {F : Type u} [OrderedField F] : (0 : F) < 1 := by
+
   sorry
 
 /-- One is nonnegative. -/

@@ -1,0 +1,1417 @@
+# Topology: working notes
+
+Notes taken while working through
+[Topology.lean](Topology.lean) one item at a time. Started on
+7 December 2026. William writes the Lean; these notes record what each item
+says in the book, how it is written in Lean, what was chosen, and where it
+stands.
+
+Sources: Munkres, *Topology*, §12, pp. 76–77 (read for these notes);
+Sutherland, *Introduction to Metric and Topological Spaces*, Definition 7.1,
+p. 77. The design is in
+[spaces-and-euclidean-notes.md](../../../architecture/spaces-and-euclidean-notes.md),
+section "Decisions of 7 December 2026".
+
+## Where each item stands
+
+| # | Item | Munkres | Lean name in the file | Status |
+| --- | --- | --- | --- | --- |
+| 1 | A topology on a set | p. 76, Definition | `IsTopology` (was `Topology` until 7 December 2026) | definition compiles |
+| 2 | Indiscrete (trivial) topology | p. 77, Example 2 | `IndiscreteTopology`, `TrivialTopology` | collection defined; "it is a topology" not yet stated |
+| 3 | Open set | p. 76 | `IsOpen` | definition compiles; whether to keep it is open |
+| 4 | Discrete topology | p. 77, Example 2 | | not written |
+| 5 | Finite complement topology | p. 77, Example 3 | | not written; needs "finite" |
+| 6 | Finer, coarser, strictly finer, strictly coarser | p. 77, Definition | | not written |
+| 7 | Comparable | p. 77, Definition | | not written |
+| 8 | Larger, smaller | p. 77, remark after the definition | | not written |
+
+`Topology.lean` compiles (7 December 2026, after the unfinished `example`
+was removed). Worked examples go in [Examples.lean](Examples.lean), which
+imports `Topology.lean` and is listed in the folder's aggregator. It has no
+examples yet.
+
+## 1. A topology on a set
+
+**In the book.** A topology on a set `X` is a collection `T` of subsets of
+`X` such that:
+
+1. `∅` and `X` are in `T`;
+2. the union of the sets of any subcollection of `T` is in `T`;
+3. the intersection of the sets of any finite subcollection of `T` is in `T`.
+
+**In Lean.**
+
+```lean
+structure Topology {X : Type u} (T : Collection X) : Prop where
+  empty_mem : ∅ ∈ T
+  univ_mem : Set.univ ∈ T
+  sUnion_mem : ∀ C : Collection X, C ⊆ T → ⋃₀ C ∈ T
+  inter_mem : ∀ U V : Set X, U ∈ T → V ∈ T → U ∩ V ∈ T
+```
+
+**How to read it.**
+
+| Lean | Meaning |
+| --- | --- |
+| `X : Type u` | the set `X` |
+| `T : Collection X` | a collection of subsets of `X` |
+| `: Prop` | the whole structure is a statement about `T`: "`T` is a topology on `X`" |
+| `empty_mem`, `univ_mem` | axiom 1, as two fields; `Set.univ` is all of `X` |
+| `sUnion_mem` | axiom 2; `C ⊆ T` says `C` is a subcollection, `⋃₀ C` is the union of its sets |
+| `inter_mem` | axiom 3, for two sets |
+
+**Choices made.**
+
+- The intersection axiom is for two sets, which is Sutherland's (T2).
+  Munkres says "any finite subcollection". The finite case follows from the
+  two-set case by induction, and stating it needs a notion of "finitely
+  many", which the project does not have yet.
+- `X` is not required to be non-empty. Sutherland requires it; Munkres does
+  not.
+
+**Open.** The name. The file has `Topology`; the design and the file's own
+header say `IsTopology`. `IsTopology T` reads "`T` is a topology" and
+follows `IsUpperBound` in the naming conventions.
+
+**Lean learned here.**
+
+- `structure … : Prop where` gives several conditions one name. Each line
+  after `where` is a field: a name, a colon, a statement.
+- From `h : Topology T`, each axiom is available by name: `h.empty_mem`,
+  `h.inter_mem U V hU hV`.
+- To prove `Topology T`, supply all four fields.
+
+## 2. Indiscrete (trivial) topology
+
+**In the book.** The collection consisting of `X` and `∅` only is a topology
+on `X`. Munkres gives it two names, the indiscrete topology and the trivial
+topology.
+
+**In Lean.**
+
+```lean
+def IndiscreteTopology {X : Type u} : Collection X :=
+  { U : Set X | U = ∅ ∨ U = Set.univ }
+
+abbrev TrivialTopology {X : Type u} : Collection X :=
+  IndiscreteTopology
+```
+
+**What this is and is not.** The definition is the collection. That it is a
+topology is a separate claim, with four parts to prove. The unfinished
+`example` on line 37 is where that claim goes.
+
+**Open.**
+
+- The statement and proof that the collection is a topology.
+- Capitalisation. By the naming conventions, a definition that returns a
+  set starts lowercase: `indiscreteTopology`, `trivialTopology`.
+
+**Lean learned here.**
+
+- An `example` needs a colon and a statement after its arguments, then
+  `:= by` and a proof, or `where` and the fields. The error
+  `unexpected token 'end'; expected ':=', 'where' or '|'` means the
+  statement is missing.
+- `IndiscreteTopology` alone does not say which `X` it is about. Giving its
+  type settles it: `(IndiscreteTopology : Collection X)`.
+
+## 3. Open set
+
+**In the book.** With a topology `T` on `X` given, a subset `U` of `X` is an
+open set of `X` if it belongs to `T`.
+
+**In Lean.**
+
+```lean
+def IsOpen {X : Type u} (T : Collection X) (S : Set X) : Prop :=
+  S ∈ T
+```
+
+**Open.** Whether to keep this form. The design has two definitions of
+"open": `TopologicalSpace.IsOpen` (membership in the topology of the space)
+and `MetricSpace.IsOpen` (by balls). This one is a third, stated for a bare
+collection, and it does not ask that `T` be a topology.
+
+## Questions and troubles
+
+Every question William asks and every error he meets while working on this
+folder is recorded here, in the order it came up, with his own words where
+there were any. The entry says what the trouble was, the short answer, and
+whether it is settled. This log is the main purpose of the notes.
+
+### Q1. The syntax of a definition (7 December 2026)
+
+**Asked:** "Give me the lean syntax of a definition".
+
+**Answer.** There are three forms.
+
+- `def Name {X : Type u} [LE X] (S : Set X) (x : X) : Prop := body`. Curly
+  braces are arguments Lean works out, square brackets are structures Lean
+  finds, round brackets are arguments you write. After the last colon is the
+  type of the result; `Prop` makes it a statement, `Set X` makes it a set.
+- `structure Name … : Prop where`, then one field per line (`name :
+  statement`), for a definition that is a list of axioms.
+- `class Name (X : Type u) where`, written like a structure, used in square
+  brackets so that Lean supplies it.
+
+**Status:** settled. Used for `Topology`, `IndiscreteTopology` and `IsOpen`.
+
+### Q2. How to write an example (7 December 2026)
+
+**Asked:** "How do I do an example".
+
+**Answer.** An `example` is a theorem with no name: arguments, a colon, the
+statement, then `:= by` and a proof. To show that something satisfies a
+structure, write `where` after the statement and give each field as
+`fieldName := proof`. Use `example` for a worked case or a test, `theorem`
+for anything cited later, `instance` to give a class to a particular set for
+good.
+
+**Status:** settled as syntax. No example in this folder compiles yet.
+
+### Q3. Error: the example with no statement (7 December 2026)
+
+**The trouble.** In `Topology.lean`:
+
+```lean
+example {X : Type u}(T : Collection X)(S : Set X)
+
+  { U : Set X}
+```
+
+**Message:** `unexpected token 'end'; expected ':=', 'where' or '|'`.
+
+**Cause.** The example had arguments and no statement. Lean skipped the
+comments below it, reached `end Aim`, and reported that it was still waiting
+for the colon and the statement. Because this is a parse error, nothing
+after it in the file was checked.
+
+**Status:** the example was removed from `Topology.lean`. The claim it was
+for, "the indiscrete collection is a topology", is not yet stated.
+
+### Q4. Saying "the real numbers" (7 December 2026)
+
+**Asked:** "I want to Make a Topology CompleteOrderedField R. Do i have to
+Say RealNumbers. And then teest some sets are open. Do we need to declare a
+section and declare a variable or what?"
+
+**Answer.**
+
+- No type called `RealNumbers` is needed. The hypothesis is written in the
+  arguments: `{R : Type u} [CompleteOrderedField R]`. It reads "let `R` be a
+  complete ordered field", and every construction of the real numbers will
+  satisfy it.
+- No `section` and no `variable` line. By the project's convention each
+  definition, theorem and example states its own type arguments, first.
+- Ask for the weakest structure that the statement uses. Open intervals and
+  "there are `a < x < b`" use only the order, so `[OrderedField R]` is
+  enough for the standard topology and for testing that an interval is open.
+  `[CompleteOrderedField R]` is needed only when a proof uses a supremum.
+- A definition that does not mention `R` in its arguments needs its type
+  written where it is used: `(standardTopology : Collection R)`.
+- A test that a set is open has the shape
+  `example {R : Type u} [OrderedField R] : IsOpen (T : Collection R) (Set.Ioo 0 1) := by …`.
+
+**Where the standard topology is in the book.** Munkres defines it in §13,
+p. 81, as the topology generated by the open intervals `(a, b)`. That is
+after §12, where the list in `Topology.lean` is. Written out with no mention
+of a basis: a set `U` belongs to it when every `x` in `U` has an open
+interval around it that lies inside `U`.
+
+**Status:** the setup is settled and was checked in a scratch file. The
+standard topology is not written.
+
+### Q5. The power set of `R` (7 December 2026)
+
+**Asked:** "How do I say the Powerset of R?"
+
+**Answer.** `R` is a type, and a power set is taken of a set. Take it of all
+of `R`: `𝒫 (Set.univ : Set R)`. The result is a `Collection R`. The symbol
+comes from `Aim/SetTheory/Powerset.lean`. The membership lemma is
+`mem_powerset_iff : S ∈ 𝒫 T ↔ S ⊆ T`, in
+`Aim/SetTheory/Theorems/Powerset.lean`. The same collection is
+`(Set.univ : Collection R)`; the theorem `powerset_univ` says the two are
+equal.
+
+**Status:** settled.
+
+### Q6. Errors: `𝒫` unknown, then a collection where a statement belongs (7 December 2026)
+
+**The trouble.**
+
+```lean
+def standardTopology {R : Type u} [OrderedField R] : Collection R :=
+  { U : Set R | 𝒫 (Set.univ : Set R) }
+```
+
+**First message:** `Unknown identifier 𝒫`. Cause: the file did not import
+`Aim.SetTheory.Powerset`. Fixed by the import.
+
+**Second message:**
+
+```
+Type mismatch
+  𝒫 Set.univ
+has type
+  Collection R
+but is expected to have type
+  Prop
+```
+
+**Cause.** After the bar in `{ U : Set R | … }` Lean expects a statement
+about `U`. `𝒫 (Set.univ : Set R)` is a collection, not a statement. The
+power set is the result wanted, not the condition.
+
+**Also.** The name said "standard" but the intent was all subsets of `R`,
+which is the discrete topology. In the standard topology `[0, 1]` is not
+open.
+
+**Status:** settled later the same day. William rewrote it in
+`Examples.lean` as `def SampleTopology … : Collection R := 𝒫 (Set.univ : Set R)`,
+with no set-builder, and it compiles.
+
+### Q7. Set-builder notation, and whether all subsets of `R` is too big (7 December 2026)
+
+**Asked:** "How do I use the Lean set Builder Notation. I am trying to Build
+a topology of R. based on all the powersets of R. 1 I am not sure I can do
+that because that is a big set."
+
+**Answer, the notation.** `{ x : X | statement about x }` is the set of all
+`x` in `X` for which the statement holds.
+
+- After the bar goes a statement, true or false for each `x`.
+- The type before the bar decides the type of the set: `{ x : R | … }` is a
+  `Set R`; `{ U : Set R | … }` is a `Collection R`.
+- If the set already has a name, no builder is needed.
+- In a proof, `Set.mem_setOf_iff` turns `a ∈ { x | P x }` into `P a`.
+
+**Answer, the collection wanted.** There is one power set of `R`: the
+collection of all its subsets. Three ways to write it, all the same
+collection:
+
+```lean
+𝒫 (Set.univ : Set R)
+(Set.univ : Collection R)
+{ U : Set R | U ⊆ Set.univ }
+```
+
+**Answer, the size.** It is not too big. In mathematics the power set of any
+set is a set; it is larger than `R` by Cantor's theorem, and that is no
+obstacle. In Lean a set is given by its membership condition, so nothing is
+listed or stored.
+
+**Status:** answered. Not yet used in the file (see Q6).
+
+### Q8. The intersection axiom for finitely many sets (7 December 2026)
+
+**William's comment in `Topology.lean`, line 26:** "This needs to be set to
+the finite intersection".
+
+**Answer.** Stating it for finitely many sets needs a definition of
+"finite", which the project does not have yet; it is designed under CARD-001
+(`architecture/cardinality.md`). The two-set form in the file is
+Sutherland's (T2) and gives the finite case by induction, so it is not a
+weaker axiom.
+
+**Status:** open, William's to decide. Nothing blocks on it.
+
+### Q9. Proving that an interval is open in the collection of all subsets (7 December 2026)
+
+**Asked:** "I need help on how to do this in lean", with this in
+`Examples.lean`:
+
+```lean
+example {R : Type u} [OrderedField R] :
+    IsOpen (SampleTopology : Collection R) (Set.Ioo 0 1) := by
+  unfold IsOpen
+  unfold SampleTopology
+  have hIntervalInTopologey := (Set.Ioo (0 : R) 1) ∈ SampleTopology
+  sorry
+```
+
+**What is right.** The statement is right and the file compiles, with one
+`sorry`. The two `unfold` steps are right: they turn the goal into
+`Set.Ioo 0 1 ∈ 𝒫 Set.univ`.
+
+**The trouble: the `have` line.** There is no error message, which is why
+it is hard to see. `have name := expression` gives `name` whatever the
+expression is. Here the expression is a statement, so the InfoView shows
+`hIntervalInTopologey : Prop`. It is the statement itself with a name, not a
+proof of it, and it cannot be used to close anything.
+
+- To claim a fact and prove it: `have name : statement := proof`, or
+  `have name : statement := by` and tactics. The statement goes after a
+  colon, the proof after `:=`.
+- `have name := proof` (no colon) is for when a proof is already in hand
+  and Lean can read off what it proves.
+
+**The second trouble: the fact claimed is the goal.** The statement in the
+`have` is exactly what remains to be proved after the two `unfold` steps.
+A `have` is for a stepping stone; when the fact is the goal, work on the
+goal.
+
+**Hints for the rest.**
+
+1. The goal says a set belongs to a power set. Q5 names the lemma that says
+   what that means. An `↔` lemma is applied to the goal with `rw [lemma]`.
+   It is in `Aim/SetTheory/Theorems/Powerset.lean`, which the file does not
+   import yet, and its full name starts with `Set.`.
+2. What is left is "a set is a subset of all of `R`". That is a lemma too,
+   also named in Q5's neighbourhood: every set is a subset of the universal
+   set. A goal that a lemma states outright is closed with `exact`.
+
+Claude checked in a scratch file that this path closes the goal in two
+steps after the `unfold`s.
+
+**Status:** settled the same day; see Q15 for the finished proof.
+
+### Q10. The power set theorems do not resolve (7 December 2026)
+
+**Asked:** "I cant get PowerSet theorem imports to resolve".
+
+**Message:** `Unknown constant Aim.Set.mem_powerset_iff`.
+
+**Cause.** There are two files called `Powerset.lean`:
+
+| File | Import line | Holds |
+| --- | --- | --- |
+| `Aim/SetTheory/Powerset.lean` | `import Aim.SetTheory.Powerset` | the definition `Set.powerset` and the symbol `𝒫` |
+| `Aim/SetTheory/Theorems/Powerset.lean` | `import Aim.SetTheory.Theorems.Powerset` | the theorems: `mem_powerset_iff`, `powerset_univ` and the rest |
+
+`Examples.lean` imported the first only. The theorems need the second. The
+second imports the first, so one line is enough. The same split holds for
+the other set files: the definition is directly under `Aim/SetTheory/`, its
+theorems under `Aim/SetTheory/Theorems/`. `subset_univ` is in
+`Theorems/Subset.lean`, which the power set theorems already bring in.
+
+**Two more troubles in the same attempt.**
+
+```lean
+have hMem : Set.mem_powerset_iff (Set.Ioo 0 1) SampleTopology
+have hMem : S ∈ SampleTopology := Set.mem_powerset_iff (Set.Ioo 0 1) SampleTopology
+```
+
+- First line: a lemma name is in the place of the statement. A lemma is a
+  proof, so it goes after `:=`, never after the colon. The line also has no
+  `:=`, which gives `unexpected token 'have'; expected ':=' or '|'`.
+- Second line: the lemma is an `↔`, `S ∈ 𝒫 T ↔ S ⊆ T`. It is not by itself
+  a proof of `S ∈ 𝒫 T`. And its `S` and `T` are in curly braces, so they are
+  not written as arguments; Lean reads them off.
+
+**Using an `↔` lemma.** Three ways, shown on a different statement
+(`Nat.lt_succ_iff : a < b + 1 ↔ a ≤ b`):
+
+```lean
+example (a b : Nat) (h : a ≤ b) : a < b + 1 := by
+  rw [Nat.lt_succ_iff]            -- rewrite the goal: it becomes a ≤ b
+  exact h
+
+example (a b : Nat) (h : a ≤ b) : a < b + 1 := by
+  exact Nat.lt_succ_iff.mpr h     -- right to left: from a ≤ b get a < b + 1
+
+example (a b : Nat) (h : a ≤ b) : a < b + 1 := by
+  have hlt : a < b + 1 := Nat.lt_succ_iff.mpr h
+  exact hlt
+```
+
+`.mp` goes left to right, `.mpr` right to left. `rw` replaces the left side
+by the right side in the goal.
+
+**Status:** settled. The import was added and the lemma resolves; see Q15.
+
+### Q11. "Function expected" at `Set.mem_univ` (7 December 2026)
+
+**Asked:** "What's wrong at line 34", with
+
+```lean
+rw [Set.mem_powerset_iff]
+have hMemUniv := Set.mem_univ (Set.Ioo (0 : R) 1)
+exact Set.mem_univ (Set.Ioo (0 : R) 1)
+```
+
+**What is right.** The import now resolves, and `rw [Set.mem_powerset_iff]`
+works. After it the goal is `Set.Ioo 0 1 ⊆ Set.univ`.
+
+**Message at line 34:**
+
+```
+Function expected at
+  Set.mem_univ
+but this term has type
+  ?m.19 ∈ Set.univ
+```
+
+**Cause, the message.** `Set.mem_univ` states `x ∈ Set.univ` with `x` in
+curly braces: `theorem mem_univ {X : Type u} {x : X} : x ∈ univ`. A
+curly-brace argument is not written; Lean works it out. So `Set.mem_univ`
+is already a finished proof, and giving it an argument is "applying" a
+proof as if it were a function. That is what "Function expected" means.
+
+- Round brackets in a lemma, `(S : Set X)`: you write the argument.
+- Curly braces, `{x : X}`: you do not. To give it anyway, name it:
+  `Set.mem_univ (x := a)`.
+
+**Cause, the mathematics.** It is also the wrong lemma for this goal.
+`mem_univ` is about an element belonging to `univ` (`∈`). The goal is about
+a set being a subset of `univ` (`⊆`). Had the argument been accepted, the
+line would say "the interval is an element of the set of all sets", which
+is true but is not the goal.
+
+**Hint.** Read the goal's symbol and look for the lemma whose statement has
+the same shape. The goal is `… ⊆ Set.univ`. The lemma about `⊆` and `univ`
+takes the set in round brackets.
+
+**How to see a lemma's statement.** Put `#check Set.mem_univ` on its own
+line, or hover the name in VS Code. The brackets in the output say which
+arguments are written.
+
+**Status:** settled. William used `Set.subset_univ`; see Q15.
+
+### Q12. Is the universe a collection of sets or the real numbers? (7 December 2026)
+
+**Asked:** "Topology is a collection of sets. PowerSet is a collection of
+sets. Universe. Is it a collection of sets or the real numbers in this
+case."
+
+**Answer.** In this proof it is the real numbers. `Set.univ` means
+"everything of the type it is given", so its type decides:
+
+| Written | Type | What it is |
+| --- | --- | --- |
+| `(Set.univ : Set R)` | `Set R` | all of `R`: the real numbers, as a set of elements |
+| `(Set.univ : Collection R)` | `Set (Set R)` | all subsets of `R`: a collection of sets |
+
+In `𝒫 (Set.univ : Set R)` and in the goal `Set.Ioo 0 1 ⊆ Set.univ`, it is
+the first: the set `R` itself.
+
+**The three levels.** Everything in this file is on one of three levels,
+and the type says which.
+
+| Level | Type | Examples |
+| --- | --- | --- |
+| element | `R` | `0`, `1`, `x` |
+| set of elements | `Set R` | `Set.Ioo 0 1`, `Set.univ`, `∅` |
+| collection of sets | `Collection R`, which is `Set (Set R)` | a topology, `𝒫 Set.univ`, `SampleTopology` |
+
+`∈` goes up one level. `⊆` stays on one level.
+
+| Statement | Levels | Reads |
+| --- | --- | --- |
+| `x ∈ Set.Ioo 0 1` | element `∈` set | `x` is in the interval |
+| `Set.Ioo 0 1 ⊆ Set.univ` | set `⊆` set | the interval is inside `R` |
+| `Set.Ioo 0 1 ∈ 𝒫 Set.univ` | set `∈` collection | the interval is one of the subsets of `R` |
+| `Set.Ioo 0 1 ∈ SampleTopology` | set `∈` collection | the interval is open |
+
+`mem_powerset_iff` is the bridge between the third row and the second: a
+set is a member of the power set of `T` exactly when it is a subset of `T`.
+That is why the `rw` turned an `∈` goal into a `⊆` goal, and why the lemma
+needed afterwards is about `⊆`, not `∈`.
+
+**Status:** answered.
+
+### Q13. "Then my def of IsOpen is bad" (7 December 2026)
+
+**Said:** after Q12, "Then my def of IsOpen is bad."
+
+**Answer.** It is not. The definition is
+
+```lean
+def IsOpen {X : Type u} (T : Collection X) (S : Set X) : Prop :=
+  S ∈ T
+```
+
+and `S ∈ T` is set `∈` collection, one level up, which is the right pair of
+levels. It is Munkres's sentence (p. 76): a subset of `X` is open when it
+belongs to the collection `T`.
+
+**Where the worry came from.** The proof ended at a `⊆` statement, which
+looks unrelated to "open". The `⊆` did not come from `IsOpen`. It came from
+the particular collection: a power set is defined by `⊆`. `IsOpen` only says
+"is a member of `T`"; what membership then means depends on `T`.
+
+| `T` | `IsOpen T S` unfolds to | then, by the definition of `T` |
+| --- | --- | --- |
+| `𝒫 (Set.univ : Set R)` | `S ∈ 𝒫 Set.univ` | `S ⊆ Set.univ` |
+| `IndiscreteTopology` | `S ∈ { U \| U = ∅ ∨ U = Set.univ }` | `S = ∅ ∨ S = Set.univ` |
+| the standard topology | `S ∈ { U \| … }` | every `x` in `S` has an open interval around it inside `S` |
+
+**What happened in the file.** `rw [Set.mem_powerset_iff]` was commented
+out along with the two `mem_univ` lines. The `rw` line was correct and
+should come back. Only the `mem_univ` lines were wrong.
+
+**Still true from item 3.** `IsOpen` does not ask that `T` be a topology,
+and it is a third `IsOpen` beside the two in the design. Those are design
+choices, not errors.
+
+**Status:** answered. The definition stands.
+
+### Q14. Unfolding `Set.univ` (7 December 2026)
+
+**Shown:** the proof with a third unfold,
+
+```lean
+unfold IsOpen
+unfold SampleTopology
+unfold Set.univ
+```
+
+and the goal `Set.Ioo 0 1 ∈ 𝒫 {_x | True}`.
+
+**What happened.** `unfold Set.univ` replaced `Set.univ` by its definition,
+`{_x | True}`: the set of all `x` for which `True` holds, which is every
+`x`. The goal is still correct, and it is now harder: no lemma is stated
+about `{_x | True}`. The lemmas are stated about `Set.univ`.
+
+**The rule.** Unfold your own definitions (`IsOpen`, `SampleTopology`) to
+see what they say. Do not unfold the set operations (`univ`, `∅`, `∪`, `∩`,
+`𝒫`). Each has a membership lemma that says what it means, and the project
+rule is that proofs cite those lemmas. For `𝒫` it is
+`Set.mem_powerset_iff`; for `⊆ univ` it is `Set.subset_univ`.
+
+**The second block in the InfoView.** `⊢ {X : Type ?u.15} → Set X` is not a
+second goal. The InfoView says "1 goal". It is the type of the name under
+the cursor (`Set.univ`), shown in the "expected type" part of the panel.
+
+**The path.** Delete `unfold Set.univ`. After the two unfolds:
+
+1. `rw [Set.mem_powerset_iff]` turns the goal into `Set.Ioo 0 1 ⊆ Set.univ`.
+2. `Set.subset_univ` states exactly that for any set. Its set is in round
+   brackets, so the interval is written as its argument.
+
+**Status:** settled; see Q15.
+
+### Q15. The first finished proof, and the union of two intervals (7 December 2026)
+
+**William's proof.**
+
+```lean
+example {R : Type u} [OrderedField R] :
+    IsOpen (SampleTopology : Collection R) (Set.Ioo (0 : R) 1) := by
+  unfold IsOpen
+  unfold SampleTopology
+  rw [Set.mem_powerset_iff]
+  exact Set.subset_univ (Set.Ioo (0 : R) 1)
+```
+
+It is complete. Reading it: say what "open" means, say what the collection
+is, turn "member of the power set" into "subset", and cite "every set is a
+subset of the whole set".
+
+**One error left in the file.** A `sorry` was still on line 33, below the
+finished proof. Message: `No goals to be solved`. Cause: the proof was
+already closed by `exact`, so the next tactic had nothing to work on. Delete
+the `sorry`.
+
+**Asked:** "now how do i send in (0,1) U (2,3)".
+
+**Answer.** The union of two sets is written with `∪` (typed `\cup` or
+`\un`):
+
+```lean
+Set.Ioo (0 : R) 1 ∪ Set.Ioo 2 3
+```
+
+- The first `(0 : R)` tells Lean the type; the other three numbers follow
+  from it.
+- `2` and `3` need one more import, `Aim.Algebra.Numerals`. Without it the
+  message is `failed to synthesize OfNat R 2`. Lean itself gives a meaning
+  to `0` and `1` in a field; the project's `Numerals.lean` gives a meaning
+  to every numeral from `2` up, as that many ones added together.
+- In the statement, the union is in round brackets as the second argument
+  of `IsOpen`.
+
+**What to notice.** In this topology the proof does not change at all,
+because every set is a subset of `R`. That is what "discrete" means: every
+set is open. The union will be worth more as an example in a topology where
+openness has to be earned.
+
+**Status:** the single-interval example is done. The union is William's to
+write.
+
+### Q16. `failed to synthesize OfNat R 2`: is `(2 : R)` needed? (7 December 2026)
+
+**Asked:** "Do I have to R : more numerals", with the message
+`failed to synthesize instance of type class OfNat R 3` (and the same for
+`2`), several times over.
+
+**Answer.** No. Writing `(2 : R)` would not help, and it is not needed.
+
+**How to read the message.** `OfNat R 3` is Lean's name for "a meaning for
+the numeral `3` in the type `R`". The message says Lean already knows `3`
+should be an element of `R` ("the expected type is `R`"). What it cannot
+find is what `3` *is* in `R`. So the type is not the problem; the missing
+meaning is.
+
+**Cause.** The file does not import `Aim.Algebra.Numerals`. A field gives a
+meaning to `0` and `1`. The meaning of `2`, `3` and every larger numeral
+(that many ones added together) is supplied by that file.
+
+**Fix.** One import line: `import Aim.Algebra.Numerals`.
+
+**Why the message appears so many times.** `2` and `3` are each written
+twice, in the statement and again in the last line of the proof, and each
+use is reported.
+
+**What is right.** The statement and the proof of the union example are
+correct as written. With the import the file compiles.
+
+**Status:** open until the import is added.
+
+### Rename (7 December 2026)
+
+At William's request Claude renamed `SampleTopology` to `SampleTopology_01`
+in `Examples.lean` (five places). Earlier entries in this log keep the old
+name, as it was when they were written.
+
+### Q17. How what is written compares with the design (7 December 2026)
+
+**Asked:** "I think Topology works decently. Please compare it to what we
+came up with and identify the gaps, not theorems or defs to be added, but
+the nature of Topology itself and all the syntactic sugar it needs".
+
+The design is "Decisions of 7 December 2026" in
+`architecture/spaces-and-euclidean-notes.md`. Each claim marked "tested"
+was compiled in a scratch file against `Topology.lean` as it stands.
+
+**What matches the design.**
+
+- The four axioms, the two-set intersection, and no requirement that `X` be
+  non-empty.
+- The topology is a collection, `T : Collection X`, and "open" is
+  membership, `S ∈ T`.
+- Two topologies on one set are two collections with no second type, so
+  they can be compared by `⊆` (tested). This is the layer Munkres §12 lives
+  on, and the list in the file (finer, coarser, comparable) needs nothing
+  more.
+
+**Gaps in the nature of the thing.**
+
+1. *There is the statement "`T` is a topology" and no object that is a
+   topology.* `Topology T` is a `Prop`. Nothing holds a collection together
+   with the proof that it is a topology. The design's answer is the class
+   `TopologicalSpace X` (the collection `opens` and the proof
+   `isTopology`). That file is empty.
+2. *"Let `X` be a topological space" cannot be said.* Every statement has
+   to carry `(T : Collection X) (h : Topology T)` by hand.
+3. *`IsOpen` does not know about topologies.* It takes any collection.
+   The two finished examples prove `IsOpen` and never use the structure
+   `Topology`; nothing in the folder uses it yet.
+4. *The named collections are called topologies and are not shown to be.*
+   `IndiscreteTopology` and `SampleTopology_01` are collections. The name
+   promises more than the definition gives until the claim is proved.
+5. *One type, one space.* When the class exists, a type gets one topology
+   as its instance. The examples file puts several topologies on `R`. On
+   the collection layer that is free. On the class layer each needs a local
+   instance (tested: `letI : TopologicalSpace R := ⟨T, h⟩`) or its own name
+   for the set of points, as with the tuples.
+6. *The set as a space.* The coercion that lets a subset be a set of points
+   is not written, so an interval cannot yet carry a topology of its own.
+7. *The name `Topology` is taken by the statement.* The design calls the
+   statement `IsTopology`. If an object "a topology on `X`" is ever wanted,
+   `Topology` is the natural name for it and is not free.
+8. *`[OrderedField R]` on `SampleTopology_01` is not used.* The collection
+   of all subsets exists on every set. The order is needed only by the
+   intervals in the examples.
+
+**Gaps in the sugar.**
+
+1. *The type ascription is not needed.* `IsOpen SampleTopology_01
+   (Set.Ioo (0 : R) 1)` compiles (tested): the set tells Lean which `R`.
+   It is needed only when nothing else in the statement mentions `R`.
+2. *A carrier in round brackets reads better.* `def discreteTopology
+   (X : Type u) : Collection X` is used as `discreteTopology R` (tested).
+3. *Dot notation.* If `IsOpen` is declared as `Collection.IsOpen`, then
+   `T.IsOpen U` works (tested).
+4. *`IsOpen T S` is a second spelling of `S ∈ T`.* The book writes
+   `U ∈ T`, and the collection layer already has that notation.
+5. *The root name `IsOpen` shadows the others.* With `open
+   TopologicalSpace`, `IsOpen U` still means the collection one and fails
+   (tested; the message is `Application type mismatch … expected
+   Collection ?m`). Inside `namespace TopologicalSpace` it resolves
+   correctly (tested), and so does the full name. The same will hold for
+   `MetricSpace.IsOpen`.
+6. *`unfold` in place of membership lemmas.* The examples unfold `IsOpen`
+   and the collection. The project's habit is one membership lemma per
+   definition, cited with `rw`.
+7. *Capitalisation and the file header.* A definition that returns a
+   collection starts lowercase; the header says `IsTopology` and the
+   structure is `Topology`.
+
+**Status:** answered. Which gaps to close, and in what order, is William's
+decision.
+
+### Import for the topological space file (7 December 2026)
+
+At William's request Claude added `import Aim.Topology.Topology.Topology`
+to `Aim/Topology/TopologicalSpaces/TopologicalSpace.lean`. That file can now
+use `Topology`, `IsOpen` and `Collection`. It still has no declarations and
+no `universe u` line.
+
+### Rename: `Topology` to `IsTopology` (7 December 2026)
+
+At William's request Claude renamed the structure `Topology` to
+`IsTopology`, in `Topology.lean` (the structure) and in
+`TopologicalSpace.lean` (the type of the class field). `Topology.lean` and
+`Examples.lean` compile. This settles the open name in item 1 and gap 7 of
+Q17. Earlier entries keep the old name, as it was when they were written.
+
+### Q18. Errors in the first version of `TopologicalSpace.lean` (7 December 2026)
+
+William wrote the class, `TopologicalSpace.IsOpen` and a first space,
+`TopologicalSpaces.RealLine`. After the rename the file reports three
+errors and a warning. None comes from the rename.
+
+**1. `31:84: Unknown identifier b`.**
+
+```lean
+def TopologicalSpace.IsOpen {X : Type u} [TopologicalSpace X] (U : Set X) : Prop := b
+  U ∈ opens
+```
+
+A stray `b` after `:=`. Lean reads `b U ∈ opens`, with `b` as a function.
+
+**2. `37:2: isTopology is not a field of structure TopologicalSpace`, and
+`34:82: Fields missing: IsTopology`.** One cause, two messages. The class
+declares the field with a capital, `IsTopology : IsTopology opens`, and
+`RealLine` fills in `isTopology`, lowercase. Lean is case-sensitive, so it
+sees an unknown field and a missing one. By the naming conventions a field
+that is a proof is written lowercase: `isTopology`. The capitalised word is
+the name of the statement; the lowercase word is the name of the proof of
+it.
+
+**3. Warning: `Definition Aim.TopologicalSpaces.RealLine of class type must
+be marked with @[reducible] or @[implicit_reducible]`.** `RealLine` is a
+`def` whose value is a `TopologicalSpace R`, a class. Lean warns because a
+plain `def` of a class is neither found automatically nor unfolded when two
+spaces are compared. The choice to make is what `RealLine` is for:
+
+- `instance`, if `R` should always carry this topology. Then
+  `[TopologicalSpace R]` is found automatically, and `R` cannot be given
+  another topology as an instance.
+- `@[reducible] def`, if it is one topology among several on `R`, brought
+  in by hand where it is wanted.
+
+**What is right.** The class is the design's. The condition in `opens` is
+the standard topology on the line, written without a basis: every `x` in
+`U` has an open interval around it inside `U` (Q4). Leaving `isTopology` as
+`sorry` at first is reasonable; its four parts are real proofs.
+
+**Also noticed.** The namespace is `TopologicalSpaces` (plural) in
+`TopologicalSpaces.RealLine` and `TopologicalSpace` in the class. They are
+two different namespaces.
+
+**Status:** open. William's to fix.
+
+### Q19. Writing `a < x ∧ x < b` as "strictly between" (7 December 2026)
+
+**Asked:** "How do i write this as a strictly betweens: a < x ∧ x < b".
+
+**Answer.** The project has it: `StrictlyBetween a x b`, in
+`Aim/OrderTheory/Between.lean`. The middle element is the middle argument,
+so it reads left to right as `a < x < b`. It is defined as exactly
+`a < x ∧ x < b`. The inclusive form is `Between a x b`, for `a ≤ x ≤ b`.
+
+- Import: `import Aim.OrderTheory.Between`.
+- To use a hypothesis `h : StrictlyBetween a x b`: `h.1` is `a < x` and
+  `h.2` is `x < b` (tested). `unfold StrictlyBetween at h` shows the
+  conjunction.
+- To prove one from `h1 : a < x` and `h2 : x < b`: `exact ⟨h1, h2⟩`
+  (tested).
+
+**A second way to say the same thing.** `x ∈ Set.Ioo a b`: `x` belongs to
+the open interval. The lemma `Set.mem_Ioo_iff` turns it into
+`a < x ∧ x < b`; that lemma is still a hole (`sorry`) in
+`Aim/OrderTheory/Intervals.lean`.
+
+**Status:** answered.
+
+### Q20. `unfold IsTopology` fails (7 December 2026)
+
+**Shown:** the goal
+
+```
+⊢ IsTopology {U | ∀ (x : R), x ∈ U → ∃ a b, StrictlyBetween a x b ∧ Set.Ioo a b ⊆ U}
+```
+
+and the message `Tactic unfold failed to unfold IsTopology`.
+
+**Cause.** `unfold` replaces a name defined with `def` by its body.
+`IsTopology` is a `structure`. A structure has no body to substitute; it is
+a bundle of four fields. So there is nothing to unfold.
+
+**What to do with a goal that is a structure.** Open it into its fields.
+Three ways, all tested on this goal:
+
+```lean
+isTopology := by
+  constructor
+  · sorry        -- empty_mem
+  · sorry        -- univ_mem
+  · sorry        -- sUnion_mem
+  · sorry        -- inter_mem
+```
+
+```lean
+isTopology := by
+  constructor
+  case empty_mem => sorry
+  case univ_mem => sorry
+  case sUnion_mem => sorry
+  case inter_mem => sorry
+```
+
+```lean
+isTopology := {
+  empty_mem := by sorry
+  univ_mem := by sorry
+  sUnion_mem := by sorry
+  inter_mem := by sorry }
+```
+
+`constructor` gives one goal per field, in the order of the structure, each
+labelled with the field's name in the InfoView.
+
+**The rule, with Q14.** `unfold` is for names made with `def` (`IsOpen`,
+`SampleTopology_01`, `StrictlyBetween`). A `structure` is opened with
+`constructor` when it is the goal, and with `h.fieldName` when it is a
+hypothesis.
+
+**First step inside each field.** Each goal is "this set belongs to
+`{U | …}`". `rw [Set.mem_setOf_iff]` turns that into the condition, and
+`intro x hx` then gives a point `x` of the set (tested on `empty_mem`).
+
+**What each field will need** (Claude's reading; not proved):
+
+| Field | Idea | Needs |
+| --- | --- | --- |
+| `empty_mem` | there is no `x` in `∅`, so nothing to show | the fact that nothing belongs to `∅` |
+| `sUnion_mem` | `x` is in some `V` of the collection; `V` gives `a`, `b`; `Set.Ioo a b ⊆ V ⊆ ⋃₀ C` | `Set.mem_sUnion_iff`; sets and logic only |
+| `univ_mem` | any interval around `x` is inside `R`, but an `a < x < b` has to be produced, for example `x - 1` and `x + 1` | order facts such as `0 < 1` and `x < x + 1` |
+| `inter_mem` | take the larger of the two left ends and the smaller of the two right ends | `max`, `min` and their lemmas (step 5 of the order of work, not stated yet), and `Set.mem_inter_iff` |
+
+So `empty_mem` and `sUnion_mem` can be done with what the project has;
+`inter_mem` waits on order lemmas. Corrected in Q21: the two order lemmas
+that `univ_mem` needs are already stated, as holes.
+
+**The warning** about `@[reducible]` is the one from Q18, item 3: `RealLine`
+is a `def` of a class. It is a warning, not an error.
+
+**Status:** open. William's to continue.
+
+### Q21. The field `univ_mem` of the line: proving a "there exist" (7 December 2026)
+
+**Shown:** the goal
+
+```
+⊢ Set.univ ∈ {U | ∀ (x : R), x ∈ U → ∃ a b, StrictlyBetween a x b ∧ Set.Ioo a b ⊆ U}
+```
+
+**What it says.** All of `R` is open: every `x` has an open interval around
+it that lies inside `R`. The second half is free, since everything lies
+inside `R`. The work is to name two elements `a` and `b` with `a < x < b`.
+
+**Steps.**
+
+1. `rw [Set.mem_setOf_iff]` and `intro x hx`, as in Q20. The goal becomes
+   `∃ a b, StrictlyBetween a x b ∧ Set.Ioo a b ⊆ Set.univ`.
+2. Choose `a` and `b`. Lean cannot choose them. Something below `x` and
+   something above it.
+3. Hand them over (next paragraph). Two goals are left: `StrictlyBetween a x b`
+   and `Set.Ioo a b ⊆ Set.univ`.
+4. `StrictlyBetween a x b` is an "and", so `constructor` splits it into
+   `a < x` and `x < b`.
+5. The subset goal is the lemma from Q15.
+
+**Lean technique: proving `∃`.** Give the witness and leave the rest as a
+goal. `?_` means "a goal I will prove next". Shown on other statements:
+
+```lean
+example : ∃ n : Nat, n + 2 = 5 := by
+  refine ⟨3, ?_⟩          -- the witness is 3; one goal left: 3 + 2 = 5
+  rfl
+
+example : ∃ m n : Nat, m < n ∧ n < 10 := by
+  refine ⟨1, 2, ?_, ?_⟩   -- two witnesses, two goals left
+  · decide
+  · decide
+```
+
+The angle brackets are typed `\<` and `\>`. An `∃ a b, P ∧ Q` takes two
+witnesses and then the two parts, all in one pair of brackets.
+
+**The order lemmas.** With `x + 1` above and `x - 1` below:
+
+| Fact | Lemma | File | Proved? |
+| --- | --- | --- | --- |
+| `x < x + 1` | `lt_add_one x` | `Aim/Algebra/Theorems/OrderedField/Signs.lean` | no, a hole |
+| `x - 1 < x` | `sub_lt_iff_lt_add : a - c < b ↔ a < b + c` turns it into `x < x + 1` | `Aim/Algebra/Theorems/OrderedField/Subtraction.lean` | no, a hole |
+
+Both are stated and compile, so the proof can cite them. Both are `sorry`
+inside, so the field will be proved only up to those two holes.
+
+Claude checked in a scratch file that these steps close the goal.
+
+**Status:** open. William's to write.
+
+### Q22. The constants `0` and `1` of a field, and the field `empty_mem` (7 December 2026)
+
+**Asked:** "How do i get the constants 0 1 on the field?", with this in the
+`empty_mem` case:
+
+```lean
+rw [Set.mem_setOf_iff]
+intro x hx
+refine ⟨R.Zero, R.One, ?_, ?_ ⟩
+```
+
+**Answer, the constants.** They are written `0` and `1`. Where Lean cannot
+tell the type, `(0 : R)` and `(1 : R)`. Inside `refine ⟨0, 1, ?_, ?_⟩` the
+goal already says the witnesses are elements of `R`, so plain `0` and `1`
+work (tested).
+
+`R.Zero` is not a name. `R` is a type, and a type has no fields to reach
+with a dot. `Zero` is the name of the class that says "this type has a
+`0`"; the element it supplies is written `0`.
+
+**The trouble behind the question: this case needs no witnesses.** After
+`intro x hx` the context holds `hx : x ∈ ∅`. Nothing belongs to the empty
+set, so `hx` is impossible, and from an impossible hypothesis any goal
+follows. Looking for `a` and `b` is the wrong road here: `0 < x < 1` could
+not be proved for an arbitrary `x` anyway.
+
+**Lean technique: a hypothesis that cannot hold.** Shown on another
+statement (`Nat.not_lt_zero n : ¬ n < 0`):
+
+```lean
+example (n : Nat) (h : n < 0) : n = 42 := by
+  exact absurd h (Nat.not_lt_zero n)     -- h and its negation: anything follows
+
+example (n : Nat) (h : n < 0) : n = 42 := by
+  exfalso                                 -- change the goal to False
+  exact Nat.not_lt_zero n h               -- a "not" applied to the fact gives False
+```
+
+- `absurd h hn` takes a fact and its negation and proves any goal.
+- `exfalso` replaces the goal by `False`. A proof of `¬ P` is a function
+  from `P` to `False`, so applying it to a proof of `P` closes the goal.
+
+**The lemma for this case.** `Set.notMem_empty : x ∉ ∅`, in
+`Aim/SetTheory/Theorems/Membership.lean`. Its `x` is in curly braces, so it
+is written with no argument (Q11).
+
+**For `univ_mem`, where witnesses are needed.** `0` and `1` will not do
+there either: `x` is arbitrary, and `0 < x < 1` fails for `x = 5`. The
+witnesses have to be built from `x` (Q21).
+
+Claude checked in a scratch file that both techniques close `empty_mem`.
+
+**Status:** open. William's to write.
+
+### Import for the order lemmas (7 December 2026)
+
+At William's request Claude added
+`import Aim.Algebra.Theorems.OrderedField.Signs` to
+`TopologicalSpace.lean`. It supplies `lt_add_one` and `zero_lt_one`.
+`sub_lt_iff_lt_add` is in a different file,
+`Aim.Algebra.Theorems.OrderedField.Subtraction`; at William's next request
+Claude added that import as well.
+
+### Q23. Why `x < x + 1` is not closed by `trivial` (7 December 2026)
+
+**Asked:** "Why when i get a goal to x < x + 1 isnt a trivial closure?"
+
+**Answer.** Because it is not true by definition; it is a small theorem.
+
+- `trivial` tries a short fixed list: the goal is `True`, the goal is
+  literally one of the hypotheses, the two sides are equal by unfolding
+  definitions, or a hypothesis is `False`. It does not search for lemmas
+  and it knows no arithmetic.
+- In an ordered field, `<`, `+` and `1` are given by axioms, not by
+  computation. `x < x + 1` follows from two of them: `0 < 1`, and adding
+  the same element to both sides keeps `<`. Someone has to put those two
+  together. That someone is the lemma `lt_add_one`.
+- Even for Lean's own natural numbers `trivial` fails on `n < n + 1`
+  (tested: `Tactic assumption failed`). There a decision procedure, `omega`,
+  does it. No such procedure exists for an arbitrary ordered field in this
+  project, because the project owns its mathematics and takes no tactic
+  that carries mathematical content.
+
+**What closes it.** `exact lt_add_one x` (tested). For the other half,
+`x - 1 < x`: `rw [sub_lt_iff_lt_add]`, then the same lemma.
+
+**Why `trivial` did work twice in the same proof.**
+
+| Place | What `trivial` saw | Why it worked |
+| --- | --- | --- |
+| `empty_mem`, with `hx : x ∈ ∅` | unfolding `∅`, `hx` is `False` | a false hypothesis closes any goal |
+| the last bullet of `univ_mem`, goal `r ∈ Set.univ` after `rw [Set.univ]` | the goal is `True` | `True` is trivial |
+
+Both are true by definition, once the set is unfolded. `x < x + 1` is not.
+The test: if a statement needs an axiom of the field to be true, `trivial`
+cannot do it.
+
+**A note on style.** Those two `trivial`s work by looking inside `∅` and
+`Set.univ`. The project's rule is that proofs cite the membership lemmas
+(`Set.notMem_empty`, `Set.mem_univ`, `Set.subset_univ`) and do not unfold
+the set operations. The proofs are correct either way.
+
+**Where the file stands.** `TopologicalSpace.lean` compiles. `empty_mem` is
+done. `univ_mem` has two `sorry`s, the two inequalities. `sUnion_mem` and
+`inter_mem` are `sorry`.
+
+**Status:** answered.
+
+### Q24. The field `sUnion_mem` of the line: reading a long goal (7 December 2026)
+
+**Said:** "Oh my. That is the longest one we've done", with the goal
+
+```
+C ⊆ {U | ∀ (x : R), x ∈ U → ∃ a b, StrictlyBetween a x b ∧ Set.Ioo a b ⊆ U} →
+  ⋃₀ C ∈ {U | ∀ (x : R), x ∈ U → ∃ a b, StrictlyBetween a x b ∧ Set.Ioo a b ⊆ U}
+```
+
+**How to read it.** The long set-builder appears twice and is the same
+both times: it is "the open sets of the line". Call it `T`. Then the goal
+is short:
+
+    C ⊆ T → ⋃₀ C ∈ T
+
+"If every set in the collection `C` is open, then the union of `C` is
+open." The length is the definition of `T` written out twice, not the
+difficulty.
+
+**The proof in words.** Take `x` in the union. Then `x` is in some set `V`
+of `C`. `V` is open, so there are `a`, `b` with `a < x < b` and
+`(a, b) ⊆ V`. The same `a` and `b` work for the union, because
+`V ⊆ ⋃₀ C`.
+
+**Each sentence as a Lean move.**
+
+| Sentence | Move | Lemma or technique |
+| --- | --- | --- |
+| suppose every set in `C` is open | `intro C hC` (or `intro hC` if `C` is already in the context) | |
+| to show the union is open, take `x` in it | `rw [Set.mem_setOf_iff]`, `intro x hx` | as in Q20 |
+| `x` is in some `V` of `C` | rewrite `hx`, then take it apart | `Set.mem_sUnion_iff`, `rw … at hx`, `obtain` |
+| `V` is open | apply `hC` to `V` | `Set.subset_def` turns `C ⊆ T` into "for every set, in `C` implies in `T`" |
+| so there are `a`, `b` for `x` in `V` | apply that to `x`, take it apart | `Set.mem_setOf_iff … at`, `obtain` |
+| use the same `a`, `b` | `refine ⟨a, b, …, ?_⟩` | Q21 |
+| `(a, b) ⊆ V ⊆ ⋃₀ C` | chain two inclusions | `Set.subset_trans`, `Set.subset_sUnion` |
+
+**Lean technique: `rw … at h`.** `rw [lemma] at h` rewrites the hypothesis
+`h` instead of the goal.
+
+**Lean technique: taking apart a "there exists" you have.** `refine ⟨…⟩`
+(Q21) builds an `∃`. `obtain ⟨…⟩ := h` opens one: it gives names to the
+witness and to each part of what is known about it. On another statement:
+
+```lean
+example (h : ∃ n : Nat, n + 2 = 5 ∧ n < 10) : ∃ m : Nat, m < 10 := by
+  obtain ⟨n, hsum, hlt⟩ := h     -- n is the witness; hsum and hlt are the two facts
+  exact ⟨n, hlt⟩
+```
+
+**Lean technique: using a "for all" you have.** A hypothesis
+`h : ∀ x, P x → Q x` is a function. `h a ha` is `Q a`, given `ha : P a`.
+`have hV := hC V hVC` names the result.
+
+**Imports.** `Set.subset_sUnion` is in
+`Aim/SetTheory/Theorems/Indexed.lean`; `Set.subset_trans` is in
+`Aim/SetTheory/Theorems/Subset.lean`. `Set.subset_sUnion` is stated and is
+still a hole.
+
+Claude checked in a scratch file that this path closes the goal in eleven
+lines.
+
+**Where the file stands.** `empty_mem` done. `univ_mem`: the lower
+inequality is done (`rw [sub_lt_iff_lt_add]`, `exact lt_add_one x`); the
+upper one, `x < x + 1`, is still `sorry`.
+
+**Status:** open. William's to write.
+
+### Q25. Stuck in the middle of `sUnion_mem` (7 December 2026)
+
+**Asked:** "neeed hint", with
+
+```lean
+case sUnion_mem =>
+  intro c lhs
+  rw [Set.mem_setOf_iff]
+  intro x hx
+  rw [Set.sUnion] at hx
+  obtain ⟨co, hco⟩ := hx
+  rw [Set.subset_def] at lhs
+  have qq := lhs co hco.1
+  sorry
+```
+
+**What is right.** Every line. The context at the `sorry` (reproduced in a
+scratch file) is:
+
+```
+hco : co ∈ c ∧ x ∈ co
+qq  : co ∈ {U | ∀ (x : R), x ∈ U → ∃ a b, StrictlyBetween a x b ∧ Set.Ioo a b ⊆ U}
+⊢ ∃ a b, StrictlyBetween a x b ∧ Set.Ioo a b ⊆ ⋃₀ c
+```
+
+In words: `x` is in the set `co`, `co` is one of the sets of `c`, and `qq`
+says `co` is open.
+
+**The trouble.** `qq` holds the needed fact in folded form, "`co` belongs
+to the open sets", and it is not clear how to get at what is inside.
+
+**Hints, in order.**
+
+1. `qq` has the same shape the goal had at the start: membership in
+   `{U | …}`. The same lemma opens it, pointed at the hypothesis:
+   `rw [… ] at qq`. Afterwards `qq` reads "for every `x` in `co` there are
+   `a`, `b` …".
+2. That is a "for all". Feed it the `x` of the context and the proof that
+   `x` is in `co`. That proof is the second half of `hco`.
+3. The result is a "there exist". Open it with `obtain`, with four names:
+   the two witnesses, the between fact, the inclusion in `co`.
+4. The goal is a "there exist" with the same `a`, `b`. Three of its four
+   parts are now in hand; the fourth is `Set.Ioo a b ⊆ ⋃₀ c`, from
+   `Set.Ioo a b ⊆ co` and `co ⊆ ⋃₀ c`.
+
+**Small things.**
+
+- `rw [Set.sUnion] at hx` unfolds the definition of the union. It works.
+  The membership lemma `Set.mem_sUnion_iff` gives the same result without
+  unfolding (Q14).
+- `hco.1` and `hco.2` are the two halves of an "and". `obtain ⟨co, hcoC, hxco⟩ := hx`
+  would name them separately in one step.
+- The collection is named `c`. The project's convention is an uppercase
+  letter for a set and for a collection.
+
+**Status:** open. William's to finish.
+
+### Q26. Is `RealLine` sufficient to be the topology of the real line? (7 December 2026)
+
+**Asked:** "is my topological spaces RealLine sufficent ot be the topology
+of the real line", before moving on to metric spaces.
+
+**Where the proof stands.** `empty_mem`, `univ_mem` and `sUnion_mem` are
+finished. William closed `sUnion_mem` without the hole `Set.subset_sUnion`,
+by proving the inclusion directly with `Set.mem_sUnion_iff.mpr` (Q24, Q25
+settled). `inter_mem` is `sorry`. The file compiles with one `sorry` and
+the `@[reducible]` warning.
+
+**Answer: the collection is the right one.** "Every `x` in `U` has an open
+interval around it inside `U`" is the standard topology on the line:
+
+- it is the topology generated by the open intervals (Munkres §13, p. 81),
+  written without the word "basis";
+- it is the same as the topology of the distance `|x - y|`, because the
+  ball of radius `ε` around `x` is the interval `(x - ε, x + ε)`.
+
+**What it is not yet.**
+
+1. *Not yet proved to be a topology.* `inter_mem` is open. It is the
+   two-set intersection, so it does not wait for "finite". It waits for
+   `max` and `min` with their lemmas (take the larger left end and the
+   smaller right end), step 5 of the order of work. Two cited lemmas,
+   `lt_add_one` and `sub_lt_iff_lt_add`, are holes.
+2. *Not yet attached to `R`.* It is a `def`, so Lean does not find it.
+   `TopologicalSpace.IsOpen (Set.Ioo (0 : R) 1)` fails with
+   `failed to synthesize TopologicalSpace R` (tested). It can be used by
+   naming it: `@TopologicalSpace.IsOpen R TopologicalSpaces.RealLine U`, or
+   `letI : TopologicalSpace R := TopologicalSpaces.RealLine` inside a proof
+   (both tested).
+3. *Not yet tested.* No set has been shown open or not open in it. `(0, 1)`
+   is open; `[0, 1]` is not.
+
+**What it does not need.** Completeness. `[OrderedField R]` is the right
+hypothesis: the definition and the proof that it is a topology use only the
+order. The same definition gives the usual topology on the rationals.
+Completeness enters later, in theorems (connectedness, compactness of
+closed bounded intervals).
+
+**The decision that touches metric spaces.** In the design a metric space
+carries its topology, and the line's metric is `|x - y|`. If `RealLine`
+becomes an `instance` and the metric instance on `R` also supplies a
+topology, `R` has two. They are equal as collections, but the proof that
+they are equal is a theorem, not a definition. Three ways out:
+
+| Choice | Effect |
+| --- | --- |
+| `RealLine` stays a named definition; the line gets its topology from the metric | no proof owed up front; "the metric topology of the line is `RealLine`" is a stated theorem |
+| the metric instance on `R` is given `RealLine` as its topology | one topology on `R`, the interval one; the instance owes the proof that interval-open and ball-open agree |
+| `RealLine` is the instance and there is no metric instance on `R` | not compatible with step 33 |
+
+This is William's to decide, at step 33 at the latest. Until then
+`RealLine` should not be made an `instance`.
+
+**Status:** answered. The decision is open.
+
+### Q27. Giving the line's metric space the topology `RealLine` (7 December 2026)
+
+**Said:** "I was going to give the topology to the metric space when we
+make it. Like MetricSpaces.RealLine and it's topology would be
+TopologicalSpaces.RealLine. we would have to prove everything. But that's
+what i was thinking. Opinions?"
+
+**Claude's opinion: it is sound, and it is what the stored topology in the
+design is for.** Compiled in a scratch file on top of
+`TopologicalSpace.lean` as it stands, with the design's `MetricSpace`
+class and the line's instance written as
+
+```lean
+instance MetricSpaces.RealLine {R : Type u} [OrderedField R] : MetricSpace R R where
+  dist x y := abs (x - y)
+  …
+  toTopologicalSpace := TopologicalSpaces.RealLine
+  isOpen_iff_ballOpen := sorry
+```
+
+What was checked (all three compile):
+
+- `[TopologicalSpace R]` is found through the metric, with no instance
+  declared for `RealLine` itself.
+- The topology found is the named one: `(inferInstance : TopologicalSpace R)
+  = TopologicalSpaces.RealLine` by `rfl`.
+- `TopologicalSpace.IsOpen U` on the line is the interval condition by
+  definition (`Iff.rfl`), and the statement "open by intervals iff open by
+  balls" comes out of the stored field `isOpen_iff_ballOpen`.
+
+**What "prove everything" comes to.**
+
+| Owed | Where | Stands |
+| --- | --- | --- |
+| the four axioms for the interval collection | `TopologicalSpaces.RealLine` | three done; `inter_mem` needs `max` and `min` |
+| the five axioms for `abs (x - y)` | the metric instance | the five holes now in `absolute_value_metric` |
+| interval-open iff ball-open | the field `isOpen_iff_ballOpen` | not started; needs `abs (y - x) < ε ↔ x - ε < y ∧ y < x + ε` (step 27) and `min` (step 5) |
+
+The third row is the price of this choice. With the default (topology
+taken from the distance) it would be free and the first row would not be
+needed for the line at all; the general theorem "the ball-open sets of any
+metric space form a topology" would cover it. So this route proves the
+line's topology twice over. That is duplication of the kind William wants,
+and the third row is a theorem the books state anyway.
+
+**Things to settle when it is written.**
+
+- `TopologicalSpaces.RealLine` stays a `def` and is not made an `instance`:
+  the metric supplies it. Marking it `@[reducible]` where it is defined
+  removes the warning.
+- The metric space is an `instance`, so that "let `R` be the line" needs no
+  naming by hand.
+- The names. `TopologicalSpaces` and `MetricSpaces` (plural) are namespaces
+  that are not the name of a type, which the project's namespace rule does
+  not provide for; and a value that is not a type or a statement starts
+  lowercase by the naming rule (`realLine`). Also, with `[OrderedField R]`
+  the same definition is the usual topology on the rationals, so "real" in
+  the name says more than the hypothesis.
+
+**Status:** William's thinking, with Claude's opinion. Not recorded as a
+decision anywhere else.
+
+
+### Rename: the folder `TopologicalSpace/` to `TopologicalSpaces/` (7 December 2026)
+
+**Asked.** "We have a naming issue. We have TopologicalSpace/ and
+MetricSpaces. we should probably pluralize the Topologies. Please do that"
+
+**Done.** `Aim/Topology/TopologicalSpace/` is now
+`Aim/Topology/TopologicalSpaces/`, and its aggregator is
+`TopologicalSpacesAggregator.lean`, as the aggregator rule requires. The
+file `TopologicalSpace.lean` kept its name, because it defines the class
+`TopologicalSpace`. The module is now
+`Aim.Topology.TopologicalSpaces.TopologicalSpace`. The imports in
+`Compactness.lean`, `Connectedness.lean`, `Continuity.lean` and the two
+aggregators were changed, and the links in `README.md`, `TODO.md` and the
+design notes.
+
+**Not done.** The folder `Aim/Topology/Topology/` was left as it is.
+"Pluralize the Topologies" could also mean `Topologies/`. Asked whether to
+rename it too, William said: "We will rename Topology later add it to the
+todo". It is in the backlog as TOPO-001, deferred, in
+[TODO.md](../../../TODO.md); the new name is not settled.
+
+**Status:** done; the topology modules build.
+
+### Q28. The metric space class and the line (7 December 2026)
+
+**Asked.** "Wire in the MetricSpaces.lean file I made and get the definition
+of metric spaces including the MetricSpaces.RealLine defined. Define the Abs
+(or what its name is metric for R)"
+
+**What was written, by Claude at William's request.**
+[MetricSpaces.lean](../../MetricSpaces/Spaces/MetricSpaces.lean) was empty.
+It now holds four declarations, in the form of the design of 7 December:
+
+| Name | What it is | Proof owed |
+| --- | --- | --- |
+| `TopologicalSpace.BallOpen d U` | `U` is open by balls for the distance function `d` | none; a definition |
+| `TopologicalSpace.ofDist d` | the topology whose open sets are the sets open by balls | `isTopology`: these sets form a topology |
+| `MetricSpace X R` | the class: `dist`, the five axioms, the stored topology, `isOpen_iff_ballOpen` | none; a definition |
+| `MetricSpaces.RealLine` | the instance on an ordered field `R` | `isOpen_iff_ballOpen` |
+
+**The metric for `R`.** It already existed: `absolute_value_metric` in
+[Metric.lean](../../MetricSpaces/Metric/Metric.lean), with
+`absolute_distance x y = abs (x - y)`. `MetricSpaces.RealLine` takes its
+distance and its five axioms from it, field by field:
+
+```lean
+instance MetricSpaces.RealLine {R : Type u} [OrderedField R] : MetricSpace R R where
+  dist := absolute_value_metric.dist
+  dist_self := absolute_value_metric.dist_self
+  ...
+  toTopologicalSpace := TopologicalSpaces.RealLine
+  isOpen_iff_ballOpen := by
+    sorry
+```
+
+So the five holes of `absolute_value_metric` are the only place the five
+axioms are owed. Nothing was added to `Metric.lean` but a correction to its
+header, which said that nothing in `Aim/MetricSpaces` depends on
+`Aim/Topology`. `Spaces/` now does.
+
+**Wiring.** `Spaces/SpacesAggregator.lean` is new and
+`MetricSpacesAggregator.lean` imports it.
+
+**How to use it.**
+
+- "Let `(X, d)` be a metric space" is `{X : Type u} {R : Type v}
+  [OrderedField R] [MetricSpace X R]`. The distance is `dist x y`.
+- The axioms are `MetricSpace.dist_self`, `MetricSpace.dist_nonneg`,
+  `MetricSpace.eq_of_dist_eq_zero`, `MetricSpace.dist_triangle`,
+  `MetricSpace.dist_comm`. `rw [MetricSpace.dist_self]` turns `dist x x`
+  into `0`.
+- A metric space is a topological space without anything being said: Lean
+  finds the stored topology.
+
+**Checked on the line (scratch file, not in `Aim/`).**
+
+- `dist x y = abs (x - y)` holds by `rfl`.
+- The topology Lean finds on `R` is `TopologicalSpaces.RealLine`, by `rfl`.
+- `TopologicalSpace.IsOpen U` is the interval condition, by `Iff.rfl`.
+
+This is William's plan of Q27, now in the file.
+
+**What is owed, and what each needs.**
+
+- `ofDist`, field `isTopology`: four axioms for the sets open by balls. The
+  intersection axiom needs the smaller of two radii (`min`, step 5 of the
+  order of work).
+- `RealLine`, field `isOpen_iff_ballOpen`: an interval about `x` inside `U`
+  gives a ball about `x` inside `U`, and back. It needs
+  `abs (x - y) < r ↔ x - r < y ∧ y < x + r` (step 27) and `min`.
+- `TopologicalSpaces.RealLine`, field `inter_mem`: still open (Q26).
+
+**Left for William.** `MetricSpace.ball`, `MetricSpace.IsOpen` and the
+theorem joining it to `TopologicalSpace.IsOpen` are in the design and were
+not written; they were not asked for.
+
+**Also noticed.**
+
+- `TopologicalSpaces.RealLine` still draws the warning that a definition of
+  class type must be marked `@[reducible]`. The line's metric space works
+  without it. Putting `@[reducible]` before its `def` removes the warning.
+- The file is `MetricSpaces.lean` (plural) and holds the class
+  `MetricSpace`; the topology file is `TopologicalSpace.lean` (singular) in
+  `TopologicalSpaces/`.
+
+**Status:** written; `lake build Aim.MetricSpaces.MetricSpacesAggregator`
+succeeds with two new `sorry`s; `python scripts/check_conventions.py`
+passes.

@@ -1,6 +1,8 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
+import Aim.Topology.TopologicalSpaces.TopologicalSpace
+
 /-!
 # Compactness
 
@@ -11,6 +13,6 @@ metric spaces, and the Heine-Borel Theorem are stated with a distance and
 belong to `Aim/MetricSpaces`.
 -/
 
-namespace Aim.Topology
+namespace Aim
 
-end Aim.Topology
+end Aim

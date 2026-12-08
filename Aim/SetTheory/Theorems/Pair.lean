@@ -1,5 +1,5 @@
 import Aim.SetTheory.Theorems.Membership
-import Aim.SetTheory.Interface.Pair
+import Aim.SetTheory.Pair
 
 /-!
 # Pairs

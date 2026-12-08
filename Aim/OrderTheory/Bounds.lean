@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.SetTheory.Interface.Set
+import Aim.SetTheory.Set
 import Aim.OrderTheory.OrderRelations
 
 /-!

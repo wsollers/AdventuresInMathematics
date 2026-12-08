@@ -13,7 +13,7 @@ map. No Lean file was added to the project then.
 
 Implementation started on 1 December 2026, in the order of Feferman §2.3.
 Written so far: `Set.prod` with `×ˢ` in
-`Aim/SetTheory/Interface/Product.lean`, and the type `Relation` with
+`Aim/SetTheory/Product.lean`, and the type `Relation` with
 `domain` and `range` in `Aim/Relations/Interface/Relation.lean`. Their
 statements are learner stubs in the two `Theorems` files. Nothing else in
 this document is written yet. See
@@ -162,7 +162,7 @@ These are needed before the first relation is written.
 
 `Disjoint`, `Overlaps` and `Nonempty` are predicates on sets, not relations
 in the sense of this design. They are in
-`Aim/SetTheory/Interface/Predicates.lean`, so that "relation" has one meaning
+`Aim/SetTheory/Predicates.lean`, so that "relation" has one meaning
 in the project. The file was renamed from `Relations.lean` on 29 November
 2026.
 
@@ -1172,8 +1172,8 @@ then.
 ## Files and namespaces
 
 ```
-Aim/SetTheory/Interface/Product.lean     Set.prod, ×ˢ, Set.iProd, ∏ˢ
-Aim/SetTheory/Interface/Partition.lean   covers, partitions, refinement
+Aim/SetTheory/Product.lean     Set.prod, ×ˢ, Set.iProd, ∏ˢ
+Aim/SetTheory/Partition.lean   covers, partitions, refinement
 Aim/Relations/Interface/Equivalence.lean relation laws, classes, quotient map
 Aim/Relations/Interface/Standard.lean    the standard relations
 Aim/Relations/Interface/Relation.lean    the type, views, operations

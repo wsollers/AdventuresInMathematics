@@ -345,7 +345,7 @@ statement is recorded when it is stated in Lean.
 ## Files and namespaces
 
 ```
-Aim/SetTheory/Interface/Finite.lean       Set.Finite, Set.Infinite
+Aim/SetTheory/Finite.lean       Set.Finite, Set.Infinite
 Aim/SetTheory/Theorems/Finite.lean        induction on finite sets, closure laws
 Aim/Cardinality/Interface/Equinumerous.lean   Equinumerous, Dominated, StrictlyDominated
 Aim/Cardinality/Interface/Counting.lean       initialSegment, HasCard
@@ -372,7 +372,7 @@ Lean file was added. It is tracked as ORD-001.
 
 | Content | Where |
 | --- | --- |
-| Finite and infinite sets | `Aim/SetTheory/Interface/Finite.lean`, `Theorems/Finite.lean` (layer 0, above) |
+| Finite and infinite sets | `Aim/SetTheory/Finite.lean`, `Theorems/Finite.lean` (layer 0, above) |
 | Equinumerosity, domination, counting, countable sets | `Aim/Cardinality/` (layers 1 to 3, above) |
 | Well-ordered sets, initial segments, transfinite induction | `Aim/OrderTheory/WellOrder.lean` |
 | Zorn's lemma, Hausdorff maximal principle, well-ordering theorem | `Aim/OrderTheory/`, marked as using choice |

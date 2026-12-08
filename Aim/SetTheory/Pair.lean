@@ -1,4 +1,4 @@
-import Aim.SetTheory.Interface.Set
+import Aim.SetTheory.Set
 
 /-!
 # Pairs
@@ -11,7 +11,7 @@ operations and the membership lemmas for `{a}` and `insert` apply to it as
 stated.
 
 An ordered pair is a different thing. Its contract is in
-`Interface/OrderedPairInterface.lean`. The project's ordered pair is Lean's
+`OrderedPairInterface.lean`. The project's ordered pair is Lean's
 `(a, b)`; the Kuratowski pair `{{a}, {a, b}}`, built from the pair defined
 here, is a second construction under `Constructions/KuratowskiPair/`.
 

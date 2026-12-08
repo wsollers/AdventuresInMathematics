@@ -1,5 +1,5 @@
 import Aim.Relations.Theorems.Relation
-import Aim.SetTheory.Interface.Collection
+import Aim.SetTheory.Collection
 import Aim.SetTheory.Theorems.Pair
 import Aim.SetTheory.Constructions.LeanPair.Satisfies.OrderedPairInterface
 import Aim.SetTheory.Constructions.KuratowskiPair.Satisfies.OrderedPairInterface

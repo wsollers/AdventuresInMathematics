@@ -1166,9 +1166,9 @@ import Aim.OrderTheory.Bounds
 import Aim.OrderTheory.Preorder
 import Aim.Algebra.Numerals
 import Aim.Algebra.Theorems.OrderedField.Addition
-import Aim.SetTheory.Interface.Predicates
-import Aim.SetTheory.Interface.Set
-import Aim.SetTheory.Interface.Collection
+import Aim.SetTheory.Predicates
+import Aim.SetTheory.Set
+import Aim.SetTheory.Collection
 import Aim.SetTheory.Theorems.Membership
 
 namespace Aim
@@ -1878,12 +1878,21 @@ step numbers are unchanged.
 
 - **1a. Topology.** `IsTopology`, `TopologicalSpace` and
   `TopologicalSpace.IsOpen`, in
-  [Aim/Topology/TopologicalSpace.lean](../Aim/Topology/TopologicalSpace.lean).
+  [Topology/Topology.lean](../Aim/Topology/Topology/Topology.lean) and
+  [TopologicalSpaces/TopologicalSpace.lean](../Aim/Topology/TopologicalSpaces/TopologicalSpace.lean).
   The three declarations compile with the single import
-  `Aim.SetTheory.Interface.Collection`.
+  `Aim.SetTheory.Collection`.
 - **1b. Metric space.** The class `MetricSpace`, which replaces the
   structure `Metric` in
   [Aim/MetricSpaces/Metric/Metric.lean](../Aim/MetricSpaces/Metric/Metric.lean).
+  Written on 7 December 2026 in
+  [Spaces/MetricSpaces.lean](../Aim/MetricSpaces/Spaces/MetricSpaces.lean),
+  with `BallOpen`, `ofDist` and the instance `MetricSpaces.RealLine`. The
+  structure `Metric` was kept beside the class: the line takes its distance
+  and five axioms from `absolute_value_metric : Metric F F` and its topology
+  from `TopologicalSpaces.RealLine`. The names `MetricSpaces.RealLine` and
+  `TopologicalSpaces.RealLine` are the user's and stand in place of
+  `MetricSpace.line`.
 - **1c. Vector space.** `AddCommGroup` and `VectorSpace`. This replaces the
   line above that says no step states a vector space. The normed space is
   not part of it.

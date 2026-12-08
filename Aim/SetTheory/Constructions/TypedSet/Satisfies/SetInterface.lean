@@ -1,5 +1,5 @@
 import Aim.SetTheory.Constructions.TypedSet.TypedSet
-import Aim.SetTheory.Interface.SetInterface
+import Aim.SetTheory.SetInterface
 
 /-! # The Typed Set Satisfies the Set Interface
 

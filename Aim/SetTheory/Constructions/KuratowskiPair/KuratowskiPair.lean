@@ -1,5 +1,5 @@
 import Aim.SetTheory.Theorems.Pair
-import Aim.SetTheory.Interface.Collection
+import Aim.SetTheory.Collection
 
 /-!
 # The Kuratowski pair
@@ -19,7 +19,7 @@ and not this one. The construction belongs with the axiomatic set theories,
 where every object is a set; `Constructions/ZFCSet/` will have its own
 Kuratowski pair when that development starts.
 
-Other subjects import `Aim/SetTheory/Interface/`, never this file.
+Other subjects import `Aim/SetTheory/`, never this file.
 
 The statements below are exercises for the learner. The certificate that the
 Kuratowski pair satisfies the ordered pair contract is in

@@ -1,6 +1,8 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
+import Aim.Topology.TopologicalSpaces.TopologicalSpace
+
 /-!
 # Connectedness and Path-Connectedness
 
@@ -11,6 +13,6 @@ Connectedness stated with a distance, and the connected subsets of
 $\mathbb{R}$ (intervals), belong to `Aim/MetricSpaces`.
 -/
 
-namespace Aim.Topology
+namespace Aim
 
-end Aim.Topology
+end Aim

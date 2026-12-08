@@ -1,4 +1,4 @@
-import Aim.SetTheory.Interface.Predicates
+import Aim.SetTheory.Predicates
 
 /-! # Predicates on Sets: Learner Proofs -/
 

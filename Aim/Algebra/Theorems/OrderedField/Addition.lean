@@ -65,7 +65,6 @@ proposition add_lt_add_right {F : Type u} [OrderedField F] {a b : F}
   have qq := le_of_lt hab
   have gg:= add_le_add_right qq c
   have hh := lt_of_le_not_ge gg
-  --have ii := not_le b c
   apply hh
   intro h
   have mm := add_le_add_right h (-c)

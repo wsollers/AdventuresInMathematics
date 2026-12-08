@@ -1,6 +1,8 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
+import Aim.Topology.TopologicalSpaces.TopologicalSpace
+
 /-!
 # Continuous Maps and Homeomorphisms
 
@@ -10,6 +12,6 @@ subspace topology, and product topology.
 Continuity stated with a distance belongs to `Aim/MetricSpaces`.
 -/
 
-namespace Aim.Topology
+namespace Aim
 
-end Aim.Topology
+end Aim

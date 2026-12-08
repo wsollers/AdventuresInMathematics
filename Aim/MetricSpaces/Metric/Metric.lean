@@ -13,11 +13,11 @@ examples of metrics. So far the file holds only the structure `Metric`.
 A metric space is a set together with a metric on it. Metric spaces are not
 defined here; they are in `Aim/MetricSpaces/Spaces`.
 
-Everything in `Aim/MetricSpaces` is stated with a distance and needs no
-topological space, so it does not depend on `Aim/Topology`, which holds the
-notions that depend only on the open sets. The two are joined by the theorem
-that the open sets of a metric space form a topology; where that file lives
-is not settled.
+This file is stated with a distance and needs no topological space, so it
+does not import `Aim/Topology`, which holds the notions that depend only on
+the open sets. The two are joined in `Aim/MetricSpaces/Spaces`: a metric
+space carries its topology, and the theorem that the sets open by balls form
+a topology is stated there (`TopologicalSpace.ofDist`).
 
 The order of the material is to follow Sutherland, *Introduction to Metric and
 Topological Spaces*, chapters 5 and 6. The design is in

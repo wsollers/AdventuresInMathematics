@@ -47,20 +47,20 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Logic/READINGS.MD`](Aim/Logic/READINGS.MD) — Reading-first study guide (source-linked Enderton, Tarski, Buss, Mileti, and other Logic sources; exercises, notes, and mastery checkpoints).
    - [`Aim/Logic/logic-todo.md`](Aim/Logic/logic-todo.md) — Plan for the propositional, first-order, second-order, modal and temporal logics; their folders exist and are empty.
 5. **Set Theory** (types `Aim.Set`, `Aim.Class`, `Aim.Collection`, `Aim.Family`)
-   - [`Aim/SetTheory/Interface/SetInterface.lean`](Aim/SetTheory/Interface/SetInterface.lean) — The contract every construction of sets certifies: membership, extensionality, comprehension.
+   - [`Aim/SetTheory/SetInterface.lean`](Aim/SetTheory/SetInterface.lean) — The contract every construction of sets certifies: membership, extensionality, comprehension.
    - [`Aim/SetTheory/Constructions/TypedSet/TypedSet.lean`](Aim/SetTheory/Constructions/TypedSet/TypedSet.lean) — The typed construction behind `Aim.Set`: a set is a predicate. Supplies membership, `Set.ext`, set-builder and `mem_setOf_iff`. Its certificate is in [`Satisfies/SetInterface.lean`](Aim/SetTheory/Constructions/TypedSet/Satisfies/SetInterface.lean).
    - [`Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean`](Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean) — Scaffold for the ZFC construction; no declarations yet. Its certificate scaffold is in [`Satisfies/SetInterface.lean`](Aim/SetTheory/Constructions/ZFCSet/Satisfies/SetInterface.lean).
-   - [`Aim/SetTheory/Interface/Set.lean`](Aim/SetTheory/Interface/Set.lean) — The file other subjects import. $\subseteq, \cup, \cap, \setminus$, complement, indexed unions and intersections, each defined by set-builder, with their notation.
-   - [`Aim/SetTheory/Interface/Predicates.lean`](Aim/SetTheory/Interface/Predicates.lean) — Nonemptiness, disjointness, overlap, and partial overlap without order assumptions. Learner lemmas are in [`Theorems/Predicates.lean`](Aim/SetTheory/Theorems/Predicates.lean).
-   - [`Aim/SetTheory/Interface/Class.lean`](Aim/SetTheory/Interface/Class.lean) — Classes: the things satisfying a predicate. A class is a set in the typed construction; represented and proper classes over a foundational universe.
-   - [`Aim/SetTheory/Interface/Collection.lean`](Aim/SetTheory/Interface/Collection.lean) — Unindexed collections of sets; a collection is a set of sets.
-   - [`Aim/SetTheory/Interface/Family.lean`](Aim/SetTheory/Interface/Family.lean) — Indexed families of sets.
-   - [`Aim/SetTheory/Interface/Powerset.lean`](Aim/SetTheory/Interface/Powerset.lean) — The power set $\mathcal{P}(S)$, a collection. Learner lemmas are in [`Theorems/Powerset.lean`](Aim/SetTheory/Theorems/Powerset.lean).
-   - [`Aim/SetTheory/Interface/Pair.lean`](Aim/SetTheory/Interface/Pair.lean) — The pair `{a, b}`, which has no order. Learner lemmas are in [`Theorems/Pair.lean`](Aim/SetTheory/Theorems/Pair.lean).
-   - [`Aim/SetTheory/Interface/OrderedPairInterface.lean`](Aim/SetTheory/Interface/OrderedPairInterface.lean) — The contract of an ordered pair: one law, that two pairs are equal exactly when their terms are. Two constructions certify against it: [`LeanPair`](Aim/SetTheory/Constructions/LeanPair/LeanPair.lean), Lean's `(a, b)`, which the project uses, and [`KuratowskiPair`](Aim/SetTheory/Constructions/KuratowskiPair/KuratowskiPair.lean), the collection `{ {a}, {a, b} }`. Each has its certificate in a `Satisfies` folder.
-   - [`Aim/SetTheory/Interface/Product.lean`](Aim/SetTheory/Interface/Product.lean) — The product of two sets, $A \times B$, written `A ×ˢ B`: the set of ordered pairs. Learner lemmas are in [`Theorems/Product.lean`](Aim/SetTheory/Theorems/Product.lean).
-   - [`Aim/SetTheory/Theorems/IndexSets.lean`](Aim/SetTheory/Theorems/IndexSets.lean) — Unions and intersections over a set of indices, $\bigcup_{i \in J} F_i$ and $\bigcap_{i \in J} F_i$, defined in `Interface/Set.lean`; distribution and De Morgan's laws, also for a collection.
-   - [`Aim/SetTheory/Theorems/SymmetricDifference.lean`](Aim/SetTheory/Theorems/SymmetricDifference.lean) — The symmetric difference $S \mathbin{\triangle} T$, defined in `Interface/Set.lean`, and its laws.
+   - [`Aim/SetTheory/Set.lean`](Aim/SetTheory/Set.lean) — The file other subjects import. $\subseteq, \cup, \cap, \setminus$, complement, indexed unions and intersections, each defined by set-builder, with their notation.
+   - [`Aim/SetTheory/Predicates.lean`](Aim/SetTheory/Predicates.lean) — Nonemptiness, disjointness, overlap, and partial overlap without order assumptions. Learner lemmas are in [`Theorems/Predicates.lean`](Aim/SetTheory/Theorems/Predicates.lean).
+   - [`Aim/SetTheory/Class.lean`](Aim/SetTheory/Class.lean) — Classes: the things satisfying a predicate. A class is a set in the typed construction; represented and proper classes over a foundational universe.
+   - [`Aim/SetTheory/Collection.lean`](Aim/SetTheory/Collection.lean) — Unindexed collections of sets; a collection is a set of sets.
+   - [`Aim/SetTheory/Family.lean`](Aim/SetTheory/Family.lean) — Indexed families of sets.
+   - [`Aim/SetTheory/Powerset.lean`](Aim/SetTheory/Powerset.lean) — The power set $\mathcal{P}(S)$, a collection. Learner lemmas are in [`Theorems/Powerset.lean`](Aim/SetTheory/Theorems/Powerset.lean).
+   - [`Aim/SetTheory/Pair.lean`](Aim/SetTheory/Pair.lean) — The pair `{a, b}`, which has no order. Learner lemmas are in [`Theorems/Pair.lean`](Aim/SetTheory/Theorems/Pair.lean).
+   - [`Aim/SetTheory/OrderedPairInterface.lean`](Aim/SetTheory/OrderedPairInterface.lean) — The contract of an ordered pair: one law, that two pairs are equal exactly when their terms are. Two constructions certify against it: [`LeanPair`](Aim/SetTheory/Constructions/LeanPair/LeanPair.lean), Lean's `(a, b)`, which the project uses, and [`KuratowskiPair`](Aim/SetTheory/Constructions/KuratowskiPair/KuratowskiPair.lean), the collection `{ {a}, {a, b} }`. Each has its certificate in a `Satisfies` folder.
+   - [`Aim/SetTheory/Product.lean`](Aim/SetTheory/Product.lean) — The product of two sets, $A \times B$, written `A ×ˢ B`: the set of ordered pairs. Learner lemmas are in [`Theorems/Product.lean`](Aim/SetTheory/Theorems/Product.lean).
+   - [`Aim/SetTheory/Theorems/IndexSets.lean`](Aim/SetTheory/Theorems/IndexSets.lean) — Unions and intersections over a set of indices, $\bigcup_{i \in J} F_i$ and $\bigcap_{i \in J} F_i$, defined in `Set.lean`; distribution and De Morgan's laws, also for a collection.
+   - [`Aim/SetTheory/Theorems/SymmetricDifference.lean`](Aim/SetTheory/Theorems/SymmetricDifference.lean) — The symmetric difference $S \mathbin{\triangle} T$, defined in `Set.lean`, and its laws.
    - [`Aim/SetTheory/Theorems/Membership.lean`](Aim/SetTheory/Theorems/Membership.lean) — One membership lemma for each set operation; with extensionality and `mem_setOf_iff`, the contract for `Set`.
    - [`Aim/SetTheory/SetTheoryAggregator.lean`](Aim/SetTheory/SetTheoryAggregator.lean) — Aggregator.
    - Design: [`architecture/set-interfaces.md`](architecture/set-interfaces.md).
@@ -130,11 +130,13 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
 15. **Metric Spaces** (declarations in `namespace Aim`; the type's own operations will be in `Aim.MetricSpace`)
    - [`Aim/MetricSpaces/Metric/Metric.lean`](Aim/MetricSpaces/Metric/Metric.lean) — What a metric is, the theorems that hold for every metric, and examples of metrics. It does not depend on topology. The first definitions are being written.
    - [`Aim/MetricSpaces/Metric/MetricAggregator.lean`](Aim/MetricSpaces/Metric/MetricAggregator.lean) — Aggregator.
-   - `Aim/MetricSpaces/Spaces/` — Metric spaces: a set together with a metric on it. Empty so far.
+   - [`Aim/MetricSpaces/Spaces/MetricSpaces.lean`](Aim/MetricSpaces/Spaces/MetricSpaces.lean) — The class `MetricSpace`, which carries its topology, and the real line `MetricSpaces.RealLine`.
+   - [`Aim/MetricSpaces/Spaces/SpacesAggregator.lean`](Aim/MetricSpaces/Spaces/SpacesAggregator.lean) — Aggregator.
    - [`Aim/MetricSpaces/MetricSpacesAggregator.lean`](Aim/MetricSpaces/MetricSpacesAggregator.lean) — Aggregator.
    - Design: [`architecture/spaces-and-euclidean-notes.md`](architecture/spaces-and-euclidean-notes.md).
-16. **Topology** (`namespace Aim.Topology`; stubs)
-   - [`Aim/Topology/TopologicalSpace.lean`](Aim/Topology/TopologicalSpace.lean) — Open/closed sets, bases, interior, closure, Hausdorff spaces.
+16. **Topology** (`namespace Aim`; stubs)
+   - [`Aim/Topology/Topology/Topology.lean`](Aim/Topology/Topology/Topology.lean) — Topologies and their open-set axioms.
+   - [`Aim/Topology/TopologicalSpaces/TopologicalSpace.lean`](Aim/Topology/TopologicalSpaces/TopologicalSpace.lean) — Topological spaces, open/closed sets, bases, interior, closure, Hausdorff spaces.
    - [`Aim/Topology/Continuity.lean`](Aim/Topology/Continuity.lean) — Continuous maps, homeomorphisms, subspaces, products.
    - [`Aim/Topology/Compactness.lean`](Aim/Topology/Compactness.lean) — Open covers, finite subcovers, compact subsets.
    - [`Aim/Topology/Connectedness.lean`](Aim/Topology/Connectedness.lean) — Connected and path-connected spaces.

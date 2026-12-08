@@ -1,5 +1,5 @@
 import Aim.SetTheory.Constructions.ZFCSet.ZFCSet
-import Aim.SetTheory.Interface.SetInterface
+import Aim.SetTheory.SetInterface
 
 /-! # The ZFC Set Satisfies the Set Interface
 

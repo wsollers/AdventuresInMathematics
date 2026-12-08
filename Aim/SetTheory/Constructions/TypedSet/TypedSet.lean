@@ -11,7 +11,7 @@ else:
   `Set.mem_setOf_iff`.
 
 This is the only file that may use the fact that a set is a predicate. Every
-operation in `Aim/SetTheory/Interface/Set.lean` is defined by set-builder, and
+operation in `Aim/SetTheory/Set.lean` is defined by set-builder, and
 every later proof cites the membership lemmas. Other files import that
 interface, never this construction.
 

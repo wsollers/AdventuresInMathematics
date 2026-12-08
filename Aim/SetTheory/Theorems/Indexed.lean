@@ -1,5 +1,5 @@
 import Aim.SetTheory.Theorems.Complement
-import Aim.SetTheory.Interface.Family
+import Aim.SetTheory.Family
 
 /-!
 # Arbitrary unions and intersections

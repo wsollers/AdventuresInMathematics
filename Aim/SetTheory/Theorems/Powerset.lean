@@ -1,5 +1,5 @@
 import Aim.SetTheory.Theorems.Indexed
-import Aim.SetTheory.Interface.Powerset
+import Aim.SetTheory.Powerset
 
 /-!
 # Power sets

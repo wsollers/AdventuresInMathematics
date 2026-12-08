@@ -1,4 +1,4 @@
-import Aim.SetTheory.Interface.Collection
+import Aim.SetTheory.Collection
 
 /-!
 # Power sets

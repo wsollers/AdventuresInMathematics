@@ -98,13 +98,13 @@
       "standard": "A + B \\text{ (symmetric difference)}",
       "lean": "S ∆ T",
       "why": "Enderton and Halmos write the symmetric difference as a sum; here + is kept for numbers",
-      "source": "Aim/SetTheory/Interface/Set.lean"
+      "source": "Aim/SetTheory/Set.lean"
     },
     {
       "standard": "A \\times B",
       "lean": "A ×ˢ B",
       "why": "× is the product of two types; the product of two sets has its own symbol",
-      "source": "Aim/SetTheory/Interface/Product.lean"
+      "source": "Aim/SetTheory/Product.lean"
     },
     {
       "standard": "(a, b) = \\{\\{a\\}, \\{a, b\\}\\}",
@@ -116,7 +116,7 @@
       "standard": "\\langle a, b \\rangle",
       "lean": "(a, b)",
       "why": "Enderton's angle brackets are Lean's general constructor brackets; the ordered pair is written with parentheses, as Feferman writes it",
-      "source": "Aim/SetTheory/Interface/Product.lean"
+      "source": "Aim/SetTheory/Product.lean"
     },
     {
       "standard": "\\operatorname{dom} R,\\ \\operatorname{ran} R",
@@ -134,7 +134,7 @@
       "standard": "X \\text{ (as a set)}",
       "lean": "Set.univ",
       "why": "a type is not a set; the set of all its elements has a name",
-      "source": "Aim/SetTheory/Interface/Set.lean"
+      "source": "Aim/SetTheory/Set.lean"
     },
     {
       "standard": "|x|",

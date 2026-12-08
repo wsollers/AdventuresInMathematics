@@ -1,7 +1,7 @@
 import Aim.SetTheory.Theorems.Powerset
 import Aim.SetTheory.Theorems.IndexSets
 import Aim.SetTheory.Theorems.SymmetricDifference
-import Aim.SetTheory.Interface.Class
+import Aim.SetTheory.Class
 
 /-! Notation checks: inferred and explicit binders, nesting, scope, precedence,
 separation, and how goals are displayed. The last part checks that a

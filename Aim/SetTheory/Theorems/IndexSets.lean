@@ -1,5 +1,5 @@
 import Aim.SetTheory.Theorems.Indexed
-import Aim.SetTheory.Interface.Predicates
+import Aim.SetTheory.Predicates
 
 /-!
 # Unions and intersections over a set of indices

@@ -4,12 +4,15 @@ The project's set terminology is based on Herbert B. Enderton's *Elements of
 Set Theory*. This file records how the set layer is laid out: one contract,
 constructions that certify against it, and one set, `Aim.Set`, that the rest
 of the project uses. The layout was settled with the user on 29 November 2026.
+On 7 December 2026, the interface files were moved directly under
+`Aim/SetTheory/` to shorten imports, for example `Aim.SetTheory.Collection`.
+The separation between interfaces, constructions and certificates is unchanged.
 
 ## The three roles
 
 | Role | What it is | Where |
 |---|---|---|
-| Contract | the class `SetInterface`: membership, extensionality, comprehension | `Aim/SetTheory/Interface/SetInterface.lean` |
+| Contract | the class `SetInterface`: membership, extensionality, comprehension | `Aim/SetTheory/SetInterface.lean` |
 | Construction | one way of building sets that meets the contract | `Aim/SetTheory/Constructions/<Name>/` |
 | Certificate | the proof that a construction meets the contract | `Constructions/<Name>/Satisfies/` |
 
@@ -51,30 +54,30 @@ defined as something. The typed construction is the reference construction.
 
 ```
 Aim/SetTheory/
-  Interface/SetInterface.lean     the contract
+  SetInterface.lean     the contract
   Constructions/TypedSet/
     TypedSet.lean                 the type, ∈, Set.ext, set-builder, mem_setOf_iff
     Satisfies/SetInterface.lean   the certificate
   Constructions/ZFCSet/
     ZFCSet.lean                   scaffold, no declarations yet
     Satisfies/SetInterface.lean   scaffold for its certificate
-  Interface/OrderedPairInterface.lean   the ordered pair contract
+  OrderedPairInterface.lean   the ordered pair contract
   Constructions/LeanPair/
     LeanPair.lean                 Lean's (a, b) and its law
     Satisfies/OrderedPairInterface.lean   the certificate
   Constructions/KuratowskiPair/
     KuratowskiPair.lean           { {a}, {a, b} } and its law
     Satisfies/OrderedPairInterface.lean   the certificate
-  Interface/Set.lean              ⊆ ∅ univ ∪ ∩ \ ∆ ᶜ, ⋃ and ⋂ over an index
+  Set.lean              ⊆ ∅ univ ∪ ∩ \ ∆ ᶜ, ⋃ and ⋂ over an index
                                   type, over a set of indices, and over a
                                   collection (⋃₀ ⋂₀), defined by set-builder
-  Interface/Predicates.lean       Nonempty, Disjoint, Overlaps
-  Interface/Class.lean            classes
-  Interface/Collection.lean       sets of sets
-  Interface/Family.lean           indexed families
-  Interface/Powerset.lean         the power set 𝒫
-  Interface/Pair.lean             the pair {a, b}
-  Interface/Product.lean          the product of two sets ×ˢ
+  Predicates.lean       Nonempty, Disjoint, Overlaps
+  Class.lean            classes
+  Collection.lean       sets of sets
+  Family.lean           indexed families
+  Powerset.lean         the power set 𝒫
+  Pair.lean             the pair {a, b}
+  Product.lean          the product of two sets ×ˢ
   Theorems/                       Membership, Predicates, Subset, Algebra,
                                   Complement, Difference, SymmetricDifference,
                                   Indexed, IndexSets, Powerset, Pair,
@@ -83,9 +86,9 @@ Aim/SetTheory/
 
 ### Rules
 
-- **Other subjects import `Interface/`, never `Constructions/`.**
+- **Other subjects import the interface files directly under `Aim/SetTheory/`, never `Constructions/`.**
 - **Only `TypedSet.lean` may use the fact that a set is a predicate.** Every
-  operation in `Interface/Set.lean` is defined by set-builder. The lemmas in
+  operation in `Set.lean` is defined by set-builder. The lemmas in
   `Theorems/Membership.lean` say what it means to belong to each operation;
   with `Set.ext` and `mem_setOf_iff` they are the contract for `Set`, and
   every later proof cites them.

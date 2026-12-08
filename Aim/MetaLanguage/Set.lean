@@ -1,4 +1,4 @@
-import Aim.SetTheory.Interface.Set
+import Aim.SetTheory.Set
 import Aim.SetTheory.Theorems.Membership
 
 /-!

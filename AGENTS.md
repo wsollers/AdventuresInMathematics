@@ -36,7 +36,7 @@ number-system constructions, and foundational theorem library.
   and holds that type's own operations (for example `Aim.Set.union`).
 - A consumer imports the interface files it needs, never the root `Aim`
   module: `Aim` also brings in every construction and its certificate.
-- Sets: other subjects import `Aim/SetTheory/Interface/`, never
+- Sets: other subjects import the interface files directly under `Aim/SetTheory/`, never
   `Aim/SetTheory/Constructions/`. Only
   `Constructions/TypedSet/TypedSet.lean` may use the fact that a set is a
   predicate. Set operations are defined by set-builder, and proofs cite the

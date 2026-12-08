@@ -1,4 +1,4 @@
-import Aim.SetTheory.Interface.OrderedPairInterface
+import Aim.SetTheory.OrderedPairInterface
 import Aim.SetTheory.Constructions.KuratowskiPair.KuratowskiPair
 
 /-!
