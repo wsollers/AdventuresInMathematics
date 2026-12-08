@@ -113,6 +113,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
 12. **Number Systems** (class `Aim.NaturalNumbers`, construction `Aim.LeanNat`)
    - [`Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean`](Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean) — A Peano system whose base element is written `0`.
    - [`Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/`](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/) — Lean's `Nat` as the first construction, with its `Satisfies` certificate.
+   - [`Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean`](Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean) — The addition of the natural numbers as a binary operation, with its general laws in one file.
    - [`Aim/NumberSystems/NaturalNumbers/NaturalNumbersAggregator.lean`](Aim/NumberSystems/NaturalNumbers/NaturalNumbersAggregator.lean) and [`Aim/NumberSystems/NumberSystemsAggregator.lean`](Aim/NumberSystems/NumberSystemsAggregator.lean) — Aggregators.
    - [`Aim/NumberSystems/READINGS.MD`](Aim/NumberSystems/READINGS.MD) — Reading guide: Landau for the natural numbers, Feferman for the number systems.
    - Design: [`architecture/natural-numbers.md`](architecture/natural-numbers.md). $\mathbb{Z}$, $\mathbb{Q}$ and $\mathbb{R}$ are not started.

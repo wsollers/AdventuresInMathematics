@@ -898,6 +898,18 @@ Listing an item does not authorize work on it in an unrelated task.
   bundle. The certificate has no `sorry` of its own and is as proved as
   the six theorems it rests on, which were open on that day. They are
   proved as of 5 December 2026 (order of work, step 2).
+- **Progress (8 December 2026): the general laws of the addition, in one
+  file.** At the user's request,
+  [Satisfies/NaturalNumberAddition.lean](Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean)
+  states the general laws of a binary operation for `addition N`:
+  associative, commutative, `0` a left identity, a right identity and the
+  identity, an identity exists, and the two statements of the operation
+  certificate. Each is one line from an instance already present and a
+  joining theorem of
+  [Theorems/BinaryOperation.lean](Aim/Algebra/Theorems/BinaryOperation.lean);
+  all eight are proved. [tests/NaturalNumbers.lean](tests/NaturalNumbers.lean)
+  checks that `LeanNat` has them. Not stated: cancellation, for which no
+  general law of a binary operation is defined, and anything for `*`.
 - **Design feedback:** [Algebra/ERRATA.md](Aim/Algebra/ERRATA.md), given
   by the user on 4 December 2026; it authorizes nothing. Its finding E-01
   was checked against the natural numbers that day. In the namespace

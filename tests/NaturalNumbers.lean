@@ -1,5 +1,6 @@
 import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
 import Aim.NumberSystems.NaturalNumbers.Satisfies.AddCancelCommMonoid
+import Aim.NumberSystems.NaturalNumbers.Satisfies.NaturalNumberAddition
 import Aim.NumberSystems.NaturalNumbers.Satisfies.TotalOrder
 import Aim.OrderTheory.MinMax
 import Aim.Algebra.Theorems.Operation
@@ -187,3 +188,16 @@ example {N : Type u} [Aim.NaturalNumbers N] (a b : N) : a ≤ b ∨ b ≤ a := b
 -- A statement proved once for a total order applies to the natural numbers.
 example {N : Type u} [Aim.NaturalNumbers N] (a b : N) : a ≤ max a b := by
   exact Aim.le_max_left a b
+
+-- ## The general laws of the addition reach a construction
+
+-- The default model has each general law through the contract.
+example : (Aim.addition Aim.LeanNat).Commutative := by
+  exact Aim.NaturalNumbers.addition_commutative
+
+example : (Aim.addition Aim.LeanNat).IsIdentity 0 := by
+  exact Aim.NaturalNumbers.addition_isIdentity_zero
+
+-- A general law closes a goal written with `+`.
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N) : a + b = b + a := by
+  exact Aim.NaturalNumbers.addition_commutative a b

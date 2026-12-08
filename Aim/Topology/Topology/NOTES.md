@@ -1889,3 +1889,82 @@ a point that is missing from `X`.
 **Files.** `MetricPointLike.lean` is for section 1.2 and
 `MetricIsometries.lean` for section 1.4 (Definition 1.4.1, page 11). Each
 has a docstring and no declarations.
+
+### Q36. Must the addition of the natural numbers be declared an addition, with its laws? (8 December 2026)
+
+**His words.** "Don't we have to declare NaturalNumberAddition to be an
+addition and have commutativity, assoc and the expected operations?"
+
+**Answer.** Yes, and for `+` it is already done. Nothing is named
+`NaturalNumberAddition`; the declaring is in three places.
+
+1. *It is an addition.* The contract `NaturalNumbers N` extends `Add N`
+   (`Interface/NaturalNumbers.lean`). That one word is the declaration: the
+   construction's operation is the `+` of `N`. So `addition N` exists for
+   every system of natural numbers with no further line.
+2. *Each law, one at a time.* In `Theorems/Addition.lean` each theorem is
+   followed by the instance that names it as a law: `zero_add` then
+   `IsZeroAdd N`, `add_assoc` then `IsAddAssoc N`, `add_comm` then
+   `IsAddComm N`, and the two cancellation laws. `IsAddZero N` comes from
+   the contract's own equation `a + 0 = a`.
+3. *The bundle.* `Satisfies/AddCancelCommMonoid.lean` is one instance with
+   an empty body, because every field is already an instance.
+
+The general laws need no declaration of their own. The joining theorems
+turn each instance into the general law:
+
+```lean
+theorem nat_addition_commutative {N : Type u} [NaturalNumbers N] :
+    (addition N).Commutative := by
+  exact isAddComm_iff.mp inferInstance
+```
+
+**Checked** in a scratch file: `(addition N).Associative`,
+`(addition N).Commutative`, `(addition N).IsIdentity 0` and
+`(addition N).toRelation.Total` for any `[NaturalNumbers N]`, the same for
+`LeanNat`, and `#print axioms` reports no axioms for the first three, so
+they do not rest on a `sorry`.
+
+**A construction declares nothing.** `LeanNat` and `Zermelo` each have one
+certificate, `instance : NaturalNumbers …`. The laws are proved from the
+contract, once, and reach every construction through that certificate.
+
+**What is not declared: multiplication.** The contract extends `Mul N`, so
+`multiplication N` exists, and `IsMulZero N` comes from the contract. The
+other seven laws have no theorem and no instance: `IsMulAssoc`,
+`IsMulComm`, `IsOneMul`, `IsMulOne`, `IsZeroMul`, `IsMulAdd`, `IsAddMul`.
+So there is no `CommSemiring N`. There is no `Theorems/Multiplication.lean`
+file. NAT-001 in `TODO.md` holds this back on purpose: it is written when a
+later subject needs it or when the user returns to it.
+
+### Q37. Can the general laws of the natural numbers' addition be in one file? (8 December 2026)
+
+**His words.** "Can we put all of these in A NaturalNumberAddition.lean
+… that way there is just 1 file that has them?"
+
+**Answer.** Yes, and it is written:
+`Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean`.
+It is in `Satisfies/` because each statement says that the contract
+satisfies something, like the two certificates already there.
+
+| Name | Statement |
+|---|---|
+| `NaturalNumbers.addition_associative` | `(addition N).Associative` |
+| `NaturalNumbers.addition_commutative` | `(addition N).Commutative` |
+| `NaturalNumbers.addition_isLeftIdentity_zero` | `(addition N).IsLeftIdentity 0` |
+| `NaturalNumbers.addition_isRightIdentity_zero` | `(addition N).IsRightIdentity 0` |
+| `NaturalNumbers.addition_isIdentity_zero` | `(addition N).IsIdentity 0` |
+| `NaturalNumbers.addition_hasIdentity` | `(addition N).HasIdentity` |
+| `NaturalNumbers.addition_toRelation_total` | `(addition N).toRelation.Total` |
+| `NaturalNumbers.addition_toRelation_singleValued` | `(addition N).toRelation.SingleValued` |
+
+**The names.** The scratch name was `nat_addition_commutative`. In the file
+the theorem is `addition_commutative` inside `namespace NaturalNumbers`, as
+`add_comm` is, so its full name is `NaturalNumbers.addition_commutative`.
+The name reads off the statement from left to right.
+
+**What the file does not do.** It proves nothing new. The proofs that
+matter are still `add_assoc`, `add_comm` and `zero_add` in
+`Theorems/Addition.lean`; this file only says the same facts in the
+general words. Cancellation is absent because `BinaryOperation` has no
+cancellation law yet.
