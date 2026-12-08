@@ -18,7 +18,9 @@ records how the concept fits the repository as it stood at `f3de944`.
 
 **What was compiled.** The sketch in Part 1 compiled as one scratch file
 against the project (Lean 4.32.1, `lake env lean`), with four statements
-left as `sorry`. Nothing in Parts 2 and 3 was compiled.
+left as `sorry`. The sketch in Part 1b compiled the same way with every
+proof written. The eighteen statements of table A in Part 2b compiled
+the same way, each with `sorry`. Nothing else in Parts 2 and 3 was compiled.
 
 ## Said by the user
 
@@ -191,6 +193,234 @@ checked against the naming rule in `Aim/Common/conventions.json`.
 - Later systems, where step 2 stops being trivial: an operation defined on
   representatives has to be shown independent of the representatives chosen.
 
+## Part 1b. Generic addition and its identity
+
+Recorded on 8 December 2026 at the user's request ("Yes, record it"). His
+two questions, in his words:
+
+- "But first let us approach Arithmetic. The generic Addition, and property.
+  How do we define that"
+- "How do we generically define additive identity"
+
+The sketch below is Claude's answer. The user has not confirmed it, and
+nothing under `Aim/` was written for it.
+
+### How it is defined today
+
+| Layer | What it is | Where |
+| --- | --- | --- |
+| The operation | `[Add X]`, Lean's own class: one function `X → X → X`, no laws | Lean core |
+| The named element | `[Zero X]`, Lean's own class: one element, no laws | Lean core |
+| A property | a `Prop` class on the type, with the operation as a parameter: `IsAddAssoc X`, `IsAddComm X`, `IsZeroAdd X`, `IsAddZero X`, `IsAddNeg X`, `IsAddLeftCancel X`, `IsAddRightCancel X` | [Laws/Operation.lean](../Aim/Algebra/Laws/Operation.lean) |
+| A noun | a bundle by `extends`: `AddSemigroup`, `AddMonoid`, `AddCommMonoid`, `AddCancelCommMonoid` | [Structures/Monoid.lean](../Aim/Algebra/Structures/Monoid.lean) |
+
+`Monoid.lean` says of the first row: "A magma is a type with one operation
+and no laws. It needs no class here: `Add X` and `Mul X` are already that."
+
+What that leaves undefined:
+
+- The words "binary operation", "addition" and "identity" have no
+  definition in the project that the notes can cite.
+- A property exists only at the notation: `IsAddAssoc X` and, separately,
+  `IsMulAssoc X`, and no "an operation is associative".
+- Nothing states that `+` is an operation (step 2 of the template in
+  Part 1).
+- The inverse law is a class on one side only: `a + -a = 0`.
+
+### The definitions are already designed
+
+[relations-functions-maps.md](relations-functions-maps.md), section
+"Operations", has `BinaryOperation X` and the table of laws of one
+operation, with the names `op.Associative`, `op.Commutative`,
+`op.IsLeftIdentity e`, `op.IsRightIdentity e`, `op.IsIdentity e` and
+`op.HasIdentity`. It was discussed with the user on 3 December 2026, none of
+it is written, and it is track A of SET-001, which is not settled. The
+sketch uses those names. What the sketch adds to that design:
+
+- `addition X`, the operation written `+`, so that "addition is
+  associative" is `(addition X).Associative`.
+- A joining theorem for each class: the class says the general property of
+  the addition.
+- The operation certificate, proved once for every binary operation.
+- Uniqueness of the identity, which is what allows "the" identity.
+- A non-example for the identity.
+
+### Sketch (compiled, no statement open)
+
+Two scratch files, compiled against the project with `lake env lean`
+(Lean 4.32.1), exit 0, no `sorry`. They are joined here and the repeated
+declarations are written once.
+
+```lean
+/-- A binary operation on `X`: a function that takes two elements of `X`
+and gives an element of `X`. -/
+abbrev BinaryOperation (X : Type u) : Type u := X → X → X
+
+namespace BinaryOperation
+
+/-- The operation is associative. -/
+def Associative {X : Type u} (op : BinaryOperation X) : Prop :=
+  ∀ a b c : X, op (op a b) c = op a (op b c)
+
+/-- The operation is commutative. -/
+def Commutative {X : Type u} (op : BinaryOperation X) : Prop :=
+  ∀ a b : X, op a b = op b a
+
+/-- `e` is a left identity of the operation: `op e a = a` for every `a`. -/
+def IsLeftIdentity {X : Type u} (op : BinaryOperation X) (e : X) : Prop :=
+  ∀ a : X, op e a = a
+
+/-- `e` is a right identity of the operation: `op a e = a` for every `a`. -/
+def IsRightIdentity {X : Type u} (op : BinaryOperation X) (e : X) : Prop :=
+  ∀ a : X, op a e = a
+
+/-- `e` is an identity of the operation: a left identity and a right
+identity. -/
+def IsIdentity {X : Type u} (op : BinaryOperation X) (e : X) : Prop :=
+  op.IsLeftIdentity e ∧ op.IsRightIdentity e
+
+/-- The operation has an identity. -/
+def HasIdentity {X : Type u} (op : BinaryOperation X) : Prop :=
+  ∃ e : X, op.IsIdentity e
+
+/-- The operation as a relation from pairs to elements. -/
+def toRelation {X : Type u} (op : BinaryOperation X) : Relation (X × X) X :=
+  graph (fun p : X × X => op p.1 p.2)
+
+/-- Every binary operation is total. -/
+theorem toRelation_total {X : Type u} (op : BinaryOperation X) :
+    op.toRelation.Total := by
+  exact graph_total (fun p : X × X => op p.1 p.2)
+
+/-- Every binary operation is single-valued. -/
+theorem toRelation_singleValued {X : Type u} (op : BinaryOperation X) :
+    op.toRelation.SingleValued := by
+  exact graph_singleValued (fun p : X × X => op p.1 p.2)
+
+/-- A left identity and a right identity are equal. -/
+theorem left_identity_eq_right_identity {X : Type u} (op : BinaryOperation X)
+    (e f : X) (he : op.IsLeftIdentity e) (hf : op.IsRightIdentity f) :
+    e = f := by
+  have h1 : op e f = f := he f
+  have h2 : op e f = e := hf e
+  rw [h2] at h1
+  exact h1
+
+/-- An operation has at most one identity. -/
+theorem identity_unique {X : Type u} (op : BinaryOperation X)
+    (e f : X) (he : op.IsIdentity e) (hf : op.IsIdentity f) : e = f := by
+  exact left_identity_eq_right_identity op e f he.1 hf.2
+
+/-- For a commutative operation a left identity is an identity. -/
+theorem isIdentity_of_commutative {X : Type u} (op : BinaryOperation X)
+    (hc : op.Commutative) (e : X) (he : op.IsLeftIdentity e) :
+    op.IsIdentity e := by
+  constructor
+  . exact he
+  . intro a
+    rw [hc a e]
+    exact he a
+
+end BinaryOperation
+
+/-- The addition of `X`: the binary operation written `+`. -/
+def addition (X : Type u) [Add X] : BinaryOperation X :=
+  fun a b => a + b
+
+/-- The class for `+` says the general property of the addition. -/
+theorem isAddAssoc_iff {X : Type u} [Add X] :
+    IsAddAssoc X ↔ (addition X).Associative := by
+  constructor
+  . intro h
+    exact h.add_assoc
+  . intro h
+    exact ⟨h⟩
+
+/-- The class `IsZeroAdd` says that `0` is a left identity of addition. -/
+theorem isZeroAdd_iff {X : Type u} [Add X] [Zero X] :
+    IsZeroAdd X ↔ (addition X).IsLeftIdentity 0 := by
+  constructor
+  . intro h
+    exact h.zero_add
+  . intro h
+    exact ⟨h⟩
+
+/-- `0` is the identity of addition exactly when both zero laws hold. -/
+theorem addition_isIdentity_zero_iff {X : Type u} [Add X] [Zero X] :
+    (addition X).IsIdentity 0 ↔ IsZeroAdd X ∧ IsAddZero X := by
+  constructor
+  . intro h
+    exact ⟨⟨h.1⟩, ⟨h.2⟩⟩
+  . intro h
+    exact ⟨h.1.zero_add, h.2.add_zero⟩
+
+/-- Any identity of addition is `0`. -/
+theorem eq_zero_of_isIdentity {X : Type u} [Add X] [Zero X]
+    [IsZeroAdd X] [IsAddZero X] (e : X) (he : (addition X).IsIdentity e) :
+    e = 0 := by
+  have h0 : (addition X).IsIdentity 0 :=
+    addition_isIdentity_zero_iff.mpr ⟨inferInstance, inferInstance⟩
+  exact BinaryOperation.identity_unique (addition X) e 0 he h0
+
+/-- Non-example: "take the second". Every element is a left identity and
+there is no identity. -/
+def second : BinaryOperation Bool := fun _ b => b
+
+theorem second_isLeftIdentity (e : Bool) : second.IsLeftIdentity e := by
+  intro a
+  rfl
+
+theorem second_not_hasIdentity : ¬ second.HasIdentity := by
+  intro h
+  obtain ⟨e, he⟩ := h
+  have ht : second true e = true := he.2 true
+  have hf : second false e = false := he.2 false
+  have h1 : e = true := ht
+  have h2 : e = false := hf
+  rw [h1] at h2
+  exact Bool.noConfusion h2
+```
+
+Also compiled and of the same shape: `isAddComm_iff` and `isAddZero_iff`.
+Choosing an operation as the addition is `instance : Add X := ⟨op⟩`, which
+compiled as an `example`.
+
+### What the sketch says
+
+- **Addition.** An addition on `X` is a binary operation on `X` that is
+  written `+`. `Add X` supplies it; `addition X` names it.
+- **Identity.** An identity is a property of an element: `e` is an identity
+  of `op` when `op e a = a` and `op a e = a` for every `a`. "Has an
+  identity" is the property of the operation.
+- **The additive identity.** `Zero X` gives a named element with no law.
+  `IsZeroAdd X` and `IsAddZero X` say that this element is the left and the
+  right identity of `+`. `eq_zero_of_isIdentity` is the proof that no other
+  element is one. This is step 3 of the template in Part 1, existence and
+  uniqueness.
+- **Both sides are needed.** `second` has every element as a left identity
+  and has no identity. For a commutative operation one side is enough, which
+  is the existing `add_zero_of_add_comm` said once for any operation.
+- **The certificate.** Step 2 of the template holds for every binary
+  operation on a type, by `graph_total` and `graph_singleValued`. It has
+  content again only where an operation is defined on representatives.
+- **The multiplicative identity** needs no new definition: `IsOneMul` and
+  `IsMulOne` say the same property of `*` and `1`.
+- **The pattern** is the one the user chose for topology on
+  7 December 2026: `IsTopology` is the textbook predicate and
+  `TopologicalSpace` is the class.
+
+### Limits
+
+- The classes stay. The 3 December discussion found that a general law at
+  `+` reads `(fun a b => a + b) a 0 = a`; `exact` accepts it for
+  `a + 0 = a` and `rw` does not find it in the goal. The joining theorems
+  are for the notes and for honesty, and the proofs keep citing `add_zero`.
+- The names of the theorems were not checked against the naming rule in
+  `Aim/Common/conventions.json`. The names of the definitions are those of
+  the 29 November design.
+- The inverse, cancellation and the laws of two operations are in the
+  29 November table and were not sketched here.
+
 ## Part 2. Moves
 
 ### The concept
@@ -255,6 +485,225 @@ files of
   project's lemma is `add_eq_iff_eq_sub`.
 - "Scale by a positive" and "scale by a negative" were filed at "ordered
   field". Both hold in an ordered ring.
+
+## Part 2b. Candidate moves from evidence
+
+Added later on 8 December 2026. The user's words: "There is no need for a
+move over a single step except fluency. I do want fluency, but I am not sure
+it developed a set of the correct moves." He asked for a set of candidates.
+The list of Part 2 came from memory; this one comes from two sweeps.
+
+### The three tests
+
+1. **More than one fine step.** His rule.
+2. **Seen in use:** in his own written proofs, or in the book proofs on the
+   path of the order of work.
+3. **Statable:** the laws it needs exist in `Aim/`.
+
+### The two sweeps and their limits
+
+- **His proofs.** A subagent read the written proofs under `Aim/Algebra`,
+  `Aim/NumberSystems`, `Aim/OrderTheory`, `Aim/MetricSpaces` and
+  `Aim/Topology` for runs of two or more tactic steps that carry out one
+  manipulation. Files with written proofs were read completely; files that
+  are mostly `sorry` were sampled by script, so a short proof there could be
+  missed. It found 21 distinct runs. Five of its cited locations were
+  checked against the files and matched.
+- **The books.** A subagent read the proofs of about 60 results through the
+  Librarian: Sutherland, *Introduction to Metric and Topological Spaces*,
+  chapters 4 to 6; Kaplansky, *Set Theory and Metric Spaces*, Theorems 26
+  to 47; Abbott, *Understanding Analysis*, sections 1.2, 1.3, 2.2, 2.3 and
+  2.6; Ó Searcóid, *Metric Spaces*, chapters 2, 5, 6 and 7. It found 30
+  distinct manipulations. Two of its citations were read and matched
+  (Sutherland, Proposition 5.31, p. 53; Abbott, Theorem 2.3.3(ii), p. 51).
+  Ash was not found in the library. Ross, Bartle and Spivak are in the
+  library and were not read.
+- **Counts** are written occurrences as the sweeps reported them. One line
+  of a book proof can count under two moves.
+- **Mathlib names** were checked only as far as this: the name occurs in the
+  Mathlib source of the validation package. The statements were not
+  compared.
+
+### A. Seen, more than one step, and not stated in `Aim/`
+
+All eighteen statements below compiled as statements, with `sorry`, in one
+scratch file against the project. "Own" is the count in his proofs, "books"
+the count in the book proofs.
+
+| # | Move in words | Statement | Fine steps it replaces | Seen | Name (Mathlib's where it has one) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Cancel an adjacent inverse pair | `a + b + -b = a`; `a + -b + b = a`; `a * b * b⁻¹ = a` for `b ≠ 0` | rebracket, inverse law, identity law | own 8 on its own, and at the end of every "move a term" and "cancel a common term" run; 4 for `*` | `add_neg_cancel_right`, `neg_add_cancel_right`, `mul_inv_cancel_right₀` |
+| 2 | Rearrange three terms | `a + b + c = a + c + b`; `a + (b + c) = b + (a + c)` | rebracket, reorder the inner pair, rebracket back | own 7; books 3 (regrouping a difference of sums) | `add_right_comm`, `add_left_comm` |
+| 3 | Rule out the impossible case by totality | `¬ a ≤ b → b ≤ a` | totality, case split, contradiction | own 7 | `le_of_not_ge` |
+| 4 | Two bounds add to a whole | `a < ε / 2 → b < ε / 2 → a + b < ε` | add two strict inequalities, `ε / 2 + ε / 2 = ε` | books 13 | none found; `add_lt_of_lt_half_of_lt_half` by the naming rule |
+| 5 | Triangle through a middle element, then bound each leg | `dist x y < p → dist y z ≤ q → dist x z < p + q` | triangle inequality, add the two bounds, mixed chain | books 12 | none found; `dist_lt_add_of_lt_of_le` by the naming rule |
+| 6 | Insert and subtract a term, then the triangle inequality | `abs (a - c) ≤ abs (a - b) + abs (b - c)` | `a - c = (a - b) + (b - c)`, triangle inequality for `abs` | books 4 | `abs_sub_le` |
+| 7 | Size from closeness | `abs (x - l) < c → abs x < abs l + c` | `x = (x - l) + l`, triangle inequality, add the bound | books 4 | none found |
+| 8 | Reverse triangle inequality for a distance | `abs (dist a c - dist b c) ≤ dist a b` | triangle inequality, move a term across, both ways | books 4 | `abs_dist_sub_le` |
+| 9 | The triangle inequality twice | `dist a d ≤ dist a b + dist b c + dist c d` | triangle inequality, again on one leg, add to both sides | books 3 | `dist_triangle4` |
+| 10 | Subtracting a positive element gives strictly less | `0 < e → a - e < a` | move a term across, a positive summand makes the sum larger | books 3; own 1 (`x - 1 < x`, question Q23 of the topology notes) | `sub_lt_self` |
+| 11 | A summand is at most the sum | `0 ≤ b → a ≤ a + b` | add `a` to both sides, identity law | books 3 | `le_add_of_nonneg_right` |
+| 12 | Move a term across `≤` | `a ≤ c - b ↔ a + b ≤ c`; `a - c ≤ b ↔ a ≤ b + c` | add to both sides, rebracket, cancel | books 8 | `le_sub_iff_add_le`, `sub_le_iff_le_add`; the strict forms are stated already |
+| 13 | From `a = a + k`, `k = 0` | `a = a + k ↔ k = 0` | write `a` as `a + 0`, cancel on the left | own 2, one of them by hand in 8 steps | `left_eq_add` in Mathlib; `left_eq_add_iff` by the naming rule |
+| 14 | Approximate a least upper bound within a margin | `IsLUB S u → 0 < ε → ∃ s, s ∈ S ∧ u - ε < s` | row 10, then `exists_mem_gt_of_lt_isLUB` | books 5 | `IsLUB.exists_between_sub_self` in Mathlib, a different statement shape |
+
+One more is a route and not a lemma. The strict form of a `≤` lemma took
+15 steps in `add_lt_add_right`, and nine open strict lemmas in
+[Addition.lean](../Aim/Algebra/Theorems/OrderedField/Addition.lean) need
+the same. With `lt_of_le_of_ne`, which is proved in
+[PartialOrder.lean](../Aim/OrderTheory/PartialOrder.lean), each is three
+steps: the `≤` lemma, `≠` by cancellation, then `lt_of_le_of_ne`.
+
+### B. Seen, and the one lemma already exists
+
+Fluency here comes from proving the lemma and citing it, not from a new
+move.
+
+| Move in words | Lemma in `Aim/` | State | Seen |
+| --- | --- | --- | --- |
+| Move a term across an equation | `add_eq_iff_eq_sub`, `add_eq_iff_eq_sub_left` | proved | own 13 |
+| Cancel a common term | `add_right_cancel`, `add_left_cancel`, `le_of_add_le_add_right` | proved | own 5 |
+| Multiply by an inverse and cancel | `mul_eq_iff_eq_div`, `mul_left_cancel` | proved | own 8 |
+| Take `a < b` apart | `le_of_lt`, `not_le_of_gt` | proved; later proofs unfold `<` again without citing them | own 6 |
+| Build `a < b` from its two halves | `lt_of_le_not_ge` | hole | own 8 |
+| Split on the larger element, for `max` and `min` | `max_eq_left`, `max_eq_right` | proved; the run itself is a case split | own 10 |
+| Two one-sided bounds and one bound on `abs` | `abs_sub_lt_iff`, `abs_lt_iff` | holes | books 7 |
+| The least of two radii | `lt_min_iff`, `lt_min` | holes | books 7 |
+| The larger of two indices | `max_le_iff`; `le_max_left`, `le_max_right` | hole; proved | books 5 |
+| Scale a strict bound by a positive constant | `lt_div_iff₀`, `div_lt_iff₀` | holes | books 9 |
+| Swap the two elements | `abs_sub_comm`; `dist_comm` is a field of `MetricSpace` | hole | books 7 |
+| The gap of a strict inequality is positive | `sub_pos` | hole | books 4 |
+| Replace a factor by its bound | `mul_le_mul_of_nonneg_right` | hole | books 3 |
+| Pull a constant out of `abs` | `abs_mul` | hole | books 3 |
+| True for every positive margin, so `≤` | `le_of_forall_pos_le_add` | hole | books 1 |
+| Add two inequalities | `add_le_add`; `add_lt_add` and the two mixed forms | proved; holes | own 1, and inside rows 4 and 5 of table A |
+
+### C. Seen, and not statable yet
+
+| Move in words | Seen | Waits for |
+| --- | --- | --- |
+| Bound every element, then pass to the supremum or infimum | books 9 | a supremum operation (step 51 of the order of work) |
+| Archimedean choice with the reciprocal flipped (`1 / n < ε`) | books 5 | the `natCast` lemmas (step 50) |
+| Half of a positive distance as the margin | books 5 | `dist_pos`, which is not stated; `half_pos` is |
+| A finite maximum as a bound for every term | books 4 | a finite maximum |
+| Product difference, lower bound from closeness, common denominator | books 3 each | nothing; they belong to the limit theorems (step 49 and after) |
+
+### Not moves
+
+- **Unfolding `-` and `/` and folding back** (about 20 rewrites in 17 of his
+  proofs). Each is one step. It is friction between a statement written
+  with `-` and a proof that produces `+ -`. Row 1 of table A, stated with
+  `+ -`, removes most of it.
+- **Mirroring a one-sided fact by commuting** (17). The mirrored lemma
+  exists in each case.
+- **Turning `≤` on the natural numbers into an equation with a witness**
+  (10). This is unpacking a "there exists", not algebra.
+- **Pushing the successor out of a sum** (7). It is the shape of an
+  induction step.
+
+### The thirteen moves of Part 2 against the evidence
+
+Seen: cancel a common term, move a term across, add two inequalities, move
+a term across `≤`, split an absolute value, scale by a positive. Not seen
+in either sweep: add two equations, subtract two equations, collect like
+terms, isolate a variable, isolate a variable under `≤`, scale by a
+negative, cancel a common factor (it appears only in the proofs of the
+cancellation lemmas themselves).
+
+## Part 2c. Single steps: the vocabulary
+
+Added later on 8 December 2026, after the user was shown a table of single
+algebra steps written by another assistant. His words: "That's sort of table
+is what I am looking for. Like add equation. Reciprocate, negate, square,
+substitute equation into equation. If they are single step record them and
+we make flash cards for them eventually."
+
+So there are two lists. Part 2b holds the moves, which take more than one
+step. This part holds the single steps. Flashcards for them are wanted
+eventually and are not started.
+
+The rows are the steps of that table, checked against `Aim/`. Three of its
+side conditions were incomplete and are corrected here (add to both sides,
+reciprocate, square). Its Mathlib tactics (`linarith`, `gcongr`,
+`positivity`, `linear_combination`) and its lemmas about Mathlib's real
+numbers are left out: the project has neither.
+
+How to read the columns:
+
+- **Direction.** "→" is the step; "←" is the step undone. Where the two
+  need different things, both are given.
+- **Result.** "and" is opened with `obtain ⟨h₁, h₂⟩ := …`; "or" is split
+  with `rcases … with h | h`.
+- **In `Aim/`.** "Lean" means the step is a term of Lean itself and needs no
+  lemma. "Proved" and "hole" give the state of the lemma on 8 December 2026.
+
+### Equations
+
+| Step | Form | Direction and side condition | Result | In `Aim/` |
+| --- | --- | --- | --- | --- |
+| Add to both sides | `a = b → a + c = b + c` | → always; ← needs cancellation | equation | → Lean: `congrArg (· + c) h`. ← `add_right_cancel`, proved. The "if and only if" form is not stated. |
+| Multiply both sides | `a = b → a * c = b * c` | → always; ← needs `c ≠ 0` | equation | → Lean: `congrArg (· * c) h`. ← `mul_right_cancel`, proved. |
+| Negate both sides | `a = b → -a = -b` | → always; ← needs negation to cancel | equation | → Lean: `congrArg`. The "if and only if" form is not stated. |
+| Add two equations | `a = b → c = d → a + c = b + d` | → | equation | Lean: `congrArg₂ (· + ·) h₁ h₂`. |
+| Subtract two equations | `a = b → c = d → a - c = b - d` | → | equation | Lean: `congrArg₂ (· - ·) h₁ h₂`. |
+| Multiply two equations | `a = b → c = d → a * c = b * d` | → | equation | Lean: `congrArg₂ (· * ·) h₁ h₂`. |
+| Substitute an equation | `a = b`, `P a` give `P b` | both ways | statement | Lean: `rw [h] at hp`, or `h ▸ hp`. |
+| Apply a function | `a = b → f a = f b` | → always; ← needs `f` injective | equation | Lean: `congrArg f h`. |
+| Swap the sides | `a = b ↔ b = a` | both ways | equation | Lean: `h.symm`. |
+| Move a term across | `x + a = b ↔ x = b - a` | both ways; group laws | equation | `add_eq_iff_eq_sub`, proved. |
+| Move a factor across | `a * x = b ↔ x = b / a` | both ways; `a ≠ 0` | equation | `mul_eq_iff_eq_div`, proved; `mul_eq_iff_eq_div_right` for the factor on the right. |
+| Zero product | `a * b = 0 ↔ a = 0 ∨ b = 0` | both ways; no zero divisors | or | Not stated. |
+
+### Inequalities
+
+| Step | Form | Direction and side condition | Result | In `Aim/` |
+| --- | --- | --- | --- | --- |
+| Add to both sides | `a < b → a + c < b + c` | both ways | inequality | `add_lt_add_right`, proved; `add_lt_add_iff_right`, hole. For `≤`: `add_le_add_right`, proved; `add_le_add_iff_right`, hole. |
+| Subtract from both sides | `a < b → a - c < b - c` | both ways | inequality | `sub_lt_sub_right`, hole. |
+| Scale by a positive | `a < b → a * c < b * c` | both ways; `0 < c` | inequality | `mul_lt_mul_of_pos_right`, hole; `mul_lt_mul_iff_of_pos_right`, hole. |
+| Scale by a negative | `a < b → b * c < a * c` | both ways; `c < 0`; the order flips | inequality | `mul_lt_mul_of_neg_right`, hole. |
+| Divide by a positive | `a / c < b / c ↔ a < b` | both ways; `0 < c` | inequality | `div_lt_div_iff_of_pos_right`, hole. |
+| Negate both sides | `a < b ↔ -b < -a` | both ways; the order flips | inequality | `neg_lt_neg`, `neg_lt_neg_iff`, holes. |
+| Reciprocate | `a < b → 1 / b < 1 / a` | → needs `0 < a`; ← needs `0 < a` and `0 < b`; the order flips | inequality | Not stated. |
+| Add two inequalities | `a < b → c ≤ d → a + c < b + d` | → | inequality | `add_le_add`, proved; `add_lt_add` and the two mixed forms, holes. |
+| Subtract crosswise | `a < b → c < d → a - d < b - c` | → | inequality | `sub_lt_sub`, hole. |
+| Multiply two inequalities | `a < b → c ≤ d → a * c < b * d` | → ; needs `0 < c` and `0 ≤ b` | inequality | `mul_lt_mul`, hole; `mul_lt_mul'` has `≤` first and `<` second, hole. |
+| Chain | `a < b → b ≤ c → a < c` | → | inequality | `lt_of_lt_of_le`, `lt_of_le_of_lt`, proved. |
+| Weaken | `a < b → a ≤ b` | → | inequality | `le_of_lt`, proved. |
+| Negate a comparison | `¬ a < b ↔ b ≤ a` | both ways; total order | inequality | `not_lt`, `not_le`, proved. |
+| Move a term across | `a < c - b ↔ a + b < c` | both ways | inequality | `lt_sub_iff_add_lt`, `sub_lt_iff_lt_add`, holes. The `≤` forms are not stated (Part 2b, row 12). |
+| Clear a denominator | `a / c < b ↔ a < b * c` | both ways; `0 < c` | inequality | `div_lt_iff₀`, `lt_div_iff₀`, `div_le_iff₀`, `le_div_iff₀`, holes. |
+| Apply an increasing function | `a < b → f a < f b` | → ; ← if strictly increasing | inequality | Not looked for. |
+
+### Absolute value, max and min
+
+| Step | Form | Result | In `Aim/` |
+| --- | --- | --- | --- |
+| Open `abs x < a` | `abs x < a ↔ -a < x ∧ x < a` | and | `abs_lt_iff`, hole; `abs_le_iff` for `≤`, hole. |
+| Open `a < abs x` | `a < abs x ↔ a < x ∨ a < -x` | or | `lt_abs`, hole. |
+| Open `abs x = a` | `abs x = a ↔ x = a ∨ x = -a`, for `0 ≤ a` | or | Not stated. |
+| Split on the sign | `abs x = x` or `abs x = -x` | or | `lt_or_ge`, hole; then `abs_of_nonneg`, `abs_of_neg`, holes. |
+| Triangle inequality | `abs (a + b) ≤ abs a + abs b` | inequality | `abs_add_le`, hole. |
+| Reverse triangle inequality | `abs (abs a - abs b) ≤ abs (a - b)` | inequality | `abs_abs_sub_abs_le_abs_sub`, hole. |
+| Open `max b c < a` | `max b c < a ↔ b < a ∧ c < a` | and | `max_lt_iff`, hole. |
+| Open `min b c < a` | `min b c < a ↔ b < a ∨ c < a` | or | `min_lt_iff`, hole. |
+| Open `a < min b c` | `a < min b c ↔ a < b ∧ a < c` | and | `lt_min_iff`, hole. |
+| Open `a < max b c` | `a < max b c ↔ a < b ∨ a < c` | or | `lt_max_iff`, hole. |
+
+### Waiting for powers and roots
+
+The project has no `^` and no square root yet (the square root is step 44
+of the order of work). These steps of the table wait for them:
+
+- square both sides of an equation; undo it (`a = b ∨ a = -b`, needs no
+  zero divisors; `a = b` when both are nonnegative);
+- cube both sides (both ways, no side condition);
+- square both sides of an inequality (→ needs `0 ≤ a`; ← needs `0 ≤ b` as
+  well); the form for any sign, through `abs`;
+- take the square root of both sides, and clear a square root from one side
+  (each with its nonnegativity condition);
+- `abs x` squared is `x` squared;
+- the cube root, which needs its own definition for negative elements.
 
 ## Part 3. A small reorganization of the algebra
 
@@ -356,6 +805,13 @@ stated before building the next thing, so the timing is his.
 
 - Whether the operation certificate is stated in Lean through `graph`, as in
   the sketch, or kept as prose in the notes only.
+- Whether each property is defined once for any operation, with the class
+  for `+` saying it of `+` (Part 1b), or the classes stay the only
+  statement. Claude asked this on 8 December 2026; the user went on to ask
+  for the generic identity and did not answer it in words. It is track A of
+  SET-001.
+- Where `BinaryOperation` and its laws would live, and whether `addition X`
+  is wanted as a name or the notes write `fun a b => a + b`.
 - Whether a move word is only a docstring and a tag, or also an alias that
   can be typed (`cancel_common`).
 - The names and the laws of the ordered bundles under `OrderedField`.
