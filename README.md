@@ -133,6 +133,10 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/MetricSpaces/Metric/Metric.lean`](Aim/MetricSpaces/Metric/Metric.lean) — What a metric is, the theorems that hold for every metric, and examples of metrics. It does not depend on topology. The first definitions are being written.
    - [`Aim/MetricSpaces/Metric/MetricAggregator.lean`](Aim/MetricSpaces/Metric/MetricAggregator.lean) — Aggregator.
    - [`Aim/MetricSpaces/Spaces/MetricSpaces.lean`](Aim/MetricSpaces/Spaces/MetricSpaces.lean) — The class `MetricSpace`, which carries its topology, and the real line `MetricSpaces.RealLine`.
+   - [`Aim/MetricSpaces/Spaces/MetricBalls.lean`](Aim/MetricSpaces/Spaces/MetricBalls.lean) — Balls, and the theorems that hand back a positive radius. No declarations yet.
+   - [`Aim/MetricSpaces/Spaces/MetricSubsets.lean`](Aim/MetricSpaces/Spaces/MetricSubsets.lean) — Subsets of a metric space. No declarations yet.
+   - [`Aim/MetricSpaces/Spaces/MetricPointLike.lean`](Aim/MetricSpaces/Spaces/MetricPointLike.lean) — Point functions and pointlike functions (Ó Searcóid, section 1.2). No declarations yet.
+   - [`Aim/MetricSpaces/Spaces/MetricIsometries.lean`](Aim/MetricSpaces/Spaces/MetricIsometries.lean) — Isometries of metric spaces (Ó Searcóid, section 1.4). No declarations yet.
    - [`Aim/MetricSpaces/Spaces/SpacesAggregator.lean`](Aim/MetricSpaces/Spaces/SpacesAggregator.lean) — Aggregator.
    - [`Aim/MetricSpaces/MetricSpacesAggregator.lean`](Aim/MetricSpaces/MetricSpacesAggregator.lean) — Aggregator.
    - Design: [`architecture/spaces-and-euclidean-notes.md`](architecture/spaces-and-euclidean-notes.md).

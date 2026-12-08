@@ -1689,3 +1689,203 @@ docstring were added to `TopologicalSpaces.RealLine` in
 succeeds (192 jobs) and the warning is gone.
 
 **Status:** settled.
+
+### Q33. Fighting `<`, `≤`, `abs`, `min` and `max`: do the lemmas exist, and in the right places? (8 December 2026)
+
+**Asked.** After adding `Metric.dist_pos_of_ne` and `Metric.dist_pos`: "in
+analysis I can see myself fighting <,<= abs min max, etc... We have Metric,
+Interval, MetricSpace, OrderedSet, Dense Ordered sets, Sets themselves. To
+verify if the proper lemmas, at the proper locations exist to make analysis
+easy." A proposal from another AI was looked at as an opinion only; nothing
+here is taken from it.
+
+**The two helpers.** Both compile and both are proved.
+
+- `Metric.dist_pos` is an `↔`. By the project's naming rule it is
+  `dist_pos_iff`. Mathlib's name is `dist_pos`, one of its irregular ones.
+- `Metric.dist_pos` cites `ne_of_gt`, which is still a hole in
+  `Aim/OrderTheory/Preorder.lean`. `Metric.dist_pos_of_ne` rests on no hole.
+- They are stated for a `Metric` (the structure). A theorem of analysis is
+  stated with `[MetricSpace X R]` and `dist x y`, and these lemmas do not
+  reach it. In the line's proof they work only because the radius was
+  written with `absolute_value_metric.dist`.
+- `Metric.dist_nonneg` is written `dist x y >= 0`; the class and the
+  project's rule write `0 ≤ dist x y`.
+
+**What exists.** Counted on 8 December 2026 with a script over the source
+(a statement is "proved" when its body has no `sorry`):
+
+| File | Stated | Proved |
+| --- | --- | --- |
+| `OrderTheory/Preorder.lean` | 15 | 9 |
+| `OrderTheory/PartialOrder.lean` | 6 | 5 |
+| `OrderTheory/TotalOrder.lean` | 10 | 5 |
+| `OrderTheory/MinMax.lean` | 11 | 11 |
+| `OrderTheory/MinMaxComparisons.lean` | 12 | 0 |
+| `OrderTheory/Intervals.lean` | 13 | 1 |
+| `OrderTheory/Between.lean` | 3 | 0 |
+| `Algebra/Theorems/AbsoluteValue.lean` | 24 | 3 |
+| `Algebra/Theorems/OrderedField/` (nine files) | 94 | 6 |
+| `MetricSpaces/Metric/Metric.lean` | 2 | 2 |
+
+So most of what analysis cites is already stated and in a sensible place,
+and most of it is open. A proof that cites a hole compiles; the trouble is
+finding the lemma, and crossing from one vocabulary to another.
+
+**Already stated, and easy to miss.**
+
+| Need | Lemma | Where | State |
+| --- | --- | --- | --- |
+| `abs (x - y) < ε` as two inequalities | `abs_sub_lt_iff` | `AbsoluteValue.lean` | open |
+| `a < min b c` | `lt_min`, `lt_min_iff` | `MinMaxComparisons.lean` | open |
+| `0 < a - b` | `sub_pos` | `OrderedField/Subtraction.lean` | open |
+| `a < a + b` for `0 < b` | `lt_add_of_pos_right` | `OrderedField/AdditionSigns.lean` | open |
+| move a term across `<` | `lt_sub_iff_add_lt`, `sub_lt_iff_lt_add` | `OrderedField/Subtraction.lean` | open |
+| membership in `(a, b)` | `Set.mem_Ioo_iff` | `Intervals.lean` | open |
+
+**Not stated anywhere under `Aim/`** (checked by search; each statement
+compiled in a scratch file):
+
+| Statement | Belongs in | Why |
+| --- | --- | --- |
+| `Ioo_subset_Ioo : c ≤ a → b ≤ d → Ioo a b ⊆ Ioo c d` | `OrderTheory/Intervals.lean` | order only |
+| `sub_lt_self : 0 < b → a - b < a` | `OrderedField/Subtraction.lean` | the twin of `lt_add_of_pos_right` |
+| `le_sub_iff_add_le : a ≤ c - b ↔ a + b ≤ c`, `sub_le_iff_le_add` | `OrderedField/Subtraction.lean` | only the `<` forms are stated |
+| `a < x → x < b → ∃ r, 0 < r ∧ Ioo (x - r) (x + r) ⊆ Ioo a b` | a new file for intervals in an ordered field | needs intervals and subtraction together |
+| `dist_pos_of_ne`, `dist_pos_iff` for `[MetricSpace X R]` | `MetricSpaces/Spaces/` | where analysis is stated |
+| `dist x y = abs (x - y)` on the line | beside `MetricSpaces.RealLine` | true by `rfl`, and `rw` needs it by name (Q31) |
+| short names `add_comm`, `add_assoc`, `mul_comm`, `mul_assoc` for a field | `Algebra/Theorems/Operation.lean` | today a field proof writes `IsAddComm.add_comm`; the name `add_comm` belongs to the natural numbers |
+
+**The idea that removes the fighting: one named lemma for each crossing.**
+A proof about the line moves between four vocabularies. Each crossing gets
+one lemma, used once, and the rest of the proof stays in one vocabulary.
+
+| From | To | The lemma |
+| --- | --- | --- |
+| `dist x y` on the line | `abs (x - y)` | `dist_eq_abs_sub` (missing) |
+| `abs (y - x) < r` | `x - r < y ∧ y < x + r` | `abs_sub_lt_iff` (stated) |
+| two inequalities | `y ∈ Ioo (x - r) (x + r)` | `Set.mem_Ioo_iff` (stated) |
+| a small interval | a larger interval | `Ioo_subset_Ioo` (missing) |
+
+The Q31 trouble shows here: with `h : dist y x < r` on the line,
+`rw [abs_sub_lt_iff] at h` fails, and after `rw [dist_eq_abs_sub] at h` it
+works. This was compiled.
+
+**Checked.** With the missing statements left open, both directions of
+`isOpen_iff_ballOpen` for the line were proved in a scratch file, each in
+about ten lines. So the list is enough. The proof is not copied here: it is
+William's exercise.
+
+**The radius.** The proof in progress takes the radius
+`min (dist b x) (dist a x)`. Its positivity is easy, by `dist_pos_of_ne`.
+The second half then has to turn `abs (b - x)` back into `b - x`. The radius
+`min (x - a) (b - x)` has no `abs` in it: its positivity is `lt_min` with
+`sub_pos`, and the second half is `min_le_left` and `min_le_right`.
+
+**Status:** answered. Nothing was written under `Aim/`; which of the missing
+statements to add is William's to decide.
+
+### Q34. A toolkit for "given an interval, find a radius" (8 December 2026)
+
+**Said.** "This all started because the pain in dealing with the situation
+of given an interval find a radius > 0, I wanted a Theorem that would handle
+things like that for ball, neighborhoods, subsets, intervals in a metric
+space. Because we were thunk fron intervals to abs, to min max to metrics
+to lt le, ne And it was frustrating. I knew how to prove the prove. But
+getting it into lean took a long time, because I need time to memorize the
+naming and such in lean and where things are. I was thinking if i was
+programming I would make a toolkit on the top things that are painful or
+slow me down."
+
+**The trouble.** Not the mathematics. One step of the argument ("take a
+radius small enough") costs a descent through five vocabularies in Lean,
+and each one has its own lemma names to recall.
+
+**The answer: state that step once, at the level it is thought.** A toolkit
+theorem takes what the argument has (a point inside an interval, a point
+inside a ball, two radii) and returns what the argument wants (a positive
+radius and a containment). The descent into `abs`, `min` and `<` happens
+once, inside the toolkit's proof, and never again in a proof that uses it.
+
+**Draft, compiled in a scratch file with each statement left open.** It
+needs one definition, `ball x r := {y | dist x y < r}`, which is step 9 of
+the order of work and is not written.
+
+In any metric space:
+
+| Name | Has | Gives |
+| --- | --- | --- |
+| `mem_ball_iff` | | `y ∈ ball x r ↔ dist x y < r` |
+| `mem_ball_self` | `0 < r` | `x ∈ ball x r` |
+| `ball_subset_ball` | `r ≤ s` | `ball x r ⊆ ball x s` |
+| `exists_pos_ball_subset_ball` | `y ∈ ball x r` | `∃ s, 0 < s ∧ ball y s ⊆ ball x r` |
+| `exists_pos_ball_subset_inter` | `0 < r`, `0 < s` | `∃ t, 0 < t ∧ ball x t ⊆ ball x r ∩ ball x s` |
+| `exists_pos_forall_mem_ball_notMem_ball` | `x ≠ y` | a radius at which the two balls do not meet |
+| `dist_lt_of_lt_half_of_lt_half` | `dist x y < ε / 2`, `dist y z < ε / 2` | `dist x z < ε` |
+
+On the line:
+
+| Name | Has | Gives |
+| --- | --- | --- |
+| `ball_eq_Ioo` | | `ball x r = Ioo (x - r) (x + r)` |
+| `exists_pos_ball_subset_Ioo` | `a < x`, `x < b` | `∃ r, 0 < r ∧ ball x r ⊆ Ioo a b` |
+| `exists_Ioo_subset_ball` | `0 < r` | `∃ a b, a < x ∧ x < b ∧ Ioo a b ⊆ ball x r` |
+| `exists_pos_ball_subset_Ioi` | `a < x` | `∃ r, 0 < r ∧ ball x r ⊆ Ioi a` |
+| `exists_pos_ball_subset_Iio` | `x < b` | `∃ r, 0 < r ∧ ball x r ⊆ Iio b` |
+
+**The naming pattern**, so that a name can be worked out and not recalled:
+a theorem that returns a radius is `exists_pos_ball_subset_<target>`; one
+that returns an interval is `exists_Ioo_subset_<target>`.
+
+**Checked.** With these twelve statements open, each half of the line's
+`isOpen_iff_ballOpen` compiled in a scratch file in three or four lines:
+unpack the hypothesis, call one toolkit theorem, and finish with
+`Set.subset_trans`.
+
+**Not decided.** Whether the toolkit is written, where it lives, and who
+proves it. Citing an open statement compiles, so the toolkit helps from the
+day its statements exist; its proofs can follow.
+
+**Status:** draft only. Nothing was written under `Aim/`.
+
+### Q35. What are point functions and pointlike functions? (8 December 2026)
+
+**His words.** "Point and PointLiek are from O Searcoid - Metric Spaces
+chapter 1.2 - i have never seen them before so i was isolating them".
+
+**What went wrong first.** Claude read the file name `MetricPointLike.lean`
+as "the kinds of point a subset has" (interior, boundary, limit, isolated)
+and wrote that into the docstring. That reading was a guess and it was
+wrong. The docstring is now written from the book.
+
+**What the book says.** Ó Searcóid, *Metric Spaces*, section 1.2, pages 8
+to 10.
+
+* A metric takes two elements. The point function at `z` takes one: it
+  sends `x` to the distance from `z` to `x` (Definition 1.2.1).
+* Two elements with the same point function are equal (Theorem 1.2.2). The
+  proof is one line: the distance from `z` to `w` is the value at `w` of
+  the point function at `z`, which is the value at `w` of the point
+  function at `w`, which is `0`.
+* The point function `p` at `z` satisfies
+  `p b - p a ≤ dist a b ≤ p b + p a` for all `a` and `b`, and `p z = 0`
+  (Theorem 1.2.4). The two inequalities are the triangle inequality read
+  two ways.
+* A pointlike function is any function with values that are not negative
+  and with those two inequalities (Definition 1.2.5). It need not take the
+  value `0`.
+* A pointlike function that does take the value `0` is a point function,
+  and of one element only (Theorem 1.2.6).
+
+**Why the book wants them.** Section 1.5 (Theorem 1.5.1, page 13) takes
+the set of all pointlike functions on `X` and makes it a metric space: the
+distance from `u` to `v` is the supremum of `|u x - v x|` over `x`. The
+point functions sit inside it, and sending `z` to its point function is an
+isometry, so the larger space holds an isometric copy of `X`. This is where
+sections 1.2 and 1.4 meet. Claude's gloss, not the book's words: a
+pointlike function that never takes the value `0` acts like the distance to
+a point that is missing from `X`.
+
+**Files.** `MetricPointLike.lean` is for section 1.2 and
+`MetricIsometries.lean` for section 1.4 (Definition 1.4.1, page 11). Each
+has a docstring and no declarations.

@@ -1218,6 +1218,23 @@ Listing an item does not authorize work on it in an unrelated task.
   radius and uses `dist_pos_of_ne` for positivity; ball containment and the
   reverse implication remain learner exercises. The metric-spaces aggregator
   build and conventions check pass.
+- **Four files added by the user (8 December 2026):**
+  [MetricBalls.lean](Aim/MetricSpaces/Spaces/MetricBalls.lean),
+  [MetricSubsets.lean](Aim/MetricSpaces/Spaces/MetricSubsets.lean),
+  [MetricPointLike.lean](Aim/MetricSpaces/Spaces/MetricPointLike.lean) and
+  [MetricIsometries.lean](Aim/MetricSpaces/Spaces/MetricIsometries.lean).
+  At his request each has a header, a module docstring and an empty
+  `namespace Aim`, and is imported by
+  [SpacesAggregator.lean](Aim/MetricSpaces/Spaces/SpacesAggregator.lean).
+  None has a declaration. `MetricPointLike.lean` is for point functions and
+  pointlike functions (Ó Searcóid, *Metric Spaces*, section 1.2), which he
+  had not met before and is keeping in a file of their own;
+  `MetricIsometries.lean` is for isometries (section 1.4). Both docstrings
+  were written from the book. `MetricBalls.lean` is meant for the open ball
+  (step 9) and for a toolkit of theorems that return a positive radius; a
+  draft list of twelve statements, compiled in a scratch file, is Q34 of
+  [NOTES.md](Aim/Topology/Topology/NOTES.md). Whether those statements are
+  written, and who proves them, is not decided.
 - **Status:** active since 6 December 2026 (sequence revised by the user on
   5 December 2026). The folder layout is in place and the implementation
   discussion has been held. The user writes the definitions, statements and

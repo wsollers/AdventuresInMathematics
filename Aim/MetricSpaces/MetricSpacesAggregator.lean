@@ -12,5 +12,6 @@ Exports the subfolders of `Aim/MetricSpaces`:
 * `Metric/`: what a metric is, the theorems about every metric, and examples
   of metrics.
 * `Spaces/`: the class `MetricSpace`, which carries its topology, and the
-  named metric spaces. It imports `Aim/Topology`.
+  named metric spaces; balls; subsets of a metric space; point functions
+  and pointlike functions; and isometries. It imports `Aim/Topology`.
 -/
