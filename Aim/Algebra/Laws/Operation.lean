@@ -5,6 +5,36 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 /-!
 # Laws of operations
 
+This file states each law twice.
+
+* **For any operation.** `BinaryOperation X` is the type of binary
+  operations on `X`, and a law is a statement about one operation:
+  `op.Associative`, `op.IsIdentity e`. This is the textbook definition, and
+  it is the same statement for `+`, for `*` and for any other operation.
+* **At the notations `+` and `*`.** `IsAddAssoc X` is a class, so that Lean
+  finds the law by itself and a proof can rewrite with `add_assoc`.
+
+`addition X` and `multiplication X`, at the end of the file, are the
+operations written `+` and `*`. Each class says the general law of one of
+them, and `Aim/Algebra/Theorems/BinaryOperation.lean` proves that, class by
+class. Proofs cite the class laws (`add_zero`, `mul_one`): `rw` does not
+find a general law in a goal written with `+`.
+
+| General law | Meaning |
+|---|---|
+| `op.Associative` | `op (op a b) c = op a (op b c)` |
+| `op.Commutative` | `op a b = op b a` |
+| `op.IsLeftIdentity e`, `op.IsRightIdentity e`, `op.IsIdentity e` | `op e a = a`; `op a e = a`; both |
+| `op.HasIdentity` | some `e` is an identity |
+| `op.IsLeftAbsorbing z`, `op.IsRightAbsorbing z`, `op.IsAbsorbing z` | `op z a = z`; `op a z = z`; both |
+| `mul.LeftDistributiveOver add`, `mul.RightDistributiveOver add`, `mul.DistributiveOver add` | `mul a (add b c) = add (mul a b) (mul a c)`; `mul (add a b) c = add (mul a c) (mul b c)`; both |
+
+The inverse and cancellation laws of the design are not written for a
+general operation yet. The design is
+`architecture/relations-functions-maps.md`, section "Operations".
+
+## The classes
+
 Each algebraic law is its own `Prop`-valued class ("mixin"), at the notations
 `+` and `*`. A law is an adjective applied to a type: `IsAddAssoc X` says
 that addition on `X` is associative. A structure such as `Field` is a bundle
@@ -48,6 +78,73 @@ The associativity and commutativity mixins are bridged to core Lean's
 namespace Aim
 
 universe u
+
+-- ## A binary operation and its laws
+
+/-- A binary operation on `X`: a function that takes two elements of `X`
+and gives an element of `X`.
+
+It is an abbreviation, so nothing is wrapped: `fun a b => a + b` already is
+a binary operation. -/
+abbrev BinaryOperation (X : Type u) : Type u := X → X → X
+
+namespace BinaryOperation
+
+/-- The operation is associative: `op (op a b) c = op a (op b c)`. -/
+def Associative {X : Type u} (op : BinaryOperation X) : Prop :=
+  ∀ a b c : X, op (op a b) c = op a (op b c)
+
+/-- The operation is commutative: `op a b = op b a`. -/
+def Commutative {X : Type u} (op : BinaryOperation X) : Prop :=
+  ∀ a b : X, op a b = op b a
+
+/-- `e` is a left identity of the operation: `op e a = a` for every `a`. -/
+def IsLeftIdentity {X : Type u} (op : BinaryOperation X) (e : X) : Prop :=
+  ∀ a : X, op e a = a
+
+/-- `e` is a right identity of the operation: `op a e = a` for every `a`. -/
+def IsRightIdentity {X : Type u} (op : BinaryOperation X) (e : X) : Prop :=
+  ∀ a : X, op a e = a
+
+/-- `e` is an identity of the operation: a left identity and a right
+identity. -/
+def IsIdentity {X : Type u} (op : BinaryOperation X) (e : X) : Prop :=
+  op.IsLeftIdentity e ∧ op.IsRightIdentity e
+
+/-- The operation has an identity. -/
+def HasIdentity {X : Type u} (op : BinaryOperation X) : Prop :=
+  ∃ e : X, op.IsIdentity e
+
+/-- `z` is a left absorbing element of the operation: `op z a = z` for
+every `a`. -/
+def IsLeftAbsorbing {X : Type u} (op : BinaryOperation X) (z : X) : Prop :=
+  ∀ a : X, op z a = z
+
+/-- `z` is a right absorbing element of the operation: `op a z = z` for
+every `a`. -/
+def IsRightAbsorbing {X : Type u} (op : BinaryOperation X) (z : X) : Prop :=
+  ∀ a : X, op a z = z
+
+/-- `z` is an absorbing element of the operation: a left absorbing element
+and a right absorbing element. -/
+def IsAbsorbing {X : Type u} (op : BinaryOperation X) (z : X) : Prop :=
+  op.IsLeftAbsorbing z ∧ op.IsRightAbsorbing z
+
+/-- `mul` distributes over `add` from the left:
+`mul a (add b c) = add (mul a b) (mul a c)`. -/
+def LeftDistributiveOver {X : Type u} (mul add : BinaryOperation X) : Prop :=
+  ∀ a b c : X, mul a (add b c) = add (mul a b) (mul a c)
+
+/-- `mul` distributes over `add` from the right:
+`mul (add a b) c = add (mul a c) (mul b c)`. -/
+def RightDistributiveOver {X : Type u} (mul add : BinaryOperation X) : Prop :=
+  ∀ a b c : X, mul (add a b) c = add (mul a c) (mul b c)
+
+/-- `mul` distributes over `add`: from the left and from the right. -/
+def DistributiveOver {X : Type u} (mul add : BinaryOperation X) : Prop :=
+  mul.LeftDistributiveOver add ∧ mul.RightDistributiveOver add
+
+end BinaryOperation
 
 -- ## Associativity and commutativity
 
@@ -165,5 +262,19 @@ class IsSubEqAddNeg (X : Type u) [Add X] [Neg X] [Sub X] : Prop where
 /-- Division is multiplication by the inverse. -/
 class IsDivEqMulInv (X : Type u) [Mul X] [Inv X] [Div X] : Prop where
   div_eq_mul_inv : ∀ a b : X, a / b = a * b⁻¹
+
+-- ## Addition and multiplication as binary operations
+
+/-- The addition of `X`: the binary operation written `+`.
+
+An addition on `X` is a binary operation on `X` that is written `+`. Lean's
+class `Add X` supplies it; this names it, so that a general law can be said
+of it: `(addition X).Associative`. -/
+def addition (X : Type u) [Add X] : BinaryOperation X :=
+  fun a b => a + b
+
+/-- The multiplication of `X`: the binary operation written `*`. -/
+def multiplication (X : Type u) [Mul X] : BinaryOperation X :=
+  fun a b => a * b
 
 end Aim

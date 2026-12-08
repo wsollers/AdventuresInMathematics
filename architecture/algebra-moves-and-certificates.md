@@ -3,8 +3,13 @@
 Recorded on 8 December 2026 at the user's request, so that the idea is not
 lost: "we will modify it considerably before implementing but I want it
 recorded in case i get side tracked". This file is a snapshot of a
-discussion. It does not authorize any Lean file, no file under `Aim/` was
-changed for it, and it has no backlog item of its own.
+discussion. It does not authorize any Lean file, and it has no backlog item
+of its own.
+
+**One part has been implemented.** On 8 December 2026 the user said of the
+sketches of Part 1b "i meant implement them", and that part is now under
+`Aim/`; see "Implemented" in Part 1b. It is tracked under SET-001, track A.
+Nothing else in this note has been written under `Aim/`.
 
 **Sources.** Two conversations the user had with Claude on the web on
 8 December 2026, which he supplied as transcripts (they are not in the
@@ -18,8 +23,8 @@ records how the concept fits the repository as it stood at `f3de944`.
 
 **What was compiled.** The sketch in Part 1 compiled as one scratch file
 against the project (Lean 4.32.1, `lake env lean`), with four statements
-left as `sorry`. The sketch in Part 1b compiled the same way with every
-proof written. The eighteen statements of table A in Part 2b compiled
+left as `sorry`. The two sketches in Part 1b (addition, then
+multiplication) compiled the same way with every proof written. The eighteen statements of table A in Part 2b compiled
 the same way, each with `sorry`. Nothing else in Parts 2 and 3 was compiled.
 
 ## Said by the user
@@ -81,7 +86,7 @@ operation:
 | Step | In the repository at `f3de944` |
 | --- | --- |
 | 1. Rule | The contract [NaturalNumbers.lean](../Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean) carries `+` with `add_base` and `add_succ`; a construction supplies the operation. |
-| 2. Operation certificate | Not stated for `+`. The two theorems it needs exist and are proved: `graph_total` and `graph_singleValued` in [Graph.lean](../Aim/Functions/Theorems/Graph.lean). On a type, "closed" is the type of the function. |
+| 2. Operation certificate | Not stated for `+` at `f3de944`. Since 8 December 2026 it is proved once for every binary operation: `BinaryOperation.toRelation_total` and `BinaryOperation.toRelation_singleValued` in [Theorems/Operation.lean](../Aim/Functions/Theorems/Operation.lean), citing `graph_total` and `graph_singleValued`. On a type, "closed" is the type of the function. |
 | 3. Identification, uniqueness | Not stated (Landau, Theorem 4, part A). |
 | 3. Identification, existence on any Peano system | Not stated (Theorem 4, part B). `recursion` in [Recursion.lean](../Aim/PeanoSystem/Theorems/Recursion.lean) is a `sorry`, and its uniqueness half is a comment. |
 | 4. Laws | Proved for `+`; the certificate [AddCancelCommMonoid.lean](../Aim/NumberSystems/NaturalNumbers/Satisfies/AddCancelCommMonoid.lean) exists (ALG-001). |
@@ -193,7 +198,7 @@ checked against the naming rule in `Aim/Common/conventions.json`.
 - Later systems, where step 2 stops being trivial: an operation defined on
   representatives has to be shown independent of the representatives chosen.
 
-## Part 1b. Generic addition and its identity
+## Part 1b. Generic addition and multiplication, and their identities
 
 Recorded on 8 December 2026 at the user's request ("Yes, record it"). His
 two questions, in his words:
@@ -201,9 +206,68 @@ two questions, in his words:
 - "But first let us approach Arithmetic. The generic Addition, and property.
   How do we define that"
 - "How do we generically define additive identity"
+- "Do multiplication too"
 
 The sketch below is Claude's answer. The user has not confirmed it, and
 nothing under `Aim/` was written for it.
+
+**The code is kept in the working tree**, at the user's request on
+8 December 2026 ("Lets get them into the working tree"):
+
+- [sketches/Operations.lean](sketches/Operations.lean): the operation, its
+  laws, addition and multiplication, the joining theorems and the
+  non-example. It is the code of the two sketches below in one file.
+- [sketches/RewriteSpelling.lean](sketches/RewriteSpelling.lean): the tests
+  of `0` against `Zero.zero` and of a general law under `rw`, with the
+  failures written as `fail_if_success`.
+
+Both are outside `Aim/`, in the namespace `AimSketch`, and nothing imports
+them. Each compiles with `lake env lean architecture/sketches/<file>`, with
+every proof written. The user kept them: "We can save the sketches there".
+
+### Implemented (8 December 2026)
+
+The user's instruction: "We can save the sketches there, but i meant
+implement them". Written under `Aim/`, with every proof:
+
+| File | Holds |
+| --- | --- |
+| [Laws/Operation.lean](../Aim/Algebra/Laws/Operation.lean) | `BinaryOperation`; the general laws `Associative`, `Commutative`, `IsLeftIdentity`, `IsRightIdentity`, `IsIdentity`, `HasIdentity`, `IsLeftAbsorbing`, `IsRightAbsorbing`, `IsAbsorbing`, `LeftDistributiveOver`, `RightDistributiveOver`, `DistributiveOver`; `addition` and `multiplication`. The classes are unchanged. |
+| [Theorems/BinaryOperation.lean](../Aim/Algebra/Theorems/BinaryOperation.lean) | the theorems proved once, and one `_iff` theorem for each of twelve classes |
+| [Interface/Operation.lean](../Aim/Functions/Interface/Operation.lean) | `BinaryOperation.toRelation` |
+| [Theorems/Operation.lean](../Aim/Functions/Theorems/Operation.lean) | the operation certificate: `toRelation_total`, `toRelation_singleValued` |
+| [tests/Operations.lean](../tests/Operations.lean) | a bundle gives the general laws; the certificate for `addition`; the non-example `second` |
+
+The placement is the one recorded in
+[relations-functions-maps.md](relations-functions-maps.md), "Files and
+namespaces": the whole-type laws in the laws file, which imports nothing
+from the project, and the view through a graph in `Aim/Functions`.
+
+Names changed from the sketch, to follow the naming rule (a theorem whose
+main hypothesis is `P …` is in the namespace `P`; a property comes first in
+a name):
+
+| In the sketch | Under `Aim/` |
+| --- | --- |
+| `left_identity_eq_right_identity op e f he hf` | `he.eq_of_isRightIdentity hf` (`IsLeftIdentity.eq_of_isRightIdentity`) |
+| `identity_unique op e f he hf` | `he.unique hf` (`IsIdentity.unique`) |
+| `isIdentity_of_commutative op hc e he` | `he.isIdentity_of_commutative hc` |
+| `left_absorbing_eq_right_absorbing`, `absorbing_unique` | `IsLeftAbsorbing.eq_of_isRightAbsorbing`, `IsAbsorbing.unique` |
+| `distributiveOver_of_commutative mul add hc hl` | `hl.distributiveOver_of_commutative hc` |
+| `addition_isIdentity_zero_iff`, `multiplication_isIdentity_one_iff` | `isIdentity_zero_iff`, `isIdentity_one_iff` |
+
+Added beyond the sketch: `isAbsorbing_zero_iff`.
+
+Evidence: `lake build Aim.Algebra.AlgebraAggregator
+Aim.Functions.FunctionsAggregator` succeeds; `tests/Operations.lean` and
+`tests/Algebra.lean` compile; `python scripts/check_conventions.py` passes;
+`#print axioms` shows no `sorryAx` under the new theorems. The full
+`lake build` stops at `Aim/MetricSpaces/Spaces/MetricSpaces.lean`, in a
+proof the user is writing; that file was not touched.
+
+Not done: no number system has a file stating the general laws of its own
+`+` and `*` by name, and the identification step (Theorems 4 and 28) is
+not stated.
 
 ### How it is defined today
 
@@ -409,6 +473,228 @@ compiled as an `example`.
   7 December 2026: `IsTopology` is the textbook predicate and
   `TopologicalSpace` is the class.
 
+### Multiplication (compiled, no statement open)
+
+Asked for by the user after the addition sketch: "Do multiplication too".
+One scratch file, compiled the same way, exit 0, no `sorry`. It repeats the
+declarations of the addition sketch and adds the ones below.
+
+Multiplication has what addition has, said of `*` and `1`, and two things
+addition does not have: an absorbing element, `0`, and a law that joins it
+to addition, distributivity. The names `IsLeftAbsorbing`, `IsAbsorbing`,
+`LeftDistributiveOver` and `DistributiveOver` are those of the 29 November
+design.
+
+```lean
+namespace BinaryOperation
+
+/-- `z` is a left absorbing element of the operation: `op z a = z` for
+every `a`. -/
+def IsLeftAbsorbing {X : Type u} (op : BinaryOperation X) (z : X) : Prop :=
+  ∀ a : X, op z a = z
+
+/-- `z` is a right absorbing element of the operation: `op a z = z` for
+every `a`. -/
+def IsRightAbsorbing {X : Type u} (op : BinaryOperation X) (z : X) : Prop :=
+  ∀ a : X, op a z = z
+
+/-- `z` is an absorbing element of the operation. -/
+def IsAbsorbing {X : Type u} (op : BinaryOperation X) (z : X) : Prop :=
+  op.IsLeftAbsorbing z ∧ op.IsRightAbsorbing z
+
+/-- A left absorbing element and a right absorbing element are equal. -/
+theorem left_absorbing_eq_right_absorbing {X : Type u}
+    (op : BinaryOperation X) (z w : X)
+    (hz : op.IsLeftAbsorbing z) (hw : op.IsRightAbsorbing w) : z = w := by
+  have h1 : op z w = z := hz w
+  have h2 : op z w = w := hw z
+  rw [h1] at h2
+  exact h2
+
+/-- An operation has at most one absorbing element. -/
+theorem absorbing_unique {X : Type u} (op : BinaryOperation X)
+    (z w : X) (hz : op.IsAbsorbing z) (hw : op.IsAbsorbing w) : z = w := by
+  exact left_absorbing_eq_right_absorbing op z w hz.1 hw.2
+
+/-- `mul` distributes over `add` from the left:
+`mul a (add b c) = add (mul a b) (mul a c)`. -/
+def LeftDistributiveOver {X : Type u} (mul add : BinaryOperation X) : Prop :=
+  ∀ a b c : X, mul a (add b c) = add (mul a b) (mul a c)
+
+/-- `mul` distributes over `add` from the right:
+`mul (add a b) c = add (mul a c) (mul b c)`. -/
+def RightDistributiveOver {X : Type u} (mul add : BinaryOperation X) : Prop :=
+  ∀ a b c : X, mul (add a b) c = add (mul a c) (mul b c)
+
+/-- `mul` distributes over `add`. -/
+def DistributiveOver {X : Type u} (mul add : BinaryOperation X) : Prop :=
+  mul.LeftDistributiveOver add ∧ mul.RightDistributiveOver add
+
+/-- For a commutative `mul`, distributing from the left gives distributing
+from the right. -/
+theorem distributiveOver_of_commutative {X : Type u}
+    (mul add : BinaryOperation X) (hc : mul.Commutative)
+    (hl : mul.LeftDistributiveOver add) : mul.DistributiveOver add := by
+  constructor
+  . exact hl
+  . intro a b c
+    rw [hc (add a b) c, hc a c, hc b c]
+    exact hl c a b
+
+end BinaryOperation
+
+/-- The multiplication of `X`: the binary operation written `*`. -/
+def multiplication (X : Type u) [Mul X] : BinaryOperation X :=
+  fun a b => a * b
+
+theorem isMulAssoc_iff {X : Type u} [Mul X] :
+    IsMulAssoc X ↔ (multiplication X).Associative := by
+  constructor
+  . intro h
+    exact h.mul_assoc
+  . intro h
+    exact ⟨h⟩
+
+theorem isMulComm_iff {X : Type u} [Mul X] :
+    IsMulComm X ↔ (multiplication X).Commutative := by
+  constructor
+  . intro h
+    exact h.mul_comm
+  . intro h
+    exact ⟨h⟩
+
+/-- The class `IsOneMul` says that `1` is a left identity of
+multiplication. -/
+theorem isOneMul_iff {X : Type u} [Mul X] [One X] :
+    IsOneMul X ↔ (multiplication X).IsLeftIdentity 1 := by
+  constructor
+  . intro h
+    exact h.one_mul
+  . intro h
+    exact ⟨h⟩
+
+/-- The class `IsMulOne` says that `1` is a right identity of
+multiplication. -/
+theorem isMulOne_iff {X : Type u} [Mul X] [One X] :
+    IsMulOne X ↔ (multiplication X).IsRightIdentity 1 := by
+  constructor
+  . intro h
+    exact h.mul_one
+  . intro h
+    exact ⟨h⟩
+
+/-- `1` is the identity of multiplication exactly when both one laws
+hold. -/
+theorem multiplication_isIdentity_one_iff {X : Type u} [Mul X] [One X] :
+    (multiplication X).IsIdentity 1 ↔ IsOneMul X ∧ IsMulOne X := by
+  constructor
+  . intro h
+    exact ⟨⟨h.1⟩, ⟨h.2⟩⟩
+  . intro h
+    exact ⟨h.1.one_mul, h.2.mul_one⟩
+
+/-- Any identity of multiplication is `1`. -/
+theorem eq_one_of_isIdentity {X : Type u} [Mul X] [One X]
+    [IsOneMul X] [IsMulOne X] (e : X)
+    (he : (multiplication X).IsIdentity e) : e = 1 := by
+  have h1 : (multiplication X).IsIdentity 1 :=
+    multiplication_isIdentity_one_iff.mpr ⟨inferInstance, inferInstance⟩
+  exact BinaryOperation.identity_unique (multiplication X) e 1 he h1
+
+/-- The class `IsZeroMul` says that `0` is a left absorbing element of
+multiplication. -/
+theorem isZeroMul_iff {X : Type u} [Mul X] [Zero X] :
+    IsZeroMul X ↔ (multiplication X).IsLeftAbsorbing 0 := by
+  constructor
+  . intro h
+    exact h.zero_mul
+  . intro h
+    exact ⟨h⟩
+
+/-- The class `IsMulZero` says that `0` is a right absorbing element of
+multiplication. -/
+theorem isMulZero_iff {X : Type u} [Mul X] [Zero X] :
+    IsMulZero X ↔ (multiplication X).IsRightAbsorbing 0 := by
+  constructor
+  . intro h
+    exact h.mul_zero
+  . intro h
+    exact ⟨h⟩
+
+/-- Any absorbing element of multiplication is `0`. -/
+theorem eq_zero_of_isAbsorbing {X : Type u} [Mul X] [Zero X]
+    [IsZeroMul X] [IsMulZero X] (z : X)
+    (hz : (multiplication X).IsAbsorbing z) : z = 0 := by
+  have h0 : (multiplication X).IsAbsorbing 0 :=
+    ⟨IsZeroMul.zero_mul, IsMulZero.mul_zero⟩
+  exact BinaryOperation.absorbing_unique (multiplication X) z 0 hz h0
+
+/-- The class `IsMulAdd` says that multiplication distributes over addition
+from the left. -/
+theorem isMulAdd_iff {X : Type u} [Add X] [Mul X] :
+    IsMulAdd X ↔
+      (multiplication X).LeftDistributiveOver (addition X) := by
+  constructor
+  . intro h
+    exact h.mul_add
+  . intro h
+    exact ⟨h⟩
+
+/-- The class `IsAddMul` says that multiplication distributes over addition
+from the right. -/
+theorem isAddMul_iff {X : Type u} [Add X] [Mul X] :
+    IsAddMul X ↔
+      (multiplication X).RightDistributiveOver (addition X) := by
+  constructor
+  . intro h
+    exact h.add_mul
+  . intro h
+    exact ⟨h⟩
+
+/-- If `0` and `1` are different, the identity of multiplication is not its
+absorbing element. -/
+theorem not_isAbsorbing_one {X : Type u} [Mul X] [Zero X] [One X]
+    [IsZeroMul X] [IsMulZero X] [IsZeroNeOne X] :
+    ¬ (multiplication X).IsAbsorbing 1 := by
+  intro h
+  have h1 : (1 : X) = 0 := eq_zero_of_isAbsorbing 1 h
+  exact IsZeroNeOne.zero_ne_one h1.symm
+```
+
+| Class in `Aim/` | The general property it says |
+| --- | --- |
+| `IsMulAssoc X` | `(multiplication X).Associative` |
+| `IsMulComm X` | `(multiplication X).Commutative` |
+| `IsOneMul X` | `(multiplication X).IsLeftIdentity 1` |
+| `IsMulOne X` | `(multiplication X).IsRightIdentity 1` |
+| `IsZeroMul X` | `(multiplication X).IsLeftAbsorbing 0` |
+| `IsMulZero X` | `(multiplication X).IsRightAbsorbing 0` |
+| `IsMulAdd X` | `(multiplication X).LeftDistributiveOver (addition X)` |
+| `IsAddMul X` | `(multiplication X).RightDistributiveOver (addition X)` |
+
+What this part says:
+
+- **The multiplicative identity** is the identity of the multiplication.
+  No new definition was needed: `IsIdentity` and `identity_unique` are the
+  ones used for `0` and `+`.
+- **Zero has two roles.** It is the identity of addition and the absorbing
+  element of multiplication. Both are unique, by proofs of the same shape.
+- **`1` is not `0`** is the statement that the identity of multiplication
+  is not its absorbing element (`not_isAbsorbing_one`, from `IsZeroNeOne`).
+- **Distributivity is a law of two operations.** It is the only law here
+  that mentions both, and it is why multiplication cannot be certified
+  apart from addition. For a commutative multiplication one side gives the
+  other (`distributiveOver_of_commutative`).
+- **For the natural numbers** the identification step is Landau's
+  Theorem 28 with `mul_base` and `mul_succ`, as Part 1 says for Theorem 4.
+
+Lean core has classes of the same kind, over an arbitrary operation:
+`Std.Associative`, `Std.Commutative`, `Std.LawfulLeftIdentity` and
+`Std.LawfulIdentity` (checked with `#check` in the scratch file).
+[Laws/Operation.lean](../Aim/Algebra/Laws/Operation.lean) already bridges the
+first two so that `ac_rfl` works. The project's own definitions are the ones
+the notes would cite.
+
 ### Limits
 
 - The classes stay. The 3 December discussion found that a general law at
@@ -418,8 +704,23 @@ compiled as an `example`.
 - The names of the theorems were not checked against the naming rule in
   `Aim/Common/conventions.json`. The names of the definitions are those of
   the 29 November design.
-- The inverse, cancellation and the laws of two operations are in the
-  29 November table and were not sketched here.
+- The user asked whether the laws can be written with the words, "Like
+  a * one = a and a + zero = a instead of the numbers". `Zero` and `One`
+  are Lean core's classes, and `0` and `1` are notation for `Zero.zero` and
+  `One.one` (core's `Zero.toOfNat0` and `One.toOfNat1`). Tested in a scratch
+  file: `(0 : X) = Zero.zero` holds by `rfl`; after `open Zero One` the
+  statement `a + zero = a` compiles and `exact` closes it with the existing
+  `add_zero`; `rw` fails in both directions, a law in one spelling against
+  a goal in the other. So one spelling has to be used throughout, and every
+  class and proof in `Aim/` uses `0` and `1` today. The general definitions
+  have neither: the identity there is the variable `e`. The user's
+  decision, 8 December 2026: "leave it be". The trouble and the ways
+  through are Q31 of
+  [the working notes](../Aim/Topology/Topology/NOTES.md), and the tests are
+  [sketches/RewriteSpelling.lean](sketches/RewriteSpelling.lean).
+- The inverse and cancellation are in the 29 November table and were not
+  sketched here. For multiplication both carry the side condition `a ≠ 0`
+  (`IsMulInvCancel`), and there is no class for cancelling a factor.
 
 ## Part 2. Moves
 
@@ -805,13 +1106,11 @@ stated before building the next thing, so the timing is his.
 
 - Whether the operation certificate is stated in Lean through `graph`, as in
   the sketch, or kept as prose in the notes only.
-- Whether each property is defined once for any operation, with the class
-  for `+` saying it of `+` (Part 1b), or the classes stay the only
-  statement. Claude asked this on 8 December 2026; the user went on to ask
-  for the generic identity and did not answer it in words. It is track A of
-  SET-001.
-- Where `BinaryOperation` and its laws would live, and whether `addition X`
-  is wanted as a name or the notes write `fun a b => a + b`.
+- Settled on 8 December 2026 by the user's instruction to implement
+  Part 1b: each property is defined once for any operation, the class for
+  `+` says it of `+`, and `addition X` is a name. What is still open there:
+  the inverse and cancellation laws for a general operation, and a file in
+  each number system that states the general laws of its `+` and `*`.
 - Whether a move word is only a docstring and a tag, or also an alias that
   can be typed (`cancel_common`).
 - The names and the laws of the ordered bundles under `OrderedField`.

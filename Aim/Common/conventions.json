@@ -88,6 +88,21 @@
       "note": ""
     },
     {
+      "letters": "op",
+      "stands_for": "a binary operation",
+      "note": "`mul` and `add` when two operations are compared"
+    },
+    {
+      "letters": "e, f",
+      "stands_for": "an identity element of an operation",
+      "note": "`f` is a second identity only in a statement about `op`, where no function is named"
+    },
+    {
+      "letters": "z, w",
+      "stands_for": "an absorbing element of an operation",
+      "note": "elements, so lowercase"
+    },
+    {
       "letters": "h, hab, hx",
       "stands_for": "a hypothesis",
       "note": "names of proofs begin with h"

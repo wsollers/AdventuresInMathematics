@@ -1545,3 +1545,71 @@ Lean, so two kinds of theorem reach it:
    `MetricSpace R R`.
 
 **Status:** answered.
+
+### Q31. `rw` does not see through `0` to `Zero.zero`, or through any definition (8 December 2026)
+
+**Asked.** Whether the laws could be written with Lean's `Zero.zero` and
+`One.one`: "Like a * one = a and a + zero = a instead of the numbers?"
+Then, on seeing that `rw` fails between the two spellings: "ohhhh. I did
+not think lean would do this ... i thought it would resolve that down to
+the types zero or one. Ok leave it be. Add a note so i don't forget because
+i like abstractions".
+
+**The trouble.** `0` is notation for `Zero.zero` and `1` for `One.one`
+(Lean core's `Zero.toOfNat0` and `One.toOfNat1`). They are the same element:
+
+```lean
+example {X : Type u} [Zero X] : (0 : X) = Zero.zero := by rfl
+```
+
+Even so, a law written in one spelling does not rewrite a goal written in
+the other. With a law `add_zero : ∀ a : X, a + Zero.zero = a` and the goal
+`a + 0 = b`:
+
+```lean
+rw [IsAddZeroWord.add_zero]
+```
+
+```text
+Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a + Zero.zero
+in the target expression
+  a + 0 = b
+```
+
+The other direction fails the same way: the existing `add_zero` against a
+goal written `a + Zero.zero = b`.
+
+**The rule to remember.** `rw` looks for the left side of the law as it is
+written. It does not unfold notation or definitions to make a match.
+`exact` does unfold them. So a statement made through an abstraction is
+accepted by `exact` and is not found by `rw`.
+
+The same thing happens with a law stated for a general operation. With
+`hid : (addition X).IsRightIdentity 0` and the goal `a + 0 = b`, `rw [hid]`
+fails with "Did not find an occurrence of the pattern `addition X ?a 0`".
+
+**Ways through, each compiled on 8 December 2026.** The tests are kept in
+[RewriteSpelling.lean](../../../architecture/sketches/RewriteSpelling.lean),
+with each failure written as `fail_if_success`.
+
+| What to do | Code |
+| --- | --- |
+| Restate the law in the goal's spelling, then rewrite | `have h0 : a + 0 = a := hid a` then `rw [h0]` |
+| Restate the goal in the law's spelling, then rewrite | `change a + Zero.zero = b` then `rw [IsAddZeroWord.add_zero]` |
+| Use `exact` when the law closes the goal as it stands | `exact hid a` |
+| `erw`, which unfolds more than `rw` | `erw [IsAddZeroWord.add_zero]` |
+
+The first row is the one to prefer: `have` states in the goal's own words
+what the abstraction says here, and `exact` inside it does the unfolding.
+
+**What it means for abstractions.** An abstraction is free in statements
+and in `exact`. It has a cost wherever `rw` is used. So the laws that
+proofs rewrite with (`add_zero`, `mul_one`, ...) stay written with `+`, `*`,
+`0` and `1`, and a general statement such as `(addition X).IsIdentity 0` is
+joined to them by a theorem (`isAddZero_iff`). The design is in
+[algebra-moves-and-certificates.md](../../../architecture/algebra-moves-and-certificates.md),
+Part 1b.
+
+**Status:** answered. Decided by William: "leave it be", the laws keep `0`
+and `1`.

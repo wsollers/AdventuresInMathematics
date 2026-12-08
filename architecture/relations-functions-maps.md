@@ -783,7 +783,13 @@ and identity laws are the typed statements listed for maps under
 Below, `a ∗ b` abbreviates `op a b`.
 
 Discussed with the user on 3 December 2026, and tried in a scratch file.
-None of the general laws is written.
+A first part was written on 8 December 2026, on the user's instruction:
+`BinaryOperation`, the laws `Associative` and `Commutative`, the identity
+and absorbing-element laws, distributivity, and `addition` and
+`multiplication` (the operations written `+` and `*`), with a theorem for
+each class saying it is the general law of one of them. See
+[Files and namespaces](#files-and-namespaces). The other general laws are
+not written.
 
 - A law takes the operation alone: `Commutative op` is
   `∀ a b, op a b = op b a`. The type `X → X → X` already names the three
@@ -930,8 +936,11 @@ natural numbers: `IsAddZero`, `IsMulOne`, `IsZeroMul`, `IsMulZero`,
 `IsAddMul`, `IsAddLeftCancel` and `IsAddRightCancel`. In the general
 vocabulary they are `IsRightIdentity 0` for `+`, `IsRightIdentity 1` for
 `*`, `IsLeftAbsorbing 0` and `IsRightAbsorbing 0` for `*`,
-`RightDistributiveOver`, `LeftCancellative` and `RightCancellative`. The
-general laws themselves are still not written.
+`RightDistributiveOver`, `LeftCancellative` and `RightCancellative`. Since
+8 December 2026 the general laws for the identity, the absorbing element
+and distributivity are written, and
+`Aim/Algebra/Theorems/BinaryOperation.lean` proves the bridge for each of
+those classes. The inverse and cancellation laws are still not written.
 
 The set theorems already proved are instances too.
 
@@ -1195,7 +1204,13 @@ Relations do not import functions. Functions import relations. Maps stay in
 
 `Laws/Operation.lean` exists since 30 November 2026 and holds the mixin
 classes; the operation types and general laws of this design are added to it
-when they are implemented. It imports nothing from the project. It needs no sets, relations or
+when they are implemented. On 8 December 2026 `BinaryOperation`, its first
+general laws, `addition` and `multiplication` were added to it; the
+theorems about them are in `Aim/Algebra/Theorems/BinaryOperation.lean`. The
+operation as a relation, `BinaryOperation.toRelation` (the graph of
+`uncurry op`), is in `Aim/Functions/Interface/Operation.lean`, with the
+theorems that it is total and single-valued in
+`Aim/Functions/Theorems/Operation.lean`. It imports nothing from the project. It needs no sets, relations or
 functions, so the natural numbers and the field files can both import it
 without depending on each other. It is the central laws file that
 `architecture/natural-numbers.md` defers; the two plans share it. The laws

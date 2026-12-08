@@ -208,6 +208,34 @@ Listing an item does not authorize work on it in an unrelated task.
   `Injective`, `SurjectiveOn`, the duality theorems, `IsFunctionGraph`,
   the other views of a function, and every later stage. The six stubs in
   `Aim/Functions/Theorems/Graph.lean` are still open.
+- **Progress (8 December 2026): a first part of track A, on the user's
+  instruction ("i meant implement them").** Written, with every proof:
+  `BinaryOperation` and the general laws `Associative`, `Commutative`,
+  `IsLeftIdentity`, `IsRightIdentity`, `IsIdentity`, `HasIdentity`,
+  `IsLeftAbsorbing`, `IsRightAbsorbing`, `IsAbsorbing`,
+  `LeftDistributiveOver`, `RightDistributiveOver`, `DistributiveOver`, and
+  the operations `addition` and `multiplication`, in
+  [Laws/Operation.lean](Aim/Algebra/Laws/Operation.lean); the theorems
+  proved once (uniqueness of the identity and of the absorbing element,
+  one side from the other under commutativity) and one `_iff` theorem for
+  each of twelve law classes, in
+  [Theorems/BinaryOperation.lean](Aim/Algebra/Theorems/BinaryOperation.lean);
+  `BinaryOperation.toRelation` in
+  [Interface/Operation.lean](Aim/Functions/Interface/Operation.lean) and
+  the operation certificate (total, single-valued) in
+  [Theorems/Operation.lean](Aim/Functions/Theorems/Operation.lean). The
+  classes are unchanged and proofs keep citing them. Evidence:
+  `lake build Aim.Algebra.AlgebraAggregator Aim.Functions.FunctionsAggregator`
+  succeeds, [tests/Operations.lean](tests/Operations.lean) compiles, the
+  conventions check passes, and `#print axioms` shows no `sorryAx` under
+  the new theorems. The full `lake build` stops at
+  `Aim/MetricSpaces/Spaces/MetricSpaces.lean`, in a proof the user is
+  writing. Not written from track A: `Idempotent`, the inverse and
+  cancellation laws, absorption between two operations, the laws of a
+  unary operation, the remaining theorems proved once, and the
+  certificate that restates the set theorems. Track B is not started.
+  The background is Part 1b of
+  [algebra moves and certificates](architecture/algebra-moves-and-certificates.md).
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
@@ -923,9 +951,11 @@ Listing an item does not authorize work on it in an unrelated task.
   cite, and a certificate for `*`. The inverse laws on the other side: only
   `a + -a = 0` and `a * a⁻¹ = 1` are classes. A bundle that has an order:
   [Laws/Ordered.lean](Aim/Algebra/Laws/Ordered.lean) has two laws and no
-  bundle below `OrderedField`. The laws for an arbitrary operation and
-  element (identity element, inverse operation), which are track A of
-  SET-001 and were discussed and not settled.
+  bundle below `OrderedField`. Of the laws for an arbitrary operation and
+  element (track A of SET-001), the identity, the absorbing element and
+  distributivity were written on 8 December 2026 (see SET-001); the
+  inverse and cancellation laws are not. No number system has a file that
+  states the general laws of its own `+` and `*` by name.
 - **Dependencies:** NAT-001 for the theorems; SET-001 track A for the
   general laws.
 - **Audit (4 December 2026), asked for by the user before addition.**

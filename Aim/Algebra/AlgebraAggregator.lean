@@ -9,6 +9,7 @@ import Aim.Algebra.Structures.Field
 import Aim.Algebra.Structures.PositiveCone
 import Aim.Algebra.Numerals
 import Aim.Algebra.Theorems.Operation
+import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Theorems.Field
 import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
 import Aim.Algebra.Theorems.AbsoluteValue
@@ -27,9 +28,9 @@ analysis is stated over. The layout was settled with the user on
 
 | Folder | Holds | Today |
 |---|---|---|
-| `Laws/` | one class per law, and one per side where a law has two | `Operation.lean`: associativity, commutativity, identity, absorbing element, inverse, distributivity, cancellation. `Ordered.lean`: the order compatible with `+` and `*` |
+| `Laws/` | one class per law, and one per side where a law has two; the same laws stated for any binary operation | `Operation.lean`: `BinaryOperation` and its general laws (associative, commutative, identity, absorbing element, distributivity); the classes for associativity, commutativity, identity, absorbing element, inverse, distributivity, cancellation; `addition` and `multiplication`. `Ordered.lean`: the order compatible with `+` and `*` |
 | `Structures/` | the bundles of laws | `Monoid.lean`: semigroup, monoid and commutative monoid, written with `+` and with `*`. `Semiring.lean`: `CommSemiring`. `Field.lean`: `Field`, `OrderedField`, `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
-| `Theorems/` | the lemmas derived from the laws | `Operation`, `Field`, `OrderedField/` (split by topic), `AbsoluteValue`, `CompleteOrderedField`, `PositiveCone` |
+| `Theorems/` | the lemmas derived from the laws | `Operation`, `BinaryOperation` (the theorems proved once for any operation, and each class as a general law of `addition` or `multiplication`), `Field`, `OrderedField/` (split by topic), `AbsoluteValue`, `CompleteOrderedField`, `PositiveCone` |
 
 A structure is a noun (`Field`) and its adjectives (ordered, complete). An
 adjective is one or more law classes, so it applies to every structure that
