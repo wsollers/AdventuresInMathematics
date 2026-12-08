@@ -1415,3 +1415,133 @@ not written; they were not asked for.
 **Status:** written; `lake build Aim.MetricSpaces.MetricSpacesAggregator`
 succeeds with two new `sorry`s; `python scripts/check_conventions.py`
 passes.
+
+### Q29. The radius in `isOpen_iff_ballOpen` for the line (7 December 2026)
+
+**Asked.** "MetricSpaces.lean Line 136. Need Help calculating r"
+
+**Where he was.** In
+[MetricSpaces.lean](../../MetricSpaces/Spaces/MetricSpaces.lean), field
+`isOpen_iff_ballOpen` of `MetricSpaces.RealLine`, first direction: `U` is
+open in the interval sense, show it is open by balls. He had
+
+```lean
+x : R
+hxInU : x ∈ U
+a b : R
+ha : a < x ∧ x < b
+hb : Set.Ioo a b ⊆ U        -- he had rewritten it with Set.subset_def
+⊢ ∃ r, 0 < r ∧ {y | absolute_value_metric.dist x y < r} ⊆ U
+```
+
+and line 136 was `have hr : abs (a + b / 2)`.
+
+**Trouble 1: which radius.** He reached for the midpoint. The ball has to
+be centred at `x`, and `x` is anywhere between `a` and `b`, not in the
+middle. The ball of radius `r` about `x` is the interval from `x - r` to
+`x + r`. It fits inside the interval from `a` to `b` when
+
+- `x - r ≥ a`, which is `r ≤ x - a`, the distance from `x` down to `a`, and
+- `x + r ≤ b`, which is `r ≤ b - x`, the distance from `x` up to `b`.
+
+So `r` is the smaller of the two distances:
+
+    r = min (x - a) (b - x)
+
+Example: `a = 0`, `b = 10`, `x = 2`. Then `r = min 2 8 = 2` and the ball is
+the interval from `0` to `4`. The midpoint `5` has nothing to do with it.
+
+**Trouble 2: the Lean at line 136.** Three things.
+
+- After the colon of a `have` comes a statement, something that is true or
+  false. `abs (a + b / 2)` is an element of `R`. This is the trouble of Q9
+  again from the other side.
+- `a + b / 2` is `a + (b / 2)`. The midpoint is `(a + b) / 2`.
+- No `have` is needed to name `r`. The goal is a "there exists", so the
+  radius is handed over with `refine`, as in Q21:
+  `refine ⟨the radius, ?_, ?_⟩`. That leaves two goals: the radius is
+  positive, and the ball is inside `U`.
+
+The technique on a different statement:
+
+```lean
+example {R : Type u} [OrderedField R] (c : R) (hc : 0 < c) :
+    ∃ r : R, 0 < r ∧ r ≤ c := by
+  refine ⟨c, ?_, ?_⟩
+  . exact hc
+  . exact le_refl c
+```
+
+**Also noticed.** Lines 133 to 135 produce `h1 : x ∈ U`, which is
+`hxInU` again; they can go. And `hb` is easier to use un-rewritten: with
+`hb : Set.Ioo a b ⊆ U`, the tactic `apply hb` turns a goal `y ∈ U` into
+`y ∈ Set.Ioo a b`.
+
+**Hints for the two goals (not the proofs).**
+
+- `0 < min (x - a) (b - x)`: `lt_min` needs `0 < x - a` and `0 < b - x`;
+  `sub_pos` turns each into a half of `ha`.
+- The ball is inside `U`: `intro y hy`, then `apply hb`. The hypothesis
+  `hy` says `abs (x - y) < min (x - a) (b - x)`; `lt_min_iff` splits it
+  into `abs (x - y) < x - a` and `abs (x - y) < b - x`.
+
+All four lemmas are stated, as holes. `sub_pos` and `abs_sub_lt_iff` are
+already reachable from `MetricSpaces.lean`. `lt_min` and `lt_min_iff` are
+not: they need
+
+```lean
+import Aim.OrderTheory.MinMaxComparisons
+```
+
+Without it the error is `Unknown identifier lt_min`.
+
+**Addition to Q28.** It said the two owed fields need `min` (step 5). The
+`min` lemmas are stated already, in
+`Aim/OrderTheory/MinMaxComparisons.lean`; what is owed there is their
+proofs.
+
+**Status:** the radius is settled; the two goals are William's to write.
+
+### Q30. Can the theorems on `R` now be proved as the books are read? (8 December 2026)
+
+**Asked.** "So with the real line topology and metric I should be able to
+prove the thms on R as I go through the books correct ? I mean it cant now
+but as I prove i can?"
+
+**Answer.** Yes. The line is now a metric space and a topological space in
+Lean, so two kinds of theorem reach it:
+
+- A theorem proved for every metric space (`[MetricSpace X R]`) or every
+  topological space (`[TopologicalSpace X]`) applies to the line with
+  nothing more said. Lean finds `MetricSpaces.RealLine`.
+- A theorem about the line itself can use what the line is: `dist x y` is
+  `abs (x - y)` by `rfl`, and "open" is the interval condition by
+  `Iff.rfl`.
+
+**Four things to keep in mind.**
+
+1. *Holes underneath.* Lean accepts a proof that cites a lemma whose own
+   proof is `sorry`. So a theorem on the line compiles today, and is only
+   really proved when the holes below it are filled: the five axioms of
+   `absolute_value_metric`, `isOpen_iff_ballOpen` of the line, `inter_mem`
+   of `TopologicalSpaces.RealLine`, `isTopology` of `ofDist`, and the
+   `abs`, `min` and order lemmas they cite. `scripts/proof_status.py`
+   counts the `sorry`s in the source; it does not follow them through to
+   what depends on them.
+2. *Definitions come before theorems.* Balls, `MetricSpace.IsOpen`, closed
+   sets, convergence, continuity and compactness are not written yet. Each
+   is written when its step in the order of work is reached, and the
+   theorems about it after that.
+3. *Completeness.* The line is on `[OrderedField R]`, which also covers the
+   rationals. The theorems that are true of the reals and false of the
+   rationals (the least upper bound property, nested intervals,
+   Bolzano–Weierstrass, Heine–Borel, the intermediate value theorem) are
+   stated with `[CompleteOrderedField R]`. Nothing new is needed for them:
+   a complete ordered field is an ordered field, so the same instance
+   applies.
+4. *One metric for each type.* `R` has this metric and no other. A book's
+   example of a second metric on the reals (the discrete metric, say) is
+   stated as a `Metric R R`, like `absolute_value_metric`, not as a second
+   `MetricSpace R R`.
+
+**Status:** answered.

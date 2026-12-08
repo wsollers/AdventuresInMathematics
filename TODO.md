@@ -1436,6 +1436,11 @@ Listing an item does not authorize work on it in an unrelated task.
 - [Natural-number architecture and deferred laws](architecture/natural-numbers.md).
 - [Algebra statement worklist](Aim/Algebra/OrderedField_Lemmas.md).
 - [Linear ODE scope and design, deferred](architecture/linear-ode-notes.md).
+- [Algebra moves, operation certificates and a small reorganization](architecture/algebra-moves-and-certificates.md)
+  (recorded 8 December 2026; a discussion snapshot the user expects to change
+  considerably, with no backlog item and no authorization to implement). It
+  reads [the arithmetic structure ladder](architecture/arithmetic-structure-ladder.md),
+  pushed from a web session the same day, against the repository.
 - [Project map and deferred real-number constructions](README.md).
 
 ## TRACK-001 — Lightweight TODO policy and proof reporting

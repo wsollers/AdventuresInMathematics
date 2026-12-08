@@ -21,6 +21,7 @@ import Aim.MetricSpaces.MetricSpacesAggregator
 import Aim.Topology.TopologyAggregator
 import Aim.Analysis.AnalysisAggregator
 import Aim.DifferentialEquations.DifferentialEquationsAggregator
+import Aim.LieTheory.LieTheoryAggregator
 
 /-!
 # Adventures in Mathematics (`aim`)

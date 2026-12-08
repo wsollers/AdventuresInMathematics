@@ -156,6 +156,9 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/DifferentialEquations/ODE/`](Aim/DifferentialEquations/ODE/) — Ordinary differential equations, one placeholder file per subfolder: `FirstOrder`, `LinearHigherOrder`, `Systems`, `ExistenceUniqueness`, `Qualitative`, `Series`, `Laplace`.
    - [`Aim/DifferentialEquations/ODE/ODEAggregator.lean`](Aim/DifferentialEquations/ODE/ODEAggregator.lean) and [`Aim/DifferentialEquations/DifferentialEquationsAggregator.lean`](Aim/DifferentialEquations/DifferentialEquationsAggregator.lean) — Aggregators. The second states the prerequisites.
    - Partial differential equations and delay equations will be siblings of `ODE/`; Fourier series and transforms will be a subject of their own. None is started.
+19. **Lie Theory** (placeholder)
+   - [`Aim/LieTheory/LieTheory.lean`](Aim/LieTheory/LieTheory.lean) — Placeholder; no declarations yet. Source book: John Stillwell, *Naive Lie Theory*.
+   - [`Aim/LieTheory/LieTheoryAggregator.lean`](Aim/LieTheory/LieTheoryAggregator.lean) — Aggregator.
 
 ## Calculus, linear algebra, and coordinate vectors
 

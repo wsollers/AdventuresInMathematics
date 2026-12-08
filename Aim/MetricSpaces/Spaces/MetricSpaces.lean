@@ -4,7 +4,7 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 import Aim.MetricSpaces.Metric.Metric
 import Aim.Topology.TopologicalSpaces.TopologicalSpace
 import Aim.SetTheory.Theorems.Membership
-
+import Aim.OrderTheory.MinMaxComparisons
 /-!
 # Metric Spaces
 
@@ -118,6 +118,29 @@ instance MetricSpaces.RealLine {R : Type u} [OrderedField R] : MetricSpace R R w
   dist_comm := absolute_value_metric.dist_comm
   toTopologicalSpace := TopologicalSpaces.RealLine
   isOpen_iff_ballOpen := by
-    sorry
+    intro U
+    constructor
+    . -- top is open
+      intro htso
+      unfold TopologicalSpace.BallOpen
+      intro x hxInU
+      unfold TopologicalSpace.IsOpen at htso
+      have hOpenInterval := (htso x) hxInU
+      obtain ⟨a, b ,ha ,hb⟩ := hOpenInterval
+      rw [StrictlyBetween] at ha
+      rw [Set.subset_def]       at hb
+      have hActInter := hb x
+      --have hans := And.intro hl hr
+      refine ⟨x, ?_, ?_⟩
+
+      sorry
+      . --
+
+        sorry
+    . --
+      intro ho
+
+      sorry
+
 
 end Aim
