@@ -1613,3 +1613,79 @@ Part 1b.
 
 **Status:** answered. Decided by William: "leave it be", the laws keep `0`
 and `1`.
+
+### Q32. Why `TopologicalSpaces.RealLine` is marked `@[reducible]` (8 December 2026)
+
+**Asked.** After a full build showed the warning again: "I leav this to
+you. I do not understand: TopologicalSpace.lean:38: Lean asks for
+TopologicalSpaces.RealLine to be marked @[reducible], because it is a
+definition whose type is a class." The warning was first met in Q18,
+item 3, and mentioned in Q20, Q27 and Q28.
+
+**The warning.**
+
+```text
+Definition `Aim.TopologicalSpaces.RealLine` of class type must be marked
+with `@[reducible]` or `@[implicit_reducible]`
+```
+
+**What it means, in three steps.**
+
+1. *A class is looked up by Lean itself.* `TopologicalSpace R` is a class.
+   When a statement says `[TopologicalSpace R]`, or uses
+   `TopologicalSpace.IsOpen`, Lean searches for the topology and nobody
+   writes it out.
+2. *A `def` is sealed during that search.* `RealLine` is written with
+   `def`. In ordinary proving (`exact`, `rfl`) Lean opens a `def` and looks
+   at what it says. During the search for a class it works in a stricter
+   setting and does not open an ordinary `def`: it sees only the name
+   `RealLine`.
+3. *So two things that are equal can look different.* The topology of the
+   line reaches Lean through the metric space, as `RealLine`. If Lean has
+   to compare that with the set of open sets written out, and `RealLine` is
+   sealed, the comparison fails although the two are the same. The warning
+   is Lean saying: this definition is a value of a class, it will take part
+   in these searches, so let me look inside it.
+
+`@[reducible]` is the permission. It says: this name is only an
+abbreviation; open it whenever you meet it. It changes nothing in the
+mathematics and nothing in the proofs already written.
+
+**Checked.** Before and after the change, this statement was run in the
+stricter setting (`with_reducible_and_instances rfl`):
+
+```lean
+example {R : Type u} [OrderedField R] :
+    (TopologicalSpaces.RealLine : TopologicalSpace R).opens =
+      { U : Set R | ∀ x, x ∈ U →
+        ∃ a b : R, StrictlyBetween a x b ∧ Set.Ioo a b ⊆ U } := by
+  with_reducible_and_instances rfl
+```
+
+| | `with_reducible_and_instances rfl` | plain `rfl` |
+| --- | --- | --- |
+| `def` | fails: "The left-hand side `TopologicalSpace.opens` is not definitionally equal to the right-hand side" | works |
+| `@[reducible] def` | works | works |
+
+**Why not `instance`.** An `instance` would also remove the warning. It
+would also give `R` two routes to a topology: this one directly, and the
+one through its metric space. Q27 proposed that the line gets its topology
+from the metric space, and `MetricSpaces.RealLine` was then written that
+way, so `RealLine` stays a `def` that the metric space names by hand.
+
+**The same pattern elsewhere.** `TopologicalSpace.ofDist` in
+`Aim/MetricSpaces/Spaces/MetricSpaces.lean` is `@[reducible] def` for the
+same reason. Rule of thumb: a `def` whose result is a class
+(`TopologicalSpace …`, `MetricSpace …`) is either an `instance` or
+`@[reducible]`.
+
+**It is the opposite side of Q31.** There `rw` would not look inside a
+definition. Here the class search will not either. In both cases `exact`
+and plain `rfl` do look inside, which is why nothing had failed yet.
+
+**Done.** William left the change to Claude. `@[reducible]` and a
+docstring were added to `TopologicalSpaces.RealLine` in
+`Aim/Topology/TopologicalSpaces/TopologicalSpace.lean`. `lake build`
+succeeds (192 jobs) and the warning is gone.
+
+**Status:** settled.

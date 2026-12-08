@@ -35,7 +35,17 @@ class TopologicalSpace (X : Type u) where
 def TopologicalSpace.IsOpen {X : Type u} [TopologicalSpace X] (U : Set X) : Prop :=
   U ∈ opens
 
-def TopologicalSpaces.RealLine {R : Type u} [OrderedField R] : TopologicalSpace R where
+/-- The usual topology of the line: a set is open when each of its points
+has an open interval around it inside the set.
+
+It is a `def` and not an `instance`: the line gets its topology from its
+metric space, `MetricSpaces.RealLine`, which uses this definition.
+
+`@[reducible]` tells Lean that the name is an abbreviation it may always
+look inside. Lean asks for it on a definition whose type is a class,
+because when Lean looks up a class by itself it does not look inside an
+ordinary `def`. -/
+@[reducible] def TopologicalSpaces.RealLine {R : Type u} [OrderedField R] : TopologicalSpace R where
   opens := { U : Set R | ∀ x, x ∈ U →
     ∃ a b : R, StrictlyBetween a x b ∧ Set.Ioo a b ⊆ U }
   isTopology := by
