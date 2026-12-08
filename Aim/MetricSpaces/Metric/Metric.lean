@@ -8,7 +8,7 @@ import Aim.Algebra.Theorems.AbsoluteValue
 # Metrics
 
 What a metric on a set is, the theorems that hold for every metric, and
-examples of metrics. So far the file holds only the structure `Metric`.
+examples of metrics, including positivity of distance and the absolute-value metric.
 
 A metric space is a set together with a metric on it. Metric spaces are not
 defined here; they are in `Aim/MetricSpaces/Spaces`.
@@ -42,21 +42,46 @@ structure Metric (X : Type u) (R : Type v) [OrderedField R] where
   /-- The distance from an element to itself is zero. Sutherland (M1), the
   "if" half of "`d(x, y) = 0` if and only if `x = y`". -/
   dist_self : ∀ x : X, dist x x = 0
+
   /-- A distance is never negative. Sutherland (M1), first half; Ó Searcóid,
   the positive property. -/
   dist_nonneg : ∀ x y : X, dist x y >= 0
+
   /-- Points are separate: two elements at distance zero are equal.
   Sutherland (M1), the "only if" half. The name is Mathlib's: the conclusion
   `eq`, then `of`, then the hypothesis `dist_eq_zero`. -/
   eq_of_dist_eq_zero : ∀ x y : X, dist x y = 0 → x = y
+
   /-- The triangle inequality: the distance from `x` to `z` is at most the
   distance from `x` to `y` plus the distance from `y` to `z`. Sutherland
   (M3). -/
   dist_triangle : ∀ x y z : X, dist x z ≤ dist x y + dist y z
+
   /-- Symmetry: the distance from `x` to `y` equals the distance from `y` to
   `x`. Sutherland (M2); Ó Searcóid, the symmetric property. The name is
   Mathlib's: `comm` because the two arguments of `dist` are swapped. -/
   dist_comm : ∀ x y : X, dist x y = dist y x
+
+/-- Distinct points have strictly positive distance. -/
+lemma Metric.dist_pos_of_ne {X : Type u} {R : Type v} [OrderedField R]
+    (m : Metric X R) {x y : X} (h : x ≠ y) : 0 < m.dist x y := by
+  apply lt_of_le_of_ne 0 (m.dist x y)
+  . exact m.dist_nonneg x y
+  . intro hzero
+    have hxy : x = y := m.eq_of_dist_eq_zero x y hzero.symm
+    exact h hxy
+
+/-- Distance is strictly positive if and only if the points are distinct. -/
+lemma Metric.dist_pos {X : Type u} {R : Type v} [OrderedField R]
+    (m : Metric X R) {x y : X} : 0 < m.dist x y ↔ x ≠ y := by
+  constructor
+  . intro hpos hxy
+    have hzero : m.dist x y = 0 := by
+      rw [hxy]
+      exact m.dist_self y
+    exact (ne_of_gt hpos) hzero
+  . intro hxy
+    exact m.dist_pos_of_ne hxy
 
 /-- Distance on an ordered field, given by |x - y|. -/
 def absolute_distance {F : Type v} [OrderedField F]

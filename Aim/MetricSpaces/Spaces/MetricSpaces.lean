@@ -130,11 +130,15 @@ instance MetricSpaces.RealLine {R : Type u} [OrderedField R] : MetricSpace R R w
       rw [StrictlyBetween] at ha
       rw [Set.subset_def]       at hb
       have hActInter := hb x
-      --have hans := And.intro hl hr
-      refine ⟨x, ?_, ?_⟩
-
-      sorry
-      . --
+      let hdbx := absolute_value_metric.dist b x
+      let hdxa := absolute_value_metric.dist a x
+      let hmin := (min hdbx hdxa)
+      refine ⟨hmin, ?_, ?_⟩
+      . -- 0 < hmin
+        apply lt_min
+        . exact absolute_value_metric.dist_pos_of_ne (ne_of_gt ha.2)
+        . exact absolute_value_metric.dist_pos_of_ne (ne_of_lt ha.1)
+      . -- the ball is a subset of U
 
         sorry
     . --

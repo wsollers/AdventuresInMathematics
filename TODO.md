@@ -1210,6 +1210,14 @@ Listing an item does not authorize work on it in an unrelated task.
   `lake build Aim.MetricSpaces.MetricSpacesAggregator Aim.Topology.TopologyAggregator`
   succeeds; two fields are `sorry` (`ofDist.isTopology`,
   `RealLine.isOpen_iff_ballOpen`). Part 1c is not written.
+- **Metric positivity lemmas (8 December 2026):** added `Metric.dist_pos_of_ne`
+  and `Metric.dist_pos` in [Metric.lean](Aim/MetricSpaces/Metric/Metric.lean),
+  with both proofs filled in at the user's request. The targeted build
+  `lake build Aim.MetricSpaces.Metric.Metric` and conventions check pass.
+  The real-line instance now chooses the minimum endpoint distance as its
+  radius and uses `dist_pos_of_ne` for positivity; ball containment and the
+  reverse implication remain learner exercises. The metric-spaces aggregator
+  build and conventions check pass.
 - **Status:** active since 6 December 2026 (sequence revised by the user on
   5 December 2026). The folder layout is in place and the implementation
   discussion has been held. The user writes the definitions, statements and
