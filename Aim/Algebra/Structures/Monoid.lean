@@ -24,8 +24,8 @@ written with `+`, and `Monoid` is the monoid written with `*`.
 A magma is a type with one operation and no laws. It needs no class here:
 `Add X` and `Mul X` are already that.
 
-These are the nouns the natural numbers certify against, and no others are
-written yet. The natural numbers are a commutative monoid with cancellation
+These are the nouns the natural numbers certify against. The nouns with an
+inverse, group and abelian group, are in `Aim/Algebra/Structures/Group.lean`. The natural numbers are a commutative monoid with cancellation
 under `+` and a commutative monoid under `*`. The natural-number contract
 does not extend these classes. Each is a certificate proved from the
 contract, as planned in `architecture/natural-numbers.md`.

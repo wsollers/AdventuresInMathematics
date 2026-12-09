@@ -1023,7 +1023,7 @@ of the order of work). These steps of the table wait for them:
 | magma | none; `[Add X]` alone plays the part |
 | semigroup, monoid, commutative monoid | `AddSemigroup`, `AddMonoid`, `AddCommMonoid`; `Semigroup`, `Monoid`, `CommMonoid` |
 | cancellative monoid | `AddCancelCommMonoid` |
-| group, abelian group | none |
+| group, abelian group | `AddGroup`, `AddCommGroup`; `Group`, `CommGroup` (added 8 December 2026, after this note) |
 | semiring | `CommSemiring` only |
 | ring, commutative ring, integral domain | none |
 | field | `Field` |
@@ -1110,7 +1110,9 @@ stated before building the next thing, so the timing is his.
   Part 1b: each property is defined once for any operation, the class for
   `+` says it of `+`, and `addition X` is a name. What is still open there:
   the inverse and cancellation laws for a general operation, and a file in
-  each number system that states the general laws of its `+` and `*`.
+  each number system that states the general laws of its `+` and `*`. The
+  natural numbers have that file for `+` since 8 December 2026
+  (`Satisfies/NaturalNumberAddition.lean`); nothing has one for `*`.
 - Whether a move word is only a docstring and a tag, or also an alias that
   can be typed (`cancel_common`).
 - The names and the laws of the ordered bundles under `OrderedField`.

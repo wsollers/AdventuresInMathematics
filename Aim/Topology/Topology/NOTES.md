@@ -1968,3 +1968,118 @@ matter are still `add_assoc`, `add_comm` and `zero_add` in
 `Theorems/Addition.lean`; this file only says the same facts in the
 general words. Cancellation is absent because `BinaryOperation` has no
 cancellation law yet.
+
+### Q38. What rework was planned for the algebra structures? (8 December 2026)
+
+**His words.** "Now we only have the lower end of algebra structures i
+think. What was the rework we planned for them?"
+
+**He is right about the lower end.** `Aim/Algebra/Structures/` has the
+bundles up to a commutative semiring and then jumps to a field.
+
+| Rung | Bundle |
+|---|---|
+| semigroup, monoid, commutative monoid | `AddSemigroup`, `AddMonoid`, `AddCommMonoid`; `Semigroup`, `Monoid`, `CommMonoid` |
+| commutative monoid with cancellation | `AddCancelCommMonoid` |
+| group, abelian group | none |
+| semiring | `CommSemiring` only |
+| ring, commutative ring, integral domain | none |
+| field | `Field`, which lists its laws and extends no bundle |
+| ordered bundle below an ordered field | none |
+| ordered field, complete ordered field | `OrderedField`, `CompleteOrderedField` |
+
+**Where the plan is.** Three places, and none of it is decided by him:
+`architecture/algebra-moves-and-certificates.md` Part 3 ("A small
+reorganization of the algebra"), `Aim/Algebra/ERRATA.md` (findings E-01 to
+E-04), and ALG-001 in `TODO.md` ("What is missing" and "Gaps the audit
+found"). Part 3 says of itself that it is Claude's recommendation.
+
+**The rework, in the order the note gives.**
+
+1. Add the missing bundles, each by `extends`: group, abelian group, ring,
+   commutative ring, integral domain, and an ordered bundle under
+   `OrderedField` (`CommSemiring`, `TotalOrder`, `IsAddLEAddRight`,
+   `IsMulPos`). Each is added when a number system or a lemma first needs
+   it.
+2. Finish E-01 for multiplication: `mul_one`, `add_mul` and the like ask
+   only for their own law, as was done for addition.
+3. Refile lemmas at the laws they use (E-02), one at a time, when each is
+   proved. Every lemma in `Theorems/OrderedField/` asks for an ordered
+   field, so the natural numbers and the integers cannot use it.
+4. No folder is moved or renamed.
+
+**Also listed as missing in ALG-001.** The multiplication certificate for
+the natural numbers; the inverse laws on the other side (only `a + -a = 0`
+and `a * a⁻¹ = 1` are classes); a field is not a declared instance of
+`CommSemiring`, so a lemma proved for `CommSemiring` does not apply to a
+field; the inverse and cancellation laws for a general operation.
+
+**Proposed and not taken.** Project-owned `Add`, `Zero` and `One`; one
+`Magma` with a field `op`; a new folder layout.
+
+### Q39. The group bundles (8 December 2026)
+
+**His words.** "Group bundles", chosen as the first part of the rework of
+Q38.
+
+**What was written.** `Aim/Algebra/Structures/Group.lean`:
+
+```lean
+class AddGroup (X : Type u)
+    extends AddMonoid X, Neg X, IsAddNeg X, IsNegAdd X
+
+class AddCommGroup (X : Type u)
+    extends AddGroup X, AddCommMonoid X
+
+class Group (X : Type u)
+    extends Monoid X, Inv X, IsMulInv X, IsInvMul X
+
+class CommGroup (X : Type u)
+    extends Group X, CommMonoid X
+```
+
+Three law classes were needed and are in `Laws/Operation.lean`:
+`IsNegAdd` (`-a + a = 0`), `IsMulInv` (`a * a⁻¹ = 1`) and `IsInvMul`
+(`a⁻¹ * a = 1`).
+
+**Why both sides of the inverse.** A monoid here has the identity on both
+sides as two parents, so a group has the inverse on both sides as two
+parents. A group that is not commutative needs both. In an abelian group
+one side follows from the other, and `Theorems/Operation.lean` has the
+instance, so a certificate proves one side.
+
+**Why `IsMulInv` beside `IsMulInvCancel`.** `IsMulInvCancel` is the law of
+a field: `a ≠ 0 → a * a⁻¹ = 1`. A group has no zero and asks the inverse of
+every element. They are different statements, so they are two classes.
+
+**Why an abelian group extends two bundles.** `AddCommGroup` extends
+`AddGroup` and `AddCommMonoid`. Both contain `AddMonoid`. Lean keeps one
+copy of the shared fields, so the monoid reached through the group and the
+monoid reached through the commutative monoid are equal by `rfl`
+(`tests/Algebra.lean` checks it). With `extends AddGroup X, IsAddComm X`
+an abelian group would not be found as a commutative monoid.
+
+**Checked.** A field is an abelian group under `+` with no law filled in:
+`example {F : Type u} [Field F] : AddCommGroup F := { }`.
+
+**Decided the same day.** Asked whether a field should be a declared
+`AddCommGroup` instance, he said "Yes, declare it". The instance is in
+`Aim/Algebra/Theorems/Field.lean`:
+
+```lean
+instance {F : Type u} [Field F] : AddCommGroup F :=
+  { }
+```
+
+The body is empty because every law is already an instance. It is in
+`Theorems/` and not in `Structures/` because two of the six laws, `a + 0 =
+a` and `-a + a = 0`, are proved for a field in `Theorems/Operation.lean`.
+A statement made for `[AddCommGroup X]` now applies to a field by `exact`
+and by `rw`; `tests/Algebra.lean` checks both.
+
+**Still for him to decide.**
+
+* Whether an abelian group is declared a commutative monoid with
+  cancellation.
+* `Sub` for a group. A field defines `a - b` as `a + -b` itself; a second
+  definition for a group would give a field two.

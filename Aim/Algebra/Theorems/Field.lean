@@ -2,6 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Structures.Field
+import Aim.Algebra.Structures.Group
 import Aim.Algebra.Theorems.Operation
 
 /-!
@@ -9,6 +10,9 @@ import Aim.Algebra.Theorems.Operation
 
 The lemmas that assume a whole field. Those that need only some of the laws
 are in `Theorems/Operation.lean`.
+
+This file also declares that a field is an abelian group under `+`, so a
+statement made for `[AddCommGroup X]` applies to a field.
 -/
 
 namespace Aim
@@ -24,6 +28,16 @@ lemma sub_eq_add_neg {F : Type u} [Field F] (a b : F) :
 lemma div_eq_mul_inv {F : Type u} [Field F] (a b : F) :
     a / b = a * b⁻¹ := by
   rfl
+
+-- ## A field is an abelian group under `+`
+
+/-- A field is an abelian group under `+`. No law is written here. Four are
+axioms of `Field`: associativity, commutativity, the identity on the left
+and the inverse on the right. The identity on the right and the inverse on
+the left are instances proved from those in `Theorems/Operation.lean`. The
+`+`, the `0` and the `-a` of the group are the field's own. -/
+instance {F : Type u} [Field F] : AddCommGroup F :=
+  { }
 
 -- ## Zero, negation and distributivity
 

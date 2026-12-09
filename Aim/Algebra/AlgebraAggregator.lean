@@ -4,6 +4,7 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 import Aim.Algebra.Laws.Operation
 import Aim.Algebra.Laws.Ordered
 import Aim.Algebra.Structures.Monoid
+import Aim.Algebra.Structures.Group
 import Aim.Algebra.Structures.Semiring
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Structures.PositiveCone
@@ -29,7 +30,7 @@ analysis is stated over. The layout was settled with the user on
 | Folder | Holds | Today |
 |---|---|---|
 | `Laws/` | one class per law, and one per side where a law has two; the same laws stated for any binary operation | `Operation.lean`: `BinaryOperation` and its general laws (associative, commutative, identity, absorbing element, distributivity); the classes for associativity, commutativity, identity, absorbing element, inverse, distributivity, cancellation; `addition` and `multiplication`. `Ordered.lean`: the order compatible with `+` and `*` |
-| `Structures/` | the bundles of laws | `Monoid.lean`: semigroup, monoid and commutative monoid, written with `+` and with `*`. `Semiring.lean`: `CommSemiring`. `Field.lean`: `Field`, `OrderedField`, `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
+| `Structures/` | the bundles of laws | `Monoid.lean`: semigroup, monoid and commutative monoid, written with `+` and with `*`. `Group.lean`: group and abelian group, written with `+` and with `*`. `Semiring.lean`: `CommSemiring`. `Field.lean`: `Field`, `OrderedField`, `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
 | `Theorems/` | the lemmas derived from the laws | `Operation`, `BinaryOperation` (the theorems proved once for any operation, and each class as a general law of `addition` or `multiplication`), `Field`, `OrderedField/` (split by topic), `AbsoluteValue`, `CompleteOrderedField`, `PositiveCone` |
 
 A structure is a noun (`Field`) and its adjectives (ordered, complete). An
@@ -37,7 +38,10 @@ adjective is one or more law classes, so it applies to every structure that
 has the operations it mentions. A structure file is added when the first
 number system certifies against it. `Monoid.lean` and `Semiring.lean` hold
 the nouns the natural numbers will certify against. Their certificates are
-not written yet, and `Field` is not built from them.
+not written yet, and `Field` is not built from them. `Group.lean` was added
+on 8 December 2026 at the user's instruction, before any number system
+certifies against it: the design for vector spaces asks for an abelian
+group under `+`.
 
 A law with a left and a right form is two classes. Where one side follows
 from other laws, `Theorems/` proves it and gives the instance, so a lemma

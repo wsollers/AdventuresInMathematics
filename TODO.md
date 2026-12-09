@@ -910,6 +910,34 @@ Listing an item does not authorize work on it in an unrelated task.
   all eight are proved. [tests/NaturalNumbers.lean](tests/NaturalNumbers.lean)
   checks that `LeanNat` has them. Not stated: cancellation, for which no
   general law of a binary operation is defined, and anything for `*`.
+- **Progress (8 December 2026): the group bundles.** The user chose
+  "Group bundles" as the first part of the rework of the algebra
+  structures. [Structures/Group.lean](Aim/Algebra/Structures/Group.lean)
+  has `AddGroup`, `AddCommGroup`, `Group` and `CommGroup`, each by
+  `extends`; an abelian group extends the group and the commutative
+  monoid. [Laws/Operation.lean](Aim/Algebra/Laws/Operation.lean) has three
+  new law classes: `IsNegAdd` (`-a + a = 0`), and `IsMulInv` and
+  `IsInvMul` (the inverse of every element, for `*`).
+  [Theorems/Operation.lean](Aim/Algebra/Theorems/Operation.lean) gives the
+  left inverse from the right inverse and commutativity, as an instance,
+  for `+` (by the existing `neg_add`) and for `*` (by the new `inv_mul`,
+  proved). No statement was added with a proof hole.
+  [tests/Algebra.lean](tests/Algebra.lean) inhabits `AddCommGroup` and
+  `CommGroup`, checks that the bundles under each follow and that the two
+  paths to the monoid agree, and builds `AddCommGroup` from a field and
+  `AddCancelCommMonoid` from an abelian group with no law filled in.
+  Evidence: `lake build`, `tests/Algebra.lean` and the conventions check
+  pass. Decided by the user the same day ("Yes, declare it"): a field is
+  a declared instance of `AddCommGroup`, in
+  [Theorems/Field.lean](Aim/Algebra/Theorems/Field.lean), with no law
+  written by hand; the tests check that it is found, that the `+` and
+  `-a` are the field's own, and that a statement made for
+  `[AddCommGroup X]` applies to a field by `exact` and by `rw`. Not
+  decided, and not written: an instance that gives an abelian group
+  `AddCancelCommMonoid`; `Sub` and `Div` for a group; the short name
+  `neg_add` asking only for `IsNegAdd` (finding E-01); cancellation in a
+  group that is not commutative; ring, commutative ring and integral
+  domain.
 - **Design feedback:** [Algebra/ERRATA.md](Aim/Algebra/ERRATA.md), given
   by the user on 4 December 2026; it authorizes nothing. Its finding E-01
   was checked against the natural numbers that day. In the namespace
@@ -960,14 +988,16 @@ Listing an item does not authorize work on it in an unrelated task.
   [tests/Algebra.lean](tests/Algebra.lean) derives `CommSemiring` and
   `AddCancelCommMonoid` for any field.
 - **What is missing.** The proofs of the theorems the two certificates
-  cite, and a certificate for `*`. The inverse laws on the other side: only
-  `a + -a = 0` and `a * a⁻¹ = 1` are classes. A bundle that has an order:
+  cite, and a certificate for `*`. The inverse laws on the other side were
+  added on 8 December 2026 (Progress above), and a field's inverse on the
+  left, `a ≠ 0 → a⁻¹ * a = 1`, is still a lemma and not a class. A bundle that has an order:
   [Laws/Ordered.lean](Aim/Algebra/Laws/Ordered.lean) has two laws and no
   bundle below `OrderedField`. Of the laws for an arbitrary operation and
   element (track A of SET-001), the identity, the absorbing element and
   distributivity were written on 8 December 2026 (see SET-001); the
-  inverse and cancellation laws are not. No number system has a file that
-  states the general laws of its own `+` and `*` by name.
+  inverse and cancellation laws are not. The natural numbers have a file
+  that states the general laws of their `+` by name (Progress, 8 December
+  2026); no number system has one for `*`.
 - **Dependencies:** NAT-001 for the theorems; SET-001 track A for the
   general laws.
 - **Audit (4 December 2026), asked for by the user before addition.**
@@ -1002,7 +1032,9 @@ Listing an item does not authorize work on it in an unrelated task.
     `AddCancelCommMonoid`, and [tests/Algebra.lean](tests/Algebra.lean)
     builds both from a field with no field filled in, but neither is a
     declared instance, so a lemma proved for `CommSemiring` does not apply
-    to a field. And a monoid written with `+` is not a monoid written with
+    to a field. (Since 8 December 2026 a field is a declared
+    `AddCommGroup`; `CommSemiring` and `AddCancelCommMonoid` are still
+    not declared.) And a monoid written with `+` is not a monoid written with
     `*`: the two hierarchies are separate classes, and joining them is the
     question of laws for an arbitrary operation.
   - The stub pattern works: the numbered theorems carry the `sorry`, each

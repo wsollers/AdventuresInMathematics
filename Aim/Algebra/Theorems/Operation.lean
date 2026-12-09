@@ -111,6 +111,12 @@ corollary neg_add {R : Type u}
   rw [IsAddComm.add_comm (-x)]
   rw [IsAddNeg.add_neg]
 
+/-- With commutativity, an inverse on the right for addition is an inverse
+on the left. `neg_add` is the proof. -/
+instance {R : Type u} [Neg R] [Add R] [Zero R] [IsAddComm R] [IsAddNeg R] :
+    IsNegAdd R :=
+  ⟨neg_add⟩
+
 -- | `neg_unique` (right) | `x + y = 0 → y = -x` | `y + x = 0 → y = -x` | — |
 proposition neg_unique {R : Type u}
   [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R]
@@ -432,6 +438,21 @@ corollary inv_mul_cancel {R : Type u}
   rw [IsMulComm.mul_comm]
   rw [IsMulInvCancel.mul_inv_cancel]
   exact hne0
+
+/-- `x⁻¹ * x = 1`, for every `x`, when multiplication is commutative and
+every element has an inverse on the right. This is the law of a group;
+`inv_mul_cancel` is the law of a field, for nonzero `x`. -/
+corollary inv_mul {R : Type u}
+  [One R] [Mul R] [Inv R] [IsMulInv R] [IsMulComm R]
+  (x : R) : x⁻¹ * x = 1 := by
+  rw [IsMulComm.mul_comm]
+  rw [IsMulInv.mul_inv]
+
+/-- With commutativity, an inverse on the right for multiplication is an
+inverse on the left. `inv_mul` is the proof. -/
+instance {R : Type u} [One R] [Mul R] [Inv R] [IsMulInv R] [IsMulComm R] :
+    IsInvMul R :=
+  ⟨inv_mul⟩
 
 -- | `proposition` | `inv_unique` (right) | `x ≠ 0 → x * y = 1 → y = x⁻¹` | `inv_unique_left` | Z b.2° |
 proposition inv_unique {R : Type u}

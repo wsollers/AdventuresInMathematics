@@ -51,6 +51,8 @@ The two-sided law is having both classes; it is not a third class.
 | absorbing element | `IsZeroMul`: `0 * a = 0` | `IsMulZero`: `a * 0 = 0` |
 | distributivity | `IsMulAdd`: `a * (b + c) = a * b + a * c` | `IsAddMul`: `(a + b) * c = a * c + b * c` |
 | cancellation for `+` | `IsAddLeftCancel`: `a + b = a + c → b = c` | `IsAddRightCancel`: `b + a = c + a → b = c` |
+| inverse for `+` | `IsNegAdd`: `-a + a = 0` | `IsAddNeg`: `a + -a = 0` |
+| inverse for `*`, of every element | `IsInvMul`: `a⁻¹ * a = 1` | `IsMulInv`: `a * a⁻¹ = 1` |
 
 The sides are separate because a system is given some and proves others, and
 which is which depends on the system. A field is given `0 + a = a` and
@@ -200,14 +202,28 @@ class IsMulZero (X : Type u) [Zero X] [Mul X] : Prop where
 
 -- ## Inverses
 
-/-- Negation supplies an additive inverse. -/
+/-- Negation supplies an additive inverse, on the right. -/
 class IsAddNeg (X : Type u) [Zero X] [Add X] [Neg X] : Prop where
   add_neg : ∀ a : X, a + -a = 0
 
-/-- Every nonzero element has a multiplicative inverse. -/
+/-- Negation supplies an additive inverse, on the left. -/
+class IsNegAdd (X : Type u) [Zero X] [Add X] [Neg X] : Prop where
+  neg_add : ∀ a : X, -a + a = 0
+
+/-- Every nonzero element has a multiplicative inverse. This is the inverse
+of a field, where `0` has none. -/
 class IsMulInvCancel
     (X : Type u) [Zero X] [One X] [Mul X] [Inv X] : Prop where
   mul_inv_cancel : ∀ a : X, a ≠ 0 → a * a⁻¹ = 1
+
+/-- Every element has a multiplicative inverse, on the right. This is the
+inverse of a group written with `*`. No zero is mentioned. -/
+class IsMulInv (X : Type u) [One X] [Mul X] [Inv X] : Prop where
+  mul_inv : ∀ a : X, a * a⁻¹ = 1
+
+/-- Every element has a multiplicative inverse, on the left. -/
+class IsInvMul (X : Type u) [One X] [Mul X] [Inv X] : Prop where
+  inv_mul : ∀ a : X, a⁻¹ * a = 1
 
 -- ## Distributivity, one side each
 
