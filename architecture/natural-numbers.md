@@ -977,6 +977,9 @@ definition. Rewriting would then fail between them.
   embedded in.
 - No further split is made now. The user's words: it can be split later if
   that is needed.
+  *Superseded on 9 December 2026: the contract is split into three layers;
+  see [the contract in layers](#the-contract-in-layers). The rest of this
+  list stands.*
 - Exponentiation is not part of a monoid. It is neither associative nor
   commutative, and `1` is an identity for it on the right only. When it is
   written it joins the contract as a third operation with two equations,
@@ -1001,6 +1004,130 @@ successor or induction; what it adds is that the natural numbers are the
 initial algebra for one constant and one unary operation, which is the
 iteration theorem. What this asks of the present work is already done:
 operations are plain data and each law is its own proposition.
+
+### The contract in layers
+
+Decided by the user on 9 December 2026, after a conversation of 7 to 9
+December 2026 whose transcript is
+[natural-number-addition-conversation.md](natural-number-addition-conversation.md).
+**No Lean file has been changed for this decision.** The contract in
+[Interface/NaturalNumbers.lean](../Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean)
+is still the one flat class.
+
+The user's question was why the contract does not read as "Peano, then
+addition built on it, then the laws it satisfies". His words for the
+outcome: "N extends Addition, in satisfies add cancel", and, on which
+layer the contract names, "Just have peano mult."
+
+The addition and the multiplication each become a class of their own, and
+the contract extends the multiplication layer:
+
+```lean
+/-- A Peano system with its addition. -/
+class NaturalNumberAddition (N : Type u) extends PeanoSystem N, Add N where
+  add_base : ∀ a : N, a + base = a
+  add_succ : ∀ a b : N, a + succ b = succ (a + b)
+
+/-- ... and its multiplication. -/
+class NaturalNumberMultiplication (N : Type u)
+    extends NaturalNumberAddition N, Mul N where
+  mul_base : ∀ a : N, a * base = base
+  mul_succ : ∀ a b : N, a * succ b = a * b + a
+
+class NaturalNumbers (N : Type u)
+    extends NaturalNumberMultiplication N, LE N, LT N, LEDecidable N where
+  le_iff_exists_add : ∀ a b : N, a ≤ b ↔ ∃ d : N, b = a + d
+  lt_iff_le_not_le : ∀ a b : N, a < b ↔ a ≤ b ∧ ¬b ≤ a
+```
+
+The two verbs, as the conversation settled them:
+
+| Verb | In Lean | The laws are | Example |
+| --- | --- | --- | --- |
+| extends | `extends` in the class | part of the definition; a construction proves them | `NaturalNumbers` extends `NaturalNumberMultiplication` |
+| satisfies | an `instance`, in a `Satisfies` file | theorems, proved once from the contract | `AddCancelCommMonoid N` |
+
+To be a cancellative commutative monoid and to satisfy its six laws are
+the same statement. The two verbs differ only in the route: by definition
+or by theorem. The natural numbers are one by theorem.
+
+**What stays as it was.**
+
+- A model has one `+`. A construction still gives one `NaturalNumbers`
+  instance, and the `Add` inside it is reached through the chain.
+- From the outside there is one requirement: `[NaturalNumbers N]` brings
+  every layer.
+- The layers hold defining equations only. Every law is still a theorem
+  and arrives as an instance ("one contract, two kinds of fact" above).
+- The construction still supplies `+` and `*` (decision 10).
+
+**What changes.** A theorem can be stated on the layer it uses. Everything
+in
+[Theorems/Addition.lean](../Aim/NumberSystems/NaturalNumbers/Theorems/Addition.lean)
+would assume `[NaturalNumberAddition N]`, which shows that associativity,
+commutativity and cancellation use nothing about `*` or `≤`.
+
+**The names.** `NaturalNumberAddition` is the user's name, chosen over
+`PeanoAddition`: "I would call it like NaturalNumberAddition sort of like
+Peano addition or even rational addition." `NaturalNumberMultiplication`
+follows the same pattern; the user has not said that name himself. Claude's
+note: the class holds `a + base = a`, so it is zero-based, and the counting
+numbers cannot use it. Their base equation is `a + 1 = succ a`. The two
+systems share only `add_succ`, which would need a class of its own (the
+`IsAddSucc` that was not written; see
+[where the base sits](#open-decisions)). That class is not part of this
+decision.
+
+**Checked in a scratch file on 9 December 2026** (Lean 4.32.1, against the
+built project, none of it in the repository): the three classes above; the
+`Zero` and `IsAddZero` instances and `zero_add` stated on
+`[NaturalNumberAddition N]`; that `zero_add`, `add_succ` and `mul_succ` are
+then usable from `[NaturalNumbers N]`; and a certificate for Lean's `Nat`
+in the nested shape, with the same fields as today's.
+
+**What applying it touches.** The four equation names appear 28 times in
+six files under `Aim/` and 6 times in one validation file.
+
+| File | Uses |
+| --- | --- |
+| `NaturalNumbers/Interface/NaturalNumbers.lean` | 8 |
+| `NaturalNumbers/Theorems/Addition.lean` | 7 |
+| `NaturalNumbers/Theorems/Ordering.lean` | 4 |
+| `NaturalNumbers/Theorems/LeanNatCast.lean` | 3 |
+| `NaturalNumbers/Constructions/LeanNat/Satisfies/NaturalNumbers.lean` | 4 |
+| `Aim/MetaLanguage/Nat.lean` | 2 |
+| `validation/mathlib/AimMathlibValidation/NaturalNumbers.lean` | 6 |
+
+The Zermelo certificate is a scaffold and uses none of them.
+
+**Not settled.** Each is the user's to decide.
+
+1. **When it is applied.** Recommended by Claude: immediately before the
+   laws of multiplication are stated, since those are the first theorems
+   that would be written on the new layers. The natural numbers are not
+   being worked on while relations and functions are (SET-001), so the
+   cost of waiting is not growing.
+2. **The file of the same name.**
+   [Satisfies/NaturalNumberAddition.lean](../Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean)
+   holds the general laws said of `addition N`. A class
+   `NaturalNumberAddition` would be declared under `Interface/`, so that
+   file needs another name, or its statements move beside the class.
+3. **Where `0`, `1` and the additive laws are declared.** Recommended: on
+   `[NaturalNumberAddition N]`, since none of them uses `*` or `≤`.
+4. **How a proof cites the equations.** `add_succ` would be
+   `NaturalNumberAddition.add_succ`. A proof inside `namespace
+   NaturalNumbers` that writes the bare name needs an `open` or an
+   `export`.
+
+**Not decided, and not planned: the same pattern for other number
+systems.** The conversation compared `a/b + c/d = (ad + bc)/(bd)` to
+`add_succ`. Claude's view, not a decision: the comparison holds for a
+construction, where a rational is a pair of integers and the formula
+defines `+`. It does not hold for a contract. An abstract system of
+rational numbers has no fraction among its primitives, so its contract
+states the laws and the formula is a theorem. For the natural numbers the
+defining equations can sit in the contract because the contract's own
+primitives, the base and the successor, reach every element.
 
 **Named constants in a construction.** Raised by the user on 4 December
 2026. A construction names its distinguished element and its operations

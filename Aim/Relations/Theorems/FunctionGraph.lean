@@ -31,7 +31,21 @@ of `R`. -/
 theorem totalOn_iff_subset_domain {X : Type u} {Y : Type v}
     {R : Relation X Y} {A : Set X} :
     R.TotalOn A ↔ A ⊆ R.domain := by
-  sorry
+  rw [TotalOn, domain]
+  constructor
+  . -- mp total on -> A subset domain
+    intro hXMemA
+    rw [Set.subset_def]
+    intro x hXA
+    have qq := hXMemA x hXA
+    rw [Set.mem_setOf_iff]
+    exact qq
+  . -- mpr
+    rw [Set.subset_def]
+    intro hXAY
+    intro a hXA
+    have qq := ((hXAY a) hXA)
+    exact qq
 
 /-- `R` is total on the set of all elements of `X` exactly when `R` is
 total. -/

@@ -915,6 +915,25 @@ Listing an item does not authorize work on it in an unrelated task.
   the relation of `↑` to `natCast` of
   [Archimedean.lean](Aim/Algebra/Archimedean.lean), which starts from
   the project's natural numbers.
+- **Decision (9 December 2026): the contract in layers; recorded, not
+  applied.** Decided by the user: the addition and the multiplication
+  become classes of their own, `NaturalNumberAddition` (the user's name)
+  and `NaturalNumberMultiplication`, each holding its two defining
+  equations, and `NaturalNumbers` extends the multiplication layer. The
+  laws stay theorems delivered as instances. This supersedes "no further
+  split now" of 3 December 2026. Design, the scratch check and the four
+  points not settled (when it is applied, the file already named
+  `NaturalNumberAddition.lean`, where `0`, `1` and the additive laws are
+  declared, how proofs cite the equations):
+  [the contract in layers](architecture/natural-numbers.md#the-contract-in-layers).
+  Transcript of the conversation:
+  [natural-number-addition-conversation.md](architecture/natural-number-addition-conversation.md).
+  No Lean file was changed. Applying it is not authorized by this entry;
+  it touches the four equation names in six files under `Aim/` and one
+  validation file. Done when the three classes are in
+  [Interface/NaturalNumbers.lean](Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean),
+  the addition theorems assume only the addition layer, and `lake build`
+  passes at the root and in `validation/mathlib`.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.
