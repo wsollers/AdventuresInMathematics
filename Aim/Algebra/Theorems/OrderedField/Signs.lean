@@ -26,21 +26,28 @@ universe u
   ∀ a b : F,  a < 0 → b < 0 → 0 < a * b -/
 lemma mul_pos_of_neg_of_neg {F : Type u} [OrderedField F] {a b : F}
     (ha : a < 0) (hb : b < 0) : 0 < a * b := by
-  sorry
+  have qq := mul_lt_mul_of_neg_right  ha hb
+  rw [zero_mul] at qq
+  exact qq
 
 /-- A positive element times a negative one is negative.
 
   ∀ a b : F,  0 < a → b < 0 → a * b < 0 -/
 lemma mul_neg_of_pos_of_neg {F : Type u} [OrderedField F] {a b : F}
     (ha : 0 < a) (hb : b < 0) : a * b < 0 := by
-  sorry
+  have qq := mul_lt_mul_of_neg_right ha hb
+  rw [zero_mul] at qq
+  exact qq
 
 /-- A negative element times a positive one is negative.
 
   ∀ a b : F,  a < 0 → 0 < b → a * b < 0 -/
 lemma mul_neg_of_neg_of_pos {F : Type u} [OrderedField F] {a b : F}
-    (ha : a < 0) (hb : 0 < b) : a * b < 0 := by
-  sorry
+    (ha : a < (0 : F)) (hb : (0 : F) < b) : a * b < (0 : F) := by
+  have h := mul_lt_mul_of_pos_left ha hb
+  rw [mul_zero] at h
+  rw [IsMulComm.mul_comm]
+  exact h
 
 -- ## Squares and one
 --
@@ -50,27 +57,65 @@ lemma mul_neg_of_neg_of_pos {F : Type u} [OrderedField F] {a b : F}
 /-- The square of a nonzero element is strictly positive. -/
 lemma mul_self_pos {F : Type u} [OrderedField F] {a : F}
     (ha : a ≠ 0) : 0 < a * a := by
-  sorry
+  by_cases hpos : 0 < a
+  . -- hpos : 0 < a
+    have hans := (IsMulPos.mul_pos a a hpos) hpos
+    exact hans
+  . -- hpos : ¬ (0 < a)
+    push_neg at hpos
+    have hneg : a < 0 := lt_of_le_of_ne a 0 hpos ha
+    have hans := mul_pos_of_neg_of_neg hneg hneg
+    exact hans
 
 /-- The square of any element is nonnegative. -/
-lemma mul_self_nonneg {F : Type u} [OrderedField F] (a : F) : 0 ≤ a * a := by
-  sorry
+lemma mul_self_nonneg {F : Type u} [OrderedField F] (a : F) :
+    (0 : F) ≤ a * a := by
+  by_cases ha : a = (0 : F)
+  . rw [ha, mul_zero]
+    exact le_refl (0 : F)
+  . exact le_of_lt (mul_self_pos ha)
 
 /-- One is strictly positive. -/
 lemma zero_lt_one {F : Type u} [OrderedField F] : (0 : F) < 1 := by
+  apply Classical.byContradiction
+  intro hcontra
+  push_neg at hcontra
+  have h1sq := mul_self_nonneg (1 : F)
+  rw [IsOneMul.one_mul] at h1sq
+  have hq := le_antisymm hcontra h1sq
+  have jjj : (0 : F) ≠ 1 := by
+    exact IsZeroNeOne.zero_ne_one
+  exact jjj hq.symm
 
-  sorry
 
 /-- One is nonnegative. -/
 lemma zero_le_one {F : Type u} [OrderedField F] : (0 : F) ≤ 1 := by
-  sorry
+  apply Classical.byContradiction
+  intro hcontra
+  push_neg at hcontra
+  have h1sq := mul_self_nonneg (1 : F)
+  rw [IsOneMul.one_mul] at h1sq
+  have hcontra := le_of_lt hcontra
+  have hq := le_antisymm hcontra h1sq
+  have jjj : (0 : F) ≠ 1 := by
+    exact IsZeroNeOne.zero_ne_one
+  exact jjj hq.symm
 
 /-- One is strictly positive. The same statement as `zero_lt_one`, under
 the second name Mathlib gives it.
 
   0 < 1 -/
 corollary one_pos {F : Type u} [OrderedField F] : (0 : F) < 1 := by
-  sorry
+  apply Classical.byContradiction
+  intro hcontra
+  push_neg at hcontra
+  have h1sq := mul_self_nonneg (1 : F)
+  rw [IsOneMul.one_mul] at h1sq
+  have qq := lt_or_eq_of_le hcontra
+  have hq := le_antisymm hcontra h1sq
+  have jjj : (0 : F) ≠ 1 := by
+    exact IsZeroNeOne.zero_ne_one
+  exact jjj hq.symm
 
 /-- Every element is strictly below its successor.
 

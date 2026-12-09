@@ -1262,6 +1262,13 @@ Listing an item does not authorize work on it in an unrelated task.
   radius and uses `dist_pos_of_ne` for positivity; ball containment and the
   reverse implication remain learner exercises. The metric-spaces aggregator
   build and conventions check pass.
+- **Bounded-function distance (8 December 2026):**
+  [FunctionSupremumDistance.lean](Aim/MetricSpaces/Metric/FunctionSupremumDistance.lean)
+  defines bounded functions on the closed unit interval and their supremum
+  distance over a complete ordered field. The structure
+  Boundedness uses `BddAbove` from `OrderTheory/Bounds.lean` on the set of
+  absolute values. `function_supremum_distance_metric` supplies this distance; supremum existence
+  and its five metric axiom proofs remain learner exercises.
 - **Four files added by the user (8 December 2026):**
   [MetricBalls.lean](Aim/MetricSpaces/Spaces/MetricBalls.lean),
   [MetricSubsets.lean](Aim/MetricSpaces/Spaces/MetricSubsets.lean),

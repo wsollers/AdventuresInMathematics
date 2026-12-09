@@ -2083,3 +2083,285 @@ and by `rw`; `tests/Algebra.lean` checks both.
   cancellation.
 * `Sub` for a group. A field defines `a - b` as `a + -b` itself; a second
   definition for a group would give a field two.
+
+### Q40. Proving everything Ó Searcóid's Example 1.1.17 uses (8 December 2026)
+
+**His words.** "I decided to prove all the theorems i used for searcoid
+example 1.1.17 and it is running through the signs file".
+
+**The example.** Ó Searcóid, *Metric Spaces*, Example 1.1.17, page 7: the
+functions from `[0, 1]` to `[0, 1]`, with the distance from `f` to `g` the
+supremum of `|f x - g x|`. His file is
+`Aim/MetricSpaces/Metric/FunctionSupremumDistance.lean`. It takes bounded
+functions from `[0, 1]` to `F`, which is wider than the book and is what
+the supremum needs.
+
+**Why it runs through `Signs.lean`.** The supremum exists only for a
+nonempty set, so a point of `[0, 1]` is needed. The point `0` needs
+`0 ≤ 1`, and `zero_le_one` is in `Signs.lean`.
+
+**State of `Signs.lean` (compiles).** Written by him today: `mul_self_pos`,
+`zero_lt_one`, `zero_le_one`. Each still rests on a hole: `#print axioms`
+reports `sorryAx` for all three. The holes under them:
+
+* `mul_pos_of_neg_of_neg` (used by `mul_self_pos`). It needs
+  `neg_pos_of_neg` in `Negation.lean`, which is open; `neg_mul`, `mul_neg`
+  and `neg_neg` are proved.
+* `mul_self_nonneg` (used by `zero_lt_one` and `zero_le_one`). If its
+  proof uses `le_of_eq`, that is open too, in `Preorder.lean`.
+
+**Two shorter routes, checked in a scratch file.** The comment in the file
+says `1` is the square `1 * 1`: `zero_lt_one` follows from `mul_self_pos`
+at `a := 1` with no contradiction and without `mul_self_nonneg`. And
+`zero_le_one` is `le_of_lt zero_lt_one`.
+
+**What the example needs, by status** (`#print axioms`, 8 December 2026).
+
+| Already proved | Open, with a hole of its own |
+|---|---|
+| `le_refl`, `le_trans`, `le_antisymm`, `le_of_lt`, `lt_of_le_of_ne` | `le_of_eq` |
+| `add_le_add`, `add_le_add_left`, `add_le_add_right` | `Set.mem_Icc_iff` |
+| `sub_self`, `sub_eq_zero_iff`, `sub_eq_add_neg` | `IsLUB.mem_upperBounds`, `IsLUB.le_of_mem_upperBounds`, `bddAbove_of_mem_upperBounds` |
+| `neg_mul`, `mul_neg`, `neg_neg` | `IsLUB.unique` (and `IsGreatest.unique` under it) |
+| `le_max_left`, `le_max_right`, `max_le`, `abs_eq_max` | `abs_nonneg`, `abs_zero`, `abs_eq_zero_iff`, `abs_neg`, `abs_sub_comm`, `abs_add_le` |
+| | `le_abs_self`, `neg_le_abs_self`, `abs_le_iff` (under the `abs` lemmas) |
+| | `mul_pos_of_neg_of_neg`, `mul_self_nonneg`, `neg_pos_of_neg` |
+
+**Which hole of the example uses what.**
+
+* `function_distance_values_has_lub`: completeness
+  (`IsOrderComplete.exists_isLeastUpperBound`), a point of `[0, 1]`
+  (`Set.mem_Icc_iff`, `le_refl`, `zero_le_one`), and a bound:
+  `abs_add_le`, `abs_neg`, `add_le_add`.
+* `dist_self`: `sub_self`, `abs_zero`, `IsLUB.unique`.
+* `dist_nonneg`: `abs_nonneg`, `IsLUB.mem_upperBounds`, `le_trans`.
+* `eq_of_dist_eq_zero`: `IsLUB.mem_upperBounds`, `abs_nonneg`,
+  `le_antisymm`, `abs_eq_zero_iff`, `sub_eq_zero_iff`.
+* `dist_triangle`: `abs_add_le`, `add_le_add`,
+  `IsLUB.le_of_mem_upperBounds`.
+* `dist_comm`: `abs_sub_comm`, `IsLUB.unique`.
+
+**Two things to expect.**
+
+* No lemma states `|a - b| ≤ |a - c| + |c - b|`. It comes from
+  `abs_add_le` once `a - b` is rewritten as `(a - c) + (c - b)`.
+* `dist_self` and `dist_comm` compare two values of `Classical.choose`.
+  Rewriting inside `Classical.choose` fails; the way through is that both
+  are least upper bounds of the same set, and `IsLUB.unique`.
+
+### Q41. A lemma where a move would help: `mul_neg_of_pos_of_neg` (8 December 2026)
+
+**His words.** "This lemma is one where moves would help :
+mul_neg_of_pos_of_neg : my natural algebra skill says 0 < a so a pos so can
+multiple inqualti multiply inequalit done."
+
+**His reasoning is the proof.** From `b < 0`, multiply both sides by the
+positive `a`: `a * b < a * 0`, and `a * 0 = 0`.
+
+**The move has a name here.** It is "scale by a positive" in Part 2c of
+`architecture/algebra-moves-and-certificates.md`. The lemma is in
+`Aim/Algebra/Theorems/OrderedField/Multiplication.lean`, which `Signs.lean`
+imports:
+
+| Move | Lemma | Statement |
+|---|---|---|
+| scale by a positive, factor on the left | `mul_lt_mul_of_pos_left` | `a < b → 0 < c → c * a < c * b` |
+| scale by a positive, factor on the right | `mul_lt_mul_of_pos_right` | `a < b → 0 < c → a * c < b * c` |
+| scale by a negative, factor on the left | `mul_lt_mul_of_neg_left` | `a < b → c < 0 → c * b < c * a` |
+| scale by a negative, factor on the right | `mul_lt_mul_of_neg_right` | `a < b → c < 0 → b * c < a * c` |
+
+**In Lean, the move is one line and the tidy-up is one line.**
+
+```lean
+have h := mul_lt_mul_of_pos_left hb ha   -- h : a * b < a * 0
+rw [mul_zero] at h                       -- h : a * b < 0
+exact h
+```
+
+Checked in a scratch file. The other two sign lemmas go the same way:
+`mul_neg_of_neg_of_pos` by `mul_lt_mul_of_pos_right` and `zero_mul`, and
+`mul_pos_of_neg_of_neg` by `mul_lt_mul_of_neg_left` and `mul_zero`.
+
+**What was missing was the name, not the mathematics.** The move exists as
+a stated lemma. Nothing told him that "multiply the inequality by a
+positive" is called `mul_lt_mul_of_pos_left`. This is the case the tag
+`@[aim_move]` and the tactic `moves?` of the design note are for.
+
+**The move is itself open.** All four scaling lemmas have a hole.
+`mul_zero` and `zero_mul` are proved. So the three sign lemmas become
+written, and stay unproved until the scaling lemmas are. Proving
+`mul_lt_mul_of_pos_left` from the axiom `mul_pos` is where the fine steps
+are: `0 < b - a` (`sub_pos`, open), `0 < c * (b - a)` (the axiom),
+`c * (b - a) = c * b - c * a` (`mul_sub`, proved), and `sub_pos` back.
+
+### Q42. `mul_neg_of_neg_of_pos`: which hypothesis goes where, and left or right (8 December 2026)
+
+**What he sent.** His proof of `mul_neg_of_neg_of_pos`, with no words:
+
+```lean
+have h := mul_lt_mul_of_pos_left ha hb   -- h : a * b < a * (0 : F)
+rw [mul_zero] at h                       -- h : a * b < (0 : F)
+rw [IsMulComm.mul_comm]
+exact h
+```
+
+**It compiles** (checked in a scratch file). The two comments are not what
+Lean has. The states are:
+
+| After | `h` | Goal |
+|---|---|---|
+| `have h := mul_lt_mul_of_pos_left ha hb` | `b * a < b * 0` | `a * b < 0` |
+| `rw [mul_zero] at h` | `b * a < 0` | `a * b < 0` |
+| `rw [IsMulComm.mul_comm]` | `b * a < 0` | `b * a < 0` |
+
+**What went wrong first.** The file on disk had the three lines of Q41
+pasted into this lemma: `mul_lt_mul_of_pos_left hb ha`. Q41 was for the
+other lemma, `mul_neg_of_pos_of_neg`, where `ha : 0 < a` and `hb : b < 0`.
+Here the roles are exchanged: `ha : a < 0` and `hb : 0 < b`. Lean said
+"argument `ha` has type `a < 0` but is expected to have type `0 < ?`".
+
+**How to read the scaling lemma.**
+
+```lean
+mul_lt_mul_of_pos_left  (hab : a < b) (hc : 0 < c) : c * a < c * b
+mul_lt_mul_of_pos_right (hab : a < b) (hc : 0 < c) : a * c < b * c
+```
+
+* The inequality is the first argument and the positivity the second,
+  always.
+* `left` and `right` say on which side the positive factor is put.
+
+In this lemma the positive element is `b` and the goal is `a * b < 0`, with
+`b` on the right. So the move that lands on the goal is the right one:
+`mul_lt_mul_of_pos_right ha hb : a * b < 0 * b`, then `zero_mul`. No
+commuting is needed. His version puts `b` on the left and commutes after;
+both are correct.
+
+**The two lemma names differ by one swap.** `mul_neg_of_pos_of_neg` is
+`0 < a → b < 0`, and `mul_neg_of_neg_of_pos` is `a < 0 → 0 < b`. The name
+lists the hypotheses in order.
+
+### Q43. `have gg := [IsMulInv.mul_inv] ha` in `mul_pos_of_neg_of_neg` (8 December 2026)
+
+**What he sent.** The first line of his attempt, with no words:
+
+```lean
+have gg := [IsMulInv.mul_inv] ha
+```
+
+**Lean's two messages.** "Function expected at `[?m]` but this term has
+type `List ?m`", and "`IsMulInv.mul_inv` has type
+`∀ a, a * a⁻¹ = 1` of sort `Prop` but is expected to have type … of sort
+`Type`".
+
+**Two separate things are wrong.**
+
+1. *The square brackets.* After `rw`, `[lemma]` is the list of rewrite
+   rules. After `:=` it is a term, and there `[x]` is a list with one
+   element. Lean then tries to apply a list to `ha`. To apply a lemma to a
+   hypothesis there are no brackets: `have h := lemma ha`.
+2. *The lemma.* `IsMulInv.mul_inv` says `a * a⁻¹ = 1`. `inv` there is the
+   reciprocal `a⁻¹`, not "invert the inequality". It is the group law
+   added today in Q39, and an ordered field does not have it, because `0`
+   has no reciprocal.
+
+**The move he wants.** Multiplying an inequality by a negative flips it.
+That is "scale by a negative":
+
+```lean
+mul_lt_mul_of_neg_left (hab : a < b) (hc : c < 0) : c * b < c * a
+```
+
+The inequality is the first argument, the negative factor's hypothesis the
+second, `left` puts the factor on the left, and the two sides come out
+exchanged. Here the inequality is `hb : b < 0` and the negative factor is
+`a`:
+
+```lean
+have h := mul_lt_mul_of_neg_left hb ha   -- h : a * 0 < a * b
+```
+
+The state was checked in a scratch file. The rest is as in Q41: `mul_zero`
+turns `a * 0` into `0`.
+
+**Names for the flip.** In the lemma names a flip is never written `inv`.
+It shows as `of_neg` (or `of_nonpos`) in the name and as exchanged sides in
+the statement.
+
+### Q44. `mul_lt_mul_of_neg_right`: the move is the statement, so it has to be taken apart (8 December 2026)
+
+**His words.** "Ok, here is another move worthy … this is multiply hab by
+hc and the < filps".
+
+**Yes, it is a move, and it is this lemma.** "Scale by a negative" in
+Part 2c of the design note is `mul_lt_mul_of_neg_right`. In Q41 to Q43 the
+move was used. Here it is the thing being proved, so "multiply and flip"
+cannot be the step: it is the goal. The proof has to say why the sign
+flips.
+
+**Why it flips.** A negative `c` is minus a positive: `-c` is positive. So
+scale by the positive `-c`, which does not flip, and then negate both
+sides, which does.
+
+| Step | Move | Lemma | State after |
+|---|---|---|---|
+| 1 | a negative has a positive negation | `neg_pos_of_neg hc` | `h1 : 0 < -c` |
+| 2 | scale by a positive, on the right | `mul_lt_mul_of_pos_right hab h1` | `h2 : a * -c < b * -c` |
+| 3 | pull the minus out of each product | `mul_neg`, twice | `h2 : -(a * c) < -(b * c)` |
+| 4 | negate both sides, the order flips | `neg_lt_neg_iff (a * c) (b * c)`, left to right | `b * c < a * c` |
+
+The four states were checked in a scratch file. Step 4 is where the flip
+happens, and it is the only place.
+
+**Status of the pieces.** `mul_neg` is proved. `neg_pos_of_neg`,
+`mul_lt_mul_of_pos_right` and `neg_lt_neg_iff` have holes.
+
+**The tower he is in, from the top down.**
+
+1. The three sign lemmas of `Signs.lean`: one scaling move each (Q41 to
+   Q43).
+2. The four scaling lemmas of `Multiplication.lean`. The two negative ones
+   go by the table above. The two positive ones go from the axiom
+   `mul_pos`: `sub_pos`, the axiom, `mul_sub`, `sub_pos` back.
+3. Under those: `sub_pos` in `Subtraction.lean`, and `neg_pos_of_neg` and
+   `neg_lt_neg_iff` in `Negation.lean`. These come from adding to both
+   sides of an inequality, which is proved (`add_lt_add_right`).
+
+Proving from the bottom up means nothing cited is still open when it is
+used.
+
+### Q45. `mul_lt_mul_of_pos_left`, written by Claude at his request (8 December 2026)
+
+**His words.** "Do this one: mul_lt_mul_of_pos_left".
+
+**The proof**, in `Aim/Algebra/Theorems/OrderedField/Multiplication.lean`:
+
+```lean
+proposition mul_lt_mul_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
+    (hab : a < b) (hc : 0 < c) : c * a < c * b := by
+  have hdiff : 0 < b - a := sub_pos.mpr hab
+  have hprod := IsMulPos.mul_pos c (b - a) hc hdiff
+  rw [mul_sub] at hprod
+  exact sub_pos.mp hprod
+```
+
+| After | State |
+|---|---|
+| `have hdiff` | `hdiff : 0 < b - a` |
+| `have hprod` | `hprod : 0 < c * (b - a)` |
+| `rw [mul_sub] at hprod` | `hprod : 0 < c * b - c * a` |
+| `exact sub_pos.mp hprod` | done |
+
+**The idea.** The only axiom about `*` and the order is `mul_pos`: a
+product of two positive elements is positive. It speaks of positive
+elements, not of two sides of an inequality. So turn the inequality into a
+positive element (`sub_pos`), use the axiom, and turn back.
+
+**Why `.mpr` then `.mp`.** `sub_pos : 0 < a - b ↔ b < a`. From `a < b` to
+`0 < b - a` is right to left, `.mpr`. From `0 < c * b - c * a` to
+`c * a < c * b` is left to right, `.mp`.
+
+**Status.** The file builds. The proof is written and rests on `sub_pos`,
+which is open in `Subtraction.lean`; `mul_sub` is proved.
+`mul_lt_mul_of_pos_right` is the same proof with `sub_mul` in place of
+`mul_sub`, and is still open.

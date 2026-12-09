@@ -28,7 +28,14 @@ proposition mul_lt_mul_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
 /-- Multiplication by a positive left factor preserves `<`. -/
 proposition mul_lt_mul_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
     (hab : a < b) (hc : 0 < c) : c * a < c * b := by
-  sorry
+  -- `a < b` says that the difference `b - a` is positive.
+  have hdiff : 0 < b - a := sub_pos.mpr hab
+  -- The axiom: the product of two positive elements is positive.
+  have hprod := IsMulPos.mul_pos c (b - a) hc hdiff
+  -- Distribute `c` over the difference: `0 < c * b - c * a`.
+  rw [mul_sub] at hprod
+  -- A positive difference says the order again.
+  exact sub_pos.mp hprod
 
 /-- Multiplication by a nonnegative right factor preserves `≤`. -/
 proposition mul_le_mul_of_nonneg_right {F : Type u} [OrderedField F] {a b c : F}
@@ -43,7 +50,12 @@ proposition mul_le_mul_of_nonneg_left {F : Type u} [OrderedField F] {a b c : F}
 /-- Multiplication by a negative right factor reverses `<`. -/
 proposition mul_lt_mul_of_neg_right {F : Type u} [OrderedField F] {a b c : F}
     (hab : a < b) (hc : c < 0) : b * c < a * c := by
-  sorry
+  have hh := neg_pos_of_neg hc
+  have ff := mul_lt_mul_of_pos_right hab hh
+  rw [mul_neg, mul_neg] at ff
+  have hrev := neg_lt_neg ff
+  rw [neg_neg, neg_neg] at hrev
+  exact hrev
 
 /-- Multiplication by a negative left factor reverses `<`. -/
 proposition mul_lt_mul_of_neg_left {F : Type u} [OrderedField F] {a b c : F}
