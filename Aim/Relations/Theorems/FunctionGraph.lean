@@ -52,8 +52,15 @@ theorem totalOn_iff_subset_domain {X : Type u} {Y : Type v}
 total. -/
 theorem totalOn_univ_iff {X : Type u} {Y : Type v} {R : Relation X Y} :
     R.TotalOn Set.univ ↔ R.Total := by
-
-  sorry
+  rw [TotalOn, Set.univ, Total]
+  constructor
+  . -- total on everything -> total
+    intro hTotalOn x
+    have hxUniv : x ∈ {_x : X | True} := Set.mem_setOf_iff.mpr trivial
+    exact hTotalOn x hxUniv
+  . -- total -> total on everything
+    intro hTotal x _
+    exact hTotal x
 
 end Relation
 end Aim
