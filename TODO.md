@@ -128,6 +128,25 @@ Listing an item does not authorize work on it in an unrelated task.
   the full validation package fails in `NaturalNumbers.lean` on a duplicate
   `pushAttr` registration, outside this path change.
 - **Status:** active (started 1 December 2026 with the type of relations).
+- **Direction (9 December 2026), by the user:** relations first, then
+  functions; metric spaces are parked until then (ANA-001). His words: "I
+  am leary of putting these in till we go through functions" and "I still
+  need to know these theorems especially for higher up things". Main
+  reading, as he named it: Suppes, *Axiomatic Set Theory*; Enderton,
+  *Elements of Set Theory*; Givant, *Introduction to Relation Algebras*
+  ("just a smidge of that one"). In the library on that day: Enderton
+  (chapter 3, "Relations and Functions", pp. 35 to 65) and Givant
+  (chapter 1, "The calculus of relations", pp. 1 to 27). Suppes,
+  *Axiomatic Set Theory*, is not in the library; Suppes, *Introduction to
+  Logic*, is. First consumers waiting in ANA-001: `range` and `Injective`
+  of a function, a set used as a type, and `Map`. Sketches of the
+  function file and of `Map` compiled in scratch that day and were not
+  written (Q60, Q62 and Q63 of
+  [the working notes](Aim/Topology/Topology/NOTES.md)). Open on that day:
+  four proofs in `Aim/Relations/Theorems/` (`mem_converse_iff`,
+  `converse_converse`, `totalOn_iff_subset_domain`, `totalOn_univ_iff`)
+  and one in `Aim/Functions/Theorems/Graph.lean`
+  (`total_and_singleValued_iff`).
 - **Scope:** introduce sibling `Aim/Relations` and `Aim/Functions` developments
   when their first definitions are needed, including composition and identities;
   follow with function images, preimages, and their set laws.
@@ -1292,6 +1311,19 @@ Listing an item does not authorize work on it in an unrelated task.
   proofs, one step at a time, in the order of the list named under "Order
   of work" below; Claude verifies and coaches and does not write into
   `Aim/` unless asked.
+- **Parked (9 December 2026), by the user:** "lets unfortuneatly park
+  metric spaces and transition to relations then to functions". Sections
+  1.2 to 1.5 of Ó Searcóid use the range and injectivity of a function, a
+  set used as a type, and functions whose domain is a set; none of these
+  is written, and he will not put them in before the function material is
+  worked through. The work now is SET-001. Left as it is: Example 1.1.17
+  in [FunctionSupremumDistance.lean](Aim/MetricSpaces/Metric/FunctionSupremumDistance.lean)
+  (the supremum's existence and the five metric axioms are open), and the
+  empty files under `Aim/MetricSpaces/Spaces/`. The inventory of what each
+  section needs is Q62 of [the working notes](Aim/Topology/Topology/NOTES.md).
+  **Revisit trigger:** the function layer of SET-001 has `range`,
+  `Injective`, a set used as a type and, if he still wants it, `Map`.
+  Resume at Ó Searcóid section 1.2.
 - **Order of work (6 December 2026):** the section "Order of work: the gaps
   sorted by dependence" of the
   [spaces and Euclidean notes](architecture/spaces-and-euclidean-notes.md)

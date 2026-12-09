@@ -2704,3 +2704,455 @@ same work; the lemma says what the step is.
 `|f x - g x|` is at most the distance", used for `dist_nonneg` and
 `eq_of_dist_eq_zero`. `IsLUB.le_of_mem_upperBounds` is "a bound for every
 `|f x - g x|` is a bound for the distance", used for `dist_triangle`.
+
+### Q55. What did the algebra refactor leave out? (8 December 2026)
+
+**His words.** "I didn't expect doing this one metric space example to be
+so long. but it will get better as opens decrease. I do still there was
+something the algebra refactor that we forgot".
+
+**The example, in numbers.** Of the 38 lemmas listed in Q40 for
+Example 1.1.17, 15 were fully proved this morning and 26 are now
+(`#print axioms`, after commit `18f9523`). The 12 still resting on a hole:
+`zero_le_one`, `zero_lt_one`, `mul_self_nonneg`, `mul_self_pos`,
+`mul_pos_of_neg_of_neg`, `neg_pos_of_neg`, `neg_pos`, `le_of_eq`,
+`abs_nonneg`, `abs_le_iff`, `IsLUB.unique`, `bddAbove_of_mem_upperBounds`.
+
+**What the refactor did today.** The general laws of a binary operation
+with `addition` and `multiplication`; the natural numbers' addition stated
+in those laws, in one file; the group bundles; a field as a declared
+abelian group.
+
+**What it did not do.** Checked against the design note, the errata and
+ALG-001. Claude cannot tell which of these he has in mind.
+
+| # | Left out | Where it is written down |
+|---|---|---|
+| 1 | The multiplication twin of everything done for addition on the natural numbers: seven laws, `CommSemiring N`, and a file like `NaturalNumberAddition.lean` for `*` | ALG-001; NAT-001 holds the theorems back |
+| 2 | The same one-file statement for a field: its `+` and `*` in the general laws | his question of this morning, "having N or other system prove they belong" |
+| 3 | A field as a declared `CommSemiring` and `AddCancelCommMonoid`; only `AddCommGroup` is declared | ALG-001, "two links do not hold" |
+| 4 | Ring, commutative ring, integral domain | design note Part 3; `AGENTS.md` |
+| 5 | An ordered bundle below `OrderedField` | ALG-001 gap 1; ALG-002 waits on it |
+| 6 | Weakening a lemma when it is proved. Every lemma proved today still asks for `[OrderedField F]`. It cannot be done before row 5 exists | design note Part 3; errata E-02 |
+| 7 | Short names for multiplication asking only for their law: `mul_one`, `add_mul`, and now `neg_add`, `inv_mul` | errata E-01 |
+| 8 | Inverse and cancellation laws for a general operation | SET-001 track A |
+| 9 | For `+` on the natural numbers, Landau's Theorem 4 (only one operation satisfies the two equations) and a non-example. The contract's docstring says the theorem "is proved about it"; nothing states it | design note Part 1 |
+| 10 | The move tag and `moves?`; the five moves not stated | design note Part 2 |
+| 11 | `Sub` for a group | Q39 |
+
+**Claude's guess** at the forgotten one: row 1 or row 2, because his
+question this morning named "Addition and Multiplication" and "N or other
+system", and only addition on `N` was done.
+
+### Q56. The forgotten piece: an ordered bundle below `OrderedField` (9 December 2026)
+
+**His words.** "I think it was 5, because i kept getting lost in the source
+tree but that was vs codes fault i think."
+
+**What row 5 is.** No class joins `+` and `≤` below `OrderedField`. The
+order ladder stops at `TotalOrder`, the algebra ladder at `CommSemiring`
+and the groups, and `OrderedField` is the first class that has both. That
+is ALG-001, gap 1.
+
+**What the plan says.** An ordered bundle under `OrderedField` can be
+written as `CommSemiring`, `TotalOrder`, `IsAddLEAddRight` and `IsMulPos`
+(design note, Part 3). ALG-002, `abs` for the integers, waits on it. Until
+it exists every ordered lemma asks for `[OrderedField F]`, so none of
+today's proofs applies to the natural numbers or the integers.
+
+**Not built.** He did not ask for it, and the rule is to prove what is
+stated before building the next thing. The folders stay as they are
+(`Theorems/OrderedField/` split by topic, ALG-003).
+
+### Q57. Example 1.1.17: where it stands and how the proof goes (9 December 2026)
+
+**His words.** "Lets talk about example 1.1.17".
+
+**The book.** Ó Searcóid, *Metric Spaces*, Example 1.1.17, p. 7 (PDF 26),
+read again today. `F` is the set of functions from `[0, 1]` to `[0, 1]`
+and `s(f, g) = sup{|f(x) - g(x)| : x ∈ [0, 1]}`. His order: `s` is
+symmetric with values in `R⊕`; `s(f, f) = 0`; `s(f, g) = 0` forces
+`f(x) = g(x)` for every `x`; for the triangle inequality, the pointwise
+inequality first, then each term is at most its supremum, then the bound
+passes to the supremum (he cites B.6.6).
+
+**One difference in the file.** The book's functions land in `[0, 1]`, so
+they are bounded for free. `BoundedUnitIntervalFunction` allows any
+bounded function into `F` and carries the bound as a hypothesis. It is
+more general and costs one extra step in the existence proof.
+
+**The whole example is two facts about a supremum, used six times.**
+Neither is stated in the file yet.
+
+| | Statement | From |
+|---|---|---|
+| A | for every `x`, `abs (f x - g x) ≤ function_supremum_distance f g` | `IsLUB.mem_upperBounds` |
+| B | if `abs (f x - g x) ≤ b` for every `x`, then `function_supremum_distance f g ≤ b` | `IsLUB.le_of_mem_upperBounds` |
+
+Both are the lemmas of Q54 with the set-builder opened. With A and B no
+proof looks inside `Classical.choose`.
+
+| Piece | Route | Needs besides A and B |
+|---|---|---|
+| the supremum exists | completeness; nonempty by the point `0`; bounded by `mf + mg` | `zero_le_one`, `abs (a - b) ≤ abs a + abs b` |
+| `dist_self` | `≤ 0` by B, `0 ≤` by A at one point, `le_antisymm` | `sub_self`, `abs_zero`, a point of `[0, 1]` |
+| `dist_nonneg` | `0 ≤ abs (..) ≤` the distance | `abs_nonneg`, a point of `[0, 1]` |
+| `eq_of_dist_eq_zero` | A with the distance `0`, so each `abs (..) = 0` | `abs_nonneg`, `abs_eq_zero_iff`, `sub_eq_zero_iff`, `funext`, `Subtype.ext` |
+| `dist_triangle` | B; pointwise inequality, then A twice | `abs (a - c) ≤ abs (a - b) + abs (b - c)`, `add_le_add` |
+| `dist_comm` | B in each direction, `le_antisymm` | `abs_sub_comm` |
+
+All seven compiled with proofs in scratch files (`Ex1117Routes.lean`,
+`Ex1117Exists.lean`). `IsLUB.unique` is not needed after all; Q40 said it
+was.
+
+**Two statements are missing from `AbsoluteValue.lean`.** Both follow
+from `abs_add_le`, which is fully proved, and both compiled fully proved
+in scratch:
+
+- `abs (a - c) ≤ abs (a - b) + abs (b - c)`, the three-point form;
+- `abs (a - b) ≤ abs a + abs b`.
+
+**What is still open underneath.** Four lemmas with their own hole carry
+everything else: `neg_pos`, `neg_le_neg`, `sub_pos` (under `zero_le_one`)
+and `abs_of_neg` (under `abs_nonneg`). The example needs the point `0` of
+`[0, 1]`, and that is the only reason it needs `zero_le_one`.
+
+### Q58. Domain and codomain on a function (9 December 2026)
+
+**His words.** "The file is still super noisy. What would it look like if
+we added domain and codomain to our Function?"
+
+**Where the noise is.** `FunctionSupremumDistance.lean` has two subtypes
+written out by hand: `UnitInterval F := {x : F // x ∈ Set.Icc 0 1}` and
+`BoundedUnitIntervalFunction F := {f : UnitInterval F → F // BddAbove ..}`.
+Every use then says `f.val x`.
+
+**Our function today.** `Aim/Functions/Interface/Function.lean`: a
+function from `X` to `Y` is Lean's `f : X → Y`, where `X` and `Y` are
+types. A set cannot stand on either side of the arrow yet.
+
+**Reading 1: the sets go in the arrow.** This is the coercion he decided
+on 7 December 2026 for spaces (a set used as a type is the type of its
+elements). It is not in `Aim/` yet. With it:
+
+```lean
+def unitInterval (F : Type v) [OrderedField F] : Set F := Set.Icc 0 1
+
+def distance_values {F : Type v} [OrderedField F]
+    (f g : unitInterval F → unitInterval F) : Set F :=
+  {d | ∃ x : unitInterval F, d = abs ((f x : F) - g x)}
+```
+
+That is the book's sentence: "the set of functions from `[0, 1]` to
+`[0, 1]`". What changes:
+
+| | Now | With the sets in the arrow |
+|---|---|---|
+| the interval | a subtype written by hand | a set, `Set.Icc 0 1` |
+| the function type | a subtype of functions with a bound | `unitInterval F → unitInterval F` |
+| a value | `f.val x` | `f x`, read in `F` as `(f x : F)` |
+| bounded above | a hypothesis carried by each function | automatic: every value is in `[0, 1]`, so `1 + 1` is a bound |
+| `f = g` | `Subtype.ext`, then `funext` | `funext`, then `Subtype.ext` |
+| goal display | `f.val x` | `↑(f x)` |
+
+The codomain earns its place: the fact `0 ≤ f x ∧ f x ≤ 1` comes out of
+`(f x).property` and `Set.mem_Icc_iff`. The existence of the supremum
+compiled this way in a scratch file with no boundedness hypothesis.
+
+**The display needs two lines.** With the bare coercion the InfoView
+prints `{ x // x ∈ unitInterval F }` and `(f x).val`. Naming the element
+type (`Elem S`) and marking it and `Subtype.val` with `@[coe]` gives
+`↑(unitInterval F) → ↑(unitInterval F)` and `abs (↑(f x) - ↑(g x))`.
+Checked in a scratch file.
+
+**Cost.** It is the book's example and no longer the more general one:
+bounded functions from `[0, 1]` into all of `F` are not covered. They
+would be `unitInterval F → F` with a boundedness hypothesis, as now.
+
+**Reading 2: a structure that stores `domain` and `codomain`.** The
+textbook triple, with `toFun : X → Y` on the whole type and a proof that
+the domain maps into the codomain. Two such objects can agree at every
+point of the domain and still be different, because they differ off it
+(compiled: `fun _ => 0` and `fun n => n` on the domain `{0}`). Then
+`s(f, g) = 0` no longer gives `f = g`, which is axiom 3 of this example.
+The file's own docstring names this hazard. Claude's recommendation is
+reading 1.
+
+**Where the coercion would live.** It uses only membership, so it may go
+in a set interface file; it does not need `TypedSet.lean`. Not written.
+
+### Q59. "This is a function restriction", and the example came too early (9 December 2026)
+
+**His words.** "This is a function restriction. Domain \inter Icc 0 1. He
+should have really kept this example for later after subspaces and such".
+
+**What the book says a restriction is.** Ó Searcóid, Definition B.13.1,
+p. 263 (PDF 279): `f` is a restriction of `g` when `dom(f) ⊆ dom(g)` and
+`f(x) = g(x)` for all `x ∈ dom(f)`; then `f` is written `g|A` with
+`A = dom(f)`. A function in the book has its own domain. The members of
+`F` in Example 1.1.17 are the functions whose domain is `[0, 1]`. Each is
+a restriction of many functions on `R`, but `F` is not made by
+restricting.
+
+**Why the difference matters here.** Two functions on `R` with the same
+restriction to `[0, 1]` are at supremum distance `0` on `[0, 1]` and are
+not equal. So the distance is a metric on the restricted functions and
+not on the functions on `R`. In Lean, restriction is the map
+`(F → F) → (↥S → F)`, and its target is the type of Q58, reading 1. The
+two ideas use the same step: a set used as a type.
+
+**He is right about the order, for the Lean.** In the book `[0, 1]` is a
+set and a function from a set needs nothing. In Lean that sentence needs
+the set-to-type step, and that is the step a metric subspace needs
+(Definition 1.3.1, p. 10; step 11 of the order of work). The example is
+its first consumer, two sections early.
+
+**The book does come back to it.** Section 7.4, "Spaces of Bounded
+Functions", p. 107 (PDF 124). Definition 7.4.1: `B(X, Y)` is the set of
+bounded functions from a set `X` to a metric space `Y`. Theorem 7.4.2:
+for `X` a non-empty set and `(Y, e)` a non-empty metric space,
+`s(f, g) = sup{e(f(x), g(x)) : x ∈ X}` is a metric on `B(X, Y)`. The proof
+is the proof of Example 1.1.17 with `e` in place of `|· - ·|`, plus a
+first step that the supremum is finite.
+
+**What that means for the file.** In Theorem 7.4.2 `X` is any set, so in
+Lean it is a type and no subtype is needed for the domain. The distance
+of `Y` replaces `abs (a - b)`, so the proof cites the metric axioms of
+`Y` and the two supremum facts A and B of Q57, and no `abs` lemma.
+`BoundedUnitIntervalFunction` is already halfway there: it is `B(X, Y)`
+with `X` the unit interval and `Y` the line. Claude's reading, not a
+decision.
+
+**Not wasted.** The `abs` and order lemmas he proved make the line a
+metric space, which is the `Y` of the theorem; A and B carry over as they
+are.
+
+### Q60. A function as a type, with a set for its domain (9 December 2026)
+
+**His words.** "We have graph. But what we need Is Function as a type. Then
+we can say the MetricSpace = Functions On the complete Ordered Field
+intersect [0,1] to the complete_ordered_field. It would be nice if it new
+it was bounded. But it isn't programming".
+
+**It is already designed.** `architecture/relations-functions-maps.md`
+(29 November 2026), level 3:
+
+```lean
+structure Map {X : Type u} {Y : Type v} (A : Set X) (B : Set Y) where
+  toFun  : {x : X // x ∈ A} → Y
+  mapsTo : ∀ x, toFun x ∈ B
+```
+
+| Level | Lean type | Knows |
+|---|---|---|
+| relation | `Relation X Y` | its pairs |
+| bare function | `X → Y` | its rule; the domain and codomain are whole types |
+| map | `Map A B` | its rule, its domain `A : Set X`, its codomain `B : Set Y` |
+
+Only `graph` is written. The design says each deferred part waits for a
+first consumer; this example is one.
+
+**The example on it.** Compiled in a scratch file, statements only (the
+five metric axioms and the existence of the supremum left open there):
+
+```lean
+def unitInterval (F : Type v) [OrderedField F] : Set F := Set.Icc 0 1
+
+def distance_values {F : Type v} [OrderedField F]
+    (f g : Map (unitInterval F) (unitInterval F)) : Set F :=
+  {d | ∃ x, d = abs (f x - g x)}
+
+noncomputable instance {F : Type v} [CompleteOrderedField F] :
+    MetricSpace (Map (unitInterval F) (unitInterval F)) F where
+  dist := supremum_distance
+  ...
+```
+
+- `Map (unitInterval F) (unitInterval F)` is "the functions from `[0, 1]`
+  to `[0, 1]`", a type, so it can be the carrier of `MetricSpace`.
+- `f x` is a value in `F` with no coercion: only the domain is a subtype.
+  The codomain is the proof `f.mapsTo x`, which gives
+  `0 ≤ f x ∧ f x ≤ 1` through `Set.mem_Icc_iff`.
+- After the instance the distance is `dist f g`.
+- `Map.ext`: two maps of the same type that agree on `A` are equal.
+  Nothing outside `A` is stored (the hazard of Q58, reading 2, is gone).
+- "Functions from `[0, 1]` to the field" is `Map (unitInterval F) Set.univ`.
+
+Against Q58, reading 1 (`↥A → ↥B`): the same information; `Map` keeps the
+values in `Y`, so the arithmetic has no `↑`, and it is a named type.
+
+**"It would be nice if it knew it was bounded."** It cannot, and that is
+mathematics, not a limit of the language: a function from `[0, 1]` to the
+field need not be bounded (`f 0 = 0`, `f x = 1/x` otherwise). Three ways
+the fact becomes available:
+
+| How | Where it lives | Book |
+|---|---|---|
+| the codomain is a bounded set | `f.mapsTo`, in the type `Map A B` | Example 1.1.17: functions into `[0, 1]` |
+| the type is the bounded functions | a hypothesis carried with `f` | `B(X, Y)`, Definition 7.4.1 |
+| a theorem proves it | continuity on a closed bounded interval | later |
+
+His present file is the second row. The first row is the book's own
+example, and there the type does know.
+
+### Q61. "Two compact topological spaces and continuous maps between them" (9 December 2026)
+
+**His words.** "This is where lean is so far ahead. This is 2 compact
+topological spaces and a collection of continuous maps between them
+pointwise".
+
+**Where that is true, and where it is one step past the example.**
+
+| | Functions | Why the supremum is finite | Where |
+|---|---|---|---|
+| Example 1.1.17 | all functions `[0, 1] → [0, 1]`; no continuity, no topology | the codomain is a bounded set | Ó Searcóid p. 7 |
+| `B(X, Y)` | bounded functions from a set `X` to a metric space `Y` | boundedness is assumed | Definition 7.4.1, Theorem 7.4.2, p. 107 |
+| `C(X, Y)` | continuous bounded functions between metric spaces, a metric subspace of `B(X, Y)` | boundedness is assumed, or follows when `X` is compact | Definition 8.9.1, p. 142 (PDF 159) |
+
+His sentence is the third row. The example is the first: it uses neither
+compactness nor continuity.
+
+**Mathlib** (read in the copy under `validation/mathlib`):
+
+- `BoundedContinuousFunction α β`, written `α →ᵇ β`, for a topological
+  space `α` and a metric space `β`
+  (`Topology/ContinuousMap/Bounded/Basic.lean`). The distance is the
+  least bound, `sInf {C | 0 ≤ C ∧ ∀ x, dist (f x) (g x) ≤ C}`, and
+  `dist_eq_iSup` says it is the supremum.
+- `dist_le : dist f g ≤ C ↔ ∀ x, dist (f x) (g x) ≤ C`. This is facts A
+  and B of Q57 in one statement.
+- `C(α, β)` for a compact `α` gets its distance through
+  `ContinuousMap.equivBoundedOfCompact`
+  (`Topology/ContinuousMap/Compact.lean`). Only the domain has to be
+  compact.
+
+**"Pointwise".** The distance is the supremum of the pointwise distances.
+Convergence in it is uniform convergence, which is stronger than
+pointwise convergence; the book separates the two in section 7.7.
+
+### Q62. What sections 1.2 to 1.5 need from functions (9 December 2026)
+
+**His words.** "I think we may have to do this searcoid seems to use a lot
+of maps in the first couple of pages as well as isometries and
+sub/superspaces."
+
+**Read today:** Ó Searcóid pp. 9 to 12 (PDF 28 to 31).
+
+| Place | What the book writes | What it is in Lean | Needs |
+|---|---|---|---|
+| Def. 1.2.1 | the point function `x ↦ d(z, x)` on `X` | a bare function `X → R` | nothing new |
+| Def. 1.2.1 | `δ(X)`, the set of all point functions | the range of `z ↦ δ_z`, a `Set (X → R)` | `range` of a function |
+| Thm. 1.2.2 | `z ↦ δ_z` is bijective from `X` onto `δ(X)` | injective, and its range is `δ(X)` | `Injective`, `range` |
+| Def. 1.2.5 | `u : X → R⊕` pointlike | `u : X → R` with `0 ≤ u a` | nothing new |
+| Thm. 1.2.6 | `0 ∈ u(X)` | `0 ∈ range u` | `range` |
+| Def. 1.3.1 | `X` a subset of `Y`, `d` a restriction of `e` | the metric space on `↥S` | a set used as a type |
+| Def. 1.4.1 | `φ : X → Y` an isometry | a property of a bare function | nothing new |
+| Def. 1.4.1 | `(φ(X), e)`, an isometric copy | the subspace on `↥(range φ)` | `range`, a set used as a type |
+| after 1.4.1 | `φ⁻¹ : φ(X) → X` is an isometry | a function whose domain is a set | a set used as a type, or `Map` |
+| Ex. 1.4.4 | `f : Z → X` injective induces a metric on `Z` | a bare function | `Injective` |
+| 1.5 | the pointlike functions as a metric space | a set of functions used as a type | a set used as a type |
+
+All of these compiled as statements in a scratch file (`Sec12to14.lean`),
+proofs left open there.
+
+**So "this" is three things, and the pages need them in this order.**
+
+1. `range` and `Injective` for a bare function: stages 3 and 4 of
+   `architecture/relations-functions-maps.md`. Neither is written
+   (`Relation.range` is). By the decision of 3 December each is the
+   relation's definition applied to `graph f`, with one theorem giving the
+   textbook form.
+2. A set used as a type: decided on 7 December, not written. Every
+   subspace, `φ(X)` and section 1.5 need it.
+3. `Map A B`: stage 5. Nothing on these four pages is impossible without
+   it once 2 exists. It is the better type when both the domain and the
+   codomain are sets and the values should stay in the ambient type
+   (Example 1.1.17, `φ⁻¹ : φ(X) → X`, "bijective from `X` onto `δ(X)`").
+
+**Claude's reading.** He is right that the function layer has to come
+before these sections. Most of what they use is the bare function with
+`range` and `Injective`, and the set as a type; `Map` is third.
+
+### Q63. What the function file looks like (9 December 2026)
+
+**His words.** "what does Function look like".
+
+**A function is not a new type.** `f : X → Y` is Lean's function and `f x`
+is its value (the docstring of `Aim/Functions/Interface/Function.lean`).
+"Function" is a file of names for things about `f`. Today it has one:
+`graph`.
+
+**The pattern, from the decision of 3 December.** Each name is defined
+once, on relations, and the function's name is that definition applied to
+`graph f`. One theorem then gives the textbook form in terms of `f x`.
+
+```lean
+def range {X : Type u} {Y : Type v} (f : X → Y) : Set Y :=
+  (graph f).range
+
+theorem mem_range_iff {X : Type u} {Y : Type v} {f : X → Y} {y : Y} :
+    y ∈ range f ↔ ∃ x : X, y = f x
+```
+
+| Name | On relations | Textbook form, the theorem |
+|---|---|---|
+| `range f` | `Relation.range`, written | `y ∈ range f ↔ ∃ x, y = f x` |
+| `image f S` | `Relation.image`, not written | `y ∈ image f S ↔ ∃ x, x ∈ S ∧ y = f x` |
+| `preimage f T` | `Relation.preimage`, not written | `x ∈ preimage f T ↔ f x ∈ T` |
+| `Injective f` | `Relation.Injective`, not written | `Injective f ↔ ∀ a b, f a = f b → a = b` |
+| `Surjective f` | `Relation.Surjective`, not written | `Surjective f ↔ ∀ y, ∃ x, y = f x` |
+| `Bijective f` | | `Injective f ∧ Surjective f` |
+
+All of it compiled with every proof in a scratch file
+(`FunctionSketch.lean`); each theorem is a few lines through
+`mem_graph_iff`, which he proved.
+
+**In use, the relation never shows.** A proof starts with
+`rw [injective_iff]` or `rw [mem_range_iff]` and continues with `f x`.
+
+**Not in this file:** `fiber`, the properties relative to a set
+(`MapsTo`, `InjOn`, ...), inverses, and `Map`. The design has them at
+stages 3 to 7.
+
+### Q64. Metric spaces parked; relations, then functions (9 December 2026)
+
+**His words.** "I am leary of putting these in till we go through
+functions. so lets unfortuneatly park metric spaces and transition to
+relations then to functions. I still need to know these theorems
+especially for higher up things. The main reading will be Axiomatic Set
+Theory - suppes, Elements of Set Theory - Enderton, Introduction to
+Relation Algebras - Givant (just a smidge of that one)".
+
+**Recorded** in `TODO.md`: ANA-001 is parked with a revisit trigger, and
+SET-001 has the direction and the reading. Nothing under `Aim/` was
+written; the sketches of Q60, Q62 and Q63 stay in scratch.
+
+**The books in the library.**
+
+| Book | In the library | Where relations and functions are |
+|---|---|---|
+| Suppes, *Axiomatic Set Theory* | no | — |
+| Enderton, *Elements of Set Theory* | yes | chapter 3, "Relations and Functions", pp. 35 to 65: ordered pairs 35, relations 39, n-ary relations 41, functions 42, infinite Cartesian products 54, equivalence relations 55, ordering relations 62 |
+| Givant, *Introduction to Relation Algebras* | yes, as "Introduction to Relational Algebras" | chapter 1, "The calculus of relations", pp. 1 to 27; exercises from p. 28 |
+
+Suppes, *Introduction to Logic*, is in the library (chapters 10 and 11,
+"Relations" and "Functions"); it is a different book.
+`Aim/Relations/READINGS.MD` said the same of *Axiomatic Set Theory* on
+1 December.
+
+**Where relations and functions stand in the repo.**
+
+- Written on relations: `Relation`, `domain`, `range`, `converse`,
+  `SingleValued`, `Total`, `TotalOn`.
+- Written on functions: `graph`.
+- Open proofs, five: `mem_converse_iff`, `converse_converse`,
+  `totalOn_iff_subset_domain`, `totalOn_univ_iff` (relations), and the
+  forward half of `total_and_singleValued_iff` (functions).
+- Not written: composition, identity, image, preimage, restriction,
+  `Injective`, the duality theorems, `IsFunctionGraph`, and stages 3 to 7
+  of `architecture/relations-functions-maps.md`.
+
+**Where to pick up.** The five open proofs come first (the rule of proving
+what is stated before stating more). The reading for them is Enderton,
+"Relations", from p. 39, and "Functions", from p. 42. The page numbers are
+from the table of contents; the sections were not read today.
