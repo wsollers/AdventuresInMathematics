@@ -319,6 +319,20 @@ Listing an item does not authorize work on it in an unrelated task.
   `totalOn_iff_subset_domain` and `totalOn_univ_iff` in
   `Aim/Relations/Theorems/FunctionGraph.lean`, and one stub in
   `Aim/Functions/Theorems/Graph.lean`.
+- **Progress (9 December 2026, later): the first half of rank 2 is
+  stated, on the user's instruction ("Add the next three theorems for
+  relations").** The learner proved `totalOn_iff_subset_domain` that day.
+  Written as learner stubs in
+  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean), with no
+  new definition: `domain_union`, `domain_inter_subset` and
+  `subset_domain_sdiff` (Suppes, Theorems 5, 6 and 7, p. 60). Each was
+  proved in a scratch file from `mem_domain_iff` and the membership
+  lemmas, so each is provable as stated. Evidence:
+  `lake build Aim.Relations.Theorems.Relation` succeeds with three
+  `sorry` warnings, and the conventions check passes. Not written: the
+  second half of rank 2, the same three statements for the range (Suppes,
+  Theorems 8, 9 and 10). Still open besides these three: `totalOn_univ_iff`
+  and one stub in `Aim/Functions/Theorems/Graph.lean`.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
@@ -915,8 +929,8 @@ Listing an item does not authorize work on it in an unrelated task.
   the relation of `↑` to `natCast` of
   [Archimedean.lean](Aim/Algebra/Archimedean.lean), which starts from
   the project's natural numbers.
-- **Decision (9 December 2026): the contract in layers; recorded, not
-  applied.** Decided by the user: the addition and the multiplication
+- **Decision (9 December 2026): the contract in layers; applied the same
+  day (next entry).** Decided by the user: the addition and the multiplication
   become classes of their own, `NaturalNumberAddition` (the user's name)
   and `NaturalNumberMultiplication`, each holding its two defining
   equations, and `NaturalNumbers` extends the multiplication layer. The
@@ -928,12 +942,37 @@ Listing an item does not authorize work on it in an unrelated task.
   [the contract in layers](architecture/natural-numbers.md#the-contract-in-layers).
   Transcript of the conversation:
   [natural-number-addition-conversation.md](architecture/natural-number-addition-conversation.md).
-  No Lean file was changed. Applying it is not authorized by this entry;
-  it touches the four equation names in six files under `Aim/` and one
-  validation file. Done when the three classes are in
+  Done when the three classes are in
   [Interface/NaturalNumbers.lean](Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean),
   the addition theorems assume only the addition layer, and `lake build`
   passes at the root and in `validation/mathlib`.
+- **Progress (9 December 2026, later): the contract in layers is applied,
+  by Claude on the user's instruction ("while you refactor"); the
+  validation build is not confirmed.** The three classes are in
+  [Interface/NaturalNumbers.lean](Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean).
+  `0`, `1`, the six laws of addition in
+  [Theorems/Addition.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Addition.lean),
+  the certificate
+  [AddCancelCommMonoid](Aim/NumberSystems/NaturalNumbers/Satisfies/AddCancelCommMonoid.lean)
+  and the statements about `addition N` assume `[NaturalNumberAddition N]`.
+  The namespace `NaturalNumbers` exports the four equation names, so every
+  existing citation stands and no proof was changed; the `LeanNat`
+  certificate is unchanged. Three points were chosen by Claude and are
+  open to the user's review (the file `Satisfies/NaturalNumberAddition.lean`
+  keeps its name; where `0`, `1` and the laws sit; the export): see
+  [the contract in layers](architecture/natural-numbers.md#applied-9-december-2026).
+  Evidence: `lake build` at the root (199 jobs), the 13 files under
+  `tests/`, `python scripts/check_conventions.py` and
+  `python scripts/build_notation.py --check` pass; `#print axioms` shows
+  none under `NaturalNumbers.add_comm`; `python scripts/proof_status.py`
+  counts `NumberSystems` at 61 of 61 with no hole. Of the completion
+  condition, the first two parts are met and the third is half met: the
+  build in `validation/mathlib` fails on the import line of
+  `AimMathlibValidation/NaturalNumbers.lean` with "`pushAttr` has already
+  been used", the failure recorded under SET-001 on 7 December 2026, so
+  the validation files were not compiled against the new classes. The
+  names that file cites were checked in a scratch file without Mathlib.
+  Still to do: fix the `pushAttr` clash and build the validation package.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.

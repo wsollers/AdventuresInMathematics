@@ -45,12 +45,14 @@ theorem totalOn_iff_subset_domain {X : Type u} {Y : Type v}
     intro hXAY
     intro a hXA
     have qq := ((hXAY a) hXA)
+    rw [Set.mem_setOf_iff] at qq
     exact qq
 
 /-- `R` is total on the set of all elements of `X` exactly when `R` is
 total. -/
 theorem totalOn_univ_iff {X : Type u} {Y : Type v} {R : Relation X Y} :
     R.TotalOn Set.univ ↔ R.Total := by
+
   sorry
 
 end Relation

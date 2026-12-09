@@ -11,8 +11,13 @@ import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
 This is the one file to open to see what the addition of the natural
 numbers is and which general laws it has. `addition N` is the `+` of `N`
 named as a binary operation (`Aim/Algebra/Laws/Operation.lean`). It exists
-for every system of natural numbers because the contract `NaturalNumbers N`
-extends `Add N`.
+for every system of natural numbers because the class
+`NaturalNumberAddition N`, the addition layer of the contract, extends
+`Add N`.
+
+This file and that class have the same name and are different things. The
+class, in `Interface/NaturalNumbers.lean`, holds `+` and the two equations
+that define it. This file states the laws that follow.
 
 Each statement here is a general law of a binary operation, said of
 `addition N`. None is proved again. Each law is already an instance, and
@@ -41,6 +46,10 @@ its laws is proved for the natural numbers.
 A construction states none of this. It gives one certificate that it
 satisfies the contract, and every statement here is then true of it.
 
+Each statement assumes `[NaturalNumberAddition N]` and not the whole
+contract: none uses `*` or the order. It holds of every system of natural
+numbers, because `NaturalNumbers N` extends that class.
+
 Throughout, `N` is a system of natural numbers.
 -/
 
@@ -52,44 +61,44 @@ universe u
 -- ## The general laws
 
 /-- The addition of the natural numbers is associative. -/
-theorem addition_associative {N : Type u} [NaturalNumbers N] :
+theorem addition_associative {N : Type u} [NaturalNumberAddition N] :
     (addition N).Associative := by
   exact isAddAssoc_iff.mp inferInstance
 
 /-- The addition of the natural numbers is commutative. -/
-theorem addition_commutative {N : Type u} [NaturalNumbers N] :
+theorem addition_commutative {N : Type u} [NaturalNumberAddition N] :
     (addition N).Commutative := by
   exact isAddComm_iff.mp inferInstance
 
 /-- `0` is a left identity of the addition of the natural numbers. -/
-theorem addition_isLeftIdentity_zero {N : Type u} [NaturalNumbers N] :
+theorem addition_isLeftIdentity_zero {N : Type u} [NaturalNumberAddition N] :
     (addition N).IsLeftIdentity 0 := by
   exact isZeroAdd_iff.mp inferInstance
 
 /-- `0` is a right identity of the addition of the natural numbers. -/
-theorem addition_isRightIdentity_zero {N : Type u} [NaturalNumbers N] :
+theorem addition_isRightIdentity_zero {N : Type u} [NaturalNumberAddition N] :
     (addition N).IsRightIdentity 0 := by
   exact isAddZero_iff.mp inferInstance
 
 /-- `0` is the identity of the addition of the natural numbers. -/
-theorem addition_isIdentity_zero {N : Type u} [NaturalNumbers N] :
+theorem addition_isIdentity_zero {N : Type u} [NaturalNumberAddition N] :
     (addition N).IsIdentity 0 := by
   exact ⟨addition_isLeftIdentity_zero, addition_isRightIdentity_zero⟩
 
 /-- The addition of the natural numbers has an identity. -/
-theorem addition_hasIdentity {N : Type u} [NaturalNumbers N] :
+theorem addition_hasIdentity {N : Type u} [NaturalNumberAddition N] :
     (addition N).HasIdentity := by
   exact ⟨0, addition_isIdentity_zero⟩
 
 -- ## The operation certificate
 
 /-- Every pair of natural numbers has a sum. -/
-theorem addition_toRelation_total {N : Type u} [NaturalNumbers N] :
+theorem addition_toRelation_total {N : Type u} [NaturalNumberAddition N] :
     (addition N).toRelation.Total := by
   exact (addition N).toRelation_total
 
 /-- A pair of natural numbers has only one sum. -/
-theorem addition_toRelation_singleValued {N : Type u} [NaturalNumbers N] :
+theorem addition_toRelation_singleValued {N : Type u} [NaturalNumberAddition N] :
     (addition N).toRelation.SingleValued := by
   exact (addition N).toRelation_singleValued
 

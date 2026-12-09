@@ -7,9 +7,28 @@ import Aim.OrderTheory.OrderRelations
 # The natural-number contract
 
 The natural numbers are a Peano system whose base element is written `0`,
-with an addition, a multiplication and an order. This class is the
-contract: what a construction must supply and prove to be the natural
-numbers.
+with an addition, a multiplication and an order. The class
+`NaturalNumbers` is the contract: what a construction must supply and
+prove to be the natural numbers.
+
+The contract is built in three layers, each a class that extends the one
+before it:
+
+| Class | Extends | Adds |
+|---|---|---|
+| `NaturalNumberAddition N` | `PeanoSystem N`, `Add N` | the two equations that define `+` |
+| `NaturalNumberMultiplication N` | `NaturalNumberAddition N`, `Mul N` | the two equations that define `*` |
+| `NaturalNumbers N` | `NaturalNumberMultiplication N`, `LE N`, `LT N`, `LEDecidable N` | the two statements that define `≤` and `<` |
+
+A construction gives one certificate, for `NaturalNumbers`, and writes its
+fields in one list as before. Whoever assumes `[NaturalNumbers N]` has
+every layer. A theorem is stated on the lowest layer it uses: the laws of
+addition assume `[NaturalNumberAddition N]`, which shows that they use
+nothing about `*` or the order.
+
+The layers are a chain and not independent pieces. The equation
+`a * succ b = a * b + a` mentions `+`, and the order is defined from `+`,
+so multiplication and the order both sit above addition.
 
 A construction supplies
 
@@ -50,6 +69,11 @@ numeral `0` is declared after the class. The equations `add_base` and
 `IsMulZero` of `Aim/Algebra/Laws/Operation.lean`. Cite them as
 `IsAddZero.add_zero` and `IsMulZero.mul_zero`.
 
+The four equations are fields of the two lower classes. They are also
+given the names `NaturalNumbers.add_base`, `NaturalNumbers.add_succ`,
+`NaturalNumbers.mul_base` and `NaturalNumbers.mul_succ`, so a proof in the
+namespace `NaturalNumbers` cites `add_succ` as before.
+
 The two names `0` and `1` are given here, once, for every construction. A
 construction supplies the base and the successor and no numeral. `0` is
 the base and `1` is `succ 0`. Every larger numeral then has its meaning
@@ -66,19 +90,30 @@ namespace Aim
 
 universe u
 
-/-- The natural-number contract: a Peano system with an addition and a
-multiplication, each defined by two equations, and an order defined from
-the addition. -/
-class NaturalNumbers (N : Type u)
-    extends PeanoSystem N, Add N, Mul N, LE N, LT N, LEDecidable N where
+/-- A Peano system with its addition: `+` and the two equations that
+define it. The base is the zero of this addition, so this class is for a
+system whose first number is `0`. -/
+class NaturalNumberAddition (N : Type u) extends PeanoSystem N, Add N where
   /-- Adding the base changes nothing: `a + 0 = a`. -/
   add_base : ∀ a : N, a + base = a
   /-- Adding a successor: `a + succ b = succ (a + b)`. -/
   add_succ : ∀ a b : N, a + succ b = succ (a + b)
+
+/-- A Peano system with its addition and its multiplication: `*` and the
+two equations that define it. The second equation mentions `+`, so this
+class extends `NaturalNumberAddition`. -/
+class NaturalNumberMultiplication (N : Type u)
+    extends NaturalNumberAddition N, Mul N where
   /-- Multiplying by the base gives the base: `a * 0 = 0`. -/
   mul_base : ∀ a : N, a * base = base
   /-- Multiplying by a successor: `a * succ b = a * b + a`. -/
   mul_succ : ∀ a b : N, a * succ b = a * b + a
+
+/-- The natural-number contract: a Peano system with an addition and a
+multiplication, each defined by two equations, and an order defined from
+the addition. -/
+class NaturalNumbers (N : Type u)
+    extends NaturalNumberMultiplication N, LE N, LT N, LEDecidable N where
   /-- `a ≤ b` exactly when something added to `a` gives `b`. -/
   le_iff_exists_add : ∀ a b : N, a ≤ b ↔ ∃ d : N, b = a + d
   /-- `a < b` exactly when `a ≤ b` and not `b ≤ a`. -/
@@ -86,25 +121,37 @@ class NaturalNumbers (N : Type u)
 
 namespace NaturalNumbers
 
+-- ## The four equations, cited from this namespace
+--
+-- `add_base` and `add_succ` are fields of `NaturalNumberAddition`, and
+-- `mul_base` and `mul_succ` are fields of `NaturalNumberMultiplication`.
+-- These lines give each the name it had when the contract was one class.
+
+export NaturalNumberAddition (add_base add_succ)
+export NaturalNumberMultiplication (mul_base mul_succ)
+
 -- ## The base is written `0`
+--
+-- `0`, `1` and the right identity are declared on the addition layer:
+-- none of them uses `*` or the order.
 
 /-- The base element is written `0`. -/
-instance {N : Type u} [NaturalNumbers N] : Zero N :=
+instance {N : Type u} [NaturalNumberAddition N] : Zero N :=
   ⟨PeanoSystem.base⟩
 
 /-- `0` is the base element of the underlying Peano system. -/
-theorem zero_eq_base {N : Type u} [NaturalNumbers N] :
+theorem zero_eq_base {N : Type u} [NaturalNumberAddition N] :
     (0 : N) = PeanoSystem.base := by
   rfl
 
 /-- Zero is not a successor. -/
-theorem zero_not_succ {N : Type u} [NaturalNumbers N] (n : N) :
+theorem zero_not_succ {N : Type u} [NaturalNumberAddition N] (n : N) :
     (0 : N) ≠ succ n := by
   show PeanoSystem.base ≠ succ n
   exact PeanoSystem.base_not_succ n
 
 /-- Induction, stated with `0`. -/
-theorem zero_induction {N : Type u} [NaturalNumbers N] (P : N → Prop)
+theorem zero_induction {N : Type u} [NaturalNumberAddition N] (P : N → Prop)
     (zero : P 0) (step : ∀ n, P n → P (succ n)) : ∀ n, P n := by
   apply PeanoSystem.induction P
   · show P PeanoSystem.base
@@ -114,11 +161,11 @@ theorem zero_induction {N : Type u} [NaturalNumbers N] (P : N → Prop)
 -- ## The successor of zero is written `1`
 
 /-- The successor of zero is written `1`. -/
-instance {N : Type u} [NaturalNumbers N] : One N :=
+instance {N : Type u} [NaturalNumberAddition N] : One N :=
   ⟨succ 0⟩
 
 /-- `1` is the successor of `0`. -/
-theorem one_eq_succ_zero {N : Type u} [NaturalNumbers N] :
+theorem one_eq_succ_zero {N : Type u} [NaturalNumberAddition N] :
     (1 : N) = succ 0 := by
   rfl
 
@@ -130,12 +177,12 @@ theorem one_eq_succ_zero {N : Type u} [NaturalNumbers N] :
 
 /-- `a + 0 = a`: zero is a right identity for addition. This is the
 equation `add_base` of the contract. -/
-instance {N : Type u} [NaturalNumbers N] : IsAddZero N :=
+instance {N : Type u} [NaturalNumberAddition N] : IsAddZero N :=
   ⟨add_base⟩
 
 /-- `a * 0 = 0`: zero is absorbing for multiplication on the right. This is
 the equation `mul_base` of the contract. -/
-instance {N : Type u} [NaturalNumbers N] : IsMulZero N :=
+instance {N : Type u} [NaturalNumberMultiplication N] : IsMulZero N :=
   ⟨mul_base⟩
 
 /-- `a < b` exactly when `a ≤ b` and not `b ≤ a`. This is the statement

@@ -16,6 +16,12 @@ Everything in this file is proved from those two equations and induction.
 Nothing here uses how a system of natural numbers is constructed, so each
 theorem holds for every construction.
 
+Each theorem assumes `[NaturalNumberAddition N]`, the addition layer of
+the contract (`Interface/NaturalNumbers.lean`), and not the whole
+contract. So nothing here uses `*` or the order. `NaturalNumbers N`
+extends that class, so each theorem is true of every system of natural
+numbers and is cited as before, for example `NaturalNumbers.add_comm`.
+
 | Here | Statement | Landau |
 |---|---|---|
 | `zero_add` | `0 + a = a` | what the proof of Theorem 6 takes from the construction in Theorem 4; his form is `1 + y = y'` |
@@ -48,7 +54,7 @@ universe u
 -- ## The two equations with the first summand taken apart
 
 /-- `0 + a = a`: zero is a left identity for addition. -/
-theorem zero_add {N : Type u} [NaturalNumbers N] (a : N) :
+theorem zero_add {N : Type u} [NaturalNumberAddition N] (a : N) :
     0 + a = a := by
   refine zero_induction (fun a => (0 : N) + a = a) ?_ ?_ a
   . -- zero
@@ -60,12 +66,12 @@ theorem zero_add {N : Type u} [NaturalNumbers N] (a : N) :
     exact h
 
 /-- Zero is a left identity for addition, as a law. -/
-instance {N : Type u} [NaturalNumbers N] : IsZeroAdd N :=
+instance {N : Type u} [NaturalNumberAddition N] : IsZeroAdd N :=
   ⟨zero_add⟩
 
 /-- `succ a + b = succ (a + b)`: a successor in the first summand moves
 outside the sum. -/
-theorem succ_add {N : Type u} [NaturalNumbers N] (a b : N) :
+theorem succ_add {N : Type u} [NaturalNumberAddition N] (a b : N) :
     succ a + b = succ (a + b) := by
   refine zero_induction (fun b => succ a + b = succ (a + b)) ?_ ?_ b
   · -- zero
@@ -80,7 +86,7 @@ theorem succ_add {N : Type u} [NaturalNumbers N] (a b : N) :
 -- ## Associativity and commutativity
 
 /-- **Theorem 5.** Addition is associative. -/
-theorem add_assoc {N : Type u} [NaturalNumbers N] (a b c : N) :
+theorem add_assoc {N : Type u} [NaturalNumberAddition N] (a b c : N) :
     a + b + c = a + (b + c) := by
   refine zero_induction (fun c => a + b + c = a + (b + c)) ?_ ?_ c
   · -- zero
@@ -94,11 +100,11 @@ theorem add_assoc {N : Type u} [NaturalNumbers N] (a b c : N) :
 
 
 /-- Addition is associative, as a law. -/
-instance {N : Type u} [NaturalNumbers N] : IsAddAssoc N :=
+instance {N : Type u} [NaturalNumberAddition N] : IsAddAssoc N :=
   ⟨add_assoc⟩
 
 /-- **Theorem 6.** Addition is commutative. -/
-theorem add_comm {N : Type u} [NaturalNumbers N] (a b : N) :
+theorem add_comm {N : Type u} [NaturalNumberAddition N] (a b : N) :
     a + b = b + a := by
   refine zero_induction (fun b => a + b = b + a) ?_ ?_ b
   · -- zero
@@ -111,14 +117,14 @@ theorem add_comm {N : Type u} [NaturalNumbers N] (a b : N) :
     rw [ih]
 
 /-- Addition is commutative, as a law. -/
-instance {N : Type u} [NaturalNumbers N] : IsAddComm N :=
+instance {N : Type u} [NaturalNumberAddition N] : IsAddComm N :=
   ⟨add_comm⟩
 
 -- ## Cancellation
 
 /-- **Theorem 8.** A summand on the left can be cancelled. Landau states
 it with `≠`: if `b ≠ c` then `a + b ≠ a + c`. -/
-theorem add_left_cancel {N : Type u} [NaturalNumbers N] (a b c : N) :
+theorem add_left_cancel {N : Type u} [NaturalNumberAddition N] (a b c : N) :
     a + b = a + c → b = c := by
   refine zero_induction (fun a => a + b = a + c → b = c) ?_ ?_ a
   · -- zero
@@ -132,18 +138,18 @@ theorem add_left_cancel {N : Type u} [NaturalNumbers N] (a b c : N) :
     exact ih h'
 
 /-- A summand on the left can be cancelled, as a law. -/
-instance {N : Type u} [NaturalNumbers N] : IsAddLeftCancel N :=
+instance {N : Type u} [NaturalNumberAddition N] : IsAddLeftCancel N :=
   ⟨add_left_cancel⟩
 
 /-- A summand on the right can be cancelled. -/
-theorem add_right_cancel {N : Type u} [NaturalNumbers N] (a b c : N) :
+theorem add_right_cancel {N : Type u} [NaturalNumberAddition N] (a b c : N) :
     b + a = c + a → b = c := by
   intro h
   rw [add_comm b a, add_comm c a] at h
   exact add_left_cancel a b c h
 
 /-- A summand on the right can be cancelled, as a law. -/
-instance {N : Type u} [NaturalNumbers N] : IsAddRightCancel N :=
+instance {N : Type u} [NaturalNumberAddition N] : IsAddRightCancel N :=
   ⟨add_right_cancel⟩
 
 end NaturalNumbers

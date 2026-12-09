@@ -508,6 +508,11 @@ class NaturalNumbers (N : Type u)
   lt_iff_le_not_le : ∀ a b : N, a < b ↔ a ≤ b ∧ ¬b ≤ a
 ```
 
+*Since 9 December 2026 the class extends `NaturalNumberMultiplication N`
+in place of `PeanoSystem N, Add N, Mul N`; see
+[the contract in layers](#the-contract-in-layers). The two order
+statements are unchanged.*
+
 The two statements that pin the order were chosen when it was written,
 and the choice is open to the user's review:
 
@@ -957,7 +962,10 @@ definition. Rewriting would then fail between them.
 **One contract, two kinds of fact.** Agreed with the user on 3 December
 2026, after decision 10.
 
-- The contract is one class. It holds the Peano system, the operations
+- *Since 9 December 2026 the contract is three classes in a chain; see
+  [the contract in layers](#the-contract-in-layers). What it asks of a
+  model is unchanged.*
+  The contract is one class. It holds the Peano system, the operations
   `+` and `*`, and the two equations that define each operation. Nothing
   else is asked of a model.
 - The algebra is not a second set of requirements. Each law is one of
@@ -1010,9 +1018,11 @@ operations are plain data and each law is its own proposition.
 Decided by the user on 9 December 2026, after a conversation of 7 to 9
 December 2026 whose transcript is
 [natural-number-addition-conversation.md](natural-number-addition-conversation.md).
-**No Lean file has been changed for this decision.** The contract in
+**Applied the same day, by Claude on the user's instruction** ("while you
+refactor"); see [applied](#applied-9-december-2026) at the end of this
+section. The contract in
 [Interface/NaturalNumbers.lean](../Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean)
-is still the one flat class.
+is the three classes below.
 
 The user's question was why the contract does not read as "Peano, then
 addition built on it, then the laws it satisfies". His words for the
@@ -1064,7 +1074,7 @@ or by theorem. The natural numbers are one by theorem.
 **What changes.** A theorem can be stated on the layer it uses. Everything
 in
 [Theorems/Addition.lean](../Aim/NumberSystems/NaturalNumbers/Theorems/Addition.lean)
-would assume `[NaturalNumberAddition N]`, which shows that associativity,
+assumes `[NaturalNumberAddition N]`, which shows that associativity,
 commutativity and cancellation use nothing about `*` or `≤`.
 
 **The names.** `NaturalNumberAddition` is the user's name, chosen over
@@ -1085,8 +1095,10 @@ built project, none of it in the repository): the three classes above; the
 then usable from `[NaturalNumbers N]`; and a certificate for Lean's `Nat`
 in the nested shape, with the same fields as today's.
 
-**What applying it touches.** The four equation names appear 28 times in
-six files under `Aim/` and 6 times in one validation file.
+**What applying it touches.** Written before it was applied: the four
+equation names appear 28 times in six files under `Aim/` and 6 times in
+one validation file. As applied, none of the uses outside the interface
+file had to change; see [applied](#applied-9-december-2026).
 
 | File | Uses |
 | --- | --- |
@@ -1100,24 +1112,32 @@ six files under `Aim/` and 6 times in one validation file.
 
 The Zermelo certificate is a scaffold and uses none of them.
 
-**Not settled.** Each is the user's to decide.
+**The four points that were not settled, and what was done.** The first
+was settled by the user. The other three were chosen by Claude while
+applying the change, each the choice that altered least; each is open to
+the user's review and is easy to change.
 
-1. **When it is applied.** Recommended by Claude: immediately before the
-   laws of multiplication are stated, since those are the first theorems
-   that would be written on the new layers. The natural numbers are not
-   being worked on while relations and functions are (SET-001), so the
-   cost of waiting is not growing.
+1. **When it is applied.** Claude recommended waiting until the laws of
+   multiplication are stated. *Settled by the user on 9 December 2026:*
+   now, while he proves the next statements on relations.
 2. **The file of the same name.**
    [Satisfies/NaturalNumberAddition.lean](../Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean)
-   holds the general laws said of `addition N`. A class
-   `NaturalNumberAddition` would be declared under `Interface/`, so that
-   file needs another name, or its statements move beside the class.
-3. **Where `0`, `1` and the additive laws are declared.** Recommended: on
-   `[NaturalNumberAddition N]`, since none of them uses `*` or `≤`.
-4. **How a proof cites the equations.** `add_succ` would be
-   `NaturalNumberAddition.add_succ`. A proof inside `namespace
-   NaturalNumbers` that writes the bare name needs an `open` or an
-   `export`.
+   holds the general laws said of `addition N`. *As applied:* the file
+   keeps its name. The class is declared in `Interface/NaturalNumbers.lean`,
+   so Lean sees no clash, and the file's header says that the two are
+   different things. A reader can still confuse them; a new name for the
+   file is the user's decision.
+3. **Where `0`, `1` and the additive laws are declared.** *As applied:* on
+   `[NaturalNumberAddition N]`, with `zero_not_succ`, `zero_induction`,
+   the six laws of addition, the certificate `AddCancelCommMonoid N` and
+   the statements about `addition N`. `IsMulZero` is on
+   `[NaturalNumberMultiplication N]`. The order, the cast from Lean's
+   `Nat` and Landau's axioms stay on `[NaturalNumbers N]`.
+4. **How a proof cites the equations.** *As applied:* the namespace
+   `NaturalNumbers` exports the four names, so `NaturalNumbers.add_succ`
+   and the bare `add_succ` inside that namespace mean
+   `NaturalNumberAddition.add_succ`. The theorems keep their names
+   (`NaturalNumbers.add_comm`); only what they assume is weaker.
 
 **Not decided, and not planned: the same pattern for other number
 systems.** The conversation compared `a/b + c/d = (ad + bc)/(bd)` to
@@ -1128,6 +1148,37 @@ rational numbers has no fraction among its primitives, so its contract
 states the laws and the formula is a theorem. For the natural numbers the
 defining equations can sit in the contract because the contract's own
 primitives, the base and the successor, reach every element.
+
+#### Applied, 9 December 2026
+
+Changed: the three classes and the export in
+[Interface/NaturalNumbers.lean](../Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean);
+the class each statement assumes in
+[Theorems/Addition.lean](../Aim/NumberSystems/NaturalNumbers/Theorems/Addition.lean),
+[Satisfies/AddCancelCommMonoid.lean](../Aim/NumberSystems/NaturalNumbers/Satisfies/AddCancelCommMonoid.lean)
+and
+[Satisfies/NaturalNumberAddition.lean](../Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean);
+and the header of each of those files. No proof was changed. Not changed
+at all: the `LeanNat` certificate, which still writes its fields in one
+list; `Theorems/Ordering.lean`; `Theorems/LeanNatCast.lean`;
+`Aim/MetaLanguage/Nat.lean`; and the validation file.
+
+Evidence: `lake build` at the root passes (199 jobs); each of the 13
+files under `tests/` compiles; `python scripts/check_conventions.py` and
+`python scripts/build_notation.py --check` pass; `#print axioms
+Aim.NaturalNumbers.add_comm` shows no axioms; `python
+scripts/proof_status.py` counts `NumberSystems` at 61 of 61 with no hole,
+as before.
+
+Not verified: the validation package. `lake build` there fails on the
+import line of `AimMathlibValidation/NaturalNumbers.lean` with "`pushAttr`
+has already been used", the failure recorded under SET-001 on 7 December
+2026, so neither natural-number validation file was compiled against the
+new classes. In its place, the four qualified names that file cites
+(`Aim.NaturalNumbers.add_base`, `add_succ`, `mul_base`, `mul_succ`) were
+checked on `Aim.LeanNat` in a scratch file without Mathlib, with
+`add_comm` and `AddCancelCommMonoid N` from `[NaturalNumbers N]` and from
+`[NaturalNumberAddition N]` alone.
 
 **Named constants in a construction.** Raised by the user on 4 December
 2026. A construction names its distinguished element and its operations

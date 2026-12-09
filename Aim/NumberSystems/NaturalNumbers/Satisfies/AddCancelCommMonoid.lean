@@ -21,6 +21,11 @@ and each is already an instance:
 | `IsAddLeftCancel` | `NaturalNumbers.add_left_cancel` |
 | `IsAddRightCancel` | `NaturalNumbers.add_right_cancel` |
 
+The certificate assumes `[NaturalNumberAddition N]`, the addition layer
+of the contract, because the six laws use nothing about `*` or the order.
+`NaturalNumbers N` extends that class, so every system of natural numbers
+has the certificate.
+
 The `+` and the `0` of the bundle are the contract's own. The bundles
 under this one (`AddCommMonoid`, `AddMonoid`, `AddSemigroup`) follow from
 it, because each bundle extends the one below.
@@ -35,7 +40,7 @@ universe u
 
 /-- Any system of natural numbers is a commutative monoid under `+` in
 which a summand can be cancelled on the left and on the right. -/
-instance {N : Type u} [NaturalNumbers N] : AddCancelCommMonoid N :=
+instance {N : Type u} [NaturalNumberAddition N] : AddCancelCommMonoid N :=
   { }
 
 end Aim

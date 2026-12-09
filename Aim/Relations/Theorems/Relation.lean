@@ -11,8 +11,9 @@ and elements of `Y`, `A` is a set of elements of `X`, `B` is a set of
 elements of `Y`, `x` is an element of `X` and `y` is an element of `Y`.
 
 Sources: Feferman, *The Number Systems*, §2.3, p. 40, for the domain and the
-range; Givant, *Introduction to Relation Algebras*, §1.2, p. 6, for the
-converse.
+range; Suppes, *Axiomatic Set Theory*, p. 60, for the domain against union,
+intersection and difference; Givant, *Introduction to Relation Algebras*,
+§1.2, p. 6, for the converse.
 -/
 
 namespace Aim
@@ -103,6 +104,35 @@ theorem subset_prod_iff {X : Type u} {Y : Type v} {R : Relation X Y}
       have gg := Set.prod_mono llhs.1 llhs.2
       exact gg
     exact Set.subset_trans rInProd hProd
+
+-- ## The domain against union, intersection and difference
+--
+-- Suppes, *Axiomatic Set Theory*, Theorems 5 to 7, p. 60. `R` and `S` are
+-- relations between elements of `X` and elements of `Y`. Suppes proves
+-- Theorem 5 and states 6 and 7 without proof.
+
+/-- The domain of a union is the union of the domains. Suppes, Theorem 5. -/
+theorem domain_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
+    (R ∪ S).domain = R.domain ∪ S.domain := by
+  sorry
+
+/-- The domain of an intersection lies in the intersection of the domains.
+Suppes, Theorem 6.
+
+Equality fails: take `R = {(1, 3)}` and `S = {(1, 4)}`. Then `R ∩ S` is
+empty, and `1` is in both domains. -/
+theorem domain_inter_subset {X : Type u} {Y : Type v} (R S : Relation X Y) :
+    (R ∩ S).domain ⊆ R.domain ∩ S.domain := by
+  sorry
+
+/-- The difference of the domains lies in the domain of the difference.
+Suppes, Theorem 7.
+
+Equality fails: take `R = {(1, 3), (1, 4)}` and `S = {(1, 4)}`. Then `1`
+is in the domain of `R \ S` and also in the domain of `S`. -/
+theorem subset_domain_sdiff {X : Type u} {Y : Type v} (R S : Relation X Y) :
+    R.domain \ S.domain ⊆ (R \ S).domain := by
+  sorry
 
 -- ## The converse
 
