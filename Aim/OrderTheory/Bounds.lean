@@ -218,7 +218,13 @@ a lower bound of `S`.
   ∀ S : Set X, ∀ a : X,  a ∈ lowerBounds S ↔ IsLowerBound S a -/
 lemma mem_lowerBounds_iff {X : Type u} [LE X]
   {S : Set X} {a : X} : a ∈ lowerBounds S ↔ IsLowerBound S a := by
-  sorry
+  constructor
+  . --
+    intro haub
+    exact haub
+  . --
+    intro hub
+    exact hub
 
 -- ## 8. The upper side: bounded above ⟸ supremum ⟸ maximum
 
@@ -234,14 +240,24 @@ lemma bddAbove_of_mem_upperBounds {X : Type u} [LE X]
   ∀ S : Set X, ∀ a : X,  IsLUB S a → a ∈ upperBounds S -/
 lemma IsLUB.mem_upperBounds {X : Type u} [LE X]
   {S : Set X} {a : X} (h : IsLUB S a) : a ∈ upperBounds S := by
-  sorry
+  unfold IsLUB at h
+  unfold IsLeast at h
+  exact h.1
 
 /-- A least upper bound of `S` is at most every upper bound of `S`.
 
   ∀ S : Set X, ∀ a b : X,  IsLUB S a → b ∈ upperBounds S → a ≤ b -/
 lemma IsLUB.le_of_mem_upperBounds {X : Type u} [LE X]
   {S : Set X} {a b : X} (h : IsLUB S a) (hb : b ∈ upperBounds S) : a ≤ b := by
-  sorry
+  unfold IsLUB at h
+  unfold IsLeast at h
+  unfold upperBounds at hb h
+  have halower := h.2
+  unfold lowerBounds at halower
+  unfold IsLowerBound at halower
+  rw [Set.mem_setOf_iff] at halower
+  have hans := (halower b) hb
+  exact hans
 
 /-- A set that has a least upper bound is bounded above.
 

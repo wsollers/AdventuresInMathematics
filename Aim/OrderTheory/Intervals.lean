@@ -29,7 +29,21 @@ abbrev closedInterval {X : Type u} [LE X] (a b : X) : Set X :=
 /-- Membership in `Icc` is exactly its endpoint comparison condition. -/
 theorem mem_Icc_iff {X : Type u} [LE X] {a b x : X} :
     x ∈ Icc a b ↔ a ≤ x ∧ x ≤ b := by
-  sorry
+  constructor
+  . --
+    intro hxIcc
+    rw [Icc] at hxIcc
+    rw [Set.mem_setOf_iff] at hxIcc   -- hxIcc : a ≤ x ∧ x ≤ b
+    have ff : a ≤ x := hxIcc.1
+    have gg : x ≤ b := hxIcc.2
+    constructor
+    . --
+      exact ff
+    . --
+      exact gg
+  . --
+    intro h
+    exact h
 
 /-- The interval including `a` and excluding `b`. -/
 def Ico {X : Type u} [LE X] [LT X] (a b : X) : Set X :=

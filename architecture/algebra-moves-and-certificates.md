@@ -827,7 +827,7 @@ The list of Part 2 came from memory; this one comes from two sweeps.
 
 ### A. Seen, more than one step, and not stated in `Aim/`
 
-All eighteen statements below compiled as statements, with `sorry`, in one
+All eighteen statements of rows 1 to 14 compiled as statements, with `sorry`, in one
 scratch file against the project. "Own" is the count in his proofs, "books"
 the count in the book proofs.
 
@@ -847,6 +847,7 @@ the count in the book proofs.
 | 12 | Move a term across `≤` | `a ≤ c - b ↔ a + b ≤ c`; `a - c ≤ b ↔ a ≤ b + c` | add to both sides, rebracket, cancel | books 8 | `le_sub_iff_add_le`, `sub_le_iff_le_add`; the strict forms are stated already |
 | 13 | From `a = a + k`, `k = 0` | `a = a + k ↔ k = 0` | write `a` as `a + 0`, cancel on the left | own 2, one of them by hand in 8 steps | `left_eq_add` in Mathlib; `left_eq_add_iff` by the naming rule |
 | 14 | Approximate a least upper bound within a margin | `IsLUB S u → 0 < ε → ∃ s, s ∈ S ∧ u - ε < s` | row 10, then `exists_mem_gt_of_lt_isLUB` | books 5 | `IsLUB.exists_between_sub_self` in Mathlib, a different statement shape |
+| 15 | Zero sits between an element and its negation | `0 ≤ a → -a ≤ a`; `0 < a → -a < a` | the negation of a nonnegative element is nonpositive, chain through `0` | own 2 on 8 December 2026 (`abs_of_nonneg`, `abs_nonneg`); named by the user as a move: "zero between -a a" | `neg_le_self`, added to `Negation.lean` on 8 December 2026 with its proof; `neg_lt_self`, stated there with a hole |
 
 One more is a route and not a lemma. The strict form of a `≤` lemma took
 15 steps in `add_lt_add_right`, and nine open strict lemmas in

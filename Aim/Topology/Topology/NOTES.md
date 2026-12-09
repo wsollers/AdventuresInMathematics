@@ -2365,3 +2365,342 @@ positive element (`sub_pos`), use the axiom, and turn back.
 which is open in `Subtraction.lean`; `mul_sub` is proved.
 `mul_lt_mul_of_pos_right` is the same proof with `sub_mul` in place of
 `mul_sub`, and is still open.
+
+### Q46. Getting `a ≤ x` out of `x ∈ Icc a b` (8 December 2026)
+
+**His words.** "I have Icc a b, I have a x b I want to get a <= x as an
+expression from the interval how do i do it", with this line and its
+error:
+
+```lean
+have ff : a ≤ x := a ∈ Icc
+```
+
+"failed to synthesize instance of type class `Membership X (?m → ?m → Set ?m)`".
+
+**What the line says.** After `:=` comes the evidence for the statement
+before it. `a ∈ Icc` is not evidence; it is another statement. It is also
+not the statement meant: `Icc` with no endpoints is a function, and Lean
+finds no meaning for "`a` is a member of a function", which is the error.
+
+**Where the evidence is.** It is the hypothesis, which at that point reads
+
+```lean
+hxIcc : x ∈ {x | a ≤ x ∧ x ≤ b}
+```
+
+Membership in a set-builder set is opened by one lemma, the same for every
+set defined that way:
+
+```lean
+Set.mem_setOf_iff : x ∈ {y | p y} ↔ p x
+```
+
+```lean
+rw [Set.mem_setOf_iff] at hxIcc   -- hxIcc : a ≤ x ∧ x ≤ b
+have ff : a ≤ x := hxIcc.1
+have gg : x ≤ b := hxIcc.2
+```
+
+`.1` and `.2` are the two halves of an "and". `obtain ⟨ff, gg⟩ := hxIcc`
+names both at once. Checked in a scratch file.
+
+**The other direction** is the same two rewrites on the goal: `rw [Icc]`,
+`rw [Set.mem_setOf_iff]`, and the goal is the hypothesis.
+
+**Shorter, once the long form is understood.** After `rw [Icc]` the whole
+statement is an instance of the lemma: `exact Set.mem_setOf_iff`.
+
+**The pattern, for every interval and every ball.** Unfold the name
+(`rw [Icc]`), open the set-builder (`rw [Set.mem_setOf_iff]`), and what is
+left is the defining condition.
+
+### Q47. `by_cases` on the goal itself, and "what is not abs?" (8 December 2026)
+
+**His words.** "what is not abs?", in `abs_of_nonneg`, after
+
+```lean
+by_cases habs : ((abs x) = x)
+```
+
+with the second case showing `habs : ¬abs x = x` and the goal
+`abs x = x`.
+
+**What `¬abs x = x` is.** It is `abs x ≠ x`: "the absolute value of `x` is
+not `x`". It does not say what `abs x` is instead. It is the assumption
+that the goal is false.
+
+**Why this split cannot help.** The statement split on is the goal. In the
+first case the hypothesis is the goal. In the second the hypothesis is the
+goal's negation, and the goal is unchanged, so the work is the same as
+before with one extra assumption. That is a proof by contradiction with
+nothing yet to contradict.
+
+**Split on what decides the value, not on the answer.** `abs` is defined
+through `max`, and `max` is an `if`:
+
+```lean
+abs_eq_max : abs x = max x (-x)
+max_def    : max a b = if a ≤ b then b else a
+```
+
+So what decides `abs x` is whether `x ≤ -x`. For this lemma no split is
+needed at all, because `0 ≤ x` already settles it.
+
+| Step | Lemma | Goal after |
+|---|---|---|
+| open `abs` | `rw [abs_eq_max]` | `max x (-x) = x` |
+| the larger of two is the first when the second is at most it | `apply max_eq_left` | `-x ≤ x` |
+| a nonnegative element has a nonpositive negation | `neg_nonpos_of_nonneg h` | gives `-x ≤ 0` |
+| chain `-x ≤ 0` and `0 ≤ x` | `le_trans` | done |
+
+Checked in a scratch file. `max_eq_left` and `le_trans` are proved;
+`neg_nonpos_of_nonneg` is open in `Negation.lean`.
+
+**The rule of thumb.** `by_cases` is for a question whose two answers each
+give new information: `x ≤ -x` or not, `0 < a` or not, `a = 0` or not.
+The goal is never such a question.
+
+### Q48. `abs_zero`: two lines in, what is left (8 December 2026)
+
+**What he sent.** With no words:
+
+```lean
+rw [abs]
+apply max_eq_left
+```
+
+**Both lines are right.** The states:
+
+| After | Goal |
+|---|---|
+| `rw [abs]` | `max 0 (-0) = 0` |
+| `apply max_eq_left` | `-0 ≤ 0` |
+
+**What is left.** `-0` is not `0` to Lean until it is told so. The lemma is
+`neg_zero : -0 = 0`. After `rw [neg_zero]` the goal is `0 ≤ 0`, which is
+`le_refl 0`. Checked in a scratch file.
+
+**This one will be fully proved.** `max_eq_left`, `neg_zero` and `le_refl`
+are all proved, so `abs_zero` will rest on no hole. It is the first of the
+`abs` lemmas of Q40 to get there.
+
+**`rw [abs]` and `rw [abs_eq_max]`.** Both open the definition here.
+`abs_eq_max` is the named lemma for it and reads better in a proof.
+
+### Q49. `abs_nonneg`: the rewrite chose a side of `max` before the case split (8 December 2026)
+
+**What he sent.** With no words:
+
+```lean
+unfold abs
+rw [max_eq_left]
+by_cases hpos : 0 ≤ x
+. exact hpos
+. push_neg at hpos
+  contradiction hpos
+```
+
+**What each line leaves.**
+
+| After | Goals |
+|---|---|
+| `unfold abs` | `0 ≤ max x (-x)` |
+| `rw [max_eq_left]` | `0 ≤ x`, and a second goal `-x ≤ x` |
+| case `0 ≤ x` | closed by `exact hpos` |
+| case `x < 0` | `0 ≤ x`, with `hpos : x < 0` |
+
+**The trouble is line 2.** `max_eq_left` says `max a b = a` *when*
+`b ≤ a`. Rewriting with it replaces `max x (-x)` by `x` and leaves the
+condition `-x ≤ x` as a goal to pay later. That condition holds only when
+`x` is not negative. So after line 2 the proof has already assumed the
+first case. In the second case the goal is `0 ≤ x` with `x < 0` in hand:
+it is false, and no tactic closes it.
+
+**`contradiction`** takes no argument, and it closes a goal only when two
+hypotheses plainly clash (`h` and `¬h`, or `False`). Here nothing clashes:
+`x < 0` is a real case, and the fault is the goal.
+
+**The fix is the order.** Split first, then open `abs` in each case with
+the lemma that fits the case:
+
+| Case | Open `abs` with | Goal after | Closed by |
+|---|---|---|---|
+| `0 ≤ x` | `abs_of_nonneg hpos` | `0 ≤ x` | `hpos` |
+| `x < 0` | `abs_of_neg hpos` | `0 ≤ -x` | `neg_pos_of_neg hpos`, then `le_of_lt` |
+
+Checked in a scratch file. `abs_of_neg` and `neg_pos_of_neg` are open.
+
+**The rule.** A lemma with a condition (`max_eq_left`, `abs_of_nonneg`)
+is a choice of case. Use it after the case is known, not before.
+
+### Q50. `hpos : 0 ≤ x`, goal `-x ≤ x` (8 December 2026)
+
+**His words.** "what about this: hpos : 0 ≤ x ⊢ -x ≤ x".
+
+**Go through `0`.** There is no single lemma for `-x ≤ x`. It is two facts
+chained: `-x ≤ 0` and `0 ≤ x`.
+
+```lean
+have hneg : -x ≤ 0 := neg_nonpos_of_nonneg hpos
+exact le_trans hneg hpos
+```
+
+Checked in a scratch file (the same two lines close `abs_of_nonneg` in
+Q47). `le_trans` is proved; `neg_nonpos_of_nonneg` is open in
+`Negation.lean`.
+
+**The move.** When the two sides of `≤` have nothing in common, look for a
+middle element both can be compared with. For a sign question the middle
+element is `0`.
+
+### Q51. A move he named: zero between `-a` and `a` (8 December 2026)
+
+**His words.** "this would be on of those things that need a move lemma
+zero between -a a. I suspect I will see that kind of thing a lot in
+analysis".
+
+**Half of it is stated already.**
+
+| Form | Statement | Name | Where |
+|---|---|---|---|
+| strict | `0 < a → -a < a` | `neg_lt_self` | `Negation.lean`, open; number 33 in `WORK_ORDER.md` |
+| not strict | `0 ≤ a → -a ≤ a` | `neg_le_self` | not stated |
+
+The one he needed in Q50 is the second. Both names are Mathlib's and obey
+the naming rule. Each is two steps: the sign of the negation, then a chain
+through `0`. Both compiled with proofs in a scratch file; they rest on
+`neg_nonpos_of_nonneg` and `neg_neg_of_pos`, which are open.
+
+**Where it comes up in analysis.** Any symmetric bound: `-ε < ε` for the
+interval of an absolute value, `-r < r` for a ball on the line,
+`-M ≤ M` for a bounded function, and `-|x| ≤ |x|`.
+
+**Recorded** as row 15 of table A in
+`architecture/algebra-moves-and-certificates.md`, with his words as the
+evidence.
+
+**Added at his word** ("Yes, add it"): `neg_le_self` is in
+`Aim/Algebra/Theorems/OrderedField/Negation.lean`, before `neg_lt_self`,
+with its two-line proof. It rests on `neg_nonpos_of_nonneg`, which is
+open. The goal of Q50 is now `exact neg_le_self hpos`.
+
+**Also found.** `Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md` lists the
+open ordered-field lemmas in an order where each comes after the lemmas
+its usual proof uses. It is the bottom-up order for the tower of Q44.
+
+### Q52. `abs_nonneg` on disk: both bullets belong to the first case (8 December 2026)
+
+**Found while building after `neg_le_self` was added.** The file stops at
+`abs_nonneg` with "unsolved goals, case neg, `hpos : ¬0 ≤ x`,
+`⊢ 0 ≤ abs x`". His proof at that moment:
+
+```lean
+by_cases hpos : 0 ≤ x
+unfold abs
+rw [max_eq_left]
+. -- pos
+  exact hpos
+. -- neg
+  have hneg : -x ≤ 0 := neg_nonpos_of_nonneg hpos
+  exact le_trans hneg hpos
+```
+
+**What the two bullets are.** After `by_cases` there are two goals. The
+lines `unfold abs` and `rw [max_eq_left]` are not under a bullet, so they
+act on the first goal only, the case `0 ≤ x`. The rewrite leaves two goals
+of that one case: `0 ≤ x`, and the condition `-x ≤ x`. The bullet marked
+"pos" closes the first and the bullet marked "neg" closes the second. Both
+are right, and the whole case `0 ≤ x` is finished.
+
+**What is missing.** The second goal of `by_cases`, the case `¬0 ≤ x`, has
+no proof yet. That is the error.
+
+**Layout that shows it.** One bullet for each case of `by_cases`, and the
+two goals of the rewrite indented inside the first:
+
+```lean
+by_cases hpos : 0 ≤ x
+. -- case 0 ≤ x
+  unfold abs
+  rw [max_eq_left]
+  . exact hpos
+  . exact neg_le_self hpos
+. -- case ¬ 0 ≤ x
+  sorry
+```
+
+The second case goes as in Q49: `push_neg at hpos`, open `abs` with
+`abs_of_neg hpos`, and `0 ≤ -x` from `neg_pos_of_neg hpos` and `le_of_lt`.
+
+### Q53. `neg_lt_neg`: from `≤` to `<` (8 December 2026)
+
+**What he sent.** With no words:
+
+```lean
+have hlte := le_of_lt h            -- hlte : a ≤ b
+have hneg := neg_le_neg hlte       -- hneg : -b ≤ -a
+have hlt := lt_of_le_of_lt hlte h
+```
+
+**The first two lines are right** and give `hneg : -b ≤ -a`. The goal is
+`-b < -a`: the same thing with `<`.
+
+**The third line fails.** "argument `h` has type `a < b` but is expected
+to have type `b < ?`". `lt_of_le_of_lt` chains two inequalities that meet
+in the middle: `a ≤ b` and `b < c` give `a < c`. Here both arguments are
+about the same pair `a`, `b`, so there is nothing to chain, and the result
+would be about `a` and `b`, not about `-b` and `-a`.
+
+**The gap between `≤` and `<` is "not equal".**
+
+```lean
+lt_of_le_of_ne (a b : F) : a ≤ b → a ≠ b → a < b
+```
+
+So what is missing is `-b ≠ -a`.
+
+| Step | How | State |
+|---|---|---|
+| suppose they are equal | `intro heq` | `heq : -b = -a`, goal `False` |
+| negate both sides | `congrArg (fun t => -t) heq` | `- -b = - -a` |
+| remove the double negations | `rw [neg_neg, neg_neg]` | `b = a` |
+| contradict `a < b` | `ne_of_lt h : a ≠ b` | done |
+
+Then `exact lt_of_le_of_ne (-b) (-a) hneg hne`. Checked in a scratch file.
+`lt_of_le_of_ne`, `ne_of_lt`, `le_of_lt` and `neg_neg` are proved;
+`neg_le_neg` is open.
+
+**This is the route of the design note.** Every strict lemma that has a
+`≤` twin goes this way in three steps: the `≤` lemma, `≠` by undoing the
+operation, then `lt_of_le_of_ne`.
+
+### Q54. `IsLUB.le_of_mem_upperBounds`: his first analysis proof (8 December 2026)
+
+**His words.** "Got to the first \"Analysis\" proof", with the finished
+proof: unfold `IsLUB`, `IsLeast`, `upperBounds`, take `h.2`, unfold
+`lowerBounds` and `IsLowerBound`, open the set-builder with
+`Set.mem_setOf_iff`, apply to `b` and `hb`.
+
+**It is fully proved.** `Aim/OrderTheory/Bounds.lean` builds, and
+`#print axioms` reports only `propext` for it, which is a standard axiom
+of Lean that `rw` with an `↔` uses; there is no `sorryAx`.
+`IsLUB.mem_upperBounds`, just above it, reports no axioms at all.
+
+**What the proof says in words.** A least upper bound of `S` is the least
+element of the set of upper bounds. "Least element" has two halves: it is
+in the set (`h.1`), and it is a lower bound of the set (`h.2`). A lower
+bound of the upper bounds is at most each upper bound, and `b` is one.
+
+**The same proof with a named lemma for the unfolding.** After
+`have halower := h.2` the state is
+`halower : a ∈ lowerBounds (upperBounds S)`. His own lemma
+`mem_lowerBounds_iff` turns that into
+`IsLowerBound (upperBounds S) a` in one rewrite, and then
+`exact halower b hb`. Checked in a scratch file. The three unfolds do the
+same work; the lemma says what the step is.
+
+**What these two give Example 1.1.17.** `IsLUB.mem_upperBounds` is "every
+`|f x - g x|` is at most the distance", used for `dist_nonneg` and
+`eq_of_dist_eq_zero`. `IsLUB.le_of_mem_upperBounds` is "a bound for every
+`|f x - g x|` is a bound for the distance", used for `dist_triangle`.

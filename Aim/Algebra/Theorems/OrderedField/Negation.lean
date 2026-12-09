@@ -26,7 +26,13 @@ lemma neg_le_neg_iff {F : Type u} [OrderedField F] (a b : F) :
 /-- Negation reverses strict order. -/
 lemma neg_lt_neg {F : Type u} [OrderedField F] {a b : F}
     (h : a < b) : -b < -a := by
-  sorry
+  have hlte := le_of_lt h
+  have hneg := neg_le_neg hlte
+  apply lt_of_le_of_ne (-b) (-a) hneg
+  intro heq
+  have hh := congrArg (fun t : F => -t) heq
+  rw [neg_neg, neg_neg] at hh
+  exact (ne_of_lt h) hh.symm
 
 /-- Negation reverses strict order. -/
 lemma neg_lt_neg_iff {F : Type u} [OrderedField F] (a b : F) :
@@ -59,13 +65,17 @@ corollary neg_neg_of_pos {F : Type u} [OrderedField F] {a : F}
   sorry
 
 /-- A negative element has a positive negation. -/
-lemma neg_pos_of_neg {F : Type u} [OrderedField F] {a : F} (h : a < 0) : 0 < -a := by
-  sorry
+lemma neg_pos_of_neg {F : Type u} [OrderedField F] {a : F}
+  (h : a < 0) : 0 < -a := by
+  have gg := neg_pos.mpr h
+  exact gg
 
 /-- A nonnegative element has a nonpositive negation. -/
 lemma neg_nonpos_of_nonneg {F : Type u} [OrderedField F] {a : F}
     (h : 0 ≤ a) : -a ≤ 0 := by
-  sorry
+  have hadd := add_le_add_right h (-a)
+  rw [IsZeroAdd.zero_add, IsAddNeg.add_neg] at hadd
+  exact hadd
 
 /-- A nonpositive element has a nonnegative negation. -/
 lemma neg_nonneg_of_nonpos {F : Type u} [OrderedField F] {a : F}
@@ -87,6 +97,17 @@ lemma neg_lt {F : Type u} [OrderedField F] {a b : F} :
 lemma lt_neg {F : Type u} [OrderedField F] {a b : F} :
     a < -b ↔ b < -a := by
   sorry
+
+/-- The negation of a nonnegative element is at most the element: zero sits
+between `-a` and `a`.
+
+  ∀ a : F,  0 ≤ a → -a ≤ a -/
+lemma neg_le_self {F : Type u} [OrderedField F] {a : F}
+    (h : 0 ≤ a) : -a ≤ a := by
+  -- The negation of a nonnegative element is nonpositive.
+  have hneg : -a ≤ 0 := neg_nonpos_of_nonneg h
+  -- Chain `-a ≤ 0` and `0 ≤ a`.
+  exact le_trans hneg h
 
 /-- The negation of a positive element is strictly below the element.
 

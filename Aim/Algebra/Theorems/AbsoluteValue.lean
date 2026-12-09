@@ -10,7 +10,7 @@ Statements about `abs`, which is defined in `Structures/Field.lean` by
 `abs x = max x (-x)`.
 
 Each statement is given in English and in quantified form in its docstring.
-The proofs are open.
+Some proofs remain open as learner exercises.
 
 The statements are in order of dependence: each one comes after the
 statements its usual proof uses, because a proof can use only what stands
@@ -52,7 +52,7 @@ theorem abs_eq_self_of_not_le_neg {F : Type u} [OrderedField F] (x : F)
   ∀ x : F,  x ≤ |x| -/
 lemma le_abs_self {F : Type u} [OrderedField F] (x : F) :
     x ≤ abs x := by
-  sorry
+  exact le_max_left x (-x)
 
 /-- The negation of every element is at most its absolute value.
 
@@ -62,7 +62,7 @@ Mathlib's name for this is `neg_le_abs`; the name here is the twin of
 `le_abs_self`. -/
 lemma neg_le_abs_self {F : Type u} [OrderedField F] (x : F) :
     -x ≤ abs x := by
-  sorry
+  exact le_max_right x (-x)
 
 -- ## Sign and value
 
@@ -71,7 +71,11 @@ lemma neg_le_abs_self {F : Type u} [OrderedField F] (x : F) :
   ∀ x : F,  0 ≤ x → |x| = x -/
 lemma abs_of_nonneg {F : Type u} [OrderedField F] {x : F}
     (h : 0 ≤ x) : abs x = x := by
-  sorry
+  rw [abs]
+  apply max_eq_left
+  have gg := neg_nonpos_of_nonneg h
+  have htrans := le_trans gg h
+  exact htrans
 
 /-- The absolute value of a negative element is its negation.
 
@@ -99,7 +103,10 @@ lemma abs_pos_of_neg {F : Type u} [OrderedField F] {x : F}
   |0| = 0 -/
 theorem abs_zero {F : Type u} [OrderedField F] :
     abs (0 : F) = 0 := by
-  sorry
+  rw [abs]
+  apply max_eq_left
+  rw [neg_zero]
+  exact le_refl (0 : F)
 
 /-- The absolute value of every element is non-negative.
 
@@ -107,12 +114,19 @@ theorem abs_zero {F : Type u} [OrderedField F] :
 proposition abs_nonneg {F : Type u} [OrderedField F] (x : F) :
     0 ≤ abs x := by
   by_cases hpos : 0 ≤ x
-  . -- pos
-    --congrArg
-    sorry
-  . -- neg
-
-    sorry
+  . -- nonnegative case
+    have hneg : -x ≤ 0 := neg_nonpos_of_nonneg hpos
+    have hle : -x ≤ x := le_trans hneg hpos
+    unfold abs
+    rw [max_eq_left hle]
+    exact hpos
+  . -- negative case
+    have hx : x < 0 := lt_of_not_ge hpos
+    have hnx : 0 < -x := neg_pos_of_neg hx
+    have hle : x ≤ -x := le_trans (le_of_lt hx) (le_of_lt hnx)
+    unfold abs
+    rw [max_eq_right hle]
+    exact le_of_lt hnx
 
 /-- An element has absolute value zero if and only if it is zero.
 
@@ -121,7 +135,17 @@ proposition abs_nonneg {F : Type u} [OrderedField F] (x : F) :
 Mathlib's name for this is `abs_eq_zero`, without `_iff`. -/
 proposition abs_eq_zero_iff {F : Type u} [OrderedField F] {x : F} :
     abs x = 0 ↔ x = 0 := by
-  sorry
+  constructor
+  . intro h
+    have hx := le_abs_self x
+    have hneg := neg_le_abs_self x
+    rw [h] at hx hneg
+    have hnonneg := add_le_add_right hneg x
+    rw [neg_add, IsZeroAdd.zero_add] at hnonneg
+    exact le_antisymm hx hnonneg
+  . intro h
+    rw [h]
+    exact abs_zero
 
 /-- The absolute value of an element is positive exactly when the element
 is not zero.
@@ -136,7 +160,9 @@ lemma abs_pos {F : Type u} [OrderedField F] {x : F} :
   ∀ x : F,  |-x| = |x| -/
 lemma abs_neg {F : Type u} [OrderedField F] (x : F) :
     abs (-x) = abs x := by
-  sorry
+  unfold abs
+  rw [neg_neg]
+  exact max_comm (-x) x
 
 /-- The absolute value of a difference does not depend on the order of the
 two terms.
@@ -144,7 +170,9 @@ two terms.
   ∀ x y : F,  |x - y| = |y - x| -/
 lemma abs_sub_comm {F : Type u} [OrderedField F] (x y : F) :
     abs (x - y) = abs (y - x) := by
-  sorry
+  have h := abs_neg (x - y)
+  rw [neg_sub] at h
+  exact h.symm
 
 -- ## Absolute value and inequalities
 
@@ -156,7 +184,7 @@ at most `a`.
 Mathlib has this as the two-way statement `abs_le'`. -/
 lemma abs_le_of_le_of_neg_le {F : Type u} [OrderedField F] {x a : F}
     (hx : x ≤ a) (hneg : -x ≤ a) : abs x ≤ a := by
-  sorry
+  exact max_le hx hneg
 
 /-- The absolute value of `x` is at most `a` if and only if `x` lies between
 `-a` and `a`, endpoints included.
@@ -206,7 +234,10 @@ of the absolute values.
   ∀ x y : F,  |x + y| ≤ |x| + |y| -/
 theorem abs_add_le {F : Type u} [OrderedField F] (x y : F) :
     abs (x + y) ≤ abs x + abs y := by
-  sorry
+  apply abs_le_of_le_of_neg_le
+  . exact add_le_add (le_abs_self x) (le_abs_self y)
+  . rw [neg_add_rev, IsAddComm.add_comm (-y) (-x)]
+    exact add_le_add (neg_le_abs_self x) (neg_le_abs_self y)
 
 -- ## Absolute value and arithmetic
 

@@ -18,12 +18,23 @@ universe u
 /-- The product of two nonnegative elements is nonnegative. -/
 lemma mul_nonneg {F : Type u} [OrderedField F] {a b : F}
     (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
-  sorry
+  by_cases ha0 : (0 : F) = a
+  . rw [← ha0, zero_mul]
+    exact le_refl (0 : F)
+  . by_cases hb0 : (0 : F) = b
+    . rw [← hb0, mul_zero]
+      exact le_refl (0 : F)
+    . have hapos : 0 < a := lt_of_le_of_ne 0 a ha ha0
+      have hbpos : 0 < b := lt_of_le_of_ne 0 b hb hb0
+      exact le_of_lt (IsMulPos.mul_pos a b hapos hbpos)
 
 /-- Multiplication by a positive right factor preserves `<`. -/
 proposition mul_lt_mul_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
     (hab : a < b) (hc : 0 < c) : a * c < b * c := by
-  sorry
+  have hdiff : 0 < b - a := sub_pos.mpr hab
+  have hprod := IsMulPos.mul_pos (b - a) c hdiff hc
+  rw [sub_mul] at hprod
+  exact sub_pos.mp hprod
 
 /-- Multiplication by a positive left factor preserves `<`. -/
 proposition mul_lt_mul_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
