@@ -3767,4 +3767,48 @@ and `mem_converse_iff` is the one that follows the rule.
 the two sides are the same by computation. That is worth knowing about the
 definitions. It is not a reason to skip the proof by the membership lemma.
 
-**Status:** answered. Which proof stays in the file is his choice.
+**Status:** answered. He kept the proof through `Set.ext` (Q77).
+
+### Q77. `converse_converse`, his proof (9 December 2026)
+
+**His words.** "How about this one?"
+
+**The code**, as it stands in `Aim/Relations/Theorems/Relation.lean`:
+
+```lean
+theorem converse_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
+    R.converse.converse = R := by
+  apply Set.ext
+  intro ⟨x, y⟩
+  rw [mem_converse_iff]
+  rw [mem_converse_iff]
+```
+
+**The answer.** It is correct and it is the proof to keep.
+`lake build Aim.Relations.Theorems.Relation` succeeds with no `sorry` in
+the file, and the conventions check passes.
+
+**What each line does.**
+
+```text
+⊢ R.converse.converse = R                                -- at the start
+⊢ ∀ (x : X × Y), x ∈ R.converse.converse ↔ x ∈ R          -- apply Set.ext
+⊢ (x, y) ∈ R.converse.converse ↔ (x, y) ∈ R              -- intro ⟨x, y⟩
+⊢ (y, x) ∈ R.converse ↔ (x, y) ∈ R                       -- rw [mem_converse_iff]
+⊢ (x, y) ∈ R ↔ (x, y) ∈ R                                -- rw [mem_converse_iff]
+```
+
+**Two things he did that were not in the hints.**
+
+- `intro ⟨x, y⟩` introduces the pair and splits it in one step. It is
+  `intro p` followed by `obtain ⟨x, y⟩ := p`.
+- There is no closing line. After a rewrite, `rw` tries `rfl`. The last
+  goal has the same statement on both sides of `↔`, so `rfl` closes it.
+
+**Why this one and not the line of Q76.** Each step names its reason: two
+sets are equal when they have the same members, and `mem_converse_iff` is
+used once for each converse. It cites the membership lemma, as the project
+rule asks.
+
+**Status:** proved. With `mem_converse_iff` (Q72, Q73) both converse stubs
+are done.

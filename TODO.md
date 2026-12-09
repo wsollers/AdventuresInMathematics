@@ -309,6 +309,16 @@ Listing an item does not authorize work on it in an unrelated task.
   sum (11) and the equivalence material left for another day (12). It is
   an order and not authorization: which ranks become Lean statements, and
   who writes them, is the user's decision.
+- **Progress (9 December 2026): rank 1 is proved, by the learner.**
+  `mem_converse_iff` and `converse_converse` in
+  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean).
+  Evidence: `lake build Aim.Relations.Theorems.Relation` succeeds, the
+  file has no `sorry`, and the conventions check passes. His questions on
+  the way are Q72 to Q77 of
+  [the working notes](Aim/Topology/Topology/NOTES.md). Still open:
+  `totalOn_iff_subset_domain` and `totalOn_univ_iff` in
+  `Aim/Relations/Theorems/FunctionGraph.lean`, and one stub in
+  `Aim/Functions/Theorems/Graph.lean`.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 

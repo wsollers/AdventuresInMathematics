@@ -378,8 +378,10 @@ In the design each is `S.comp R` and `B.comp A`.
 
 Why the order is this and not the books' order:
 
-- **Rank 1.** `mem_converse_iff` and `converse_converse` are stated and
-  open. Two more stubs are open in
+- **Rank 1.** `mem_converse_iff` and `converse_converse` were stated and
+  open when the order was made. The user proved both on 9 December 2026
+  (`lake build Aim.Relations.Theorems.Relation` succeeds, no `sorry` in
+  the file), so rank 1 is done. Two more stubs are open in
   `Aim/Relations/Theorems/FunctionGraph.lean` and one in
   `Aim/Functions/Theorems/Graph.lean`; they are function statements and
   are not ranked here.
