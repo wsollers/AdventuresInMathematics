@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newcommand{\dom}{\mathfrak{D}}
+\newcommand{\ran}{\mathfrak{R}}
+\newcommand{\fld}{\mathfrak{F}}
+\newcommand{\cv}[1]{\breve{#1}}
+\newcommand{\im}{^{\prime\prime}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\thm}[1]{\par\medskip\noindent\textsc{Theorem #1.}\quad}
+\newcommand{\defn}[1]{\par\medskip\noindent\textsc{Definition #1.}\quad}
+\newcommand{\proof}{\par\smallskip\noindent\textsc{Proof.}\quad}
+\newcommand{\qed}{\hfill Q.E.D.\par}
+\newcommand{\sourcepage}[1]{\clearpage\section*{Source page #1}}
+\setlength{\parskip}{0.4em}
+\begin{document}
+\begin{center}
+{\Large Relations and Functions}\\[4pt]
+{\large Transcription of photographed pages 60--66 and 69}
+\end{center}
+\noindent\textbf{Transcription note.} The supplied photographs are arranged by
+printed page number. Duplicate photographs of pages 62 and 63 are transcribed
+once. Pages 67--68 were not supplied as full readable pages. Cropped portions
+of facing pages are excluded. Page 60 begins mid-sentence; page 69 begins and
+ends mid-sentence. Editorial gap notices are in square brackets. Original
+theorem and definition numbers and the notation $0$ for the empty set are
+retained. A breve represents the source's converse mark; $R\im A$ represents
+its double-prime image notation. This document transcribes the supplied pages,
+without supplying missing proofs or correcting mathematical statements.
+
+% Source photos: 1000007209.jpg (60), 1000007210.jpg (61),
+% 1000007211.jpg / 1000007213.jpg (62),
+% 1000007212.jpg / 1000007214.jpg (63), 1000007215.jpg (64),
+% 1000007216.jpg (65), 1000007217.jpg (66), 1000007218.jpg (69).
+
+\sourcepage{60}
+\noindent [Continued from the preceding, unsupplied page.]\par
+\noindent details. By appropriate substitution in Definition Schema 11 of
+Chapter 2 we obtain:
+\begin{equation}\tag{5}
+\begin{split}
+\dom A=\{x:(\exists y)(x\,A\,y)\}\leftrightarrow
+&[(\forall x)(x\in\dom A\leftrightarrow(\exists y)(x\,A\,y))]\lor{}\\
+&[\neg(\exists B)(\forall x)(x\in B\leftrightarrow(\exists y)(x\,A\,y))
+\mathbin{\&}\dom A=0].
+\end{split}
+\end{equation}
+By virtue of Definition 3 above we obtain at once from (5)
+\begin{equation}\tag{6}
+\begin{split}
+&(\forall x)(x\in\dom A\leftrightarrow(\exists y)(x\,A\,y))\lor{}\\
+&[\neg(\exists B)(\forall x)(x\in B\leftrightarrow(\exists y)(x\,A\,y))
+\mathbin{\&}\dom A=0],
+\end{split}
+\end{equation}
+and from (4) and (6), we immediately conclude that our theorem holds.\qed
+
+Notice that in spite of the formidable appearance of (5) and (6), the
+inference of the theorem from (4), (5), (6) and Definition 3 involves only
+sentential logic.
+
+\thm{5} $\dom(A\cup B)=\dom A\cup\dom B$.
+\proof
+\begin{align*}
+x\in\dom(A\cup B)&\leftrightarrow(\exists y)(x\,A\cup B\,y)
+&&\text{by Theorem 4}\\
+&\leftrightarrow(\exists y)(x\,A\,y\lor x\,B\,y)
+&&\text{by Theorem 20 of Chapter 2}\\
+&\leftrightarrow(\exists y)(x\,A\,y)\lor(\exists y)(x\,B\,y)
+&&\text{by quantifier logic}\\
+&\leftrightarrow x\in\dom A\lor x\in\dom B
+&&\text{by Theorem 4}\\
+&\leftrightarrow x\in\dom A\cup\dom B
+&&\text{by Theorem 20 of Chapter 2}.
+\end{align*}
+\qed
+Two similar theorems relating domains and intersections and differences are
+stated without proof.
+\thm{6} $\dom(A\cap B)\subseteq\dom A\cap\dom B$.
+\thm{7} $\dom A\sim\dom B\subseteq\dom(A\sim B)$.
+
+The notion of \emph{range} may be defined symmetrically to that of domain.
+\defn{4} $\ran A=\{y:(\exists x)(x\,A\,y)\}$.
+
+Since the theorems on the range operation parallel those on the domain
+operation, proofs are omitted. Moreover, the obvious analogue of Theorem 4
+is not stated.
+\thm{8} $\ran(A\cup B)=\ran A\cup\ran B$.
+\thm{9} $\ran(A\cap B)\subseteq\ran A\cap\ran B$.
+
+\sourcepage{61}
+\thm{10} $\ran A\sim\ran B\subseteq\ran(A\sim B)$.
+
+The notion of the \emph{field} of a set is defined as expected.
+\defn{5} $\fld A=\dom A\cup\ran A$.
+
+At the moment we shall prove no theorems about the field operation $\fld$,
+but we shall subsequently make use of it.
+
+We now turn to the important notion of \emph{converse operation}. As in the
+case of the three operations just introduced, the definition applies to
+arbitrary sets, not merely to relations. The converse of a relation $R$
+(in symbols: $\cv R$) is the relation such that for all $x$ and $y$,
+$x\,\cv R\,y$ if and only if $y\,R\,x$. The converse of a relation is
+obtained simply by reversing the order of the members of all the ordered
+couples which constitute the relation. Thus the converse of the relation of
+husband is that of wife. Referring to the simple relation $R_1$ introduced above,
+\[\cv R_1=\{\pair{1}{0},\pair{3}{2}\}.\]
+The definition is so framed that members of sets which are not ordered
+pairs do not belong to the converse of the set, and thus the converse of
+every set is a relation.
+\defn{6} $\cv A=\{\pair{x}{y}:y\,A\,x\}$.
+
+As usual the immediate problem is to show that the axioms stated in
+Chapter 2 are strong enough to guarantee existence of the intuitively
+appropriate converse set.
+\thm{11} $x\,\cv A\,y\leftrightarrow y\,A\,x$.
+\proof By virtue of the axiom schema of separation
+\begin{equation}\tag{1}
+(\exists B)(\forall x)(x\in B\leftrightarrow x\in\ran A\times\dom A
+\mathbin{\&}(\exists y)(\exists z)(x=\pair{y}{z}\mathbin{\&}z\,A\,y)).
+\end{equation}
+As in previous proofs the crucial step is to show that the formula:
+\begin{equation}\tag{2}
+(\exists y)(\exists z)(x=\pair{y}{z}\mathbin{\&}z\,A\,y)
+\end{equation}
+implies:
+\begin{equation}\tag{3}x\in\ran A\times\dom A.\end{equation}
+The following implications suffice, given that $x=\pair{y}{z}$:
+\begin{align*}
+z\,A\,y&\rightarrow y\in\ran A\mathbin{\&}z\in\dom A\\
+&\rightarrow\pair{y}{z}\in\ran A\times\dom A\\
+&\rightarrow x\in\ran A\times\dom A.
+\end{align*}
+Thus we are now justified in concluding from (1) that
+\begin{equation}\tag{4}
+(\exists B)(\forall x)(x\in B\leftrightarrow
+(\exists y)(\exists z)(x=\pair{y}{z}\mathbin{\&}z\,A\,y)).
+\end{equation}
+
+\sourcepage{62}
+By the routine steps previously taken (see, e.g., proof of Theorem 4), we
+infer from (4) and Definition 6 that
+\begin{equation}\tag{5}
+x\in\cv A\leftrightarrow(\exists y)(\exists z)(x=\pair{y}{z}\mathbin{\&}z\,A\,y).
+\end{equation}
+Our theorem follows by a straightforward application of quantifier logic
+to (5).\qed
+
+The strategy of this proof, like others which appeal to the axiom schema
+of separation for establishment of the existence of some set, naturally falls
+into two parts. First, it must be decided what set already known to exist
+has the desired set as a subset. Here the answer is that the set $\cv A$ is
+intuitively a subset of the Cartesian product of the range and the domain
+of $A$. Second, it must be proved that satisfaction of the condition $\varphi$
+in the axiom of separation implies membership in the larger set. Here this
+consists of showing that (2) implies (3). When these two parts of the proof
+are completed, it is usually a routine matter to finish the remainder.
+
+We now turn to some theorems about the converse operation; their
+intuitive content should be obvious.
+\thm{12} \emph{$\cv A$ is a relation.}
+\proof If $x\in\cv A$, then by virtue of the definition of the converse
+operation and Theorem 47 of Chapter 2
+\[(\exists y)(\exists z)(x=\pair{y}{z});\]
+the theorem then follows from the definition of relations.\qed
+\thm{13} $\cv{\cv A}\subseteq A$.
+\thm{14} $R\text{ is a relation}\rightarrow\cv{\cv R}=R$.
+
+Three distributive laws are next.
+\thm{15} $\cv{A\cap B}=\cv A\cap\cv B$.
+\proof By virtue of Theorem 12 and Theorem 3 it is clear that we need
+only consider ordered pairs:
+\begin{align*}
+x\,\cv{A\cap B}\,y&\leftrightarrow y\,A\cap B\,x\\
+&\leftrightarrow y\,A\,x\mathbin{\&}y\,B\,x\\
+&\leftrightarrow x\,\cv A\,y\mathbin{\&}x\,\cv B\,y\\
+&\leftrightarrow x(\cv A\cap\cv B)y.
+\end{align*}\qed
+(Note that in listing a sequence of equivalences we do not now justify each
+step when the inference is obvious from previous theorems.)
+\thm{16} $\cv{A\cup B}=\cv A\cup\cv B$.
+\thm{17} $\cv{A\sim B}=\cv A\sim\cv B$.
+
+\sourcepage{63}
+The notion which it is natural to introduce next is that of the \emph{relative
+product} of two sets. If $R$ and $S$ are relations then the relative product of
+$R$ and $S$ (in symbols: $R/S$) is the relation which holds between $x$ and $y$
+if and only if there exists a $z$ such that $R$ holds between $x$ and $z$, and $S$
+holds between $z$ and $y$. Symbolically, we have:
+\defn{7} $A/B=\{\pair{x}{y}:(\exists z)(x\,A\,z\mathbin{\&}z\,B\,y)\}$.
+
+If, for instance,
+\begin{align*}
+R&=\{\pair{1}{3},\pair{2}{3}\}\\
+S&=\{\pair{3}{1}\}
+\end{align*}
+then
+\begin{align*}
+R/S&=\{\pair{1}{1},\pair{2}{1}\}\\
+S/R&=\{\pair{3}{3}\}.
+\end{align*}
+Proof of the next theorem, which uses the axiom schema of separation
+to settle the usual existence question, is left as an exercise.
+\thm{18} $x\,A/B\,y\leftrightarrow(\exists z)(x\,A\,z\mathbin{\&}z\,B\,y)$.
+
+The proofs of the next four theorems are easy and will be left as exercises.
+\thm{19} \emph{$A/B$ is a relation.}
+\thm{20} $0/A=0$.
+\thm{21} $\dom(A/B)\subseteq\dom A$.
+\thm{22} $A\subseteq B\mathbin{\&}C\subseteq D\rightarrow A/C\subseteq B/D$.
+
+Three theorems asserting distributive laws follow; the proof of only one
+is given here.
+\thm{23} $A/(B\cup C)=(A/B)\cup(A/C)$.
+\proof By virtue of Theorem 19 and the previously proved fact that
+the union of two relations is a relation, we know at once that both
+$A/(B\cup C)$ and $(A/B)\cup(A/C)$ are relations. Hence the following
+equivalences establish our theorem:
+\begin{align*}
+x\,A/(B\cup C)\,y&\leftrightarrow(\exists z)(x\,A\,z\mathbin{\&}z\,B\cup C\,y)\\
+&\leftrightarrow(\exists z)(x\,A\,z\mathbin{\&}(z\,B\,y\lor z\,C\,y))\\
+&\leftrightarrow(\exists z)((x\,A\,z\mathbin{\&}z\,B\,y)\lor(x\,A\,z\mathbin{\&}z\,C\,y))\\
+&\leftrightarrow(\exists z)(x\,A\,z\mathbin{\&}z\,B\,y)\lor(\exists z)(x\,A\,z\mathbin{\&}z\,C\,y)\\
+&\leftrightarrow x\,A/B\,y\lor x\,A/C\,y\\
+&\leftrightarrow x((A/B)\cup(A/C))y.
+\end{align*}\qed
+
+\sourcepage{64}
+It may be noticed that finding a proof of this sort depends upon some
+familiarity with the manipulation of quantifiers.
+\thm{24} $A/(B\cap C)\subseteq(A/B)\cap(A/C)$.
+\thm{25} $(A/B)\sim(A/C)\subseteq A/(B\sim C)$.
+
+The example following the definition of the relative product operation
+indicates that this operation is not commutative. When combined with the
+converse operation, we do get the following interchange of order:
+\thm{26} $\cv{A/B}=\cv B/\cv A$.
+\proof
+\begin{align*}
+x\,\cv{A/B}\,y&\leftrightarrow y\,A/B\,x\\
+&\leftrightarrow(\exists z)(y\,A\,z\mathbin{\&}z\,B\,x)\\
+&\leftrightarrow(\exists z)(x\,\cv B\,z\mathbin{\&}z\,\cv A\,y)\\
+&\leftrightarrow x\,\cv B/\cv A\,y.
+\end{align*}\qed
+The next theorem shows that the relative product operation is associative,
+and thus parentheses may be omitted without ambiguity in reiterated
+occurrences of the relative product symbol.
+\thm{27} $(A/B)/C=A/(B/C)$.
+
+The proof is omitted because it is a straightforward exercise in quantifier
+logic.
+
+We now define the notion of a relation's domain being restricted to a
+given set. As usual the definition applies to arbitrary sets.
+\defn{8} $R|A=R\cap(A\times\ran(R))$.\footnote{The vertical line is a
+standard notation for this notion. See, for instance, Kuratowski [1933, p.~121].}
+
+The definition may be illustrated by a simple example. Let
+\begin{align*}
+R&=\{\pair{1}{2},\pair{2}{3},\pair{0}{\text{Edgar Guest}}\},\\
+A&=\{1,2\}.
+\end{align*}
+Then
+\[R|A=\{\pair{1}{2},\pair{2}{3}\}.\]
+Proofs of the following six theorems are left as exercises.
+\thm{28} $x\,R|A\,y\leftrightarrow x\,R\,y\mathbin{\&}x\in A$.
+\thm{29} $A\subseteq B\rightarrow R|A\subseteq R|B$.
+
+\sourcepage{65}
+\thm{30} $R|(A\cap B)=(R|A)\cap(R|B)$.
+\thm{31} $R|(A\cup B)=(R|A)\cup(R|B)$.
+\thm{32} $R|(A\sim B)=(R|A)\sim(R|B)$.
+\thm{33} $(R/S)|A=(R|A)/S$.
+
+The next definition introduces the notation\footnote{The notation $R\im A$
+follows that of Whitehead and Russell.}: $R\im A$, which is read: \emph{the
+image of the set $A$ under $R$}. Thus if $R$ and $A$ are as defined in the
+previous example
+\[R\im A=\{2,3\},\]
+and
+\[R\im\{0\}=\{\text{Edgar Guest}\}.\]
+\defn{9} $R\im A=\ran(R|A)$.
+
+Most of the proofs of the theorems concerning images of sets are omitted.
+To reduce the number of parentheses in the statement of these theorems,
+we use the convention that `$\cup$', `$\cap$', `$\sim$' dominate
+`$\prime\prime$'. Thus $R\im A\cup B$ is $(R\im A)\cup B$ not $R\im(A\cup B)$.
+\thm{34} $y\in R\im A\leftrightarrow(\exists x)(x\,R\,y\mathbin{\&}x\in A)$.
+\thm{35} $R\im(A\cup B)=R\im A\cup R\im B$.
+\proof
+\begin{align*}
+y\in R\im(A\cup B)&\leftrightarrow(\exists x)(x\,R\,y\mathbin{\&}x\in A\cup B)\\
+&\leftrightarrow(\exists x)(x\,R\,y\mathbin{\&}x\in A)\lor(\exists x)(x\,R\,y\mathbin{\&}x\in B)\\
+&\leftrightarrow y\in R\im A\lor y\in R\im B\\
+&\leftrightarrow y\in R\im A\cup R\im B.
+\end{align*}\qed
+\thm{36} $R\im(A\cap B)\subseteq R\im A\cap R\im B$.
+
+A simple example shows that inclusion cannot be strengthened to identity
+in this theorem. Let
+\begin{align*}
+R_1&=\{\pair{1}{3},\pair{2}{3}\},\\
+A_1&=\{1\},\\
+B_1&=\{2\}.
+\end{align*}
+Then
+\[R_1\im(A_1\cap B_1)=0,\]
+but
+\[R_1\im A_1\cap R_1\im B_1=\{3\}.\]
+
+\sourcepage{66}
+\thm{37} $R\im A\sim R\im B\subseteq R\im(A\sim B)$.
+\proof
+\begin{align*}
+y\in R\im A\sim R\im B&\leftrightarrow y\in R\im A\mathbin{\&}y\notin R\im B\\
+&\leftrightarrow(\exists x)(x\,R\,y\mathbin{\&}x\in A)\mathbin{\&}\neg(\exists z)(z\,R\,y\mathbin{\&}z\in B)\\
+&\leftrightarrow(\exists x)(x\,R\,y\mathbin{\&}x\in A)\mathbin{\&}(\forall z)(z\,R\,y\rightarrow z\notin B)\\
+&\rightarrow(\exists x)(x\,R\,y\mathbin{\&}x\in A\mathbin{\&}x\notin B)\\
+&\leftrightarrow(\exists x)(x\,R\,y\mathbin{\&}x\in A\sim B)\\
+&\rightarrow y\in R\im(A\sim B).
+\end{align*}\qed
+The particular sets used in the example just preceding this theorem may be
+used to show again that inclusion cannot be strengthened to identity:
+\begin{gather*}
+R_1\im A_1\sim R_1\im B_1=0\\
+R_1\im(A_1\sim B_1)=R_1\im A_1=\{3\}.
+\end{gather*}
+\thm{38} $A\subseteq B\rightarrow R\im A\subseteq R\im B$.
+\thm{39} $R\im A=0\leftrightarrow\dom R\cap A=0$.
+
+The following theorem is somewhat surprising.
+\thm{40} $\dom R\cap A\subseteq\cv R\im(R\im A)$.
+\proof
+\begin{align*}
+x\in\dom R\cap A&\leftrightarrow(\exists y)(x\,R\,y\mathbin{\&}x\in A)\\
+&\rightarrow(\exists y)(x\,R\,y\mathbin{\&}y\in R\im A)\\
+&\rightarrow(\exists y)(y\,\cv R\,x\mathbin{\&}y\in R\im A)\\
+&\rightarrow x\in\cv R\im(R\im A).
+\end{align*}\qed
+The particular sets $R_1$, $A_1$, and $B_1$ show why inclusion cannot be replaced
+by identity, and why the equivalence in line (1) of the proof must be
+weakened to an implication in line (2).
+\[\dom R_1\cap A_1=\{1\},\]
+but
+\[\cv R_1\im(R_1\im A_1)=\{1,2\}.\]
+\thm{41} $(R\im A)\cap B\subseteq R\im(A\cap\cv R\im B)$.
+\proof
+\begin{align*}
+y\in(R\im A)\cap B&\leftrightarrow(\exists x)(x\,R\,y\mathbin{\&}x\in A\mathbin{\&}y\in B)\\
+&\rightarrow(\exists x)(x\,R\,y\mathbin{\&}x\in\cv R\im B\mathbin{\&}x\in A)\\
+&\rightarrow(\exists x)(x\,R\,y\mathbin{\&}x\in A\cap\cv R\im B)\\
+&\rightarrow y\in R\im(A\cap\cv R\im B).
+\end{align*}\qed
+
+\sourcepage{69}
+\noindent [Pages 67--68 are missing. The first word below continues from page 68.]\par
+\noindent tivity to arbitrary sets $R$, not merely to relations. Also, without
+introducing a numbered definition we use henceforth the familiar notation:
+`$x,y\in A$' for `$x\in A\mathbin{\&}y\in A$' and `$x,y,z\in A$' for
+`$x\in A\mathbin{\&}y\in A\mathbin{\&}z\in A$' etc.
+
+We begin with eight basic definitions.
+\defn{10} $R$ \emph{is reflexive in} $A$
+$\leftrightarrow(\forall x)(x\in A\rightarrow x\,R\,x)$.
+\defn{11} $R$ \emph{is irreflexive in} $A$
+$\leftrightarrow(\forall x)(x\in A\rightarrow\neg(x\,R\,x))$.
+\defn{12} $R$ \emph{is symmetric in} $A$
+\[\leftrightarrow(\forall x)(\forall y)(x,y\in A\mathbin{\&}x\,R\,y\rightarrow y\,R\,x).\]
+\defn{13} $R$ \emph{is asymmetric in} $A$
+\[\leftrightarrow(\forall x)(\forall y)(x,y\in A\mathbin{\&}x\,R\,y\rightarrow\neg(y\,R\,x)).\]
+\defn{14} $R$ \emph{is antisymmetric in} $A$
+\[\leftrightarrow(\forall x)(\forall y)(x,y\in A\mathbin{\&}x\,R\,y\mathbin{\&}y\,R\,x\rightarrow x=y).\]
+\defn{15} $R$ \emph{is transitive in} $A$
+\[\leftrightarrow(\forall x)(\forall y)(\forall z)(x,y,z\in A\mathbin{\&}x\,R\,y\mathbin{\&}y\,R\,z\rightarrow x\,R\,z).\]
+\defn{16} $R$ \emph{is connected in} $A$
+\[\leftrightarrow(\forall x)(\forall y)(x,y\in A\mathbin{\&}x\ne y\rightarrow x\,R\,y\lor y\,R\,x).\]
+\defn{17} $R$ \emph{is strongly connected in} $A$
+\[\leftrightarrow(\forall x)(\forall y)(x,y\in A\rightarrow x\,R\,y\lor y\,R\,x).\]
+
+In order to relate the above eight properties to the operations introduced
+in the previous section, it is more elegant to consider the corresponding
+one-place properties, that is, to deal with relations which are reflexive,
+rather than reflexive in some set $A$, etc. The general definitions just given
+are useful later. For brevity we define the eight one-place properties with
+one fell swoop; the definitions are obvious: we simply take $A$ to be the
+field of the relation.
+\defn{18}
+\[
+R\text{ is }\left\{\begin{array}{c}\text{reflexive}\\\vdots\\\text{strongly}\\\text{connected}\end{array}\right\}
+\leftrightarrow
+R\text{ is }\left\{\begin{array}{c}\text{reflexive}\\\vdots\\\text{strongly}\\\text{connected}\end{array}\right\}
+\text{ in }\fld R.
+\]
+In formulating the desired theorems, we need the notion of the identity
+relation on a set. It is clear from Theorem 50 of Chapter 2:
+\[\{x:x=x\}=0\]
+that we cannot define an appropriate general identity relation, but what
+we can do is to define, for each set $A$, the identity relation $\mathcal{I}_A$ on $A$. (Thus
+
+\noindent [Sentence continues on the unsupplied page 70. The ornate identity
+symbol is represented here by $\mathcal{I}_A$.]
+\end{document}

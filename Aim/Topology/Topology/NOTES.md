@@ -3156,3 +3156,615 @@ Suppes, *Introduction to Logic*, is in the library (chapters 10 and 11,
 what is stated before stating more). The reading for them is Enderton,
 "Relations", from p. 39, and "Functions", from p. 42. The page numbers are
 from the table of contents; the sections were not read today.
+
+### Q65. Suppes, first theorem: the empty set is a relation (9 December 2026)
+
+**His words.** "I really wanted to go through Suppes Axiomatic Set Theory
+with you. We will have to make it work. First Theorem: The empty set is a
+relation."
+
+**The book.** Suppes, *Axiomatic Set Theory*, is not in the library and
+not on the readings drive (searched `D:/Readings/Sources` by name). Claude
+cannot read the page, so he gives the statement and Claude works from his
+words. No page or theorem number is recorded until one is read.
+
+**Why the theorem needs a definition first.** In a book where everything
+is a set, "`A` is a relation" is a property: every element of `A` is an
+ordered pair. The empty set has it because it has no element to fail the
+test.
+
+**In the project there are two readings.**
+
+1. *The typed relation.* `Relation X Y` is `Set (X × Y)`, so every element
+   is a pair by its type. "The empty set is a relation" is then the type
+   check `(∅ : Relation X Y)`, and there is nothing to prove.
+2. *Suppes' definition, over the ordered pair contract.*
+   `OrderedPairInterface X Y P` says how pairs are formed in `P` and, in
+   its own docstring, "does not say that every element of `P` is a pair".
+   So a set of elements of `P` may or may not be a relation:
+
+```lean
+def IsRelation (X : Type u) (Y : Type v) {P : Type w} [OrderedPairInterface X Y P]
+    (A : Set P) : Prop :=
+  ∀ p : P, p ∈ A → ∃ x : X, ∃ y : Y, p = OrderedPairInterface.pair x y
+
+theorem isRelation_empty (X : Type u) (Y : Type v) {P : Type w}
+    [OrderedPairInterface X Y P] : IsRelation X Y (∅ : Set P)
+```
+
+Both compiled in a scratch file (`Suppes1.lean`). After `intro p hp` the
+state is `hp : p ∈ ∅` with the goal `∃ x y, p = pair x y`; the lemma that
+finishes is `Set.notMem_empty`, already proved. A set that is not a
+relation also compiled: the set `{q}` for a `q` that is no pair.
+
+**Claude's recommendation, not a decision.** Reading 2 for the theorems
+that say "is a relation" (they are type checks in reading 1 and teach
+nothing there), and the typed `Relation X Y` for the theorems about
+domain, range, converse and composition, which have content in both.
+
+### Q66. Every set has an identity relation (9 December 2026)
+
+**His words.** "Yeah he kind of futzed that up. Let's start with. Every
+set has an identity relation. S -> S st x =x". (The "is a relation"
+theorems of Q65 are set aside.)
+
+**In the design already.** `architecture/relations-functions-maps.md`
+names it `Relation.id A`: "the pairs `(x, x)` with `x ∈ A`", of type
+`Relation X X`, "the smallest equivalence on `A`". Not written.
+
+**The definition and its membership lemma.**
+
+```lean
+def id {X : Type u} (A : Set X) : Relation X X :=
+  {p | p.1 ∈ A ∧ p.2 = p.1}
+
+theorem mem_id_iff {X : Type u} {A : Set X} {x y : X} :
+    (x, y) ∈ Relation.id A ↔ x ∈ A ∧ y = x
+```
+
+**"Every set has one" in Lean.** In an axiomatic book existence has to be
+proved, by separating the pairs out of `A × A`. Here the set-builder is
+the existence, and `mem_id_iff` is the statement that it is the right set.
+The sentence can still be stated, with uniqueness:
+
+```lean
+theorem exists_unique_identity {X : Type u} (A : Set X) :
+    ∃ R : Relation X X, (∀ x y : X, (x, y) ∈ R ↔ x ∈ A ∧ y = x) ∧
+      ∀ Q : Relation X X, (∀ x y : X, (x, y) ∈ Q ↔ x ∈ A ∧ y = x) → Q = R
+```
+
+Existence is the witness `Relation.id A` with `mem_id_iff`. Uniqueness is
+`Set.ext`: after `intro p` the goal is `p ∈ Q ↔ p ∈ Relation.id A`, and
+both sides rewrite to the same condition.
+
+**First facts.** All compiled with proofs in a scratch file
+(`IdRelation.lean`, under the name `idOn`), resting on no hole:
+
+| Statement | Cites |
+|---|---|
+| `(Relation.id A).domain = A` | `mem_domain_iff`, `mem_id_iff` |
+| `(Relation.id A).range = A` | `mem_range_iff`, `mem_id_iff` |
+| `Relation.id A ⊆ A ×ˢ A` | `Set.mem_prod_iff` |
+| `(Relation.id A).SingleValued` | `mem_id_iff` |
+| `Relation.id Set.univ = graph id` | `mem_graph_iff`, `Set.mem_univ` |
+
+Not tried: `(Relation.id A).converse = Relation.id A`, which waits on
+`mem_converse_iff` (open).
+
+**A hazard in the name.** Inside `namespace Aim.Relation` the bare word
+`id` would mean this relation and no longer Lean's identity function, so
+`graph id` written there needs `_root_.id`. The scratch file used `idOn`
+to stay clear of it. The name is his to choose.
+
+### Q67. The empty set, vacuously (9 December 2026)
+
+**His words.** "The empty set theorem should now be able to vacuously
+clear?"
+
+**Yes.** With the identity relation in hand the statement is
+`Relation.id ∅ = ∅`: the identity relation on the empty set is the empty
+relation. Compiled in a scratch file (`IdEmpty.lean`), resting on no hole.
+
+**Both directions end the same way.** After `apply Set.ext`, `intro p` and
+`constructor`:
+
+| Direction | What is in hand | Closed by |
+|---|---|---|
+| `p ∈ Relation.id ∅ → p ∈ ∅` | `mem_id_iff` gives `hp : p.1 ∈ ∅ ∧ p.2 = p.1` | `absurd hp.1 Set.notMem_empty` |
+| `p ∈ ∅ → p ∈ Relation.id ∅` | `h : p ∈ ∅` | `absurd h Set.notMem_empty` |
+
+**What "vacuous" is in Lean.** A hypothesis says something belongs to
+`∅`. `Set.notMem_empty` says nothing does. `absurd h Set.notMem_empty`
+proves any goal from the two. The same line closed Q65.
+
+**The same pattern, also compiled:** `(∅ : Relation X X).domain = ∅`.
+
+### Q68. Suppes' lemma: both terms of a pair of `A` are in `⋃⋃A` (9 December 2026)
+
+**His words.** "Lemma: If an ordered pair <x,y> in A the x, y in UUA its
+simple dom U rANGE".
+
+**Why Suppes needs it.** With the Kuratowski pair, `⟨x, y⟩` is
+`{{x}, {x, y}}`. If the pair is in `A`, then `{x, y}` is in `⋃A`, and `x`
+and `y` are in `⋃⋃A`. That gives the book a set to separate the domain and
+the range out of. (Claude's account of the usual reason; the page was not
+read.)
+
+**His reading is right for the typed relation.** There the set that holds
+both terms is `R.domain ∪ R.range`, and the lemma is:
+
+```lean
+theorem mem_domain_union_range {X : Type u} {R : Relation X X} {x y : X}
+    (h : (x, y) ∈ R) :
+    x ∈ R.domain ∪ R.range ∧ y ∈ R.domain ∪ R.range
+```
+
+`R` has to be a `Relation X X`: the union needs both sets in one type.
+Compiled in a scratch file (`SuppesField.lean`) and fully proved. Route:
+`constructor`; `Set.mem_union_iff` turns each goal into an "or"; `left`
+with `mem_domain_iff` and the witness `y`; `right` with `mem_range_iff`
+and the witness `x`.
+
+**Suppes' own form also fits the repo.** `Set.kuratowskiPair` exists in
+`Constructions/KuratowskiPair/`:
+
+```lean
+theorem mem_sUnion_sUnion_of_kuratowskiPair_mem {X : Type u}
+    {A : Set (Collection X)} {x y : X}
+    (h : Set.kuratowskiPair x y ∈ A) :
+    x ∈ ⋃₀ ⋃₀ A ∧ y ∈ ⋃₀ ⋃₀ A
+```
+
+It compiled with a proof, but rests on two of his open lemmas:
+`mem_kuratowskiPair_iff` and `mem_pair_iff`. `mem_sUnion_iff` is proved.
+
+**A name for `domain ∪ range`.** Textbooks call it the field of the
+relation. The repo has no such definition.
+
+### Q69. Suppes: a subset of a relation is a relation (9 December 2026)
+
+**His words.** "Thm If R is relation, S subset R -> S relation".
+
+**For a typed relation it is a type check.** `S ⊆ R` can only be written
+when `S` and `R` are both of type `Relation X Y`, so `S` is a relation
+before the hypothesis is read. Nothing to prove.
+
+**With the predicate of Q65 it is a two-step proof.**
+
+```lean
+theorem IsRelation.subset {X : Type u} {Y : Type v} {P : Type w}
+    [OrderedPairInterface X Y P] {R S : Set P}
+    (hR : IsRelation X Y R) (hSR : S ⊆ R) : IsRelation X Y S
+```
+
+After `intro p hp` the state is `hp : p ∈ S` with the goal
+`∃ x y, p = pair x y`. `hSR hp` moves `p` into `R`, and `hR p` gives the
+pair. Compiled in a scratch file (`SuppesSubset.lean`), no hole.
+
+**What the theorem turns into for typed relations.** "Being a relation"
+passes to a subset; so does everything else that is stated pair by pair.
+These have content, and all three compiled fully proved:
+
+| Statement | Cites |
+|---|---|
+| `S ⊆ R → S.domain ⊆ R.domain` | `mem_domain_iff` |
+| `S ⊆ R → S.range ⊆ R.range` | `mem_range_iff` |
+| `R.SingleValued → S ⊆ R → S.SingleValued` | the definition |
+
+The third is "a subset of a function is a function".
+
+**A pattern in the first theorems.** Each of Suppes' "is a relation"
+theorems is a type check here: the empty set (Q65), a subset (this one).
+The typed counterpart with content is the same sentence about the domain,
+the range or single-valuedness.
+
+### Q70. Suppes: union, intersection and difference of relations (9 December 2026)
+
+**His words.** "Thm, Important somewhat. If R and S are Relations R U S, R
+inter S, and R ~ S are relations".
+
+**Typed: three type checks.** `R ∪ S`, `R ∩ S` and `R \ S` are of type
+`Relation X Y` when `R` and `S` are. Suppes' `R ~ S` is the repo's `R \ S`.
+
+**Why it matters here anyway.** `Relation X Y` is `Set (X × Y)`, so every
+theorem of the set algebra (`Theorems/Algebra.lean`, `Difference.lean`,
+`Complement.lean`, ...) is already a theorem about relations, with nothing
+restated. The relations between `X` and `Y` are a Boolean algebra for
+free; Givant's chapter 1 starts from that.
+
+**With the predicate of Q65.** Compiled in a scratch file
+(`SuppesBoolean.lean`), no hole:
+
+| Statement | Needs | Key step |
+|---|---|---|
+| `IsRelation (R ∪ S)` | both `R` and `S` are relations | `Set.mem_union_iff`, then `cases` on the "or" |
+| `IsRelation (R ∩ S)` | only `R` | `Set.mem_inter_iff`, take `.1` |
+| `IsRelation (R \ S)` | only `R` | `Set.mem_sdiff_iff`, take `.1` |
+
+The last two are instances of Q69: `R ∩ S` and `R \ S` are subsets of `R`.
+Only the union uses both hypotheses.
+
+**Typed counterparts with content.** All compiled fully proved:
+
+| Statement | Equality? |
+|---|---|
+| `(R ∪ S).domain = R.domain ∪ S.domain` | yes |
+| `(R ∩ S).domain ⊆ R.domain ∩ S.domain` | no, inclusion only |
+| `R.domain \ S.domain ⊆ (R \ S).domain` | no, inclusion only |
+
+The intersection can be strict; compiled example: `R = {(0, 0)}`,
+`S = {(0, 1)}` on the natural numbers. `0` is in both domains and
+`R ∩ S` is empty. The same three hold for the range.
+
+**The reason in one line.** The domain is defined with "there exists",
+and "there exists" passes through "or" but not through "and".
+
+### Q71. The field of a relation, and whether there is a better name (9 December 2026)
+
+**His words.** "He deefines dom S and ran S to be the domain and range. He
+defines the field of a relation to be dom S U ran S (is there a better
+name)".
+
+**Domain and range.** Already in the repo as `Relation.domain` and
+`Relation.range`, with `mem_domain_iff` and `mem_range_iff`, both proved.
+
+**"Field" is the standard name.** Enderton, *Elements of Set Theory*,
+p. 40 (PDF 50), read today: "the domain of `R` (dom `R`), the range of `R`
+(ran `R`), and the field of `R` (fld `R`)", with
+`fld R = dom R ∪ ran R`. Suppes uses the same word, by his account.
+
+**What else it could be called.**
+
+| Name | Where it is used | Trouble |
+|---|---|---|
+| `field` | Suppes, Enderton; the word in "an ordering on its field" | the same word as the algebraic field |
+| `support` | graph theory, for the vertices that have an edge | in analysis the support of a function is where it is not zero |
+| `carrier`, `underlying set` | informal | the repo uses "carrier" for the set of a space |
+| `fld` | Enderton's symbol | abbreviated; the readable-names rule wants the full word |
+
+Mathlib has no name for it: its `SetRel` has `dom` and `cod` and nothing
+for their union (read in the copy under `validation/mathlib`).
+
+**Claude's opinion: keep `field`.** It is the word in both of his books,
+it will be the word in every later statement about orderings, and it does
+not collide in Lean: the relation's field is `Relation.field`, lowercase
+and inside the namespace, written `R.field`; the algebraic one is the
+class `Field`. A scratch file with both in one statement compiled
+(`FieldName.lean`). The docstring should say it is not the algebraic
+field.
+
+**The definition, as compiled.**
+
+```lean
+def field {X : Type u} (R : Relation X X) : Set X :=
+  R.domain ∪ R.range
+
+theorem mem_field_iff {X : Type u} {R : Relation X X} {x : X} :
+    x ∈ R.field ↔ (∃ y : X, (x, y) ∈ R) ∨ (∃ y : X, (y, x) ∈ R)
+```
+
+Only for `Relation X X`: the union needs one type. The lemma of Q68 is
+then `(x, y) ∈ R → x ∈ R.field ∧ y ∈ R.field`.
+
+**Also on Enderton p. 40.** His reason for the `⋃⋃A` lemma matches Q68:
+"there exists a large set already containing all of the elements we
+seek". And his identity relation on `ω` is `{⟨n, n⟩ | n ∈ ω}`.
+
+### Q72. `mem_converse_iff`: `rw [Set.mem_setOf_iff]` does not find a set-builder (9 December 2026)
+
+**His words.** "what did I do wrong?"
+
+**The code**, in `Aim/Relations/Theorems/Relation.lean`:
+
+```lean
+theorem mem_converse_iff {X : Type u} {Y : Type v} {R : Relation X Y} {x : X} {y : Y} :
+    (y, x) ∈ R.converse ↔ (x, y) ∈ R := by
+  constructor
+  . --
+    intro hconv
+    rw [Set.mem_setOf_iff] at hconv
+```
+
+**The message.**
+
+```text
+Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @Membership.mem ?m.20 (Set ?m.20) Set.instMembership {y | ?m.22 y} ?m.21
+in the target expression
+  @Membership.mem (Y × X) (Relation Y X) Set.instMembership R.converse (y, x)
+```
+
+**The trouble.** `Set.mem_setOf_iff` rewrites `a ∈ {y | p y}`. The pattern
+it looks for has a set-builder `{y | ...}` after the `∈`. The hypothesis is
+`hconv : (y, x) ∈ R.converse`: after the `∈` stands the name `R.converse`,
+and no set-builder is written there yet. `converse` is defined as a
+set-builder, but `rw` does not open a definition to make a match. This is
+the rule of Q31 again.
+
+The message says "target expression" although the rewrite was `at hconv`.
+It means the expression being rewritten, here the hypothesis.
+
+**The answer.** Open the definition first, then rewrite. It is the step
+already used in `mem_domain_iff` in the same file: `rw [domain] at hxDomain`.
+Here the name to open is `converse`. Compiled in a scratch file on
+9 December 2026, the hypothesis goes through these three forms:
+
+```text
+hconv : (y, x) ∈ R.converse                      -- as introduced
+hconv : (y, x) ∈ {p | (p.snd, p.fst) ∈ R}        -- after opening `converse`
+hconv : ((y, x).snd, (y, x).fst) ∈ R             -- after `Set.mem_setOf_iff`
+```
+
+The last line is the goal `(x, y) ∈ R` once `(y, x).snd` is computed to
+`x` and `(y, x).fst` to `y`. Lean does that computation by itself when
+checking an `exact`.
+
+**How to read the message next time.** Look at what stands after the `∈`
+in the second expression. If it is a name and the pattern wants `{y | ...}`,
+the definition has not been opened.
+
+**Status:** the cause is answered. He opened the definition with
+`unfold converse at hconv` and closed the first bullet with the line
+`apply?` gave (Q73). The second bullet is not started.
+
+### Q73. The line `apply?` gave: `exact ((fun a ↦ hconv) ∘ fun a ↦ X) X` (9 December 2026)
+
+**His words.** "I used apply? and it gave me this ... explain that exact
+line".
+
+**Where.** The first bullet of `mem_converse_iff`, after
+`unfold converse at hconv` and `rw [Set.mem_setOf_iff] at hconv`. At that
+point `hconv : ((y, x).snd, (y, x).fst) ∈ R` and the goal is `(x, y) ∈ R`.
+
+**The short answer.** The line is `exact hconv` in a disguise. It uses
+nothing but `hconv`.
+
+**Reading it from the inside.**
+
+| Piece | What it is |
+|---|---|
+| `fun a ↦ X` | a function that ignores its input `a` and returns `X` |
+| `fun a ↦ hconv` | a function that ignores its input `a` and returns `hconv` |
+| `f ∘ g` | composition: `(f ∘ g) t` is `f (g t)` |
+| the last `X` | the input given to the composite |
+
+So the term computes in two steps:
+
+```text
+((fun a ↦ hconv) ∘ fun a ↦ X) X
+  = (fun a ↦ hconv) ((fun a ↦ X) X)      -- unfold ∘
+  = (fun a ↦ hconv) X                    -- the inner function returns X
+  = hconv                                -- the outer function returns hconv
+```
+
+Both functions throw their input away, so the `X`s are filler. Any term
+would do in their place.
+
+**Why `apply?` wrote it that way.** `apply?` tries the lemmas of the
+library one after another and keeps one whose conclusion fits the goal.
+`Function.comp` has the type `(β → δ) → (α → β) → α → δ`. Its conclusion
+`δ` is any type at all, so it fits every goal. `apply?` then had three
+holes to fill and filled them with what was in reach: `hconv` and `X`. The
+suggestion is correct and tells nothing about the mathematics.
+
+**Why it did not write `exact hconv`.** Claude's reading, not checked in
+Lean's source: the search compares a hypothesis with the goal without
+computing `(y, x).snd` to `x`, so it did not see that `hconv` already is
+the goal. The full check that `exact` makes does compute it. `exact?` at
+the same point gives the same odd line.
+
+**Compiled in a scratch file, 9 December 2026.**
+
+- The line `apply?` gave closes the goal.
+- `exact hconv` in its place closes the goal.
+- `((fun _ ↦ hconv) ∘ fun (_ : Type u) ↦ X) X = hconv` is proved by `rfl`.
+
+**The rule to remember.** A line from `apply?` or `exact?` is a proof that
+Lean accepts, not always the proof to keep. When it is made of
+`fun a ↦ ...` pieces that ignore `a`, strip them and see what is left.
+
+**Status:** answered. He kept `exact hconv`, and `mem_converse_iff` is
+proved in both directions.
+
+### Q74. `converse_converse`: two `have` lines that do not start the proof (9 December 2026)
+
+**His words.** None: he pasted the code as it stood.
+
+**The code**, in `Aim/Relations/Theorems/Relation.lean`:
+
+```lean
+theorem converse_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
+    R.converse.converse = R := by
+  have hcc := R.converse.converse
+  have heq := R.ext hcc
+```
+
+**The message**, reproduced in a scratch file:
+
+```text
+Application type mismatch: The argument
+  hcc
+has type
+  Relation X Y
+of sort `Type (max u v)` but is expected to have type
+  ∀ (x : X × Y), x ∈ R ↔ x ∈ ?m.16
+of sort `Prop` in the application
+  Set.ext hcc
+```
+
+**Trouble 1: `hcc` is a relation, not a fact.** `have h := t` gives the
+name `h` to the term `t`. Here `t` is `R.converse.converse`, which is a
+relation. So `hcc` is a relation. It is not the statement that anything
+is equal to anything. And `have` forgets what the term was: the context
+after that line reads `R hcc : Relation X Y`, two relations with nothing
+said to join them.
+
+**Trouble 2: `Set.ext` is given a relation where it takes a proof.**
+`R.ext` is `Set.ext`, because a relation is a set. Its type is
+
+```text
+Set.ext : (∀ x, x ∈ S ↔ x ∈ T) → S = T
+```
+
+It takes a proof that `S` and `T` have the same members and returns
+`S = T`. The line hands it `hcc`, a relation. That is what the message
+says: the argument has the type `Relation X Y` and a proof of
+`∀ x, x ∈ R ↔ x ∈ ...` was expected.
+
+**The way in.** The goal is an equality of two sets, so `Set.ext` is used
+on the goal, backwards, as in `union_comm`
+(`Aim/SetTheory/Theorems/Algebra.lean`, line 17): `apply Set.ext`, then
+`intro`. Compiled in a scratch file, the goal goes through these forms:
+
+```text
+⊢ R.converse.converse = R                                  -- at the start
+⊢ ∀ (x : X × Y), x ∈ R.converse.converse ↔ x ∈ R            -- after apply Set.ext
+p : X × Y
+⊢ p ∈ R.converse.converse ↔ p ∈ R                          -- after intro p
+```
+
+**What is new here.** The member `p` is a pair that is not written out.
+`mem_converse_iff` is stated for a pair written `(y, x)`, so it does not
+fit `p` as it stands. A pair can be split into its two entries with
+`obtain`, shown here on a different statement:
+
+```lean
+example {X : Type u} {Y : Type v} (p : X × Y) : p = (p.1, p.2) := by
+  obtain ⟨a, b⟩ := p
+  -- ⊢ (a, b) = ((a, b).fst, (a, b).snd)
+  rfl
+```
+
+After the `obtain`, every `p` in the goal is written `(a, b)`.
+
+**Status:** the two troubles are answered and the way in is given. The
+proof is his to write. A proof along this way compiled in a scratch file
+on 9 December 2026, so the statement is provable as it stands.
+
+### Q75. `converse_converse` by two inclusions (9 December 2026)
+
+**His words.** "Can I do R subset hcc and hcc subset R?"
+
+**The short answer.** Yes, with `R.converse.converse` written out in place
+of `hcc`.
+
+**The theorem that joins two inclusions.** He proved it himself, in
+`Aim/SetTheory/Theorems/Subset.lean`:
+
+```text
+Set.subset_antisymm : S ⊆ T → T ⊆ S → S = T
+```
+
+**Why not `hcc`.** After `have hcc := R.converse.converse`, Lean keeps the
+name and its type and forgets the term (Q74). The goal `R ⊆ hcc` then
+reads, in the scratch file:
+
+```text
+R hcc : Relation X Y
+⊢ R ⊆ hcc
+```
+
+That asks for `R` to be a subset of a relation about which nothing is
+known. It is not provable. Write `R.converse.converse` where `hcc` stood.
+
+**Two ways to set it out**, both compiled on 9 December 2026.
+
+On the goal, with `apply`. Two goals appear, in this order:
+
+```text
+apply Set.subset_antisymm
+
+case hST
+⊢ R.converse.converse ⊆ R
+
+case hTS
+⊢ R ⊆ R.converse.converse
+```
+
+Or as two facts with their statements written, then joined:
+
+```lean
+have h1 : R.converse.converse ⊆ R := by
+  sorry
+have h2 : R ⊆ R.converse.converse := by
+  sorry
+exact Set.subset_antisymm h1 h2
+```
+
+The difference from Q74's first line: here each `have` has a statement
+after the colon, so the name stands for a fact, with a proof to give.
+
+**Each inclusion.** It opens the way his other inclusions do:
+`rw [Set.subset_def]`, then `intro` an element and the fact that it is a
+member. The element is again a pair that is not written out, so the
+`obtain` of Q74 is needed in each half.
+
+**Compared with `Set.ext`.** The two inclusions are the two directions of
+the one "if and only if" that `apply Set.ext` leaves. Both ways are
+correct. With `Set.ext` the pair is split once; with two inclusions it is
+split twice.
+
+**Status:** answered. A proof by two inclusions compiled in a scratch
+file. Which way he takes is his choice.
+
+### Q76. `exact Set.subset_antisymm (fun ⦃x⦄ a ↦ a) fun ⦃x⦄ a ↦ a` (9 December 2026)
+
+**His words.** "Explain this line".
+
+**Where.** A one-line proof of `converse_converse`, of the kind `exact?`
+gives.
+
+**Its three parts.**
+
+| Part | What it is |
+|---|---|
+| `Set.subset_antisymm` | `S ⊆ T → T ⊆ S → S = T`; it takes two proofs |
+| `(fun ⦃x⦄ a ↦ a)` | the first proof: `R.converse.converse ⊆ R` |
+| `fun ⦃x⦄ a ↦ a` | the second proof: `R ⊆ R.converse.converse` |
+
+The second `fun` has no parentheses because it is the last argument.
+
+**Why a function is a proof of an inclusion.** `S ⊆ T` is defined in
+`Aim/SetTheory/Set.lean` as `∀ ⦃x⦄, x ∈ S → x ∈ T`. A proof of that is a
+function: given an element `x` and a proof `a` that `x ∈ S`, it returns a
+proof that `x ∈ T`. The braces `⦃x⦄` are the ones in the definition; they
+say that `x` is filled in by Lean.
+
+**Why the function can return `a` unchanged.** `fun ⦃x⦄ a ↦ a` hands back
+the proof it was given. So `a`, a proof of `x ∈ R.converse.converse`, is
+accepted as a proof of `x ∈ R`. Lean accepts it because the two statements
+are the same once `converse` is opened twice:
+
+```text
+p ∈ R.converse.converse
+  is  (p.2, p.1) ∈ R.converse                -- open the outer converse
+  is  ((p.2, p.1).2, (p.2, p.1).1) ∈ R       -- open the inner converse
+  is  (p.1, p.2) ∈ R                         -- compute .2 and .1
+  is  p ∈ R                                  -- a pair is its two entries
+```
+
+Lean does all four steps by computation when it checks the `exact`.
+
+**Compiled in a scratch file, 9 December 2026.**
+
+- The line as given proves the theorem.
+- `(p ∈ R.converse.converse) = (p ∈ R)` is proved by `rfl`.
+- The whole theorem, `R.converse.converse = R`, is proved by `rfl`.
+- The same function does not prove `S ∩ T ⊆ T ∩ S`:
+  "`a` has type `x ∈ S ∩ T` but is expected to have type `x ∈ T ∩ S`". So
+  `fun a ↦ a` works only when the two sides compute to the same thing.
+
+**Is it the proof to keep?** Claude's opinion: no. It is correct, and it
+shows that the theorem is true by computation alone. But it does not use
+`mem_converse_iff`, and it does not say why the theorem holds. The project
+rule in `AGENTS.md` is that proofs cite the membership lemmas and only
+`TypedSet.lean` relies on what a set is underneath; this line gets its
+result by having Lean open the definitions. The conventions check does not
+catch it. The proof through `Set.ext` or two inclusions, the pair split,
+and `mem_converse_iff` is the one that follows the rule.
+
+**The rule to remember.** When `exact?` answers with identity functions,
+the two sides are the same by computation. That is worth knowing about the
+definitions. It is not a reason to skip the proof by the membership lemma.
+
+**Status:** answered. Which proof stays in the file is his choice.

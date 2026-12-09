@@ -112,12 +112,25 @@ belongs to `R`.
 For a pair `p` that is not written out, use `y := p.1` and `x := p.2`. -/
 theorem mem_converse_iff {X : Type u} {Y : Type v} {R : Relation X Y} {x : X} {y : Y} :
     (y, x) ∈ R.converse ↔ (x, y) ∈ R := by
-  sorry
+  constructor
+  . --
+    intro hconv
+    unfold converse at hconv
+    rw [Set.mem_setOf_iff] at hconv
+    exact hconv
+  . --
+    intro hReg
+    unfold converse
+    exact hReg
 
 /-- The converse of the converse of `R` is `R`. -/
 theorem converse_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
     R.converse.converse = R := by
-  sorry
+  apply Set.ext
+  intro ⟨x, y⟩
+  rw [mem_converse_iff]
+  rw [mem_converse_iff]
+
 
 end Relation
 end Aim

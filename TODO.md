@@ -255,6 +255,60 @@ Listing an item does not authorize work on it in an unrelated task.
   certificate that restates the set theorems. Track B is not started.
   The background is Part 1b of
   [algebra moves and certificates](architecture/algebra-moves-and-certificates.md).
+- **Reading (9 December 2026):** printed pages 60 to 66 and 69 of the
+  relations reading, from the user's photographs, are transcribed in
+  [notes/transcriptions](notes/transcriptions/relations-and-functions-pages-60-66-69.tex)
+  (Definitions 4 to 18, Theorems 5 to 41; the transcription does not name
+  the book, and the user named Suppes). The
+  [relations reading guide](Aim/Relations/READINGS.MD) now lists those
+  pages as read and keeps **verify** on the rest of Suppes. Mapped against
+  `Aim/Relations`, with no Lean file changed: range and converse are
+  written; `mem_converse_iff` and `converse_converse` are Theorems 11 and
+  14 and are still open; Theorems 12 and 19 hold by the type. Named in the
+  design and not written: composition, restriction, image, the identity
+  relation and the kinds of relations. Not in the design: the field of a
+  relation, "connected in `A`", and 21 of the 37 theorems. This is a
+  record of the reading, not a decision to add them.
+- **Direction (9 December 2026), by the user, on the scope of the
+  relations reading.** His words: "Suppes had theorems in there that will
+  be important in Measure theory and topology. Now Givant. Page 2:
+  Relation =, Relation order via inclusion, and proper inclusion. The 4
+  natural reloations Empty, Cartesian, Identity, Diversity. then page 5
+  through 16. then 28 through 34. (his exercises often include
+  interesting theorems). We should also include the projection operators
+  PI(x), PI(y). That leaves equivalence relations, classes, partitions for
+  another day." Those pages of Givant were read in the library that day
+  and are listed, page by page, in the
+  [relations reading guide](Aim/Relations/READINGS.MD), with the
+  projections (Halmos, *Naive Set Theory*, p. 27). No Lean file changed.
+  Against the Lean and the design:
+  - Already there, because a relation is a set: equality, inclusion, `∅`,
+    `Set.univ`, union, intersection, complement, difference, symmetric
+    difference, and their laws in `Aim/SetTheory/Theorems/`.
+  - Written: the converse. Its first involution law is the open stub
+    `converse_converse`.
+  - Named in the design and not written: composition with its
+    associative, identity and second involution laws; `Relation.id A`;
+    the kinds of relations; `Injective`; the projections as
+    `Prod.fst` and `Prod.snd`, whose link to the domain and the range
+    needs the image of a set under a function.
+  - Not in the design: proper inclusion `⊂`; the diversity relation; the
+    relational sum `†` with its laws and inequalities; the distributive
+    laws of composition and of the converse; the De Morgan–Tarski laws;
+    Givant's §1.4 form of each property as an inclusion between relations
+    (for example transitive iff `R.comp R ⊆ R`); exercises 1.13 and 1.16
+    to 1.19.
+  - Left for another day, by the user: equivalence relations, classes and
+    partitions. That covers the equivalence equations on p. 13 and
+    exercises 1.13 (second half), 1.14 and 1.15.
+  The order is in the section "Ranking order" of the
+  [relations reading guide](Aim/Relations/READINGS.MD), made the same day
+  at the user's request: twelve ranks, from the two open converse stubs
+  (rank 1) through image (4), projections (5), composition (6), identity
+  (7), restriction (8) and the kinds of relations (9), to the relational
+  sum (11) and the equivalence material left for another day (12). It is
+  an order and not authorization: which ranks become Lean statements, and
+  who writes them, is the user's decision.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
