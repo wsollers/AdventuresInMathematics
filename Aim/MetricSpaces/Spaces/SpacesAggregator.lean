@@ -16,7 +16,8 @@ Exports:
 
 * `MetricSpaces.lean`: the class `MetricSpace`, which carries its topology,
   and the real line.
-* `BundledMetricSpace.lean`: the pair of a set and a metric on it.
+* `BundledMetricSpace.lean`: the pair of a set and a metric on it; the
+  carrier of a pair is a metric space by an instance.
 * `MetricCoordinateSpaces.lean`: the vectors with `n` entries with the
   maximum distance and with the taxicab distance.
 * `MetricBalls.lean`: open and closed balls.

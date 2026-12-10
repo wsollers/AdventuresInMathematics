@@ -1388,8 +1388,16 @@ Listing an item does not authorize work on it in an unrelated task.
   [MetricBalls.lean](Aim/MetricSpaces/Spaces/MetricBalls.lean) (5 proved, 18
   open), then diameters in
   [MetricSubsets.lean](Aim/MetricSpaces/Spaces/MetricSubsets.lean) (14 open).
-- **Still not decided from the review of 10 December (notes Q79):**
-  `BundledMetricSpace` against the decision of 7 December; whether
+- **The pair is kept (10 December 2026), decided by the user** ("I was
+  playing around with the bundles because it let me defin thing sort of
+  tuple like"; then "Yes, make the two changes"):
+  [BundledMetricSpace.lean](Aim/MetricSpaces/Spaces/BundledMetricSpace.lean)
+  has an instance that makes the carrier of a pair a metric space, and the
+  named spaces `realLine`, `maxSpace`, `taxicabSpace` and `euclideanSpace`
+  are `def`, not `abbrev`, so the instance is found on their points. The
+  class on the type (7 December) and the pair now stand side by side; notes
+  Q99.
+- **Still not decided from the review of 10 December (notes Q79):** whether
   `RealNumbers` is used or deleted; a supremum that is `0` where there is
   none (notes Q80). Evidence for the entries above: `lake build` (206 jobs),
   `check_conventions.py` PASS (228 files), `build_notation.py --check`, and

@@ -4933,3 +4933,75 @@ open.
 **Status:** done and building. The merge is committed; everything else is
 uncommitted. `BundledMetricSpace`, `RealNumbers` and the supremum of Q80
 are still his to decide.
+
+### Q99. Why the pairs: "it let me define things sort of tuple like" (10 December 2026)
+
+**His words.** "I was playing around with the bundles because it let me
+defin thing sort of tuple like."
+
+**So finding 1 of Q79 is corrected.** The pair was not a slip against the
+decision of 7 December; it was tried on purpose, for the reason the books
+write a metric space as `(X, d)`: the space is one object that can be
+written down, `⟨Vector F n, Vector.maxMetric n⟩`, and two spaces on the same
+vectors are two objects.
+
+**The pair can stay and be used directly.** Tested in a scratch file; nothing
+is written under `Aim/`. Two changes are enough.
+
+1. One instance: the carrier of a pair is a metric space.
+
+   ```lean
+   @[reducible] instance BundledMetricSpace.instMetricSpace {F : Type v} [OrderedField F]
+       (M : BundledMetricSpace.{u} F) : MetricSpace M.carrier F := M.toMetricSpace
+   ```
+
+   Then "let `M` be a metric space" is `(M : BundledMetricSpace F)`, a point
+   is `x : M.carrier`, and `openBall x r` and `center_mem_openBall` apply
+   with no `letI`.
+2. The named spaces are `def`, not `abbrev`.
+
+| Named space | `x : (maxSpace F n).carrier`, then `openBall x r` |
+|---|---|
+| `abbrev maxSpace` (as now) | "failed to synthesize `MetricSpace (maxSpace F n).carrier F`" |
+| `def maxSpace` | accepted |
+
+Why: Lean looks inside an `abbrev` before it searches, so the type becomes
+`Fin n → F` and the pair it came from is forgotten. A `def` is not looked
+inside, so the type stays `(maxSpace F n).carrier` and the instance of
+change 1 matches it.
+
+**Also run, with `def`.** A vector is accepted where a point of the space is
+wanted. `dist v w = Vector.maxNorm (Vector.displacement v w)` in the maximum
+space and `dist v w = Vector.taxicabNorm (Vector.displacement v w)` in the
+taxicab space are both true by `rfl`: the two spaces on the same vectors do
+not collide.
+
+**What is left of finding 2 of Q79.** The second topology on vectors went
+with `Product.lean` (Q98). The line as a pair still has the topology of its
+distance while `MetricSpaces.RealLine` has the topology of intervals, but as
+a `def` its points are of the type `(realLine F).carrier` and those of the
+declared line are of the type `F`, so Lean never has to choose between them.
+
+**The two forms side by side.**
+
+| | Class on the type (7 December) | Pair |
+|---|---|---|
+| "Let `(X, d)` be a metric space" | `{X : Type u} [MetricSpace X R]` | `(M : BundledMetricSpace R)` |
+| a point | `x : X` | `x : M.carrier` |
+| two distances on the same set | two names for the set, one instance each | two pairs |
+| a space as a value: in a list, as an argument, returned by a function | no | yes |
+| the theorems of `MetricBalls.lean` | apply | apply, by the instance of change 1 |
+
+**Made, at his word** ("Yes, make the two changes"). In
+`BundledMetricSpace.lean`: the instance, named `instMetricSpace`;
+`toMetricSpace` marked `@[reducible]`, which also ends Lean's warning about
+it; `realLine` is a `def`. In `MetricCoordinateSpaces.lean`: `maxSpace` and
+`taxicabSpace` are `def`. In `Euclidean.lean`: `euclideanSpace` is a `def`.
+Five examples were added to `tests/CoordinateSpace.lean`: a ball about a
+point of `maxSpace F 2`, the distance in each of the three spaces by `rfl`,
+and a vector of `R2 F` used as a point of the Euclidean space.
+
+**Checks.** `lake build`: 206 jobs. `tests/CoordinateSpace.lean` and
+`CantorBaire.lean` compile. `check_conventions.py`: PASS.
+
+**Status:** done; not committed.

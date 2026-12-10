@@ -44,7 +44,7 @@ noncomputable def Vector.euclideanMetric {F : Type u} [CompleteOrderedField F] (
   dist_comm := by sorry
 
 /-- Real coordinate space equipped with the Euclidean distance. -/
-noncomputable abbrev euclideanSpace (F : Type u) [CompleteOrderedField F] (n : Nat) :
+noncomputable def euclideanSpace (F : Type u) [CompleteOrderedField F] (n : Nat) :
     BundledMetricSpace F := ⟨Rn F n, Vector.euclideanMetric n⟩
 
 theorem euclideanNorm_three_four {F : Type u} [CompleteOrderedField F] :
