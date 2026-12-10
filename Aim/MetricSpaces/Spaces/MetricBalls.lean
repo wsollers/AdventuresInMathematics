@@ -143,6 +143,7 @@ lemma nonempty_openBall {X : Type u} {R : Type v} [OrderedField R] [M : MetricSp
 lemma mem_closedBall {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
     {x y : X} {ε : R} :
     y ∈ B̄[M](x, ε) ↔ dist y x ≤ ε := by
+
   sorry
 
 lemma mem_closedBall' {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
