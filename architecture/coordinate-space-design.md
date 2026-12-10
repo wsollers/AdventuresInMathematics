@@ -164,9 +164,20 @@ topology for any topological space `X`. That file imports
 `Rⁿ` with nothing declared. Every standard norm on `Rⁿ` gives this same
 topology, which is why it is safe to attach to the bare type.
 
-**A metric always needs a wrapper.** One type carries one metric instance,
-and `Rⁿ` has several natural ones, so the bare `Rn` carries none. Each named
-metric is a one-field structure around `Rn`:
+**Several metrics on one carrier.** Use the bundle notation `(X, d)`
+when choosing or comparing metrics on the same points. For example, let
+`M = (F, d)` and `N = (F, δ)`, with `d(x,y) = |x − y|` and
+`δ(x,y) = 2 |x − y|`. For the same points `x y : F`, write
+`M.dist x y` and `N.dist x y`. A sequence `u : Nat → F` can likewise
+be studied in either space. The same convention gives
+`(R2 F, d₂)` and `(R2 F, d∞)` for the Euclidean and max metrics.
+In the [bundle design](spaces-and-euclidean-notes.md#a-metric-space-is-the-pair-x-d),
+the proposed Lean bundle also carries the proof of the metric laws,
+written `⟨X, d, h⟩`. The current Lean class takes the carrier as a parameter.
+
+**Named metric wrappers.** To also provide an unqualified `dist p q`
+for a named coordinate geometry, give its point type a metric instance.
+Each wrapper has one field:
 
 ```lean
 /-- `Rⁿ` with the Euclidean distance. -/
