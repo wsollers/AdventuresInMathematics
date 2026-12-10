@@ -1384,10 +1384,18 @@ Listing an item does not authorize work on it in an unrelated task.
   `boundary` stay in
   [TopologicalSpace.lean](Aim/Topology/TopologicalSpaces/TopologicalSpace.lean)
   because the ball and diameter statements cite them.
-- **Next, the user's choice (10 December 2026):** open and closed balls in
-  [MetricBalls.lean](Aim/MetricSpaces/Spaces/MetricBalls.lean) (5 proved, 18
-  open), then diameters in
-  [MetricSubsets.lean](Aim/MetricSpaces/Spaces/MetricSubsets.lean) (14 open).
+- **Balls cut back (10 December 2026), at the user's word** ("remove the
+  notation and everything after the proven open balls park in a file
+  unconnected to project"):
+  [MetricBalls.lean](Aim/MetricSpaces/Spaces/MetricBalls.lean) now holds
+  `openBall`, `closedBall` and the five proved lemmas about open balls, and
+  has no open proof. The 18 open statements that followed are in
+  [MetricBallsParked.lean](MetricBallsParked.lean) at the root, which nothing
+  imports. The notation `B[M](x, r)` and its closed form are removed
+  everywhere; a ball is written `openBall x r`. How the metric-space
+  statements are to be put on the pair is under discussion (notes Q100);
+  diameters in [MetricSubsets.lean](Aim/MetricSpaces/Spaces/MetricSubsets.lean)
+  (14 open) are untouched apart from the notation.
 - **The pair is kept (10 December 2026), decided by the user** ("I was
   playing around with the bundles because it let me defin thing sort of
   tuple like"; then "Yes, make the two changes"):

@@ -72,7 +72,7 @@ def IsComplete {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R] 
     ∃ x : X, (asBundle (M := M)).ConvergesTo a x
 
 def thickening {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R] (S : Set X) (r : R) : Set X :=
-  {x : X | ∃ y ∈ S, x ∈ B[M](y, r)}
+  {x : X | ∃ y ∈ S, x ∈ openBall y r}
 
 def reciprocalRadius (R : Type v) [OrderedField R] (n : Nat) : R :=
   1 / ((n : R) + 1)
@@ -127,7 +127,7 @@ lemma cauchy_tailClosure {X : Type u} {R : Type v} [CompleteOrderedField R] [M :
 lemma complete_iff_nested_closedBalls {X : Type u} {R : Type v} [CompleteOrderedField R] [M : MetricSpace X R] :
     IsComplete (M := M) ↔ ∀ (a : Nat → X) (r : Nat → R), (∀ n, 0 ≤ r n) →
       (∀ ε : R, 0 < ε → ∃ k : Nat, ∀ n, k ≤ n → r n < ε) →
-      IsNested (fun n => B̄[M](a n, r n)) → (Set.iInter (fun n => B̄[M](a n, r n))).Nonempty := by
+      IsNested (fun n => closedBall (a n) (r n)) → (Set.iInter (fun n => closedBall (a n) (r n))).Nonempty := by
   sorry
 
 lemma nested_compact_inter_nonempty {X : Type u} {R : Type v} [CompleteOrderedField R] [M : MetricSpace X R]

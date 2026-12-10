@@ -77,22 +77,22 @@ lemma isDiam_union_le_add {X : Type u} {R : Type v} [OrderedField R] [M : Metric
 
 lemma isBounded_iff_forall_center {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
     (S : Set X) :
-    IsBounded S ↔ ∀ x : X, ∃ r : R, 0 < r ∧ S ⊆ B[M](x, r) := by
+    IsBounded S ↔ ∀ x : X, ∃ r : R, 0 < r ∧ S ⊆ openBall x r := by
   sorry
 
 lemma isBounded_closedBall {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
     (x : X) (r : R) :
-    IsBounded (B̄[M](x, r)) := by
+    IsBounded (closedBall x r) := by
   sorry
 
 lemma isBounded_openBall {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
     (x : X) (r : R) :
-    IsBounded (B[M](x, r)) := by
+    IsBounded (openBall x r) := by
   sorry
 
 lemma diam_bounds_of_balls {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
     (x : X) {r a b : R} (hr : 0 ≤ r)
-    (ha : IsDiam (B[M](x, r)) a) (hb : IsDiam (B̄[M](x, r)) b) :
+    (ha : IsDiam (openBall x r) a) (hb : IsDiam (closedBall x r) b) :
     a ≤ b ∧ b ≤ 2 * r := by
   sorry
 

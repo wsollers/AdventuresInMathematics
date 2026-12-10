@@ -5005,3 +5005,96 @@ and a vector of `R2 F` used as a point of the Euclidean space.
 `CantorBaire.lean` compile. `check_conventions.py`: PASS.
 
 **Status:** done; not committed.
+
+### Q100. "Most of metric space needs to be packed" (10 December 2026)
+
+**His words.** "Now most of metric space needs to be packed. So we can talk
+about it."
+
+**How it was read.** "Packed" is the pair of Q99: the statements about
+metric spaces should be about a space `M`, one object, so that a statement
+can say "the space `M`". If he meant something else, this entry is to be
+corrected. Nothing was changed under `Aim/`; this is the discussion.
+
+**Where things stand.** `MetricBalls.lean` has 25 declarations and
+`MetricSubsets.lean` has 21, all stated with the class:
+`{X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]`. Since
+Q99 the carrier of a pair is a metric space by an instance.
+
+**Three ways, each run in a scratch file.**
+
+| | A. Leave it | B. Names on the pair | C. Restate on the pair |
+|---|---|---|---|
+| A statement reads | `{X} {R} [MetricSpace X R] (x : X)` | `(M : BundledMetricSpace F) (x : M.carrier)`, `M.openBall x r` | the same as B |
+| Definitions | as now | one line each, handing to the one of the class | written again |
+| Theorems | as now, and they already apply to a pair: `exact nonempty_openBall` | as now; `exact mem_openBall` and `exact openBall_eq_empty` close the statements written with `M.openBall` | 46 statements written again |
+| His five proofs | untouched | untouched | each needs one more step |
+| A space given by the class (the line as declared, a subset by the coercion of 7 December) | reached | reached | not reached: "typeclass instance problem is stuck" |
+
+The line of B that was compiled:
+
+```lean
+/-- The open ball of the space `M`. -/
+abbrev BundledMetricSpace.openBall {F : Type v} [OrderedField F]
+    (M : BundledMetricSpace.{u} F) (x : M.carrier) (r : F) : Set M.carrier :=
+  Aim.openBall x r
+```
+
+**The extra step in C.** His proof of `mem_openBall`, moved to the pair,
+stops at `rw [M.metric.dist_comm]`: "Did not find an occurrence of the
+pattern `M.metric.dist ?x ?y`". The goal says `M.dist y x`, and `M.dist` is
+an abbreviation at the head of the pattern, which `rw` does not look inside
+(Q82). `rw [BundledMetricSpace.dist, M.metric.dist_comm]` works.
+
+**Found on the way: the ball notation only works for the name `M`.**
+`B[N](x, r)` with `[N : MetricSpace X R]` fails: "Invalid argument name `N`
+for function `openBall`". The notation is
+`"B[" M "](" a ", " r ")" => openBall (M := M) a r`, and Lean replaces both
+`M`s on the right, the name of the argument as well as its value. It is
+harmless while every instance is named `M`. The repair is to give the
+argument of `openBall` and `closedBall` a name the notation does not use.
+
+**Opinion.** B. It gives what the pair was wanted for: statements that name
+the space, `M.openBall x r`, `M.IsBounded S`. It costs about nine lines, one
+for each definition (`openBall`, `closedBall`, `pairDistances`, `IsBounded`,
+`IsDiam`, `IsSetDistance`, `IsPointDistance`, `setDistance`,
+`pointDistance`), and no proof is written twice. With B the notation can
+take the pair itself, `B[M](x, r)` with `M` the space, which is how the
+books write it. C would make the class and the pair two full copies, or
+force the class out, and the class is what carries the topology and reaches
+subsets.
+
+**Status:** discussed, not decided, nothing written under `Aim/`.
+
+### Q101. Remove the ball notation; park what follows the proved open balls (10 December 2026)
+
+**His words.** "Essentially remove the notation and everything after the
+proven open balls park in a file unconnected to project. Then we will talk
+further"
+
+**Done.**
+
+- `Aim/MetricSpaces/Spaces/MetricBalls.lean` holds the definitions
+  `openBall` and `closedBall` and his five proved lemmas: `mem_openBall`,
+  `mem_openBall'`, `center_mem_openBall`, `openBall_eq_empty`,
+  `nonempty_openBall`. It has no `sorry`. The proofs are as he wrote them;
+  only the statements changed, from `B[M](x, ε)` to `openBall x ε`.
+- `MetricBallsParked.lean`, at the root beside `CantorBaire.lean`, holds the
+  18 open statements that came after, and the example of the closed unit
+  ball. It imports `MetricBalls.lean`; nothing imports it.
+- The two notations are deleted. Their six uses outside the balls file
+  (four in `MetricSubsets.lean`, two in `CantorBaire.lean`) are written with
+  `openBall` and `closedBall`. A search for `B[` in the Lean files finds
+  nothing. This also ends the fault of Q100, that the notation worked only
+  for an instance named `M`.
+
+**`closedBall` stays in the project.** It is defined before the proved
+lemmas, and `MetricSubsets.lean` states two things with it.
+
+**Checks.** `lake build`: 206 jobs. `MetricBallsParked.lean`,
+`CantorBaire.lean` and `tests/CoordinateSpace.lean` compile with no message
+other than the open proofs. `check_conventions.py`: PASS. `proof_status.py`:
+MetricSpaces 9 without a hole and 16 with (it was 8 and 34).
+
+**Status:** done, not committed. The question of Q100, how the statements go
+on the pair, is still open.
