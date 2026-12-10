@@ -35,6 +35,10 @@ class TopologicalSpace (X : Type u) where
 def TopologicalSpace.IsOpen {X : Type u} [TopologicalSpace X] (U : Set X) : Prop :=
   U ∈ opens
 
+/-- A set is closed when its complement is open. -/
+def TopologicalSpace.IsClosed {X : Type u} [TopologicalSpace X] (S : Set X) : Prop :=
+  TopologicalSpace.IsOpen Sᶜ
+
 /-- The usual topology of the line: a set is open when each of its points
 has an open interval around it inside the set.
 
@@ -85,5 +89,104 @@ ordinary `def`. -/
 
       sorry
 
+
+/-- Points contained in an open subset of `S`. -/
+def TopologicalSpace.interior {X : Type u} [TopologicalSpace X] (S : Set X) : Set X :=
+  {x : X | ∃ U : Set X, TopologicalSpace.IsOpen U ∧ x ∈ U ∧ U ⊆ S}
+
+/-- The interior of the complement. -/
+def TopologicalSpace.exterior {X : Type u} [TopologicalSpace X] (S : Set X) : Set X :=
+  TopologicalSpace.interior Sᶜ
+
+/-- Points whose every open neighborhood meets `S`. -/
+def TopologicalSpace.closure {X : Type u} [TopologicalSpace X] (S : Set X) : Set X :=
+  {x : X | ∀ U : Set X, TopologicalSpace.IsOpen U → x ∈ U → (U ∩ S).Nonempty}
+
+/-- Points in the closures of both the set and its complement. -/
+def TopologicalSpace.boundary {X : Type u} [TopologicalSpace X] (S : Set X) : Set X :=
+  TopologicalSpace.closure S ∩ TopologicalSpace.closure Sᶜ
+
+/-- The interior, exterior, and boundary are pairwise disjoint and cover the space. -/
+lemma TopologicalSpace.interior_exterior_boundary_partition {X : Type u}
+    [TopologicalSpace X] (S : Set X) :
+    Set.Disjoint (interior S) (exterior S) ∧
+    Set.Disjoint (interior S) (boundary S) ∧
+    Set.Disjoint (exterior S) (boundary S) ∧
+    interior S ∪ exterior S ∪ boundary S = Set.univ := by
+  sorry
+
+namespace TopologicalSpace
+
+universe v
+
+lemma isOpen_iff_eq_interior {X : Type u} [TopologicalSpace X] (S : Set X) :
+    IsOpen S ↔ S = interior S := by
+  sorry
+
+lemma isOpen_iff_inter_boundary_empty {X : Type u} [TopologicalSpace X] (S : Set X) :
+    IsOpen S ↔ S ∩ boundary S = ∅ := by
+  sorry
+
+lemma isClosed_iff_eq_closure {X : Type u} [TopologicalSpace X] (S : Set X) :
+    IsClosed S ↔ S = closure S := by
+  sorry
+
+lemma isClosed_iff_boundary_subset {X : Type u} [TopologicalSpace X] (S : Set X) :
+    IsClosed S ↔ boundary S ⊆ S := by
+  sorry
+
+lemma clopen_iff_boundary_empty {X : Type u} [TopologicalSpace X] (S : Set X) :
+    IsOpen S ∧ IsClosed S ↔ boundary S = ∅ := by
+  sorry
+
+lemma isClosed_boundary {X : Type u} [TopologicalSpace X] (S : Set X) :
+    IsClosed (boundary S) := by
+  sorry
+
+lemma boundary_compl {X : Type u} [TopologicalSpace X] (S : Set X) :
+    boundary Sᶜ = boundary S := by
+  sorry
+
+lemma boundary_eq_closure_sdiff_interior {X : Type u} [TopologicalSpace X] (S : Set X) :
+    boundary S = closure S \ interior S := by
+  sorry
+
+lemma interior_inter {X : Type u} [TopologicalSpace X] (S T : Set X) :
+    interior (S ∩ T) = interior S ∩ interior T := by
+  sorry
+
+lemma union_interior_subset {X : Type u} [TopologicalSpace X] (S T : Set X) :
+    interior S ∪ interior T ⊆ interior (S ∪ T) := by
+  sorry
+
+lemma closure_union {X : Type u} [TopologicalSpace X] (S T : Set X) :
+    closure (S ∪ T) = closure S ∪ closure T := by
+  sorry
+
+lemma closure_inter_subset {X : Type u} [TopologicalSpace X] (S T : Set X) :
+    closure (S ∩ T) ⊆ closure S ∩ closure T := by
+  sorry
+
+lemma isOpen_iUnion {X : Type u} [TopologicalSpace X] {I : Type v}
+    (F : I → Set X) (hF : ∀ i, IsOpen (F i)) :
+    IsOpen (Set.iUnion F) := by
+  sorry
+
+lemma isOpen_fin_iInter {X : Type u} [TopologicalSpace X] {n : Nat}
+    (F : Fin n → Set X) (hF : ∀ i, IsOpen (F i)) :
+    IsOpen (Set.iInter F) := by
+  sorry
+
+lemma isClosed_iInter {X : Type u} [TopologicalSpace X] {I : Type v}
+    (F : I → Set X) (hF : ∀ i, IsClosed (F i)) :
+    IsClosed (Set.iInter F) := by
+  sorry
+
+lemma isClosed_fin_iUnion {X : Type u} [TopologicalSpace X] {n : Nat}
+    (F : Fin n → Set X) (hF : ∀ i, IsClosed (F i)) :
+    IsClosed (Set.iUnion F) := by
+  sorry
+
+end TopologicalSpace
 
 end Aim

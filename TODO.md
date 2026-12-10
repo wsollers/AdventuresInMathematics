@@ -1320,6 +1320,12 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 
+- **Progress (10 December 2026):** elementary ball, diameter, and set-distance
+  statements are in [MetricBalls](Aim/MetricSpaces/Spaces/MetricBalls.lean)
+  and [MetricSubsets](Aim/MetricSpaces/Spaces/MetricSubsets.lean).
+  [CantorBaire.lean](CantorBaire.lean) is a separately checked exercise file
+  for countable constructions and complete metric spaces, outside the root imports.
+
 - **Progress (9 December 2026):** [coordinate algebra](Aim/Algebra/CoordinateSpace/CoordinateSpace.lean),
   [bundled metric spaces and sequences](Aim/MetricSpaces/Spaces/BundledMetricSpace.lean),
   and [coordinate norms and metric bundles](Aim/Analysis/Euclidean/Euclidean.lean)

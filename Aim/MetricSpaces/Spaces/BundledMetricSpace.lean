@@ -29,6 +29,12 @@ def toMetricSpace : MetricSpace M.carrier F where
 def ConvergesTo (a : Nat → M.carrier) (x : M.carrier) : Prop :=
   ∀ ε : F, 0 < ε → ∃ k : Nat, ∀ j, k ≤ j → M.dist (a j) x < ε
 
+/-- Two limits of the same sequence in the same metric space coincide. -/
+theorem convergesTo_unique {F : Type v} [OrderedField F] (M : BundledMetricSpace.{u} F)
+    {a : Nat → M.carrier} {x y : M.carrier}
+    (hx : M.ConvergesTo a x) (hy : M.ConvergesTo a y) : x = y := by
+  sorry
+
 def IsCauchy (a : Nat → M.carrier) : Prop :=
   ∀ ε : F, 0 < ε → ∃ k : Nat, ∀ i j, k ≤ i → k ≤ j → M.dist (a i) (a j) < ε
 
