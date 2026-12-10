@@ -4141,6 +4141,12 @@ done, so the time for it is after them.
 
 **Status:** considered, not decided, nothing written under `Aim/`.
 
+**Corrected by him the same day (Q104).** The reading above was wrong. He
+meant the supremum and the infimum of the empty set, as a convention to
+settle when the real numbers are done: "I meant sup/inf of empty set if we
+do reals." The `sSup` above, with `0` wherever there is no least upper
+bound, is not what he asked for and is not proposed.
+
 ### Q81. Record the dependency: `⋃⋃A` before domain and range (9 December 2026)
 
 *Written as Q72 on 9 December, before the reset of 10 December; renumbered
@@ -5098,3 +5104,593 @@ MetricSpaces 9 without a hole and 16 with (it was 8 and 34).
 
 **Status:** done, not committed. The question of Q100, how the statements go
 on the pair, is still open.
+
+### Q102. Was it a mistake to put an ordered field under so much of metric spaces? (10 December 2026)
+
+**His words.** "Did we mess up make so much of metric space orderedfield"
+
+**No.** The books take distances in the real numbers. The project has no
+real numbers yet, so `R` with `[OrderedField R]` stands for them. It asks
+for less than the real numbers do, so whatever is proved holds for every
+construction of them that comes later, and for the rational numbers.
+
+**Where each hypothesis is asked for** (counted in the files today):
+
+| File | `[OrderedField R]` | `[CompleteOrderedField R]` |
+|---|---|---|
+| `Metric/Metric.lean` | 5 | 0 |
+| `Metric/CoordinateDistances.lean` | 4 | 0 |
+| `Metric/FunctionSupremumDistance.lean` | 3 | 4 |
+| `Spaces/MetricSpaces.lean` | 4 | 0 |
+| `Spaces/BundledMetricSpace.lean` | 3 | 0 |
+| `Spaces/MetricBalls.lean` | 7 | 0 |
+| `Spaces/MetricSubsets.lean` | 16 | 5 |
+| `Analysis/Euclidean/Euclidean.lean` | 1 | 8 |
+
+Completeness is asked for only where a supremum, an infimum or a square
+root is taken: the diameter and the distance between sets exist, the
+supremum distance on functions, the Euclidean norm. That is where the books
+use it too, and the statements show it.
+
+**Could it be less than a field?** The axioms of a metric use `0`, `+` and
+`≤`. His five proofs about open balls use less still: every lemma they cite
+is stated for a preorder or a total order (`lt_trans`, `not_lt_of_ge`,
+`lt_of_le_of_lt` in `Preorder.lean`; `le_of_not_gt` in `TotalOrder.lean`),
+with `dist_nonneg` and `dist_self`. Two things speak against going lower.
+
+- There is no class between a group and `OrderedField`: an ordered abelian
+  group would have to be written first.
+- Half of a distance is needed early: disjoint balls about two points (the
+  parked `disjoint_openBalls_half_dist` divides by `2`), and later the
+  uniqueness of a limit. `abs (x - y)` on the line needs subtraction.
+
+What a weaker hypothesis would buy is spaces whose distances are integers.
+No book he is reading uses one.
+
+**The real cost is the writing.** Every statement carries
+`{R : Type v} [OrderedField R]`, and the class needs `R` as an `outParam`.
+The pair does not remove it: `(M : BundledMetricSpace R)`. It goes away only
+when there is one type of real numbers to name. Until then the two ways to
+write less are a `variable` line at the top of a file, which is against his
+rule that each theorem writes its own binders, or nothing.
+
+**One thing to keep in mind.** An ordered field need not be Archimedean. A
+statement that needs "`1/n` gets below every positive number" has to ask
+for it; it does not follow from `OrderedField`, and from completeness only
+by a theorem.
+
+**Status:** answered; nothing changed.
+
+### Q103. Sets in a metric space: distance, boundary, interior, exterior, bounded (10 December 2026)
+
+**His words.** "I was worried because metric space seemed weaker but if we
+have some rework to do when algebra gets better thats ok. Lets talk sets.
+Boundary, interior and exterior and bounding, distance."
+
+**Read today.** Ó Searcóid, *Metric Spaces*, pp. 21, 23, 29, 35, 43, 44 and
+103 (PDF = printed + 19). His list is that book's chapters 2, 3 and 7, and
+the book builds them in this order, each from the one before:
+
+| Notion | Ó Searcóid | Definition |
+|---|---|---|
+| diameter | 2.1.1, p. 21 | `diam(A) = sup{d(r, s) : r, s ∈ A}` |
+| distance from a point to a set | 2.2.1, p. 23 | `dist(x, A) = inf{d(x, a) : a ∈ A}` |
+| distance from a set to a set | 2.7.1, p. 29 | `dist(A, B) = inf{d(a, b) : a ∈ A, b ∈ B}` |
+| boundary point | 3.1.1, p. 35 | `dist(a, S) = 0 = dist(a, Sᶜ)` |
+| closure, interior, exterior | 3.6.1, pp. 43–44 | `S ∪ ∂S`; `S \ ∂S`; the complement of the closure |
+| bounded | 7.1.1, p. 103 | `diam(S) < ∞`, or `S` is inside a ball about a given point, or inside some ball: three equivalent conditions |
+
+Balls are his chapter 5. Nothing in the table uses a ball or an open set.
+Sutherland goes the other way: balls, then open sets, then closure.
+
+**What the book leans on.** The extended real numbers: `sup ∅ = −∞`, so
+`diam(∅) = −∞` (Example 2.1.2); `inf ∅ = ∞`, so `dist(x, ∅) = ∞`
+(Example 2.2.2); an unbounded set has diameter `∞`. The project has no
+extended real numbers.
+
+**What the project has.**
+
+- `Aim/Topology/TopologicalSpaces/TopologicalSpace.lean`: `interior`,
+  `exterior`, `closure`, `boundary`, defined with open sets.
+- `Aim/MetricSpaces/Spaces/MetricSubsets.lean`: `pairDistances`,
+  `IsBounded` (the pair distances have an upper bound: the first condition
+  of 7.1.1), `IsDiam S d`, `IsSetDistance S T d`, `IsPointDistance x S d`
+  (relations: "`d` is the value"), and `setDistance`, `pointDistance`, which
+  take proofs that the sets are not empty. 14 statements, all open.
+- No definition of boundary, closure, interior or exterior made with the
+  distance. The decision of 7 December was two definitions of each shared
+  notion, one with the distance and one with open sets, joined by a stated
+  theorem. Only the second half exists.
+
+**The point that decides the shape.** Boundary needs "zero distance from",
+and that needs no infimum:
+
+```lean
+def IsZeroDistance {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
+    (x : X) (S : Set X) : Prop :=
+  ∀ ε : R, 0 < ε → ∃ s : X, s ∈ S ∧ dist x s < ε
+```
+
+Compiled in a scratch file with `boundary`, `closure`, `interior` and
+`exterior` written from it as in 3.1.1 and 3.6.1, and two theorems proved:
+an element of `S` is zero distance from `S`, and nothing is zero distance
+from the empty set. The second is the book's `dist(x, ∅) = ∞`, obtained
+without `∞`. An ordered field is enough; no completeness.
+
+**Why this matters for Q80.** If the distance from a point to a set were a
+function with the value `0` where there is no infimum, then
+`dist(x, ∅) = 0`, every point would be zero distance from the empty set,
+and by 3.1.1 the boundary of the whole space would be the whole space. The
+book has it empty (Example 3.6.2). So a value of `0` is safe for the
+diameter of the empty set (Sutherland's own convention) and unsafe for the
+distance to the empty set. The relation and the predicate above do not have
+the problem.
+
+**Three questions that are his.**
+
+1. Whose order: Ó Searcóid's (distance, boundary, closure and interior, then
+   open sets and balls) or Sutherland's (balls first). His list today is
+   Ó Searcóid's.
+2. Where there may be no value (the diameter of an unbounded set, the
+   distance to the empty set): a relation as now, a function with a made-up
+   value, or a function that asks for a proof. They can differ by notion.
+3. The exterior: the complement of the closure (Ó Searcóid) or the interior
+   of the complement (the topological file). They are equal; one is the
+   definition and the other a theorem.
+
+**Status:** discussed; nothing written under `Aim/`.
+
+### Q104. The empty set's supremum and infimum wait for the reals; distance and balls first (10 December 2026)
+
+**His words.** "I meant sup/inf of  empty set if we do reals. Distance and
+balls first its all distance."
+
+**Two things settled.**
+
+1. *The remark of Q80.* "Defining sup 0" meant the supremum and the infimum
+   of the empty set, and it belongs to the real numbers, when they are done.
+   It is not a request to give every set a supremum now. Ó Searcóid's
+   convention, for when that day comes: `sup ∅ = −∞` and `inf ∅ = ∞`, in the
+   extended real numbers (his B.7.2, cited in Examples 2.1.2 and 2.2.2).
+   Until then the diameter and the distances stay as they are, relations
+   that say "`d` is the value": `IsDiam S d`, `IsSetDistance S T d`,
+   `IsPointDistance x S d`. That answers the second question of Q103 for
+   now.
+2. *The order.* Distance and balls come first; boundary, closure, interior
+   and exterior after them. His reason: "its all distance". This answers the
+   first question of Q103. It is neither book's order exactly: Ó Searcóid
+   puts balls after boundary and open sets, Sutherland puts balls before
+   distance to a set.
+
+**What "distance and balls" is in the files today.**
+
+- `MetricBalls.lean`: `openBall`, `closedBall`, five lemmas, all proved.
+- `MetricSubsets.lean`: `pairDistances`, `IsBounded`, `IsDiam`,
+  `IsSetDistance`, `IsPointDistance`; 14 statements open. Three of the 14
+  speak of the closure or the interior (`isDiam_closure_iff`,
+  `isPointDistance_zero_iff_mem_closure`,
+  `mem_interior_iff_pos_pointDistance_compl`), so by the order just chosen
+  they come later; the other 11 are distance only.
+- `MetricBallsParked.lean`: 18 statements. 11 are distance only: the five
+  about closed balls, a ball inside a ball, the two "radial gap" statements,
+  disjoint balls at half the distance, and the open ball as a union of
+  closed balls and the closed ball as an intersection of open ones. 7 need
+  open or closed sets, interior, exterior, closure or boundary, and come
+  later.
+
+**Still open.** The third question of Q103, which definition the exterior
+gets, can wait until boundary is reached. How statements go on the pair
+(Q100) is not decided.
+
+**Status:** decisions recorded; no Lean file changed.
+
+### Q105. One subset from ball to diameter, to see that it fits (10 December 2026)
+
+**His words.** "But I do want us to make a subset of a metric space
+containing open ball  that is bounded and has a lub.  To ensure it all fits
+together."
+
+**The subset.** The closed ball `closedBall x r` with `0 < r`. Written and
+proved by Claude in `tests/MetricFit.lean`, which nothing imports. Nothing
+under `Aim/` was changed.
+
+**Any metric space** (in `namespace MetricFit`):
+
+| Statement | Needs |
+|---|---|
+| `openBall x r ⊆ closedBall x r` | ordered field |
+| `r + r` is an upper bound of the pair distances of the closed ball (triangle inequality through the center, then symmetry) | ordered field |
+| `IsBounded (closedBall x r)` | ordered field |
+| the center is in the closed ball when `0 < r` | ordered field |
+| the pair distances of the closed ball have a least upper bound | **complete** ordered field |
+| the closed ball has a diameter `d`, and `d ≤ r + r` | complete ordered field |
+| `fit`: there is a set `S` with `openBall x r ⊆ S`, `IsBounded S` and a `d` with `IsDiam S d` | complete ordered field |
+
+`#print axioms MetricFit.fit` gives `[propext]`: no open proof under it.
+
+**The real line**, closed ball with center `0` and radius `1`: `1` and `-1`
+are in it, the distance from `-1` to `1` is `1 + 1`, so the least upper
+bound of the pair distances is `1 + 1` and `IsDiam (closedBall 0 1) (1 + 1)`.
+No completeness: the bound is attained, so it is found by hand.
+
+`#print axioms` on that result shows `sorryAx`. The proofs in the file are
+complete; what is open is underneath, in the real line itself:
+
+- the five laws of `absolute_value_metric` (`Metric.lean`, lines 98–103);
+- the real line's topology (`TopologicalSpace.lean`, line 93;
+  `MetricSpaces.lean`, lines 143 and 147);
+- `add_nonneg` and `zero_le_one` in the ordered-field theorems.
+
+**What it shows.**
+
+1. The pieces fit: the class, the two balls, `pairDistances`, `IsBounded`,
+   `IsDiam`, `upperBounds`, `IsLUB` and the completeness axiom meet with no
+   adapter and no change to any definition.
+2. Completeness enters at one point only: the existence of the least upper
+   bound. Everything before it is an ordered field. That is the answer to
+   Q102 seen in a proof.
+3. The relation `IsDiam` was enough. No supremum function and no value for
+   the empty set was needed (Q104).
+
+**One thing given away.** The proof of `MetricFit.isBounded_closedBall` is
+the proof of his open lemma `MetricSpace.isBounded_closedBall` in
+`MetricSubsets.lean`, and `center_mem_closedBall` is close to one of the
+parked statements. His holes are untouched; he may want to write those two
+before reading the test file.
+
+**Checks.** `lake env lean tests/MetricFit.lean`: no errors, no warnings.
+`python scripts/check_conventions.py`: PASS, 229 files.
+
+**Status:** done; not committed.
+
+### Q106. A furthest element of the outer set from the inner set (10 December 2026)
+
+**His words.** "Prove that there exists a furthest point in the outer set
+to  the inner set"
+
+**Read as.** The outer set is the closed ball, the inner set the open ball
+(Q105). A furthest element is an element `y` of the closed ball with a
+distance `d` to the open ball such that every element of the closed ball has
+distance to the open ball at most `d`. Distance from an element to a set is
+`IsPointDistance` of `MetricSubsets.lean`. This reading is Claude's; if he
+meant the element furthest from the center, that is a different statement.
+
+**In a metric space in general it is false.** Counterexample, checked by
+hand and not in Lean. The elements are `x`, `a`, and `y₁, y₂, …`. Distances:
+`d(x, a) = 1/2`; `d(x, yₙ) = 1`; `d(yₙ, yₖ) = 1` for `n ≠ k`;
+`d(yₙ, a) = 1 − 1/(n + 2)`. The triangle inequality holds in each of the
+three kinds of triangle. With center `x` and radius `1` the closed ball is
+everything and the open ball is `{x, a}`. The distance from `yₙ` to the open
+ball is `1 − 1/(n + 2)`. These distances have supremum `1`, and no element
+has distance `1`. So there is a furthest distance and no furthest element.
+
+**On the real line it is true**, and for a reason worth more than the
+statement: *every* element of the closed ball is at distance `0` from the
+open ball, `1` and `-1` included. So the greatest distance is `0` and every
+element attains it. Proved by Claude in `tests/MetricFit.lean`, closed ball
+with center `0` and radius `1`:
+
+| Theorem | Statement |
+|---|---|
+| `dist_zero_eq_abs` | `dist 0 y = abs y` |
+| `exists_mem_openBall_dist_lt` | for `y` in the closed ball and `0 < b` there is a `z` in the open ball with `dist y z < b` |
+| `isPointDistance_openBall_zero_one` | for `y` in the closed ball, `IsPointDistance y (openBall 0 1) 0` |
+| `one_notMem_openBall_zero_one` | `1` is not in the open ball |
+| `exists_furthest_closedBall_openBall` | a furthest element exists; the witness is `1`, with distance `0` |
+
+**How the middle one goes.** `y` is between `-1` and `1`. The intervals
+`(-1, 1)` and `(y − b, y + b)` overlap, because the larger of the two left
+ends is below the smaller of the two right ends (four inequalities). Take
+`z` as the midpoint of the overlap. Then `abs z < 1` and `abs (y − z) < b`.
+
+**What this is.** `1` is in the outer set, not in the inner set, and at
+distance `0` from the inner set. That is Ó Searcóid's zero distance, the
+half of a boundary point (Q103). `exists_mem_openBall_dist_lt` is the
+statement `IsZeroDistance y (openBall 0 1)` of Q103 for these two sets.
+
+**What it rests on.** The proofs in the file are complete. `#print axioms`
+shows `sorryAx`, from the open proofs under the real line (Q105) and from
+eleven lemmas this proof cites that are still open:
+`lt_add_of_pos_right`, `neg_le_neg`, `neg_lt_self`, `sub_lt_iff_lt_add`,
+`max_lt`, `lt_min`, `midpoint_between`, `abs_lt_iff`, `abs_sub_lt_iff`,
+`IsGLB.mem_lowerBounds`, `IsGLB.ge_of_mem_lowerBounds`.
+
+**Checks.** `lake env lean tests/MetricFit.lean`: no errors, no warnings.
+`python scripts/check_conventions.py`: PASS, 229 files.
+
+**Status:** done; nothing under `Aim/` changed; not committed.
+
+### Q107. How sets, order and metric spaces worked together in the fit check (10 December 2026)
+
+**His words.** "Yeah, without the inner bound its tough to get inf. But the
+question is is how did the set theory, order theory and metric spaces work
+together. There was pairwise set of distances, inf, sup, order, member,
+subset, etc..."
+
+**Measured on `tests/MetricFit.lean`** (19 theorems).
+
+| Subject | What it supplied | Used |
+|---|---|---|
+| Sets | `Set.mem_setOf_iff` 19 times, `Set.subset_def` once, `Set.mem_singleton_iff` once | 3 lemmas, 21 uses |
+| Order | `upperBounds`, `lowerBounds`, `IsLUB`, `IsGLB`, `BddAbove`, the comparison lemmas, `max`/`min`, the completeness axiom | about 25 names |
+| Ordered field and absolute value | `add_le_add`, `sub_lt_iff_lt_add`, `midpoint_between`, `abs_lt_iff`, … | 19 lemmas, real line only |
+| Metric space | `dist_triangle` twice, `dist_comm` twice, `dist_self`, `dist_nonneg`, `mem_openBall'` three times | 4 axioms, 1 lemma |
+
+**How they meet.** Each layer hands the next one a set.
+
+1. The metric space turns two sets of points into a set of numbers:
+   `pairDistances S T`. That is the only bridge from the metric side to the
+   order side.
+2. Order theory then works on that set of numbers and knows nothing about
+   distances: `upperBounds`, `IsLUB`, `IsGLB`, `BddAbove`.
+3. The metric definitions are order definitions applied to that set:
+   `IsBounded S` is `BddAbove (pairDistances S S)`, `IsDiam` is `IsLUB` of
+   it, `IsSetDistance` is `IsGLB` of it.
+4. Every step in and out of a set goes through one lemma,
+   `Set.mem_setOf_iff`. No proof used the fact that a set is a predicate.
+5. The metric axioms come in only where a bound has to be proved: the
+   triangle inequality and symmetry for the upper bound `r + r`,
+   `dist_nonneg` for the lower bound `0`, `dist_self` for "not empty".
+6. Completeness is used once, to get the least upper bound.
+
+**On his remark about the infimum.** For a set of distances the lower bound
+is free: `0` is one, by `dist_nonneg`. So a set of distances that is not
+empty always has an infimum over a complete field; the theorem is
+`exists_isGLB` in `OrderTheory/Completeness.lean`, stated and open (apply
+the supremum axiom to the set of lower bounds). The fit check did not need
+it: it named `0` and proved it is the greatest lower bound. The hard half
+was "greatest", that no positive number is a lower bound, and that is where
+the real line's arithmetic came in.
+
+**Seams found.**
+
+1. *No membership lemmas for the metric sets.* `closedBall` was opened by
+   `rw [closedBall, Set.mem_setOf_iff]` 7 times and `pairDistances` the same
+   way 6 times. `mem_openBall'` exists and read better. `mem_closedBall` is
+   parked; there is no `mem_pairDistances_iff`.
+2. *Two spellings in order theory.* The completeness axiom says
+   `∃ x, x ∈ S` and `IsUpperBound S b`; the metric side says `S.Nonempty`
+   and `b ∈ upperBounds S`. They are joined by `mem_upperBounds_iff`. The
+   first draft of the test skipped that lemma and Lean accepted it, because
+   the two unfold to the same thing; the test now cites the lemma.
+3. *Supremum and infimum are not equally served.* The `IsLUB` lemmas are
+   proved; `IsGLB.mem_lowerBounds`, `IsGLB.ge_of_mem_lowerBounds` and
+   `exists_isGLB` are open.
+4. *Two namespaces.* `openBall` is in `Aim`, `IsBounded` and `IsDiam` in
+   `Aim.MetricSpace`; the test opens both.
+5. *The real line joins on by one line*: `dist x y = abs (x - y)`, proved
+   by `rfl`. After it the proof is ordered-field arithmetic, and that is
+   where the eleven open lemmas are.
+
+**Status:** answered. One line of `tests/MetricFit.lean` changed (seam 2);
+it compiles. Not committed.
+
+### Q108. The fit check against Mathlib, with the same tactics (10 December 2026)
+
+**His words.** "Yeah doing bounds proofs are a sure way to hit arithmetic.
+How did it compare to mathlib. Granted they have more tools, but if you kept
+it with the same tools we have how does it compare"
+
+**What was done.** The 19 theorems of `tests/MetricFit.lean` were written
+again against Mathlib (`Metric.ball`, `Metric.closedBall`, `ℝ`, Mathlib's
+`upperBounds`, `IsLUB`, `IsGLB`), with the same local definitions
+(`pairDistances`, `IsBounded`, `IsDiam`, `IsPointDistance`) and only `rw`,
+`exact`, `apply`, `intro`, `obtain`, `refine`, `constructor`, `have`. No
+`simp`, `linarith`, `ring`, `norm_num`. It compiled the first time, in the
+isolated project `validation/mathlib`. The file is in the scratch folder,
+not in the repository.
+
+**Result: the same proofs.**
+
+| | Project | Mathlib, same tactics |
+|---|---|---|
+| theorems | 19 | 16 |
+| proof lines | 115 | 101 |
+| proof lines, the 16 in common | 112 | 101 |
+| open proofs underneath | eleven lemmas and the real line | none |
+
+Step for step the two files are the same argument. Most lemma names are the
+same too: `add_le_add`, `le_trans`, `lt_of_le_of_lt`, `max_lt`, `lt_min`,
+`le_max_left`, `min_le_left`, `neg_le_neg`, `neg_lt_self`,
+`lt_add_of_pos_right`, `sub_lt_iff_lt_add`, `abs_neg`, `abs_of_nonneg`,
+`le_abs_self`, `dist_triangle`, `dist_comm`, `dist_self`, `dist_nonneg`.
+
+**Where the eleven lines went.**
+
+1. Mathlib has a membership lemma for each set, so one rewrite does what
+   takes two here: `mem_closedBall` against `closedBall, Set.mem_setOf_iff`;
+   `mem_upperBounds` against `upperBounds, Set.mem_setOf_iff`.
+2. In Mathlib `rw` closes `1 ≤ 1` by itself, because `le_refl` is marked for
+   `rfl`. Here it takes a line, `exact le_refl 1`, three times.
+3. Three one-line theorems here are library lemmas there: `Real.dist_eq`,
+   `abs_one`, and the distance from `0`.
+
+**Names that differ.**
+
+| Project | Mathlib |
+|---|---|
+| `Set.mem_setOf_iff` | `Set.mem_setOf_eq` |
+| `midpoint_between` | `exists_between` |
+| `abs_lt_iff` | `abs_lt` |
+| `neg_le_abs_self` | `neg_le_abs` |
+| `neg_add_rev` | `neg_add` |
+| `IsOrderComplete.exists_isLeastUpperBound` | `Real.exists_isLUB` |
+| `IsLUB.le_of_mem_upperBounds`, `IsGLB.ge_of_mem_lowerBounds` | `isLUB_le_iff`, `le_isGLB_iff` |
+| `abs_sub_lt_iff` (`y - ε < x ∧ x < y + ε`) | `abs_sub_lt_iff` (`a - b < c ∧ b - a < c`) |
+| `closedBall x r` is `dist x y ≤ r` | `mem_closedBall` is `dist y x ≤ r` |
+
+**Where the project is ahead.** The general half is over any ordered field
+and asks for completeness in one place. Mathlib's distances are real
+numbers, so that line cannot be seen there.
+
+**Where Mathlib is ahead.** Every lemma cited is proved. And the arithmetic,
+which here is 30 lines in `exists_mem_openBall_dist_lt`, is what `linarith`
+removes: that is the real distance between the two, and it is tools, not
+design.
+
+**What Mathlib itself would write.** Not this. Checked today with `#check`
+and `#print`:
+
+- `Metric.diam s` is a real number for every set: the extended diameter
+  turned into a real, so `diam ∅ = 0` and an unbounded set has diameter `0`.
+- `Metric.infDist x s` likewise, and `infDist x ∅ = 0`.
+- `Real.sSup_empty : sSup ∅ = 0` and `Real.sInf_empty : sInf ∅ = 0`.
+- The price is a hypothesis: `Metric.mem_closure_iff_infDist_zero` begins
+  with `s.Nonempty`.
+- Ready-made: `Metric.ball_subset_closedBall`, `Metric.isBounded_closedBall`,
+  `Metric.diam_closedBall : 0 ≤ r → diam (closedBall x r) ≤ 2 * r`.
+
+So Mathlib's answer to "the supremum of the empty set" (Q80, Q104) is `0`,
+and it pays with "not empty" on the theorems where `0` would be wrong. That
+is the trade Q103 pointed at for the distance to the empty set.
+
+**Also changed.** `MetricFit.isLUB_pairDistances_closedBall_zero_one`
+repeated the upper-bound argument; it now cites the general theorem (ten
+lines fewer). The file compiles; `check_conventions.py` passes.
+
+**Status:** answered; not committed.
+
+### Q109. The fit check with Mathlib's own theorems allowed (10 December 2026)
+
+**His words.** "So if you allowed yourself to use the theorems that would be
+available in mathlib itself how does it compare"
+
+**What was done.** Two more versions, both compiled in `validation/mathlib`,
+both still with only `rw`, `exact`, `apply`, `intro`, `obtain`, `refine`,
+`constructor`, `have`. The files are in the scratch folder.
+
+- *Same statements, any Mathlib theorem.* The project's own shapes
+  (`pairDistances`, `IsDiam`, `IsPointDistance`), proved with whatever
+  Mathlib has.
+- *Mathlib's own statements.* `Bornology.IsBounded`, `Metric.diam`,
+  `Metric.infDist`.
+
+**Proof lines.**
+
+| Version | Theorems | Lines |
+|---|---|---|
+| Project (`tests/MetricFit.lean`) | 19 | 117 |
+| Mathlib, basic lemmas only (Q108) | 16 | 101 |
+| Mathlib, any theorem, same statements | 16 | 45 |
+| Mathlib, its own statements | 7 | 17 |
+
+**Where the 56 lines between the second and third rows went.**
+
+*About 31 from theorems.*
+
+| Theorem | Replaces | Saved |
+|---|---|---|
+| `closure_ball` with `Metric.mem_closure_iff` | the whole argument with `max`, `min` and the midpoint in `exists_mem_openBall_dist_lt` | 24 |
+| `Metric.ball_subset_closedBall` | the proof that the closed ball contains the open ball | 4 |
+| `dist_triangle_right` | the triangle inequality followed by `dist_comm` | 2 |
+| `Metric.mem_closedBall_self` | the center is in the closed ball | 1 |
+
+*About 25 from a habit Mathlib allows and this project does not.* The proofs
+give `⟨x, hx, y, hy, rfl⟩` straight to a goal `d ∈ pairDistances S T`, and
+`intro b hb` straight to a goal `a ∈ upperBounds S`, with no rewrite first.
+That works because Lean sees through the definitions to the predicate
+underneath. Here the rule is that a proof cites the membership lemma, so
+those lines stay.
+
+**The one theorem that mattered.** `closure_ball`: in a normed space over
+the real numbers the closure of the open ball of radius `r ≠ 0` is the
+closed ball. With it the arithmetic is gone: "an element of the closed ball
+has elements of the open ball as near as you like" is what being in the
+closure means. Two things about it:
+
+1. It is not a theorem of metric spaces. In a metric space in general only
+   `closure (ball x r) ⊆ closedBall x r` holds; the counterexample of Q106
+   is where the other direction fails. Mathlib has it for normed spaces. The
+   parked statement `closure_openBall_subset_closedBall` is the general
+   half.
+2. Its proof in Mathlib is the same arithmetic, done once, for every normed
+   space. A library does not avoid bounds arithmetic; it does it once.
+
+**Mathlib's own statements: 7 theorems, 17 lines.** Twelve theorems are not
+shorter, they are gone:
+
+- "The pair distances have a least upper bound" and "a diameter exists" are
+  not statements: `Metric.diam S` is a number for every `S`.
+- `IsBounded (closedBall x r)` and `diam (closedBall x r) ≤ 2 * r` are
+  library lemmas, one line each.
+- The furthest element: `infDist w (ball 0 1) = 0` for every `w` in the
+  closed ball, by `closure_ball` and `Metric.mem_closure_iff_infDist_zero`;
+  then both sides rewrite to `0`.
+
+What is lost with them: the line where completeness is used, the set of
+pair distances, the least upper bound as an object one proves something
+about. Those are the things the fit check was written to see.
+
+**Reading.** Same tactics, same lemma level: the project is level with
+Mathlib (Q108). The gap is the height of the library: one theorem
+(`closure_ball`) and total functions (`diam`, `infDist`). Neither is a
+design difference in sets, order or metric spaces.
+
+**Status:** answered; nothing in the repository changed this turn except
+this entry; not committed.
+
+### Q110. `1 / n` converges and is a Cauchy sequence on the real line (10 December 2026)
+
+**His words.** "One last test. Prove 1/n is cauchy and converges in metric
+space R"
+
+**Where.** `tests/MetricFit.lean`, fourth part, proved by Claude; nothing
+imports the file and nothing under `Aim/` changed. `Aim/MetricSpaces` still
+states nothing about sequences: `ConvergesTo` and `IsCauchy` are defined in
+the test file, on the class `MetricSpace`, for that file only.
+
+**The chain.**
+
+| Theorem | Statement | Needs |
+|---|---|---|
+| `isCauchy_of_convergesTo` | in any metric space a convergent sequence is a Cauchy sequence | ordered field |
+| `natCast_le_natCast` | `m ≤ n → (m : R) ≤ (n : R)` | ordered field |
+| `exists_nat_gt` | every `x` is below some natural number (the Archimedean property) | **complete** ordered field |
+| `convergesTo_one_div` | `fun n => 1 / (n : R)` converges to `0` | complete ordered field |
+| `isCauchy_one_div` | that sequence is a Cauchy sequence | complete ordered field |
+
+**How each goes.**
+
+- *Convergent implies Cauchy.* Take the index for `ε / 2`. Two terms past it
+  are each within `ε / 2` of the limit; the triangle inequality and
+  `ε / 2 + ε / 2 = ε` finish.
+- *Archimedean.* If no natural number were above `x`, the natural numbers
+  would be bounded, so they would have a least upper bound `s`. Every
+  `n + 1` is a natural number, so `n ≤ s - 1` for every `n`: `s - 1` is an
+  upper bound below `s`. Contradiction.
+- *`1 / n → 0`.* Given `ε`, take `k` with `1 / ε < k`. For `j ≥ k`,
+  `1 / ε < j`, so `j` is positive and `1 / j < ε`; and the distance from
+  `1 / j` to `0` is `1 / j`.
+
+**`1 / 0`.** The sequence is written `1 / n` from `n = 0`. Nothing is
+claimed about `1 / 0` and nothing needs to be: both definitions look only at
+the terms from some index on, and the index chosen is above `1 / ε`.
+
+**What the test found.**
+
+1. *Completeness is needed, and for one reason: the Archimedean property.*
+   In an ordered field that is not Archimedean `1 / n` does not converge to
+   `0`. So this theorem cannot be stated for `[OrderedField R]` alone, and
+   that is the first place where the "real line over any ordered field"
+   stops being the real line.
+2. *The project had no Archimedean theorem that could be used.*
+   `Aim/Algebra/Archimedean.lean` has the class `ArchimedeanProperty`, for
+   the project's own natural numbers and the map `natCast`, and its theorems
+   are written as comments. Sequences are indexed by Lean's `Nat`, read in
+   the field by `leanNatCast`. So the test proves the property again for
+   Lean's `Nat`. Two natural numbers, two casts: this seam is real, and it
+   will be met by every sequence.
+3. *The order of the natural numbers inside the field was missing too*
+   (`natCast_le_natCast`); it took an induction.
+4. *The metric layer needed nothing new.* Convergent implies Cauchy used the
+   triangle inequality, symmetry and two lemmas about halves.
+
+**What it rests on.** The proofs in the file are complete. Open underneath,
+besides the real line itself (Q105): `half_pos`, `add_halves`, `add_lt_add`,
+`lt_add_one`, `sub_lt_iff_lt_add`, `div_pos`, `div_lt_iff₀`.
+
+**Checks.** `lake env lean tests/MetricFit.lean`: no errors, no warnings.
+`python scripts/check_conventions.py`: PASS, 229 files.
+
+**Status:** done; not committed.
+

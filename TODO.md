@@ -1405,9 +1405,38 @@ Listing an item does not authorize work on it in an unrelated task.
   are `def`, not `abbrev`, so the instance is found on their points. The
   class on the type (7 December) and the pair now stand side by side; notes
   Q99.
+- **Order decided by the user (10 December 2026):** "Distance and balls
+  first its all distance". Balls
+  ([MetricBalls.lean](Aim/MetricSpaces/Spaces/MetricBalls.lean)) and distance
+  (bounded sets, diameter, distance between sets, in
+  [MetricSubsets.lean](Aim/MetricSpaces/Spaces/MetricSubsets.lean)) come
+  before boundary, closure, interior and exterior. No definition of those
+  four with the distance exists yet; Ó Searcóid 3.1.1 and 3.6.1 are the
+  source read for them (notes Q103, Q104).
+- **Fit check (10 December 2026):**
+  [tests/MetricFit.lean](tests/MetricFit.lean), imported by nothing. A closed
+  ball contains the open ball, is bounded and, over a complete ordered
+  field, has a diameter; on the real line the closed ball about `0` of
+  radius `1` has diameter `1 + 1`. The general result rests on no open
+  proof; the real-line one rests on the open proofs under the real line
+  (notes Q105). Added the same day: on the real line a furthest element of
+  that closed ball from the open ball exists, because every element of the
+  closed ball is at distance `0` from the open ball; in a metric space in
+  general the statement is false (counterexample by hand, notes Q106).
+  Last part: `1 / n` converges to `0` and is a Cauchy sequence on the real
+  line over a complete ordered field; the Archimedean property is proved
+  there for Lean's `Nat`, because
+  [Archimedean.lean](Aim/Algebra/Archimedean.lean) has it only as a class
+  for the project's natural numbers, with its theorems in comments (notes
+  Q110).
+- **Deferred: the supremum and infimum of the empty set.** The user's
+  remark of 10 December ("defining sup 0", corrected by him: "I meant
+  sup/inf of empty set if we do reals"). Revisit when the real numbers are
+  constructed. Until then diameter and distances stay relations (`IsDiam`,
+  `IsSetDistance`, `IsPointDistance`). Notes Q80, Q104.
 - **Still not decided from the review of 10 December (notes Q79):** whether
-  `RealNumbers` is used or deleted; a supremum that is `0` where there is
-  none (notes Q80). Evidence for the entries above: `lake build` (206 jobs),
+  `RealNumbers` is used or deleted; how the metric-space statements go on
+  the pair (notes Q100). Evidence for the entries above: `lake build` (206 jobs),
   `check_conventions.py` PASS (228 files), `build_notation.py --check`, and
   `CantorBaire.lean` and `tests/CoordinateSpace.lean` compile.
 
