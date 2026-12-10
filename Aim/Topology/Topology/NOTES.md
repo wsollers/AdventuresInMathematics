@@ -6464,3 +6464,134 @@ distance there is still `norm (A + -B)`, taken from the matrix space; that
 last sentence is Claude's expectation and was not checked in a book.
 
 **Status:** answered; nothing to resolve now.
+
+### Q126. Getting from `a - 0 ∈ P` to `a ∈ P` (10 December 2026)
+
+**His words.** "a - 0 ∈ P. Help. how do I cancel -0 and get to a in P"
+
+**Where.** `coneLT_zero_iff` in `Aim/Algebra/Theorems/PositiveCone.lean`:
+`ConeLT P 0 a` unfolds to `a - 0 ∈ P`.
+
+**The trouble.** The project has no lemma `a - 0 = a` (Mathlib's
+`sub_zero`). `rfl` does not see it either: `a - 0` is `a + -0` by
+definition, and `-0 = 0` and `a + 0 = a` are theorems of a field, not
+definitions.
+
+**The answer: three rewrites, each a lemma that exists.**
+
+| Step | Lemma | File |
+|---|---|---|
+| `a - 0` becomes `a + -0` | `sub_eq_add_neg` | `Theorems/Field.lean` |
+| `-0` becomes `0` | `neg_zero` | `Theorems/Operation.lean` |
+| `a + 0` becomes `a` | `add_zero` | `Theorems/Operation.lean` |
+
+Shown on a different statement:
+
+```lean
+example {F : Type u} [Field F] (a b : F) (h : a - 0 = b) : a = b := by
+  rw [sub_eq_add_neg] at h
+  rw [neg_zero] at h
+  rw [add_zero] at h
+  exact h
+```
+
+`rw [...] at h` changes a hypothesis; without `at h` it changes the goal.
+`rw` rewrites wherever the pattern sits, so it works inside `_ ∈ P` too.
+
+**Checked.** The example compiles, and the three rewrites close his
+statement, in
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\985926759147\scratchpad\SubZero.lean`.
+
+**Status:** answered with the technique; the proof is his.
+
+### Q127. `sub_zero` added to `Operation.lean` (10 December 2026)
+
+**His words.** "add sub_zero to Operation.lean"
+
+**Added, at his word, as a statement with the proof left to him:**
+
+```lean
+corollary sub_zero {R : Type u}
+  [Add R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsAddComm R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x : R) : x - 0 = x := by
+  sorry
+```
+
+It sits after `sub_self`, with its row in `OrderedField_Lemmas.md`. The
+name is Mathlib's.
+
+**Why those brackets.** The file states each lemma for the laws it uses,
+not for a field. `IsSubEqAddNeg` turns `x - 0` into `x + -0`; `neg_zero`
+needs `IsZeroAdd` and `IsAddNeg`; `add_zero` needs zero on the right, which
+comes from `IsZeroAdd` with `IsAddComm`. A field has all of them, so
+`rw [sub_zero]` works on a field.
+
+**The proof is the three steps of Q126**, with one change of name: in this
+file the first step is `IsSubEqAddNeg.sub_eq_add_neg`, because
+`sub_eq_add_neg` of `Theorems/Field.lean` is stated for a field only and
+that file comes later.
+
+**Checked.** Proved in scratch with these brackets, depending on no axiom,
+and used there on `a - 0 ∈ P` over a field.
+
+**Status:** stated; open for him. `coneLT_zero_iff` can use it, and then
+rests on this hole until it is proved.
+
+### Q128. `add_comm` will not rewrite `c + b + -c` (10 December 2026)
+
+**His words.** "comm help", on `add_lt_add_left` in
+`Aim/Algebra/Theorems/OrderedField/Addition.lean`, with the last line
+
+```lean
+rw [IsAddComm.add_comm c (-c)] at mm
+```
+
+**The message.**
+
+```
+Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  c + -c
+in the target expression
+  c + b + -c ≤ c + a + -c
+```
+
+**The cause.** `+` groups to the left: `c + b + -c` is `(c + b) + -c`.
+The two things added by the outer `+` are `c + b` and `-c`. `c` and `-c`
+are not the two sides of any one `+`, so `c + -c` is nowhere in the
+expression. `add_comm x y` swaps the two sides of one `+`; it cannot reach
+across a bracket.
+
+**The technique: make them neighbours first, then regroup.** On a
+different statement:
+
+```lean
+example {F : Type u} [OrderedField F] (x y : F) : x + y + -x = y := by
+  rw [IsAddComm.add_comm x y]      -- (y + x) + -x
+  rw [IsAddAssoc.add_assoc]        -- y + (x + -x)
+  rw [IsAddNeg.add_neg]            -- y + 0
+  rw [add_zero]
+```
+
+Name the swap that exists: `add_comm c b` is in `mm`, `add_comm c (-c)` is
+not.
+
+**Two ways on for his proof.**
+
+1. Keep his attempt: swap `c + b` and `c + a` in `mm`, and the rest is the
+   tail of his own `add_lt_add_right`.
+2. Shorter, and the way `add_le_add_left` just above was proved from the
+   right-hand version: swap the two sums in the goal and hand it to
+   `add_lt_add_right`.
+
+**Also seen in the file on disk.** `add_lt_add_left` and
+`lt_of_add_lt_add_right` each have a proof that calls the theorem being
+proved (`have hab := add_lt_add_left hab c`). Lean reads that as a
+definition by recursion and rejects it ("no parameters suitable for
+structural recursion"). A theorem cannot be used inside its own proof. So
+the file does not build as it stands, and everything that imports it stops.
+
+**Checked.** The example and both ways compile against the committed
+version of the file, in
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\985926759147\scratchpad\AddLt3.lean`.
+
+**Status:** answered with the cause and the technique; the proof is his.

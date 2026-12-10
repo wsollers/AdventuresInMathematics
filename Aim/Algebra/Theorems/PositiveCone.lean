@@ -181,14 +181,36 @@ elements of `P`. This holds for any set `P`. -/
 lemma coneLT_zero_iff {F : Type u} [Field F]
     {P : Set F} {a : F} :
     ConeLT P 0 a ↔ a ∈ P := by
-
-  sorry
+  constructor
+  . --
+    intro hltCone
+    rw [ConeLT] at hltCone
+    rw [sub_eq_add_neg] at hltCone
+    rw [neg_zero] at hltCone
+    rw [add_zero] at hltCone
+    exact hltCone
+  . --
+    intro ha
+    rw [ConeLT]
+    rw [sub_eq_add_neg]
+    rw [neg_zero]
+    rw [add_zero]
+    exact ha
 
 /-- The set of elements greater than zero in the order defined by `P` is `P`. -/
 corollary setOf_coneLT_zero {F : Type u} [Field F]
     (P : Set F) :
     {x | ConeLT P 0 x} = P := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hCone
+
+    sorry
+  . --
+
+    sorry
 
 /-- No element is less than itself. -/
 proposition coneLT_irrefl {F : Type u} [Field F]

@@ -81,22 +81,47 @@ proposition add_lt_add_right {F : Type u} [OrderedField F] {a b : F}
 /-- Adding the same element on the left preserves `<`. -/
 proposition add_lt_add_left {F : Type u} [OrderedField F] {a b : F}
     (hab : a < b) (c : F) : c + a < c + b := by
-  sorry
+  have qq := le_of_lt hab
+  have gg:= add_le_add_left qq c
+  have hh := lt_of_le_not_ge gg
+  apply hh
+  intro h
+  have mm := add_le_add_right h (-c)
+  rw [IsAddComm.add_comm c b] at mm
+  rw [IsAddComm.add_comm c a] at mm
+  rw [IsAddAssoc.add_assoc] at mm
+  rw [IsAddAssoc.add_assoc] at mm
+  rw [IsAddNeg.add_neg] at mm
+  rw [add_zero] at mm
+  rw [add_zero] at mm
+  have ss := ne_of_lt hab
+  have tt := le_antisymm qq mm
+  exact ss tt
 
 /-- Adding the same element on the right reflects `<`. -/
 lemma lt_of_add_lt_add_right {F : Type u} [OrderedField F] {a b c : F}
     (h : a + c < b + c) : a < b := by
-  sorry
+  have hab := add_lt_add_right h (-c)
+  rw [IsAddAssoc.add_assoc, IsAddNeg.add_neg, add_zero] at hab
+  rw [IsAddAssoc.add_assoc, IsAddNeg.add_neg, add_zero] at hab
+  exact hab
 
 /-- Adding the same element on the left reflects `<`. -/
 lemma lt_of_add_lt_add_left {F : Type u} [OrderedField F] {a b c : F}
     (h : c + a < c + b) : a < b := by
-  sorry
+  have hab := add_lt_add_left h (-c)
+  rw [<-IsAddAssoc.add_assoc] at hab
+  rw [<-IsAddAssoc.add_assoc] at hab
+  rw [neg_add, zero_add] at hab
+  rw [zero_add] at hab
+  exact hab
 
 /-- Adding two strict inequalities preserves `<`. -/
 proposition add_lt_add {F : Type u} [OrderedField F] {a b c d : F}
     (hab : a < b) (hcd : c < d) : a + c < b + d := by
-  sorry
+  have hadd1 : a + c < b + c := add_lt_add_right hab c
+  have hadd2 : b + c < b + d := add_lt_add_left hcd b
+  exact lt_trans hadd1 hadd2
 
 -- ## Mixed sums and the two-way forms
 --
@@ -108,41 +133,61 @@ proposition add_lt_add {F : Type u} [OrderedField F] {a b c d : F}
   ∀ a b c d : F,  a ≤ b → c < d → a + c < b + d -/
 lemma add_lt_add_of_le_of_lt {F : Type u} [OrderedField F] {a b c d : F}
     (hab : a ≤ b) (hcd : c < d) : a + c < b + d := by
-  sorry
+  have hadd1 : a + c ≤ b + c := add_le_add_right hab c
+  have hadd2 : b + c < b + d := add_lt_add_left hcd b
+  exact lt_of_le_of_lt hadd1 hadd2
 
 /-- Adding a strict and a non-strict inequality gives a strict one.
 
   ∀ a b c d : F,  a < b → c ≤ d → a + c < b + d -/
 lemma add_lt_add_of_lt_of_le {F : Type u} [OrderedField F] {a b c d : F}
     (hab : a < b) (hcd : c ≤ d) : a + c < b + d := by
-  sorry
+  have hadd1 : a + c < b + c := add_lt_add_right hab c
+  have hadd2 : b + c ≤ b + d := add_le_add_left hcd b
+  exact lt_of_lt_of_le hadd1 hadd2
 
 /-- The same element added on the left can be cancelled from `≤`, both ways.
 
   ∀ a b c : F,  a + b ≤ a + c ↔ b ≤ c -/
 lemma add_le_add_iff_left {F : Type u} [OrderedField F] (a : F) {b c : F} :
     a + b ≤ a + c ↔ b ≤ c := by
-  sorry
+  constructor
+  · intro h
+    exact le_of_add_le_add_left h
+  · intro h
+    exact add_le_add_left h a
 
 /-- The same element added on the right can be cancelled from `≤`, both ways.
 
   ∀ a b c : F,  b + a ≤ c + a ↔ b ≤ c -/
 lemma add_le_add_iff_right {F : Type u} [OrderedField F] (a : F) {b c : F} :
     b + a ≤ c + a ↔ b ≤ c := by
-  sorry
+  constructor
+  · intro h
+    exact le_of_add_le_add_right h
+  · intro h
+    exact add_le_add_right h a
 
 /-- The same element added on the left can be cancelled from `<`, both ways.
 
   ∀ a b c : F,  a + b < a + c ↔ b < c -/
 lemma add_lt_add_iff_left {F : Type u} [OrderedField F] (a : F) {b c : F} :
     a + b < a + c ↔ b < c := by
-  sorry
+  constructor
+  · intro h
+    exact lt_of_add_lt_add_left h
+  · intro h
+    exact add_lt_add_left h a
 
 /-- The same element added on the right can be cancelled from `<`, both ways.
 
   ∀ a b c : F,  b + a < c + a ↔ b < c -/
 lemma add_lt_add_iff_right {F : Type u} [OrderedField F] (a : F) {b c : F} :
     b + a < c + a ↔ b < c := by
-  sorry
+  constructor
+  · intro h
+    exact lt_of_add_lt_add_right h
+  · intro h
+    exact add_lt_add_right h a
 
 end Aim

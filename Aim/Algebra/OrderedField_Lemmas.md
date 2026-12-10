@@ -44,6 +44,7 @@ Conventions
 | `lemma` | `neg_eq_iff_eq_neg` | `-x = y ↔ x = -y` | `neg_inj : -x = -y ↔ x = y` | — |
 | `lemma` | `neg_add_rev` | `-(x + y) = -y + -x` | `neg_add' : -(x + y) = -x + -y` | — |
 | `corollary` | `sub_self` | `x - x = 0` | — | — |
+| `corollary` | `sub_zero` | `x - 0 = x` | — | — |
 | `lemma` | `sub_eq_zero_iff` | `x - y = 0 ↔ x = y` | `sub_ne_zero_iff` | — |
 | `lemma` | `neg_sub` | `-(x - y) = y - x` | — | — |
 | `lemma` | `add_sub_cancel_right` | `x + y - y = x` | `sub_add_cancel : x - y + y = x` | — |

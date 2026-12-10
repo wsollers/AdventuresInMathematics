@@ -297,6 +297,15 @@ corollary sub_self {R : Type u}
   rw [IsSubEqAddNeg.sub_eq_add_neg]
   rw [IsAddNeg.add_neg]
 
+-- | `corollary` | `sub_zero` | `x - 0 = x` | — | — |
+/-- Subtracting zero changes nothing. -/
+corollary sub_zero {R : Type u}
+  [Add R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsAddComm R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x : R) : x - 0 = x := by
+  rw [IsSubEqAddNeg.sub_eq_add_neg]
+  rw [neg_zero]
+  rw [add_zero]
+
 -- | `lemma` | `sub_eq_zero_iff` | `x - y = 0 ↔ x = y` | `sub_ne_zero_iff` | — |
 lemma sub_eq_zero_iff {R : Type u}
   [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
