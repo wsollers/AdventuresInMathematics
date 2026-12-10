@@ -2,6 +2,7 @@ import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
 import Aim.NumberSystems.NaturalNumbers.Theorems.Axioms
 import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
 import Aim.NumberSystems.NaturalNumbers.Theorems.Ordering
+import Aim.NumberSystems.NaturalNumbers.Theorems.Multiplication
 import Aim.NumberSystems.NaturalNumbers.Theorems.LeanNatCast
 import Aim.NumberSystems.NaturalNumbers.Satisfies.AddCancelCommMonoid
 import Aim.NumberSystems.NaturalNumbers.Satisfies.NaturalNumberAddition
@@ -18,7 +19,8 @@ order structure, and the certificates of the available constructions.
 
 The theorems follow Landau, *Foundations of Analysis*, Chapter I, one file
 for each of his sections. `Theorems/Axioms.lean` is §1,
-`Theorems/Addition.lean` is §2 and `Theorems/Ordering.lean` is §3.
+`Theorems/Addition.lean` is §2, `Theorems/Ordering.lean` is §3 and
+`Theorems/Multiplication.lean` is §4.
 `Theorems/LeanNatCast.lean` is not from Landau: it lets an element of
 Lean's own `Nat`, such as an index or a dimension, be used with a system of
 natural numbers.

@@ -1005,6 +1005,16 @@ Listing an item does not authorize work on it in an unrelated task.
   with no axiom (notes Q116). Nothing is written under `Aim/`: there is no
   `Theorems/Multiplication.lean` yet. Theorems 32 to 36 are not part of
   this; they wait for the theorems about `<`.
+  **Later the same day, on the user's instruction ("Create
+  Multiplication.lean, add the boiler plate, wire it into the project"):**
+  [Theorems/Multiplication.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Multiplication.lean)
+  exists with its imports, module docstring and namespaces, and no
+  declaration; the
+  [aggregator](Aim/NumberSystems/NaturalNumbers/NaturalNumbersAggregator.lean)
+  imports it. The eight statements, their proofs and the instances are the
+  user's to write; the `CommSemiring` certificate file is not written.
+  Evidence: `lake build Aim.NumberSystems.NaturalNumbers.NaturalNumbersAggregator`
+  and `python scripts/check_conventions.py` pass.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.
