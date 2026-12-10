@@ -141,6 +141,15 @@ abbrev R3 (F : Type u) [CompleteOrderedField F] : Type u := Rn F 3
 - Predeclared in `R2` and `R3`: the constructors (`R3.mk x y z`), the
   coordinate names (`v 0`, `v 1`, `v 2`), and `i`, `j`, `k` as
   `e 0`, `e 1`, `e 2`. The cross product is stated for `R3`.
+- For `i j : Fin n`, the standard basis vector has entry
+  `(e i) j = if i = j then 1 else 0`. Thus in dimension three,
+  `e 0` has coordinates `(1, 0, 0)`. The zero vector has entry zero
+  at every coordinate.
+- In dimension zero, `Fin 0` is empty. There is exactly one tuple, the
+  zero vector, and there are no basis vectors. Its max norm is zero.
+  In positive dimension the max norm is the largest absolute coordinate.
+  The Euclidean and taxicab norms also give zero on the empty tuple
+  because the empty sum is zero.
 - `R1 F` is not `F`. The line is `F` itself with
   `MetricSpaces.RealLine`. The two are joined later by a theorem: the map
   `fun x => R1.mk x` is an isometry between `F` and `Euclidean F 1`.
