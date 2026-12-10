@@ -17,6 +17,7 @@ TARGET = REPO / "Aim" / "Common" / "Notation.tex"
 # Lean's Unicode symbols, as TeX. A symbol missing from this table is an
 # error, so that nothing reaches the page unrendered.
 UNICODE = {
+    "•": r"$\bullet$",
     "∈": r"$\in$", "∉": r"$\notin$", "⊆": r"$\subseteq$", "∅": r"$\varnothing$",
     "∪": r"$\cup$", "∩": r"$\cap$", "≤": r"$\le$", "≥": r"$\ge$", "≠": r"$\ne$",
     "⁻¹": r"$^{-1}$", "ε": r"$\varepsilon$", "→": r"$\to$", "∀": r"$\forall$",

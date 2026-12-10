@@ -302,6 +302,7 @@
       {"group": "Algebra", "symbol": "+", "name": "add", "note": ""},
       {"group": "Algebra", "symbol": "-", "name": "neg, sub", "note": "`neg` for the negative of one element, `sub` for subtraction"},
       {"group": "Algebra", "symbol": "*", "name": "mul", "note": ""},
+      {"group": "Algebra", "symbol": "•", "name": "smul", "note": "scalar multiplication; scoped to Aim"},
       {"group": "Algebra", "symbol": "⁻¹", "name": "inv", "note": ""},
       {"group": "Algebra", "symbol": "/", "name": "div", "note": ""},
       {"group": "Algebra", "symbol": "^", "name": "pow", "note": ""},

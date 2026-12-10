@@ -2,6 +2,8 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.MetricSpaces.Spaces.MetricSpaces
+import Aim.MetricSpaces.Spaces.BundledMetricSpace
+import Aim.MetricSpaces.Spaces.Tuples
 import Aim.MetricSpaces.Spaces.MetricBalls
 import Aim.MetricSpaces.Spaces.MetricSubsets
 import Aim.MetricSpaces.Spaces.MetricPointLike

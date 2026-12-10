@@ -6,5 +6,5 @@ import Aim.Algebra.CoordinateSpace.CoordinateSpace
 /-!
 # Coordinate Space Module Aggregator
 
-Exports the coordinate-space scaffold.
+Exports coordinate tuples and pointwise vector algebra.
 -/

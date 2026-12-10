@@ -6,5 +6,5 @@ import Aim.Analysis.Euclidean.Euclidean
 /-!
 # Euclidean Space Module Aggregator
 
-Exports the Euclidean-space scaffold.
+Exports coordinate norms and their metric bundles.
 -/

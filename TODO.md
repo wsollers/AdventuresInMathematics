@@ -1320,6 +1320,11 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 
+- **Progress (9 December 2026):** [coordinate algebra](Aim/Algebra/CoordinateSpace/CoordinateSpace.lean),
+  [bundled metric spaces and sequences](Aim/MetricSpaces/Spaces/BundledMetricSpace.lean),
+  and [coordinate norms and metric bundles](Aim/Analysis/Euclidean/Euclidean.lean)
+  now have Lean definitions. The law statements include learner exercises.
+
 - **Discussion (6 December 2026):** [spaces and Euclidean notes](architecture/spaces-and-euclidean-notes.md)
   records the intended notes, the shared coordinate-space idea, the six
   source books (Sutherland sets the order for metric spaces, Johnston for
