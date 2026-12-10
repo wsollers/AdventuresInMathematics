@@ -27,8 +27,12 @@ is selected by the bundle `(Rn F n, d)`. The immediate Euclidean goal is
 the usual distance and its metric laws. For instance, in the plane the
 distance from the origin to (3, 4) is 5. Metric-space theorems about
 sequences then apply directly. Pointwise vector algebra on the carrier
-is a separate development. Defer normed-space and inner-product-space
-interfaces until a theorem needs their laws. Algebra never imports topology, metric spaces,
+is a separate development. The 10 December linear algebra reading introduces
+norms computationally. On real coordinates, compute the Euclidean norm
+`‖v‖₂ = √(∑ᵢ vᵢ²)` and obtain distance by `d₂(v,w) = ‖v − w‖₂`.
+For example, `‖(3,4)‖₂ = 5`. Introduce the abstract normed-space and
+inner-product-space interfaces when a theorem needs their laws.
+Algebra never imports topology, metric spaces,
 analysis or the number-system constructions, so there is no cycle.
 
 William's reading of Lean is right. Mathlib does exactly this: `Fin n → ℝ`
