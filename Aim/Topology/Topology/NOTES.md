@@ -3812,3 +3812,29 @@ rule asks.
 
 **Status:** proved. With `mem_converse_iff` (Q72, Q73) both converse stubs
 are done.
+
+### Q81. Record the dependency: `⋃⋃A` before domain and range (9 December 2026)
+
+*Written as Q72 on 9 December, before the reset of 10 December; renumbered
+when the commit that holds it was merged back.*
+
+**His words.** "Do we record this: Enderton: his reason for the ⋃⋃A lemma
+... it's a total dependency/requirement".
+
+**Yes, and it is recorded in two places.** Read on the page first:
+Enderton, Lemma 3D, p. 41 (PDF 51): "If `⟨x, y⟩ ∈ A`, then `x` and `y`
+belong to `⋃⋃A`", and after it "This lemma indicates how we can use subset
+axioms to construct the domain and range of `R`", with
+`dom R = {x ∈ ⋃⋃R | ∃ y, ⟨x, y⟩ ∈ R}` and the same for `ran R`.
+
+- `Aim/Relations/READINGS.MD`, under Enderton, "Relations": the
+  dependency with its pages, and exercises 6 to 8 of p. 41.
+- `TODO.md`, SET-002 (the ZFC construction): the forced order, so the
+  axiomatic development meets it when it starts.
+
+**The chain.** Pairing and the Kuratowski pair; the union axiom twice;
+Lemma 3D; a subset axiom; then `dom`, `ran`, `fld`.
+
+**Why the typed files do not show it.** `Relation.domain` is a set-builder
+on the type `X`, and the type plays the part of the large set. The
+requirement is real; the type discharges it without a lemma.

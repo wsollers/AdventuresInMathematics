@@ -114,6 +114,7 @@ theorem subset_prod_iff {X : Type u} {Y : Type v} {R : Relation X Y}
 /-- The domain of a union is the union of the domains. Suppes, Theorem 5. -/
 theorem domain_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
     (R ∪ S).domain = R.domain ∪ S.domain := by
+
   sorry
 
 /-- The domain of an intersection lies in the intersection of the domains.

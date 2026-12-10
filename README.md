@@ -215,6 +215,22 @@ Counts include named proof declarations and instances. A declaration without
 transitive dependencies are separate questions. No background TODO monitoring
 is scheduled.
 
+The transitive question is answered from the compiled project:
+
+```bash
+python scripts/sorry_audit.py                       # build, then report
+python scripts/sorry_audit.py --folder Algebra      # list one top-level folder
+python scripts/sorry_audit.py --module Aim.Relations.RelationsAggregator
+python scripts/sorry_audit.py --full                # name every open proof
+```
+
+It lists each theorem and instance that has no `sorry` of its own and still
+rests on a declaration that has one, names those declarations, and orders the
+open proofs by how many theorems and instances rest on them. It also reports a
+`sorry` that stands for a value or is part of a statement. `--module` reads
+one part of the project while another file does not compile. An `example`
+(and so an `exercise`) leaves no declaration behind and is not seen.
+
 ## Building
 
 ```bash

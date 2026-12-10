@@ -348,6 +348,21 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Revisit trigger:** the user starts the axiomatic set theory development.
   The first-order form depends on the ZFC syntax test of LOGIC-001.
 - **Design:** [set interfaces](architecture/set-interfaces.md#constructions).
+- **Dependency recorded (9 December 2026), at the user's word ("it's a
+  total dependency/requirement"):** in an axiomatic construction the
+  domain and the range of a relation cannot be defined until a set that
+  contains every first and second term is known to exist. Enderton,
+  Lemma 3D, p. 41: if `⟨x, y⟩ ∈ A` then `x` and `y` belong to `⋃⋃A`; then
+  `dom R` and `ran R` are separated out of `⋃⋃R` by a subset axiom. The
+  order is forced: pairing and the Kuratowski pair (Theorem 3A), the
+  union axiom used twice, Lemma 3D, a subset axiom, then `dom`, `ran` and
+  `fld`. The product `A × B` has the same requirement (Lemma 3B,
+  Corollary 3C). The typed `Relation.domain` and `Relation.range` do not
+  have it. The lemma in its Kuratowski form compiled in a scratch file
+  that day and rests on `mem_kuratowskiPair_iff` and `mem_pair_iff`,
+  which are open. Details:
+  [relations reading guide](Aim/Relations/READINGS.MD), Enderton,
+  "Relations".
 - **Scaffold (29 November 2026):** the folder and its two files exist and are
   imported by the aggregator, with no declarations:
   [ZFCSet.lean](Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean) and
@@ -1721,5 +1736,19 @@ Listing an item does not authorize work on it in an unrelated task.
   and supply a reusable source-count command with explicit verification limits.
 - **Evidence:** [AGENTS.md](AGENTS.md#todo-creation-and-review), this index,
   and [proof_status.py](scripts/proof_status.py).
+- **Added (9 December 2026), on the user's instruction ("Yes, write it"):**
+  [sorry_audit.py](scripts/sorry_audit.py) with
+  [SorryAudit.lean](scripts/SorryAudit.lean), a report from the compiled
+  project of the theorems and instances that have no `sorry` of their own and
+  rest on a declaration that has one. It is the dependency audit that
+  `proof_status.py` says it does not do. It is a report: it is not in CI and
+  changes no rule in `AGENTS.md`. Checked that day: its 352 declarations with
+  a `sorry` are the 352 `sorry` warnings of `lake build`; for all 1233
+  declarations it lists, "has or rests on a `sorry`" agrees with Lean's
+  `collectAxioms` (380 of them); a probe module with a `sorry` in a proof, a
+  value, a statement, an instance field and a private theorem was classified
+  correctly. On that day: 769 theorems and instances, 348 with a `sorry` of
+  their own, 22 resting on one, 399 resting on none; no `sorry` in a value or
+  a statement.
 - **Review trigger:** if startup backlog review wastes context or slows work,
   revisit the provisional rule with the user. No background monitoring is enabled.

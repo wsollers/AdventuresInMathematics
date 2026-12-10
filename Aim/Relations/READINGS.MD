@@ -70,6 +70,23 @@ justified from the axioms.
   The Cartesian product `A × B`, p. 37. Lemma 3B, p. 37.
 - "Relations", pp. 39–40. A relation is a set of ordered pairs, with no
   further restriction, p. 40. `dom R`, `ran R` and `fld R`, p. 40.
+- **A dependency, pp. 40–41** (read 9 December 2026). Before `dom R` and
+  `ran R` can be defined from the axioms, a set that already contains
+  every first and second term has to exist: "The crucial fact needed now
+  is that there exists a large set already containing all of the elements
+  we seek", p. 40. Lemma 3D, p. 41, supplies it: if `⟨x, y⟩ ∈ A`, then `x`
+  and `y` belong to `⋃⋃A`. The subset axioms then give
+  `dom R = {x ∈ ⋃⋃R | ∃ y, ⟨x, y⟩ ∈ R}` and
+  `ran R = {x ∈ ⋃⋃R | ∃ t, ⟨t, x⟩ ∈ R}`, p. 41. The order is forced:
+  Kuratowski pair, the union taken twice, Lemma 3D, a subset axiom, then
+  `dom`, `ran` and `fld`. Enderton says the same problem was met for
+  `A × B` and settled there by Lemma 3B and Corollary 3C, p. 40. The typed
+  `Relation.domain` and `Relation.range` do not need the lemma: the
+  set-builder separates from the type. An axiomatic construction
+  (SET-002) does.
+- Exercises, p. 41: 6, a set `A` is a relation iff
+  `A ⊆ dom A × ran A`; 7, if `R` is a relation then `fld R = ⋃⋃R`; 8, the
+  domain and range of a union of a set of relations.
 - "n-ary relations", pp. 41–42. Ordered triples and quadruples nest to the
   left; an n-ary relation on `A`, p. 42.
 - "Functions", pp. 42–53. A function is a relation with one `y` for each
