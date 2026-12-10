@@ -157,7 +157,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Analysis/Integral.lean`](Aim/Analysis/Integral.lean) — Darboux/Riemann integration and the Fundamental Theorem of Calculus.
    - [`Aim/Analysis/Discrete/Discrete.lean`](Aim/Analysis/Discrete/Discrete.lean) — Discrete analysis scaffold.
    - [`Aim/Analysis/Discrete/DiscreteAggregator.lean`](Aim/Analysis/Discrete/DiscreteAggregator.lean) — Discrete analysis aggregator.
-   - [`Aim/Analysis/Euclidean/Euclidean.lean`](Aim/Analysis/Euclidean/Euclidean.lean) — The Euclidean norm, metric and space on the vectors with `n` entries; the proofs are open.
+   - [`Aim/Analysis/Euclidean/Euclidean.lean`](Aim/Analysis/Euclidean/Euclidean.lean) — The Euclidean norm, metric and space on the vectors with `n` entries; the proofs are open. The square root comes from `Aim/Borrowed/SquareRoot.lean`.
    - [`Aim/Analysis/AnalysisAggregator.lean`](Aim/Analysis/AnalysisAggregator.lean) — Aggregator.
 18. **Differential Equations** (placeholders)
    - A sibling of analysis, because it depends on both analysis and linear algebra. Each theorem has one home: Picard's theorem lives here and cites the contraction mapping theorem in analysis.
@@ -167,6 +167,10 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
 19. **Lie Theory** (placeholder)
    - [`Aim/LieTheory/LieTheory.lean`](Aim/LieTheory/LieTheory.lean) — Placeholder; no declarations yet. Source book: John Stillwell, *Naive Lie Theory*.
    - [`Aim/LieTheory/LieTheoryAggregator.lean`](Aim/LieTheory/LieTheoryAggregator.lean) — Aggregator.
+20. **Borrowed** (declarations directly in `namespace Aim`)
+   - Functions used before the project can construct them. Each file says what is borrowed and what repays it. No `axiom`.
+   - [`Aim/Borrowed/SquareRoot.lean`](Aim/Borrowed/SquareRoot.lean) — `sqrtNonneg`, chosen from the open statement `exists_nonneg_square_root`, and its two properties `sqrtNonneg_spec`.
+   - [`Aim/Borrowed/BorrowedAggregator.lean`](Aim/Borrowed/BorrowedAggregator.lean) — Aggregator, with the table of what is borrowed.
 
 ## Calculus, linear algebra, and coordinate vectors
 

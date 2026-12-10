@@ -2,8 +2,11 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.MetricSpaces.Spaces.MetricCoordinateSpaces
+import Aim.Borrowed.SquareRoot
 
-/-! # Euclidean norm and metric over a complete ordered field -/
+/-! # Euclidean norm and metric over a complete ordered field
+
+The square root is borrowed: `sqrtNonneg` is in `Aim/Borrowed/SquareRoot.lean`. -/
 namespace Aim
 
 universe u
@@ -15,15 +18,6 @@ theorem dot_self_nonneg {F : Type u} [OrderedField F] {n : Nat} (v : Vector F n)
 
 end Vector
 
-/-- Existence of the principal square root in a complete ordered field. -/
-theorem exists_nonneg_square_root {F : Type u} [CompleteOrderedField F] (a : F) (ha : 0 ≤ a) :
-    ∃ r : F, 0 ≤ r ∧ r * r = a := by
-  sorry
-
-/-- The principal root of a nonnegative scalar. -/
-noncomputable def sqrtNonneg {F : Type u} [CompleteOrderedField F] (a : F) (ha : 0 ≤ a) : F :=
-  Classical.choose (exists_nonneg_square_root a ha)
-
 noncomputable def Vector.euclideanNorm {F : Type u} [CompleteOrderedField F] {n : Nat}
     (v : Vector F n) : F :=
   sqrtNonneg (Vector.dot v v) (Vector.dot_self_nonneg v)
@@ -32,7 +26,7 @@ noncomputable def Vector.euclideanNorm {F : Type u} [CompleteOrderedField F] {n 
 theorem Vector.euclideanNorm_spec {F : Type u} [CompleteOrderedField F] {n : Nat}
     (v : Vector F n) :
     0 ≤ euclideanNorm v ∧ euclideanNorm v * euclideanNorm v = dot v v := by
-  exact Classical.choose_spec (exists_nonneg_square_root (dot v v) (dot_self_nonneg v))
+  exact sqrtNonneg_spec (dot v v) (dot_self_nonneg v)
 
 noncomputable def Vector.euclideanMetric {F : Type u} [CompleteOrderedField F] (n : Nat) :
     Metric (Vector F n) F where

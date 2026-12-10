@@ -1736,6 +1736,39 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Relation to ANA-001:** this is the linear part of the ODE sequence
   listed there. It does not change that sequence or its order.
 
+## BOR-001 — Borrowed functions: the ledger
+
+- **Status:** active (the user, 10 December 2026: "Lets make a folder
+  Borrowed under Aim. And put them there. Right now square root, we will do
+  exponentiation with the number system build out. I want to start calc
+  refresher(and it will bring in a ton of them mostly trig) soon.").
+- **Scope:** [Aim/Borrowed/](Aim/Borrowed/BorrowedAggregator.lean) holds
+  every function the project uses before it can construct it. One file for
+  each function; the top of the file says what is borrowed, what is built
+  on it and what repays it. No `axiom`.
+- **The ledger.**
+
+  | Function | File | Borrowed as | Used by | Repaid by | Repaid |
+  |---|---|---|---|---|---|
+  | square root, `sqrtNonneg` | [SquareRoot.lean](Aim/Borrowed/SquareRoot.lean) | the open statement `exists_nonneg_square_root` | [Euclidean.lean](Aim/Analysis/Euclidean/Euclidean.lean) (`Vector.euclideanNorm`) | a proof from completeness | no |
+
+- **Expected, not started, and not to be started without the user's
+  word:** exponentiation, with the build-out of the number systems; the
+  trigonometric functions, with the calculus refresher.
+- **Not decided:** how a function that completeness does not give (the
+  trigonometric functions, the exponential) is borrowed. The opinion given
+  was a class holding the properties that fix the function, and an instance
+  from Mathlib in `validation/mathlib` to show the class can be satisfied
+  (notes Q111). The user has not chosen.
+- **Completion condition:** every row of the ledger is marked repaid: the
+  borrowed statement is proved, or the class has an instance built in the
+  project.
+- **Evidence for the first row (10 December 2026):** `lake build` succeeds
+  (208 jobs); `python scripts/check_conventions.py` passes (231 files);
+  `tests/CoordinateSpace.lean` and `tests/MetricFit.lean` compile.
+- **Notes:** Q111, Q112 in
+  [the working notes](Aim/Topology/Topology/NOTES.md).
+
 ## TOPO-001 — Rename the folder `Aim/Topology/Topology/`
 
 - **Status:** deferred (the user, 7 December 2026: "We will rename Topology

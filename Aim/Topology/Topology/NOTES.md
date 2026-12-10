@@ -5694,3 +5694,115 @@ besides the real line itself (Q105): `half_pos`, `add_halves`, `add_lt_add`,
 
 **Status:** done; not committed.
 
+### Q111. "Cheating": using a function before it can be constructed (10 December 2026)
+
+**His words.** "If we have convergence  we have analysis. The last thing we
+need to talk about is cheating -wrt- certain functions we will need before
+we can construct them. Opinions."
+
+**Opinion only. Nothing decided, nothing written.**
+
+**The books do it and say so.** Knapp, *Basic Real Analysis*, p. 42 (PDF
+70), lines 9–11: he gives an example with the exponential and trigonometric
+functions "before we get to Section 7, where the tools will be available for
+rigorous definitions". The borrowing is in an example, and it is announced.
+
+**The project already borrows one function, and well.**
+`Aim/Analysis/Euclidean/Euclidean.lean`: `exists_nonneg_square_root` is
+stated with its proof open, and `sqrtNonneg` is `Classical.choose` of it. So
+the square root exists as a function today, its two properties are a
+theorem (`euclideanNorm_spec`), and the debt is one named theorem that
+`#print axioms` and the audit script see. There is no `axiom` anywhere in
+`Aim/`.
+
+**Three ways to borrow in Lean, and what each costs.**
+
+| Way | What it is | Cost |
+|---|---|---|
+| `axiom` | a global assumption | If the stated properties are too strong, everything after is worthless and nothing shows it. Cannot be instantiated later; has to be deleted. |
+| Open existence theorem, then `Classical.choose` | what `sqrtNonneg` does | The debt is a theorem of the project. Right when the function can be built from completeness alone. |
+| A class: "a function with these properties" | a hypothesis, written on every theorem that uses it | Nothing is assumed globally. A construction later is an instance. The risk is a class nothing can satisfy, which makes its theorems empty. |
+
+**Opinion.**
+
+1. *Never `axiom`.* The other two do the same work and leave a trail.
+2. *Sort the functions by what their construction needs.*
+   - Square root, `n`-th root, powers with rational exponent: completeness
+     is enough (a supremum, or the intermediate value theorem). Not a cheat:
+     state existence, leave it open, choose. As now.
+   - Exponential, logarithm, sine, cosine, `π`: they need series or the
+     integral. These are the real loans. Use a class.
+3. *The class holds the properties that pin the function down*, and few of
+   them. For the exponential: `exp (x + y) = exp x * exp y`, `exp 0 = 1`,
+   and one analytic property (`1 + x ≤ exp x`, or "its derivative is
+   itself"). Everything else is derived. Then prove, early, that two
+   functions with these properties are equal: the construction later is
+   then known to be the function already in use, not just some function
+   with the same name. This is AGENTS.md's own rule, "develop analysis first
+   over the appropriate abstract axiomatic interfaces", applied to
+   functions.
+4. *Certify each loan in `validation/mathlib` the day it is taken.* An
+   instance of the class from Mathlib's `Real.exp` shows that the class can
+   be satisfied, so its theorems are not empty. Mathlib is allowed there
+   and does not reach `Aim/`.
+5. *Keep the loans out of the theory.* Borrowed functions go in examples,
+   counterexamples and exercises (`sin (1 / x)`, `exp` for the mean value
+   theorem), as in Knapp. The theorems of limits, continuity,
+   differentiation and integration should not need them. If a core theorem
+   wants a borrowed function, that is a sign the order of the material is
+   wrong.
+6. *Keep a ledger.* One entry in `TODO.md` for each borrowed function: the
+   class, what repays it (which construction), and which files use it.
+
+**The cheat already in use that is not on the list.** The real line as
+`[OrderedField R]` or `[CompleteOrderedField R]` is the same device: a class
+standing for something not yet constructed. Today's test showed how to
+keep such a loan honest: it says in each statement which hypothesis it
+uses.
+
+**Questions that are his.** Which functions are needed first, and for what:
+examples only, or theory. Whether the class for the exponential is stated
+by the functional equation or by the derivative (the second needs
+derivatives to exist in the project first).
+
+**Status:** opinion given; no file other than this one changed.
+
+### Q112. The folder `Aim/Borrowed`, and the square root moved into it (10 December 2026)
+
+**His words.** "Lets make a folder Borrowed under Aim.  And put them there.
+Right now square root, we will do exponentiation with the number system
+build out. I want to start calc refresher(and it will bring in a ton of them
+mostly trig) soon."
+
+**Decided by him.** A folder `Aim/Borrowed` for functions used before they
+can be constructed. The square root now. Exponentiation with the number
+systems. The trigonometric functions with the calculus refresher.
+
+**Done.**
+
+- `Aim/Borrowed/SquareRoot.lean` (new): `exists_nonneg_square_root` and
+  `sqrtNonneg`, moved unchanged from `Aim/Analysis/Euclidean/Euclidean.lean`,
+  and one new theorem, `sqrtNonneg_spec`, proved: `0 ≤ sqrtNonneg a ha` and
+  `sqrtNonneg a ha * sqrtNonneg a ha = a`. The top of the file says what is
+  borrowed, what is built on it, and what repays it.
+- `Aim/Borrowed/BorrowedAggregator.lean` (new): the import and the table.
+- `Euclidean.lean`: imports the new file; the two declarations are gone
+  from it; `Vector.euclideanNorm_spec` now cites `sqrtNonneg_spec`.
+- `Aim.lean`: imports the aggregator.
+- `README.md`: section 20. `TODO.md`: BOR-001, the ledger.
+
+**Not done, on purpose.** No file for exponentiation or for the
+trigonometric functions. How those are borrowed (the class of Q111) is not
+decided.
+
+**For the calculus refresher.** The trigonometric functions come as a
+group: sine, cosine, `π`, and then tangent and the rest defined from them.
+Two are borrowed and the others are definitions. That is one loan, not six.
+
+**Checks.** `lake build`: success, 208 jobs. `check_conventions.py`: PASS,
+231 files. `tests/CoordinateSpace.lean` and `tests/MetricFit.lean` compile.
+`proof_status.py`: 450 without a hole, 420 with (one more without: the new
+`sqrtNonneg_spec`).
+
+**Status:** done; not committed.
+
