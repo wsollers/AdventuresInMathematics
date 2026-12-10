@@ -23,9 +23,12 @@ A vector of `Rⁿ` is a function `Fin n → F`, nothing more. It carries no laws
 of its own. The laws live in instances (certificates): "functions into a
 vector space form a vector space" gives `Rⁿ` its algebra, and "a product of
 topological spaces is a topological space" gives it its topology. A metric
-is never put on the bare `Rⁿ`. To get one, you wrap the vector in a
-one-field structure (`Euclidean`, `MaxSpace`, `Taxicab`) and unwrap it to get
-the plain vector back. Algebra never imports topology, metric spaces,
+is selected by the bundle `(Rn F n, d)`. The immediate Euclidean goal is
+the usual distance and its metric laws. For instance, in the plane the
+distance from the origin to (3, 4) is 5. Metric-space theorems about
+sequences then apply directly. Pointwise vector algebra on the carrier
+is a separate development. Defer normed-space and inner-product-space
+interfaces until a theorem needs their laws. Algebra never imports topology, metric spaces,
 analysis or the number-system constructions, so there is no cycle.
 
 William's reading of Lean is right. Mathlib does exactly this: `Fin n → ℝ`
@@ -43,7 +46,7 @@ synonym let one space's points slip in where another's were expected
 | 0. Data | `Tuple α n := Fin n → α`, for any type `α` | no | `Aim/Algebra/CoordinateSpace/` |
 | 1. Operations | pointwise `+`, `0`, `-`, `•` on functions | no, data only | `Aim/Algebra/Structures/` |
 | 2. Structure | `AddCommGroup`, `VectorSpace F V`, and the certificates | yes | `Aim/Algebra/Structures/`, `Aim/Algebra/CoordinateSpace/` |
-| 3. Geometry | topology on `Rⁿ`; metric spaces by wrapping | yes | `Aim/Topology/`, `Aim/MetricSpaces/`, `Aim/Analysis/Euclidean/` |
+| 3. Geometry | bundled metrics on `Rⁿ`; product topology as a later comparison | yes | `Aim/Topology/`, `Aim/MetricSpaces/`, `Aim/Analysis/Euclidean/` |
 
 ### Layer 0: the vector is a map
 
@@ -175,7 +178,7 @@ In the [bundle design](spaces-and-euclidean-notes.md#a-metric-space-is-the-pair-
 the proposed Lean bundle also carries the proof of the metric laws,
 written `⟨X, d, h⟩`. The current Lean class takes the carrier as a parameter.
 
-**Named metric wrappers.** To also provide an unqualified `dist p q`
+**Deferred option: named metric wrappers.** Revisit this sketch if a consumer needs an unqualified `dist p q`
 for a named coordinate geometry, give its point type a metric instance.
 Each wrapper has one field:
 
@@ -253,15 +256,15 @@ Numbers and letters refer to the existing lists, so nothing renumbers.
 | R | `Rn`, `R1` to `R3`, constructors, `e i`, `i j k` | F |
 | 3, 15 | finite sum; dot product | 2 |
 | P | product topology on `Fin n → X` | topology class |
-| 37 | `MaxSpace`, `Taxicab` as wrappers with their metrics | 1, 3, 26, R |
-| 44, 47 | square root; `Euclidean` with its metric | 44, R |
+| 37 | Max and taxicab metric bundles | absolute value, finite maxima and sums |
+| 47 | Euclidean metric bundle | coordinates, finite sums, square root, Euclidean triangle inequality (step 46) |
 | 48 | cross product on `R3` (Hirst) | 15 |
 
 ## Choices for William
 
 1. Should `Rn` require `[CompleteOrderedField F]` (recommended, so the name
    means the reals), or any field?
-2. Sealed wrappers (recommended) or plain synonyms for the metric spaces?
+2. If a later consumer needs metric-specific point types, revisit sealed wrappers.
 3. Pointwise operations for every function type (recommended, gives
    sequences and function spaces for free) or for `Tuple` only?
 4. The names `Euclidean`, `MaxSpace`, `Taxicab`, `ofRn`, `toRn`.
