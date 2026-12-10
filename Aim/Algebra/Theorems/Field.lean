@@ -85,6 +85,13 @@ lemma mul_neg {F : Type u} [Field F] (a b : F) : a * (-b) = -(a * b) := by
   nth_rewrite 2 [IsMulComm.mul_comm]
   rw [neg_mul b a]
 
+/-- The product of two negatives is the product of the originals. -/
+proposition neg_mul_neg {F : Type u} [Field F] (a b : F) :
+    (-a) * (-b) = a * b := by
+  rw [neg_mul]
+  rw [mul_neg]
+  rw [neg_neg]
+
 /-- Multiplication distributes over subtraction on the right. -/
 lemma mul_sub {F : Type u} [Field F] (a b c : F) :
     a * (b - c) = a * b - a * c := by

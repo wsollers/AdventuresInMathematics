@@ -41,21 +41,34 @@ in `P`. -/
 lemma coneLT_iff {F : Type u} [Field F]
     {P : Set F} {a b : F} :
     ConeLT P a b ↔ b - a ∈ P := by
-  sorry
+  constructor
+  . --
+    intro hcone
+    exact hcone
+  . --
+    intro hposDef
+    exact hposDef
 
 /-- `a` is at most `b` in the order defined by `P` exactly when `a` is less
 than `b` or equal to it. -/
 lemma coneLE_iff {F : Type u} [Field F]
     {P : Set F} {a b : F} :
     ConeLE P a b ↔ ConeLT P a b ∨ a = b := by
-  sorry
+  constructor
+  . --
+    intro hCone
+    exact hCone
+  . --
+    intro hDef
+    exact hDef
 
 /-- An element is in the set of positive elements exactly when it is greater
 than zero. -/
 lemma mem_positiveCone_iff {X : Type u} [Zero X] [LT X]
     {x : X} :
     x ∈ positiveCone X ↔ 0 < x := by
-  sorry
+  exact Set.mem_setOf_iff
+
 
 -- ## 2. The cone alone
 
@@ -66,50 +79,98 @@ negative of a positive element. -/
 theorem trichotomy {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) (a : F) :
     (a ∈ P ∧ a ≠ 0 ∧ -a ∉ P) ∨ (a ∉ P ∧ a = 0 ∧ -a ∉ P) ∨ (a ∉ P ∧ a ≠ 0 ∧ -a ∈ P) := by
+  have hzero_notMem := hP.zero_notMem
+  have hneg_notMem := hP.neg_notMem a
+  have hmem_or_neg_mem := hP.mem_or_neg_mem a
+  --XXX
   sorry
 
 /-- An element of a positive cone is not zero. -/
 lemma ne_zero {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a : F} (ha : a ∈ P) :
     a ≠ 0 := by
-  sorry
+  intro ha0 --because negation we intro and get the negation and False as goal
+  have hzero_notMem := hP.zero_notMem
+  rw [ha0] at ha
+  exact hzero_notMem ha
 
 /-- The product of two negatives of positive elements is positive. -/
 proposition mul_mem_of_neg_mem {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F} (ha : -a ∈ P) (hb : -b ∈ P) :
     a * b ∈ P := by
-  sorry
+  have hab := hP.mul_mem (-a) (-b)
+  have hmul := hab ha hb      -- hmul : a * -b ∈ P
+  rw [neg_mul_neg] at hmul
+  exact hmul
 
 /-- The product of a positive element and the negative of a positive element
 is the negative of a positive element. -/
 proposition neg_mul_mem {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F} (ha : a ∈ P) (hb : -b ∈ P) :
     -(a * b) ∈ P := by
-  sorry
+  have hab := hP.mul_mem a (-b)
+  have hmul := hab ha hb      -- hmul : a * -b ∈ P
+  rw [mul_neg] at hmul        -- hmul : -(a * b) ∈ P
+  exact hmul
 
 /-- The square of a nonzero element is positive. -/
 proposition mul_self_mem {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a : F} (ha : a ≠ 0) :
     a * a ∈ P := by
-  sorry
+  have hmem_or_neg_mem := hP.mem_or_neg_mem a
+  have hpn := hmem_or_neg_mem ha
+  rcases hpn with hpos | hneg
+  .
+    have kk := hP.mul_mem a a
+    have qq := (kk hpos) hpos
+    exact qq
+  .
+    have kk := hP.mul_mem (-a) (-a)
+    have qq := (kk hneg) hneg
+    rw [neg_mul_neg] at qq    -- qq : a * a ∈ P
+    exact qq
 
 /-- One is positive. -/
 corollary one_mem {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) :
     (1 : F) ∈ P := by
-  sorry
+  have hmem_or_neg_mem := hP.mem_or_neg_mem (1 : F)
+  have hdiff : (0 : F) ≠ 1 := IsZeroNeOne.zero_ne_one
+  have hdiff := hdiff.symm
+  have hor := hmem_or_neg_mem hdiff
+  have hnoneg := hP.neg_notMem (-1)
+  rcases hor with hone | hnegone
+  · -- hone : 1 ∈ P
+    exact hone
+  · -- hnegone : -1 ∈ P
+    have hprod := hP.mul_mem (-1) (-1) hnegone hnegone   -- hprod : -1 * -1 ∈ P
+    rw [neg_mul, mul_neg, neg_neg, mul_one] at hprod     -- hprod : 1 ∈ P
+    exact hprod
+
 
 /-- Minus one is not positive. -/
 corollary neg_one_notMem {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) :
     -(1 : F) ∉ P := by
-  sorry
+  intro hneg
+  have hneg_notMem := hP.neg_notMem (-1 : F)
+  have hcontra := hneg_notMem hneg
+  rw [neg_neg] at hcontra
+  exact hcontra hP.one_mem
+
 
 /-- The inverse of a positive element is positive. -/
 proposition inv_mem {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a : F} (ha : a ∈ P) :
     a⁻¹ ∈ P := by
-  sorry
+  have ha0 : a ≠ 0 := hP.ne_zero ha
+  have hinv0 : a⁻¹ ≠ 0 := inv_ne_zero ha0
+  have hor := hP.mem_or_neg_mem a⁻¹ hinv0
+  rcases hor with hpos | hneg
+  · exact hpos
+  · have hprod := hP.neg_mul_mem ha hneg                -- hprod : -(a * a⁻¹) ∈ P
+    rw [IsMulInvCancel.mul_inv_cancel a ha0] at hprod   -- hprod : -1 ∈ P
+    exact absurd hprod hP.neg_one_notMem
 
 end IsPositiveCone
 
@@ -120,6 +181,7 @@ elements of `P`. This holds for any set `P`. -/
 lemma coneLT_zero_iff {F : Type u} [Field F]
     {P : Set F} {a : F} :
     ConeLT P 0 a ↔ a ∈ P := by
+
   sorry
 
 /-- The set of elements greater than zero in the order defined by `P` is `P`. -/
@@ -205,6 +267,7 @@ proposition coneLT_mul_pos {F : Type u} [Field F]
 /-- The positive elements of an ordered field form a positive cone. -/
 theorem isPositiveCone_positiveCone (F : Type u) [OrderedField F] :
     IsPositiveCone (positiveCone F) := by
+
   sorry
 
 /-- The strict order defined by the positive elements of an ordered field is
@@ -212,6 +275,7 @@ the strict order of the field. -/
 theorem coneLT_positiveCone_iff {F : Type u} [OrderedField F]
     {a b : F} :
     ConeLT (positiveCone F) a b ↔ a < b := by
+
   sorry
 
 /-- The order defined by the positive elements of an ordered field is the
