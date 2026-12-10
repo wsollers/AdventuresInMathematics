@@ -136,7 +136,7 @@
     {
       "standard": "\\operatorname{dom} R,\\ \\operatorname{ran} R",
       "lean": "R.domain, R.range",
-      "why": "the domain and the range are named in words",
+      "why": "the domain and the range are named in words; in prose the range is also called the image, and the name `image` is kept for `R.image S`; the declared target set is the codomain, never the range",
       "source": "Aim/Relations/Interface/Relation.lean"
     },
     {
@@ -302,7 +302,7 @@
       {"group": "Algebra", "symbol": "+", "name": "add", "note": ""},
       {"group": "Algebra", "symbol": "-", "name": "neg, sub", "note": "`neg` for the negative of one element, `sub` for subtraction"},
       {"group": "Algebra", "symbol": "*", "name": "mul", "note": ""},
-      {"group": "Algebra", "symbol": "•", "name": "smul", "note": "scalar multiplication; scoped to Aim"},
+      {"group": "Algebra", "symbol": "•", "name": "smul", "note": "scalar multiplication; Lean's own `SMul` and notation, as with `+`"},
       {"group": "Algebra", "symbol": "⁻¹", "name": "inv", "note": ""},
       {"group": "Algebra", "symbol": "/", "name": "div", "note": ""},
       {"group": "Algebra", "symbol": "^", "name": "pow", "note": ""},

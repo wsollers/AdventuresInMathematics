@@ -157,7 +157,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Analysis/Integral.lean`](Aim/Analysis/Integral.lean) — Darboux/Riemann integration and the Fundamental Theorem of Calculus.
    - [`Aim/Analysis/Discrete/Discrete.lean`](Aim/Analysis/Discrete/Discrete.lean) — Discrete analysis scaffold.
    - [`Aim/Analysis/Discrete/DiscreteAggregator.lean`](Aim/Analysis/Discrete/DiscreteAggregator.lean) — Discrete analysis aggregator.
-   - [`Aim/Analysis/Euclidean/Euclidean.lean`](Aim/Analysis/Euclidean/Euclidean.lean) — Euclidean-space scaffold: lengths, distance, angles and projections on the coordinate space.
+   - [`Aim/Analysis/Euclidean/Euclidean.lean`](Aim/Analysis/Euclidean/Euclidean.lean) — The Euclidean norm, metric and space on the vectors with `n` entries; the proofs are open.
    - [`Aim/Analysis/AnalysisAggregator.lean`](Aim/Analysis/AnalysisAggregator.lean) — Aggregator.
 18. **Differential Equations** (placeholders)
    - A sibling of analysis, because it depends on both analysis and linear algebra. Each theorem has one home: Picard's theorem lives here and cites the contraction mapping theorem in analysis.
@@ -179,8 +179,15 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
   independence, bases, dimension, and linear maps. "Finite" means finite-dimensional,
   not a finite underlying set.
 - [`Aim/Algebra/CoordinateSpace/CoordinateSpace.lean`](Aim/Algebra/CoordinateSpace/CoordinateSpace.lean)
-  is the scaffold for tuples over a field and their coordinate operations. It
-  holds what works over any field. Lengths, angles and the Euclidean distance
+  holds `Vector F n`, the vectors with `n` entries in a field, the coordinate
+  spaces `Rn`, `R1`, `R2` and `R3`, the standard basis vectors, the dot product
+  and the cross product. The class of a vector space is
+  [`Aim/Algebra/Structures/VectorSpace.lean`](Aim/Algebra/Structures/VectorSpace.lean),
+  the operations on vectors and their laws are in
+  [`Aim/Algebra/CoordinateSpace/VectorOperations.lean`](Aim/Algebra/CoordinateSpace/VectorOperations.lean),
+  and the first vector space, `VectorSpaces.R2`, is in
+  [`Aim/Algebra/CoordinateSpace/R2.lean`](Aim/Algebra/CoordinateSpace/R2.lean).
+  It holds what works over any field. Lengths, angles and the Euclidean distance
   need the order of the scalars and are in
   [`Aim/Analysis/Euclidean/Euclidean.lean`](Aim/Analysis/Euclidean/Euclidean.lean).
   These two replace the former top-level `Aim/Vectors` scaffold.

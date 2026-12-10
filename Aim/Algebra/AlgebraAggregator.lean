@@ -8,6 +8,7 @@ import Aim.Algebra.Structures.Group
 import Aim.Algebra.Structures.Semiring
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Structures.PositiveCone
+import Aim.Algebra.Structures.VectorSpace
 import Aim.Algebra.Numerals
 import Aim.Algebra.Theorems.Operation
 import Aim.Algebra.Theorems.BinaryOperation
@@ -16,6 +17,7 @@ import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
 import Aim.Algebra.Theorems.AbsoluteValue
 import Aim.Algebra.Theorems.CompleteOrderedField
 import Aim.Algebra.Theorems.PositiveCone
+import Aim.Algebra.Sums.Finite
 import Aim.Algebra.Archimedean
 import Aim.Algebra.FiniteVectorSpaces.FiniteVectorSpacesAggregator
 import Aim.Algebra.CoordinateSpace.CoordinateSpaceAggregator
@@ -60,10 +62,19 @@ Outside the three folders:
 * `Numerals.lean`: what a literal such as `2` means.
 * `Archimedean.lean`: the cast `natCast` from the natural numbers, and the
   Archimedean property. It is the one file that imports a number system.
+* `Sums/Finite.lean`: `finSum`, the sum of the values of a function on
+  `Fin n`.
 * `FiniteVectorSpaces/`: the linear-algebra scaffold, with no declarations.
-* `CoordinateSpace/`: the scaffold for tuples over a field and their
-  coordinate operations, with no declarations. It holds what works over any
-  field; lengths and angles are in `Aim/Analysis/Euclidean`.
+* `CoordinateSpace/`: `Vector F n`, the vectors with `n` entries in `F`, and
+  what is made from the entries: the vectors with one, two and three
+  entries, the standard basis vectors, the dot product and the cross
+  product. It holds what works over any field; lengths and angles are in
+  `Aim/Analysis/Euclidean`.
+
+Vector spaces (added 10 December 2026): the class is
+`Structures/VectorSpace.lean`. The operations on vectors and their laws are
+`CoordinateSpace/VectorOperations.lean`, and the first vector space is
+`VectorSpaces.R2` in `CoordinateSpace/R2.lean`.
 
 Order completeness is a property of an order and is defined in
 `Aim/OrderTheory/Completeness.lean`. `CompleteOrderedField` uses it.

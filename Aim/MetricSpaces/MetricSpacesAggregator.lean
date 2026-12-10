@@ -10,8 +10,11 @@ import Aim.MetricSpaces.Spaces.SpacesAggregator
 Exports the subfolders of `Aim/MetricSpaces`:
 
 * `Metric/`: what a metric is, the theorems about every metric, and examples
-  of metrics.
+  of metrics. It does not import `Aim/Topology`.
 * `Spaces/`: the class `MetricSpace`, which carries its topology, and the
   named metric spaces; balls; subsets of a metric space; point functions
   and pointlike functions; and isometries. It imports `Aim/Topology`.
+
+Sequences, convergence and continuity are not part of this folder for now
+(10 December 2026).
 -/

@@ -194,6 +194,15 @@ which states `≤` as a predicate and is not rewritten.
 | `R.preimage T` | the `x` related to some `y ∈ T` |
 | `R.fiber y` | the `x` with `(x, y) ∈ R` |
 | `R.converse` | the pairs reversed |
+
+**Words and names (decided by the user, 9 December 2026).** The project
+says "codomain" and "image". The codomain is the declared target, `Y` in
+`Relation X Y` or `B` in `Map A B`; it is never called the range. The set
+of all second terms is "the image" in prose and `R.range` in Lean. The
+name `image` is kept for `R.image S`, which takes a set, so the two are
+linked by one theorem, `R.range = R.image Set.univ`. Mathlib makes the
+same split for functions (`Set.range f`, `Set.image f s`). Its relation
+name `cod` for the set of second terms is not copied.
 | `Q.comp R` | `R` first, then `Q`: `(x, z)` with `(x, y) ∈ R` and `(y, z) ∈ Q` for some `y` |
 | `Relation.id A` | the pairs `(x, x)` with `x ∈ A` |
 | `R.restrictDomain A` | the pairs of `R` with first entry in `A` |

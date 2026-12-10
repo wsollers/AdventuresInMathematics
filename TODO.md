@@ -147,6 +147,14 @@ Listing an item does not authorize work on it in an unrelated task.
   `converse_converse`, `totalOn_iff_subset_domain`, `totalOn_univ_iff`)
   and one in `Aim/Functions/Theorems/Graph.lean`
   (`total_and_singleValued_iff`).
+- **Three statements added (9 December 2026), at the user's request**
+  ("Add 3 more Relation Theorems to do while we work on this"), in
+  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean), each
+  with a proof hole for him: `range_union`, `domain_converse`,
+  `converse_union`. Each was proved in a scratch file first, so the
+  statements are true as written. They and his proofs of `domain_union`,
+  `domain_inter_subset` and `subset_domain_sdiff` were lost in the reset
+  of 10 December and put back that day from the record of the session.
 - **Scope:** introduce sibling `Aim/Relations` and `Aim/Functions` developments
   when their first definitions are needed, including composition and identities;
   follow with function images, preimages, and their set laws.
@@ -1335,6 +1343,58 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 
+- **Restored (10 December 2026, at the user's word, "Yes restore and
+  merge"):** the commit `bdd31a5`, left on no branch by the reset of main to
+  `origin/main` that morning, is merged back (`59a0fce`). The uncommitted
+  work of 9 December was put back from the record of the session: three
+  proofs and three statements in
+  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean), the notes
+  Q82 to Q97, the wording rule for "image" and "codomain" in
+  `conventions.json` and in the relations design, and the backlog entries
+  dated 9 December.
+- **Vectors and the first vector space (10 December 2026), at the user's
+  word** ("The first vector space will be R2. Proper vector space and
+  vector"): the vectors with `n` entries are `Vector F n`; the name `Tuple`
+  is gone. The class is
+  [Structures/VectorSpace.lean](Aim/Algebra/Structures/VectorSpace.lean), with
+  Lean's own `SMul` and `•`.
+  [VectorOperations.lean](Aim/Algebra/CoordinateSpace/VectorOperations.lean)
+  holds `+`, `0`, `-`, subtraction and `•` entry by entry and the eight laws
+  as theorems with holes for him (Johnston, Theorems 1.1.1 and 1.1.2, page
+  6, and `1 • v = v`). [R2.lean](Aim/Algebra/CoordinateSpace/R2.lean) hands
+  them to the law classes, to `AddCommGroup (R2 F)` and to
+  `VectorSpaces.R2 : VectorSpace F (R2 F)`. The instances on every function
+  type and `VectorSpace F F` are gone. The operations depend on no open
+  proof (`#print axioms`); the laws of `R2` depend on the eight holes.
+  Completion condition for the vector space: the eight proved.
+- **Metric spaces reorganized (10 December 2026):** `Spaces/Tuples.lean` was
+  split into
+  [Metric/CoordinateDistances.lean](Aim/MetricSpaces/Metric/CoordinateDistances.lean)
+  and
+  [Spaces/MetricCoordinateSpaces.lean](Aim/MetricSpaces/Spaces/MetricCoordinateSpaces.lean).
+  `Aim/MetricSpaces` states nothing about sequences, convergence or
+  continuity: `ConvergesTo`, `IsCauchy` and their two statements are in
+  [CantorBaire.lean](CantorBaire.lean), which stays outside the root imports,
+  as does `Aim/NumberSystems/RealNumbers/`.
+- **Topology cleared (10 December 2026), at the user's word** ("I want the
+  extras in topology to be cleared"): the 17 statements about interior,
+  closure and boundary and the file `Product.lean` (the product topology on
+  `Fin n → X`), with the one Euclidean statement that used it, are removed.
+  The definitions `IsClosed`, `interior`, `exterior`, `closure` and
+  `boundary` stay in
+  [TopologicalSpace.lean](Aim/Topology/TopologicalSpaces/TopologicalSpace.lean)
+  because the ball and diameter statements cite them.
+- **Next, the user's choice (10 December 2026):** open and closed balls in
+  [MetricBalls.lean](Aim/MetricSpaces/Spaces/MetricBalls.lean) (5 proved, 18
+  open), then diameters in
+  [MetricSubsets.lean](Aim/MetricSpaces/Spaces/MetricSubsets.lean) (14 open).
+- **Still not decided from the review of 10 December (notes Q79):**
+  `BundledMetricSpace` against the decision of 7 December; whether
+  `RealNumbers` is used or deleted; a supremum that is `0` where there is
+  none (notes Q80). Evidence for the entries above: `lake build` (206 jobs),
+  `check_conventions.py` PASS (228 files), `build_notation.py --check`, and
+  `CantorBaire.lean` and `tests/CoordinateSpace.lean` compile.
+
 - **Progress (10 December 2026):** elementary ball, diameter, and set-distance
   statements are in [MetricBalls](Aim/MetricSpaces/Spaces/MetricBalls.lean)
   and [MetricSubsets](Aim/MetricSpaces/Spaces/MetricSubsets.lean).
@@ -1342,7 +1402,7 @@ Listing an item does not authorize work on it in an unrelated task.
   for countable constructions and complete metric spaces, outside the root imports.
 
 - **Progress (9 December 2026):** [coordinate algebra](Aim/Algebra/CoordinateSpace/CoordinateSpace.lean),
-  [bundled metric spaces and sequences](Aim/MetricSpaces/Spaces/BundledMetricSpace.lean),
+  [bundled metric spaces](Aim/MetricSpaces/Spaces/BundledMetricSpace.lean) (the sequences moved out on 10 December),
   and [coordinate norms and metric bundles](Aim/Analysis/Euclidean/Euclidean.lean)
   now have Lean definitions. The law statements include learner exercises.
 
@@ -1521,6 +1581,28 @@ Listing an item does not authorize work on it in an unrelated task.
      Add definitions, LaTeX notes, and worked examples as the material is
      studied. Analysis is a refresher; ODE practice also refreshes
      computational differentiation and integration.
+- **Linear algebra started (9 December 2026), by the user:** "I want to
+  start studying Linear algebra". First section: Johnston 1.1, pp. 1–10,
+  read that day. Needed for its exercises: the type of vectors, `+`, `•`,
+  the zero vector, the negative, subtraction, Theorems 1.1.1 and 1.1.2.
+  Not needed in Lean: head, tail, standard position. Name of the type:
+  `Vector`, the user's choice that day ("I think vector is fine unless
+  that breaks things"); Lean's own is then `_root_.Vector`, and the bare
+  name is ambiguous after `open Aim`. Order chosen by the user later that
+  day ("let's roll back a bit"): first the coordinate space with no
+  algebra, then one, two and three entries, then the vector structure.
+  Notes Q89, Q91 and Q95. This entry was lost in the reset of 10 December
+  and put back that day; what the files hold now is in the entries of
+  10 December under ANA-001.
+- **Real-number contract (9 December 2026), at the user's request** ("add
+  A RealNumbers.lean that is a Complete Ordered Field. Not all of R just a
+  forward declaration"): `Aim/NumberSystems/RealNumbers/RealNumbers.lean`
+  holds `class RealNumbers (R) extends CompleteOrderedField R` and nothing
+  else, with its aggregator. On 10 December the user said to leave the
+  files that the project does not import as they are, so nothing imports
+  it. Open, for the user: whether statements about the real numbers take
+  `[RealNumbers R]` or keep `[CompleteOrderedField F]`; `Rn` takes the
+  second. Notes Q96.
 - **Linear algebra sequence:** vectors and vector operations; lengths,
   angles and dot products; matrix operations; linear transformations;
   systems of linear equations; matrix inverses; subspaces; spans; linear

@@ -3813,6 +3813,334 @@ rule asks.
 **Status:** proved. With `mem_converse_iff` (Q72, Q73) both converse stubs
 are done.
 
+### Q78. `totalOn_univ_iff`: `exact (qq True)` (10 December 2026)
+
+**His words.** None; he pasted the first half of the proof.
+
+**The code**, for `Aim/Relations/Theorems/FunctionGraph.lean` (the file on
+disk still has `sorry`):
+
+```lean
+theorem totalOn_univ_iff {X : Type u} {Y : Type v} {R : Relation X Y} :
+    R.TotalOn Set.univ ↔ R.Total := by
+  constructor
+  . --
+    rw [Set.univ]
+    rw [TotalOn]
+    intro hx x
+    have qq := hx x
+    rw [Set.mem_setOf_iff] at qq
+    exact (qq True)
+```
+
+**The error**, at `True` in the last line (compiled in a scratch file):
+
+```text
+Application type mismatch: The argument
+  True
+has type
+  Prop
+of sort `Type` but is expected to have type
+  True
+of sort `Prop` in the application
+  qq True
+```
+
+**The state before the last line.** Everything above it is correct.
+
+```text
+hx : ∀ (x : X), x ∈ {_x | True} → ∃ y, (x, y) ∈ R
+x : X
+qq : True → ∃ y, (x, y) ∈ R
+⊢ ∃ y, (x, y) ∈ R
+```
+
+**The cause.** `qq` is an implication, so it is a function that takes a
+proof of `True`. The word `True` is the statement, not a proof of it. The
+error says so: `True` "has type `Prop`", but the argument must "have type
+`True`".
+
+| What is written | What it is |
+|---|---|
+| `True` | a statement, of type `Prop` |
+| `True.intro` | the proof of that statement, of type `True` |
+| `trivial` | the same proof under another name |
+
+The same slip on another statement: with `h : 2 = 2 → P`, the line
+`exact h (2 = 2)` fails and `exact h rfl` works. The argument is always
+the proof, never the statement.
+
+**A shorter way to the same place.** `Set.mem_univ` (in
+`Aim/SetTheory/Theorems/Membership.lean`) is a proof of `x ∈ Set.univ`. It
+can be given to `hx x` directly, and then `rw [Set.univ]` and
+`rw [Set.mem_setOf_iff] at qq` are not needed. Both ways are correct.
+
+**Status:** answered. The first half lacks only the proof of `True`; the
+second half (`R.Total → R.TotalOn Set.univ`) is not written yet.
+
+### Q79. Organizing the additions of 9 and 10 December; vector and vector space; review (10 December 2026)
+
+**His words.** "I added a bunch. I need you to organize. And make sure its
+good and get vector space and vector in. Reorg MetricSpaces move things to
+different files and or folders if needed. Provide me an indented tree of the
+proposed structure. Leave lean files unattached to project. Eliminate any
+sequence or convergence or continuity references in metric spaces. Review
+the changes that were added render opinion and plan for remedy."
+
+**How two phrases were read.** "Leave lean files unattached to project": the
+Lean files that the root does not import stay that way (`CantorBaire.lean`,
+`tests/CoordinateSpace.lean`, the untracked `Aim/NumberSystems/RealNumbers/`).
+"Get vector space and vector in": the class `VectorSpace` and the type name
+`Vector`, which he chose on 9 December, are in the project under those names
+and imported by `AlgebraAggregator.lean`.
+
+**What was on disk first.** `git reflog` shows
+`reset: moving to origin/main` at 02:08 on 10 December. It replaced the local
+commit `bdd31a5` ("Add the transitive sorry audit; prove totalOn_univ_iff")
+with four commits made outside this clone (`aedd84f`, `af1050a`, `dd6efb9`,
+`7cf1476`). The commit `bdd31a5` is on no branch; it is still in the reflog.
+The uncommitted work of 9 December went with the reset: his proofs of
+`domain_union`, `domain_inter_subset` and `subset_domain_sdiff`, the three
+statements added after them, the entries Q71 to Q88 of this file as they
+were then (the numbers Q72 to Q78 now belong to other entries), and edits to
+`TODO.md`, `README.md`, `conventions.json`, `READINGS.MD` and
+`architecture/relations-functions-maps.md`. The three proofs were copied out
+of the session record into a scratch file and compile there. Nothing was
+restored; that waits for his word.
+
+**What was done.**
+
+* `Tuple` is now `Vector` everywhere (`CoordinateSpace.lean`,
+  `Euclidean.lean`, the metrics, the test). Inside `namespace Aim` the name
+  is the project's. After `open Aim` the bare name is ambiguous with Lean's
+  `_root_.Vector`; names under it, such as `Vector.maxNorm`, are not, and the
+  test file compiles as it stands.
+* `Structures/VectorSpace.lean` now holds the class and nothing else. The
+  project's own `SMul` class and scoped `•` are gone: they had the same name
+  and the same shape as Lean's, so every `a • v` had two readings. Lean's
+  `SMul` and `•` are used, as `Add` and `+` are.
+* `Theorems/VectorSpace.lean` is new and holds what the class file had
+  besides the class: `+`, `0`, `-` and `•` on functions entry by entry, the
+  lemmas `add_apply`, `zero_apply`, `neg_apply` and `smul_apply`, and the
+  three instances. Their 14 laws are still open, as they were.
+* `Spaces/Tuples.lean` was split. The norms and the two metrics need no
+  topology and are examples of metrics, so they are
+  `Metric/CoordinateDistances.lean`. The two named spaces are
+  `Spaces/MetricCoordinateSpaces.lean`. The import of the product topology,
+  which that file did not use, moved to `Euclidean.lean`, which does.
+* `ConvergesTo`, `convergesTo_unique`, `IsCauchy` and
+  `isCauchy_of_convergesTo` left `BundledMetricSpace.lean`. They are at the
+  top of `CantorBaire.lean`, their one user, so that file still compiles.
+  The example in `tests/CoordinateSpace.lean` that used them was removed.
+  A search of `Aim/MetricSpaces` for sequence, converge, continu, Cauchy and
+  limit now finds nothing.
+* Every declaration in the files that were rewritten writes its own
+  `{F : Type u}` and `{n : Nat}`; the `variable` lines are gone from them.
+* Docstrings that had gone out of date were corrected: the three metric
+  aggregators, `AlgebraAggregator.lean`, `CoordinateSpaceAggregator.lean`,
+  `FiniteVectorSpaces.lean`, `TopologicalSpace.lean` ("no definitions or
+  theorems are written yet"), and two lines of `README.md`. The `•` row of
+  `conventions.json` now says the notation is Lean's; `Notation.tex` was
+  regenerated.
+
+**The structure now.**
+
+```
+Aim/
+  Algebra/
+    AlgebraAggregator.lean          imports the three files below by name
+    Structures/
+      VectorSpace.lean              class VectorSpace, four axioms
+    Theorems/
+      VectorSpace.lean              new: operations entry by entry, the three instances
+    Sums/
+      Finite.lean                   finSum
+    CoordinateSpace/
+      CoordinateSpace.lean          Vector F n, Rn, R1, R2, R3, mk1 to mk3, basis, dot, cross
+      CoordinateSpaceAggregator.lean
+    FiniteVectorSpaces/             scaffold, no declarations
+  MetricSpaces/
+    MetricSpacesAggregator.lean
+    Metric/                         a metric on a set; imports no topology
+      Metric.lean
+      FunctionSupremumDistance.lean
+      CoordinateDistances.lean      moved: displacement, taxicab and maximum norms and metrics
+      MetricAggregator.lean
+    Spaces/                         a set with its metric and its topology
+      MetricSpaces.lean             class MetricSpace, the real line
+      BundledMetricSpace.lean       the pair; the sequences are gone
+      MetricCoordinateSpaces.lean   new: maxSpace, taxicabSpace
+      MetricBalls.lean
+      MetricSubsets.lean
+      MetricPointLike.lean          no declarations
+      MetricIsometries.lean         no declarations
+      SpacesAggregator.lean
+  Analysis/
+    Euclidean/
+      Euclidean.lean                square root, Euclidean norm, metric and space
+  Topology/
+    TopologicalSpaces/
+      TopologicalSpace.lean         interior, exterior, closure, boundary
+      Product.lean                  the product topology on Fin n → X
+  NumberSystems/
+    RealNumbers/                    not imported by anything
+CantorBaire.lean                    not imported; holds the sequence definitions
+tests/CoordinateSpace.lean          not imported; compiles
+```
+
+**Checks.** `lake build`: 206 jobs, success. `lake env lean` on
+`CantorBaire.lean` and on `tests/CoordinateSpace.lean`: no errors.
+`python scripts/check_conventions.py`: PASS, 228 files.
+`python scripts/build_notation.py --check`: up to date. Nothing is
+committed. The statements with `sorry` were read, not proved.
+
+**Review of what was added.** Each finding was run unless it says otherwise.
+
+1. *The pair is back.* The decision of 7 December reads: the set of points
+   is a type and the structure is a class on it, and "this replaces the
+   pair, in which the set was the field `carrier`". `BundledMetricSpace` is
+   that pair, with the field `carrier`. For several distances on the same
+   vectors the design of 7 December used a name for each space
+   (`Euclidean F n`, `MaxSpace F n`, `Taxicab F n`) and one class instance
+   on each name.
+2. *The pair gives a second structure that is not the first.* With the line:
+   `(BundledMetricSpace.realLine F).toMetricSpace = MetricSpaces.RealLine`
+   fails by `rfl`; the first has the topology of the distance and the second
+   the topology of intervals. With vectors:
+   `(maxSpace F n).toMetricSpace.toTopologicalSpace = finiteProductTopology`
+   fails by `rfl`. `Product.lean` makes the product topology an instance on
+   every `Fin n → X`, and a metric space is also a topological space by an
+   instance, so a vector space with a metric installed has two topologies in
+   reach. This is the diamond that the design of 7 December describes and
+   avoids by giving the topology when the space is declared.
+3. *Laws left open inside instances.* 14 in `Theorems/VectorSpace.lean`, 10
+   in `CoordinateDistances.lean`, 5 in `Euclidean.lean`. They have no names,
+   so they cannot be cited or counted one by one, and everything that uses
+   the instance depends on `sorry`: `#print axioms` on
+   `(a • v + w) i = a * v i + w i`, proved by `rfl`, reports `sorryAx`,
+   because `•` on a vector goes through the instance `VectorSpace F F`.
+4. *Statements ahead of proofs.* The four commits state about 150 results
+   with `sorry`: 18 in `MetricBalls.lean`, 14 in `MetricSubsets.lean`, 18 in
+   `TopologicalSpace.lean`, 48 in `OrderTheory/ClosureSystem.lean` and
+   `Inclusion.lean`, 21 in `CantorBaire.lean`, and the laws of finding 3.
+   `proof_status.py` now gives MetricSpaces 8 without a hole and 34 with,
+   Topology 0 and 18. This is against "prove before scaffolding".
+5. *Ahead of the reading.* The dot product and `i`, `j`, `k` are Johnston
+   section 1.2 and the cross product is section 1.A; he asked for section
+   1.1 and said he was not sure the standard basis vectors were needed.
+   Compactness, completeness and Baire category in `CantorBaire.lean` are
+   far ahead; that file is outside the project, which is the right place.
+6. *Small things.* `Rn F n` asks for a complete ordered field and does not
+   use it. `Vector.e` is a second name for `Vector.basis`. `toMetricSpace`
+   draws Lean's warning that a definition of class type must be reducible.
+   `openBall` and `closedBall` are in `Aim`, while `IsBounded` and `IsDiam`
+   are in `Aim.MetricSpace`; the design named `Aim.MetricSpace.ball`. There
+   are now three types of tuples: `MetaTuple X k`, `Vector F n`, and the
+   bare `Fin n → X` of `Product.lean`. The class `RealNumbers` is used by
+   nothing, since `Rn` takes `CompleteOrderedField`.
+7. *What is sound.* The five proofs in `MetricBalls.lean` (`mem_openBall`,
+   `mem_openBall'`, `center_mem_openBall`, `openBall_eq_empty`,
+   `nonempty_openBall`) compile and cite membership lemmas. The statements
+   in `MetricBalls.lean`, `MetricSubsets.lean` and `TopologicalSpace.lean`
+   were read one by one and none looks false; the empty set and the vector
+   with no entries are handled in the definitions (`IsDiam`, `maxNorm`).
+
+**Opinion.** The material is correct as far as it was read, and too much.
+The definitions of ball, bounded set and diameter are worth keeping. The
+pair and the instances with open laws should not stay as they are.
+
+**Proposed order of repair, not started.**
+
+1. Name the 14 laws of `Theorems/VectorSpace.lean` as theorems with holes
+   (`add_comm`, `add_assoc`, `add_zero`, `add_neg`, `smul_add`, `add_smul`,
+   `mul_smul`, `one_smul` and the rest), and let the instances cite them.
+   These are Johnston, Theorems 1.1.1 and 1.1.2, the exercises he asked for.
+2. Replace `BundledMetricSpace` by the named spaces of 7 December. The
+   files touched are `BundledMetricSpace.lean`, `MetricCoordinateSpaces.lean`,
+   `Euclidean.lean` and `CantorBaire.lean`.
+3. Decide `RealNumbers`: use it in `Rn`, or delete the folder.
+4. Add no statements until the open ones in `MetricBalls.lean` are proved.
+
+**Status:** the organizing is done and builds. The review is delivered. The
+four repairs and the recovery of the lost work wait for his decision.
+
+### Q80. A supremum that is `0` where there is none (10 December 2026)
+
+**His words.** "Also we might want to consider defining sup 0"
+
+**How it was read.** Give the supremum a value in every case: the least
+upper bound where there is one, and `0` otherwise. Then the supremum of the
+empty set is `0`. If he meant something narrower, this entry is to be
+corrected.
+
+**What the project has.** No supremum as an operation. `IsLUB S a` says that
+`a` is the least upper bound of `S`, and `IsOrderComplete` says one exists
+for a nonempty set with an upper bound. Each use takes its own
+`Classical.choose`: `function_supremum_distance`, and `setDistance`, which
+has to be handed two proofs, `setDistance S T hS hT`. The diameter is the
+relation `IsDiam S d`, with the empty set written in as a case.
+
+**What compiles** (a scratch file; nothing is in `Aim/`):
+
+```lean
+open Classical in
+noncomputable def sSup {F : Type u} [OrderedField F] (S : Set F) : F :=
+  if h : ∃ s : F, IsLUB S s then Classical.choose h else 0
+
+theorem isLUB_sSup {F : Type u} [OrderedField F] {S : Set F}
+    (h : ∃ s : F, IsLUB S s) : IsLUB S (sSup S) := by
+  rw [sSup, dif_pos h]
+  exact Classical.choose_spec h
+
+theorem sSup_of_not_exists {F : Type u} [OrderedField F] {S : Set F}
+    (h : ¬ ∃ s : F, IsLUB S s) : sSup S = 0 := by
+  rw [sSup, dif_neg h]
+
+noncomputable def MetricSpace.diam {X : Type u} {R : Type v} [OrderedField R]
+    [M : MetricSpace X R] (S : Set X) : R :=
+  sSup (MetricSpace.pairDistances S S)
+```
+
+The two theorems are proved. `sSup ∅ = 0` and `diam ∅ = 0` were stated and
+left open: in an ordered field every element is an upper bound of the empty
+set and there is no least element, so the empty set has no least upper
+bound and the `else` branch gives `0`.
+
+**What it buys.**
+
+* `diam S` is a function of `S` alone, and Sutherland's "the diameter of the
+  empty set is `0`" (Definition 5.24) is a theorem, not a case of the
+  definition.
+* `setDistance S T` and `pointDistance x S` lose their proof arguments, with
+  the infimum made the same way.
+* It is Mathlib's convention for the real numbers: `Real.sSup_empty` and
+  `Real.sSup_of_not_bddAbove` both give `0`, and `Metric.diam` of an
+  unbounded set is `0`.
+
+**What it costs.**
+
+* `0` for a set with no upper bound is a made-up value. `diam S = 0` no
+  longer says that `S` has at most one element; that needs `IsBounded S`
+  as well. Every theorem about `diam` that is false for unbounded sets has
+  to carry that hypothesis. The design note of 6 December says an unbounded
+  diameter "cannot silently be treated as a finite real number"; with the
+  hypothesis written on the theorems it is not silent, but the definition by
+  itself is.
+* The distance from an element to the empty set becomes `0`, which has to
+  be remembered in `isPointDistance_zero_iff_mem_closure` (it already asks
+  for a nonempty set).
+* It uses `Classical.choice`, as the three definitions it replaces do.
+
+**Opinion.** Worth doing, and in this form: keep `IsLUB` and `IsDiam` as the
+statements of what the value is, add `sSup` and `sInf` once, and join them
+by one theorem each (`IsDiam S (diam S)` for a bounded set). The place for
+`sSup` is beside completeness, in
+`Aim/Algebra/Theorems/CompleteOrderedField.lean`, because the `0` needs more
+than an order. It is one more thing stated before the open ball proofs are
+done, so the time for it is after them.
+
+**Status:** considered, not decided, nothing written under `Aim/`.
+
 ### Q81. Record the dependency: `⋃⋃A` before domain and range (9 December 2026)
 
 *Written as Q72 on 9 December, before the reset of 10 December; renumbered
@@ -3838,3 +4166,770 @@ Lemma 3D; a subset axiom; then `dom`, `ran`, `fld`.
 **Why the typed files do not show it.** `Relation.domain` is a set-builder
 on the type `X`, and the type plays the part of the large set. The
 requirement is real; the type discharges it without a lemma.
+
+*Q82 to Q97 were written on 9 December 2026 as Q73 to Q88. They were lost
+from this file in the reset of 10 December and put back that day from the
+record of the session, with nine added to each number, here and in the
+references between them. They describe the files as they were on
+9 December; what changed on 10 December is in Q79 and Q98.*
+
+### Q82. Does Lean see through abbreviations? (9 December 2026)
+
+**His words.** "Does Lean see through Abbreviations transparently?"
+
+**Answer.** Nearly everywhere, with one exception worth knowing: `rw`
+does not find a pattern whose head is hidden under the abbreviation.
+
+`abbrev` is `@[reducible] def`. A reducible definition is unfolded by the
+parts of Lean that refuse to unfold a plain `def`.
+
+| What | `abbrev` | plain `def` |
+|---|---|---|
+| Finding instances (`∈`, `∪`, `≤` on the new name) | found | not found |
+| `exact`, `apply`, `rfl` | works | works |
+| Dot notation (`h.mem_upperBounds` for `h : IsLeastUpperBound S a`) | works | works |
+| `rw` when the abbreviation is inside the pattern | works | fails |
+| `rw` when the abbreviation is the head of the pattern | fails | fails |
+| `simp only [lemma]` | works | fails |
+
+Every row was run in scratch (`AbbrevTest.lean`, `AbbrevTest2.lean`,
+`AbbrevTest3.lean`). Three cells of the plain-`def` column (dot notation,
+`rw` with the name inside the pattern, `simp only`) were written before
+they were run; they were run in the next turn and came out as the table
+says.
+
+**Why `Relation` must be an `abbrev`.** `Relation X Y` is
+`abbrev ... := Set (X × Y)`. With `def`, `p ∈ R` and `R ∪ S` fail with
+"failed to synthesize instance": the membership and union instances are
+stated for `Set` and instance search does not unfold a plain `def`.
+
+**The exception, in his own files.** `rw [Set.mem_Icc_iff]` on the goal
+`x ∈ Set.closedInterval a b` works: `rw` looks for `_ ∈ _`, finds it, and
+then unfolds `closedInterval` to match `Icc`. But a lemma whose left side
+is `double n` is not found in `twice n` where `abbrev twice n := double n`:
+`rw` searches by the head name, sees `twice`, and never tries to unfold.
+The error is "Did not find an occurrence of the pattern".
+
+**Repairs when that happens.** `unfold twice`, or `show double n = _`, or
+`simp only [the lemma]`, or `exact` with the lemma applied.
+
+**Where a plain `def` is the right choice.** When the name should be a
+wall: `IsLUB`, `Icc`, `upperBounds` are `def`s, opened only by
+`unfold` or their `_iff` lemma. The readable names over them
+(`IsLeastUpperBound`, `closedInterval`) are `abbrev`s, so every lemma
+about the short name applies to the long one.
+
+### Q83. Sets for the domain and codomain inside the relation's type: the cost (9 December 2026)
+
+**His words.** "So we could define abbrev for domain and range or codomain
+(which ever is more modern) as Set u Set v and have Relation <Domain,
+Codomain> sounds too good for lean whats the cost?"
+
+**The word.** Codomain is the modern word for the declared target set.
+Range in Suppes and Enderton is the set of second terms that occur, which
+modern books call the image. They are two things, not two names. A set of
+pairs has a range and no codomain: the codomain is extra data. In
+`Relation X Y` the type `Y` already is the codomain.
+
+**The abbreviation alone is free and adds nothing.**
+`abbrev Domain (X) := Set X` is a second spelling of `Set X`. The cost
+starts when `A` and `B` go into the type of the relation, because then
+`RelOn A B` has to be defined as something. Three ways, all compiled in
+`RelOnSets.lean`.
+
+| Way | Definition | What it costs |
+|---|---|---|
+| 1. Names only | `abbrev RelOn A B := Set (X × Y)` | Nothing is checked. A `RelOn A B` is accepted as a `RelOn A' B'` (compiled). |
+| 2. Sets and a proof | `structure RelOn A B` with `pairs` and `sub : pairs ⊆ A ×ˢ B` | `∈` and `∪` do not exist until written; every operation carries a proof; a larger codomain is a different type; equal sets give different types. |
+| 3. Sets as types | `abbrev RelOn A B := Relation {x // x ∈ A} {y // y ∈ B}` | Every lemma about `Relation` applies, but `(x, y) ∈ R` is refused for `x : X`: a pair must be `(⟨x, hx⟩, ⟨y, hy⟩)`. |
+
+**Way 2 in detail.** The errors Lean gave:
+
+- `R : RelOn A B` where `RelOn A B'` is wanted, with `B ⊆ B'`: "Type
+  mismatch". In set theory this is the same relation. In Lean it needs a
+  named function that widens it.
+- The same with `h : B = B'`: "Type mismatch"; `h ▸ R` is accepted.
+- The union needed its proof that `R.pairs ∪ S.pairs ⊆ A ×ˢ B`. That is
+  Suppes' theorem "`R ∪ S` is a relation", turned into an obligation.
+
+**What the repo does now.** The types `X` and `Y` are in the type; the
+sets are in a hypothesis, `R ⊆ A ×ˢ B`, and `subset_prod_iff` (proved)
+turns it into `R.domain ⊆ A ∧ R.range ⊆ B`. Widening the codomain is one
+line, `Set.subset_trans h.2 hBB'` (compiled). The cost is one hypothesis
+in each theorem that mentions `A` and `B`.
+
+**Claude's opinion.** Keep the hypothesis form for relations. Way 2 is
+the right shape for one thing only: an object that has to be an element
+of a type, such as the points of a function space. That is the `Map A B`
+of the design (`architecture/relations-functions-maps.md`), and it is
+already there for that purpose. Nothing was written under `Aim/`.
+
+### Q84. `Domain X` and `Range Y` as abbreviations for `Set X` and `Set Y` (9 December 2026)
+
+**His words.** "I was thinking more like this:" with
+
+```lean
+abbrev Domain (X : Type u) : Type u := Set X
+abbrev Range (Y : Type v) : Type v := Set Y
+abbrev Relation (Domain : Type u) (Range : Type v) : Type (max u v) :=
+  Set (Domain × Range)
+```
+
+His interface file has the first two inside `namespace Relation`, used as
+the return types of `domain` and `range`; `Relation` there still has
+`X` and `Y`.
+
+**Two different things are in the paste.**
+
+1. *The abbreviations as return types* (what is in his file). Free. The
+   relations and functions aggregators build against it and
+   `check_conventions.py` passes (run today). `x ∈ R.domain` and
+   `R.domain ∪ R.range` work as before.
+2. *The arguments of `Relation` renamed to `Domain` and `Range`* (the
+   paste only). Inside that definition `Domain` and `Range` are the names
+   of the two type arguments. They hide the two abbreviations and have
+   nothing to do with them: `Relation X Y = Set (X × Y)` by `rfl`, with
+   the abbreviations unused.
+
+**The costs, all compiled (`DomainRangeAbbrev.lean`).**
+
+- Nothing is checked. `range R` is accepted where a `Domain X` is wanted,
+  and so is any `S : Set X`. The name is a label for the reader only.
+- The trap: `Relation (Domain X) (Range Y)` is `Set (Set X × Set Y)`, a
+  relation between sets of `X` and sets of `Y`. Lean accepts it.
+- An argument named `Domain` is a type, and the domain of a relation is a
+  set inside it: for `R : Relation Nat Nat` the argument is `Nat` whatever
+  `R.domain` is. An argument named `Range` is the codomain, which is not
+  `R.range`.
+- Three things now differ by a capital: `Domain X` (the type of sets of
+  `X`), `R.domain` (one set), and, in the paste, the argument `Domain`.
+- Goals show `Domain X` where a hypothesis was declared with it and
+  `Set X` elsewhere: two spellings of one type.
+
+**Claude's opinion.** Part 1 is harmless and reads well in the two
+signatures; that is all it gives. Part 2 should not go in: keep `X` and
+`Y` on `Relation`. His file, his choice; nothing was written under
+`Aim/` by Claude.
+
+### Q85. "Would give anything for a typedef" (9 December 2026)
+
+**His words.** "Bugger. Would give anything for a typedef".
+
+**`abbrev` is the typedef.** A C `typedef` is a second name for the same
+type and checks nothing: `typedef int Metres; typedef int Feet;` lets a
+`Feet` go where a `Metres` is wanted. That is what `abbrev` does.
+
+**What he wants is the other thing: a distinct type** (a "newtype").
+Lean has it: a structure with one field.
+
+```lean
+structure Domain (X : Type u) where
+  carrier : Set X
+```
+
+Compiled in `Newtype.lean`: a `Set X` is refused as a `Domain X`, and a
+`Range X` is refused as a `Domain X`. That is the check. The price,
+also compiled: `x ∈ D` is refused until an instance is written; a set is
+wrapped by hand, `⟨S⟩`; every use unwraps, `D.carrier`; and the field
+`D.carrier ∪ E.carrier` works only after both are unwrapped.
+
+**No middle exists.** Either the name is the same type (free, no check)
+or it is a different type (checked, and every lemma about `Set` has to be
+carried across). The check a mathematician wants here, "this set is the
+domain of `R`", is a statement, `A = R.domain`, and belongs in a
+hypothesis, not in a type.
+
+### Q86. "I can't extend Set can I?" (9 December 2026)
+
+**His words.** "hI can't extend set can I?"
+
+**No.** `structure Domain (X : Type u) extends Set X` is refused with
+"expected structure" (`ExtendSet.lean`). `extends` takes a structure as
+its parent, and the project's `Set X` is a definition, not a structure.
+
+**It would not help if it could.** `extends` is not inheritance. It puts
+the parent inside the new structure as a field, with a projection back
+(`Domain.toCarrier`). Tried with a parent that is a structure
+(`ExtendSet2.lean`): the parent's field is reached by dot notation,
+`D.set`; `x ∈ D` is still refused, "failed to synthesize instance"; and a
+parent is still refused where the child is wanted. So it is the one-field
+structure of Q85 with one more layer.
+
+**What `extends` is for.** Adding fields or laws to a bundle: `Field`
+extends `CommRing`, a metric space extends its distance axioms. The child
+has more data than the parent. `Domain X` would have no more data than
+`Set X`, so there is nothing to extend with.
+
+**Afterwards (Q84 to Q86).** He asked: "Can you put my Relation.lean back
+to correct." `Aim/Relations/Interface/Relation.lean` was restored to its
+committed text (`Relation X Y`, `domain : Set X`, `range : Set Y`); the
+only uncommitted change in it was the `Domain`/`Range` trial. The
+relations and functions aggregators build and the conventions check
+passes. His proofs in `Theorems/Relation.lean` were not touched.
+
+### Q87. Are `domain` and `range` already only the elements that take part? (9 December 2026)
+
+**His words.** "Question on sets in lean. Their domain and range are
+already the reduced pair. IE the elements praticipation in te relation
+right?"
+
+**Yes.** `R.domain` is `{x | ∃ y, (x, y) ∈ R}`: the first terms that
+occur in some pair, and nothing else. `R.range` is the same for second
+terms. Neither is the whole type.
+
+**Three levels, kept apart.**
+
+| Thing | What it is | For `R = {(0, 1)}` on `Nat` |
+|---|---|---|
+| the types `X`, `Y` in `Relation X Y` | everything a pair could be made from | `Nat`, `Nat` |
+| `R.domain`, `R.range` | what does occur | `{0}`, `{1}` |
+| a hypothesis `R ⊆ A ×ˢ B` | a stated bound between the two | any `A ∋ 0`, `B ∋ 1` |
+
+Compiled (`DomainIsReduced.lean`): `0 ∈ R.domain`, `2 ∉ R.domain`,
+`1 ∈ R.range`, `0 ∉ R.range`.
+
+**The proved lemmas that say it.** `subset_domain_prod_range`:
+`R ⊆ R.domain ×ˢ R.range`, so the domain and range are large enough.
+`subset_prod_iff`: `R ⊆ A ×ˢ B ↔ R.domain ⊆ A ∧ R.range ⊆ B`, so they are
+the smallest such pair. That is why no `Domain`/`Codomain` wrapper was
+needed: the smallest pair is computed from `R`, and a larger one is a
+hypothesis.
+
+### Q88. Standardize on "codomain" and "image" (9 December 2026)
+
+**His words.** "I think we should standardize on codomain and image.
+Everything uses it now."
+
+**Codomain: already the project's word.** The design
+(`architecture/relations-functions-maps.md`) uses it for the declared
+target: "its codomain `B : Set Y`", and "A graph determines its domain
+and its range. It does not determine a codomain". Nothing to change.
+
+**Image: the word is already taken for something else.** The design has
+two names, and so does Mathlib (read in the copy under
+`validation/mathlib`):
+
+| Meaning | Design | Mathlib, functions | Mathlib, relations |
+|---|---|---|---|
+| all second terms of `R` | `R.range` | `Set.range f` | `SetRel.cod` ("Codomain of a relation, aka range") |
+| second terms related to some `x ∈ S` | `R.image S` | `Set.image f s` | `SetRel.image` |
+
+The first is the second with `S` everything. In prose both are "the
+image": the image of `f`, and the image of `S` under `f`. In Lean one
+name cannot be both, because one takes a set and the other does not.
+
+**Present uses of `range` under `Aim/`.** `Relation.range` and
+`mem_range_iff` in the relations files, the `conventions.json` entry
+`R.domain, R.range`, and mentions in the function interface and the
+indexed-family files. No `image` is defined yet.
+
+**Claude's opinion.** Say "codomain" and "image" in prose and docstrings.
+Keep `range` as the Lean name for all second terms, and keep `image` for
+`R.image S` when that is written. That is Mathlib's split for functions,
+and it leaves the link as one theorem, `R.range = R.image Set.univ`.
+Mathlib's relation name `cod` should not be copied: it calls the range a
+codomain, which is the confusion he wants to end.
+
+**Open, his to decide.** The Lean name for all second terms: `range`
+(as now) or a rename. Nothing was changed under `Aim/`.
+
+**Decided (Q88).** His words: "Yes, keep range". Prose: "codomain" and
+"image". Lean: `R.range` for all second terms; `image` kept for
+`R.image S`. Recorded in `Aim/Common/conventions.json` (the `dom`/`ran`
+row) and in the design under "Views and operations". No Lean file
+changed.
+
+### Q89. Starting linear algebra: what Johnston section 1.1 needs (9 December 2026)
+
+**His words.** "I want to start studying Linear algebra. Right now we
+need: dimension, vector, vector addition R^n vector addition properies
+comm, assoc, scalar multi and properties. Not sure we need head, tail,
+standard position, std basis vectors ei. That will get me to the
+exercises for review. (johnston is computational first)"
+
+**Read today.** Johnston, *Introduction to Linear and Matrix Algebra*,
+section 1.1, pp. 1 to 10 (PDF 16 to 25), every page.
+
+| In the book | Page | In Lean | Needed for the exercises |
+|---|---|---|---|
+| vector: "ordered lists of numbers"; dimension: "the number of entries" | 1 | `Tuple F n := Fin n → F`; the dimension is the `n` | yes |
+| head, tail | 1 | none: a picture | drawing only (1.1.1 to 1.1.4) |
+| standard position | 2 | none: a picture | drawing only |
+| Definition 1.1.1, `v + w` entry by entry | 3 | `Add` instance, `add_apply` | yes |
+| Theorem 1.1.1 (a) commutative, (b) associative | 3 | `add_comm`, `add_assoc` | (b) is Exercise 1.1.14 |
+| Definition 1.1.2, `cv` | 5 | `SMul` instance, `smul_apply` | yes |
+| zero vector `0`, `−v`, `v − w = v + (−w)` | 5 | `Zero`, `Neg`, `Sub` instances | yes (1.1.5 to 1.1.11) |
+| `v − v = 0`, `v + 0 = v` | 6 | `sub_self`, `add_zero` | yes |
+| Theorem 1.1.2 (a), (b), (c) | 6 | `smul_add`, `add_smul`, `smul_smul` | (b), (c) are Exercise 1.1.15 |
+| Definition 1.1.3, linear combination | 8 | needs a finite sum | 1.1.7 only |
+| standard basis vectors `e_j` | 8 | `basis j`, one line | 1.1.7 and Example 1.1.4 |
+| `v = v₁e₁ + ⋯ + vₙeₙ` | 8 | needs a finite sum for general `n` | no |
+
+**His list is right.** Add the zero vector, the negative and subtraction:
+the solving exercises (1.1.10, 1.1.11) use all three. Head, tail and
+standard position need no Lean. `e_j` and linear combinations are needed
+by one exercise and can wait; the general statements need a finite sum
+over `Fin n`, which the repository does not have (step 3 of the order of
+work in `architecture/spaces-and-euclidean-notes.md`).
+
+**Compiled (`Johnston11.lean`), over the project's `Field`.** All of the
+above up to Theorem 1.1.2, the definition of `basis`, written-out vectors
+`vec2 a b` and `vec3 a b c`, and `(a, b) = a e₁ + b e₂`. Every proof has
+the same three moves: `funext i`; the entry lemmas (`add_apply`,
+`smul_apply`, ...); one law of the field.
+
+| Theorem | Field law |
+|---|---|
+| `add_comm` | `IsAddComm.add_comm` |
+| `add_assoc` | `IsAddAssoc.add_assoc` |
+| `add_zero` | `add_zero` |
+| `sub_self` | `IsAddNeg.add_neg` |
+| `zero_smul` | `zero_mul` |
+| `neg_one_smul` | `neg_mul`, `IsOneMul.one_mul` |
+| `smul_add` | `IsMulAdd.mul_add` |
+| `add_smul` | `IsAddMul.add_mul` |
+| `smul_smul` | `IsMulAssoc.mul_assoc` |
+
+**What these theorems are.** With `1 • v = v`, which Johnston does not
+state in 1.1, they are the laws of `AddCommGroup (Tuple F n)` and of the
+`VectorSpace` class of the 7 December design. The instances can be
+assembled from them later with no new proof.
+
+**His to decide.** The name of the type. `Tuple` is the name used in the
+7 December test; the scaffold file says the name is not settled. Where:
+`Aim/Algebra/CoordinateSpace/CoordinateSpace.lean`, which is empty and
+was made for this.
+
+**Not tested.** Arithmetic with numerals in a general field, such as
+`(2, 5, −1) + (1, −1, 2) = (3, 4, 1)`. Nothing was written under `Aim/`.
+
+### Q90. The "ordered list" of Johnston and Axler is hand-waved (9 December 2026)
+
+**His words.** "it's an ordered list in Johnston and Axler. But it is a
+Handwavy list. Axler has a couple of meager proofs If i remember
+correctly but it isn't like a full on List theory object."
+
+**He remembers it right.** Read today, Axler, *Linear Algebra Done
+Right*, 4th edition:
+
+- 1.8, p. 5 (PDF 19): "A list of length `n` is an ordered collection of
+  `n` elements", and "Two lists are equal if and only if they have the
+  same length and the same elements in the same order." The second
+  sentence is part of the definition. It is not proved, and "ordered
+  collection" is not defined.
+- 1.11, p. 6 (PDF 20): `Fⁿ` is the set of all lists of length `n` of
+  elements of `F`.
+- p. 14 (PDF 28), after 1.25: each `(x₁, …, xₙ)` "can be thought of as a
+  function `x` from the set `{1, 2, …, n}` to `F` by writing `x(k)`
+  instead of `xₖ`", so "we can think of `Fⁿ` as `F^{1,2,…,n}`".
+
+Johnston, p. 1: "ordered lists of numbers or variables", nothing more.
+
+**The rigorous object is Axler's p. 14 remark.** A list of length `n` is
+a function from the `n` positions to `F`. In Lean that is `Fin n → F`.
+What Axler puts in the definition becomes provable (`ListAsFunction.lean`):
+
+| Axler 1.8 | In Lean |
+|---|---|
+| equal iff same elements in the same order | `v = w ↔ ∀ i, v i = w i`, proved by `funext` |
+| order matters | `(a, b) = (b, a)` gives `a = b`, by reading entry `0` |
+| the list of length `0` exists, and is a list | any two elements of `Fin 0 → F` are equal |
+| "the same length" | the length is in the type; `v = w` for lengths 2 and 3 is refused as a type mismatch |
+
+**No list theory is needed.** Lean's `List F` (built by adding one
+element at a time, length computed afterwards) is the other rigorous
+reading. It is the wrong one here: every statement about `Fⁿ` would carry
+a proof that the length is `n`. The repository keeps the two apart
+already: `MetaTuple X k := Fin k → X` and `MetaList X := List X`, with
+the note "Its length is part of its type, which is what separates it
+from a list".
+
+**The link to his set theory reading.** In set theory a tuple is built
+from ordered pairs, `⟨x, y, z⟩ = ⟨⟨x, y⟩, z⟩` (Enderton p. 41, read
+earlier today), or as a function on `{0, …, n−1}`. The second is the
+Lean one. It is a bare Lean function, so it needs nothing from the
+function layer he is still reading for.
+
+### Q91. The name `Vector` for the type (9 December 2026)
+
+**His words.** "I think vector is fine unless that breaks things".
+
+**It does not break anything inside the project.** Tested
+(`Johnston11Vector.lean`, `VectorName.lean`): every statement of Q89
+compiles with `abbrev Vector (F) (n) := Fin n → F` inside
+`namespace Aim`, and dot notation works (`v.first`).
+
+**Two things to know.**
+
+1. Lean has its own `Vector α n`, an array with a proof of its size.
+   Inside `namespace Aim` the name `Vector` means the project's; Lean's is
+   `_root_.Vector`. A name the project has not defined, such as
+   `Vector.map`, still resolves to Lean's.
+2. Outside the namespace, after `open Aim`, the bare name is refused:
+   "Ambiguous term `Vector`", with both candidates listed. It has to be
+   written `Aim.Vector` there. The repository has no `open Aim` at
+   present (searched today).
+
+**A point of meaning, not of Lean.** Later a vector is an element of any
+vector space, and `Vector F n` will be one vector space among others.
+Johnston uses the word this way until chapter 2 and beyond, so the name
+matches the book.
+
+**Recorded.** `TODO.md`, ANA-001. The scaffold
+`Aim/Algebra/CoordinateSpace/CoordinateSpace.lean` still says the name is
+not settled; that file is his.
+
+### Q92. Three more relation theorems; the first part of the vectors (9 December 2026)
+
+**His words.** "Add 3 more Relation Theorems to do while we work on this.
+What is the first part of Vectors going in"
+
+**The three, added to `Aim/Relations/Theorems/Relation.lean` with holes.**
+
+| Name | Statement | New for him |
+|---|---|---|
+| `range_union` | `(R ∪ S).range = R.range ∪ S.range` | the witness is the first term, not the second |
+| `domain_converse` | `R.converse.domain = R.range` | `mem_converse_iff` used under `∃` |
+| `converse_union` | `(R ∪ S).converse = R.converse ∪ S.converse` | `Set.ext` on a pair, `intro ⟨y, x⟩`, as in `converse_converse` |
+
+Each was proved in scratch first (`ThreeMore.lean`). No Suppes theorem
+number is given for them: the book is not in the library and he did not
+dictate these.
+
+**Why these three.** After the last two, the range form of any domain
+theorem needs no new argument: rewrite the range as the domain of the
+converse, push the converse through the union, and cite the domain
+theorem. Compiled: `range_union` again, from `domain_converse`,
+`converse_union` and `domain_union`, in one `rw`.
+
+**State.** Build of the relations and functions aggregators succeeds;
+conventions check passes; `proof_status.py`: Relations 11 without a hole,
+3 with.
+
+**The first part of the vectors: Johnston pp. 1 to 4.** In
+`Aim/Algebra/CoordinateSpace/CoordinateSpace.lean`, his to write:
+
+1. The type, p. 1: `abbrev Vector (F : Type u) (n : Nat) : Type u := Fin n → F`.
+2. Definition 1.1.1, p. 3: the `Add` instance, entry by entry, and
+   `add_apply : (v + w) i = v i + w i`, proved by `rfl`.
+3. Theorem 1.1.1, p. 3: `add_comm` and `add_assoc`. The second is his
+   Exercise 1.1.14.
+
+One type, one instance, three theorems, two of them real proofs. Scalar
+multiplication (Definition 1.1.2, p. 5) is the second part.
+
+### Q93. "Ive never used Fin is it a lean built in?" (9 December 2026)
+
+**His words.** "Ive never used Fin is it a lean built in?"
+
+**Yes, core Lean, no import.** `#print Fin` gives
+
+```lean
+structure Fin (n : Nat) : Type
+  Fin.val : Nat
+  Fin.isLt : val < n
+```
+
+`Fin n` is the type of the natural numbers below `n`: a number together
+with the proof that it is below `n`. `Fin 3` has the elements `0`, `1`,
+`2`. It is Axler's `{1, 2, …, n}` counted from zero.
+
+**What he needs of it** (all run in `FinBasics.lean`):
+
+| Use | How |
+|---|---|
+| an element | `(0 : Fin 3)`, or `⟨2, by decide⟩` |
+| its number, its proof | `i.val`, `i.isLt` |
+| entry `i` of `v : Vector F n` | `v i` |
+| two vectors are equal | `funext i`, then prove the entries equal |
+| a vector written out | a function by cases: `\| 0 => a \| 1 => b` |
+| no entries at all | `i.elim0` for `i : Fin 0` |
+
+**Three things to watch.**
+
+1. Positions start at `0`. Johnston's `e₁` is `basis 0`, and his `vₙ` is
+   entry `n − 1`.
+2. A literal that is too big is not refused. It wraps around:
+   `(5 : Fin 3)` evaluates to `2`.
+3. The `n` is Lean's own `Nat`, not the project's natural numbers. That
+   is the same position `Numerals.lean` takes: Lean's `Nat` is how the
+   size is written down. The repository already uses `Fin` this way in
+   `Aim/MetaLanguage/Collections/Tuple.lean`.
+
+### Q94. Hooking the vectors into the algebra that exists (9 December 2026)
+
+**His words.** "Vector has all that algebra goodness. And I am struggling
+on it. We already have binary op and addition:" with
+
+```lean
+theorem addition_commutative {F : Type u} [Add F] :
+    (addition F).Commutative := by
+  exact isAddComm_iff.mp inferInstance
+```
+
+**What Lean says.** "failed to synthesize instance of type class
+`IsAddComm F`". Two things are wrong with the statement, not the proof:
+
+1. `[Add F]` says `F` has a `+` and nothing else. No hypothesis says the
+   `+` is commutative, so `inferInstance` has nothing to find.
+2. It is about `F`. The vector statement is about
+   `addition (Vector F n)`.
+
+**Where the line came from.** It is the certificate in
+`NaturalNumbers/Satisfies/NaturalNumberAddition.lean`. It works there
+because `[NaturalNumberAddition N]` supplies an instance `IsAddComm N`.
+The line never proves commutativity. It restates an instance that
+already exists in the textbook form.
+
+**So the order for vectors is** (compiled, `VectorAlgebra.lean`):
+
+1. The data: `Add (Vector F n)`, entry by entry, and `add_apply`.
+2. The one real proof per law: `Vector.add_comm`, by `funext i`,
+   `add_apply`, and the law of `F`.
+3. The instance: `IsAddComm (Vector F n) := ⟨add_comm⟩`.
+4. His line, with `Vector F n` in place of `F` and the hypothesis
+   `[IsAddComm F]` added. Now `inferInstance` finds step 3.
+
+**The hypotheses can be the small ones.** `[Add F] [IsAddComm F]` is
+enough for commutativity of vectors; a field is not needed. Each law of
+`F` gives the same law of `Vector F n`.
+
+**The goodness, once four law instances exist** (`IsAddComm`,
+`IsAddAssoc`, `IsZeroAdd`, `IsAddNeg`, with `Zero` and `Neg` entry by
+entry): `instance : AddCommGroup (Vector F n) := { }` compiles with no
+law written, exactly as the field's own instance in `Theorems/Field.lean`.
+Then theorems proved once apply to vectors with no new proof. Compiled:
+`add_zero v`, `neg_add v`, `neg_neg v`, `add_left_cancel u v w h`, and,
+with `Sub` defined as `v + -w`, `sub_self v`. Johnston's `v + 0 = v` and
+`v − v = 0` (p. 6) are two of these.
+
+**What it does not give.** Scalar multiplication: the repository has no
+class for it yet (`VectorSpace` is in the 7 December design, not
+written). Theorem 1.1.2 is proved entry by entry until then.
+
+### Q95. Roll back: the coordinate space first, general, then one, two and three entries (9 December 2026)
+
+**His words.** "let's roll back a bit. Lets start with coordinate spaces,
+like an abstract one and then R^1, R^2, R^3"
+
+**This is the first row of his own table.** In
+`architecture/spaces-and-euclidean-notes.md`, "one coordinate space,
+several structures": the coordinate space is "Tuples, coordinate access,
+and equality"; the vector structure (zero, addition, negation, scalar
+multiplication) is the row after it. So the first part has no algebra.
+
+**"Abstract" was read as: any `F` and any `n`.** The other reading, a
+coordinate system on an arbitrary vector space (the `CoordinateSystem`
+structure tested on 7 December), needs the vector-space class and linear
+maps, and sits on top of this.
+
+**What goes in, in order** (compiled, `CoordinateSpaceLayer1.lean`):
+
+| Part | Statements | Hypotheses on `F` |
+|---|---|---|
+| General | `Vector F n := Fin n → F`; entry `v i`; `ext_iff : v = w ↔ ∀ i, v i = w i` | none |
+| One entry | `vec1 a`; `vec1_zero`; `vec1_eq_iff : vec1 a = vec1 b ↔ a = b`; `eq_vec1 : v = vec1 (v 0)` | none |
+| Two entries | `vec2 a b`; `vec2_zero`, `vec2_one`; `vec2_eq_iff : vec2 a b = vec2 c d ↔ a = c ∧ b = d`; `eq_vec2 : v = vec2 (v 0) (v 1)` | none |
+| Three entries | `vec3 a b c`; three entry lemmas; `vec3_eq_iff`; `eq_vec3` | none |
+
+Nothing is assumed about `F`: no `+`, no `0`. `F` could be any type.
+
+**The three kinds of statement, the same in each size.**
+
+- *Entry lemmas* (`vec2 a b 0 = a`): by `rfl`.
+- *Equality* (`vec2_eq_iff`): forward by reading the entries,
+  `congrFun h 0` and `congrFun h 1`; backward by rewriting.
+- *Every vector is written out* (`eq_vec2`): `funext i`, then a case for
+  each position, `match i with | 0 => rfl | 1 => rfl`.
+
+**A link to the set theory.** `vec2_eq_iff` is the law of the ordered
+pair. `Vector F 2` is a model of `OrderedPairInterface F F`: the instance
+compiled with `pair := vec2` and `pair_eq_pair_iff := vec2_eq_iff`. Not
+proposed for the repository; the interface file lists two constructions
+and keeps them under `Aim/SetTheory/Constructions/`.
+
+**The line.** `eq_vec1` and `vec1_eq_iff` together say that `Vector F 1`
+and `F` correspond one to one. The design says the real line stays the
+scalar type and is related to the one-entry space later; these two are
+that relation without the distance.
+
+**After this.** The vector structure: Johnston's Definition 1.1.1 and
+Theorem 1.1.1, and the law instances of Q94. Then the written-out forms
+give the computations, `vec2 a b + vec2 c d = vec2 (a + c) (b + d)`.
+
+Nothing was written under `Aim/`.
+
+### Q96. A forward declaration of the real numbers (9 December 2026)
+
+**His words.** "Create a RealNumbers/ in NumberSytems/ and add A
+RealNumbers.lean that is a Complete Ordered Field. Not all of R just a
+forward declaration per se."
+
+**Written, at his word.** `Aim/NumberSystems/RealNumbers/RealNumbers.lean`:
+
+```lean
+/-- The real numbers: a complete ordered field. -/
+class RealNumbers (R : Type u) extends CompleteOrderedField R
+```
+
+and `RealNumbersAggregator.lean`, imported by
+`NumberSystemsAggregator.lean`. The number-systems aggregator builds and
+the conventions check passes (218 files).
+
+**Why a class and not a type.** Lean has no forward declaration of a type
+with its laws. The two ways to get one are an `axiom` (the repository has
+none) or a contract: a class that says what the real numbers must satisfy.
+The contract is the form the natural numbers already have
+(`class NaturalNumbers (N)`), and it is what `AGENTS.md` asks for:
+interfaces first, constructions later. So "the real numbers" in a
+statement is `{R : Type u} [RealNumbers R]`, and `R²` is `Vector R 2`.
+
+**Checked in scratch (`RealNumbersTry.lean`).** From `[RealNumbers R]`
+Lean finds `CompleteOrderedField R`, `OrderedField R`, `Field R` and
+`AddCommGroup R`; `mul_zero a`, `neg_le_self h`, `abs a`, `a - b / (1 + 1)`
+all work on `R`.
+
+**One direction only.** A type with `[CompleteOrderedField F]` is not
+found to be `RealNumbers F`: "failed to synthesize". The certificate is
+one line, `instance : RealNumbers D := { }`, and has to be written for
+each construction. So a theorem stated with `[RealNumbers R]` cannot be
+used in `FunctionSupremumDistance.lean` as it stands, where the
+hypothesis is `[CompleteOrderedField F]`.
+
+**Open, his to decide.** Whether new statements about the real numbers
+take `[RealNumbers R]`, or keep `[CompleteOrderedField F]` as the notes
+of 6 December say. If the two should be the same thing, the alternative
+is `abbrev RealNumbers (R) := CompleteOrderedField R`, which Lean sees
+through (Q82) and which cannot grow extra fields later.
+
+**Placed where he said.** The file is directly in `RealNumbers/`. The
+natural and counting numbers keep theirs under `Interface/`.
+
+### Q97. His `CoordinateSpace.lean`, and keeping the real numbers out of it (9 December 2026)
+
+**His words.** "Look at my CoordinateSpace I do not want to import real
+numbers there"
+
+**What the file has.** `def CoordinateSpace (F) (n) := Fin n → F`,
+`coord`, `basis`, then a local `class RealNumbers (R : Type u)` with no
+fields, `variable (R : Type u) [RealNumbers R]`, `abbrev R1`, `R2`, `R3`,
+and `abbrev Vector {F} {n} := Fin n -> F`. It builds on its own.
+
+**He is right not to import them, and the local class is not needed
+either.** Four findings, each run in scratch:
+
+1. *The local class breaks the project.* It is named `Aim.RealNumbers`,
+   the same as the class in `NumberSystems/RealNumbers/RealNumbers.lean`.
+   A file that imports both fails: "environment already contains
+   `Aim.RealNumbers.mk`". The root `Aim` module imports both.
+2. *The class does nothing here.* `#check @R1` gives
+   `R1 : Type u → Type u`. Lean dropped `[RealNumbers R]` because the
+   body does not use it. `R2 Bool` is accepted.
+3. *So the fix is to delete it.* `abbrev R2 (R : Type u) : Type u :=
+   CoordinateSpace R 2`, with no class and no import, compiles, and the
+   `+` of the coordinate space is found for `R2 R`.
+4. *`Vector` cannot be used.* Its `F` and `n` are implicit and nothing
+   can fix them: "don't know how to synthesize implicit argument `n`".
+   They have to be explicit, `(F : Type u) (n : Nat)`. It is also a
+   second name for `CoordinateSpace`.
+
+**Where the real numbers do enter.** In theorems, not in the type: a
+statement that needs order or completeness says
+`{R : Type u} [RealNumbers R] (v : R2 R)`, in a file that imports both
+`CoordinateSpace` and `RealNumbers`. The file's own docstring already
+says where: lengths, angles and the Euclidean distance are in
+`Aim/Analysis/Euclidean`. The import belongs in the file that combines
+the two, and in neither of them.
+
+**Smaller points.** `CoordinateSpace` as a plain `def` is a sound choice:
+instances declared on it do not leak to every function `Fin n → F`.
+`[DecidableEq (Fin n)]` in `basis` is not needed; `Fin n` has it.
+`coord` and `basis` are the type's own operations, so by the namespace
+rule they belong in `namespace CoordinateSpace`. The module docstring
+still says the file has no declarations.
+
+Nothing was changed in his file.
+
+### Q98. Restore and merge; clear Topology; `R2` as the first vector space (10 December 2026)
+
+**His words.** "Yes restore and merge. First. I want the extras in topology
+to be cleared. I want vector space to have a proper vector space and vector
+and the proper algebra hooked up then I want to focus on open and closed
+balls, there is decent theorems. diameters. The first vector space will be
+R2. Proper vector space and vector. 1 proper vectorspaces.R2."
+
+**Restore and merge.** The working tree was saved as a patch, stashed, and
+`bdd31a5` merged into main: commit `59a0fce`. The merge had no conflict.
+The stash came back with one conflict, in this file, where both sides had
+added entries at the end; both were kept. The entry that `bdd31a5` carries
+was Q72 and is now Q81. The lost entries Q73 to Q88 were rebuilt from the
+record of the session and are Q82 to Q97. Also put back from the record:
+his proofs of `domain_union`, `domain_inter_subset` and
+`subset_domain_sdiff`; the statements `range_union`, `domain_converse` and
+`converse_union`; the "image" and "codomain" wording in `conventions.json`
+and in `architecture/relations-functions-maps.md`; the backlog entries of
+9 December. Not put back: the import of `RealNumbers` in the number-systems
+aggregator and its line in `README.md`, because he said on 10 December to
+leave the files that the project does not import as they are.
+
+**"The extras in topology" was read as** what the commits of 9 and
+10 December added to `Aim/Topology`: 17 statements in
+`TopologicalSpace.lean` and the file `Product.lean`. Both are gone. The five
+definitions added with them (`IsClosed`, `interior`, `exterior`, `closure`,
+`boundary`) stay: nine statements about balls and diameters, which he wants
+to work on, are written with them. With `Product.lean` went
+`euclidean_isOpen_iff_product` in `Euclidean.lean`, its only user, and one
+line of the test. This also removes the second topology on vectors (Q79,
+finding 2). `Product.lean` is in the history at `af1050a`.
+
+**"Proper vector space and vector" was read as** the repair proposed in
+Q79: the laws are theorems with names, and the instances cite them.
+"1 proper vectorspaces.R2" was read as one instance with the name
+`VectorSpaces.R2`, after `MetricSpaces.RealLine`.
+
+| File | Holds |
+|---|---|
+| `Structures/VectorSpace.lean` | the class, four axioms |
+| `CoordinateSpace/CoordinateSpace.lean` | `Vector F n`, `Rn`, `R1`, `R2`, `R3`, `mk`, `basis`, `dot`, `cross`; no algebra of vectors |
+| `CoordinateSpace/VectorOperations.lean` | `+`, `0`, `-v`, `v - w`, `c • v` entry by entry; `add_apply`, `zero_apply`, `neg_apply`, `sub_apply`, `smul_apply` (by `rfl`); the eight laws, open |
+| `CoordinateSpace/R2.lean` | `IsAddComm`, `IsAddAssoc`, `IsZeroAdd`, `IsAddNeg` on `R2 F`; `AddCommGroup (R2 F)`; `VectorSpaces.R2` |
+
+The eight laws, his to prove, in `namespace Vector`, for `Vector F n` over
+a field: `add_comm`, `add_assoc` (Johnston, Theorem 1.1.1), `zero_add`,
+`add_neg` (page 6), `smul_add`, `add_smul`, `mul_smul` (Theorem 1.1.2),
+`one_smul`. `add_comm` was closed in a scratch file by `funext i` and
+`rw [Vector.add_apply, Vector.add_apply, IsAddComm.add_comm]`, so the three
+moves of Q89 still work.
+
+Gone: the instances on every function type `I → V`, `VectorSpace F F`, and
+`Aim/Algebra/Theorems/VectorSpace.lean`, which was made earlier the same day.
+
+**Run.**
+
+- `(a • v + w) i = a * v i + w i` on `R2 F`, by `rfl`: "does not depend on
+  any axioms". Before, it depended on `sorryAx`.
+- `c • (v + w) = c • v + c • w` on `R2 F`, by `VectorSpace.smul_add`:
+  depends on `sorryAx`, through the eight holes, as it should until they are
+  proved.
+- `add_zero v` and `sub_self v` for `v : R2 F`: accepted. They are the
+  theorems of `Aim/Algebra/Theorems/Operation.lean`, not new ones.
+- `R2.mk a b + R2.mk c d = R2.mk (a + c) (b + d)`: `funext i`, then a case
+  for each position, each by `rfl`.
+- `VectorSpace F (R3 F)`: "failed to synthesize". Only `R2` is a vector
+  space, as he asked.
+
+**Checks.** `lake build`: 206 jobs. `CantorBaire.lean` and
+`tests/CoordinateSpace.lean` compile; the test now imports the
+coordinate-space aggregator, since the Euclidean file does not bring in the
+operations. `check_conventions.py`: PASS, 228 files. `build_notation.py
+--check`: up to date. `proof_status.py`: Relations 11 without a hole and 3
+with; MetricSpaces 8 and 34.
+
+**What he works on next.** `MetricBalls.lean`: 5 proved, 18 open. The five
+about closed balls (`mem_closedBall` to `nonempty_closedBall`) have the
+shape of the five he proved for open balls. Then `MetricSubsets.lean`, 14
+open.
+
+**Status:** done and building. The merge is committed; everything else is
+uncommitted. `BundledMetricSpace`, `RealNumbers` and the supremum of Q80
+are still his to decide.

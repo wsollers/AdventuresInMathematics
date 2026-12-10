@@ -1,4 +1,5 @@
 import Aim.SetTheory.Theorems.Product
+import Aim.SetTheory.Theorems.Membership
 import Aim.Relations.Interface.Relation
 
 /-!
@@ -115,7 +116,25 @@ theorem subset_prod_iff {X : Type u} {Y : Type v} {R : Relation X Y}
 theorem domain_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
     (R ∪ S).domain = R.domain ∪ S.domain := by
 
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hUD
+    rw [mem_domain_iff] at hUD
+    rw [Set.mem_union_iff]
+    rw [mem_domain_iff]
+    obtain ⟨y, hy⟩ := hUD
+    rw [Set.mem_union_iff] at hy
+    rcases hy with hR | hS
+    . left
+      exact ⟨y, hR⟩
+    . right
+      exact ⟨y, hS⟩
+  . --
+    intro xU
+    rw [Set.mem_union_iff] at xU
+    exact exists_or.mpr xU
 
 /-- The domain of an intersection lies in the intersection of the domains.
 Suppes, Theorem 6.
@@ -124,7 +143,18 @@ Equality fails: take `R = {(1, 3)}` and `S = {(1, 4)}`. Then `R ∩ S` is
 empty, and `1` is in both domains. -/
 theorem domain_inter_subset {X : Type u} {Y : Type v} (R S : Relation X Y) :
     (R ∩ S).domain ⊆ R.domain ∩ S.domain := by
-  sorry
+  rw [Set.subset_def]
+  intro x hxD
+  rw [mem_domain_iff] at hxD
+  obtain ⟨y, hxy⟩ := hxD
+  rw [Set.mem_inter_iff] at hxy
+  constructor
+  . --
+    rw [mem_domain_iff]
+    exact ⟨y, hxy.1⟩
+  . --
+    rw [mem_domain_iff]
+    exact ⟨y, hxy.2⟩
 
 /-- The difference of the domains lies in the domain of the difference.
 Suppes, Theorem 7.
@@ -133,6 +163,28 @@ Equality fails: take `R = {(1, 3), (1, 4)}` and `S = {(1, 4)}`. Then `1`
 is in the domain of `R \ S` and also in the domain of `S`. -/
 theorem subset_domain_sdiff {X : Type u} {Y : Type v} (R S : Relation X Y) :
     R.domain \ S.domain ⊆ (R \ S).domain := by
+  rw [Set.subset_def]
+  intro x hx
+  rw [Set.mem_sdiff_iff] at hx
+  rcases hx with ⟨hxRDomain, hxNotSDomain⟩
+  rw [mem_domain_iff] at hxRDomain
+  obtain ⟨y, hxyR⟩ := hxRDomain
+  rw [mem_domain_iff]
+  exact ⟨y, by
+    rw [Set.mem_sdiff_iff]
+    constructor
+    . exact hxyR
+    . intro hxyS
+      apply hxNotSDomain
+      rw [mem_domain_iff]
+      exact ⟨y, hxyS⟩⟩
+
+-- ## The range against union
+
+/-- The range of a union is the union of the ranges. The range form of
+`domain_union`. -/
+theorem range_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
+    (R ∪ S).range = R.range ∪ S.range := by
   sorry
 
 -- ## The converse
@@ -162,6 +214,17 @@ theorem converse_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
   rw [mem_converse_iff]
   rw [mem_converse_iff]
 
+-- ## The converse against domain, range and union
+
+/-- The domain of the converse of `R` is the range of `R`. -/
+theorem domain_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
+    R.converse.domain = R.range := by
+  sorry
+
+/-- The converse of a union is the union of the converses. -/
+theorem converse_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
+    (R ∪ S).converse = R.converse ∪ S.converse := by
+  sorry
 
 end Relation
 end Aim

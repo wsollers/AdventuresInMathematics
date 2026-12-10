@@ -1,59 +1,39 @@
-import Aim.Algebra.Theorems.Field
+/-
+Copyright (c) 2026 William Sollers. All rights reserved.
+-/
+import Aim.Algebra.Structures.Field
+import Aim.Algebra.Structures.Group
 
-/-! # Scalar multiplication and pointwise vector-space certificates -/
+/-!
+# Vector spaces
+
+A vector space over a field `F` is an abelian group `V` together with a
+scalar multiplication `a • v`. "Let `V` be a vector space over `F`" is
+written `[Field F] [AddCommGroup V] [VectorSpace F V]`. The class holds only
+the four axioms that mention scalars; the axioms of addition are the ones of
+`AddCommGroup`. This is the decision of 7 December 2026 in
+`architecture/spaces-and-euclidean-notes.md`, under "Vector space".
+
+`SMul` and the notation `a • v` are Lean's own, as `Add` and `+` are. The
+project does not declare a second class with the same name.
+
+This file is the interface. The first vector space is `VectorSpaces.R2`, in
+`Aim/Algebra/CoordinateSpace/R2.lean`.
+-/
+
 namespace Aim
 
-universe u v w
-
-class SMul (F : Type u) (V : Type v) where
-  smul : F → V → V
-
-scoped infixr:73 " • " => SMul.smul
-
-instance {I : Type w} {V : Type v} [Add V] : Add (I → V) := ⟨fun f g i => f i + g i⟩
-instance {I : Type w} {V : Type v} [Zero V] : Zero (I → V) := ⟨fun _ => 0⟩
-instance {I : Type w} {V : Type v} [Neg V] : Neg (I → V) := ⟨fun f i => -f i⟩
-instance {I : Type w} {F : Type u} {V : Type v} [SMul F V] : SMul F (I → V) :=
-  ⟨fun a f i => a • f i⟩
-
-variable {I : Type w} {F : Type u} {V : Type v}
-
-theorem add_apply [Add V] (f g : I → V) (i : I) : (f + g) i = f i + g i := by rfl
-theorem zero_apply [Zero V] (i : I) : (0 : I → V) i = 0 := by rfl
-theorem neg_apply [Neg V] (f : I → V) (i : I) : (-f) i = -f i := by rfl
-theorem smul_apply [SMul F V] (a : F) (f : I → V) (i : I) : (a • f) i = a • f i := by rfl
+universe u v
 
 /-- Scalar multiplication and its laws over a field. -/
 class VectorSpace (F : Type u) (V : Type v) [Field F] [AddCommGroup V] extends SMul F V where
-  smul_add : ∀ a v w, smul a (v + w) = smul a v + smul a w
-  add_smul : ∀ a b v, smul (a + b) v = smul a v + smul b v
-  mul_smul : ∀ a b v, smul (a * b) v = smul a (smul b v)
-  one_smul : ∀ v, smul 1 v = v
-
-instance {F : Type u} [Field F] : VectorSpace F F where
-  smul := (· * ·)
-  smul_add := by sorry
-  add_smul := by sorry
-  mul_smul := by sorry
-  one_smul := by sorry
-
-instance {I : Type w} {V : Type v} [AddCommGroup V] : AddCommGroup (I → V) where
-  add f g i := f i + g i
-  zero _ := 0
-  neg f i := -f i
-  add_assoc := by sorry
-  zero_add := by sorry
-  add_zero := by sorry
-  add_neg := by sorry
-  neg_add := by sorry
-  add_comm := by sorry
-
-instance {F : Type u} {I : Type w} {V : Type v} [Field F] [AddCommGroup V]
-    [VectorSpace F V] : VectorSpace F (I → V) where
-  smul a f i := a • f i
-  smul_add := by sorry
-  add_smul := by sorry
-  mul_smul := by sorry
-  one_smul := by sorry
+  /-- A scalar distributes over a sum of vectors. -/
+  smul_add : ∀ (a : F) (v w : V), a • (v + w) = a • v + a • w
+  /-- A vector distributes over a sum of scalars. -/
+  add_smul : ∀ (a b : F) (v : V), (a + b) • v = a • v + b • v
+  /-- Multiplying by a product of scalars is multiplying twice. -/
+  mul_smul : ∀ (a b : F) (v : V), (a * b) • v = a • (b • v)
+  /-- The scalar `1` changes nothing. -/
+  one_smul : ∀ v : V, (1 : F) • v = v
 
 end Aim

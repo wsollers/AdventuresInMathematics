@@ -13,9 +13,12 @@ import Aim.Algebra.Theorems.OrderedField.Subtraction
 /-!
 # Topological Spaces
 
-Spaces equipped with a topology, open and closed sets, bases and subbases,
-interior, closure, boundary, limit points, and Hausdorff ($T_2$) separation.
-This file is a scaffold; no definitions or theorems are written yet.
+Spaces equipped with a topology: open and closed sets, the usual topology
+of the line, and the definitions of the interior, exterior, closure and
+boundary of a set. The definitions are here because the theorems about
+balls in `Aim/MetricSpaces/Spaces/MetricBalls.lean` are stated with them.
+No theorem about them is stated here (cleared on 10 December 2026 at the
+user's word).
 
 A topology is a collection of subsets and needs no distance. Metric spaces
 are in `Aim/MetricSpaces`; the theorem that the open sets of a metric space
@@ -105,88 +108,5 @@ def TopologicalSpace.closure {X : Type u} [TopologicalSpace X] (S : Set X) : Set
 /-- Points in the closures of both the set and its complement. -/
 def TopologicalSpace.boundary {X : Type u} [TopologicalSpace X] (S : Set X) : Set X :=
   TopologicalSpace.closure S ∩ TopologicalSpace.closure Sᶜ
-
-/-- The interior, exterior, and boundary are pairwise disjoint and cover the space. -/
-lemma TopologicalSpace.interior_exterior_boundary_partition {X : Type u}
-    [TopologicalSpace X] (S : Set X) :
-    Set.Disjoint (interior S) (exterior S) ∧
-    Set.Disjoint (interior S) (boundary S) ∧
-    Set.Disjoint (exterior S) (boundary S) ∧
-    interior S ∪ exterior S ∪ boundary S = Set.univ := by
-  sorry
-
-namespace TopologicalSpace
-
-universe v
-
-lemma isOpen_iff_eq_interior {X : Type u} [TopologicalSpace X] (S : Set X) :
-    IsOpen S ↔ S = interior S := by
-  sorry
-
-lemma isOpen_iff_inter_boundary_empty {X : Type u} [TopologicalSpace X] (S : Set X) :
-    IsOpen S ↔ S ∩ boundary S = ∅ := by
-  sorry
-
-lemma isClosed_iff_eq_closure {X : Type u} [TopologicalSpace X] (S : Set X) :
-    IsClosed S ↔ S = closure S := by
-  sorry
-
-lemma isClosed_iff_boundary_subset {X : Type u} [TopologicalSpace X] (S : Set X) :
-    IsClosed S ↔ boundary S ⊆ S := by
-  sorry
-
-lemma clopen_iff_boundary_empty {X : Type u} [TopologicalSpace X] (S : Set X) :
-    IsOpen S ∧ IsClosed S ↔ boundary S = ∅ := by
-  sorry
-
-lemma isClosed_boundary {X : Type u} [TopologicalSpace X] (S : Set X) :
-    IsClosed (boundary S) := by
-  sorry
-
-lemma boundary_compl {X : Type u} [TopologicalSpace X] (S : Set X) :
-    boundary Sᶜ = boundary S := by
-  sorry
-
-lemma boundary_eq_closure_sdiff_interior {X : Type u} [TopologicalSpace X] (S : Set X) :
-    boundary S = closure S \ interior S := by
-  sorry
-
-lemma interior_inter {X : Type u} [TopologicalSpace X] (S T : Set X) :
-    interior (S ∩ T) = interior S ∩ interior T := by
-  sorry
-
-lemma union_interior_subset {X : Type u} [TopologicalSpace X] (S T : Set X) :
-    interior S ∪ interior T ⊆ interior (S ∪ T) := by
-  sorry
-
-lemma closure_union {X : Type u} [TopologicalSpace X] (S T : Set X) :
-    closure (S ∪ T) = closure S ∪ closure T := by
-  sorry
-
-lemma closure_inter_subset {X : Type u} [TopologicalSpace X] (S T : Set X) :
-    closure (S ∩ T) ⊆ closure S ∩ closure T := by
-  sorry
-
-lemma isOpen_iUnion {X : Type u} [TopologicalSpace X] {I : Type v}
-    (F : I → Set X) (hF : ∀ i, IsOpen (F i)) :
-    IsOpen (Set.iUnion F) := by
-  sorry
-
-lemma isOpen_fin_iInter {X : Type u} [TopologicalSpace X] {n : Nat}
-    (F : Fin n → Set X) (hF : ∀ i, IsOpen (F i)) :
-    IsOpen (Set.iInter F) := by
-  sorry
-
-lemma isClosed_iInter {X : Type u} [TopologicalSpace X] {I : Type v}
-    (F : I → Set X) (hF : ∀ i, IsClosed (F i)) :
-    IsClosed (Set.iInter F) := by
-  sorry
-
-lemma isClosed_fin_iUnion {X : Type u} [TopologicalSpace X] {n : Nat}
-    (F : Fin n → Set X) (hF : ∀ i, IsClosed (F i)) :
-    IsClosed (Set.iUnion F) := by
-  sorry
-
-end TopologicalSpace
 
 end Aim
