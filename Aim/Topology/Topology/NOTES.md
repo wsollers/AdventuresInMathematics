@@ -5806,3 +5806,263 @@ Two are borrowed and the others are definitions. That is one loan, not six.
 
 **Status:** done; not committed.
 
+### Q113. How many arithmetic theorems are left to prove (10 December 2026)
+
+**His words.** "How many more arithmetic theorems are there to prove"
+
+**From `python scripts/proof_status.py --folder Algebra --files`**, at
+commit `2bfdce8`. These are source counts: a theorem is counted open when
+its own proof has a hole. They do not follow what a proved theorem rests on.
+
+| File | Open | Proved |
+|---|---:|---:|
+| `OrderedField/Addition.lean` | 10 | 6 |
+| `OrderedField/AdditionSigns.lean` | 8 | 0 |
+| `OrderedField/Subtraction.lean` | 9 | 0 |
+| `OrderedField/Negation.lean` | 12 | 4 |
+| `OrderedField/Multiplication.lean` | 11 | 4 |
+| `OrderedField/Signs.lean` | 3 | 8 |
+| `OrderedField/Inverse.lean` | 2 | 0 |
+| `OrderedField/Division.lean` | 11 | 0 |
+| `OrderedField/Halves.lean` | 7 | 0 |
+| **Ordered field** | **73** | 22 |
+| `AbsoluteValue.lean` | 11 | 13 |
+| **Ordered field and absolute value** | **84** | 35 |
+| `PositiveCone.lean` | 27 | 0 |
+| `Numerals.lean` | 1 | 10 |
+| `VectorOperations.lean` (the eight vector laws) | 8 | 11 |
+| **All of `Aim/Algebra`** | **120** | 162 |
+
+The equations of a field and of an operation (`Field.lean`, `Operation.lean`,
+`BinaryOperation.lean`) are done: 90 proved, none open. What is left is
+order: inequalities.
+
+**Next to arithmetic, met by every bounds proof** (`Aim/OrderTheory`):
+`MinMaxComparisons.lean` 12, `Bounds.lean` 18, `Completeness.lean` 2,
+`Preorder.lean` 6, `TotalOrder.lean` 5, `PartialOrder.lean` 1.
+
+**Not counted because not yet statements.** The seven theorems written as
+comments in `Aim/Algebra/Archimedean.lean`.
+
+**What today's tests actually leaned on.** 18 open lemmas, of which 14 are
+ordered-field or absolute-value arithmetic: `add_lt_add`, `add_nonneg`,
+`lt_add_of_pos_right`, `lt_add_one`, `neg_le_neg`, `neg_lt_self`,
+`sub_lt_iff_lt_add`, `half_pos`, `add_halves`, `midpoint_between`,
+`div_pos`, `div_lt_iff₀`, `abs_lt_iff`, `abs_sub_lt_iff`. The other four are
+order: `max_lt`, `lt_min`, `IsGLB.mem_lowerBounds`,
+`IsGLB.ge_of_mem_lowerBounds`. Those 14 are the ones convergence and bounds
+ask for first.
+
+**Status:** answered; no Lean file changed.
+
+### Q114. The Archimedean theorems that exist only as comments (10 December 2026)
+
+**His words.** "What archimedean thms exist as comments"
+
+**In `Aim/Algebra/Archimedean.lean`**, lines 40 to 105. The file has two
+real declarations: the definition `natCast` (by `recurse 0 (· + 1)` on the
+project's `NaturalNumbers` interface) and the class `ArchimedeanProperty`.
+After them come seven statements written as comments. `N` is a system of
+natural numbers, `F` an ordered field, `ι : N → F` the cast `natCast`.
+
+| Name | Statement | Hypothesis on `F` |
+|---|---|---|
+| `natCast_zero` | `ι 0 = 0` | has `0`, `1`, `+` |
+| `natCast_succ` | `∀ n, ι (succ n) = ι n + 1` | has `0`, `1`, `+` |
+| `natCast_add` | `∀ m n, ι (m + n) = ι m + ι n` | ordered field |
+| `natCast_nonneg` | `∀ n, 0 ≤ ι n` | ordered field |
+| `natCast_lt` | `∀ m n, m < n ↔ ι m < ι n` | ordered field |
+| `archimedean_of_complete` | `∀ x : F, ∃ n : N, x < ι n` | complete ordered field |
+| `exists_natCast_inv_lt` | `∀ ε : F, 0 < ε → ∃ n : N, 1 / ι (succ n) < ε` | Archimedean ordered field |
+
+The file's own comment says what they wait on: the first two follow from
+`recurse_base` and `recurse_succ`; the other five wait on addition and order
+on `N`.
+
+**Five of the seven have a counterpart for Lean's `Nat`**, with
+`leanNatCast` in place of `natCast`; two of the five are partial. `natCast_add`
+and `natCast_nonneg` have none.
+
+| Comment in `Archimedean.lean` | For Lean's `Nat` | Where |
+|---|---|---|
+| `natCast_zero`, `natCast_succ` | `leanNatCast_zero`, `leanNatCast_add_one` | `Numerals.lean` |
+| `natCast_lt` (one direction, with `≤`) | `natCast_le_natCast` | `tests/MetricFit.lean` |
+| `archimedean_of_complete` | `exists_nat_gt` | `tests/MetricFit.lean` |
+| `exists_natCast_inv_lt` | inside `convergesTo_one_div` | `tests/MetricFit.lean` |
+
+So the mathematics is checked; what is missing is the statements for the
+project's own `N`. This is the seam recorded in Q110: two naturals and two
+casts.
+
+**Status:** answered; no Lean file changed.
+
+### Q115. Can sequences be indexed by the project's natural numbers (10 December 2026)
+
+**His words.** "Can we use our Natural Number for Sequences NaturalNumbers
+->RealNumbers and convergence work?"
+
+**Answer: yes, and it was checked.** A scratch file outside the project
+restates the sequence part of `tests/MetricFit.lean` with a system of
+natural numbers `N` as the index, and compiles with no error:
+
+```lean
+def ConvergesTo {N : Type w} [NaturalNumbers N] {X : Type u} {R : Type v} [OrderedField R]
+    [M : MetricSpace X R] (a : N → X) (x : X) : Prop :=
+  ∀ ε : R, 0 < ε → ∃ k : N, ∀ j : N, k ≤ j → dist (a j) x < ε
+```
+
+| Statement, index `N` | How it was proved |
+|---|---|
+| `isCauchy_of_convergesTo` | the proof for Lean's `Nat`, not one line changed |
+| `natCast_zero`, `natCast_succ` | `recurse_base`, `recurse_succ` |
+| `natCast_leanNatCast`: `natCast ↑k = ↑k` | induction on `k`; the two casts agree |
+| `natCast_le_natCast` | `leanNatCast_surjective`, `leanNatCast_le_iff`, then the `Nat` lemma |
+| `archimedean_of_complete` | from the `Nat` version through `natCast_leanNatCast` |
+| `convergesTo_one_div`, `isCauchy_one_div` | the proof for Lean's `Nat` with `natCast j` for `↑j` |
+
+Three of the seven comments of Q114 are in that list as theorems, for the
+project's `N` this time: `natCast_zero`, `natCast_succ` and
+`archimedean_of_complete`.
+
+**Why it works.** The definitions of convergence use only `≤` on the index.
+`N` already has what they need: `NumberSystems` is 61 of 61 with no hole,
+`N` is a total order (`Satisfies/TotalOrder.lean`), so `max k₁ k₂` of two
+indices is available, and a literal index `a 3` is accepted.
+`Theorems/LeanNatCast.lean` says every system of natural numbers is Lean's
+`Nat` with the elements renamed, with `+`, `*`, `≤`, `<` respected, so a
+fact about indices proved for Lean's `Nat` carries over in a few lines.
+
+**What it costs.**
+
+1. **The cast `natCast` rests on an open proof.** It is `recurse 0 (· + 1)`,
+   and `recurse` is chosen from the theorem `recursion` in
+   `Aim/PeanoSystem/Theorems/Recursion.lean`, which is open. `#print axioms`
+   on `natCast_zero` shows `sorryAx`. The cast through Lean's `Nat`,
+   `↑(toLeanNat n)`, shows none.
+2. **A sequence given by a first term and a rule** (`a₀ = 1`,
+   `aₙ₊₁ = aₙ / 2`; partial sums; powers) is a pattern match on Lean's `Nat`
+   and a `recurse` on `N`. So it also rests on `recursion`.
+3. **Induction is by `zero_induction`**, not by the patterns `zero` and
+   `succ k` of Lean's `Nat`.
+4. **Not yet on `N`:** the laws of `*` (there is no `Multiplication.lean`),
+   so `2 * n` as an index has no theorems; the theorems about `<` (Landau
+   11 to 16, 18, 20 to 26); the least element of a non-empty set (Theorem
+   27). `Ordering.lean` lists these as not in the file.
+5. **No subtraction on `N`.** A tail is written `a (n + k)`.
+6. **`Fin n` and the dimension of a vector stay Lean's `Nat`.** `toLeanNat`
+   is the bridge.
+7. **One more binder on every statement:** `{N : Type w} [NaturalNumbers N]`.
+
+**Out of date.** The comment in `Aim/Algebra/Archimedean.lean` says five of
+its seven statements "wait on addition and order on `N`". Addition and
+order on `N` are proved now (5 December 2026). They wait on nothing but
+`recursion`.
+
+**Not decided.** Whether sequences are indexed by `N`; which cast. No file
+in the project changed. The scratch file is
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\710205602834\scratchpad\OwnNatSequences.lean`.
+
+**Status:** answered and checked in scratch; his decision.
+
+### Q116. Sequences use the project's natural numbers; the order for today's proofs (10 December 2026)
+
+**His words.** "We will use ours. Today i will focus on multiplication and
+absolute value proofs today and get the Multiplication certificate on N
+complete. What is the order to process them"
+
+**Decided by him.** Sequences are indexed by a system of natural numbers
+`N`, not by Lean's `Nat` (Q115). Which cast is not decided.
+
+**How the order was found.** Every statement below was proved in a scratch
+file outside the project, in the order given, and a small Lean command
+listed which open lemmas each proof rests on, through the proved ones. The
+existing `Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md` says its own
+"Uses" column was not compiled; this was.
+
+**The three jobs do not depend on each other.** Multiplication on `N` needs
+nothing. The ordered-field multiplication lemmas and the absolute value
+lemmas each need the gate below and not each other.
+
+**A. Multiplication on `N`** (`[NaturalNumberMultiplication N]`; Landau §4,
+pp. 14 to 17, at base `0`). There is no `Theorems/Multiplication.lean`: the
+statements have to be written first. In scratch the eight proofs rest on no
+axiom at all.
+
+| # | Name | Statement | Proof |
+|---|---|---|---|
+| 1 | `zero_mul` | `0 * a = 0` | induction on `a`; `mul_succ` |
+| 2 | `succ_mul` | `succ a * b = a * b + b` | induction on `b`; `mul_succ`, `add_succ`, `add_assoc`, `add_comm` |
+| 3 | `mul_one` | `a * 1 = a` | `one_eq_succ_zero`, `mul_succ`, `zero_add` |
+| 4 | `one_mul` | `1 * a = a` | 2, 1 |
+| 5 | `mul_comm` (Theorem 29) | `a * b = b * a` | induction on `b`; 1, 2 |
+| 6 | `mul_add` (Theorem 30) | `a * (b + c) = a * b + a * c` | induction on `c`; `add_succ`, `mul_succ`, `add_assoc` |
+| 7 | `add_mul` | `(a + b) * c = a * c + b * c` | 5, 6 |
+| 8 | `mul_assoc` (Theorem 31) | `a * b * c = a * (b * c)` | induction on `c`; 6 |
+
+Each of 1, 3, 4, 5, 6, 7, 8 is followed by its instance (`IsZeroMul`,
+`IsMulOne`, `IsOneMul`, `IsMulComm`, `IsMulAdd`, `IsAddMul`, `IsMulAssoc`).
+`IsMulZero` is already there from the contract. Then the certificate is
+`instance : CommSemiring N := { }`, the same shape as
+`Satisfies/AddCancelCommMonoid.lean`. Not part of the certificate: Theorems
+32 to 36 (multiplication and `<`) and `x * y = 0 → x = 0 ∨ y = 0`; they
+wait for the theorems about `<`.
+
+**B. The gate: six open lemmas outside the two files.** Proved lemmas he
+already has cite them, so both files rest on them.
+
+| # | Lemma | File | Proof | Trap |
+|---|---|---|---|---|
+| G1 | `lt_of_le_not_ge` | `OrderTheory/Preorder.lean` | `IsLTIffLENotLE.lt_iff_le_not_le` | his `add_lt_add_right` cites it |
+| G2 | `neg_le_neg` | `Negation.lean` | add `-a + -b` to both sides with `add_le_add_right` | not from `neg_lt_neg`: that proof cites `neg_le_neg` |
+| G3 | `neg_pos` | `Negation.lean` | `neg_lt_neg` each way, `neg_neg`, `neg_zero` | not from `neg_pos_of_neg`: that proof cites `neg_pos` |
+| G4 | `sub_pos` | `Subtraction.lean` | `add_lt_add_right` with `b`, and with `-b` | |
+| G5 | `sub_lt_iff_lt_add` | `Subtraction.lean` | `add_lt_add_right` with `c`, and with `-c` | |
+| G6 | `lt_sub_iff_add_lt` | `Subtraction.lean` | the same | |
+
+Multiplication needs G1 to G4. Absolute value needs G2 and G3, and for
+`abs_sub_lt_iff` only also G5 and G6, which rest on G1.
+
+**C. `OrderedField/Multiplication.lean`, the eleven open, top to bottom.**
+The file order works as it stands.
+
+| # | Lemma | Uses |
+|---|---|---|
+| M1 | `mul_le_mul_of_nonneg_right` | cases `a = b`, `c = 0`, else `mul_lt_mul_of_pos_right`; the shape of his `mul_nonneg` |
+| M2 | `mul_le_mul_of_nonneg_left` | M1, `mul_comm` |
+| M3 | `mul_lt_mul_of_neg_left` | `mul_lt_mul_of_neg_right`, `mul_comm` |
+| M4 | `mul_le_mul_of_nonpos_right` | cases as M1, with `mul_lt_mul_of_neg_right` |
+| M5 | `mul_le_mul_of_nonpos_left` | M4, `mul_comm` |
+| M6 | `mul_lt_mul` | `mul_lt_mul_of_pos_right`, M2, `lt_of_lt_of_le` |
+| M7 | `mul_lt_mul'` | M1, `mul_lt_mul_of_pos_left`, `lt_of_le_of_lt` |
+| M8 | `lt_of_mul_lt_mul_left` | M2, `lt_of_not_ge`, `not_lt_of_ge` |
+| M9 | `lt_of_mul_lt_mul_right` | M8, `mul_comm` |
+| M10 | `mul_lt_mul_iff_of_pos_left` | M8, `mul_lt_mul_of_pos_left` |
+| M11 | `mul_lt_mul_iff_of_pos_right` | M9, `mul_lt_mul_of_pos_right` |
+
+**D. `AbsoluteValue.lean`, the eleven open, top to bottom.** The file
+order works as it stands. None uses M1 to M11.
+
+| # | Lemma | Uses |
+|---|---|---|
+| A1 | `abs_of_neg` | `abs_eq_neg_of_le_neg`, `neg_pos_of_neg`, `lt_trans` |
+| A2 | `abs_pos_of_pos` | `abs_of_nonneg` |
+| A3 | `abs_pos_of_neg` | A1, `neg_pos_of_neg` |
+| A4 | `abs_pos` | A2, A3, `abs_zero`, `lt_trichotomy` |
+| A5 | `abs_le_iff` | `le_abs_self`, `neg_le_abs_self`, `abs_le_of_le_of_neg_le`, G2 |
+| A6 | `abs_lt_iff` | the same with `neg_lt_neg`; back: `by_cases x ≤ -x` and the two evaluation lemmas |
+| A7 | `lt_abs` | `by_cases x ≤ -x`; `le_abs_self`, `neg_le_abs_self` |
+| A8 | `abs_sub_lt_iff` | A6, G5, G6, `add_comm` |
+| A9 | `abs_mul` | `lt_trichotomy` on `x` and on `y`; A1, `abs_of_nonneg`, the three sign lemmas of `Signs.lean`, `neg_mul`, `mul_neg` |
+| A10 | `abs_abs_sub_abs_le_abs_sub` | first `abs x - abs y ≤ abs (x - y)` from `abs_add_le` and `sub_add_cancel_right`; then `abs_le_of_le_of_neg_le`, `neg_sub`, `abs_sub_comm` |
+| A11 | `eq_of_forall_pos_abs_sub_lt` | A4, `sub_eq_zero_iff`, `lt_irrefl`; take `ε = abs (x - y)`, no halving |
+
+**After the six gate lemmas, all 22 rest on no open proof.** Counts after
+today, if all is done: `Multiplication.lean` 0 open, `AbsoluteValue.lean` 0
+open, and 6 fewer in `Preorder`, `Negation` and `Subtraction`.
+
+**Scratch files** (outside the project, his proofs are his to write):
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\710205602834\scratchpad\NatMul.lean`,
+`OrderGate2.lean`, `OrderMul.lean`, `OrderAbs.lean`, `OrderDeps.lean` in
+the same folder.
+
+**Status:** order given; nothing written under `Aim/`.

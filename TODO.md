@@ -996,6 +996,15 @@ Listing an item does not authorize work on it in an unrelated task.
   the validation files were not compiled against the new classes. The
   names that file cites were checked in a scratch file without Mathlib.
   Still to do: fix the `pushAttr` clash and build the validation package.
+- **The user returns to multiplication (10 December 2026):** "get the
+  Multiplication certificate on N complete". This is the certificate part
+  of stage 8: `zero_mul`, `succ_mul`, `mul_one`, `one_mul`, Theorems 29 to
+  31 (`mul_comm`, `mul_add`, `mul_assoc`) and `add_mul`, their instances,
+  and `CommSemiring N`. The eight proofs and the certificate were checked
+  in a scratch file in that order, on `[NaturalNumberMultiplication N]`,
+  with no axiom (notes Q116). Nothing is written under `Aim/`: there is no
+  `Theorems/Multiplication.lean` yet. Theorems 32 to 36 are not part of
+  this; they wait for the theorems about `<`.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.
@@ -1276,6 +1285,17 @@ Listing an item does not authorize work on it in an unrelated task.
   [WORK_ORDER.md](Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md); the
   older [worklist](Aim/Algebra/OrderedField_Lemmas.md), the reference sheet
   and the flashcard coverage do not list the added statements.
+- **Checked on 10 December 2026, for `Multiplication.lean` and
+  `AbsoluteValue.lean` only:** the 22 open statements in those two files
+  were proved in scratch in file order. They rest on six open lemmas
+  outside the two files: `lt_of_le_not_ge`
+  ([Preorder.lean](Aim/OrderTheory/Preorder.lean)), `neg_le_neg` and
+  `neg_pos` (Negation), `sub_pos`, `sub_lt_iff_lt_add` and
+  `lt_sub_iff_add_lt` (Subtraction). So those six are enough ahead of the
+  two files; the whole of Addition, Negation and Subtraction is not. Two
+  proofs must avoid a circle: `neg_le_neg` not from `neg_lt_neg`, and
+  `neg_pos` not from `neg_pos_of_neg`, because the proved ones cite them.
+  Notes Q116. `WORK_ORDER.md` is unchanged.
 
 ## ALG-002 — Absolute value below an ordered field
 
@@ -1434,6 +1454,17 @@ Listing an item does not authorize work on it in an unrelated task.
   sup/inf of empty set if we do reals"). Revisit when the real numbers are
   constructed. Until then diameter and distances stay relations (`IsDiam`,
   `IsSetDistance`, `IsPointDistance`). Notes Q80, Q104.
+- **Sequences are indexed by the project's natural numbers (10 December
+  2026), decided by the user** ("We will use ours."): a sequence is a
+  function `N → X` for a system of natural numbers `N`, not a function on
+  Lean's `Nat`. Checked in a scratch file first: the sequence part of
+  [tests/MetricFit.lean](tests/MetricFit.lean) restated for `N`, with
+  `1 / n` convergent and a Cauchy sequence (notes Q115). Not decided: the
+  cast. `natCast` of [Archimedean.lean](Aim/Algebra/Archimedean.lean) rests
+  on the open `recursion` of
+  [Recursion.lean](Aim/PeanoSystem/Theorems/Recursion.lean); the cast
+  through Lean's `Nat`, `↑(toLeanNat n)`, rests on no open proof. Nothing
+  is written under `Aim/`; the test file still uses Lean's `Nat`.
 - **Still not decided from the review of 10 December (notes Q79):** whether
   `RealNumbers` is used or deleted; how the metric-space statements go on
   the pair (notes Q100). Evidence for the entries above: `lake build` (206 jobs),
