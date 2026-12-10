@@ -6066,3 +6066,401 @@ open, and 6 fewer in `Preorder`, `Negation` and `Subtraction`.
 the same folder.
 
 **Status:** order given; nothing written under `Aim/`.
+
+### Q117. First try at `Norm`: `X` has no `+` and no `0` (10 December 2026)
+
+**His words.** "What did i do wrong, and how do i make X
+Vector<OrdereredField u>???"
+
+**The code that failed**, in `Aim/NormedSpaces/Norms/Norm.lean`:
+
+```lean
+structure Norm (X : Type u) (R : Type v) [OrderedField R] where
+  norm_length : X → R
+  norm_length_pos : ∀ x : X, norm_length x ≥ 0
+  norm_length_self : ∀ x : X, norm_length x = 0 → x = 0
+  norm_length_nonneg : ∀ x : X, norm_length x >= 0
+  length_triangle : ∀ x y z : X, norm_length (x + y) ≤ norm_length x + norm_length y
+```
+
+**The messages** (`lake build Aim.NormedSpaces.Norms.Norm`):
+
+```
+Norm.lean:51:54: failed to synthesize instance of type class
+  OfNat X 0
+Norm.lean:55:46: failed to synthesize instance of type class
+  HAdd X X ?m.18
+```
+
+**The cause.** `X : Type u` is a bare set. Nothing says its elements can be
+added or that it has a zero, so `x = 0` and `x + y` mean nothing. `Metric`
+got away with a bare `X` because a metric uses no operation on the points.
+A norm uses three: `+`, `0` and `a • x`.
+
+**The answer to "how do I make `X` a vector space over `R`".** It is not
+written as a type of `X`. It is two more facts about `X` in square
+brackets, after the one about `R`:
+
+```lean
+structure Norm (X : Type u) (R : Type v) [OrderedField R] [AddCommGroup X] [VectorSpace R X] where
+```
+
+`[AddCommGroup X]` gives `+`, `0` and `-x`. `[VectorSpace R X]` gives
+`a • x` for `a : R`. The scalars come first in `VectorSpace R X`. The order
+of the brackets matters: `VectorSpace R X` needs the other two before it.
+An ordered field is a field, so `[OrderedField R]` is enough for the
+scalars.
+
+**What else is off in the fields.**
+
+1. `norm_length_pos` and `norm_length_nonneg` are the same statement
+   (`≥ 0` twice). One goes. "pos" would be `> 0`, which is false at `0`.
+2. The second axiom of Definition 1.7.1 is missing: `‖a • x‖ = |a| * ‖x‖`.
+   In Lean the pieces are `a • x` and `abs a`.
+3. `length_triangle` binds `z` and never uses it. It came from the metric,
+   where the triangle has three points. The norm's has two.
+4. `norm_length x = 0 → x = 0` alone is enough. The other half, `‖0‖ = 0`,
+   follows from axiom 2 with `a = 0`, so it is a theorem. The `↔` form is
+   what the book writes and also compiles.
+
+**Names.** The sketch of 7 December in
+`architecture/spaces-and-euclidean-notes.md` uses Mathlib's:
+`norm_nonneg`, `eq_zero_of_norm_eq_zero`, `norm_smul`, `norm_add_le`.
+
+**Checked.** A scratch file with the header above and the four axioms
+compiles with no error, and `Norm (R2 F) F` is accepted, so `R2` is a
+vector space the structure can be used on. The file is
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\985926759147\scratchpad\NormFit.lean`.
+
+**Status:** answered; `Norm.lean` is his to fix and does not build yet, so
+the full `lake build` fails until it does.
+
+### Q118. How to write scalar multiplication in the norm axiom (10 December 2026)
+
+**His words.** "how do i used scalar multiply?" with the line
+
+```lean
+norm_scalar_multiple_length : ∀ x : X, ∀ r : R, norm_length (smul_apply r x) = abs r * (norm_length x)
+```
+
+**The trouble.** `smul_apply` is not the operation. It is a theorem,
+`Vector.smul_apply` in `Aim/Algebra/CoordinateSpace/VectorOperations.lean`:
+entry `i` of `c • v` is `c * v i`. It is about `Vector F n` only, and a
+theorem cannot stand where a vector is wanted. Lean's message on the line:
+"Function expected at `smul_apply`".
+
+**The answer.** The operation is the symbol `•`, written between the scalar
+and the vector, scalar first: `r • x`. In VS Code it is typed `\smul`. It
+is there because of `[VectorSpace R X]` in the header, which extends
+`SMul R X`. The line becomes
+
+```lean
+norm_scalar_multiple_length : ∀ x : X, ∀ r : R, norm_length (r • x) = abs r * (norm_length x)
+```
+
+The rest of his line was right, `abs r` included. The function behind the
+symbol is `SMul.smul r x`; `r • x = SMul.smul r x` holds by `rfl`. The
+symbol is what the laws in `VectorSpace` are stated with, so use the symbol.
+
+**How to tell a theorem from an operation by its name.** `smul_apply`,
+`smul_add`, `add_smul`, `one_smul` each name a fact: the pieces of the
+statement, left to right. The operation itself has a symbol (`+`, `*`, `•`)
+and no such name in the statements.
+
+**Also seen.** The header now has `[AddCommGroup X] [VectorSpace R X]` and
+`Norm.lean` builds. Still there from Q117: the field is named
+`norm_length_pos` and states `≥ 0`.
+
+**Checked.** His structure with the line above compiles in
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\985926759147\scratchpad\NormSmul.lean`.
+
+**Status:** answered; the line is his to put in.
+
+### Q119. The fields of `Norm` get Mathlib's names (10 December 2026)
+
+**His words.** "lets give it the math lib names"
+
+**Done, at his word, by Claude.** Names only; each statement is as he wrote
+it.
+
+| His name | Now | Mathlib |
+|---|---|---|
+| `norm_length` | `norm` | `norm` |
+| `norm_length_pos` | `norm_nonneg` | `norm_nonneg` |
+| `norm_scalar_multiple_length` | `norm_smul` | `norm_smul` |
+| `norm_self_zero_iff_zero` | `norm_eq_zero_iff` | `norm_eq_zero` |
+| `norm_length_triangle` | `norm_add_le` | `norm_add_le` |
+
+**The one departure.** Mathlib's `norm_eq_zero` is a `↔` with no `iff` in
+its name. The project's rule (`conventions.json`, naming, local
+differences) is that every `↔` statement has `iff` in its name, so the
+field is `norm_eq_zero_iff`.
+
+**How the names are read.** Each is the statement, left to right, with the
+symbols spelled out: `norm_add_le` is "norm of a sum is at most ...",
+`norm_smul` is "norm of a scalar multiple", `norm_nonneg` is "a norm is not
+negative".
+
+**Also changed on the same line.** The file on disk still had
+`smul_apply r x` (Q118). It is `r • x` now, as the rename could not be
+built otherwise.
+
+**Where the statements still differ from Mathlib's**, left as he wrote
+them: `norm x ≥ 0` (Mathlib writes `0 ≤ ‖x‖`); the vector before the scalar
+in `norm_smul` (Mathlib takes the scalar first); `abs r` (Mathlib writes
+`‖r‖`, the norm of the scalar). Mathlib's `Norm` is also a different
+thing: a class with the one field `norm`, there for the notation `‖x‖`.
+The axioms live in its `NormedAddCommGroup` and `NormedSpace`.
+
+**Checked.** `lake build`, and `python scripts/check_conventions.py`.
+
+**Status:** done.
+
+### Q120. Reading Mathlib's normed and Banach pages: what the shape is (10 December 2026)
+
+**His words.** "That isn't that bad. They are mashing up a lot of idea in
+these so they are as rich as possible mathematically, and then expose other
+bits as for lack of a better word a pointer into the richer structure. They
+have Norm and Normed Space slightly different usages. Vector and metric as
+first class citizen. And the actual way I want to declare my 'static type
+instances'. But i can't have as much advanced math as they have, I simply
+don't know it."
+
+**His reading is right.** In Mathlib's words:
+
+- "Mashing up, then a pointer into the richer structure": the richer class
+  stores the data of the poorer one, with one axiom saying the two agree,
+  and an instance hands the poorer one back. `NormedAddCommGroup` stores
+  `dist` with `dist_eq`. The "pointer" is that instance. His own
+  `MetricSpace` already does this: it stores `toTopologicalSpace`, with
+  `isOpen_iff_ballOpen`, and the instance is declared under it.
+- "Norm and NormedSpace, different usages": Mathlib's `Norm` is one
+  function and no axiom, there for the notation. `NormedAddCommGroup` has
+  the axioms that mention `+` only. `NormedSpace` adds the one axiom about
+  scalars, as his `VectorSpace` adds the scalar axioms to `AddCommGroup`.
+- "Static type instances": `[NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  [CompleteSpace E]`, the way he already writes
+  `[AddCommGroup V] [VectorSpace F V]`.
+
+**One difference from his file.** His `Norm X R` is a structure, like his
+`Metric X R`: a value, so two norms on one set are two values. Mathlib's
+classes allow one norm per type. He has both forms for the metric
+(`Metric` and `MetricSpace`); for the norm he has the first so far.
+
+**On "I can't have as much advanced math".** The shape and the advanced
+mathematics are separate. The shape is: store it, state that it agrees,
+give the instance. That needs nothing he lacks. What is advanced in
+Mathlib is the generality poured into the shape: uniform spaces and
+filters for completeness, seminorms and pseudometrics, distances that may
+be infinite, scalar fields with a norm of their own. With one ordered
+field of scalars, `abs`, and completeness by Cauchy sequences, none of it
+is needed.
+
+**Status:** a discussion; nothing decided and nothing written under `Aim/`.
+
+### Q121. Mathlib's norm on the real numbers: "that is essentially me (X,d)" (10 December 2026)
+
+**His words.** "that is essentially me (X,d)", about this from Mathlib:
+
+```lean
+instance norm : Norm ℝ where
+  norm r := |r|
+
+@[simp]
+theorem norm_eq_abs (r : ℝ) : ‖r‖ = |r| :=
+  rfl
+
+instance normedAddCommGroup : NormedAddCommGroup ℝ :=
+  ⟨fun _r _y => by rw [Real.dist_eq, ← abs_neg, neg_sub, add_comm, sub_eq_add_neg, norm_eq_abs]⟩
+```
+
+**Answer: yes as mathematics, and the nearest thing in his files is the
+instance, not the pair.** It says "the real numbers with the absolute
+value", which a book writes `(ℝ, |·|)`. In Lean it is the class form: the
+type `ℝ` is the space and Lean looks the structure up from the type. That
+is his `MetricSpaces.RealLine` and `VectorSpaces.R2`. His pair `(X, d)` is
+`BundledMetricSpace`, where the space is a value and its points have the
+type `M.carrier`. Same pairing; in one it is kept in Lean's table of
+instances, one per type, and in the other in a value, as many as wanted.
+`instMetricSpace` already carries his pair to the class.
+
+**Line by line.**
+
+1. `instance norm`: the function only, no axiom. Like his
+   `absolute_distance`.
+2. `norm_eq_abs`: what the notation unfolds to. True by definition (`rfl`).
+3. `normedAddCommGroup`: one proof is given and nothing else. It is the
+   agreement axiom `dist x y = ‖-x + y‖`. The group and the metric of `ℝ`
+   were already there and Lean finds them. Same move as his
+   `MetricSpaces.RealLine`, which is handed `TopologicalSpaces.RealLine`
+   and owes `isOpen_iff_ballOpen`.
+
+**What differs from his `Norm`.** No norm axiom is proved in the paste: not
+`norm_nonneg`, not the triangle inequality, not `norm_eq_zero`. Mathlib's
+class is "a metric, a group, a norm function, and `dist_eq`", so the norm
+axioms are theorems that come from the metric axioms. Ó Searcóid goes the
+other way (Theorem 1.7.2: the norm axioms give the metric), and so does
+his `Norm`, which lists the axioms. The rewrite chain in the paste shows
+the statement is written with `-x + y`, not `x - y`.
+
+**Status:** a discussion; nothing decided and nothing written under `Aim/`.
+
+### Q122. Direction: his own form for now, tidy up later (10 December 2026)
+
+**His words.** "So for right now I think we are good my way, because I
+havent read about fitlers etc...As we progress we will tidy up. The good
+thing about proof systems is they are known correct. I do like their
+Concept of a 'NormedField' and including the metric into the norm because
+norm_induces metric. I had wanted a theorem like induced_metric. So will
+will allow deviation for the stuff post analysis as I am still very much
+wip learning it. I am just trying to get me a project to learn :)"
+
+**What he decided.**
+
+- `Norm X R` stays as he wrote it: a structure that lists the norm axioms.
+  No filters and no uniform spaces.
+- For the material after analysis (normed spaces, Banach spaces and
+  beyond) the project may deviate from Mathlib's form. It is tidied up as
+  he learns more.
+
+**What he said he likes, with nothing changed for it.**
+
+- Mathlib's normed field: the scalars carry a norm of their own. In his
+  files the scalars are an ordered field and `abs` does that job, which is
+  why `norm_smul` reads `abs r * norm x`.
+- The metric stored with the norm, because the norm gives the metric.
+- A theorem like `induced_metric`. In the book it is Ó Searcóid,
+  Theorem 1.7.2 (p. 16): `(a, b) ↦ ‖a - b‖` is a metric, called the metric
+  determined by the norm (Definition 1.7.3). In his form it would take a
+  `Norm X R` and give a `Metric X R`. `Norm.lean` already imports `Metric`
+  for it. Not written.
+
+**On "known correct".** Lean checks every proof against the definitions
+as they are written. So tidying up later is safe: change a definition and
+every proof that no longer holds is reported. Two things it does not
+check: that a definition says what the book means, and anything under a
+`sorry`.
+
+**Status:** recorded as his direction. No Lean file changed.
+
+### Q123. The induced metric, the normed space, and `R2` as the first one (10 December 2026)
+
+**His words.** "add induced metric and o searcoid theorem. I am happy i
+almost figured out defining a non-trivial math object. Also add Naormed
+space (will be a vectorspace -w- a norm. And of course R2 will be our
+default one. Now i get back to proving"
+
+**Written by Claude, at his word. The proofs are his.**
+
+| What | Where | Open |
+|---|---|---|
+| `Norm.inducedMetric`: `dist x y = norm (x + -y)` | `Norms/Norm.lean` | 5 |
+| `class NormedSpace X R`, `export NormedSpace (norm)`, `NormedSpace.toNorm` | `Spaces/NormedSpaces.lean` | 0 |
+| `NormedSpaces.R2`, with the Euclidean norm | `Spaces/NormedR2.lean` | 4 |
+
+**The induced metric is a `def`, and its five fields are the theorem.**
+Theorem 1.7.2 says "this function is a metric". A `Metric X R` is the
+function with the five proofs, so building one is proving the theorem.
+
+**Why `x + -y` and not `x - y`.** An abelian group has no `-` between two
+elements in this project yet (`Aim/Algebra/Structures/Group.lean`, "Not
+here"). A field has one, and so has `Vector F n`. On `R2` the two agree.
+
+**How the class is used.**
+
+```lean
+example {X : Type u} {R : Type v} [OrderedField R] [AddCommGroup X] [VectorSpace R X]
+    [NormedSpace X R] (x y : X) : norm (x + y) ≤ norm x + norm y := by
+  exact NormedSpace.norm_add_le x y
+```
+
+`norm x` is bare; an axiom is `NormedSpace.norm_add_le`. `R` is an
+`outParam`, as in `MetricSpace`, so `norm x ≥ 0` needs no type on `0`.
+The metric of a normed space is `NormedSpace.toNorm.inducedMetric`.
+
+**A hint for the five proofs, no more.** Four are a few lines from the
+axioms of `Norm` and of a group. `dist_comm` is the long one: it needs
+`norm (-v) = norm v`, and that needs `(-1) • v = -v`, which no file has
+yet. It comes from `add_smul`, `one_smul` and `0 • v = 0`.
+
+**Not done, because not asked.** No instance makes a normed space a metric
+space, and the class stores no metric. The Euclidean norm for `R2` is
+Claude's choice of "default"; he named the space, not the norm. The four
+axioms of `R2` were not proved in scratch; the triangle inequality is
+Cauchy–Schwarz.
+
+**Checked.** `lake build` (218 jobs), `check_conventions.py` PASS. The five
+fields of the induced metric were proved in
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\985926759147\scratchpad\Induced.lean`;
+that proof rests on the open `zero_le_one`. The fit check is `NormedFit.lean`
+in the same folder.
+
+**Status:** written; nine holes open for him.
+
+### Q124. Why Mathlib writes the distance as `‖-x + y‖` (10 December 2026)
+
+**His words.** "Mathlib defined things a bit weird like ||-x + y|| or maybe
+that was backwards. But the comment in the code said for left
+multiplication. why?"
+
+**He read it right.** Mathlib's axiom is `dist x y = ‖-x + y‖`, and for a
+group written with `*` it is `dist x y = ‖x⁻¹ * y‖`. The file is
+`Mathlib/Analysis/Normed/Group/Defs.lean`, read on that day; its note says
+the convention "means that the distance is invariant under left addition".
+
+**Why.** Mathlib's normed groups need not be commutative. Then there are
+two candidates and they are different functions:
+
+- `‖x⁻¹ * y‖`. Multiply both points on the left by `z`:
+  `(z * x)⁻¹ * (z * y) = x⁻¹ * z⁻¹ * z * y = x⁻¹ * y`. The distance does
+  not change. Left multiplication is an isometry.
+- `‖x * y⁻¹‖`. The same holds for multiplying on the right, and fails on
+  the left.
+
+They chose the left one. Their example is a group of words, where the
+length of a word is its norm: `w` and `w * s`, a word and the word with
+one more letter `s`, should be at distance `1`. With the first formula
+`w⁻¹ * (w * s) = s`, of length `1`. With the second,
+`w * (w * s)⁻¹ = w * s⁻¹ * w⁻¹`, which can be long.
+
+`-x + y` is the same formula written with `+`.
+
+**For his files it changes nothing.** His `X` is an abelian group, so
+`-x + y = y + -x`, and `norm (y + -x) = norm (x + -y)` (that is
+`dist_comm`). His `norm (x + -y)` is the book's `‖a - b‖` and gives the
+same distance as Mathlib's.
+
+**Status:** answered.
+
+### Q125. Will the left/right question come back with matrices (10 December 2026)
+
+**His words.** "When I do Matrices will this come back and have to be
+resolved?"
+
+**Answer: not in the distance.** The left/right choice of Q124 is about
+the operation used inside the distance. For matrices as a normed space
+that operation is addition: `dist A B = norm (A + -B)`. Matrix addition is
+commutative, so there is one formula and nothing to choose. The matrices
+of one shape are a vector space, so `Norm`, `Norm.inducedMetric` and
+`NormedSpace` apply to them as written, and so do `0 • v = 0` and
+`(-1) • v = -v` once they are proved.
+
+**Where "not commutative" does come back with matrices.**
+
+1. The product itself: `A * B ≠ B * A`. Every law with two sides is two
+   statements (left and right distributivity, left and right inverse). The
+   project already keeps a left and a right class for such laws.
+2. The structure: square matrices are a ring whose multiplication is not
+   commutative. `Field` assumes it is, so matrices need a ring that is not
+   a field. No such class exists yet.
+3. The norm of a product: `norm (A * B) ≤ norm A * norm B`. It is an
+   inequality, and it reads the same from both sides, so no choice there.
+4. Which side a matrix acts on: `A` times a column vector, on the left.
+
+**The one place the Q124 choice itself could return.** A distance on a
+group of invertible matrices under multiplication, defined from the group
+and not from the matrix space. That is Lie theory, not matrices. The usual
+distance there is still `norm (A + -B)`, taken from the matrix space; that
+last sentence is Claude's expectation and was not checked in a book.
+
+**Status:** answered; nothing to resolve now.

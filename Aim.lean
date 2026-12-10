@@ -20,6 +20,8 @@ import Aim.ProofTheory.ProofTheoryAggregator
 import Aim.ModelTheory.ModelTheoryAggregator
 import Aim.MetricSpaces.MetricSpacesAggregator
 import Aim.Topology.TopologyAggregator
+import Aim.NormedSpaces.NormedSpacesAggregator
+import Aim.BanachSpaces.BanachSpacesAggregator
 import Aim.Analysis.AnalysisAggregator
 import Aim.DifferentialEquations.DifferentialEquationsAggregator
 import Aim.LieTheory.LieTheoryAggregator

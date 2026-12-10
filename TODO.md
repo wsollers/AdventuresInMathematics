@@ -1396,6 +1396,86 @@ Listing an item does not authorize work on it in an unrelated task.
   continuity: `ConvergesTo`, `IsCauchy` and their two statements are in
   [CantorBaire.lean](CantorBaire.lean), which stays outside the root imports,
   as does `Aim/NumberSystems/RealNumbers/`.
+- **Folders for normed spaces and Banach spaces (10 December 2026), at the
+  user's word** ("Vector Spaces, and metrics. -> Add folders under Aim/ for
+  NormedSpaces and BanachSpaces. Add folders under NormedSpaces call Norms
+  and Spaces, And Spaces for Banach. add the boilerplate and wire in"):
+  `Aim/NormedSpaces/` has `Norms/` with
+  [Norm.lean](Aim/NormedSpaces/Norms/Norm.lean) and `Spaces/` with
+  [NormedSpaces.lean](Aim/NormedSpaces/Spaces/NormedSpaces.lean);
+  `Aim/BanachSpaces/` has `Spaces/` with
+  [BanachSpaces.lean](Aim/BanachSpaces/Spaces/BanachSpaces.lean). Each file
+  has a header, a module docstring and an empty `namespace Aim`; none has a
+  declaration. Each folder has its aggregator, and `Aim.lean` imports
+  [NormedSpacesAggregator](Aim/NormedSpaces/NormedSpacesAggregator.lean) and
+  [BanachSpacesAggregator](Aim/BanachSpaces/BanachSpacesAggregator.lean)
+  after topology. Imports: `Norm.lean` takes the vector space and the
+  structure `Metric`; `NormedSpaces.lean` takes `Norm.lean` and the class
+  `MetricSpace`; `BanachSpaces.lean` takes `NormedSpaces.lean`. The
+  docstrings were written from Ó Searcóid, *Metric Spaces*, Definition
+  1.7.1, Theorem 1.7.2 and Definition 1.7.3 (pp. 16 and 17) and the
+  definition of complete on p. 167, read in the library that day. This
+  places the two subjects at the top level of `Aim/`, where the table of
+  6 December had them under `Aim/Analysis/`. Not decided: how the class of
+  a normed space is written (the form that stores its metric is still
+  recommended and not confirmed), a source for the definition of a Banach
+  space, and where Cauchy sequences and completeness go (they are in
+  `CantorBaire.lean`, outside the root imports). Inner-product and Hilbert
+  spaces have no folder. This is layout only: it adds no statement and is
+  not a step in the order of work. Evidence: `lake build` (217 jobs),
+  `check_conventions.py` PASS (240 files) and `build_notation.py --check`.
+  **Later the same day the user wrote the structure `Norm X R`** in
+  [Norm.lean](Aim/NormedSpaces/Norms/Norm.lean), for
+  `[OrderedField R] [AddCommGroup X] [VectorSpace R X]`, with the three
+  axioms of Definition 1.7.1. At his word ("lets give it the math lib
+  names") Claude renamed its fields: `norm`, `norm_nonneg`, `norm_smul`,
+  `norm_add_le` are Mathlib's names, and `norm_eq_zero_iff` is Mathlib's
+  `norm_eq_zero` with `iff` by the project's rule for `↔` statements.
+  It adds no proof hole and nothing is stated about a norm yet. Notes Q117
+  to Q119.
+- **Direction for normed and Banach spaces (10 December 2026), by the
+  user:** "for right now I think we are good my way, because I havent read
+  about fitlers etc...As we progress we will tidy up" and "will allow
+  deviation for the stuff post analysis as I am still very much wip
+  learning it". So `Norm X R` stays a structure that lists the norm axioms,
+  and the material after analysis may deviate from Mathlib's form until he
+  has learned more. He also said he likes Mathlib's normed field and the
+  metric stored with the norm ("because norm_induces metric"), and that he
+  "had wanted a theorem like induced_metric"; that theorem is Ó Searcóid,
+  Theorem 1.7.2. None of the three is written, and his words do not ask
+  for them now. The form of a normed space that stores its metric stays as
+  it was: recommended on 7 December, liked on 10 December, not written.
+  Notes Q120 to Q122.
+- **Induced metric, normed space and `R2` (10 December 2026), at the user's
+  word** ("add induced metric and o searcoid theorem ... Also add Naormed
+  space (will be a vectorspace -w- a norm. And of course R2 will be our
+  default one"). Written by Claude, with the proofs left to him:
+  - `Norm.inducedMetric` in [Norm.lean](Aim/NormedSpaces/Norms/Norm.lean):
+    from a `Norm X R`, the `Metric X R` with `dist x y = norm (x + -y)`
+    (Ó Searcóid, Theorem 1.7.2 and Definition 1.7.3). The five metric
+    axioms are open. All five were proved in a scratch file, so each is
+    provable as stated; that proof rests on one open proof of the project,
+    `zero_le_one`. The difference is `x + -y` because an abelian group has
+    no `Sub` here.
+  - The class `NormedSpace X R` in
+    [NormedSpaces.lean](Aim/NormedSpaces/Spaces/NormedSpaces.lean): the norm
+    and its four axioms, with the names and statements of `Norm`; `R` is an
+    `outParam`; `norm` is exported; `NormedSpace.toNorm` gives the `Norm`.
+    No open proof. The class stores no metric, and no instance makes a
+    normed space a metric space: neither was asked for.
+  - `NormedSpaces.R2` in
+    [NormedR2.lean](Aim/NormedSpaces/Spaces/NormedR2.lean):
+    `NormedSpace (R2 F) F` with the Euclidean norm `Vector.euclideanNorm`
+    (Example 1.7.4). The four axioms are open and were not proved in
+    scratch; the triangle inequality needs Cauchy–Schwarz. The Euclidean
+    norm is Claude's choice of "default"; the user named the space, not the
+    norm. The file imports `Aim/Analysis/Euclidean`.
+  Completion condition: the nine holes proved. Evidence: `lake build`
+  (218 jobs), `check_conventions.py` PASS (241 files), and a scratch fit
+  check (`norm v` on `R2`, `norm v = Vector.euclideanNorm v` by `rfl`, the
+  induced metric of `R2`). `proof_status.py` counts 411 of 872 with a hole.
+  Notes Q123.
+  Tracked from here on as NORM-001, with the points for him to check.
 - **Topology cleared (10 December 2026), at the user's word** ("I want the
   extras in topology to be cleared"): the 17 statements about interior,
   closure and boundary and the file `Product.lean` (the product topology on
@@ -1727,6 +1807,61 @@ Listing an item does not authorize work on it in an unrelated task.
   Temporary Mathlib worked examples were discussed, but are not authorized
   by this roadmap update. No Lean declarations or LaTeX examples are added
   by this planning task.
+
+## NORM-001 — Normed spaces: the norm, the induced metric, and `R2`
+
+- **Status:** active (10 December 2026). Opened at the user's word ("add
+  those to the Normed space todo"); the history of that day is under
+  ANA-001.
+- **Scope:** what is in `Aim/NormedSpaces` today: the structure `Norm X R`
+  (written by the user) and `Norm.inducedMetric` in
+  [Norm.lean](Aim/NormedSpaces/Norms/Norm.lean); the class `NormedSpace X R`
+  and `NormedSpace.toNorm` in
+  [NormedSpaces.lean](Aim/NormedSpaces/Spaces/NormedSpaces.lean); and
+  `NormedSpaces.R2` in
+  [NormedR2.lean](Aim/NormedSpaces/Spaces/NormedR2.lean). Banach spaces are
+  not part of this item.
+- **Completion condition:** the nine holes proved: the five metric axioms
+  of `Norm.inducedMetric` (Ó Searcóid, Theorem 1.7.2) and the four norm
+  axioms of `NormedSpaces.R2`.
+- **Direction:** his own textbook form; deviation from Mathlib is allowed
+  here and tidied up later (ANA-001, 10 December; notes Q122).
+- **To check, by the user.** Each is a choice Claude made or left open on
+  10 December. None is a commitment to change anything.
+  1. **The norm on `R2`.** He named the space ("R2 will be our default
+     one"), not the norm. Claude took the Euclidean norm,
+     `Vector.euclideanNorm` (Ó Searcóid, Example 1.7.4). The cost: the file
+     imports `Aim/Analysis/Euclidean` and the borrowed square root
+     (BOR-001), and the triangle inequality needs Cauchy–Schwarz. The
+     taxicab and maximum norms of
+     [CoordinateDistances.lean](Aim/MetricSpaces/Metric/CoordinateDistances.lean)
+     need neither.
+  2. **A normed space as a metric space.** No instance gives
+     `MetricSpace X R` from `NormedSpace X R`, and the class stores no
+     metric. The metric is the value `NormedSpace.toNorm.inducedMetric`.
+     The form that stores the metric is recommended (7 December), liked by
+     him (10 December) and not written. A Banach space needs one of the
+     two.
+- **Needed by the five proofs and in no file.** Each was proved in a
+  scratch file from the axioms of a vector space and of a group.
+  1. `0 • v = 0`.
+  2. `(-1) • v = -v`, from `add_smul`, `one_smul` and the first.
+  3. `norm (-v) = norm v`, from the second, `norm_smul` and `abs (-1) = 1`.
+     `dist_comm` uses it.
+  Where they go is not decided: the first two are about every vector space
+  and there is no file of theorems for `VectorSpace` yet.
+- **Standing in the way.**
+  - An abelian group has no `Sub`
+    ([Group.lean](Aim/Algebra/Structures/Group.lean), "Not here"), so the
+    induced distance is written `norm (x + -y)`.
+  - `zero_le_one` in
+    [Signs.lean](Aim/Algebra/Theorems/OrderedField/Signs.lean) is open, and
+    the third lemma above rests on it.
+- **Not checked.** The four axioms of `NormedSpaces.R2` were not proved in
+  scratch.
+- **Context:** notes Q117 to Q124 of
+  [the working notes](Aim/Topology/Topology/NOTES.md);
+  [spaces and Euclidean notes](architecture/spaces-and-euclidean-notes.md).
 
 ## ODE-001 — Linear ordinary differential equations for Coddington, chapters 2 and 3
 

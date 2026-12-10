@@ -192,6 +192,13 @@ Whatever needs the order or the completeness of the scalars is not.
 The folders in this table were put in place on 6 December 2026; see
 "Layout prepared for the implementation discussion" below.
 
+Changed on 10 December 2026, at the user's word: normed spaces and Banach
+spaces are subjects of their own at the top level, not under
+`Aim/Analysis/`. `Aim/NormedSpaces/` has `Norms/` and `Spaces/`, the layout
+of `Aim/MetricSpaces/` with `Norms/` in the place of `Metric/`, and
+`Aim/BanachSpaces/` has `Spaces/`. The files have no declarations.
+Inner-product and Hilbert spaces still have no folder.
+
 Imports run one way. The metric folder imports sets and algebra. `Topology/`
 imports sets only. One joining file imports both. `Analysis/` imports the
 metric folder.

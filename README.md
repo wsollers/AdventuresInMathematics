@@ -149,7 +149,18 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Topology/Compactness.lean`](Aim/Topology/Compactness.lean) — Open covers, finite subcovers, compact subsets.
    - [`Aim/Topology/Connectedness.lean`](Aim/Topology/Connectedness.lean) — Connected and path-connected spaces.
    - [`Aim/Topology/TopologyAggregator.lean`](Aim/Topology/TopologyAggregator.lean) — Aggregator.
-17. **Real Analysis** (stubs)
+17. **Normed Spaces** (declarations in `namespace Aim`)
+   - [`Aim/NormedSpaces/Norms/Norm.lean`](Aim/NormedSpaces/Norms/Norm.lean) — What a norm on a vector space is, the theorems that hold for every norm, and examples of norms (Ó Searcóid, section 1.7). It imports the vector space and the metric and does not depend on topology. Holds the structure `Norm` and `Norm.inducedMetric`, the metric determined by a norm (Theorem 1.7.2); its five parts are open.
+   - [`Aim/NormedSpaces/Norms/NormsAggregator.lean`](Aim/NormedSpaces/Norms/NormsAggregator.lean) — Aggregator.
+   - [`Aim/NormedSpaces/Spaces/NormedSpaces.lean`](Aim/NormedSpaces/Spaces/NormedSpaces.lean) — The class `NormedSpace`, a vector space for which a norm has been specified, and `NormedSpace.toNorm`.
+   - [`Aim/NormedSpaces/Spaces/NormedR2.lean`](Aim/NormedSpaces/Spaces/NormedR2.lean) — `NormedSpaces.R2`, the first normed space: the vectors with two entries with the Euclidean norm. Its four axioms are open.
+   - [`Aim/NormedSpaces/Spaces/SpacesAggregator.lean`](Aim/NormedSpaces/Spaces/SpacesAggregator.lean) — Aggregator.
+   - [`Aim/NormedSpaces/NormedSpacesAggregator.lean`](Aim/NormedSpaces/NormedSpacesAggregator.lean) — Aggregator.
+18. **Banach Spaces** (`namespace Aim`; scaffold, no declarations)
+   - [`Aim/BanachSpaces/Spaces/BanachSpaces.lean`](Aim/BanachSpaces/Spaces/BanachSpaces.lean) — The Banach space, a normed space that is complete as a metric space. No declarations yet.
+   - [`Aim/BanachSpaces/Spaces/SpacesAggregator.lean`](Aim/BanachSpaces/Spaces/SpacesAggregator.lean) — Aggregator.
+   - [`Aim/BanachSpaces/BanachSpacesAggregator.lean`](Aim/BanachSpaces/BanachSpacesAggregator.lean) — Aggregator.
+19. **Real Analysis** (stubs)
    - [`Aim/Analysis/Sequences.lean`](Aim/Analysis/Sequences.lean) — Real sequences, Monotone Convergence, Bolzano-Weierstrass.
    - [`Aim/Analysis/Series.lean`](Aim/Analysis/Series.lean) — Infinite series, Root/Ratio/Comparison tests.
    - [`Aim/Analysis/Limits.lean`](Aim/Analysis/Limits.lean) — $\varepsilon$-$\delta$ functional limits, continuity, IVT, EVT.
@@ -159,15 +170,15 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Analysis/Discrete/DiscreteAggregator.lean`](Aim/Analysis/Discrete/DiscreteAggregator.lean) — Discrete analysis aggregator.
    - [`Aim/Analysis/Euclidean/Euclidean.lean`](Aim/Analysis/Euclidean/Euclidean.lean) — The Euclidean norm, metric and space on the vectors with `n` entries; the proofs are open. The square root comes from `Aim/Borrowed/SquareRoot.lean`.
    - [`Aim/Analysis/AnalysisAggregator.lean`](Aim/Analysis/AnalysisAggregator.lean) — Aggregator.
-18. **Differential Equations** (placeholders)
+20. **Differential Equations** (placeholders)
    - A sibling of analysis, because it depends on both analysis and linear algebra. Each theorem has one home: Picard's theorem lives here and cites the contraction mapping theorem in analysis.
    - [`Aim/DifferentialEquations/ODE/`](Aim/DifferentialEquations/ODE/) — Ordinary differential equations, one placeholder file per subfolder: `FirstOrder`, `LinearHigherOrder`, `Systems`, `ExistenceUniqueness`, `Qualitative`, `Series`, `Laplace`.
    - [`Aim/DifferentialEquations/ODE/ODEAggregator.lean`](Aim/DifferentialEquations/ODE/ODEAggregator.lean) and [`Aim/DifferentialEquations/DifferentialEquationsAggregator.lean`](Aim/DifferentialEquations/DifferentialEquationsAggregator.lean) — Aggregators. The second states the prerequisites.
    - Partial differential equations and delay equations will be siblings of `ODE/`; Fourier series and transforms will be a subject of their own. None is started.
-19. **Lie Theory** (placeholder)
+21. **Lie Theory** (placeholder)
    - [`Aim/LieTheory/LieTheory.lean`](Aim/LieTheory/LieTheory.lean) — Placeholder; no declarations yet. Source book: John Stillwell, *Naive Lie Theory*.
    - [`Aim/LieTheory/LieTheoryAggregator.lean`](Aim/LieTheory/LieTheoryAggregator.lean) — Aggregator.
-20. **Borrowed** (declarations directly in `namespace Aim`)
+22. **Borrowed** (declarations directly in `namespace Aim`)
    - Functions used before the project can construct them. Each file says what is borrowed and what repays it. No `axiom`.
    - [`Aim/Borrowed/SquareRoot.lean`](Aim/Borrowed/SquareRoot.lean) — `sqrtNonneg`, chosen from the open statement `exists_nonneg_square_root`, and its two properties `sqrtNonneg_spec`.
    - [`Aim/Borrowed/BorrowedAggregator.lean`](Aim/Borrowed/BorrowedAggregator.lean) — Aggregator, with the table of what is borrowed.
