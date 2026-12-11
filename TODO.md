@@ -664,7 +664,13 @@ Listing an item does not authorize work on it in an unrelated task.
   his word); the eight image theorems that need continuity; the eight
   examples that need the rational numbers or a square root of 2.
 - **Context:** the working notes,
-  [Q171 to Q186](Aim/Topology/Topology/NOTES.md).
+  [Q171 to Q190](Aim/Topology/Topology/NOTES.md).
+- **Reading and lecture notes (11 December 2026):** the reading list is in
+  Q190. The lecture notes for the API already in `Bounds.lean` and
+  `Completeness.lean` are the Google Doc "BoundsAndExtrema" in the Drive
+  folder AdvancedMath; its generator is
+  `output/docs/bounds-and-extrema/build.py` (git-ignored). Extend the
+  notes as statements are added.
 
 ## LAT-001 — Lattices in order theory
 

@@ -9686,3 +9686,184 @@ witness is chosen by the proof of the property.
 when Lean cannot work the witness out from the proof.
 
 **Next in the order of Q186:** `IsLUB.bddAbove`. It can cite this lemma.
+
+### Q188. Three of the twenty done (11 December 2026)
+
+**His words.** "Well i got a couple done"
+
+**Done, in his commit `460357d`:** `bddAbove_of_mem_upperBounds`,
+`IsLUB.bddAbove`, `IsGreatest.isLUB`. `lake build Aim.OrderTheory.Bounds`
+completes. `Bounds.lean` is at 7 proved of 22.
+
+**Notes on the two new proofs.**
+
+- `IsLUB.bddAbove`: correct. `rw [BddAbove]` is not needed; `exact ⟨a, ha⟩`
+  closes the goal without it. One line that cites the first lemma, checked
+  in scratch:
+  `exact bddAbove_of_mem_upperBounds (IsLUB.mem_upperBounds h)`.
+- `IsGreatest.isLUB`: correct, and the standard argument: `a` is an upper
+  bound (`h.2`), and any upper bound `f` is at least `a` because `a ∈ S`
+  (`h.1`). The name `f` reads as a function; `b` is the usual letter for
+  a second bound.
+
+**Next:** `IsLUB.isGreatest_of_mem`, where his `--XXX` marker is.
+
+### Q189. The small fixes to the three proofs, made at his request (11 December 2026)
+
+**His words.** "Please fix the issue in : bddAbove_of_mem_upperBounds,
+IsLUB.bddAbove and IsGreatest.isLUB"
+
+**What was changed in `Bounds.lean`.** None of the three was wrong; these
+are the points of Q188.
+
+- `bddAbove_of_mem_upperBounds`: nothing. It is already `exact ⟨a, h⟩`.
+- `IsLUB.bddAbove`: the unneeded `rw [BddAbove]` removed; the last line
+  now cites the first lemma, `exact bddAbove_of_mem_upperBounds ha`.
+- `IsGreatest.isLUB`: `f`, `fub` renamed `b`, `hb`; the two bullet
+  comments say what each bullet proves; the stray backtick removed; the
+  binder line indented by two spaces like the lemmas around it.
+
+**Not touched:** the `--XXX` marker.
+
+**Checks.** `lake build Aim.OrderTheory.Bounds` completes. Conventions
+check passes. Still 7 proved of 22.
+
+### Q190. Books for bounds, and lecture notes for the bounds API (11 December 2026)
+
+**His words.** "I want to do my analysis work proper. Which books should
+I be reading about bounds, Their algebra, arithmetic, usage importance.
+etc... Given the library what references should i use to take notes on.
+Also create a set of lecture notes for our bound, extremal API. IE (lets
+make a set of notes in google drive in the AdvancedMath (according to the
+rules and styleguide that is present there) folder for things like:
+bddAbove_of_mem_upperBounds (IsLUB.mem_upperBounds where you explain how
+these things interact and how they connect to the real math objects they
+model."
+
+**Reading list.** Pages marked "read" were opened in the library and
+read; the rest were seen only as search results.
+
+| Book | Where | What it gives | Status |
+| --- | --- | --- | --- |
+| Abbott, *Understanding Analysis* | §1.3, pp. 15–19 | First reading. Def 1.3.2; Example 1.3.7, `sup (c + A) = c + sup A`; Lemma 1.3.8, the ε form; Exercises as problems | read (pp. 15, 17–19) |
+| Rudin, *Principles of Mathematical Analysis* | ch. 1, "Ordered Sets", pp. 3–5 | Bounds in an arbitrary ordered set, before any field: Def 1.8, Examples 1.9, Def 1.10, Theorem 1.11 (infimum from supremum). The book closest to `Bounds.lean` | read (pp. 4–5) |
+| Apostol, *Mathematical Analysis*, 2nd ed. | §1.10–1.12, pp. 9–10 | Axiom 10; Theorem 1.14, the approximation property; Theorem 1.15, the additive property | read (pp. 9–10) |
+| Hunter, *An Introduction to Real Analysis* | §2.5–2.7, pp. 27–34; §11.1, p. 208 | The arithmetic of sup and inf in one place: Props 2.22 (`sup A ≤ inf B`), 2.23 (`cA`), 2.24 (`A + B`, `A − B`); §11.1 is sup and inf of functions | p. 32 read; §11.1 title only |
+| Lebl, *Basic Analysis I* | §1.1–1.2, p. 33 | Props 1.2.7 and 1.2.8 | read (p. 33) |
+| Godase, *Problems in Real Analysis* | §1.1, from p. 3 | Problems on `−A`, `A + B`, `A − B`, with solutions | read (p. 3) |
+| Davey and Priestley, *Introduction to Lattices and Order* | ch. 1–2 | The order side: bounds in any ordered set, duality, maximal against greatest | not read |
+| Laczkovich and Sós; Pons; Zorich; Ross; Spivak | their first chapters | Second accounts of the same material | not read |
+
+**Order of reading.** Abbott §1.3 first, with notes. Then Rudin pp. 3–5,
+because it states the definitions over an ordered set as the project does.
+Then Hunter §2.7 and Apostol §1.12 for the arithmetic, when the work
+reaches BND-001's analysis part. Godase §1.1 for problems. Davey and
+Priestley when the questions become order theory (duality, lattices).
+
+**Lecture notes.** Google Doc "BoundsAndExtrema" in the Drive folder
+AdvancedMath, id `1MYJRWRrkgQfT6m137cN8Zp22UdDc45fimB_c-lt66sE`, 11 pages.
+Eight parts: the setting; the definitions (each with quantified,
+predicate and negated forms); how the lemmas work together (the ladder
+`IsGreatest → IsLUB → mem_upperBounds → BddAbove`, reading
+`bddAbove_of_mem_upperBounds (IsLUB.mem_upperBounds h)` from the inside
+out, dot notation, the two halves of a supremum, the lower side,
+uniqueness, maximal elements); completeness; the objects being modelled;
+what is built on these lemmas; reading; exercises (the open Lean proofs in
+a workable order). Every statement has an English proof; a Lean proof is
+shown only where he has already written one.
+
+**Generator.** `output/docs/bounds-and-extrema/build.py` (git-ignored)
+writes `bounds-and-extrema.html` beside it. Every Lean snippet in the
+notes compiles against the project (scratch file, exit 0).
+
+**Trouble met.** Google's HTML conversion kept the Roboto Mono and
+Cambria Math fonts on some uploads and dropped them on others, the same
+bytes included (five uploads kept them, six dropped them). The upload was repeated until one kept
+them, checked by reading the document back. The dropped copies and the
+test copies are in the Drive trash.
+
+### Q191. First of the lower side: `bddBelow_of_mem_lowerBounds` (11 December 2026)
+
+**His proof** (pasted with no question; `Bounds.lean` on disk still has
+`sorry` at this lemma, line 300):
+
+```lean
+lemma bddBelow_of_mem_lowerBounds {X : Type u} [LE X]
+  {S : Set X} {a : X} (h : a ∈ lowerBounds S) : BddBelow S := by
+  rw [BddBelow]
+  have b := Exists.intro a h
+  exact b
+```
+
+**Verdict.** Correct. Checked in a scratch file that imports
+`Aim.OrderTheory.Bounds` (exit 0, no messages). Not checked in
+`Bounds.lean` itself, because the proof is not saved there yet.
+
+**What `Exists.intro a h` is.** It is the constructor of `∃`, written by
+name: witness `a`, then the proof `h` that the witness has the property.
+`⟨a, h⟩` is the same term in anonymous-constructor notation. Q187 used
+`constructor`, Q189 used `⟨a, h⟩`, and this is the third spelling of the
+same step.
+
+**What the InfoView shows for `b`.** After the `have`, the context has
+
+    b : Exists (Membership.mem (lowerBounds S))
+
+and not `b : ∃ b, b ∈ lowerBounds S`. The `have` gives no type, so Lean
+has to work out the property from `h`, and it finds the function
+`Membership.mem (lowerBounds S)`, which is `fun x => x ∈ lowerBounds S`
+with the `fun` removed. The two are the same proposition, so `exact b`
+closes the goal. To see the readable form, state the type:
+`have b : ∃ x, x ∈ lowerBounds S := Exists.intro a h`.
+
+**Small points.**
+
+- `rw [BddBelow]` is not needed (the same as Q188). Without it the proof
+  still compiles, checked in scratch.
+- `b` names a proof here. The file's convention gives a lowercase letter
+  to an element and `h…` to a hypothesis, so `hb` or `hS` reads better.
+  In the goal `∃ b, b ∈ lowerBounds S` the bound `b` is an element, which
+  makes two different things called `b` on screen.
+- There is a space after `h` at the end of the `have` line.
+- The shortest form, the mirror of `bddAbove_of_mem_upperBounds`:
+  `exact ⟨a, h⟩`.
+
+**Order.** `IsLUB.isGreatest_of_mem` (the `--XXX` marker, line 289) is
+still `sorry`. He moved to the lower side before it. Nothing depends on
+the order.
+
+**Status:** proof correct; not yet in the file.
+
+### Q192. `h` before `a` in the `exact` (11 December 2026)
+
+**His words.** "i was trying h, a for exact"
+
+**The trouble.** In `bddBelow_of_mem_lowerBounds` (Q191) he gave the
+proof before the witness. He did not say which spelling; each was run in
+scratch.
+
+| Tried | Message |
+| --- | --- |
+| `exact ⟨h, a⟩` | `Application type mismatch: The argument h has type a ∈ lowerBounds S of sort Prop but is expected to have type X of sort Type u in the application Exists.intro h` |
+| `exact Exists.intro h a` | the same message |
+| `exact h a` | `Type mismatch: h a has type a ∈ S → a ≤ a but is expected to have type BddBelow S` |
+| `exact h, a` | `Type mismatch: h has type a ∈ lowerBounds S but is expected to have type BddBelow S`, then `unexpected token ','; expected command` |
+
+**Cause.** The order is fixed by the statement `∃ b : X, b ∈ lowerBounds S`.
+Read it left to right: first an element `b` of `X`, then a proof about
+that `b`. The proof's type mentions `b`, so `b` has to come first:
+`⟨a, h⟩`, witness then proof. The first message says exactly this: Lean
+wanted something of type `X` in the first place and was handed `h`, a
+proof.
+
+**Why `h a` is not an error by itself.** `h : a ∈ lowerBounds S` unfolds
+to `∀ x, x ∈ S → a ≤ x`. A `∀` is a function, so `h a` is `h` applied to
+the element `a`: "if `a ∈ S` then `a ≤ a`". True, and not the goal.
+Writing two terms side by side is always application; it never builds a
+pair.
+
+**Rule to keep.** The angle brackets take their parts in the order the
+statement names them. `∃ x, P x`: `⟨x, proof of P x⟩`. `P ∧ Q`:
+`⟨proof of P, proof of Q⟩`.
+
+**Status:** settled; the working form is `exact ⟨a, h⟩`.

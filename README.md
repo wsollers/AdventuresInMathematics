@@ -2,6 +2,16 @@
 
 A self-contained Lean 4 library for undergraduate mathematics, built from the ground up without `mathlib4`.
 
+## Ignorance map
+
+Where the study is headed: simulating pursuit and evasion, with noise, on a surface that deforms in time. The map shows the subjects between the Lean foundations and that target, as they stood on 11 December 2026.
+
+[![Ignorance map: the subjects between the Lean foundations and simulating pursuit on a deforming surface](architecture/ignorance-map.png)](architecture/ignorance-map.png)
+
+- The pen line is the Lean frontier: the work so far is left of it.
+- 𝕄∀ marks a subject whose core Mathlib covers, and 𝕄∃ one where Mathlib has some of it, checked against the Mathlib source of 23 July 2026. The marks record what exists there; the project still builds its own.
+- Arrows show the main way into a subject, not every dependency.
+
 ## Foundations flashcards
 
 The ordered-fields Foundations deck has 375 public cards across nine stages, with theorem statements, prerequisite and hypothesis questions, and proof reconstruction.

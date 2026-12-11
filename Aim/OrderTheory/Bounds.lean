@@ -265,22 +265,21 @@ lemma IsLUB.le_of_mem_upperBounds {X : Type u} [LE X]
 corollary IsLUB.bddAbove {X : Type u} [LE X]
   {S : Set X} {a : X} (h : IsLUB S a) : BddAbove S := by
   have ha : a ∈ upperBounds S := IsLUB.mem_upperBounds h
-  rw [BddAbove]
-  exact ⟨a, ha⟩
+  exact bddAbove_of_mem_upperBounds ha
 
 /-- A maximum is a supremum: the greatest element of `S` is the least upper
 bound of `S`.
 
   ∀ S : Set X, ∀ a : X,  IsGreatest S a → IsLUB S a -/
 proposition IsGreatest.isLUB {X : Type u} [LE X]
-    {S : Set X} {a : X} (h : IsGreatest S a) : IsLUB S a := by
+  {S : Set X} {a : X} (h : IsGreatest S a) : IsLUB S a := by
   constructor
-  · --
+  · -- `a` is an upper bound of `S`
     exact h.2
-  · -- `
-    intro f fub
-    rw [mem_upperBounds_iff] at fub
-    exact fub a h.1
+  · -- `a` is at most every upper bound `b` of `S`, because `a ∈ S`
+    intro b hb
+    rw [mem_upperBounds_iff] at hb
+    exact hb a h.1
 
 /-- A supremum that belongs to the set is its maximum: if `a` is the least
 upper bound of `S` and `a` belongs to `S`, then `a` is the greatest element
@@ -289,7 +288,10 @@ of `S`.
   ∀ S : Set X, ∀ a : X,  IsLUB S a → a ∈ S → IsGreatest S a -/
 proposition IsLUB.isGreatest_of_mem {X : Type u} [LE X]
   {S : Set X} {a : X} (h : IsLUB S a) (ha : a ∈ S) : IsGreatest S a := by
-  sorry
+  rw [IsGreatest]
+  have hub := h.mem_upperBounds
+  have hgrt := And.intro ha hub
+  exact hgrt
 
 -- ## 9. The lower side: bounded below ⟸ infimum ⟸ minimum
 
@@ -298,15 +300,20 @@ proposition IsLUB.isGreatest_of_mem {X : Type u} [LE X]
   ∀ S : Set X, ∀ a : X,  a ∈ lowerBounds S → BddBelow S -/
 lemma bddBelow_of_mem_lowerBounds {X : Type u} [LE X]
   {S : Set X} {a : X} (h : a ∈ lowerBounds S) : BddBelow S := by
-  sorry
+  exact ⟨a, h⟩
+
+
+
 
 /-- A greatest lower bound of `S` is a lower bound of `S`.
 
   ∀ S : Set X, ∀ a : X,  IsGLB S a → a ∈ lowerBounds S -/
 lemma IsGLB.mem_lowerBounds {X : Type u} [LE X]
   {S : Set X} {a : X} (h : IsGLB S a) : a ∈ lowerBounds S := by
+  unfold IsGLB at h
+  have g := h
   sorry
-
+--XXX
 /-- A greatest lower bound of `S` is at least every lower bound of `S`.
 
   ∀ S : Set X, ∀ a b : X,  IsGLB S a → b ∈ lowerBounds S → b ≤ a -/
