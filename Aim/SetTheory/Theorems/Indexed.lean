@@ -114,6 +114,12 @@ theorem sInter_empty {X : Type u}  :
     ⋂₀ (∅ : Collection X) = univ := by
   sorry
 
+/-- The intersection of the collection whose members are `S` and `T` is
+`S ∩ T`. -/
+theorem sInter_pair {X : Type u} (S T : Set X) :
+    ⋂₀ ({S, T} : Collection X) = S ∩ T := by
+  sorry
+
 /-- Forgetting the indices preserves the union. -/
 theorem sUnion_range {X : Type u} {I : Type v} (F : Family I X) :
     ⋃₀ (Family.range F) = (⋃ i, F i) := by

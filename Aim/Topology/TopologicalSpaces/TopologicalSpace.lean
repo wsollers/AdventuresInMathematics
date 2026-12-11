@@ -14,9 +14,10 @@ import Aim.Algebra.Theorems.OrderedField.Subtraction
 # Topological Spaces
 
 Spaces equipped with a topology: open and closed sets, the usual topology
-of the line, and the definitions of the interior, exterior, closure and
-boundary of a set. The definitions are here because the theorems about
-balls in `Aim/MetricSpaces/Spaces/MetricBalls.lean` are stated with them.
+of the line, and the definitions of a neighborhood of a point and of the
+interior, exterior, closure and boundary of a set. The definitions are here
+because the theorems about balls in
+`Aim/MetricSpaces/Spaces/MetricBalls.lean` are stated with them.
 No theorem about them is stated here (cleared on 10 December 2026 at the
 user's word).
 
@@ -92,6 +93,19 @@ ordinary `def`. -/
 
       sorry
 
+
+/-- `S` is a neighborhood of `x`: `S` contains an open set that contains `x`.
+`S` itself need not be open.
+
+  IsNeighborhood S x  :⟺  ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ S
+
+Sutherland, Definition 9.22, p. 94. He notes that some writers require a
+neighborhood to be open; this is the more common definition, and Mathlib's
+(`mem_nhds_iff`). The interior of `S`, below, is the set of points of which
+`S` is a neighborhood. -/
+def TopologicalSpace.IsNeighborhood {X : Type u} [TopologicalSpace X]
+    (S : Set X) (x : X) : Prop :=
+  ∃ U : Set X, TopologicalSpace.IsOpen U ∧ x ∈ U ∧ U ⊆ S
 
 /-- Points contained in an open subset of `S`. -/
 def TopologicalSpace.interior {X : Type u} [TopologicalSpace X] (S : Set X) : Set X :=

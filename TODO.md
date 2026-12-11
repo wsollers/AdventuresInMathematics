@@ -463,6 +463,49 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Constraint:** the rule of 4 December 2026 in NAT-001, no new
   statements until the proofs catch up, applies here.
 
+## ORD-002 — Sets ordered by inclusion, closure systems and covers
+
+- **Status:** active (the user, 10 December 2026: "Yes, both", to making
+  the two order files right and adding the cover vocabulary as statements
+  with holes).
+- **Scope:** three files of statements for the learner, so that topology,
+  metric spaces and later measure theory can speak of the smallest set with
+  a property, of a generated set and of a cover without going back to
+  elements.
+  - [Inclusion.lean](Aim/OrderTheory/Inclusion.lean): the partial order
+    `S ≤ T :⟺ S ⊆ T` on `Set X` (a global instance, as in Mathlib) and 24
+    statements that read the vocabulary of
+    [Bounds.lean](Aim/OrderTheory/Bounds.lean) for collections.
+  - [ClosureSystem.lean](Aim/OrderTheory/ClosureSystem.lean):
+    `Collection.IsClosureSystem`, `Collection.generate`,
+    `IsClosureOperator` and 29 statements.
+  - [Cover.lean](Aim/SetTheory/Cover.lean) and
+    [Theorems/Cover.lean](Aim/SetTheory/Theorems/Cover.lean):
+    `Collection.Covers` and 10 statements.
+- **Completion condition:** every statement in the three theorem files is
+  proved; so are the lemmas they cite in
+  [Indexed.lean](Aim/SetTheory/Theorems/Indexed.lean) and
+  [Bounds.lean](Aim/OrderTheory/Bounds.lean); `lake build` succeeds and
+  `#print axioms` on the statements of the three files shows no `sorryAx`.
+- **Progress (10 December 2026):** the statements are written and compile;
+  both order files are in
+  [OrderTheoryAggregator.lean](Aim/OrderTheory/OrderTheoryAggregator.lean)
+  and the cover files in
+  [SetTheoryAggregator.lean](Aim/SetTheory/SetTheoryAggregator.lean). Each
+  statement was proved in a scratch file before it was written, so none is
+  false as stated; those proofs were not kept. No statement is proved in the
+  repository.
+- **Not in scope, and not agreed:** Borel sets and the generated topology
+  (each is one `generate`; they wait for their subjects); a monotone
+  function between two orders, which nested intervals and nested balls need;
+  finite subcovers, which need finite sets (CARD-001); the mirror half of a
+  closure system (largest member inside a set, for the interior).
+- **Relation to other items:** LAT-001 stays deferred; this is the "on sets
+  first" case it describes. Section 9 of `ClosureSystem.lean` states that
+  `generatedSet` of IND-001 is one case of `generate`.
+- **Context:** the working notes,
+  [Q161 to Q164](Aim/Topology/Topology/NOTES.md).
+
 ## LAT-001 — Lattices in order theory
 
 - **Status:** deferred (placement agreed with the user on 6 December 2026;

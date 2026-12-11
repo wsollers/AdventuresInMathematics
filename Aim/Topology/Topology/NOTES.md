@@ -8196,3 +8196,370 @@ with `ZFSet` for the short fixed list.
 
 **Status:** prompts written; purge not done; the agents have not been
 given the prompts.
+
+### Q158. Status of the `grind` instance (10 December 2026)
+
+**His words.** "Proof Grind status"
+
+**Answer.** Unchanged since Q152. The instance of `Lean.Grind.CommRing F`
+from `[Field F]` is in a scratch file only, it compiles, and the five
+test identities are closed by `grind`. Seven of its fields are `sorry`:
+`neg_zsmul`, `intCast_neg`, `ofNat_succ`, `ofNat_eq_natCast`,
+`nsmul_eq_natCast_mul`, `zsmul_natCast_eq_nsmul`, `intCast_ofNat`.
+Nothing under `Aim/` mentions `grind`. Division is still not covered.
+
+**Status:** answered. Nothing decided.
+
+### Q159. Proof counts by top-level folder (10 December 2026, 22:50)
+
+**His words.** "No i meant the concerted effort to prove arithmetic as
+much as possible today to get into better more fur things :). Theorem
+Count, sorry count, total, percentage by top level folder"
+
+**Counts** from `python scripts/proof_status.py` at commit `148f941`.
+Root `lake build` succeeds (222 jobs); the error at
+`OrderedField/Multiplication.lean:98` is gone.
+
+| Folder | Proved | With `sorry` | Total | Proved % |
+|---|---:|---:|---:|---:|
+| Algebra | 227 | 64 | 291 | 78.0% |
+| Analysis | 1 | 4 | 5 | 20.0% |
+| Borrowed | 5 | 1 | 6 | 83.3% |
+| Common | 10 | 0 | 10 | 100.0% |
+| Functions | 7 | 1 | 8 | 87.5% |
+| IdentityAndEquality | 24 | 1 | 25 | 96.0% |
+| Induction | 5 | 0 | 5 | 100.0% |
+| MetaLanguage | 7 | 24 | 31 | 22.6% |
+| MetricSpaces | 9 | 16 | 25 | 36.0% |
+| NormedSpaces | 0 | 1 | 1 | 0.0% |
+| NumberSystems | 78 | 7 | 85 | 91.8% |
+| OrderTheory | 53 | 156 | 209 | 25.4% |
+| PeanoSystem | 3 | 1 | 4 | 75.0% |
+| Relations | 11 | 3 | 14 | 78.6% |
+| SetTheory | 96 | 94 | 190 | 50.5% |
+| **Total** | **536** | **373** | **909** | **59.0%** |
+
+**Against the start of the day** (commit `aedd84f`, 9 December 21:58):
+Algebra 144 of 256 (56.2%) to 227 of 291 (78.0%); total 420 of 815
+(51.5%) to 536 of 909 (59.0%).
+
+**Where the arithmetic holes are.** Algebra: `OrderedField/Negation` 12,
+`OrderedField/Division` 11, `AbsoluteValue` 11, `OrderedField/Subtraction`
+9, `CoordinateSpace/VectorOperations` 8, `OrderedField/Halves` 7,
+`OrderedField/Signs` 3, `OrderedField/Inverse` 2, `Numerals` 1.
+NumberSystems: the 7 of `Theorems/Exponentiation.lean`.
+
+**Limits.** A source count. It does not check whether a proved theorem
+depends on one with `sorry`. The build prints 335 `sorry` warnings
+against the script's 373.
+
+**Status:** answered.
+
+### Q160. `numeral_add` proved; where the Order Theory holes are (10 December 2026)
+
+**His words.** "Prove the one in Numerals. that stuff is lean magic to
+me. looks like tomorrow will be order theory. Where are the sorries
+still left. Please be bound and Spus"
+
+**`numeral_add`** in `Aim/Algebra/Numerals.lean` is proved, by Claude at
+his request. Statement: `numeral m + numeral n = numeral (m + n + 1)`.
+
+- Induction on `n`, which is Lean's own `Nat`, so it is Lean's
+  `induction n with`, not the project's `zero_induction`.
+- The "magic" is one thing, used twice. Lean computes `m + 0 + 1` to
+  `m + 1` and `m + (k + 1) + 1` to `(m + k + 1) + 1` from the definition
+  of `+` on its `Nat`. `show` restates the goal in the computed form so
+  that `rw` can find the pattern.
+- After that it is four rewrites: `numeral_succ` on each side,
+  associativity backwards, the induction hypothesis.
+- It depends on no axioms. Root `lake build` succeeds; conventions check
+  passes; Algebra is now 228 of 291.
+
+**Order Theory: 156 holes of 209.** Bounds and suprema are 20 of them.
+
+| File | Holes | About |
+|---|---:|---|
+| `Chains.lean` | 27 | chains and antichains |
+| `Inclusion.lean` | 24 | sets ordered by inclusion |
+| `ClosureSystem.lean` | 22 | closure systems, generated sets |
+| `Comparability.lean` | 18 | comparable and incomparable elements |
+| `Bounds.lean` | 18 | upper and lower bounds, greatest, least, lub, glb, uniqueness |
+| `MinMaxComparisons.lean` | 12 | `max` and `min` against `≤` and `<` |
+| `Intervals.lean` | 11 | membership in intervals |
+| `SetOrder.lean` | 7 | a set below a set |
+| `Preorder.lean` | 6 | `<` and `≤` with `=` |
+| `TotalOrder.lean` | 5 | trichotomy forms |
+| `Between.lean` | 3 | betweenness |
+| `Completeness.lean` | 2 | `exists_isGLB`, `exists_mem_gt_of_lt_isLUB` |
+| `PartialOrder.lean` | 1 | `eq_or_lt_of_le` |
+
+`MinMax.lean` and `OrderRelations.lean` have none.
+
+**By what each file imports,** the path to suprema is short:
+`Bounds.lean` imports only the set interface and the order relations,
+and `Completeness.lean` needs `Bounds` and `Between`. The four large
+files (`Chains`, `Inclusion`, `ClosureSystem`, `Comparability`, 91
+holes) are not on that path.
+
+**Status:** proof written and built; list given.
+
+### Q161. Review of `OrderTheory/ClosureSystem.lean` (10 December 2026)
+
+**His words.** "We need to review this: ClosureSystem.lean it isn't
+hooked up but might be a good one to" (the message ended there).
+
+**What it is.** Two definitions and 22 statements, all `sorry`, added on
+9 December. `C.IsClosureSystem`: the collection `C` contains the
+intersection of each of its subcollections. `C.generate B`: the
+intersection of the members of `C` that contain `B`.
+
+**Not hooked up, in three ways.**
+
+- Nothing imports it. It and `Inclusion.lean`, which it imports, are both
+  missing from `OrderTheoryAggregator.lean`, so root `lake build` does
+  not compile either. They do compile when asked for by name. This is
+  also why the build prints fewer `sorry` warnings than the script
+  counts.
+- Neither file is in `README.md` or `TODO.md`.
+- `Aim/Induction/GeneratedSet.lean` already does the same construction
+  another way and the two do not mention each other (below).
+
+**The statements are right.** All 22 were proved in a scratch file from
+the set interface and the lemmas stated before them. None is false and
+none is missing a hypothesis. They rest on four earlier holes:
+`sInter_empty` and `subset_sInter_iff` in `SetTheory/Theorems/Indexed.lean`,
+`isLeast_iff_forall_subset` and `isLeast_sInter_of_mem` in `Inclusion.lean`.
+
+**How hard.** 20 of the 22 are one to five lines. The two with a step to
+find:
+
+- `IsClosureSystem.inter_mem`: `S ∩ T` has to be shown to be the
+  intersection of the collection with the two members `S` and `T`. There
+  is no `sInter_pair` in the project, so that equality is proved inside.
+- `IsClosureSystem.univ_mem`: the empty subcollection, and `sInter_empty`.
+
+**The overlap with `GeneratedSet.lean`.** That file (5 statements, all
+proved by him) defines `generatedSet F := ⋂₀ {S | F S ⊆ S}` for an
+operator `F` on sets. Checked in scratch:
+
+- for a monotone `F`, the collection `{S | F S ⊆ S}` is a closure system;
+- `generatedSet F = Collection.generate {S | F S ⊆ S} ∅`.
+
+So `GeneratedSet` is the case "seed empty, collection given by an
+operator". `ClosureSystem` is the wider frame (any collection, any seed)
+and has the facts about "smallest" and uniqueness. `GeneratedSet` has what
+needs an operator: closed under one step, and inversion. Neither replaces
+the other. Section 7 of `ClosureSystem` (closed under a unary or binary
+operation) is the same case again, written out by hand.
+
+**Who would use it.** Its own header names three: the well-formed
+formulas (`Aim/Logic/Syntax.lean` speaks of them in comments), a topology
+from a subbasis, a subalgebra. None of those exists in Lean yet.
+
+**Status:** reviewed. Nothing changed under `Aim/`. Nothing decided.
+
+### Q162. Do `Inclusion.lean` and `ClosureSystem.lean` need work before they come in? (10 December 2026)
+
+**His words.** "Do they need work before they come in? I mean I can
+understand the need for them -wrt- topology and others like consider
+nested balls and intervals and boxes etc.... if it overlaps perhaps a
+better labor distribution. I mean order and inclusion of ssets without
+thunking to sets would be useful. Opinions?"
+
+**Answer: no work is needed first.** Checked:
+
+- All 24 statements and both examples of `Inclusion.lean` proved in a
+  scratch file. With the 22 of `ClosureSystem.lean` (Q161) that is every
+  statement in the two files; none is false.
+- A scratch file importing `Aim` and both files compiles, so nothing
+  clashes. The aggregator itself was not edited and the root build was not
+  rerun with them in.
+- `Inclusion.lean` holds the only order instance on `Set X` in the project.
+- The nine lemma names its header cites all exist.
+
+**Small things, none blocking.**
+
+- No `sInter_pair` (`⋂₀ {S, T} = S ∩ T`) in the set theorems. It is true
+  (checked) and `IsClosureSystem.inter_mem` wants it.
+- `isChain_sUnion` in `Chains.lean` writes "nested" out by hand. With the
+  inclusion order that hypothesis is exactly `IsChain C` (checked, by
+  `Iff.rfl`). `Chains.lean` does not import `Inclusion.lean`.
+- Neither file is in `README.md` or `TODO.md`.
+
+**Opinion on the division of labour.** Keep three files, one job each.
+
+| File | Job | Speaks of |
+|---|---|---|
+| `Inclusion.lean` | the order words for sets: smallest, largest, bound, LUB, GLB | sets only, no elements |
+| `ClosureSystem.lean` | the smallest member of a collection containing a seed | a collection closed under intersections |
+| `Induction/GeneratedSet.lean` | the case where the collection comes from a one-step operator: closed under the step, inversion | an operator on sets |
+
+The overlap is section 7 of `ClosureSystem.lean`: "closed under a unary
+operation" and "closed under a binary operation" are two cases of the
+operator in `GeneratedSet.lean`. Two statements would join the files (both
+checked in Q161). They are new statements, so by his own rule they wait
+until a proof needs both files.
+
+**Opinion on nested balls, intervals and boxes.** These files supply part
+of it.
+
+- Covered: a nested collection is a chain under inclusion, and its
+  intersection is its greatest lower bound (`isGLB_sInter`, `isGLB_iInter`).
+- Not covered: nested intervals are a sequence `F : ℕ → Set X` with
+  `F (n+1) ⊆ F n`. That is a decreasing function from one order to
+  another. The project has no definition of a monotone or decreasing
+  function between two orders, only `IsMonotoneOperator` for operators on
+  sets. "A larger radius gives a larger ball" is the same missing notion.
+  The order instance on `Set X` is what makes those statements possible to
+  write at all.
+- The theorem that the intersection of nested closed intervals is not
+  empty is completeness of the reals, not order theory of sets.
+
+**Topology.** `closure` in `TopologicalSpace.lean` is defined by
+neighbourhoods, so "the closure is the smallest closed set containing `S`"
+would be a theorem that the closed sets form a closure system. Interior is
+the mirror image (largest open set inside, unions). `ClosureSystem.lean`
+has no mirror half; `Inclusion.lean` section 5 has both halves.
+
+**Status:** opinion given. Nothing changed under `Aim/`. Nothing decided.
+
+### Q163. How much work to make `Inclusion.lean` and `ClosureSystem.lean` right? (10 December 2026)
+
+**His words.** "How much work to fix them? But not only fix them. Make
+them Right." And while that was being measured: "I was really wanting to
+abstract the cover ball, borel set mess that is coming up with some nice
+siply things that i could hit from topology or metric space without
+dropping too low down the stack all the time."
+
+**Short answer.** Small. Three sizes of work, all of it tested in a
+scratch file first (every statement below compiles and is proved there).
+
+**1. Fix (hook up).**
+
+- Two import lines in `OrderTheoryAggregator.lean`.
+- Two lines in `README.md`, one entry in `TODO.md`.
+- One statement, `sInter_pair`, in `SetTheory/Theorems/Indexed.lean`.
+- One sentence in the header of `SetOrder.lean`. It says "These predicates
+  do not install a global order on sets". `Inclusion.lean` installs one.
+  The two files disagree and one of them has to change. Mathlib installs
+  the order (`Set.le_iff_subset` is `Iff.rfl` there), so the opinion is:
+  keep the instance, change the sentence. His decision.
+
+**2. Make right.** `Inclusion.lean` needs nothing. `ClosureSystem.lean`
+needs three things, 7 statements and 1 definition in all (22 → 29).
+
+- Section 7 has "closed under a unary operation" and "closed under a
+  binary operation" written out separately, and no way to say "closed
+  under countable unions". Two general statements replace the pattern:
+  closed under a set of rules (premises `A`, conclusion `x`), and closed
+  under an operation with `I` arguments (`I = ℕ` is the countable case).
+  The unary and binary ones stay as special cases.
+- Section 6 says in a comment that generation is a closure operator and
+  never states it. One definition, `IsClosureOperator`, and three
+  statements: `generate` is one; the sets fixed by one form a closure
+  system; generating in that system gives the operator back. This is the
+  piece topology needs: closure of a set and "the closed sets" become the
+  same data.
+- Two statements joining it to `Induction/GeneratedSet.lean` (Q161).
+
+**3. What he is actually after: the simple things above it.** Tested as
+consumers, in scratch only.
+
+- *Borel sets.* With `IsSigmaAlgebra` as a structure, the σ-algebras are a
+  closure system and `borel T := generate {σ-algebras} T`. Then
+  `T ⊆ borel T`, `borel` is monotone, and "every Borel set has property
+  `p`" are each one line, and no element of `X` appears in any of them.
+  The last is `generate_induction`: the sets with `p` form a σ-algebra and
+  include the open sets.
+- *Topology from a subbasis.* Same, with the project's own `IsTopology`:
+  the topologies are a closure system, the generated topology is
+  `generate`, and it is a topology in one line.
+- *Covers.* One definition, `Covers C S := S ⊆ ⋃₀ C`, and one lemma that
+  mentions elements (`covers_iff`). Enlarging the collection and shrinking
+  the set are one line each from `sUnion_mono` and `subset_trans`.
+  `Topology/Compactness.lean` promises open covers and is empty.
+- *Balls.* The abstraction does not remove the distance argument inside
+  "a ball is open". It removes the plumbing after it. Nested balls need a
+  monotone function between two orders, which the project does not have
+  (Q162).
+
+The rule that makes this work: each notion gets exactly one lemma that
+speaks of elements (`mem_generate_iff`, `covers_iff`), and everything
+above it is stated with `⊆`, `∈ C` and `generate`.
+
+**Proof load.** The two files would hold about 55 holes, and rest on 11
+more below them (9 in `Indexed.lean`, 2 in `Bounds.lean`). In the scratch
+proofs they average four to five lines, in a compressed style.
+
+**Status:** measured. Nothing changed under `Aim/`. Nothing decided.
+
+### Q164. The two order files made right, covers added, and the neighborhood definition (10 December 2026)
+
+**His words.** "Yes, both" (to making `Inclusion.lean` and
+`ClosureSystem.lean` right and adding the cover vocabulary as statements
+with holes). Then, while it was being done: "Can you add the definition of
+Neighborhood/isneighborhood in topology. That is the first thing I will
+need in analysis".
+
+**Done.**
+
+| File | Change |
+|---|---|
+| `OrderTheory/ClosureSystem.lean` | 22 → 29 statements; new structure `IsClosureOperator`; sections 8 and 9; imports `Induction/GeneratedSet.lean` |
+| `OrderTheory/Inclusion.lean` | unchanged |
+| `SetTheory/Cover.lean` | new: `Collection.Covers` |
+| `SetTheory/Theorems/Cover.lean` | new: 10 statements |
+| `SetTheory/Theorems/Indexed.lean` | one statement added, `sInter_pair` |
+| `Topology/TopologicalSpaces/TopologicalSpace.lean` | new definition `TopologicalSpace.IsNeighborhood` |
+| `OrderTheory/SetOrder.lean` | header sentence reworded (below) |
+| both aggregators, `README.md`, `TODO.md` | hooked up; new backlog item ORD-002 |
+
+**The seven new statements in `ClosureSystem.lean`.**
+
+- Section 7: `isClosureSystem_setOf_closed_operation` (an operation with
+  `I` arguments; `I = ℕ` gives countable unions),
+  `isClosureSystem_setOf_closed_rule` (a set of rules),
+  `isClosureSystem_setOf_step_subset` (one step of a monotone operator).
+- Section 8: `IsClosureSystem.isClosureOperator_generate`,
+  `IsClosureOperator.isClosureSystem_setOf_eq_self`,
+  `IsClosureOperator.generate_setOf_eq_self`.
+- Section 9: `generatedSet_eq_generate`.
+
+`IsClosureOperator` is a structure with three named fields, `extensive`,
+`monotone` and `idempotent`, like `IsTopology`. Mathlib's names for the
+same three are `le_closure`, `monotone` and `idempotent`.
+
+**The neighborhood.** Looked up before writing: Sutherland, Definition
+9.22, p. 94, "A neighbourhood of a point x in a space X is a subset N of X
+which contains an open subset of X containing x." He adds that some
+writers require it to be open and calls his the more common definition. It
+is also Mathlib's (`mem_nhds_iff`).
+
+  IsNeighborhood S x  :⟺  ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ S
+
+Three choices made in writing it, each his to overrule:
+
+- The set comes first and the point second, as in `IsUpperBound S a`.
+- The set is called `S`, not Sutherland's `N`, because the conventions
+  file reserves `N` for a system of natural numbers.
+- Only the predicate is defined. The collection of all neighborhoods of a
+  point (Mathlib's `nhds`) is not.
+
+Checked in scratch: `x ∈ interior S ↔ IsNeighborhood S x`, and an open set
+is a neighborhood of each of its points. Neither is stated in the file,
+which holds definitions only by his word of 10 December.
+
+**The sentence in `SetOrder.lean`.** It said the predicates there "do not
+install a global order on sets". It now says that the order on sets is
+inclusion, installed in `Inclusion.lean`, and that separation and
+Egli–Milner comparison are other comparisons with their own names. No
+declaration in that file changed.
+
+**Checked.** Every new statement proved in a scratch file against the real
+files (19 statements; the proofs were not kept). `lake build` succeeds,
+226 jobs, 400 `sorry` warnings. `python scripts/check_conventions.py`
+passes, 247 files. `python scripts/build_notation.py` left `Notation.tex`
+unchanged. `proof_status.py`: OrderTheory 53 of 216, SetTheory 96 of 201,
+total 537 of 927.
+
+**Status:** done; not committed. The proofs are his.

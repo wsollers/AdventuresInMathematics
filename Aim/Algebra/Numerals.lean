@@ -69,7 +69,29 @@ every numeric fact of the form `25 = 10 + 15`. -/
 theorem numeral_add {X : Type u}
     [One X] [Add X] [IsAddAssoc X] (m n : Nat) :
     (numeral m + numeral n : X) = numeral (m + n + 1) := by
-  sorry
+  -- Induction on `n`, the second count. `n` is Lean's own `Nat`, so this is
+  -- Lean's own induction: a case for `0` and a case for `k + 1`.
+  induction n with
+  | zero =>
+    -- Goal: numeral m + numeral 0 = numeral (m + 0 + 1).
+    -- Lean computes `m + 0 + 1` to `m + 1` by the definition of `+` on its
+    -- `Nat`. `show` restates the goal in that computed form.
+    show (numeral m + numeral 0 : X) = numeral (m + 1)
+    -- numeral 0 is 1, and numeral (m + 1) is numeral m + 1.
+    rw [numeral_zero, numeral_succ]
+  | succ k ih =>
+    -- ih   : numeral m + numeral k = numeral (m + k + 1)
+    -- Goal : numeral m + numeral (k + 1) = numeral (m + (k + 1) + 1).
+    -- Lean computes `m + (k + 1) + 1` to `(m + k + 1) + 1`.
+    show (numeral m + numeral (k + 1) : X) = numeral ((m + k + 1) + 1)
+    -- Left side: numeral m + (numeral k + 1).
+    rw [numeral_succ k]
+    -- Right side: numeral (m + k + 1) + 1.
+    rw [numeral_succ (m + k + 1)]
+    -- Left side: (numeral m + numeral k) + 1.
+    rw [← IsAddAssoc.add_assoc]
+    -- Left side: numeral (m + k + 1) + 1, which is the right side.
+    rw [ih]
 
 -- ## A Lean `Nat` used as an element of another type
 --

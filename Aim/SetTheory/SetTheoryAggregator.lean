@@ -13,6 +13,7 @@ import Aim.SetTheory.Predicates
 import Aim.SetTheory.Class
 import Aim.SetTheory.Collection
 import Aim.SetTheory.Family
+import Aim.SetTheory.Cover
 import Aim.SetTheory.Powerset
 import Aim.SetTheory.Pair
 import Aim.SetTheory.Product
@@ -28,6 +29,7 @@ import Aim.SetTheory.Theorems.IndexSets
 import Aim.SetTheory.Theorems.Powerset
 import Aim.SetTheory.Theorems.Pair
 import Aim.SetTheory.Theorems.Product
+import Aim.SetTheory.Theorems.Cover
 
 /-!
 # Set Theory Module Aggregator
@@ -36,8 +38,8 @@ Exports the set contract, the typed construction and its certificate, the
 scaffold of the ZFC construction and its certificate (no declarations yet),
 the ordered pair contract with its two constructions and their certificates
 (Lean's ordered pair and the Kuratowski pair), the set interface that other subjects import (sets, predicates on sets, classes,
-collections, families, power sets, pairs, the product of two sets), and the
+collections, families, covers, power sets, pairs, the product of two sets), and the
 membership, inclusion, set algebra, complement, difference,
-symmetric-difference, indexed-operation, index-set, power-set, pair and
-product lemmas.
+symmetric-difference, indexed-operation, index-set, power-set, pair,
+product and cover lemmas.
 -/

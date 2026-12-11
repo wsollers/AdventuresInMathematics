@@ -5,8 +5,10 @@ import Aim.SetTheory.Predicates
 /-!
 # Ordered Comparisons of Sets
 
-The carrier supplies the order. These predicates do not install a global order
-on sets: containment, separation, and Egli–Milner comparison are distinct.
+The carrier supplies the order. The order on the sets themselves is
+inclusion, installed in `Aim/OrderTheory/Inclusion.lean`: `S ≤ T` means
+`S ⊆ T`. The predicates here are other comparisons of sets and each has its
+own name: separation and Egli–Milner comparison are not `≤` on sets.
 Universal separation permits empty sets; transitivity needs a nonempty middle set.
 -/
 
