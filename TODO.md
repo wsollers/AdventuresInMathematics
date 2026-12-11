@@ -116,6 +116,47 @@ Listing an item does not authorize work on it in an unrelated task.
   satisfaction certificates. Substantial model/proof/type theory work follows
   analysis; this planning discussion does not change that sequence.
 
+## TFAE-001 — "The following are equivalent" lists
+
+- **Status:** planned (the user, 10 December 2026: "add TFAE to the todo").
+  Nothing is written.
+- **Scope:** a project-owned way to state that several statements are
+  equivalent, and to use any pair of them.
+  - The definition: a list of statements in which every two are
+    equivalent. Mathlib's is
+    `def TFAE (l : List Prop) : Prop := ∀ x ∈ l, ∀ y ∈ l, x ↔ y`
+    (`Mathlib/Data/List/TFAE.lean`); the project states its own.
+  - The lemma that a cycle of implications, 1 → 2 → … → 1, gives the list
+    (Mathlib's `tfae_of_cycle`), and a way to read one pair off a list.
+- **Completion condition:** the definition and the cycle lemma are in the
+  project, proved, and compile; one theorem of the project is stated with
+  them; `python scripts/check_conventions.py` passes.
+- **Not in scope:** Mathlib's tactics `tfae_have` and `tfae_finish` (a
+  395-line file). A copy would fall under the tactics exception in
+  `AGENTS.md` and is not asked for.
+- **Not decided:** the file and folder; whether the project's name is
+  `TFAE` or a readable one with `TFAE` as its Lean name; who writes the
+  proofs.
+- **Candidate first lists, named in conversation and not commitments:**
+  - over an Archimedean ordered field, the least-upper-bound property,
+    nested intervals, monotone convergence, Bolzano–Weierstrass and Cauchy
+    completeness
+    ([arithmetic-structure-ladder.md](architecture/arithmetic-structure-ladder.md),
+    "Classify by equivalence");
+  - "bounded" for a set on the real line, five forms: bounded above and
+    below, inside a closed interval, inside a closed ball, `abs x ≤ M`,
+    and the metric `IsBounded` (BND-001, 11 December 2026);
+  - the limit of a sequence in a metric space: by neighborhoods, by open
+    sets, by `ε`. Later, in the same shape, continuity at a point, closed
+    sets and compact sets.
+- **A constraint on every list:** it is stated in one setting where each
+  entry makes sense and all are equivalent. The forms with sequences
+  belong to metric spaces, not to topological spaces in general.
+- **How it is used:** the list is the summary; each pair is also a named
+  `↔` lemma, because `rw` takes an `↔` directly.
+- **Context:** the working notes,
+  [Q167 and Q168](Aim/Topology/Topology/NOTES.md).
+
 ## SET-001 — General relations and functions interfaces
 
 - **Layout maintenance (7 December 2026):** the set interface files now live
@@ -231,7 +272,8 @@ Listing an item does not authorize work on it in an unrelated task.
   [Theorems/FunctionGraph.lean](Aim/Relations/Theorems/FunctionGraph.lean).
   All four were proved in a scratch file. `lake build` passes. The
   deviation `R⁻¹` → `R.converse` is in `Aim/Common/conventions.json`.
-  Still not written: image, preimage, composition, identity, restrictions,
+  Still not written then (image and preimage came on 11 December 2026,
+  below): image, preimage, composition, identity, restrictions,
   `Injective`, `SurjectiveOn`, the duality theorems, `IsFunctionGraph`,
   the other views of a function, and every later stage. The six stubs in
   `Aim/Functions/Theorems/Graph.lean` are still open.
@@ -341,6 +383,30 @@ Listing an item does not authorize work on it in an unrelated task.
   second half of rank 2, the same three statements for the range (Suppes,
   Theorems 8, 9 and 10). Still open besides these three: `totalOn_univ_iff`
   and one stub in `Aim/Functions/Theorems/Graph.lean`.
+
+- **Progress (11 December 2026): image, preimage and range, on the user's
+  instruction.** While planning bounds for sequences (BND-001) he said
+  "Well to save work i think we add range image etc to relation", and
+  then "Yeah. Add them to relation and function." This lifts his word of
+  9 December for these names only. Written: `Relation.image` and
+  `Relation.preimage` in
+  [Interface/Relation.lean](Aim/Relations/Interface/Relation.lean);
+  `range`, `image` and `preimage` of a function, each the relation's
+  definition applied to `graph f`, in
+  [Interface/Function.lean](Aim/Functions/Interface/Function.lean). Stated
+  as learner holes: `mem_image_iff`, `mem_preimage_iff`,
+  `range_eq_image_univ`, `domain_eq_preimage_univ` and
+  `preimage_eq_image_converse` in
+  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean), and
+  `mem_range_iff`, `mem_image_iff`, `mem_preimage_iff` and
+  `range_eq_image_univ` in the new
+  [Theorems/Image.lean](Aim/Functions/Theorems/Image.lean). Evidence:
+  `lake build` completes (227 jobs), the conventions check passes, and
+  all nine statements were proved in a scratch file. Proof count after:
+  Relations 11 of 19, Functions 7 of 12. Still parked: `Map A B`, a set
+  used as a type, composition, identity, restrictions, the fiber,
+  `Injective`, `SurjectiveOn`. Not written: `Family.range F = range F`
+  (true, proved in scratch; `Family.lean` does not import functions).
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
@@ -505,6 +571,72 @@ Listing an item does not authorize work on it in an unrelated task.
   `generatedSet` of IND-001 is one case of `generate`.
 - **Context:** the working notes,
   [Q161 to Q164](Aim/Topology/Topology/NOTES.md).
+
+## BND-001 — The algebra of bounds and extrema, proved directly
+
+- **Status:** planned (the user, 11 December 2026: "There is a lot of
+  theorems like that that needs to go in. Its the algebra of extreme", and
+  "I think most of the bounding theorems should stay. Just not in order
+  theory maybe analysis/bounds or something. Bound algebra... etc").
+  Nothing is written.
+- **Decided by the user (11 December 2026):**
+  - The bounding theorems of Volume III, chapter 3, go into the project.
+  - Where they go, as refined the same day ("The bounds of collections,
+    families, classes, unions, inter, set diff, complements,
+    finite/infinite amounts of i think belong in order theory. The
+    arithmetic etc... belongs in analysis. I think. Opinions welcomed"):
+    bounds under the set operations in `Aim/OrderTheory/`, the arithmetic
+    in analysis. Held with "I think"; his first word that day was "not in
+    order theory".
+  - They are proved "old school": each law by its own argument from the
+    definitions and the approximation lemma. No order isomorphism and no
+    Galois connection ("Order iso is a good later. Were nowhere near
+    Galois").
+  - The order-isomorphism route comes later, and after it the theorems
+    that join the two routes ("add equivalence theorems later").
+- **Scope:** the missing items of Volume III, chapter 3, as listed in
+  [lra-coverage-bounds-sets-order.md](architecture/lra-coverage-bounds-sets-order.md):
+  bounds under union, subset, translation, dilation and reflection; the
+  supremum and infimum of `A + c`, `c A`, `-A`, `A + B`, `A - B`, `A B`,
+  `A⁻¹`; the ε form of the supremum; the absolute-value form of "bounded".
+- **Added the same day** ("Need bounds/ extremely for intervals as well,
+  balls to essentially anything that can thunk to a set", and "We should
+  have an equivalence theorem for all the sets and reduce work"):
+  - bounds and extrema of each kind of interval and ray, and of balls on
+    the real line;
+  - theorems that carry a bound from one set to another, so that each new
+    kind of set costs one line and not a new proof. Candidates checked in
+    scratch, not agreed: sets with the same upper bounds have the same
+    least upper bound; a set between two sets with the same least upper
+    bound has it too; on the line a ball is an interval; "bounded" in its
+    five forms (bounded above and below, inside an interval, inside a
+    ball, `abs x ≤ M`, the metric `IsBounded`).
+- **Not decided:**
+  - the folder and the file names ("maybe analysis/bounds or something");
+  - which items "most" leaves out;
+  - how the sets `A + B`, `c A`, `-A` are written: set-builder in each
+    statement, or named definitions;
+  - who writes the statements;
+  - whether the fourteen problems of note Q172 belong here.
+- **A test for the split (Claude's suggestion, not decided):** a
+  statement that mentions only `≤` and set operations is order theory; one
+  that mentions `+`, `*`, `-x` or `|x|` is analysis. It is the import
+  rule read backwards.
+- **Constraint:** `Aim/OrderTheory/` imports no algebra, so a statement
+  that uses `+` and `≤` together sits where both can be imported.
+- **Waits on other items:** "a finite union of bounded sets is bounded"
+  needs finite sets (CARD-001). The two-set form and the form for a family
+  with one common bound do not.
+  `Aim/Analysis/` has subfolders with aggregators already (`Calculus`,
+  `Discrete`, `Euclidean`).
+- **Completion condition:** the agreed statements are in the project and
+  proved, `lake build` succeeds, and `python scripts/check_conventions.py`
+  passes.
+- **Not in scope:** order isomorphisms and Galois connections (later, by
+  his word); the eight image theorems that need continuity; the eight
+  examples that need the rational numbers or a square root of 2.
+- **Context:** the working notes,
+  [Q171 to Q178](Aim/Topology/Topology/NOTES.md).
 
 ## LAT-001 — Lattices in order theory
 

@@ -67,15 +67,16 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - Design: [`architecture/set-interfaces.md`](architecture/set-interfaces.md).
    - Planned, not started: finite sets, equinumerosity, counting and countable sets. Design and dependencies: [`architecture/cardinality.md`](architecture/cardinality.md).
 6. **Relations** (type `Aim.Relation`)
-   - [`Aim/Relations/Interface/Relation.lean`](Aim/Relations/Interface/Relation.lean) — A relation is a set of ordered pairs, so the set operations and set theorems apply to it. The domain and the range of a relation.
+   - [`Aim/Relations/Interface/Relation.lean`](Aim/Relations/Interface/Relation.lean) — A relation is a set of ordered pairs, so the set operations and set theorems apply to it. The domain, the range and the converse of a relation; the image and the preimage of a set under a relation.
    - [`Aim/Relations/Interface/FunctionGraph.lean`](Aim/Relations/Interface/FunctionGraph.lean) — Single-valued relations (no input has two outputs) and total relations (every input has an output).
-   - [`Aim/Relations/Theorems/Relation.lean`](Aim/Relations/Theorems/Relation.lean) — Membership in the domain and the range; a relation lies in the product of its domain and range. Learner theorem stubs.
+   - [`Aim/Relations/Theorems/Relation.lean`](Aim/Relations/Theorems/Relation.lean) — Membership in the domain and the range; a relation lies in the product of its domain and range; the converse; membership in an image and a preimage. Learner theorem stubs.
    - [`Aim/Relations/RelationsAggregator.lean`](Aim/Relations/RelationsAggregator.lean) — Aggregator.
    - [`Aim/Relations/READINGS.MD`](Aim/Relations/READINGS.MD) — Reading guide: Feferman, Enderton, Jech, Suppes, Tarski and Givant, with page references and the points where they differ.
    - Design, planned files and stage order: [`architecture/relations-functions-maps.md`](architecture/relations-functions-maps.md).
 7. **Functions** (declarations directly in `namespace Aim`)
-   - [`Aim/Functions/Interface/Function.lean`](Aim/Functions/Interface/Function.lean) — A function is Lean's `f : X → Y`; its graph is the set of pairs `(x, f x)`, a relation.
+   - [`Aim/Functions/Interface/Function.lean`](Aim/Functions/Interface/Function.lean) — A function is Lean's `f : X → Y`; its graph is the set of pairs `(x, f x)`, a relation. The range of a function, the image of a set and the preimage of a set, each defined through the graph.
    - [`Aim/Functions/Theorems/Graph.lean`](Aim/Functions/Theorems/Graph.lean) — A relation is the graph of a function exactly when it is total and single-valued, and the function is unique. This is what "well defined" means. Learner theorem stubs.
+   - [`Aim/Functions/Theorems/Image.lean`](Aim/Functions/Theorems/Image.lean) — Membership in the range, in an image and in a preimage of a function, in terms of `f x`. Learner theorem stubs.
    - [`Aim/Functions/Interface/Operation.lean`](Aim/Functions/Interface/Operation.lean) — A binary operation read as a relation from pairs to elements.
    - [`Aim/Functions/Theorems/Operation.lean`](Aim/Functions/Theorems/Operation.lean) — The operation certificate: every binary operation is total and single-valued. Proved.
    - [`Aim/Functions/FunctionsAggregator.lean`](Aim/Functions/FunctionsAggregator.lean) — Aggregator.

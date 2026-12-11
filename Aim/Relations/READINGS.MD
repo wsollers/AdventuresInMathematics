@@ -318,7 +318,7 @@ The Suppes column covers pp. 60–66 and 69 only.
 | Converse | converse | inverse, `F⁻¹` | `f⁻¹`, for a one-to-one function only | converse, a breve over the letter | converse; Givant `R⁻¹` | `R.converse` |
 | Composition | `F; G` | `F ∘ G` | `f ∘ g` | relative product `A/B` | relative product `R \| S` | `Q.comp R` (planned) |
 | Restriction | | | | `R\|A` | | `R.restrictDomain A` (planned) |
-| Image of a set | | | | `R″A` | | `R.image S` (planned) |
+| Image of a set | | | | `R″A` | | `R.image A` |
 | Empty set, difference | | | | `0`, `A ∼ B` | Givant `∅`, `R ∼ S` | `∅`, `A \ B` |
 | Complement | | | | | Givant `∼R`, taken in `U × U` | `Rᶜ`, taken in the type `X × Y` |
 | Proper inclusion | | | | | Givant `R ⊂ S` | not defined |

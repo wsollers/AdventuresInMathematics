@@ -15,8 +15,19 @@ Implementation started on 1 December 2026, in the order of Feferman §2.3.
 Written so far: `Set.prod` with `×ˢ` in
 `Aim/SetTheory/Product.lean`, and the type `Relation` with
 `domain` and `range` in `Aim/Relations/Interface/Relation.lean`. Their
-statements are learner stubs in the two `Theorems` files. Nothing else in
-this document is written yet. See
+statements are learner stubs in the two `Theorems` files.
+
+Added on 11 December 2026, on the user's instruction: `Relation.image` and
+`Relation.preimage` in the same interface file, and `range`, `image` and
+`preimage` of a function in `Aim/Functions/Interface/Function.lean`, each
+the relation's definition applied to `graph f`. Their membership lemmas
+are learner stubs in `Aim/Relations/Theorems/Relation.lean` and
+`Aim/Functions/Theorems/Image.lean`. The set argument is named `A` for a
+set of inputs and `B` for a set of outputs, as in the theorem files; the
+tables below write `S` and `T` for the same arguments.
+
+Also written before that date: the converse, `SingleValued`, `Total`,
+`TotalOn` and `graph`. Nothing else in this document is written yet. See
 [Interface, contract and certificates](#interface-contract-and-certificates)
 for why the folder has no contract class and no `Constructions` folder.
 

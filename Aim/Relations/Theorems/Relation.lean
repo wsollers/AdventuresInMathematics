@@ -3,7 +3,7 @@ import Aim.SetTheory.Theorems.Membership
 import Aim.Relations.Interface.Relation
 
 /-!
-# Domain, range and converse of a relation
+# Domain, range, converse, image and preimage of a relation
 
 Statements are exercises for the learner, ordered by dependency.
 
@@ -14,7 +14,8 @@ elements of `Y`, `x` is an element of `X` and `y` is an element of `Y`.
 Sources: Feferman, *The Number Systems*, §2.3, p. 40, for the domain and the
 range; Suppes, *Axiomatic Set Theory*, p. 60, for the domain against union,
 intersection and difference; Givant, *Introduction to Relation Algebras*,
-§1.2, p. 6, for the converse.
+§1.2, p. 6, for the converse; Suppes, Definition 9 and Theorem 34, p. 65,
+for the image.
 -/
 
 namespace Aim
@@ -224,6 +225,42 @@ theorem domain_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
 /-- The converse of a union is the union of the converses. -/
 theorem converse_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
     (R ∪ S).converse = R.converse ∪ S.converse := by
+
+  sorry
+
+-- ## The image and the preimage of a set
+--
+-- Suppes, *Axiomatic Set Theory*, Definition 9 and Theorem 34, p. 65. The
+-- two membership lemmas come first: every later statement about an image
+-- or a preimage cites them.
+
+/-- An element `y` belongs to the image of `A` under `R` exactly when
+`(x, y) ∈ R` for some `x ∈ A`. Suppes, Theorem 34. -/
+theorem mem_image_iff {X : Type u} {Y : Type v} {R : Relation X Y} {A : Set X} {y : Y} :
+    y ∈ R.image A ↔ ∃ x : X, x ∈ A ∧ (x, y) ∈ R := by
+  sorry
+
+/-- An element `x` belongs to the preimage of `B` under `R` exactly when
+`(x, y) ∈ R` for some `y ∈ B`. -/
+theorem mem_preimage_iff {X : Type u} {Y : Type v} {R : Relation X Y} {B : Set Y} {x : X} :
+    x ∈ R.preimage B ↔ ∃ y : Y, y ∈ B ∧ (x, y) ∈ R := by
+  sorry
+
+/-- The range of `R` is the image of the whole of `X`. -/
+theorem range_eq_image_univ {X : Type u} {Y : Type v} (R : Relation X Y) :
+    R.range = R.image Set.univ := by
+  sorry
+
+/-- The domain of `R` is the preimage of the whole of `Y`. -/
+theorem domain_eq_preimage_univ {X : Type u} {Y : Type v} (R : Relation X Y) :
+    R.domain = R.preimage Set.univ := by
+  sorry
+
+/-- The preimage of `B` under `R` is the image of `B` under the converse of
+`R`. A preimage is therefore not a new idea: each theorem about images
+gives one about preimages. -/
+theorem preimage_eq_image_converse {X : Type u} {Y : Type v} (R : Relation X Y) (B : Set Y) :
+    R.preimage B = R.converse.image B := by
   sorry
 
 end Relation

@@ -8563,3 +8563,920 @@ unchanged. `proof_status.py`: OrderTheory 53 of 216, SetTheory 96 of 201,
 total 537 of 927.
 
 **Status:** done; not committed. The proofs are his.
+
+### Q165. Check of the agents' work on Kaplansky and Halmos after the prompts (10 December 2026, 23:20)
+
+**His words.** "Please check the work the agents did on kaplansky and
+halmos"
+
+**State of `F:\repos\formalized-mathematics` at 23:19.**
+
+| | Halmos | Kaplansky |
+|---|---|---|
+| Purge commit | `7c1c748`, 22:46 | `3d69862`, 22:45 |
+| Mathlib | `v4.32.1`, commit `520045ab…`, as the prompt said | the same pin (one lakefile) |
+| Redone so far | sections 1 to 6 | section 1.1 only |
+| Items verified | 150 of 858, 1 documented, 4 left open on purpose | 27 of 669 |
+| Lean | 8 files, about 1,000 lines | 1 file, 157 lines |
+| Last commit | 23:19, and section 7 is being written | 22:59, nothing since |
+
+**Checked, and passed.**
+
+- Each committed file compiles alone with no error and no warning (run
+  with `lake env lean`, which writes nothing, because the Halmos agent was
+  building).
+- Axiom sweep over every declaration: Halmos 263 constants, Kaplansky 54,
+  nothing outside `propext`, `Classical.choice`, `Quot.sound`.
+- No `sorry`, `admit`, `axiom`, `native_decide`; no `Formula` or
+  `Derivation`.
+- Halmos uses `ZFSet` only where the prompt allowed it: the axioms, "no
+  set contains everything", Russell's argument, the Kuratowski pair, and
+  the empty intersection. Everything else is `Set α`.
+- The axioms are in Halmos's own weak forms (pairing: some set contains
+  both; unions: some set contains every element; powers: some collection
+  contains every subset), each followed by the exact set.
+- The four items about the syntax of sentences in section 2 were left
+  open with a reason, and the duality principle is marked documented. Both
+  are what the prompt asked for.
+
+**Compared with the book pages** (read with the Librarian):
+
+- Halmos pp. 10, 18, 20, 21, 23: about 35 items, all agree. This includes
+  the six complement exercises, symmetric difference, the power-set
+  facts, both general De Morgan laws and the definition of the ordered
+  pair.
+- Kaplansky p. 3, exercises 1 to 8: all agree, and the two inclusion
+  tables (exercises 4 and 5) were worked by hand and are right.
+
+**Three items where the book asks an open question and the agent chose an
+answer.** None is wrong; each is the agent's reading.
+
+- Halmos p. 10, "Are all the sets obtained in this way distinct?": the
+  Lean says the iterated singletons are distinct and `{∅, ∅} = {∅}`. That
+  is part of an answer.
+- Halmos p. 21, "typically a proper subset": the Lean gives one example,
+  the empty collection.
+- Halmos p. 23, the "non-trivial exercise" on which families of subsets
+  come from an order: the Lean states and proves a characterization of
+  the agent's own.
+
+**Not checked.** The other pages of sections 1 to 6; the extraction itself
+(looked at before, Q154); a full `lake build`; the checkers with their
+build step. The checkers without it report only the unfinished section 7.
+
+**To do, his.** The Kaplansky agent stopped after section 1.1. Both
+`PROMPT.md` files are still untracked there.
+
+**Status:** checked. Nothing in that repository was changed.
+
+### Q166. Can setoids be used for something? (10 December 2026)
+
+**His words.** "I learned about setoids tonight can we use them for
+something"
+
+**Answer.** Yes, and the project already uses one:
+`MetaLanguage/Collections/Multiset.lean` defines a multiset as lists up to
+reordering, `Quotient ⟨List.Perm, …⟩`.
+
+A setoid by itself is only a type with an equivalence relation on it. The
+use is the step after it, `Quotient`: a new type in which equivalent
+things are equal. Three facts do the work.
+
+- `Quotient.mk` sends an element to its class.
+- `Quotient.sound` and `Quotient.exact`: two classes are equal exactly
+  when the elements are equivalent.
+- `Quotient.lift`: a function on the classes is given by a function on
+  the elements plus a proof that equivalent elements give the same value.
+  That proof is what a textbook calls "well defined".
+
+`Quotient` is Lean core, not Mathlib, so the project's rule allows it. It
+rests on the axiom `Quot.sound`, one of the three standard ones.
+
+**Where it would be used here.**
+
+| Use | Equivalence | Where it stands |
+|---|---|---|
+| A partial order from a preorder | `a ≤ b ∧ b ≤ a` | nothing written; `Preorder.lean` and `PartialOrder.lean` exist |
+| Integers from pairs of naturals | `a + d = c + b` | no integers in the project yet |
+| Rationals from pairs of integers | `a * d = c * b` | RAT-001 declares a contract, no construction |
+| Reals from Cauchy sequences | the difference tends to 0 | named in `AGENTS.md` as a later construction |
+| Cardinal numbers | equinumerous sets | deferred in CARD-001 and ORD-001 |
+| Equivalence classes and partitions | any | set aside by him in SET-001; the bridge to `Quotient` is deferred there |
+
+Mathlib does each of these with a quotient (`Antisymmetrization`,
+`Cardinal`, the Cauchy reals, `Multiset`), so it is on the path of
+learning Mathlib.
+
+**Two ways to take a quotient, both wanted.** The textbook way makes the
+class a set, `{y | x ~ y}`, and the quotient a collection of classes; that
+fits the project's set-first style and is the SET-001 design. Lean's way
+makes the quotient a type. The deferred "bridge" item is the theorem that
+the two agree.
+
+**Opinion.** The preorder case is the smallest and sits in tomorrow's
+subject. Nothing is decided or authorized; the equivalence-relation
+material is his own "another day".
+
+### Q167. Setoids for the numbers, for bundling equivalent theorems, and for several metrics (10 December 2026)
+
+**His words.** "The numbers were my first thought . I also wondered if we
+could bundle up theorems that are equivalent. Also things that are
+polymorphic metric a,b,c .."
+
+**The numbers.** Yes; that is the standard use (Q166).
+
+**Bundling equivalent theorems: not a setoid.** Statements that are
+equivalent are joined by `↔`. That is an equivalence relation on `Prop`,
+but Lean's axiom `propext` already says equivalent propositions are equal,
+so the quotient of `Prop` by `↔` is `Prop` again and a setoid adds
+nothing.
+
+The tool for this is "the following are equivalent". Mathlib's is a
+two-line definition (`Mathlib/Data/List/TFAE.lean`):
+
+  def TFAE (l : List Prop) : Prop := ∀ x ∈ l, ∀ y ∈ l, x ↔ y
+
+with `tfae_of_cycle`: prove 1 → 2 → 3 → … → 1 and all are equivalent. The
+definition and that lemma are small enough to own. The tactics
+(`tfae_have`, `tfae_finish`) are a 395-line Mathlib file and are not
+needed to use it.
+
+The project's own note already names the first candidate
+(`architecture/arithmetic-structure-ladder.md`, "Classify by
+equivalence"): over an Archimedean ordered field, the least-upper-bound
+property, nested intervals, monotone convergence, Bolzano–Weierstrass and
+Cauchy completeness. That is one `TFAE` with five entries.
+
+**Several metrics on one set: a real equivalence relation.** Two metrics
+on the same set are equivalent when they have the same open sets
+(Euclidean, taxicab and maximum distance on the plane). That is a setoid
+on the metrics on `X`.
+
+The quotient is not needed as a type, because the class has a name
+already: it is the topology. "Metric ↦ its topology" is the quotient map.
+A theorem stated for a topological space is a theorem about the whole
+class of metrics at once, and that is what `Quotient.lift` would have
+said.
+
+It also sorts the notions:
+
+- open, closed, convergent sequence, continuous, compact: the same for
+  equivalent metrics, so they belong to the topology;
+- bounded, Cauchy, complete, uniformly continuous: not preserved by
+  "same open sets" (they are preserved by the stronger equivalence, each
+  distance at most a constant times the other).
+
+The same pattern covers the other cases: when the classes have a
+canonical name, use the name and skip the quotient type. Equivalent
+metrics have the topology; equivalent propositions have the proposition
+itself. The numbers have no such name, which is why they need `Quotient`.
+
+**The other reading of "polymorphic".** One theorem for every metric
+space is the class `[MetricSpace X R]`, already the design: a theorem is
+stated once and holds for each instance.
+
+**In the project today.** No `TFAE`, no equivalence of metrics, no
+integers. Nothing decided.
+
+### Q168. One theorem for a limit, used in the form the subject needs (10 December 2026)
+
+**His words.** "I was thinking of tfae apparently like the one you
+mentioned, or limits... just have a thm for limit then if in topo you use
+one if metric or sequence ...."
+
+**Answer.** Yes, that is the right use, and it is the pattern his spaces
+design of 7 December already chose for open sets: one notion, a form for
+each subject, joined by stated theorems. For limits there are three forms
+instead of two.
+
+For a sequence `x n` and a point `a`:
+
+1. topology: every neighborhood of `a` contains all terms from some index
+   on (`IsNeighborhood`, added tonight);
+2. topology, open sets: the same with "open set containing `a`";
+3. metric: for every `ε > 0` there is an index after which
+   `dist (x n) a < ε`.
+
+**The list depends on where it is stated.** A `TFAE` needs one setting in
+which every entry makes sense and all are equivalent.
+
+- Forms 1 and 2 are equivalent in every topological space.
+- Form 3 needs a distance, so the three-entry list is a theorem about
+  metric spaces.
+- Sequences are weaker than neighborhoods in general. "Closed under limits
+  of sequences" and "continuous along sequences" equal the topological
+  notions in a metric space, and can fail in a topological space without
+  a countable base at each point. So those lists also belong to metric
+  spaces.
+
+The same shape will recur: continuity at a point (neighborhoods, `ε`–`δ`,
+sequences), closed set (complement open, contains its limit points, closed
+under limits of sequences), compact (open covers, every sequence has a
+convergent subsequence, complete and totally bounded).
+
+**How it is used in Lean.** The `TFAE` list is the summary. The working
+tools are the pairs, each a named `↔` lemma, because `rw` takes an `↔`
+directly. Either prove the cycle once and read the pairs off the list, or
+prove the pairs and assemble the list. Mathlib has one definition
+(`Filter.Tendsto`) and a lemma per form (`Metric.tendsto_atTop` for
+form 3).
+
+**Status:** opinion. Nothing written under `Aim/`; no `TFAE` in the
+project yet.
+
+### Q169. `TFAE` added to the backlog (10 December 2026)
+
+**His words.** "add TFAE to the todo"
+
+**Done.** `TODO.md` has a new item, TFAE-001, status planned, placed after
+LOGIC-002. It records the definition and the cycle lemma as the scope, the
+two candidate first lists from Q167 and Q168 as candidates only, and three
+things not decided: the file, the name, and who writes the proofs. Nothing
+under `Aim/` changed. Not committed.
+
+### Q170. "I thought we were making a Peano arithmetic interface?" (10 December 2026)
+
+**His words.** "Oh. I thought we were making a peano arithmetic
+interface?"
+
+**Cause.** Claude had written "no integers in the project yet" and "the
+numbers need integers first" (Q166, Q167), which read as if the project
+had no number interface.
+
+**Answer.** The Peano interface exists and is nearly proved. What is
+missing is the next systems up.
+
+- `PeanoSystem` (`Aim/PeanoSystem/Interface/PeanoSystem.lean`), then
+  `NaturalNumberAddition`, `NaturalNumberMultiplication`,
+  `NaturalNumberExponentiation` and `NaturalNumbers`
+  (`NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean`).
+- Three constructions under it: Lean's `Nat`, von Neumann, Zermelo. A
+  one-based interface, the counting numbers, with Landau's construction.
+- Proved: NumberSystems 78 of 85 (the 7 left are the exponent laws),
+  PeanoSystem 3 of 4 (`recursion`).
+
+The natural numbers need no quotient: they are given by axioms. A quotient
+enters at the first system built from pairs. On the Landau track (NAT-001)
+that is his Chapter II: a positive rational number is the class of all
+fractions equivalent to a given one, `x₁/x₂ ~ y₁/y₂` when
+`x₁ y₂ = y₁ x₂`. Integers from pairs of naturals are the same idea.
+
+It fits the layout already used: an interface for the new numbers, and the
+quotient as one construction under it with its certificate.
+
+**Status:** clarified. Nothing changed under `Aim/`.
+
+### Q171. The LRA volumes against the project: bounds, sets and order (11 December 2026)
+
+**His words.** "Check lra-volume-iii in its analysis bounds and extremal
+theorems. As well as volume-i set or order theory and generate a list of
+defs and theorems. Do we have gaps?"
+
+**Done.** The list is
+[`architecture/lra-coverage-bounds-sets-order.md`](../../../architecture/lra-coverage-bounds-sets-order.md):
+328 items from six chapters, each marked in the project, partly, missing
+or not applicable, with the Lean name or what the item needs. Nothing was
+changed in either volume or under `Aim/`.
+
+| Chapter | Items | In the project | Partly | Missing | Not applicable |
+|---|---|---|---|---|---|
+| Volume III, chapter 3, Bounds | 104 | 24 | 3 | 77 | 0 |
+| Volume I, Orderings | 56 | 20 | 3 | 33 | 0 |
+| Volume I, Lattices | 5 | 0 | 1 | 4 | 0 |
+| Volume I, Functions and order | 25 | 0 | 0 | 25 | 0 |
+| Volume I, Set theory | 91 | 41 | 5 | 24 | 21 |
+| Volume I, Relations | 47 | 10 | 17 | 20 | 0 |
+| Total | 328 | 95 | 29 | 183 | 21 |
+
+**The gaps, by what they need.**
+
+- The image of a set under a function: 37. This is all of Volume III's
+  arithmetic of suprema (`sup (A + B)`, `sup (k A)`, `sup (-A) = -inf A`)
+  and its pairwise maximum and minimum sets.
+- Nothing new: 36, of which 23 are in Volume III's chapter on bounds:
+  bounds pass to subsets, unions, intersections and differences; the
+  supremum is monotone under inclusion; `inf A ≤ sup A`; the relative
+  bounds; the infimum half of the approximation lemma.
+- Monotone functions between two orders: 26, plus 8 more that also need
+  continuity.
+- The rest is already filed: equivalence relations (10, set aside by him),
+  sigma-algebras and Borel sets (11), well orders and Zorn (8), finite
+  sets (6), lattices (4), composition of relations (7).
+
+**A false statement found in Volume I.** `prop:sup-char` states, for a
+partially ordered set, that `u = sup S` exactly when `u` is an upper bound
+and every `v < u` has an `s` in `S` with `v < s`. Both directions fail in
+a partial order and hold in a total one; counterexamples are in the list
+file. The project's `exists_mem_gt_of_lt_isLUB` asks for a total order.
+The volume's proof file is still a TODO. Not edited.
+
+**Limits.** The match is by reading the statements, not by compiling
+them. The volumes' proofs were not read. Volume III's intervals are in
+another chapter, `structure-of-real-line`, which was not read.
+
+**Status:** a report. No item was added to `TODO.md`; no statement was
+written.
+
+### Q172. Problems that use the bounds theorems (11 December 2026)
+
+**His words.** "So we have theorems like to develop the theory. Not so much
+good problems to solve. Using the theorems. I've proved everyone of the
+theorems in bounds before in my last past learning. I want good interesting
+bound theorems that are challenging and use the theorems"
+
+**Answer.** Fourteen problems, in three groups. Each was written as a Lean
+statement against the project as it stands and typechecked in a scratch
+file (exit 0, every proof `sorry`). That they are true was argued on paper
+by Claude, not proved in Lean. Nothing was written under `Aim/`.
+
+Order only, no completeness:
+
+1. The least upper bound of the lower bounds of `S` is the greatest lower
+   bound of `S`. No order law is needed. (Abbott, Exercise 1.3.3, p. 18.)
+   This is the lemma behind the open `exists_isGLB`.
+2. If `sup A < sup B`, some element of `B` is an upper bound of `A`.
+   (Abbott, Exercise 1.3.9, p. 19.) Uses `exists_mem_gt_of_lt_isLUB`.
+3. The supremum of a union of a family is the supremum of the suprema.
+   (Abbott, Exercise 1.3.4, pp. 18 and 19, with the answer supplied.)
+4. The minimax inequality: `sup` over `i` of `inf` over `j` is at most
+   `inf` over `j` of `sup` over `i`.
+5. `S ↦ lowerBounds (upperBounds S)` is a closure operator, in the sense of
+   `IsClosureOperator` added on 10 December. No order law is needed.
+6. `a` is the least upper bound of `S` exactly when that closure of `S` is
+   the ray `Iic a`.
+
+Completeness, order only:
+
+7. If every element of `A` is below every element of `B`, then
+   `sup A ≤ inf B`, and both exist. (Lebl, Proposition 1.2.7, p. 33.)
+8. Completeness gives the cut property. (Abbott, Exercise 1.3.10 (a),
+   p. 19.)
+9. The cut property gives completeness. (Abbott, Exercise 1.3.10 (b),
+   p. 20, seen in the search snippet only.) With 8 it is a two-entry list
+   for TFAE-001. It holds in any total order, with no midpoint.
+10. Nested closed intervals over any totally ordered index have a common
+    point.
+11. An order-preserving map of `[a, b]` into itself has a fixed point. No
+    continuity, and a partial order is enough. It is Knaster and Tarski's
+    theorem on an interval; the set version is his own `generatedSet`.
+
+Complete ordered field:
+
+12. A nonempty set closed under adding 1 is not bounded above. This is the
+    Archimedean property with the natural numbers taken out.
+13. The diameter: the supremum of `|x - y|` over `A` is `sup A - inf A`.
+14. Every nonnegative element has a square root. This is the one statement
+    `Borrowed/SquareRoot.lean` borrows; proving it repays the loan.
+
+The volume's own `sup (A + B) = sup A + sup B` was left out: the vault has
+his reviewed proof of it (Q173).
+
+The statements as typechecked (intervals are `Set.Icc` and `Set.Iic`
+outside `namespace Aim.Set`):
+
+```lean
+-- 1. Abbott 1.3.3: the least upper bound of the lower bounds is the greatest lower bound.
+theorem problem_1 {X : Type u} [LE X] (S : Set X) (a : X) :
+    IsLUB (lowerBounds S) a ↔ IsGLB S a := by sorry
+
+-- 2. Abbott 1.3.9: if sup A < sup B then some element of B is an upper bound of A.
+theorem problem_2 {X : Type u} [TotalOrder X] {A B : Set X} {a b : X}
+    (hA : IsLUB A a) (hB : IsLUB B b) (hab : a < b) :
+    ∃ y : X, y ∈ B ∧ IsUpperBound A y := by sorry
+
+-- 3. Abbott 1.3.4: the supremum of a union is the supremum of the suprema.
+theorem problem_3 {X : Type u} {I : Type v} [Preorder X] (F : I → Set X) (a : I → X)
+    (h : ∀ i, IsLUB (F i) (a i)) (c : X) :
+    IsLUB (⋃ i, F i) c ↔ IsLUB {x | ∃ i, a i = x} c := by sorry
+
+-- 4. The minimax inequality: sup inf ≤ inf sup.
+theorem problem_4 {X : Type u} {I : Type v} {J : Type w} [Preorder X] (f : I → J → X)
+    (m : I → X) (hm : ∀ i, IsGLB {x | ∃ j, f i j = x} (m i))
+    (M : J → X) (hM : ∀ j, IsLUB {x | ∃ i, f i j = x} (M j))
+    {s t : X} (hs : IsLUB {x | ∃ i, m i = x} s) (ht : IsGLB {x | ∃ j, M j = x} t) :
+    s ≤ t := by sorry
+
+-- 5. "Lower bounds of the upper bounds" is a closure operator.
+theorem problem_5 {X : Type u} [LE X] :
+    IsClosureOperator (fun S : Set X => lowerBounds (upperBounds S)) := by sorry
+
+-- 6. A least upper bound is the element whose lower ray is that closure.
+theorem problem_6 {X : Type u} [Preorder X] (S : Set X) (a : X) :
+    IsLUB S a ↔ lowerBounds (upperBounds S) = Set.Iic a := by sorry
+
+-- 7. Lebl 1.2.7: a set below a set has its supremum below the other's infimum.
+theorem problem_7 {X : Type u} [LE X] [IsOrderComplete X] {A B : Set X}
+    (hA : ∃ x : X, x ∈ A) (hB : ∃ x : X, x ∈ B) (h : SetBelow A B) :
+    ∃ a b : X, IsLUB A a ∧ IsGLB B b ∧ a ≤ b := by sorry
+
+-- 8. Abbott 1.3.10 (a): completeness gives the cut property.
+theorem problem_8 {X : Type u} [TotalOrder X] [IsOrderComplete X] {A B : Set X}
+    (hA : ∃ x : X, x ∈ A) (hB : ∃ x : X, x ∈ B)
+    (hAB : ∀ x : X, x ∈ A ∨ x ∈ B) (h : SetStrictlyBelow A B) :
+    ∃ c : X, IsUpperBound A c ∧ IsLowerBound B c := by sorry
+
+-- 9. Abbott 1.3.10 (b): the cut property gives completeness.
+theorem problem_9 {X : Type u} [TotalOrder X]
+    (hcut : ∀ A B : Set X, (∃ x : X, x ∈ A) → (∃ x : X, x ∈ B) →
+      (∀ x : X, x ∈ A ∨ x ∈ B) → SetStrictlyBelow A B →
+      ∃ c : X, IsUpperBound A c ∧ IsLowerBound B c) :
+    IsOrderComplete X := by sorry
+
+-- 10. Nested closed intervals, over any totally ordered index.
+theorem problem_10 {X : Type u} {I : Type v} [TotalOrder X] [IsOrderComplete X] [TotalOrder I]
+    (i₀ : I) (a b : I → X)
+    (ha : ∀ i j : I, i ≤ j → a i ≤ a j) (hb : ∀ i j : I, i ≤ j → b j ≤ b i)
+    (hab : ∀ i : I, a i ≤ b i) :
+    ∃ c : X, ∀ i : I, c ∈ Set.Icc (a i) (b i) := by sorry
+
+-- 11. An order-preserving map of a closed interval into itself has a fixed point.
+theorem problem_11 {X : Type u} [PartialOrder X] [IsOrderComplete X] {a b : X} (hab : a ≤ b)
+    (f : X → X)
+    (hmono : ∀ x y : X, x ∈ Set.Icc a b → y ∈ Set.Icc a b → x ≤ y → f x ≤ f y)
+    (hmaps : ∀ x : X, x ∈ Set.Icc a b → f x ∈ Set.Icc a b) :
+    ∃ c : X, c ∈ Set.Icc a b ∧ f c = c := by sorry
+
+-- 12. A nonempty set closed under adding 1 is not bounded above.
+theorem problem_12 {F : Type u} [CompleteOrderedField F] {S : Set F}
+    (hne : ∃ x : F, x ∈ S) (hstep : ∀ x : F, x ∈ S → x + 1 ∈ S) :
+    ¬ BddAbove S := by sorry
+
+-- 13. The diameter of a set is its supremum minus its infimum.
+theorem problem_13 {F : Type u} [OrderedField F] {A : Set F} {s i : F}
+    (hs : IsLUB A s) (hi : IsGLB A i) :
+    IsLUB {d | ∃ x : F, x ∈ A ∧ ∃ y : F, y ∈ A ∧ d = abs (x + -y)} (s + -i) := by sorry
+
+-- 14. The square root exists (the statement the project borrows).
+example {F : Type u} [CompleteOrderedField F] (a : F) (ha : 0 ≤ a) :
+    ∃ r : F, 0 ≤ r ∧ r * r = a := exists_nonneg_square_root a ha
+```
+
+**Status:** a list. Not in the project, not in `TODO.md`.
+
+### Q173. What the proof vault still holds for bounds (11 December 2026)
+
+**His words.** "Check in the proof vault for my old proofs to see what is
+still there"
+
+**Checked.** `F:\repos\lra-proof-vault`, read only. The working tree is
+clean, 64 commits.
+
+- Bounds chapter now (`volume-iii/book-analysis-i/bounding`): 26 records,
+  59 attempts, 59 photographs (105 MB). Every file a record names exists.
+  Review status of the attempts: 38 correct, 19 needs revision, 1 error,
+  1 not reviewed.
+- 24 of the 26 records have at least one attempt reviewed correct. The two
+  without: `prop:suprema-ambient-set` and `thm:archimedean-property`.
+- 24 records are for items of the present chapter, which has 104 items.
+  The other two, the Archimedean property and its reciprocal corollary,
+  now live in the volume's `completeness` chapter.
+- So 80 items of the chapter have no record in the vault.
+
+**Removed, and still in git history.** Commit `872ea6b` of 22 June 2026,
+"Reset proof vault records", deleted the older records. For bounds:
+
+- three records are gone from the working tree:
+  `prop-bounds-sum-set` (8 March 2026), `prop-uniqueness-of-the-supremum`
+  (8 March 2026), `prop-uniqueness-of-the-maximum` (14 April 2026);
+- eight older photographs of records that survive are not in the tree:
+  under every-element-lies-below-the-supremum, maximum-implies-supremum,
+  archimedean-property, negation-exchange-sup-inf, scalar-mult-positive,
+  supremum-is-monotone-under-inclusion, supremum-sum-set and
+  translation-invariance-supremum. Whether a later attempt is the same
+  page was not checked.
+
+All eleven photographs are readable from `872ea6b^` (one was checked: 2.3
+MB). Nothing was restored.
+
+**Elsewhere in the vault.** Sequences 18 records, rationals 7, and one to
+three each in seven other chapters. Volume I's sets book has one record
+(the empty set); nothing for orderings, lattices or relations.
+
+**Not checked.** The photographs were not opened, so the review statuses
+are the vault's own. Proofs kept outside the vault were not searched for,
+beyond finding no image files in `lra-hold` or `lra-notes`.
+
+### Q174. How Mathlib handles the algebra of suprema and infima (11 December 2026)
+
+**His words.** "There is a lot of theorems like that that needs to go in.
+Its the algebra of extreme. Their linear combination hints toward
+sequences, limits .... how does mathlib handle those off theory theorems"
+
+**Answer.** Mathlib does not prove them one at a time. It has three
+general pieces and gets each arithmetic law in one or two lines. All names
+below were read in the local Mathlib under `validation/mathlib`.
+
+1. *Pointwise operations on sets.* `s + t`, `-s`, `s * t`, `s⁻¹`, `a • s`
+   are notation, switched on by `open scoped Pointwise`
+   (`Algebra/Group/Pointwise/Set/Basic.lean`). Underneath they are images:
+   `s * t = Set.image2 (· * ·) s t`.
+
+2. *An order isomorphism carries bounds across.* `x ↦ x + c` is an order
+   isomorphism (`OrderIso.addRight`); so is `x ↦ a * x` for `a > 0`
+   (`OrderIso.mulLeft₀`); `x ↦ -x` is one onto the reversed order. Then
+   `OrderIso.isLUB_image'` says the image of a set has the image of its
+   least upper bound. Examples:
+   - `IsLUB.mul_left (ha : 0 ≤ a) (hs : IsLUB s b) : IsLUB ((fun b => a * b) '' s) (a * b)`
+     (`Algebra/Order/Field/Basic.lean`), proved by `OrderIso.mulLeft₀`;
+   - `isLUB_inv : IsLUB s⁻¹ a ↔ IsGLB s a⁻¹` and `IsGLB.inv`
+     (`Algebra/Order/Group/Pointwise/Bounds.lean`), written for a group
+     under `*`; the tag `@[to_additive]` generates `isLUB_neg` and
+     `IsGLB.neg`.
+
+3. *Two variables: a Galois connection in each.* For a fixed `b`, the map
+   `x ↦ x + b` and its inverse `y ↦ y - b` form a Galois connection
+   (`x + b ≤ y ↔ x ≤ y - b`). `csSup_image2_eq_csSup_csSup`
+   (`Order/ConditionallyCompleteLattice/Basic.lean`) takes such a
+   connection in each argument and gives
+   `sSup (image2 l s t) = l (sSup s) (sSup t)`. From it, in
+   `Algebra/Order/Group/Pointwise/CompleteLattice.lean`:
+   - `csSup_mul : sSup (s * t) = sSup s * sSup t` (nonempty, bounded above);
+   - `csSup_inv : sSup s⁻¹ = (sInf s)⁻¹`;
+   - `csSup_div : sSup (s / t) = sSup s / sInf t`, by rewriting `/` as
+     `* ⁻¹`, which is the project's own rule for division.
+   They are written for a group under `*`. The tag `@[to_additive]` on each
+   generates the additive copy, `csSup_add`, `csSup_neg`, `csSup_sub`. The
+   additive names were not seen in the source; they follow from the tag.
+   For the reals, `Real.sSup_smul_of_nonneg` and `Real.sSup_smul_of_nonpos`
+   (`Data/Real/Pointwise.lean`).
+
+**Where the files sit.** The order library knows no algebra and the
+algebra library knows no order. The mixed lemmas live in folders named for
+the mixture: `Algebra/Order/Group/Pointwise/`, `Algebra/Order/Field/`.
+For limits it is `Topology/Order/`. A mixed lemma imports both sides and
+neither side imports it.
+
+**Two forms of every law.** The relation form `IsLUB s a` needs no
+hypotheses. The function form `sSup s` needs "nonempty and bounded"
+because `sSup` is a total function with a junk value: on the reals
+`Real.sSup_empty : sSup ∅ = 0` and `Real.sSup_of_not_bddAbove`. The
+project has only the relation form, which is the cleaner of the two.
+
+**The link to sequences and limits.** The same idea, with "continuous at
+the supremum" replacing "order isomorphism":
+- `Monotone.map_csSup_of_continuousAt : f (sSup A) = sSup (f '' A)`
+  (`Topology/Order/Monotone.lean`). This is Volume III's "increasing image
+  preserves suprema", and addition and positive scaling are cases of it.
+- `tendsto_atTop_isLUB`: a monotone sequence tends to the least upper
+  bound of its range (monotone convergence).
+- `IsLUB.exists_seq_monotone_tendsto`: every least upper bound of a
+  nonempty set is the limit of a monotone sequence from the set.
+So the limit laws for sums and multiples are the supremum laws seen
+through monotone sequences.
+
+**What the project would need to do it this way.** The image of a set
+under a function (SET-001, not written), and "order-preserving in both
+directions" for a function between two orders (not agreed). With those
+two, the 37 arithmetic items of the coverage list reduce to a handful of
+general lemmas plus one line each. Without them each law is its own
+ε-proof, as in the handwritten vault.
+
+**Status:** an account of Mathlib. Nothing written, nothing decided.
+
+### Q175. The bounding theorems go in, proved directly, outside order theory (11 December 2026)
+
+**His words.** "Order iso is a good later. Were nowhere near Galois. We
+will have to prove them old school and then add equivalence theorems
+later. I think most of the bounding theorems should stay. Just not in
+order theory maybe analysis/bounds or something. Bound algebra... etc"
+
+**Recorded as his decisions,** in `TODO.md` as BND-001 (planned):
+
+- the bounding theorems of Volume III, chapter 3, go into the project;
+- not in `Aim/OrderTheory/`;
+- each proved by its own argument, with no order isomorphism and no
+  Galois connection;
+- the order-isomorphism route later, and the theorems joining the two
+  routes after that.
+
+**Left open, in his own "maybe":** the folder and file names; which items
+"most" leaves out; how `A + B`, `c A`, `-A` are written; who writes the
+statements.
+
+**Facts checked.** `Aim/Analysis/` exists, with flat files (`Sequences`,
+`Series`, `Limits`, `Derivative`, `Integral`) and three subfolders that
+each have an aggregator, so `Aim/Analysis/Bounds/` with
+`BoundsAggregator.lean` fits the naming rule. `Aim/OrderTheory/` imports
+no algebra, so the laws with `+` could not sit there in any case. The old
+way needs no image of a set: `{z | ∃ x, x ∈ A ∧ ∃ y, y ∈ B ∧ z = x + y}`
+typechecked in the scratch file of Q172.
+
+**Claude's opinion, not a decision.**
+
+- A layout that follows the volume's sections: `SetArithmetic.lean` (the
+  definitions of `A + c`, `c A`, `-A`, `A + B`, `A B`, `A⁻¹`),
+  `BoundAlgebra.lean` (how bounds move), `ExtremaAlgebra.lean` (the laws
+  for sup and inf), `Approximation.lean` (the ε form and the
+  absolute-value form).
+- Named definitions for the sets, not set-builder in every statement: the
+  later order-isomorphism route can then be stated about the same sets,
+  and the joining theorems have something to join.
+- One thing to weigh: 23 of the missing items use no arithmetic (bounds of
+  a subset or a union, the supremum is monotone under inclusion,
+  `inf A ≤ sup A`). They hold in any order, and the volume states some of
+  them for a partially ordered set. Kept out of order theory they would be
+  proved for the real line only.
+
+**The count.** Volume III's chapter has 77 items missing from the project.
+Stating them moves the proved share down before it moves up.
+
+**Status:** direction recorded. No Lean written.
+
+### Q176. Bounds under set operations in order theory, the arithmetic in analysis (11 December 2026)
+
+**His words.** "There were bounds in order theory or set theory in volume
+1. The bounds of collections, families, classes, unions, inter, set diff,
+complements, finite/infinite amounts of i think belong in order theory.
+The arithmetic etc... belongs in analysis. I think. Opinions welcomed"
+
+**A correction of fact.** Volume I's orderings chapter has the
+definitions (upper and lower bound, supremum, infimum) and uniqueness. It
+does not have the lemmas for unions, intersections, differences and
+complements. Those are in Volume III, "Set Operations and Bounds", ten
+items, each stated for subsets of the real line. Two more ("subset
+inclusion preserves upper bounds", and its dual) are in Volume III stated
+for a partially ordered set.
+
+**Opinion: the split is right.** Reasons:
+
+- It is the import rule read backwards. A statement with only `≤` and set
+  operations can live in order theory; one with `+`, `*`, `-x` or `|x|`
+  cannot, because `Aim/OrderTheory/` imports no algebra.
+- Mathlib does the same. `upperBounds_mono_set`, `BddAbove.mono`,
+  `IsLUB.mono`, `upperBounds_union`, `bddAbove_union`, `IsLUB.union`,
+  `BddAbove.inter_of_left`, `isGLB_le_isLUB` are all in
+  `Order/Bounds/Basic.lean`; `upperBounds_iUnion` is in
+  `Order/Bounds/Lattice.lean`. The arithmetic is under `Algebra/Order/`.
+- Stated in order theory they hold for sets of sets under inclusion too,
+  which `Inclusion.lean` can then use. Stated for the real line they would
+  be proved once more later.
+
+**Three things to watch.**
+
+1. *Each lemma has its own weakest hypothesis,* which is the style
+   `Bounds.lean` already declares. Bounds of a subset, an intersection, a
+   difference, and "an upper bound of both is an upper bound of the
+   union" need no law at all. `inf A ≤ sup A` for a nonempty set needs
+   transitivity. "The union is bounded above exactly when both are" needs
+   two upper bounds to have a common one: Mathlib asks for a directed
+   order, and a total order gives it by `max`. The supremum of a union is
+   `max` of the two, total order.
+2. *Finite and infinite.* For a family the true statement is about one
+   common bound: `b` bounds `⋃ i, F i` exactly when it bounds every
+   `F i`. "Each `F i` is bounded" is not enough when there are infinitely
+   many (Abbott, Exercise 1.3.4 (b)). The finite statement needs finite
+   sets, which is CARD-001 and not started.
+3. *Complements.* The volume's item is the relative one: `S \ A` inherits
+   the bounds of `S`, which is the subset lemma again. A statement about
+   the absolute complement needs "no greatest element" and is a different
+   kind of fact.
+
+**Classes cost nothing.** `Class X` is an abbreviation of `Set X` in
+`SetTheory/Class.lean`, so a bound of a class is a bound of a set.
+
+**A second file, not `Bounds.lean` itself.** `Bounds.lean` imports only
+`SetTheory/Set` and `OrderRelations`. The union and family lemmas cite the
+membership lemmas, so they would go in a file beside it, as
+`Inclusion.lean` does.
+
+**Where the border runs.** Order theory: the 23 items of the coverage
+list marked "nothing new", and the approximation lemma, which is there
+already. Analysis: the ε form, the absolute-value form of "bounded", and
+all the laws for `A + c`, `c A`, `-A`, `A + B`.
+
+**Status:** BND-001 updated with the refinement, in his "I think". No
+Lean written.
+
+### Q177. Bounds and extrema for intervals, balls, anything that is a set (11 December 2026)
+
+**His words.** "Need bounds/ extremely for intervals as well, balls to
+essentially anything that can thunk to a set."
+
+**Answer.** The design already allows it: `IsUpperBound`, `IsLUB`,
+`BddAbove` and the rest take a `Set X`, and an interval, a ball, a class
+and the set of values of a sequence are all sets. No new notion is needed
+for any of them. What is missing is the computed facts for each kind.
+
+**In the project today.** `Intervals.lean` has membership, nonemptiness,
+inclusion and the comparisons of two intervals; no bound or extremum of an
+interval. The metric layer already stands on the bounds theory:
+`MetricSpace.IsBounded S` is `BddAbove (pairDistances S S)` and `IsDiam`
+is an `IsLUB`. The real line is a metric space (`MetricSpaces.RealLine`,
+distance `abs (x - y)`). `Analysis/Sequences.lean` has no declarations.
+
+**Eleven sample statements typechecked in scratch** (exit 0, proofs
+`sorry`, truth argued on paper):
+
+- `a ≤ b → IsGreatest (Set.Icc a b) b`, and `IsLUB (Set.Icc a b) b`;
+- in a dense total order, `a < b → IsLUB (Set.Ioo a b) b`, and the open
+  interval has no greatest element;
+- `Bounded (Set.Icc a b)`; `IsGreatest (Set.Iic b) b`;
+- on the line, `openBall c r = Set.Ioo (c + -r) (c + r)` and
+  `closedBall c r = Set.Icc (c + -r) (c + r)`;
+- `0 < r → IsLUB (openBall c r) (c + r)`;
+- `MetricSpace.IsBounded S ↔ Bounded S` for a set on the line;
+- `a ≤ b → MetricSpace.IsDiam (Set.Icc a b) (b + -a)`.
+
+**Mathlib.** The interval facts are in `Order/Bounds/Basic.lean`:
+`isGreatest_Icc`, `isLUB_Icc`, `isLeast_Icc`, `isGLB_Icc`, `isLUB_Ioo`,
+`isGLB_Ioo`, `isLUB_Ico`, `isGLB_Ioc`, `upperBounds_Icc`,
+`upperBounds_Ioo`, `isLUB_Iio`, `bddAbove_Iic`. The balls:
+`Real.ball_eq_Ioo`, `Real.closedBall_eq_Icc` and their converses, and
+`Real.diam_Icc`.
+
+**Two limits.** A ball has order bounds only where the carrier has an
+order, which is the line. In a general metric space the counterpart is
+metric boundedness and the diameter. And the set of values of a sequence
+or a function needs the range of a function, which is not written
+(SET-001).
+
+**Status:** added to BND-001. No Lean written.
+
+### Q178. One equivalence theorem to save the work (11 December 2026)
+
+**His words.** "We should have an equivalence theorem for all the sets and
+reduce work"
+
+**Answer.** Yes, and there are two kinds; both typechecked in scratch.
+
+*Carrying a bound from one set to another.*
+
+- `upperBounds S = upperBounds T → (IsLUB S a ↔ IsLUB T a)`. It is true
+  by definition: `IsLUB S a` is `IsLeast (upperBounds S) a`.
+- The sandwich: if `S ⊆ T ⊆ U` and `a` is the least upper bound of both
+  `S` and `U`, it is the least upper bound of `T`. Mathlib's
+  `IsLUB.of_subset_of_superset`. Mathlib proves the half-open intervals
+  with it: `Ioo ⊆ Ico ⊆ Icc`, so the open and the closed case give the
+  two in between for nothing. Four interval theorems cost two proofs.
+- If each of two sets is dominated by the other (`CofinalDominates`, in
+  `SetOrder.lean` already), they have the same upper bounds.
+- A set equality, such as "a ball on the line is an interval", then
+  `rw`. Every interval theorem becomes a ball theorem in one line.
+
+*"Bounded" in every form, as one list.* For a set `S` on the line these
+say the same thing: bounded above and below; `S ⊆ Set.Icc a b` for some
+`a`, `b`; `S ⊆ closedBall c r` for some `c`, `r`; `abs x ≤ M` on `S` for
+some `M`; `MetricSpace.IsBounded S`. Four `↔` statements typechecked. The
+first, with the interval, needs no order law and no field. It is a list
+for TFAE-001 and has been added there as a candidate.
+
+**What it does not save.** The arithmetic laws (`sup (A + B)` and the
+rest) are not reached by a set equality; they are the ones the order
+isomorphism would do later.
+
+**Status:** candidates recorded in BND-001 and TFAE-001. Nothing agreed
+beyond his two sentences. No Lean written.
+
+### Q179. A `toSet` or `mkSet` function (11 December 2026)
+
+**His words.** "May need to set or mkset or a fx that does that."
+
+**Answer.** For most of what was named today, no: it is a set already.
+`Set.Icc a b`, `openBall c r` and `closedBall c r` are functions that
+return a `Set X`, and `Class X` is `Set X`. A bounds theorem applies to
+them directly.
+
+A function is needed only for a thing that is not a set:
+
+| Thing | Its set | In the project |
+|---|---|---|
+| a family of sets | the collection of its members | `Family.range`, written |
+| a relation | its domain, its range | `Relation.domain`, `Relation.range`, written |
+| a function or a sequence | its set of values | `Relation.range (graph a)` typechecks today; the short name `range a` is designed and not written |
+| a function on part of its domain | the image of that part | designed, not written |
+| a vector `Fin n → F` | its set of entries | the function case again |
+
+So one definition does the work: the range of a function. With it, "the
+supremum of a sequence" is `IsLUB (range a) s`.
+
+**It is parked by his own word.** On 9 December 2026 he declined `range`,
+`image` and `preimage` for a function until the reading on functions is
+done (SET-001; Suppes, Enderton, Givant). The design is in
+`architecture/relations-functions-maps.md`: `range f` is
+`(graph f).range`, with the membership lemma
+`y ∈ range f ↔ ∃ x, f x = y`. Until then the long form or a set-builder
+works; both typecheck in scratch.
+
+**Mathlib.** No single `toSet`. A function has `Set.range f` and
+`f '' s`. A bundled object (a subgroup, a submodule) has the class
+`SetLike A B`, which is one function `coe : A → Set B` with a proof that
+it is injective; the coercion is written `↑S`. That class is the nearest
+thing to a general `mkSet`.
+
+**Opinion.** A `SetLike`-style class pays only when a kind of thing is a
+structure that carries its set inside, for example an interval stored as
+its two endpoints. The project has none: an interval is a function that
+returns a set, which is the simpler design and needs no conversion.
+
+**Status:** an answer. Nothing written; the 9 December rule stands.
+
+### Q180. Add range and image to relations; which definitions are in use (11 December 2026)
+
+**His words.** "Well to save work i think we add range image etc to
+relation. What are the defs were using,?"
+
+**Written today** (`Aim/Relations/Interface/`, `Aim/Functions/Interface/`):
+
+```lean
+abbrev Relation (X : Type u) (Y : Type v) : Type (max u v) := Set (X × Y)
+
+def Relation.domain   (R : Relation X Y) : Set X := {x | ∃ y : Y, (x, y) ∈ R}
+def Relation.range    (R : Relation X Y) : Set Y := {y | ∃ x : X, (x, y) ∈ R}
+def Relation.converse (R : Relation X Y) : Relation Y X := {p | (p.2, p.1) ∈ R}
+
+def Relation.SingleValued (R : Relation X Y) : Prop :=
+  ∀ x : X, ∀ y₁ y₂ : Y, (x, y₁) ∈ R → (x, y₂) ∈ R → y₁ = y₂
+def Relation.Total   (R : Relation X Y) : Prop := ∀ x : X, ∃ y : Y, (x, y) ∈ R
+def Relation.TotalOn (R : Relation X Y) (A : Set X) : Prop :=
+  ∀ x : X, x ∈ A → ∃ y : Y, (x, y) ∈ R
+
+def graph (f : X → Y) : Relation X Y := {p | p.2 = f p.1}
+```
+
+So `range` is on relations already. `image` and `preimage` are not.
+
+**Designed, not written** (`architecture/relations-functions-maps.md`),
+as compiled in scratch today:
+
+```lean
+def Relation.image    (R : Relation X Y) (S : Set X) : Set Y :=
+  {y | ∃ x : X, x ∈ S ∧ (x, y) ∈ R}
+def Relation.preimage (R : Relation X Y) (T : Set Y) : Set X :=
+  {x | ∃ y : Y, y ∈ T ∧ (x, y) ∈ R}
+
+def range    (f : X → Y) : Set Y := (graph f).range
+def image    (f : X → Y) (S : Set X) : Set Y := (graph f).image S
+def preimage (f : X → Y) (T : Set Y) : Set X := (graph f).preimage T
+```
+
+with the lemmas that make them usable, each proved in the scratch file:
+
+- `R.range = R.image Set.univ` and `R.domain = R.preimage Set.univ`;
+- `R.preimage T = R.converse.image T`;
+- `y ∈ range f ↔ ∃ x, f x = y`;
+- `y ∈ image f S ↔ ∃ x, x ∈ S ∧ f x = y`;
+- `x ∈ preimage f T ↔ f x ∈ T`;
+- `Family.range F = range F`: the existing range of a family is the range
+  of the family as a function.
+
+The scratch file compiles alone and on top of `import Aim`, so the names
+`range`, `image` and `preimage` clash with nothing in the project.
+
+**The words** (his decision of 9 December): "codomain" for the declared
+target, never "range"; the set of all second terms is "the image" in
+prose and `R.range` in Lean; `image` is kept for `R.image S`, which takes
+a set.
+
+**One caution from the design.** For a relation that is not a function,
+`R.preimage T` is "some output lies in `T`". It keeps unions, keeps
+intersections only up to inclusion, and does not keep complements. The
+full laws hold for a function's preimage.
+
+**What it buys for bounds.** `IsLUB (range a) s` is the supremum of a
+sequence or of any function; `image f S` is the set in "increasing image
+preserves suprema"; `A + B` is the image of `A ×ˢ B` under addition.
+
+**Status:** his "I think", recorded in SET-001. Nothing written under
+`Aim/`. The memory of the 9 December parking was updated.
+
+### Q181. Image, preimage and range are written (11 December 2026)
+
+**His words.** "Yeah. Add them to relation and function."
+
+**Written.**
+
+- `Aim/Relations/Interface/Relation.lean`: `Relation.image`,
+  `Relation.preimage`.
+- `Aim/Functions/Interface/Function.lean`: `range f`, `image f A`,
+  `preimage f B`, each the relation's definition applied to `graph f`.
+
+**Stated as holes for him**, each proved in a scratch file first, so each
+is provable as written:
+
+- `Aim/Relations/Theorems/Relation.lean`: `mem_image_iff`,
+  `mem_preimage_iff`, `range_eq_image_univ`, `domain_eq_preimage_univ`,
+  `preimage_eq_image_converse`.
+- `Aim/Functions/Theorems/Image.lean` (new): `mem_range_iff`,
+  `mem_image_iff`, `mem_preimage_iff`, `range_eq_image_univ`.
+
+**Names.** The set arguments are `A` (inputs) and `B` (outputs), to match
+the header of the theorems file, where `S` is already a second relation.
+
+**Two names twice.** `mem_range_iff` and `mem_image_iff` exist for a
+relation (`Aim.Relation.mem_range_iff`) and for a function
+(`Aim.mem_range_iff`). Inside `namespace Relation` the short name means
+the relation's. Outside it, write `Relation.mem_range_iff` for the
+relation's.
+
+**How the function proofs go.** `y ∈ range f` unfolds to
+`y ∈ (graph f).range`; `Relation.mem_range_iff` gives `∃ x, (x, y) ∈ graph f`;
+`mem_graph_iff` turns `(x, y) ∈ graph f` into `y = f x`; `.symm` gives
+`f x = y`.
+
+**Checks.** `lake build` completes (227 jobs). The conventions check
+passes (248 files). Proof count: Relations 11 of 19, Functions 7 of 12,
+project 537 of 936.
+
+**Not written.** `Family.range F = range F`: true, proved in scratch, but
+`Family.lean` is set theory and does not import functions. The fiber,
+composition, restrictions, `Injective`, `Map`: still parked.
