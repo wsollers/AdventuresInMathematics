@@ -71,6 +71,7 @@ $n \in \mathbb{N} \subseteq \mathbb{R}$ & \texttt{natCast n} & a natural number 
 $i \cdot a,\ a \le n \text{ for an index } i \text{ or a dimension } n$ & \texttt{$\uparrow$i * a, a $\le$ $\uparrow$n} & an index or a dimension is an element of Lean's own Nat, not of the project's natural numbers; Lean reads it in another type by itself, as 0 with 1 added that many times, and shows the map as $\uparrow$ \\
 $n + 1$ & \texttt{succ n} & successor is primitive; addition is defined from it \\
 $\mathbb{N} = \{1, 2, 3, \dots\}$ & \texttt{0} & the natural numbers here start at 0; Landau's and Feferman's start at 1 \\
+$v_i,\ 1 \le i \le n$ & \texttt{v[i], v i} & a vector with n entries is a function on the positions 0 to n - 1, so positions start at 0; v[i] takes the position as a natural number and is refused when it is out of range, v i takes a position of Fin n; the two are equal by rfl, and the theorems are stated with v i \\
 \bottomrule
 \end{longtable}
 

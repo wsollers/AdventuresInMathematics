@@ -206,6 +206,7 @@ corollary setOf_coneLT_zero {F : Type u} [Field F]
   constructor
   . --
     intro hCone
+    unfold ConeLT at hCone
 
     sorry
   . --

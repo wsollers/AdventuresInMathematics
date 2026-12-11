@@ -202,6 +202,12 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
   [`Aim/Algebra/CoordinateSpace/VectorOperations.lean`](Aim/Algebra/CoordinateSpace/VectorOperations.lean),
   and the first vector space, `VectorSpaces.R2`, is in
   [`Aim/Algebra/CoordinateSpace/R2.lean`](Aim/Algebra/CoordinateSpace/R2.lean).
+  The second, `VectorSpaces.R3`, is in
+  [`Aim/Algebra/CoordinateSpace/R3.lean`](Aim/Algebra/CoordinateSpace/R3.lean).
+  Worked examples with particular vectors go in
+  [`Aim/Algebra/CoordinateSpace/Examples.lean`](Aim/Algebra/CoordinateSpace/Examples.lean),
+  which has a section for `R3`. The entry of a vector `v` at position `i` is
+  written `v[i]` or `v i`.
   It holds what works over any field. Lengths, angles and the Euclidean distance
   need the order of the scalars and are in
   [`Aim/Analysis/Euclidean/Euclidean.lean`](Aim/Analysis/Euclidean/Euclidean.lean).

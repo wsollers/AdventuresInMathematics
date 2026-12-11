@@ -1015,6 +1015,24 @@ Listing an item does not authorize work on it in an unrelated task.
   user's to write; the `CommSemiring` certificate file is not written.
   Evidence: `lake build Aim.NumberSystems.NaturalNumbers.NaturalNumbersAggregator`
   and `python scripts/check_conventions.py` pass.
+  **Later again, on the user's instruction ("add the 8 multiplication
+  statements to Multiplication.lean"):** the eight are stated by Claude,
+  each with a proof hole for him: `zero_mul`, `succ_mul`, `mul_one`,
+  `one_mul`, `mul_comm` (Theorem 29), `mul_add` (Theorem 30), `add_mul`
+  and `mul_assoc` (Theorem 31). All eight were proved in a scratch file
+  that morning and the proofs were compiled again before the statements
+  went in; they rest on no axiom, so each is provable as stated. Not
+  written, because not asked: the seven law instances and the
+  `CommSemiring` certificate. Evidence: `lake build` (218 jobs) and
+  `python scripts/check_conventions.py` pass; `python scripts/proof_status.py`
+  counts 408 of 881 with a hole, `NumberSystems` 8 of 69.
+  **Later on 10 December, at the user's request to complete the remaining
+  multiplication proofs:** all eight statements in
+  [Multiplication.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Multiplication.lean)
+  now have proofs. The law instances and `CommSemiring` certificate remain
+  unwritten. Evidence: the module compiles with `lake env lean
+  Aim/NumberSystems/NaturalNumbers/Theorems/Multiplication.lean`, and
+  `python scripts/check_conventions.py` passes.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.
@@ -1486,6 +1504,62 @@ Listing an item does not authorize work on it in an unrelated task.
   induced metric of `R2`). `proof_status.py` counts 411 of 872 with a hole.
   Notes Q123.
   Tracked from here on as NORM-001, with the points for him to check.
+- **A file for vector examples (10 December 2026), at the user's word**
+  ("where do we put examples for vector math", then "Yes, create it"):
+  [Examples.lean](Aim/Algebra/CoordinateSpace/Examples.lean) in
+  `Aim/Algebra/CoordinateSpace/`, after his
+  `Aim/Topology/Topology/Examples.lean`. It has a header, a module
+  docstring and an empty `namespace Aim`, no declaration, and the
+  aggregator imports it. It is for `+`, `•`, the dot product and the cross
+  product; examples with lengths or norms go in `Aim/Analysis/Euclidean`.
+  The examples are his to write. Evidence: `lake build` (219 jobs) and
+  `check_conventions.py` PASS (242 files). Notes Q131 and Q132.
+- **`R3` as a vector space, and a section for it in the examples
+  (10 December 2026), at the user's word** ("Can we make a section in the
+  examples for say R3 examples and have a R3 vectorspace so every thing is
+  alread r3?"): [R3.lean](Aim/Algebra/CoordinateSpace/R3.lean) gives
+  `AddCommGroup (R3 F)` and `VectorSpaces.R3 : VectorSpace F (R3 F)`, in
+  the way `R2.lean` does. It proves nothing and adds no hole: it hands
+  over the same eight theorems of `VectorOperations.lean`, so the laws of
+  `R3` rest on the same eight holes as those of `R2`. `Examples.lean` has
+  the section `R3Examples`, with `F`, two vectors `v w : R3 F` and two
+  scalars `a b : F` declared once by `variable`, and it now imports
+  `Aim/Algebra/Numerals.lean`, without which a number such as `3` was not
+  accepted. The section uses `variable` at his request; theorems keep
+  their binders written out. Evidence: `lake build` (220 jobs),
+  `check_conventions.py` PASS (243 files), and six examples compiled in
+  scratch inside a copy of the section. Notes Q133.
+- **A local notation `vec3` in that section (10 December 2026), at the
+  user's word** ("Yes, add it", to the notation of notes Q134):
+  `local notation "vec3" => @R3.mk F _`, so that a vector written with
+  numbers needs no type there: `(vec3 1 2 3 + vec3 4 5 6) 0 = 1 + 4`. It
+  exists only inside `R3Examples`. The name `vec3` was Claude's
+  placeholder and he has not chosen one; it is not entered in
+  `Aim/Common/conventions.json`, being local to one section of examples.
+  Evidence: `lake build` (220 jobs), `check_conventions.py` PASS (243
+  files), and seven examples compiled inside a copy of the file. Notes
+  Q135.
+- **The entry of a vector written `v[i]` (10 December 2026), at the user's
+  word** ("is there any way to get [i] notion for vectors?", then "Yes,
+  add it"): an instance of Lean's own class `GetElem` for `Vector F n`, in
+  [CoordinateSpace.lean](Aim/Algebra/CoordinateSpace/CoordinateSpace.lean)
+  beside `Vector`. `v[i] = v i` by `rfl`; a position out of range is
+  refused. A row is added to the deviations table of
+  `Aim/Common/conventions.json` and `Notation.tex` is regenerated. Not
+  added, because not asked: a bridge theorem `v[i] = v ⟨i, h⟩` for `rw`,
+  and no existing statement was rewritten with the bracket; the theorems
+  of `VectorOperations.lean` keep `v i`. **Open, and his:** the full
+  `lake build` fails at one line he wrote in `Examples.lean`,
+  `example (h : v 0 = a) : v[0] = a := by rw [h]`, because `rw` matches by
+  spelling. Evidence: every module except `Examples.lean` and the two
+  aggregators above it builds (219 jobs); `check_conventions.py` PASS (243
+  files); `build_notation.py --check` up to date; a copy of his file with
+  that line closed by `exact h` compiles, and so does a copy of
+  `tests/CoordinateSpace.lean`. Notes Q136 and Q137.
+  **Closed the same day, at his word** ("Yes, fix it"): that example now
+  ends `exact h`, with a comment saying why `rw [h]` does not close it.
+  Evidence: `lake build` (220 jobs) passes, `check_conventions.py` PASS
+  (243 files), `tests/CoordinateSpace.lean` compiles. Notes Q138.
 - **Topology cleared (10 December 2026), at the user's word** ("I want the
   extras in topology to be cleared"): the 17 statements about interior,
   closure and boundary and the file `Product.lean` (the product topology on

@@ -9,7 +9,9 @@ import Aim.Algebra.Sums.Finite
 
 `Vector F n` is the set of vectors with `n` entries in `F`: the functions
 from `Fin n` to `F`. The entry of `v` at position `i` is `v i`, and positions
-start at `0`. Johnston, *Introduction to Linear and Matrix Algebra*, section
+start at `0`. It is also written `v[i]`, with `i` a natural number: `v[0]`,
+`v[1]`. The two are equal by `rfl`, and `v[i]` is refused when `i` is not
+less than `n`. The theorems are stated with `v i`. Johnston, *Introduction to Linear and Matrix Algebra*, section
 1.1, page 1; Axler, *Linear Algebra Done Right*, 1.8 and 1.11.
 
 Inside `namespace Aim` the name `Vector` is this one. Lean has a `Vector` of
@@ -37,6 +39,16 @@ abbrev Rn (F : Type u) [CompleteOrderedField F] (n : Nat) := Vector F n
 abbrev R1 (F : Type u) [CompleteOrderedField F] := Rn F 1
 abbrev R2 (F : Type u) [CompleteOrderedField F] := Rn F 2
 abbrev R3 (F : Type u) [CompleteOrderedField F] := Rn F 3
+
+-- ## The entry at a position, written `v[i]`
+
+/-- `v[i]` is the entry of the vector `v` at position `i`, for a natural
+number `i` less than `n`. It is `v i` with the position written as a number:
+`v[0] = v 0` by `rfl`. Lean must be able to see that `i < n`; for a position
+written out, such as `v[2]`, it checks this itself, and `v[3]` on a vector
+with three entries is refused. -/
+instance {F : Type u} {n : Nat} : GetElem (Vector F n) Nat F (fun _ i => i < n) where
+  getElem v i h := v ⟨i, h⟩
 
 namespace Vector
 

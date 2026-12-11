@@ -6595,3 +6595,470 @@ version of the file, in
 `C:\Users\wsoll\AppData\Local\Temp\claude\s\985926759147\scratchpad\AddLt3.lean`.
 
 **Status:** answered with the cause and the technique; the proof is his.
+
+### Q129. Where the day's proof list stands (10 December 2026)
+
+**His words.** "where are we at on the proof tracker that we said would
+get done?"
+
+**The list** is Q116, the order for the day: multiplication on `N` with
+its certificate (A), the six gate lemmas (B), the eleven of
+`OrderedField/Multiplication.lean` (C) and the eleven of
+`AbsoluteValue.lean` (D). 36 proofs and one certificate.
+
+**Checked against the files at commit `c127f6d`, each lemma by name.**
+
+| Part | Proved | State |
+|---|---|---|
+| A. Multiplication on `N` | 0 of 8 | `Theorems/Multiplication.lean` exists and is imported; none of the eight is stated; no `CommSemiring` certificate |
+| B. The gate | 0 of 6 | all six open |
+| C. `OrderedField/Multiplication.lean` | 0 of 11 | all eleven open |
+| D. `AbsoluteValue.lean` | 0 of 11 | all eleven open |
+
+**What was proved that day instead**, none of it on the list:
+
+- `OrderedField/Addition.lean`: all ten open lemmas closed; the file has
+  no `sorry`.
+- `PositiveCone.lean`: `sorry` lines 27 to 17. `coneLT_zero_iff` is
+  proved; `setOf_coneLT_zero` is started.
+- `sub_zero` in `Operation.lean` and `neg_mul_neg` in `Field.lean`.
+
+**And what was added:** the normed spaces, with nine new holes (NORM-001).
+
+**One link to the list.** The proofs in `Addition.lean` cite
+`lt_of_le_not_ge`, which is G1 of the gate and still open. So those ten
+rest on it until it is proved.
+
+**Count.** `python scripts/proof_status.py`: 473 of 873 declarations with
+no hole, 400 with one. `lake build` of the five files involved succeeds.
+
+**Status:** reported. The list of Q116 is untouched: 36 open.
+
+### Q130. The eight multiplication statements on `N` are written (10 December 2026)
+
+**His words.** "add the 8 multiplication statements to Multiplication.lean"
+
+**Written by Claude, at his word. The proofs are his.** In
+`Aim/NumberSystems/NaturalNumbers/Theorems/Multiplication.lean`, each for
+`[NaturalNumberMultiplication N]`, in the order of Q116, part A:
+
+| # | Name | Statement |
+|---|---|---|
+| 1 | `zero_mul` | `0 * a = 0` |
+| 2 | `succ_mul` | `succ a * b = a * b + b` |
+| 3 | `mul_one` | `a * 1 = a` |
+| 4 | `one_mul` | `1 * a = a` |
+| 5 | `mul_comm` (Theorem 29) | `a * b = b * a` |
+| 6 | `mul_add` (Theorem 30) | `a * (b + c) = a * b + a * c` |
+| 7 | `add_mul` | `(a + b) * c = a * c + b * c` |
+| 8 | `mul_assoc` (Theorem 31) | `a * b * c = a * (b * c)` |
+
+What each proof uses is the "Proof" column of the table in Q116. The model
+for the induction is `zero_add` and `add_assoc` in `Theorems/Addition.lean`:
+`refine zero_induction (fun a => ...) ?_ ?_ a`.
+
+**Not written, because not asked.** The seven instances that follow the
+theorems (`IsZeroMul`, `IsMulOne`, `IsOneMul`, `IsMulComm`, `IsMulAdd`,
+`IsAddMul`, `IsMulAssoc`) and the certificate `CommSemiring N`.
+
+**Checked.** The scratch proofs of the morning compile again and rest on
+no axiom. `lake build` (218 jobs) and the conventions check pass. The
+count is now 408 of 881 with a hole; part A of Q116 stands at 0 of 8
+proved, 8 of 8 stated.
+
+**Status:** stated; eight holes open for him.
+
+### Q131. Where examples for vector mathematics go (10 December 2026)
+
+**His words.** "need a break from proving where do we put examples for
+vector math"
+
+**What the project already does.** Two places, for two kinds of example.
+
+| Kind | Where | Precedent |
+|---|---|---|
+| Worked examples that belong to the subject: named sample objects, examples from the book | `Examples.lean` in the subject's folder, imported by its aggregator | his `Aim/Topology/Topology/Examples.lean` |
+| Quick checks that something works; imported by nothing | `tests/<Subject>.lean` | `tests/CoordinateSpace.lean`, 15 examples about vectors today |
+
+**Answer.** For vectors: `Aim/Algebra/CoordinateSpace/Examples.lean` for
+`+`, `•`, the dot product and the cross product. It does not exist yet.
+Lengths, norms and distances cannot go there: `Aim/Algebra` holds what
+works over any field and does not import analysis. Those go beside the
+Euclidean norm, in `Aim/Analysis/Euclidean/`. A check that needs no home
+goes in `tests/CoordinateSpace.lean`, compiled with
+`lake env lean tests/CoordinateSpace.lean`.
+
+**A trap met while testing: numbers need the type of the vector.**
+
+```lean
+example : (R2.mk 1 2 + R2.mk 3 4) 0 = 1 + 3 := by rfl
+```
+
+fails with "Function expected": Lean does not yet know the vectors are in
+`R2 F`, so it cannot read `( ... ) 0` as "entry 0". Written with the type
+it compiles:
+
+```lean
+example : ((R2.mk 1 2 + R2.mk 3 4 : R2 F)) 0 = 1 + 3 := by rfl
+example : ((2 : F) • (R2.mk 3 4 : R2 F)) 1 = 2 * 4 := by rfl
+```
+
+An entry of a sum or of a scalar multiple is true by `rfl`. `1 + 3 = 4`
+is not: it is a theorem about the field.
+
+**Keywords.** `exercise` and `counterexample` (`Aim/Common/Common.lean`)
+are `example` under a textbook name, for a result checked once and never
+cited.
+
+**Checked.** `tests/CoordinateSpace.lean` compiles. The samples are in
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\985926759147\scratchpad\VecEx.lean`.
+
+**Status:** answered; no file created.
+
+### Q132. The vector examples file is created (10 December 2026)
+
+**His words.** "Yes, create it", to the question of Q131.
+
+**Created by Claude, at his word:**
+`Aim/Algebra/CoordinateSpace/Examples.lean`, with a header, a module
+docstring and an empty `namespace Aim`. No example is in it; they are his
+to write. `CoordinateSpaceAggregator.lean` imports it. It imports
+`R2.lean`, so `+`, `•`, `0`, `-v`, the dot product, the cross product and
+the vector space laws of `R2` are all at hand.
+
+**The shape of an example in that file**, in the project's style, with the
+binders written out:
+
+```lean
+example {F : Type u} [CompleteOrderedField F] :
+    ((R2.mk 1 2 + R2.mk 3 4 : R2 F)) 0 = 1 + 3 := by
+  rfl
+```
+
+**Checked.** `lake build` (219 jobs) and the conventions check.
+
+**Correction, the same day.** The shape above did not compile against the
+file as first created: `failed to synthesize OfNat F 3`. The file imported
+`R2.lean` only, and numbers such as `3` come from
+`Aim/Algebra/Numerals.lean`. Claude had written "that shape compiled"
+without reading the output of the test. The import was added (Q133) and
+the shape compiles now.
+
+**Status:** done; the file waits for his examples.
+
+### Q133. `R3` as a vector space, and a section where everything is `R3` (10 December 2026)
+
+**His words.** "Can we make a section in the examples for say R3 examples
+and have a R3 vectorspace so every thing is alread r3?"
+
+**Yes, and it is done, at his word.**
+
+1. `Aim/Algebra/CoordinateSpace/R3.lean`: `AddCommGroup (R3 F)` and
+   `VectorSpaces.R3 : VectorSpace F (R3 F)`, written as `R2.lean` is. It
+   proves nothing. It hands over the same eight theorems of
+   `VectorOperations.lean`, which are stated for any number of entries, so
+   `R3` adds no hole.
+2. `Examples.lean` has a section:
+
+```lean
+section R3Examples
+
+variable {F : Type u} [CompleteOrderedField F] (v w : R3 F) (a b : F)
+
+end R3Examples
+```
+
+**What `variable` does.** Inside the section every example may use `F`,
+`v`, `w`, `a` and `b` without declaring them. Lean adds to each example
+only the ones it mentions. Outside the section they are gone.
+
+```lean
+example : (v + w) 0 = v 0 + w 0 := by
+  rfl
+example : a • (v + w) = a • v + a • w := by
+  exact VectorSpace.smul_add a v w
+example : ((R3.mk 1 2 3 + R3.mk 4 5 6 : R3 F)) 0 = 1 + 4 := by
+  rfl
+```
+
+**What is still not automatic.** A vector written with numbers still
+needs `: R3 F`. `variable` fixes the type of `v` and `w`, not of a vector
+typed out entry by entry.
+
+**What worked before and what is new.** `+`, `•`, `-v` and the entries
+already worked on `R3`: the operations are defined for every `Vector F n`.
+New is that the laws apply: `VectorSpace.smul_add a v w`, `add_zero v`.
+
+**Against a standing rule.** His theorems write their binders out, each
+one (`{F : Type u} [CompleteOrderedField F]`). The section uses `variable`
+because he asked for it, for examples. The rule for theorems is unchanged.
+
+**Checked.** `lake build` (220 jobs), the conventions check, and the three
+examples above with three more, compiled inside a copy of the section in
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\985926759147\scratchpad\R3Shape.lean`.
+
+**Status:** done; the section waits for his examples.
+
+### Q134. Why a vector typed out with numbers needs `: R3 F` (10 December 2026)
+
+**His words.** "Did we do something wrong to cause this", about the type
+that a vector written with numbers still needs.
+
+**Answer: nothing is wrong. Two facts about Lean meet.**
+
+1. **A number has no type of its own.** `1` is whatever the place it
+   stands in needs. `R3.mk 1 2 3` is a vector of `R3 F` for some `F`, and
+   the three numbers do not say which. With nothing else to go on Lean
+   tries its fallback, Lean's `Nat`, and stops:
+   `failed to synthesize CompleteOrderedField Nat`.
+2. **Taking an entry is applying a function.** A vector is a function
+   from the positions to `F`, so `( ... ) 0` asks Lean, at once, whether
+   the thing in the brackets is a function. When a `+` inside the brackets
+   has a number under it, Lean has put off deciding the type of the sum,
+   so at that moment it does not know: `Function expected ... but this
+   term has type ?m`.
+
+**Tested in the `R3Examples` section, each line compiled alone.**
+
+| What is written | Result |
+|---|---|
+| `(v + w) 0 = v 0 + w 0` | compiles |
+| `v + R3.mk 1 2 3 = w` (no entry taken) | compiles |
+| `(R3.mk 1 2 3 : R3 F) 0 = 1` | compiles |
+| `(R3.mk 1 2 3) 0 = (1 : F)` | compiles |
+| `((R3.mk 1 2 3 + R3.mk 4 5 6 : R3 F)) 0 = 1 + 4` | compiles |
+| `(R3.mk 1 2 3 + R3.mk 4 5 6) 0 = 1 + 4` | Function expected |
+| `(v + R3.mk 1 2 3) 0 = v 0 + 1` | Function expected |
+| `((R3.mk 1 2 3 : R3 F) + R3.mk 4 5 6) 0 = 1 + 4` | Function expected |
+| `R3.mk 1 2 3 + R3.mk 4 5 6 = R3.mk 5 7 9` | `CompleteOrderedField Nat` |
+
+**The rule that comes out.** The type is needed in two cases: an entry is
+taken of a sum or multiple that has a typed-out vector in it, and then
+the type goes on the whole bracket; or nothing in the statement but
+numbers says what `F` is.
+
+**Correction to Q131 to Q133.** They said only "a vector written with
+numbers needs its type". The second row from the bottom shows that the
+type on one vector is not enough: it has to be on the bracket the entry
+is taken of.
+
+**Is it the design?** One choice of the project is part of it: a vector
+is a function `Fin n → F`, so an entry is `v i`. That is also Mathlib's
+choice, and its users write the same kind of type on a vector of numbers.
+The other part is Lean's numbers and is nobody's choice.
+
+**A way to make it automatic, tested and not written.** A local notation
+in the section that fixes `F`:
+
+```lean
+local notation "vec3" => @R3.mk F _
+
+example : (vec3 1 2 3 + vec3 4 5 6) 0 = 1 + 4 := by rfl
+example : (a • vec3 1 2 3 + v) 1 = a * 2 + v 1 := by rfl
+```
+
+Both compile with no type written. The name `vec3` is a placeholder. It
+is a notation, so whether it goes in, and under what name, is his to say.
+
+**Status:** answered; nothing changed in the files.
+
+### Q135. The notation `vec3` is in the `R3Examples` section (10 December 2026)
+
+**His words.** "Yes, add it", to the notation of Q134.
+
+**Added by Claude, at his word**, in
+`Aim/Algebra/CoordinateSpace/Examples.lean`, under the `variable` line:
+
+```lean
+local notation "vec3" => @R3.mk F _
+```
+
+`vec3 1 2 3` is `R3.mk 1 2 3` with the field `F` of the section filled
+in. `@` lets every argument of `R3.mk` be given by hand; `F` is the field
+and `_` leaves Lean to find that `F` is a complete ordered field.
+
+**What compiles in the section now, with no type written.**
+
+```lean
+example : (vec3 1 2 3 + vec3 4 5 6) 0 = 1 + 4 := by
+  rfl
+example : (a • vec3 1 2 3 + v) 1 = a * 2 + v 1 := by
+  rfl
+example : (v + vec3 1 2 3) 0 = v 0 + 1 := by
+  rfl
+example : vec3 1 2 3 + vec3 4 5 6 = vec3 4 5 6 + vec3 1 2 3 := by
+  exact IsAddComm.add_comm (vec3 1 2 3) (vec3 4 5 6)
+```
+
+The third is one of the shapes that failed in Q134 with `R3.mk`.
+
+**Three things to know.**
+
+1. `local` means it stops at `end R3Examples`. After that line `vec3` is
+   an unknown identifier (tested).
+2. The InfoView does not show `vec3`. It shows what the notation stands
+   for: `R3.mk 1 2 3 : R3 F`.
+3. The name `vec3` was Claude's placeholder. He said yes to the notation
+   and has not chosen a name. To rename it, change the word in quotes.
+
+**Not done.** It is not entered in `Aim/Common/conventions.json`: it is
+local to one section of examples and is not project notation. No such
+notation was made for `R2`; there is no `R2` section.
+
+**Checked.** `lake build` (220 jobs), the conventions check, and seven
+examples compiled inside a copy of the file,
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\985926759147\scratchpad\Vec3Copy.lean`.
+
+**Status:** done.
+
+### Q136. Can a vector have the `v[i]` notation? (10 December 2026)
+
+**His words.** "is there any way to get [i] notion for vectors?"
+
+**Answer: yes, with one instance. Tested in scratch, not written.**
+
+`v[i]` is Lean's own bracket. Lean reads it through a class, `GetElem`,
+and any type gets the bracket by an instance of that class. It is Lean
+core, not Mathlib. For the project's vectors:
+
+```lean
+instance {F : Type u} {n : Nat} : GetElem (Vector F n) Nat F (fun _ i => i < n) where
+  getElem v i h := v ⟨i, h⟩
+```
+
+Read: a vector of `Vector F n`, asked for position `i`, a natural number,
+gives an element of `F`, and the position is allowed when `i < n`.
+
+**What was tested with it, in a copy of the `R3Examples` section.**
+
+| What is written | Result |
+|---|---|
+| `v[0] = v 0` | `rfl` |
+| `(v + w)[0] = v[0] + w[0]` | `rfl` |
+| `(a • v)[2] = a * v[2]` | `rfl` |
+| `(vec3 1 2 3 + vec3 4 5 6)[0] = 1 + 4` | `rfl` |
+| `(v + R3.mk 1 2 3)[0] = v[0] + 1` | `rfl`; with `( ... ) 0` this failed in Q134 |
+| `v[i] = v i` for `i : Fin 3` | `rfl` |
+| `v[3]` | refused: "failed to prove index is valid" |
+| `(R3.mk 1 2 3 + R3.mk 4 5 6)[0]` | still `CompleteOrderedField Nat`: nothing says what `F` is |
+
+**What is gained.**
+
+1. The book's writing, and the InfoView shows it: a hypothesis reads
+   `h : v[1] = w[1]`.
+2. A position that is out of range is refused when the file is compiled.
+3. The "Function expected" error of Q134 goes: a bracket is not a
+   function application, so Lean does not ask whether the sum is a
+   function.
+
+**What it costs.** One thing gets two spellings, `v[0]` and `v 0`. They
+are equal by `rfl`, but `rw` matches by spelling:
+
+```lean
+example (h : v 0 = a) : v[0] = a := by rw [h]
+-- Did not find an occurrence of the pattern v 0 in v[0] = a
+```
+
+The entry theorems of `VectorOperations.lean` (`add_apply`, `smul_apply`,
+`neg_apply`, `sub_apply`, `zero_apply`) are stated with `v i`, so `rw`
+with them will not find a `v[i]`. Three ways through, each tested:
+`exact h`; `show v 0 = a` first; or one bridge theorem
+`v[i] = v ⟨i, h⟩`, true by `rfl`, to rewrite with.
+
+**A second, smaller point.** `Vector F n` is an `abbrev` for
+`Fin n → F`, so the instance gives the bracket to every function from
+`Fin n`, not only to what is called a vector.
+
+**If it goes in.** The instance belongs in
+`Aim/Algebra/CoordinateSpace/CoordinateSpace.lean` beside `Vector`, and
+it is project notation, so `Aim/Common/conventions.json` gets an entry.
+Whether statements are then written with `v[i]` or `v i` is a choice for
+him; examples alone could use the bracket and the theorems keep `v i`.
+
+**Status:** answered; nothing written in `Aim/`.
+
+### Q137. The `v[i]` instance is in; his first example with it fails at `rw` (10 December 2026)
+
+**His words.** "Yes, add it", to the instance of Q136.
+
+**Added by Claude, at his word**, in
+`Aim/Algebra/CoordinateSpace/CoordinateSpace.lean`, beside `Vector`:
+
+```lean
+instance {F : Type u} {n : Nat} : GetElem (Vector F n) Nat F (fun _ i => i < n) where
+  getElem v i h := v ⟨i, h⟩
+```
+
+Also: a row in the deviations table of `Aim/Common/conventions.json`
+(standard `v_i` with positions from 1; here `v[i]` and `v i` with
+positions from 0), and `Notation.tex` regenerated.
+
+**His trouble.** He had written two examples in `Examples.lean`. The first
+compiles. The second is the line from Q136 that was shown as the failing
+case:
+
+```lean
+example (h : v 0 = a) : v[0] = a := by rw [h]
+-- Did not find an occurrence of the pattern v 0 in v[0] = a
+```
+
+With the instance in, it fails as the comment under it says, and the full
+`lake build` fails at that line (now `Examples.lean:73:43`).
+
+**Why.** `v[0]` and `v 0` are the same entry, equal by `rfl`, but they are
+two different spellings, and `rw` looks for the spelling of the left side
+of `h`. It looks for `v 0` and the goal has `v[0]`.
+
+**The ways through, each compiled in a copy of his file.**
+
+```lean
+example (h : v 0 = a) : v[0] = a := by
+  exact h
+
+example (h : v 0 = a) : v[0] = a := by
+  show v 0 = a
+  rw [h]
+```
+
+`exact` checks up to `rfl`, so the spelling does not matter to it. `show`
+restates the goal in the other spelling, and Lean accepts the restatement
+because the two are equal by `rfl`. A third: state the hypothesis with the
+bracket, `h : v[0] = a`, and `rw [h]` finds it.
+
+**Left as it is.** The line is his and Claude did not change it. Only the
+docstring of the file, which Claude wrote, was brought up to date.
+
+**Not added, because not asked.** A bridge theorem `v[i] = v ⟨i, h⟩`. No
+existing statement was rewritten with the bracket.
+
+**Checked.** Every module except `Examples.lean` and the two aggregators
+above it builds (219 jobs). The conventions check passes and the notation
+sheet is up to date. Copies with his line closed by `exact h`, and of
+`tests/CoordinateSpace.lean`, compile:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\985926759147\scratchpad\ExFixed.lean`.
+
+**Status:** instance done; one line of his open.
+
+### Q138. The `rw` example in `Examples.lean` is closed with `exact h` (10 December 2026)
+
+**His words.** "Yes, fix it", to the question whether Claude should change
+his failing example of Q137.
+
+**Changed by Claude, at his word.** The example now reads:
+
+```lean
+-- `rw [h]` does not close this one: `rw` looks for the spelling `v 0`, and
+-- the goal has `v[0]`. Its message is "Did not find an occurrence of the
+-- pattern v 0 in v[0] = a". `exact` checks up to `rfl`, so it does.
+example (h : v 0 = a) : v[0] = a := by
+  exact h
+```
+
+His comment with the error message is kept, reworded so that it is true of
+the proof now under it.
+
+**Checked.** `lake build` (220 jobs) passes again, the conventions check
+passes, the notation sheet is up to date, and `tests/CoordinateSpace.lean`
+compiles.
+
+**Status:** done. Q137 has no open line left.

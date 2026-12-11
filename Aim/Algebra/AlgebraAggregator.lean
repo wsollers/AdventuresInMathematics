@@ -74,7 +74,9 @@ Outside the three folders:
 Vector spaces (added 10 December 2026): the class is
 `Structures/VectorSpace.lean`. The operations on vectors and their laws are
 `CoordinateSpace/VectorOperations.lean`, and the first vector space is
-`VectorSpaces.R2` in `CoordinateSpace/R2.lean`.
+`VectorSpaces.R2` in `CoordinateSpace/R2.lean`. `VectorSpaces.R3`, in
+`CoordinateSpace/R3.lean`, and the examples file
+`CoordinateSpace/Examples.lean` were added the same day.
 
 Order completeness is a property of an order and is defined in
 `Aim/OrderTheory/Completeness.lean`. `CompleteOrderedField` uses it.

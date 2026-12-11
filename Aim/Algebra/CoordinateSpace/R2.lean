@@ -9,7 +9,7 @@ import Aim.Algebra.Structures.VectorSpace
 
 `R2 F` is the set of vectors with two entries in a complete ordered field
 `F`. This file makes it a vector space over `F`. It is the first vector
-space of the project, and for now the only one.
+space of the project. `R3` is the second, in `R3.lean`.
 
 Nothing is proved here. Each law is a theorem of `VectorOperations.lean`,
 stated there for vectors with any number of entries, and this file hands it

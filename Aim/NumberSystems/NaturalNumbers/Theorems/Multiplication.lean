@@ -22,7 +22,7 @@ layer of the contract (`Interface/NaturalNumbers.lean`), and not the whole
 contract. So nothing here uses the order. `NaturalNumbers N` extends that
 class, so each theorem is true of every system of natural numbers.
 
-The statements, in the order they are to be written and proved:
+The statements, in the order they are to be proved:
 
 | Here | Statement | Landau |
 |---|---|---|
@@ -36,15 +36,17 @@ The statements, in the order they are to be written and proved:
 | `mul_assoc` | `a * b * c = a * (b * c)` | Theorem 31 |
 
 Each of these except `succ_mul` is one of the laws of
-`Aim/Algebra/Laws/Operation.lean`, and the instance that says so follows
-the theorem. With the right absorbing law, which the contract gives, and
-the laws of addition, they make the natural numbers a commutative
-semiring. That certificate is not written yet.
+`Aim/Algebra/Laws/Operation.lean`, and the instance that says so is to
+follow the theorem. With the right absorbing law, which the contract
+gives, and the laws of addition, they make the natural numbers a
+commutative semiring. The instances and that certificate are not written
+yet.
 
 Not in this file: Theorem 28 (there is exactly one operation satisfying
 the two equations) and Theorems 32 to 36 (multiplication and `<`).
 
-Statements and proofs are exercises for the learner.
+The eight statements and their proofs are written. The seven law instances
+and the `CommSemiring` certificate are not written yet.
 
 Throughout, `N` is a system of natural numbers and `a`, `b` and `c` are
 elements of `N`.
@@ -54,6 +56,105 @@ namespace Aim
 namespace NaturalNumbers
 
 universe u
+
+-- ## The two equations with the first factor taken apart
+
+/-- `0 * a = 0`: zero is a left absorbing element for multiplication. -/
+theorem zero_mul {N : Type u} [NaturalNumberMultiplication N] (a : N) :
+    0 * a = 0 := by
+  refine zero_induction (fun a => (0 : N) * a = 0) ?_ ?_ a
+  . -- zero
+    rw [IsMulZero.mul_zero]
+  . -- step
+    intro n ih
+    rw [mul_succ, ih, zero_add]
+
+/-- `succ a * b = a * b + b`: a successor in the first factor adds one more
+copy of the second factor. -/
+theorem succ_mul {N : Type u} [NaturalNumberMultiplication N] (a b : N) :
+    succ a * b = a * b + b := by
+  refine zero_induction (fun b => succ a * b = a * b + b) ?_ ?_ b
+  · -- zero
+    rw [IsMulZero.mul_zero, IsMulZero.mul_zero, zero_add]
+  · -- step
+    intro n ih
+    calc
+      succ a * succ n = succ a * n + succ a := mul_succ _ _
+      _ = (a * n + n) + succ a := by rw [ih]
+      _ = (a * n + a) + succ n := by
+        rw [add_succ, add_succ]
+        congr 1
+        rw [add_assoc, add_assoc, add_comm n a]
+      _ = a * succ n + succ n := by rw [mul_succ]
+
+-- ## One
+
+/-- `a * 1 = a`: one is a right identity for multiplication. -/
+theorem mul_one {N : Type u} [NaturalNumberMultiplication N] (a : N) :
+    a * 1 = a := by
+  rw [one_eq_succ_zero, mul_succ, IsMulZero.mul_zero, zero_add]
+
+/-- `1 * a = a`: one is a left identity for multiplication. -/
+theorem one_mul {N : Type u} [NaturalNumberMultiplication N] (a : N) :
+    1 * a = a := by
+  refine zero_induction (fun a => 1 * a = a) ?_ ?_ a
+  · -- zero
+    rw [IsMulZero.mul_zero]
+  · -- step
+    intro n ih
+    calc
+      1 * succ n = 1 * n + 1 := mul_succ _ _
+      _ = n + 1 := by rw [ih]
+      _ = succ n := by rw [one_eq_succ_zero, add_succ, IsAddZero.add_zero]
+
+-- ## Commutativity, distributivity and associativity
+
+/-- **Theorem 29.** Multiplication is commutative. -/
+theorem mul_comm {N : Type u} [NaturalNumberMultiplication N] (a b : N) :
+    a * b = b * a := by
+  refine zero_induction (fun b => a * b = b * a) ?_ ?_ b
+  · -- zero
+    rw [IsMulZero.mul_zero, zero_mul]
+  · -- step
+    intro n ih
+    calc
+      a * succ n = a * n + a := mul_succ _ _
+      _ = n * a + a := by rw [ih]
+      _ = succ n * a := (succ_mul n a).symm
+
+/-- **Theorem 30.** Multiplication distributes over addition, with the sum
+as the second factor. -/
+theorem mul_add {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
+    a * (b + c) = a * b + a * c := by
+  refine zero_induction (fun c => a * (b + c) = a * b + a * c) ?_ ?_ c
+  · -- zero
+    rw [IsAddZero.add_zero, IsMulZero.mul_zero, IsAddZero.add_zero]
+  · -- step
+    intro n ih
+    rw [add_succ, mul_succ, ih, mul_succ, add_assoc]
+
+/-- Multiplication distributes over addition, with the sum as the first
+factor. -/
+theorem add_mul {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
+    (a + b) * c = a * c + b * c := by
+  calc
+    (a + b) * c = c * (a + b) := mul_comm _ _
+    _ = c * a + c * b := mul_add c a b
+    _ = a * c + b * c := by rw [mul_comm c a, mul_comm c b]
+
+/-- **Theorem 31.** Multiplication is associative. -/
+theorem mul_assoc {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
+    a * b * c = a * (b * c) := by
+  refine zero_induction (fun c => a * b * c = a * (b * c)) ?_ ?_ c
+  · -- zero
+    rw [IsMulZero.mul_zero, IsMulZero.mul_zero, IsMulZero.mul_zero]
+  · -- step
+    intro n ih
+    calc
+      (a * b) * succ n = (a * b) * n + a * b := mul_succ _ _
+      _ = a * (b * n) + a * b := by rw [ih]
+      _ = a * (b * n + b) := by rw [mul_add]
+      _ = a * (b * succ n) := by rw [mul_succ]
 
 end NaturalNumbers
 end Aim
