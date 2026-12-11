@@ -1324,6 +1324,9 @@ Listing an item does not authorize work on it in an unrelated task.
   proofs must avoid a circle: `neg_le_neg` not from `neg_lt_neg`, and
   `neg_pos` not from `neg_pos_of_neg`, because the proved ones cite them.
   Notes Q116. `WORK_ORDER.md` is unchanged.
+- **Later on 10 December, at the user's request to finish
+  `AdditionSigns.lean`:** all eight addition-sign lemmas have proofs. The
+  module compiles and `python scripts/check_conventions.py` passes.
 
 ## ALG-002 — Absolute value below an ordered field
 
