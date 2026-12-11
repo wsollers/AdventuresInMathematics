@@ -611,6 +611,34 @@ Listing an item does not authorize work on it in an unrelated task.
     bound has it too; on the line a ball is an interval; "bounded" in its
     five forms (bounded above and below, inside an interval, inside a
     ball, `abs x ≤ M`, the metric `IsBounded`).
+- **Breakout (11 December 2026)**, asked for by the user ("what is the
+  final break out of where the new bounds theorems go"). Of the 104 items
+  of Volume III ch. 3: 27 are in `Aim/OrderTheory/` already; 30 are new
+  for order theory; 35 are new for analysis; 12 wait (8 on monotone
+  functions and continuity, 4 on the rationals). Volume I adds no new
+  bounds statement. The sorting follows his split; the file names in the
+  list are a proposal. The list is in
+  [Where the Volume III bounds items go](architecture/lra-coverage-bounds-sets-order.md#where-the-volume-iii-bounds-items-go).
+- **Direction (11 December 2026), by the user:** "The volume 3 theorems
+  in the project should probably be declared over an ordered field,
+  except those requireng completnes". Read as: `[OrderedField F]` where
+  the volume says `ℝ`, and completeness only where it is used. With the
+  supremum as a hypothesis (`IsLUB A a`) none of the arithmetic items
+  needs completeness; only the existence statements do. Sample statements
+  typecheck in scratch over `[OrderedField F]` and
+  `[CompleteOrderedField F]`.
+- **Decision (11 December 2026), by the user ("Bare order"):** the
+  order-only items are declared over the order they use (`[LE X]`,
+  `[Preorder X]`, `[PartialOrder X]` or `[TotalOrder X]`), not over an
+  ordered field. They stay in `Aim/OrderTheory/`, which imports no
+  algebra.
+- **Order of work (11 December 2026), by the user:** "We should start
+  with the simple Log glb lemmas and work down to the arithemtic. But
+  this is where the actuaal analysis starts. Chapter 1". Read as: the
+  least upper bound and greatest lower bound lemmas first, the arithmetic
+  last. The simple lemmas already stated and open: 18 of 22 in
+  [Bounds.lean](Aim/OrderTheory/Bounds.lean) and both in
+  [Completeness.lean](Aim/OrderTheory/Completeness.lean).
 - **Not decided:**
   - the folder and the file names ("maybe analysis/bounds or something");
   - which items "most" leaves out;
@@ -636,7 +664,7 @@ Listing an item does not authorize work on it in an unrelated task.
   his word); the eight image theorems that need continuity; the eight
   examples that need the rational numbers or a square root of 2.
 - **Context:** the working notes,
-  [Q171 to Q178](Aim/Topology/Topology/NOTES.md).
+  [Q171 to Q186](Aim/Topology/Topology/NOTES.md).
 
 ## LAT-001 — Lattices in order theory
 

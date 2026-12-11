@@ -102,6 +102,95 @@ These 36 can be stated with what the project has today.
 - Closed Under Set Operations
 - Complement-Union-Intersection Closure Duality
 
+## Where the Volume III bounds items go
+
+Sorted on 11 December 2026 by the user's split: a statement that uses only
+`≤` and the set operations goes in `Aim/OrderTheory/`; one that uses `+`,
+`*`, `-x`, `x⁻¹` or `abs` goes in analysis. The split is his. The file
+names are a proposal and are not decided. Nothing in this section is
+written in Lean.
+
+| Destination | Items |
+|---|---|
+| Already in `Aim/OrderTheory/` (24 stated, 3 partly) | 27 |
+| New, order theory | 30 |
+| New, analysis | 35 |
+| Waiting | 12 |
+| Total | 104 |
+
+**New, order theory (30).**
+
+| Group | Items | Proposed file |
+|---|---|---|
+| Bound (upper or lower) | 1 | `Bounds.lean` |
+| A subset keeps upper and lower bounds; the supremum is monotone and the infimum antitone under inclusion | 4 | `Bounds.lean` |
+| Infimum ≤ supremum; comparison of suprema (`CofinalDominates`) | 2 | `Bounds.lean` |
+| A bounded nonempty set has both a supremum and an infimum; strict lower approximation of the infimum | 2 | `Completeness.lean` |
+| Union, intersection, difference, relative complement | 10 | new, bounds of set operations |
+| Relative bounds, relative supremum and infimum, their two theorems | 4 | the same new file |
+| Pairwise maximum and minimum sets | 5 | new, beside `MinMax.lean` |
+| The supremum and the infimum need not belong to the set | 2 | new, bounds of intervals: the open interval in a dense total order |
+
+Two of the ten set-operation items repeat the two subset lemmas, so the 30
+items are 28 statements.
+
+**New, analysis (35).**
+
+| Group | Items |
+|---|---|
+| Bounded if and only if `abs x ≤ M` | 1 |
+| The ε forms of supremum and infimum | 2 |
+| Displacement, dilation and reflection: the definition and seven statements about bounds | 8 |
+| Set arithmetic: two definitions, nineteen theorems on the supremum and infimum of `A + c`, `c A`, `-A`, `A + B`, `A - B`, `abs A`, `A⁻¹`, `A B`, `A / B`, and the bounds of `A + B` | 22 |
+| Two examples with intervals: the supremum depends on the ambient set; a supremum in one ambient set and none in a smaller one | 2 |
+
+**The structure each is declared over** (the user, 11 December 2026: "The
+volume 3 theorems in the project should probably be declared over an
+ordered field, except those requireng completnes"). Volume III says `ℝ`.
+The 35 analysis items are declared over `[OrderedField F]`. The supremum
+is a hypothesis, `IsLUB A a`, and not a value `sup A`, so none of the 35
+needs completeness: "the supremum of `A + B` is `a + b`" is
+`IsLUB A a → IsLUB B b → IsLUB (A + B) (a + b)`. The hypotheses "nonempty
+and bounded above" of the volume are there to make `sup A` exist; with
+`IsLUB` as a hypothesis they are not needed. Completeness is needed only
+by the statements that say a supremum exists: the two existence theorems
+and "a bounded set has both", which are over `[IsOrderComplete X]` in
+`Completeness.lean`, and the square root of 2 among the waiting examples.
+The 30 order theory items use a weaker order than an ordered field; an
+ordered field is a total order, so each applies to it as stated. They are
+declared over that weaker order (the user, 11 December 2026: "Bare
+order").
+
+**Waiting (12).**
+
+| Group | Items | Waits on |
+|---|---|---|
+| Increasing and decreasing images and inverse images | 8 | monotone functions and continuity |
+| The rational examples (`x² < 2` and the gap) | 4 | the rationals and the square root of 2 |
+
+**From Volume I.** Its orderings chapter has ten items on bounds: the six
+definitions (upper bound, lower bound, minimal, maximal, least, greatest),
+the supremum and infimum, their uniqueness, the characterisation of the
+supremum and the duality of supremum and infimum. Eight are in the
+project. The characterisation is in the project for a total order, which
+is where it is true. The duality waits on the dual order. Volume I adds no
+new bounds statement.
+
+**Asked for by the user and in neither volume.**
+
+- Bounds of an indexed family and of a collection: `⋃ i, F i`, `⋃₀ C` and
+  the intersections. Volume III has the union of two sets only. A finite
+  union being bounded needs finite sets (CARD-001).
+- Bounds and extrema of the eight kinds of interval: order theory.
+- Carrying a bound from one set to another (same upper bounds; the
+  sandwich): order theory.
+- A ball on the real line is an interval; the diameter of an interval:
+  with metric spaces.
+- "Bounded" in five forms: a list for TFAE-001. The interval form is
+  order theory; the forms with `abs`, a ball and the metric are analysis.
+- The supremum of a sequence, `IsLUB (range a) s`: analysis. `range` was
+  written on 11 December 2026.
+
 ## A statement in Volume I that is false as written
 
 `prop:sup-char` (Characterisation of Supremum, `orderings/notes/order/notes-order-sup-inf.tex`)

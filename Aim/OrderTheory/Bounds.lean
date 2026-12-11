@@ -233,7 +233,7 @@ lemma mem_lowerBounds_iff {X : Type u} [LE X]
   ∀ S : Set X, ∀ a : X,  a ∈ upperBounds S → BddAbove S -/
 lemma bddAbove_of_mem_upperBounds {X : Type u} [LE X]
   {S : Set X} {a : X} (h : a ∈ upperBounds S) : BddAbove S := by
-  sorry
+  exact ⟨a, h⟩
 
 /-- A least upper bound of `S` is an upper bound of `S`.
 
@@ -264,15 +264,23 @@ lemma IsLUB.le_of_mem_upperBounds {X : Type u} [LE X]
   ∀ S : Set X, ∀ a : X,  IsLUB S a → BddAbove S -/
 corollary IsLUB.bddAbove {X : Type u} [LE X]
   {S : Set X} {a : X} (h : IsLUB S a) : BddAbove S := by
-  sorry
+  have ha : a ∈ upperBounds S := IsLUB.mem_upperBounds h
+  rw [BddAbove]
+  exact ⟨a, ha⟩
 
 /-- A maximum is a supremum: the greatest element of `S` is the least upper
 bound of `S`.
 
   ∀ S : Set X, ∀ a : X,  IsGreatest S a → IsLUB S a -/
 proposition IsGreatest.isLUB {X : Type u} [LE X]
-  {S : Set X} {a : X} (h : IsGreatest S a) : IsLUB S a := by
-  sorry
+    {S : Set X} {a : X} (h : IsGreatest S a) : IsLUB S a := by
+  constructor
+  · --
+    exact h.2
+  · -- `
+    intro f fub
+    rw [mem_upperBounds_iff] at fub
+    exact fub a h.1
 
 /-- A supremum that belongs to the set is its maximum: if `a` is the least
 upper bound of `S` and `a` belongs to `S`, then `a` is the greatest element

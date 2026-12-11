@@ -9480,3 +9480,209 @@ project 537 of 936.
 **Not written.** `Family.range F = range F`: true, proved in scratch, but
 `Family.lean` is set theory and does not import functions. The fiber,
 composition, restrictions, `Injective`, `Map`: still parked.
+
+### Q182. The breakout: where the bounds theorems go, and which are in (11 December 2026)
+
+**His words.** "so what is the final break out of where the new bounds
+theorems go and which ones are included of the ones in volume 3 & 1?"
+
+**Answer.** The 104 items of Volume III, chapter 3, sorted by his split
+(only `≤` and set operations: order theory; arithmetic: analysis):
+
+| Destination | Items |
+|---|---|
+| Already in `Aim/OrderTheory/` | 27 |
+| New, order theory | 30 |
+| New, analysis | 33 |
+| Waiting | 14 |
+
+- **Order theory, new:** the subset and inclusion laws, infimum ≤
+  supremum, comparison of suprema, union, intersection, difference,
+  relative complement, relative bounds, the pairwise maximum and minimum
+  sets, and "the supremum need not belong to the set" by the open
+  interval.
+- **Analysis, new:** bounded if and only if `abs x ≤ M`, the ε forms,
+  displacement and dilation, and the arithmetic of suprema and infima.
+- **Waiting:** the eight image theorems (monotone functions and
+  continuity) and the six rational examples.
+
+**Volume I** has ten items on bounds, all definitions, uniqueness, the
+characterisation and the duality. Eight are in the project. It adds
+nothing new. The set-operation laws he remembered are in Volume III.
+
+**In neither volume, asked for by him:** families and collections,
+intervals, carrying a bound between sets, balls on the line, "bounded" in
+five forms, the supremum of a sequence.
+
+**A point of generality.** Volume III states everything over the real
+numbers. In order theory the statements take the weakest order that
+works. "A union is bounded above when both sets are" needs a total order
+(the larger of the two bounds); the other direction needs no order law.
+
+**Status.** The full list by group is in
+`architecture/lra-coverage-bounds-sets-order.md`, section "Where the
+Volume III bounds items go". The split is his; the file names there are a
+proposal. No Lean written.
+
+### Q183. Does `IsLUB (range a) s` work for a function and a sequence of functions (11 December 2026)
+
+**His words.** "This will work for a function and sequnce of functions :
+Supremum of a sequence: IsLUB (range a) s, in analysis.?"
+
+**Answer.** For a function, yes. For a sequence of functions, yes in the
+two forms analysis uses, and no in a third. Five statements were
+typechecked in scratch; four pass.
+
+| What | Statement | Result |
+|---|---|---|
+| a function on its whole domain | `IsLUB (range f) s` | typechecks |
+| a function on a set `A` | `IsLUB (image f A) s` | typechecks |
+| a sequence of functions, pointwise | `∀ x, IsLUB (range (fun n => f n x)) (g x)` | typechecks |
+| the uniform distance from `f n` to `g` | `IsLUB (range (fun x => abs (f n x + -g x))) d` | typechecks |
+| the sequence as a set of functions | `IsLUB (range f) g` with `f : Nat → X → Y` | fails: no `LE (X → Y)` |
+
+**Why the last fails.** `range f` is then a set of functions, and `IsLUB`
+needs `≤` between two functions. Lean has no such order and the project
+has not defined one. The usual one is pointwise: `f ≤ g` means
+`f x ≤ g x` for every `x`. With it, the fifth line would say the same as
+the third. It is not needed: the third line says it without a new order.
+
+**Two different suprema.** The pointwise supremum (third line) is a
+function `g`, one supremum for each `x`. The uniform distance (fourth
+line) is a number, one supremum over all `x`. Pointwise and uniform
+convergence differ exactly here.
+
+**Already in the project.** `FunctionSupremumDistance.lean` writes the
+fourth line by set-builder:
+`{d | ∃ x, d = abs (f.val x - g.val x)}`. That set is
+`range (fun x => abs (f.val x - g.val x))`.
+
+**The type must be ordered.** `IsLUB` needs `≤` on the values. Real
+values: yes. Values in a metric space with no order: no supremum of the
+values, only of the distances.
+
+**Status:** an answer. No Lean written.
+
+### Q184. Declare the Volume III theorems over an ordered field (11 December 2026)
+
+**His words.** "The volume 3 theorems in the project should probably be
+declared over an ordered field, except those requireng completnes"
+
+**Answer.** Agreed for every arithmetic item, and almost none needs
+completeness.
+
+**Why so few need completeness.** The volume writes `sup A` as a number,
+so it must first know the number exists: "let `A` be nonempty and bounded
+above". The project writes the supremum as a hypothesis, `IsLUB A a`.
+Then the theorem is
+
+`IsLUB A a → IsLUB B b → IsLUB (A + B) (a + b)`
+
+over `[OrderedField F]`, with no "nonempty", no "bounded above" and no
+completeness. Completeness enters only in a statement that says a
+supremum exists. Of the 104 items those are four: the two existence
+theorems, "a bounded set has both a supremum and an infimum", and the
+square root of 2 as a relative supremum. The first three need
+`[IsOrderComplete X]` on an order, not a field.
+
+**The volume's form follows in one line.** "If `A`, `B` are nonempty and
+bounded above then `A + B` has a supremum and it is the sum" is the
+theorem above plus `exists_isLeastUpperBound`, over
+`[CompleteOrderedField F]`. It does not need its own proof.
+
+**The order-only items.** Subset, union, intersection and the rest use
+`≤` alone. Declared over `[Preorder X]` or `[TotalOrder X]` they apply to
+an ordered field as stated, because an ordered field is a total order;
+checked in scratch. Declared over an ordered field they could not stay in
+`Aim/OrderTheory/`, which imports no algebra, and would not apply to sets
+ordered by inclusion. Opinion: keep them over the weaker order. Not
+decided.
+
+**Typechecked in scratch:** the inclusion law over `[Preorder X]` and its
+use over `[OrderedField F]`; the supremum of `A + B` and of `A + c` and
+the ε form over `[OrderedField F]`; the existence form over
+`[CompleteOrderedField F]`. The sum law was argued on paper without
+completeness; the product and reciprocal laws were not checked.
+
+**A correction to Q182.** Two of the six "rational" examples use
+intervals with 0, 1, 3/2 and 2, not the rationals. They go to analysis.
+The count is now 30 order theory, 35 analysis, 12 waiting.
+
+**Status:** his direction, recorded in BND-001. No Lean written.
+
+### Q185. The order-only items stay over a bare order (11 December 2026)
+
+**His words.** "Bare order"
+
+**Decision.** The 30 order theory items of Q182 are declared over the
+order they use: `[LE X]` where no law is needed, `[Preorder X]`,
+`[PartialOrder X]` or `[TotalOrder X]` where one is. They are not
+declared over an ordered field. They stay in `Aim/OrderTheory/`.
+
+**With Q184, the rule for BND-001 is:**
+
+| Item uses | Declared over | Folder |
+|---|---|---|
+| `≤` and set operations | the weakest order that works | `Aim/OrderTheory/` |
+| `+`, `*`, `-x`, `x⁻¹`, `abs` | `[OrderedField F]` | analysis |
+| the existence of a supremum | `[IsOrderComplete X]`, or `[CompleteOrderedField F]` with arithmetic | where its other needs put it |
+
+**Status:** decided, recorded in BND-001. No Lean written.
+
+### Q186. The order of work: simple LUB and GLB lemmas first, arithmetic last (11 December 2026)
+
+**His words.** "Thats a lot of work tomorrow. We should start with the
+simple Log glb lemmas and work down to the arithemtic. But this is where
+the actuaal analysis starts. Chapter 1"
+
+**The simple lemmas are already stated.** `Bounds.lean` has 22
+statements, 18 open. `Completeness.lean` has 2, both open. Nothing new
+has to be written to start.
+
+**An order for the 18, each using the ones before it:**
+
+1. `bddAbove_of_mem_upperBounds`, `IsLUB.bddAbove` (unfold and give the
+   witness).
+2. `IsGreatest.isLUB`, `IsLUB.isGreatest_of_mem`.
+3. `IsGreatest.unique`, then `IsLUB.unique`: a supremum is the least
+   element of the upper bounds, so the second is the first applied to
+   `upperBounds S`. Both need antisymmetry.
+4. The six mirror lemmas for the infimum: `bddBelow_of_mem_lowerBounds`,
+   `IsGLB.mem_lowerBounds`, `IsGLB.ge_of_mem_lowerBounds`,
+   `IsGLB.bddBelow`, `IsLeast.isGLB`, `IsGLB.isLeast_of_mem`; then
+   `IsLeast.unique`, `IsGLB.unique`.
+5. `IsGreatest.isMaximal`, `IsLeast.isMinimal`,
+   `IsMaximal.eq_of_isGreatest`, `IsMinimal.eq_of_isLeast`.
+6. `Completeness.lean`: `exists_mem_gt_of_lt_isLUB` (the approximation
+   lemma every ε proof uses), then `exists_isGLB` (the infimum from the
+   supremum of the lower bounds; the hardest of the twenty).
+
+**After these:** the new order theory items of Q182 (subset, union,
+intervals), then the arithmetic over an ordered field.
+
+**Status:** his plan, recorded in BND-001. No Lean written.
+
+### Q187. First of the twenty: `bddAbove_of_mem_upperBounds` (11 December 2026)
+
+**His proof** (pasted with no question; it is in `Bounds.lean`):
+
+```lean
+lemma bddAbove_of_mem_upperBounds {X : Type u} [LE X]
+  {S : Set X} {a : X} (h : a ∈ upperBounds S) : BddAbove S := by
+  constructor
+  . --
+    exact h
+```
+
+**Verdict.** Correct. `lake build Aim.OrderTheory.Bounds` completes.
+
+**Why `constructor` works with no witness named.** `BddAbove S` is
+`∃ b, b ∈ upperBounds S`. `constructor` opens the `∃` and leaves the
+witness as an unknown, `?w`. The goal shown is `?w ∈ upperBounds S`.
+`exact h` has type `a ∈ upperBounds S`, so Lean sets `?w := a`. The
+witness is chosen by the proof of the property.
+
+**The same proof, naming the witness:** `exact ⟨a, h⟩`. Use this form
+when Lean cannot work the witness out from the proof.
+
+**Next in the order of Q186:** `IsLUB.bddAbove`. It can cite this lemma.
