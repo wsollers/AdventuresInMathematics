@@ -113,6 +113,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/PeanoSystem/PeanoSystemAggregator.lean`](Aim/PeanoSystem/PeanoSystemAggregator.lean) — Aggregator.
 12. **Number Systems** (class `Aim.NaturalNumbers`, construction `Aim.LeanNat`)
    - [`Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean`](Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean) — A Peano system whose base element is written `0`.
+   - [`Aim/NumberSystems/NaturalNumbers/Theorems/Exponentiation.lean`](Aim/NumberSystems/NaturalNumbers/Theorems/Exponentiation.lean) — `a ^ b` on the natural numbers, from the two equations of the contract; seven statements, the proofs open.
    - [`Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/`](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/) — Lean's `Nat` as the first construction, with its `Satisfies` certificate.
    - [`Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean`](Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean) — The addition of the natural numbers as a binary operation, with its general laws in one file.
    - [`Aim/NumberSystems/NaturalNumbers/NaturalNumbersAggregator.lean`](Aim/NumberSystems/NaturalNumbers/NaturalNumbersAggregator.lean) and [`Aim/NumberSystems/NumberSystemsAggregator.lean`](Aim/NumberSystems/NumberSystemsAggregator.lean) — Aggregators.
@@ -181,6 +182,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
 22. **Borrowed** (declarations directly in `namespace Aim`)
    - Functions used before the project can construct them. Each file says what is borrowed and what repays it. No `axiom`.
    - [`Aim/Borrowed/SquareRoot.lean`](Aim/Borrowed/SquareRoot.lean) — `sqrtNonneg`, chosen from the open statement `exists_nonneg_square_root`, and its two properties `sqrtNonneg_spec`.
+   - [`Aim/Borrowed/Power.lean`](Aim/Borrowed/Power.lean) — `x ^ n` with the exponent in Lean's `Nat`, so that `x ^ 2` can be written; `pow_zero`, `pow_succ` and `pow_two`, all proved.
    - [`Aim/Borrowed/BorrowedAggregator.lean`](Aim/Borrowed/BorrowedAggregator.lean) — Aggregator, with the table of what is borrowed.
 
 ## Calculus, linear algebra, and coordinate vectors

@@ -82,8 +82,24 @@ theorem trichotomy {F : Type u} [Field F]
   have hzero_notMem := hP.zero_notMem
   have hneg_notMem := hP.neg_notMem a
   have hmem_or_neg_mem := hP.mem_or_neg_mem a
-  --XXX
-  sorry
+  by_cases ha0 : a = 0
+  · right
+    left
+    refine ⟨?_, ha0, ?_⟩
+    · intro haP
+      rw [ha0] at haP
+      exact hzero_notMem haP
+    · intro hnaP
+      rw [ha0, neg_zero] at hnaP
+      exact hzero_notMem hnaP
+  · rcases hmem_or_neg_mem ha0 with haP | hnaP
+    · left
+      exact ⟨haP, ha0, hneg_notMem haP⟩
+    · right
+      right
+      refine ⟨?_, ha0, hnaP⟩
+      intro haP
+      exact hneg_notMem haP hnaP
 
 /-- An element of a positive cone is not zero. -/
 lemma ne_zero {F : Type u} [Field F]
@@ -203,109 +219,209 @@ corollary setOf_coneLT_zero {F : Type u} [Field F]
     {x | ConeLT P 0 x} = P := by
   apply Set.ext
   intro x
-  constructor
-  . --
-    intro hCone
-    unfold ConeLT at hCone
-
-    sorry
-  . --
-
-    sorry
+  rw [Set.mem_setOf_iff]
+  exact coneLT_zero_iff
 
 /-- No element is less than itself. -/
 proposition coneLT_irrefl {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) (a : F) :
     ¬ ConeLT P a a := by
-  sorry
+  intro haa
+  rw [coneLT_iff, sub_self] at haa
+  exact hP.zero_notMem haa
 
 /-- The strict order is transitive. -/
 proposition coneLT_trans {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b c : F}
     (hab : ConeLT P a b) (hbc : ConeLT P b c) :
     ConeLT P a c := by
-  sorry
+  rw [coneLT_iff] at hab hbc ⊢
+  have hsum := hP.add_mem (b - a) (c - b) hab hbc
+  have heq : (b - a) + (c - b) = c - a := by
+    calc
+      (b - a) + (c - b) = (b + -a) + (c + -b) := by rw [sub_eq_add_neg, sub_eq_add_neg]
+      _ = (c + -b) + (b + -a)                 := IsAddComm.add_comm _ _
+      _ = c + (-b + (b + -a))                 := IsAddAssoc.add_assoc _ _ _
+      _ = c + ((-b + b) + -a)                 := by rw [← IsAddAssoc.add_assoc (-b) b (-a)]
+      _ = c + (0 + -a)                        := by rw [neg_add]
+      _ = c + -a                              := by rw [IsZeroAdd.zero_add]
+      _ = c - a                               := (sub_eq_add_neg c a).symm
+  rw [heq] at hsum
+  exact hsum
 
 /-- If `a` is less than `b` then `b` is not less than `a`. -/
 corollary coneLT_asymm {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F} (hab : ConeLT P a b) :
     ¬ ConeLT P b a := by
-  sorry
+  intro hba
+  exact coneLT_irrefl hP a (coneLT_trans hP hab hba)
 
 /-- Trichotomy of the order: of any two elements, one is less than the other
 or they are equal. -/
 theorem coneLT_trichotomy {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) (a b : F) :
     ConeLT P a b ∨ a = b ∨ ConeLT P b a := by
-  sorry
+  by_cases hab : a = b
+  · exact Or.inr (Or.inl hab)
+  · have hdiff : b - a ≠ 0 := by
+      intro h0
+      exact hab ((sub_eq_zero_iff b a).mp h0).symm
+    rcases hP.mem_or_neg_mem (b - a) hdiff with hpos | hneg
+    · left
+      exact (coneLT_iff).mpr hpos
+    · right
+      right
+      rw [neg_sub] at hneg
+      exact (coneLT_iff).mpr hneg
 
 /-- Every element is at most itself. This holds for any set `P`. -/
 lemma coneLE_refl {F : Type u} [Field F]
     (P : Set F) (a : F) :
     ConeLE P a a := by
-  sorry
+  rw [coneLE_iff]
+  exact Or.inr rfl
 
 /-- The order is transitive. -/
 proposition coneLE_trans {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b c : F}
     (hab : ConeLE P a b) (hbc : ConeLE P b c) :
     ConeLE P a c := by
-  sorry
+  rw [coneLE_iff] at hab hbc ⊢
+  rcases hab with hab_lt | rfl
+  · rcases hbc with hbc_lt | rfl
+    · exact Or.inl (coneLT_trans hP hab_lt hbc_lt)
+    · exact Or.inl hab_lt
+  · exact hbc
 
 /-- The order is antisymmetric. -/
 proposition coneLE_antisymm {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F}
     (hab : ConeLE P a b) (hba : ConeLE P b a) :
     a = b := by
-  sorry
+  rw [coneLE_iff] at hab hba
+  rcases hab with hab_lt | hab_eq
+  · rcases hba with hba_lt | hba_eq
+    · exact False.elim (coneLT_asymm hP hab_lt hba_lt)
+    · exact hba_eq.symm
+  · exact hab_eq
 
 /-- The order is total. -/
 proposition coneLE_total {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) (a b : F) :
     ConeLE P a b ∨ ConeLE P b a := by
-  sorry
+  rcases coneLT_trichotomy hP a b with hab_lt | hab_eq | hba_lt
+  · left
+    rw [coneLE_iff]
+    exact Or.inl hab_lt
+  · left
+    rw [coneLE_iff]
+    exact Or.inr hab_eq
+  · right
+    rw [coneLE_iff]
+    exact Or.inl hba_lt
 
 /-- The strict order is the order without its reverse. -/
 proposition coneLT_iff_coneLE_not_coneLE {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F} :
     ConeLT P a b ↔ ConeLE P a b ∧ ¬ ConeLE P b a := by
-  sorry
+  constructor
+  · intro hab
+    refine ⟨(coneLE_iff).mpr (Or.inl hab), ?_⟩
+    intro hba
+    rw [coneLE_iff] at hba
+    rcases hba with hba_lt | hba_eq
+    · exact coneLT_asymm hP hab hba_lt
+    · rw [hba_eq] at hab
+      exact coneLT_irrefl hP a hab
+  · rintro ⟨hab_le, hnba_le⟩
+    rw [coneLE_iff] at hab_le
+    rcases hab_le with hab_lt | hab_eq
+    · exact hab_lt
+    · exfalso
+      apply hnba_le
+      rw [hab_eq]
+      exact coneLE_refl P b
 
 /-- Adding the same element on the right preserves the order. This holds for
 any set `P`. -/
 proposition coneLE_add_right {F : Type u} [Field F]
     {P : Set F} {a b : F} (hab : ConeLE P a b) (c : F) :
     ConeLE P (a + c) (b + c) := by
-  sorry
+  rw [coneLE_iff] at hab ⊢
+  rcases hab with hab_lt | rfl
+  · left
+    rw [coneLT_iff] at hab_lt ⊢
+    have heq : (b + c) - (a + c) = b - a := by
+      calc
+        (b + c) - (a + c) = (b + c) + -(a + c) := sub_eq_add_neg _ _
+        _ = (b + c) + (-c + -a)                := by rw [neg_add_rev]
+        _ = ((b + c) + -c) + -a                := (IsAddAssoc.add_assoc _ _ _).symm
+        _ = (b + (c + -c)) + -a                := by rw [IsAddAssoc.add_assoc b c (-c)]
+        _ = (b + 0) + -a                       := by rw [IsAddNeg.add_neg]
+        _ = b + -a                             := by rw [add_zero]
+        _ = b - a                              := (sub_eq_add_neg b a).symm
+    rw [heq]
+    exact hab_lt
+  · right
+    rfl
 
 /-- The product of two elements greater than zero is greater than zero. -/
 proposition coneLT_mul_pos {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F}
     (ha : ConeLT P 0 a) (hb : ConeLT P 0 b) :
     ConeLT P 0 (a * b) := by
-  sorry
+  rw [coneLT_zero_iff] at ha hb ⊢
+  exact hP.mul_mem a b ha hb
 
 -- ## 4. The cone of an ordered field
 
 /-- The positive elements of an ordered field form a positive cone. -/
 theorem isPositiveCone_positiveCone (F : Type u) [OrderedField F] :
     IsPositiveCone (positiveCone F) := by
-
-  sorry
+  refine
+    { add_mem := fun a b ha hb => ?_
+      mul_mem := fun a b ha hb => ?_
+      zero_notMem := ?_
+      neg_notMem := fun a ha hna => ?_
+      mem_or_neg_mem := fun a ha0 => ?_ }
+  · rw [mem_positiveCone_iff] at ha hb ⊢
+    exact add_pos ha hb
+  · rw [mem_positiveCone_iff] at ha hb ⊢
+    exact IsMulPos.mul_pos a b ha hb
+  · rw [mem_positiveCone_iff]
+    exact lt_irrefl (0 : F)
+  · rw [mem_positiveCone_iff] at ha hna
+    have hneg : -a < 0 := neg_lt_zero.mpr ha
+    exact lt_asymm hna hneg
+  · rw [mem_positiveCone_iff, mem_positiveCone_iff]
+    rcases lt_trichotomy a 0 with hlt | heq | hgt
+    · right
+      exact neg_pos.mpr hlt
+    · exact False.elim (ha0 heq)
+    · left
+      exact hgt
 
 /-- The strict order defined by the positive elements of an ordered field is
 the strict order of the field. -/
 theorem coneLT_positiveCone_iff {F : Type u} [OrderedField F]
     {a b : F} :
     ConeLT (positiveCone F) a b ↔ a < b := by
-
-  sorry
+  rw [coneLT_iff, mem_positiveCone_iff]
+  constructor
+  · intro hpos
+    have h1 := add_lt_add_right hpos a
+    rw [IsZeroAdd.zero_add, sub_eq_add_neg, IsAddAssoc.add_assoc, neg_add, add_zero] at h1
+    exact h1
+  · intro hab
+    have h1 := add_lt_add_right hab (-a)
+    rw [IsAddNeg.add_neg, ← sub_eq_add_neg] at h1
+    exact h1
 
 /-- The order defined by the positive elements of an ordered field is the
 order of the field. -/
 theorem coneLE_positiveCone_iff {F : Type u} [OrderedField F]
     {a b : F} :
     ConeLE (positiveCone F) a b ↔ a ≤ b := by
-  sorry
+  rw [coneLE_iff, coneLT_positiveCone_iff, le_iff_lt_or_eq]
 
 end Aim

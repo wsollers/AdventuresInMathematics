@@ -1180,6 +1180,57 @@ checked on `Aim.LeanNat` in a scratch file without Mathlib, with
 `add_comm` and `AddCancelCommMonoid N` from `[NaturalNumbers N]` and from
 `[NaturalNumberAddition N]` alone.
 
+#### A fourth layer: exponentiation, 10 December 2026
+
+On the user's instruction ("write the Exponentiation and cert for
+NaturalNumbers"), after "We could work it in N tomorrow and give it back
+quickly and replace with our own. NaturalNumbers/Exponentiation." The
+layer follows what this file already said of `^`: it joins the contract
+with two equations, and the construction supplies it. That it is a class
+in the chain, between the multiplication and the order, is Claude's
+reading of "cert for NaturalNumbers"; the user did not name the class or
+its place.
+
+```lean
+class NaturalNumberExponentiation (N : Type u)
+    extends NaturalNumberMultiplication N, Pow N N where
+  pow_base : ∀ a : N, a ^ base = succ base
+  pow_succ : ∀ a b : N, a ^ succ b = a ^ b * a
+
+class NaturalNumbers (N : Type u)
+    extends NaturalNumberExponentiation N, LE N, LT N, LEDecidable N where
+  ...
+```
+
+- `pow_base` is written with `succ base` because `1` is declared after
+  the class. `NaturalNumbers.pow_zero` restates it as `a ^ 0 = 1`.
+- The step multiplies on the right, `a ^ b * a`, as `mul_succ` adds on the
+  right.
+- The certificate is the construction's. `LeanNat` hands `^` to `Nat.pow`
+  and both equations hold by `rfl`. There is no certificate from the
+  contract to an algebraic structure: `^` is no part of a monoid or a
+  semiring.
+- Seven statements are in
+  [Theorems/Exponentiation.lean](../Aim/NumberSystems/NaturalNumbers/Theorems/Exponentiation.lean),
+  each on `[NaturalNumberExponentiation N]`, with the proofs open:
+  `pow_one`, `one_pow`, `zero_pow_succ`, `pow_add`, `mul_pow`, `pow_mul`,
+  `pow_two`.
+- The order now sits above `^` in the chain and uses nothing of it. A
+  theorem about the order alone still assumes `[NaturalNumbers N]`, as
+  before.
+
+**A second power beside it.** `Aim/Borrowed/Power.lean` gives `x ^ n` with
+`n` in Lean's `Nat` for any type with a `1` and a `*`, a system of natural
+numbers included. A literal exponent is read as Lean's `Nat`, so for
+`a : N` the expression `a ^ 2` is the borrowed power and `a ^ (2 : N)` is
+the contract's. That the two agree, `a ^ (↑n : N) = a ^ n`, was proved in
+a scratch file and is in no file.
+
+**Not written.** The power `x ^ n` of an element `x` of a field with
+`n : N`, which needs `recurse`; the existence and uniqueness of `^` from
+the iteration theorem; the certificate for `Zermelo`, which has no
+declaration yet.
+
 **Named constants in a construction.** Raised by the user on 4 December
 2026. A construction names its distinguished element and its operations
 as its own constants, and the certificate hands those names to the

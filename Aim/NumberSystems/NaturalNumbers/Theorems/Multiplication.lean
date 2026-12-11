@@ -1,4 +1,6 @@
+import Aim.Algebra.Structures.Semiring
 import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
+import Aim.NumberSystems.NaturalNumbers.Satisfies.AddCancelCommMonoid
 
 /-!
 # Multiplication on the natural numbers
@@ -36,17 +38,30 @@ The statements, in the order they are to be proved:
 | `mul_assoc` | `a * b * c = a * (b * c)` | Theorem 31 |
 
 Each of these except `succ_mul` is one of the laws of
-`Aim/Algebra/Laws/Operation.lean`, and the instance that says so is to
-follow the theorem. With the right absorbing law, which the contract
-gives, and the laws of addition, they make the natural numbers a
-commutative semiring. The instances and that certificate are not written
-yet.
+`Aim/Algebra/Laws/Operation.lean`, and the instance that says so follows
+the theorem. With the right absorbing law, which the contract gives, and
+the laws of addition, they make the natural numbers a commutative
+semiring. That certificate is the last declaration of this file. No field
+is written in it: `CommSemiring` is a bundle of laws, and each is already
+an instance.
+
+| Law | Where it comes from |
+|---|---|
+| the laws of `AddCommMonoid` | `Satisfies/AddCancelCommMonoid.lean` |
+| `IsMulAssoc` | `mul_assoc` |
+| `IsOneMul` | `one_mul` |
+| `IsMulOne` | `mul_one` |
+| `IsMulComm` | `mul_comm` |
+| `IsMulAdd` | `mul_add` |
+| `IsAddMul` | `add_mul` |
+| `IsZeroMul` | `zero_mul` |
+| `IsMulZero` | the contract's equation `a * 0 = 0` |
 
 Not in this file: Theorem 28 (there is exactly one operation satisfying
 the two equations) and Theorems 32 to 36 (multiplication and `<`).
 
-The eight statements and their proofs are written. The seven law instances
-and the `CommSemiring` certificate are not written yet.
+The eight statements, their proofs, the seven law instances and the
+`CommSemiring` certificate are written.
 
 Throughout, `N` is a system of natural numbers and `a`, `b` and `c` are
 elements of `N`.
@@ -68,6 +83,10 @@ theorem zero_mul {N : Type u} [NaturalNumberMultiplication N] (a : N) :
   . -- step
     intro n ih
     rw [mul_succ, ih, zero_add]
+
+/-- Zero is a left absorbing element for multiplication, as a law. -/
+instance {N : Type u} [NaturalNumberMultiplication N] : IsZeroMul N :=
+  ⟨zero_mul⟩
 
 /-- `succ a * b = a * b + b`: a successor in the first factor adds one more
 copy of the second factor. -/
@@ -94,6 +113,10 @@ theorem mul_one {N : Type u} [NaturalNumberMultiplication N] (a : N) :
     a * 1 = a := by
   rw [one_eq_succ_zero, mul_succ, IsMulZero.mul_zero, zero_add]
 
+/-- One is a right identity for multiplication, as a law. -/
+instance {N : Type u} [NaturalNumberMultiplication N] : IsMulOne N :=
+  ⟨mul_one⟩
+
 /-- `1 * a = a`: one is a left identity for multiplication. -/
 theorem one_mul {N : Type u} [NaturalNumberMultiplication N] (a : N) :
     1 * a = a := by
@@ -106,6 +129,10 @@ theorem one_mul {N : Type u} [NaturalNumberMultiplication N] (a : N) :
       1 * succ n = 1 * n + 1 := mul_succ _ _
       _ = n + 1 := by rw [ih]
       _ = succ n := by rw [one_eq_succ_zero, add_succ, IsAddZero.add_zero]
+
+/-- One is a left identity for multiplication, as a law. -/
+instance {N : Type u} [NaturalNumberMultiplication N] : IsOneMul N :=
+  ⟨one_mul⟩
 
 -- ## Commutativity, distributivity and associativity
 
@@ -122,6 +149,10 @@ theorem mul_comm {N : Type u} [NaturalNumberMultiplication N] (a b : N) :
       _ = n * a + a := by rw [ih]
       _ = succ n * a := (succ_mul n a).symm
 
+/-- Multiplication is commutative, as a law. -/
+instance {N : Type u} [NaturalNumberMultiplication N] : IsMulComm N :=
+  ⟨mul_comm⟩
+
 /-- **Theorem 30.** Multiplication distributes over addition, with the sum
 as the second factor. -/
 theorem mul_add {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
@@ -133,6 +164,10 @@ theorem mul_add {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
     intro n ih
     rw [add_succ, mul_succ, ih, mul_succ, add_assoc]
 
+/-- Multiplication distributes over addition from the left, as a law. -/
+instance {N : Type u} [NaturalNumberMultiplication N] : IsMulAdd N :=
+  ⟨mul_add⟩
+
 /-- Multiplication distributes over addition, with the sum as the first
 factor. -/
 theorem add_mul {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
@@ -141,6 +176,10 @@ theorem add_mul {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
     (a + b) * c = c * (a + b) := mul_comm _ _
     _ = c * a + c * b := mul_add c a b
     _ = a * c + b * c := by rw [mul_comm c a, mul_comm c b]
+
+/-- Multiplication distributes over addition from the right, as a law. -/
+instance {N : Type u} [NaturalNumberMultiplication N] : IsAddMul N :=
+  ⟨add_mul⟩
 
 /-- **Theorem 31.** Multiplication is associative. -/
 theorem mul_assoc {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
@@ -155,6 +194,16 @@ theorem mul_assoc {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
       _ = a * (b * n) + a * b := by rw [ih]
       _ = a * (b * n + b) := by rw [mul_add]
       _ = a * (b * succ n) := by rw [mul_succ]
+
+/-- Multiplication is associative, as a law. -/
+instance {N : Type u} [NaturalNumberMultiplication N] : IsMulAssoc N :=
+  ⟨mul_assoc⟩
+
+-- ## The certificate
+
+/-- Any system of natural numbers is a commutative semiring. -/
+instance {N : Type u} [NaturalNumberMultiplication N] : CommSemiring N :=
+  { }
 
 end NaturalNumbers
 end Aim

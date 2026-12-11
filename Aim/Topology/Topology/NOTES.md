@@ -7062,3 +7062,1137 @@ passes, the notation sheet is up to date, and `tests/CoordinateSpace.lean`
 compiles.
 
 **Status:** done. Q137 has no open line left.
+
+### Q139. Where the day's proof list stands, second count (10 December 2026)
+
+**His words.** "Where are we at on proofs we set out to do?"
+
+**The list** is Q116: 36 proofs and one certificate. Checked against the
+files at commit `c4138f5`, each lemma by name.
+
+| Part | Proved | Since Q129 | State |
+|---|---|---|---|
+| A. Multiplication on `N` | 8 of 8 | +8 | all eight proved; the seven instances and the `CommSemiring` certificate are not written |
+| B. The gate | 0 of 6 | 0 | all six open |
+| C. `OrderedField/Multiplication.lean` | 0 of 11 | 0 | all eleven open |
+| D. `AbsoluteValue.lean` | 0 of 11 | 0 | all eleven open |
+
+**8 of 36.** Part A is done but for its last step.
+
+**Proved since Q129 and not on the list.** `OrderedField/AdditionSigns.lean`:
+all eight closed (`add_nonneg`, `add_pos`, `add_pos_of_pos_of_nonneg`,
+`add_pos_of_nonneg_of_pos`, `add_nonpos`, `add_neg`, `lt_add_of_pos_right`,
+`lt_add_of_pos_left`); the file has no `sorry`.
+
+**Checked.** `lake build` (220 jobs) passes. `#print axioms` on each of
+the eight of part A: "does not depend on any axioms", so they are
+complete all the way down. `python scripts/proof_status.py`: 496 of 888
+declarations with no hole, 392 with one (Q129: 473 of 873, 400 with).
+
+**What is next by the order of Q116.**
+
+1. To finish A: the seven instances, each one line after its theorem in
+   the shape of `instance ... : IsZeroAdd N := ⟨zero_add⟩` in
+   `Theorems/Addition.lean`, then the certificate.
+2. B, the gate, G1 first: `lt_of_le_not_ge` in `Preorder.lean`. His
+   proofs in `Addition.lean` already cite it. C and D both wait on B.
+
+**Status:** reported.
+
+### Q140. The seven instances and the `CommSemiring` certificate on `N` (10 December 2026)
+
+**His words.** "add the 7 instances and the certificate to
+Multiplication.lean"
+
+**Written by Claude, at his word**, in
+`Aim/NumberSystems/NaturalNumbers/Theorems/Multiplication.lean`. Each
+instance follows its theorem, in the shape of `Theorems/Addition.lean`:
+
+| After | Instance |
+|---|---|
+| `zero_mul` | `IsZeroMul N := ⟨zero_mul⟩` |
+| `mul_one` | `IsMulOne N := ⟨mul_one⟩` |
+| `one_mul` | `IsOneMul N := ⟨one_mul⟩` |
+| `mul_comm` | `IsMulComm N := ⟨mul_comm⟩` |
+| `mul_add` | `IsMulAdd N := ⟨mul_add⟩` |
+| `add_mul` | `IsAddMul N := ⟨add_mul⟩` |
+| `mul_assoc` | `IsMulAssoc N := ⟨mul_assoc⟩` |
+
+and the last declaration of the file:
+
+```lean
+instance {N : Type u} [NaturalNumberMultiplication N] : CommSemiring N :=
+  { }
+```
+
+**Why `{ }` is enough.** `CommSemiring` is a bundle of laws and has no
+field of its own. Every law in it is already an instance: the seven above,
+`IsMulZero` from the contract, and the laws of addition from
+`Satisfies/AddCancelCommMonoid.lean`. Lean fills each one in by looking
+it up.
+
+**Two imports were added** to the file: `Aim/Algebra/Structures/Semiring.lean`
+for the class, and `Satisfies/AddCancelCommMonoid.lean` for the laws of
+addition as a bundle.
+
+**A difference from addition, by his word.** The addition certificate has
+a file of its own in `Satisfies/`. This one is in the theorem file,
+because he said `Multiplication.lean`. It is inside
+`namespace NaturalNumbers`, where the file's `universe u` is.
+
+**None of his proofs changed.** They compile with the instances between
+them.
+
+**Checked.** `lake build` (220 jobs) and the conventions check pass. In
+scratch: the certificate is found for `[NaturalNumbers N]`; its `*` and
+its `1` are the contract's own, by `rfl`; `#print axioms` on it: "does
+not depend on any axioms". `python scripts/proof_status.py`:
+`NumberSystems` 77 of 77 with no hole; the project 504 of 896.
+
+**Correction to Q139.** It said the eight were proved "by him". The files
+do not show who wrote them, and `TODO.md` records that they were
+completed at his request. The words "by him" are taken out.
+
+**The list of Q116 now.** Part A is complete: 8 of 8 and the certificate.
+B, C and D are open: 28 proofs.
+
+**Status:** done.
+
+### Q141. The general quadratic equation, and factoring out `a` (10 December 2026)
+
+**His words.** "I am working through a calculus book for my ODE refresher.
+And want to define the general form of a quatratic equation. Then prove
+some facts. ie def General form Ax2 + Bx + C = 0; then I want to take
+A(x2 + (B/A)x + C/A) = ) ... how is this done in lean?"
+
+**The trouble.** What kind of thing an equation is in Lean, and how to say
+the step "divide through by `A`".
+
+**Short answer.** The left side is a function of `x` into the field. The
+equation is the statement that this function is `0` at `x`. The factoring
+step is a theorem that two expressions are equal, with `a ≠ 0` as a
+hypothesis.
+
+```lean
+/-- The quadratic expression `a x² + b x + c`. -/
+def quadratic {F : Type u} [Field F] (a b c x : F) : F :=
+  a * (x * x) + b * x + c
+
+theorem quadratic_eq_mul_monic {F : Type u} [Field F] (a b c x : F) (ha : a ≠ 0) :
+    quadratic a b c x = a * (x * x + b / a * x + c / a) := by
+  sorry
+```
+
+**Three things that differ from the book.**
+
+- The coefficients are `a`, `b`, `c`, not `A`, `B`, `C`: in this project an
+  uppercase letter is a set.
+- `x²` is written `x * x`. The project has no power notation yet.
+- `a ≠ 0` is a hypothesis of the theorem. `b / a` is `b * a⁻¹` and is
+  defined for every `a`, so Lean accepts the statement without it; the
+  statement is then false for `a = 0`.
+
+**The moves of the proof**, all in the project: `unfold quadratic`,
+`IsMulAdd.mul_add` twice to multiply `a` in, `IsMulAssoc.mul_assoc`
+backwards to regroup `a * (b / a * x)` as `a * (b / a) * x`, and
+`div_mul_cancel_left` (`y * (x / y) = x` for `y ≠ 0`,
+`Theorems/Operation.lean`) twice.
+
+**The other form shown:** a structure `Quadratic F` with fields `a`, `b`,
+`c` and `a_ne_zero`, so that the hypothesis is carried by the equation.
+
+**What the next facts will need.** The equation form
+`quadratic a b c x = 0 ↔ x * x + b / a * x + c / a = 0` follows from
+`mul_left_cancel` and `mul_zero`; `mul_eq_zero_iff` is still a comment in
+`Theorems/Field.lean`. Completing the square needs the numerals `2` and
+`4` (`Aim/Algebra/Numerals.lean`). The quadratic formula needs a square
+root, which is in `Aim/Borrowed`.
+
+**Checked.** In a scratch file outside the repository: the definition, the
+theorem with a four-line proof by those moves, and the structure form with
+the same proof compile against the project (`lake env lean`). Nothing was
+written under `Aim/`.
+
+**Status:** answered. No file exists for it; where it goes is his to say.
+
+### Q142. Borrowing power notation until `N` has exponentiation (10 December 2026)
+
+**His words.** "would it be hard to borrow power notation? We could work it
+in N tomorrow and give it back quickly and replace with our own.
+NaturalNumbers/Exponentiation. Though there will be some spicy induction"
+
+**Short answer.** Not hard: a definition by recursion on Lean's `Nat`, one
+instance, and three one-line theorems. Tried in scratch; nothing written
+under `Aim/`.
+
+```lean
+/-- `leanNatPow x n` is `1` multiplied by `x`, `n` times. -/
+def leanNatPow {X : Type u} [One X] [Mul X] (x : X) : Nat → X
+  | 0 => 1
+  | n + 1 => leanNatPow x n * x
+
+instance (priority := low) {X : Type u} [One X] [Mul X] : NatPow X :=
+  ⟨leanNatPow⟩
+
+theorem pow_zero {X : Type u} [One X] [Mul X] (x : X) : x ^ 0 = 1 := by
+  rfl
+
+theorem pow_succ {X : Type u} [One X] [Mul X] (x : X) (n : Nat) :
+    x ^ (n + 1) = x ^ n * x := by
+  rfl
+
+theorem pow_two {X : Type u} [One X] [Mul X] [IsOneMul X] (x : X) :
+    x ^ 2 = x * x := by
+  rw [pow_succ, pow_succ, pow_zero, IsOneMul.one_mul]
+```
+
+**What is borrowed.** Lean's `Nat` as the type of the exponent, and
+nothing else: there is no open statement and no `sorry`. This is the
+device of `Aim/Algebra/Numerals.lean`, where Lean's `Nat` carries the
+digits of a literal. It is a different kind of loan from the square root,
+which rests on an unproved statement.
+
+**Checked in scratch** (`lake env lean`, no error):
+
+- In `x ^ 2` with `x : F`, Lean reads the `2` as Lean's `Nat` by itself;
+  the goal prints as `x ^ (2 : Nat) = x * x`.
+- `(2 : F) ^ 2 = 2 * 2`: the base is the project's numeral and the
+  exponent is Lean's `Nat`, in one expression.
+- `(3 : Nat) ^ 2 = 9` by `decide`: Lean's own power on `Nat` is not
+  disturbed.
+- `quadratic` of Q141 written with `x ^ 2`, and `quadratic_eq_mul_monic`
+  with the same four lines of proof.
+
+**What "giving it back" runs into.** A literal exponent is always handed
+over as Lean's `Nat`; that is how Lean reads digits. With the exponent in
+the project's `N`, which is a type variable, `x ^ 2` cannot tell which `N`
+is meant: each statement would carry `{N} [NaturalNumbers N]` and write
+`x ^ (2 : N)`. Opinion: the literal exponent stays on Lean's `Nat`, as the
+numerals do; the project's power takes over where the exponent is a
+variable `n : N`; one theorem ties the two through the cast `↑` of
+`Theorems/LeanNatCast.lean`, of the shape `x ^ (↑n : N) = x ^ n`.
+
+**For tomorrow, his to decide.** How `^` on `N` is given. `+` and `*` are
+supplied by the construction with two equations each; the same for `^`
+is a fourth layer of the contract, and both constructions (`LeanNat`,
+`Zermelo`) then supply it. The other way is a definition by `recurse`
+(`Aim/PeanoSystem/Theorems/Recursion.lean`), which leaves the contract
+alone and rests on the recursion theorem, whose proof is open.
+
+**Where it would go.** Not decided. `Aim/Borrowed` by Q112's word on
+exponentiation, or beside `Numerals.lean`, since it is the same device.
+A row in the ledger BOR-001 when it is written.
+
+**Status:** answered; no file but this one changed.
+
+### Q143. The borrowed power is written (10 December 2026)
+
+**His words.** "Yes, write it"
+
+**Written by Claude, at his word.**
+
+- `Aim/Borrowed/Power.lean` (new): `leanNatPow`, the instance that gives
+  `x ^ n` for `n` in Lean's `Nat` (low priority), and `pow_zero`,
+  `pow_succ`, `pow_two`, all proved, as in Q142. It imports only
+  `Aim/Algebra/Laws/Operation.lean`. The top of the file says what is
+  borrowed, what is built on it and what repays it.
+- `Aim/Borrowed/BorrowedAggregator.lean`: the import, the second row of
+  the table, and a third way of borrowing named (a type of Lean's, with
+  nothing left open).
+- `README.md`, section 22: the file. `TODO.md`, BOR-001: the second row
+  of the ledger and the two things not decided.
+
+**To use it:** `import Aim.Borrowed.Power`, then write `x ^ 2` and cite
+`pow_two` to get `x * x`.
+
+**Nothing uses it yet.** The quadratic of Q141 is not in a file.
+
+**Checked.** `lake build Aim.Borrowed.BorrowedAggregator`: success, 19
+jobs. `python scripts/check_conventions.py`: PASS, 244 files.
+`python scripts/build_notation.py`: `Notation.tex` unchanged. `^` was
+already named `pow` in `conventions.json`.
+
+**The full `lake build` fails, and not from this.** One error, in
+`Aim/Algebra/Theorems/OrderedField/Multiplication.lean`, which had
+changes not yet committed before this question and does not import the
+new file:
+
+```
+Multiplication.lean:98:44: Application type mismatch: The argument
+  hmul
+has type
+  -(c * a) ≤ -(c * b)
+but is expected to have type
+  -(c * b) ≤ -(c * a)
+in the application
+  (neg_le_neg_iff (c * b) (c * a)).mp hmul
+```
+
+It is the last line of `mul_le_mul_of_nonpos_left`. **Cause:** the two
+arguments of `neg_le_neg_iff` are in the other order from what `hmul`
+says. The line above it in the file, the last line of
+`mul_le_mul_of_nonpos_right` (line 90), has them in the order of its own
+`hmul`. Not changed by Claude.
+
+**Status:** the power is done and not committed. The error at line 98 is
+open.
+
+### Q144. Exponentiation on `N`, its certificate, and the imports of `Calculus.lean` (10 December 2026)
+
+**His words.** "write the Exponentiation and cert for NaturalNumbers. add
+the imports to Calculus.lean so i can start taking notes in Lean"
+
+**Written by Claude, at his word. The seven proofs are his.**
+
+**1. The contract has a fourth layer**
+(`Interface/NaturalNumbers.lean`):
+
+```lean
+class NaturalNumberExponentiation (N : Type u)
+    extends NaturalNumberMultiplication N, Pow N N where
+  pow_base : ∀ a : N, a ^ base = succ base
+  pow_succ : ∀ a b : N, a ^ succ b = a ^ b * a
+```
+
+`NaturalNumbers N` now extends it. `pow_base` and `pow_succ` are exported
+to the namespace `NaturalNumbers`, and `NaturalNumbers.pow_zero`
+(`a ^ 0 = 1`) restates the first with `0` and `1`.
+
+**How the open question of Q142 was settled.** Q142 left two ways: a
+layer of the contract, or a definition by `recurse`. "Cert" has a meaning
+only for the first, and `architecture/natural-numbers.md` already said
+that `^` "joins the contract as a third operation with two equations".
+So the layer. That the class sits in the chain between the multiplication
+and the order is Claude's reading; he did not name the class or its
+place.
+
+**2. The certificate** is the construction's.
+`Constructions/LeanNat/Satisfies/NaturalNumbers.lean` has three new
+fields: `pow := Nat.pow`, and `pow_base` and `pow_succ`, each by `rfl`.
+There is no certificate of the kind of `CommSemiring N`: `^` is not
+associative and not commutative, so it is no part of a monoid or a
+semiring.
+
+**3. `Theorems/Exponentiation.lean`** (new), each statement on
+`[NaturalNumberExponentiation N]`, each with a hole:
+
+| # | Name | Statement | Induction on |
+|---|---|---|---|
+| 1 | `pow_one` | `a ^ 1 = a` | none |
+| 2 | `one_pow` | `1 ^ a = 1` | `a` |
+| 3 | `zero_pow_succ` | `0 ^ succ a = 0` | none |
+| 4 | `pow_add` | `a ^ (b + c) = a ^ b * a ^ c` | `c` |
+| 5 | `mul_pow` | `(a * b) ^ c = a ^ c * b ^ c` | `c` |
+| 6 | `pow_mul` | `a ^ (b * c) = (a ^ b) ^ c` | `c` |
+| 7 | `pow_two` | `a ^ (2 : N) = a * a` | none |
+
+The model for the induction is the one of `Theorems/Multiplication.lean`:
+`refine zero_induction (fun c => ...) ?_ ?_ c`. `pow_mul` cites `pow_add`.
+The step of `mul_pow` is the spicy one: it moves `a` past `b ^ n` with
+`mul_assoc` and `mul_comm`.
+
+**A thing to know: two powers on `N`.** With `Aim/Borrowed/Power.lean`
+imported, `N` has the borrowed power as well, with the exponent in Lean's
+`Nat`. A literal exponent is read as Lean's: for `a : N`, `a ^ 2` shows
+in the goal as `a ^ (2 : Nat)` and is the borrowed power. Write
+`a ^ (2 : N)` for the contract's. `pow_two` exists twice: `pow_two` (the
+borrowed one) and `NaturalNumbers.pow_two`.
+
+**4. `Aim/Analysis/Calculus/Calculus.lean`** imports
+`Algebra/Structures/Field.lean`, `Algebra/Theorems/Field.lean`,
+`Algebra/Numerals.lean`, `Borrowed/Power.lean`, `Borrowed/SquareRoot.lean`
+and `NaturalNumbers/Theorems/Exponentiation.lean`. The header has a table
+of what each gives.
+
+- **Not imported:** the theorems of an ordered field and of the absolute
+  value. They pass through `OrderedField/Multiplication.lean`, which does
+  not compile (Q143, line 98), so importing them would stop this file too.
+- **One `example` was added** (`x ^ 2 = x * x` by `pow_two`). The
+  conventions check reads a file named after its folder, with imports and
+  no declaration, as a misnamed aggregator, and failed on it. He has since
+  put `quadratic` and `quadratic_eq_mul_monic` in the file, so the example
+  is no longer needed and can be deleted.
+
+**Also changed:** the aggregators of `NaturalNumbers` and `Borrowed`;
+`architecture/natural-numbers.md` ("A fourth layer: exponentiation");
+`TODO.md` (NAT-001 and the ledger BOR-001); `README.md`.
+
+**Checked.**
+
+- `lake build Aim.NumberSystems.NumberSystemsAggregator
+  Aim.Analysis.Calculus.CalculusAggregator`: success, 57 jobs.
+- `python scripts/check_conventions.py`: PASS, 245 files.
+  `Notation.tex` unchanged.
+- In scratch, against the contract as written: all seven proved, and
+  `#print axioms` reports no axiom for them. So each is provable as
+  stated.
+- In scratch: `(2 : LeanNat) ^ (3 : LeanNat) = 8` by `rfl`; `a ^ b` on
+  `LeanNat` is `Nat.pow a b` by `rfl`; the quadratic of Q141 written with
+  `x ^ 2` compiles from the imports of `Calculus.lean`; and
+  `a ^ (↑n : N) = a ^ n`, the two powers on `N` agree, is proved (in no
+  file).
+- `tests/NaturalNumbers.lean` compiles.
+- `python scripts/proof_status.py`: `NumberSystems` 78 of 85 with no
+  hole; the project 520 of 908.
+
+**Not checked.** The root `lake build` still fails at line 98 of
+`OrderedField/Multiplication.lean` and nowhere else. The validation
+package was not built.
+
+**Status:** written, not committed. Seven holes open for him. Q143's
+error at line 98 is still open.
+
+### Q145. `x²` is not a power (10 December 2026)
+
+**His words.** "My power is askew what di i do wrong"
+
+**The code** (from his screen, `Aim/Analysis/Calculus/Calculus.lean`; the
+file on disk still had `x * x`):
+
+```lean
+def quadratic {F : Type u} [Field F] (a b c x : F) : F :=
+  a * (x²) + b * x + c
+```
+
+**The message**, reproduced in scratch: `error: expected token`, at the
+`²`.
+
+**Cause.** `²` is the single character "superscript two", not an
+exponent. Lean has no meaning for it: it is not a letter that can be part
+of a name, and no notation uses it. The power that was borrowed is the
+operator `^` with an ordinary `2`.
+
+**The fix.** `x ^ 2`. The brackets are not needed: `^` binds tighter than
+`*`, so `a * x ^ 2` is `a * (x ^ 2)`.
+
+```lean
+def quadratic {F : Type u} [Field F] (a b c x : F) : F :=
+  a * x ^ 2 + b * x + c
+```
+
+**What follows from it.** His theorem below still has `x * x` on the
+right. Either write `x ^ 2` there too, and the proof does not change; or
+keep `x * x`, and the proof needs `rw [pow_two]` after
+`unfold quadratic`. Both were compiled in scratch.
+
+**Could `x²` be made to work?** Yes, with a notation, tried in scratch:
+
+```lean
+local notation:max x "²" => x ^ 2
+```
+
+After it `x² = x * x` is closed by `pow_two x`, and `a * x²` reads as
+`a * (x ^ 2)`. It covers the square only; `³` would be another line. Not
+added to any file: a notation is a convention, and belongs in
+`Aim/Common/conventions.json` if he wants it.
+
+**Why the subscripts work and this does not.** `x₁` is accepted because
+Lean allows subscript digits inside a name: `x₁` is one name. Superscript
+digits are not allowed in names.
+
+**Status:** answered; the file is his and was not changed.
+
+### Q146. "Symbolic math": how to factor `a` out (10 December 2026)
+
+**His words.** "how do I use symbolic math? How do I factor a out of :
+"a * x ^ 2 + b * x + c""
+
+**The trouble.** Looking for a command that transforms an expression, as
+a computer algebra system does.
+
+**Short answer.** Lean has no "factor this" command. He writes the form he
+wants, and proves that it is equal to the form he has. The algebra is
+done by him, on paper or in his head; Lean checks each step. Mathlib has
+tactics that close such goals in one line (`ring`, `field_simp`); the
+project has none (`Aim/Common/Tactics.lean` holds `nth_rewrite`,
+`contrapositive` and `push_neg`).
+
+**The tool for a chain of steps is `calc`.** Each line is one step of the
+paper computation, with its reason. Shown on a smaller statement,
+compiled in scratch:
+
+```lean
+example {F : Type u} [Field F] (a b x : F) (ha : a ≠ 0) :
+    a * x + b = a * (x + b / a) := by
+  calc
+    a * x + b = a * x + a * (b / a) := by rw [div_mul_cancel_left b a ha]
+    _ = a * (x + b / a) := by rw [← IsMulAdd.mul_add]
+```
+
+- Line 1 writes `b` as `a * (b / a)`. This is where `a ≠ 0` is used.
+- Line 2 is distributivity read from right to left; `←` turns a lemma
+  around.
+- `_` stands for the right side of the line before.
+- A `calc` with `by sorry` on each line compiles. So the skeleton can be
+  written first, to see that the steps join up, and the reasons filled in
+  one at a time.
+
+**To factor is to distribute backwards, so the other way is shorter.**
+Expand the right side until it is the left side:
+
+```lean
+  rw [IsMulAdd.mul_add]
+  rw [div_mul_cancel_left b a ha]
+```
+
+`rw` works on both sides of the goal, so no direction has to be chosen.
+
+**A trap, seen in scratch.** `rw [← div_mul_cancel_left b a ha]`, to turn
+`b` into `a * (b / a)`, rewrites every `b` in the goal, the one on the
+right side too:
+
+```
+⊢ a * x + a * (b / a) = a * (x + a * (b / a) / a)
+```
+
+`calc` avoids it, because each line says exactly what the next
+expression is. `nth_rewrite 1 [...]` rewrites one occurrence only.
+
+**The quadratic** is the same with one more term and one regrouping.
+Three lines, compiled in scratch with their reasons; given to him with
+the reasons open:
+
+```lean
+  calc
+    a * x ^ 2 + b * x + c
+        = a * x ^ 2 + a * (b / a) * x + a * (c / a) := by sorry
+    _ = a * x ^ 2 + a * (b / a * x) + a * (c / a) := by sorry
+    _ = a * (x ^ 2 + b / a * x + c / a) := by sorry
+```
+
+Line 1: `div_mul_cancel_left`, twice. Line 2: `IsMulAssoc.mul_assoc`.
+Line 3: `← IsMulAdd.mul_add`, twice.
+
+**Status:** answered; his file was not changed.
+
+### Q147. "That is a lot of work for computational algebra" (10 December 2026)
+
+**His words.** "wow. that is a lot of work for computational algebra"
+
+**The trouble.** Three `calc` lines and five rewrites to factor `a` out
+of a quadratic.
+
+**Answer.** It is, and it is the known cost of having no algebra tactic.
+Mathlib's `ring` exists for this. It cannot simply be copied into
+`Aim/Common/Tactics.lean`: it works on Mathlib's own `CommSemiring`, and
+the project's `Field` is a different class.
+
+**What Lean itself has, with no Mathlib.** Tried in scratch from the
+imports of `Calculus.lean`:
+
+| Tool | What it does | Result in scratch |
+|---|---|---|
+| `simp only [...]` with the lemmas named | rewrites with them, everywhere, as often as they apply | the quadratic is closed by one line: `simp only [IsMulAdd.mul_add, ← IsMulAssoc.mul_assoc, div_mul_cancel_left _ a ha]` |
+| `ac_rfl` | closes a goal whose two sides differ only by order and brackets | `a * b * (c * d) = d * (b * a) * c` and `a + b * c + c = c + (c * b + a)` are closed, after four one-line instances saying that `+` and `*` of a field are associative and commutative (`Std.Associative`, `Std.Commutative`) |
+| `grind` | has a solver for commutative rings and fields | the classes `Lean.Grind.CommRing` and `Lean.Grind.Field` are in this Lean (4.32.1); no instance from the project's `Field` was written, so not tried |
+
+**The same three lemmas, both ways.** The `simp only` line uses the
+lemmas of Q146 and nothing else. The difference is who chooses where and
+in what order they apply: he does in `calc`, Lean does in `simp only`.
+
+**Opinion.** In the algebra and number-system files the steps are the
+subject, and the long way is the exercise. In the calculus notes the
+algebra is not the subject, and `simp only` with the lemmas named is a
+fair shortcut: it still says which facts are used. Nothing was added to
+any file; the four instances for `ac_rfl` and an instance for `grind`
+are in no file and not decided.
+
+**Status:** answered.
+
+### Q148. Multiplying an equation by a value, cancelling, and reducing a fraction (10 December 2026)
+
+**His words.** "What would the tactic be for multiply equation by value
+and cancel? Or reduce a rational fraction expression"
+
+**Short answer.** There is no tactic of that name here. Each move is one
+lemma, used with `rw`, `apply`, `exact` or `congrArg`. Mathlib's tactic
+for both is `field_simp`; the project does not have it. All the lemmas
+below are in `Aim/Algebra/Theorems/Operation.lean` and are in reach from
+`Calculus.lean`. Each line was compiled in scratch.
+
+**Doing the same thing to both sides of an equation `h`.**
+
+| Move | Lean |
+|---|---|
+| multiply both sides by `a` | `have h2 := congrArg (· * a) h`, or `congrArg (a * ·) h` for the left |
+| the same, with the new equation written out | `have h2 : x / a * a = y * a := congrArg (· * a) h` |
+
+`congrArg f h` turns `h : s = t` into `f s = f t`. It needs no `a ≠ 0`:
+multiplying both sides is always allowed. Any function can stand for
+`f`: `(· + c)`, `(· / a)`, `(- ·)`.
+
+**Cancelling a factor.** This is the step that needs `a ≠ 0`.
+
+| Move | Lemma | Statement |
+|---|---|---|
+| cancel on the left | `mul_left_cancel a x y ha` | `a * x = a * y → x = y` |
+| cancel on the right | `mul_right_cancel a x y ha` | `x * a = y * a → x = y` |
+| move a factor across as a division | `(mul_eq_iff_eq_div a x b ha).mp` | `a * x = b → x = b / a` |
+| the same, factor on the right | `(mul_eq_iff_eq_div_right a x b ha).mp` | `x * a = b → x = b / a` |
+
+On a hypothesis: `exact mul_left_cancel a x y ha h`. On the goal:
+`apply mul_left_cancel a x y ha` changes the goal `x = y` into
+`a * x = a * y`, which is "it is enough to prove it after multiplying by
+`a`".
+
+Dividing an equation through, the case of the quadratic:
+
+```lean
+example {F : Type u} [Field F] (a y : F) (ha : a ≠ 0) (h : a * y = 0) : y = 0 := by
+  apply mul_left_cancel a y 0 ha
+  rw [h, mul_zero]
+```
+
+**Reducing a fraction.** Four lemmas, one for each place the common
+factor can be:
+
+| Lemma | Statement |
+|---|---|
+| `mul_div_cancel_right x a ha` | `x * a / a = x` |
+| `mul_div_cancel_left x a ha` | `a * x / a = x` |
+| `div_mul_cancel_right x a ha` | `x / a * a = x` |
+| `div_mul_cancel_left x a ha` | `a * (x / a) = x` |
+
+Use one with `rw`, or let Lean find the places:
+`simp only [mul_div_cancel_right _ a ha, div_mul_cancel_left _ a ha]`.
+The `_` is "any numerator".
+
+When no lemma fits, take the fraction apart: `rw [div_eq_mul_inv]` turns
+`a / b` into `a * b⁻¹`, and `IsMulInvCancel.mul_inv_cancel a ha` is
+`a * a⁻¹ = 1`. `a / a = 1` was proved that way in scratch, in one line.
+
+**What the project does not have yet.**
+
+- `a / a = 1` as a named lemma.
+- A common factor above and below: `(c * a) / (c * b) = a / b`. It needs
+  the inverse of a product, `(a * b)⁻¹ = a⁻¹ * b⁻¹`, which is in no file.
+- `(x + y) / z = x / z + y / z` (`add_div`) and `x * y = 0 ↔ x = 0 ∨ y = 0`
+  (`mul_eq_zero_iff`): stated as comments in `Theorems/Field.lean`, not
+  as theorems.
+
+So a fraction reduces today when the common factor is the whole
+denominator, and not yet when it is a factor of the denominator.
+
+**Status:** answered; no file but this one changed.
+
+### Q149. Our own tactics, one for each move, so that a proof is not magic (10 December 2026)
+
+**His words.** "Can we write tactics like that so proofs arent magic like
+ring ? Like div_eqn_val_cancel?"
+
+**Short answer.** Yes. A `macro` gives a name to a few tactic lines that
+could have been typed by hand. It is not magic, because its whole
+definition is those lines. Four were written and compiled in scratch,
+his name among them. Nothing is in a file under `Aim/`.
+
+```lean
+/-- `mul_both_sides a at h`: from `h : s = t` to `h : s * a = t * a`. -/
+macro "mul_both_sides " a:term " at " h:ident : tactic =>
+  `(tactic| replace $h := congrArg (fun t => t * $a) $h)
+
+/-- `cancel_factor ha at h`, with `ha : a ≠ 0`: from `h : a * x = a * y`
+or `h : x * a = y * a` to `h : x = y`. -/
+macro "cancel_factor " ha:term " at " h:ident : tactic =>
+  `(tactic| first
+    | replace $h := mul_left_cancel _ _ _ $ha $h
+    | replace $h := mul_right_cancel _ _ _ $ha $h)
+
+/-- `reduce_fractions ha`, with `ha : a ≠ 0`: cancel `a` wherever it is
+the whole denominator of a fraction, in the goal or `at h`. -/
+macro "reduce_fractions " ha:term loc:(Lean.Parser.Tactic.location)? : tactic =>
+  `(tactic| simp only [mul_div_cancel_right _ _ $ha, mul_div_cancel_left _ _ $ha,
+      div_mul_cancel_right _ _ $ha, div_mul_cancel_left _ _ $ha] $[$loc]?)
+
+/-- `div_eqn_val_cancel ha at h`, with `ha : a ≠ 0`: divide the equation
+`h` by `a`. From `h : a * x = b` or `h : x * a = b` to `h : x = b / a`,
+and then reduce the fraction if `a` cancels in it. -/
+macro "div_eqn_val_cancel " ha:term " at " h:ident : tactic =>
+  `(tactic| (
+    first
+      | replace $h := (mul_eq_iff_eq_div _ _ _ $ha).mp $h
+      | replace $h := (mul_eq_iff_eq_div_right _ _ _ $ha).mp $h
+    try reduce_fractions $ha at $h:ident))
+```
+
+**How to read one.** The part in quotes is what he types. `a:term` and
+`h:ident` are the blanks. After `=>` are the tactic lines it stands for,
+with `$a` and `$h` where the blanks go. `first | A | B` tries `A`, and
+`B` if `A` fails; that is how one name covers the factor on the left and
+on the right. `_` leaves Lean to find a value; the factor `a` is never
+typed, because it is read from `ha : a ≠ 0`.
+
+**In use**, each compiled:
+
+```lean
+example {F : Type u} [Field F] (a x y : F) (ha : a ≠ 0) (h : x / a = y) : x = y * a := by
+  mul_both_sides a at h        -- h : x / a * a = y * a
+  reduce_fractions ha at h     -- h : x = y * a
+  exact h
+
+example {F : Type u} [Field F] (a x y : F) (ha : a ≠ 0) (h : a * x = a * y) : x = y := by
+  div_eqn_val_cancel ha at h   -- h : x = y
+  exact h
+```
+
+**When the move does not apply, it says so.** `cancel_factor ha at h`
+with `h : x + a = y`:
+
+```
+Application type mismatch: The argument h has type x + a = y
+but is expected to have type ?m.22 * a = ?m.23 * a
+```
+
+**How this differs from `ring`.** Each of these does one move, named for
+it, and fails when the move is not there. The lemmas it cites are in its
+definition, two or four of them. `ring` searches; these do not.
+
+**Costs.**
+
+- The InfoView shows a macro as one step, the state before and the state
+  after. The lines inside cannot be stepped through. To see them, go to
+  the definition (Ctrl+click on the name).
+- Each tactic is one more thing to name, document and keep working.
+  Where a single lemma already is the move (`mul_left_cancel`), the
+  tactic adds two things only: it tries both sides, and it works `at h`.
+- They hide which lemma was used. For learning the algebra itself that
+  is a loss; for the calculus notes it is the point.
+
+**Where they would go: not decided.** `Aim/Common/Tactics.lean` imports
+only Lean and is for tactics copied from Mathlib with no mathematical
+content (`AGENTS.md`). These cite the project's lemmas, so they need a
+file that imports `Aim/Algebra/Theorems/Operation.lean`. The names would
+go in `conventions.json`.
+
+**Status:** answered; the four are in scratch only.
+
+### Q150. "I thought tactics were proofs so they were visible" (10 December 2026)
+
+**His words.** "I thought tactics were proofs so they were visible. They
+would never be just a single lemma. Like how they taught me in school
+multiply by common denominator and cancel like terms."
+
+**The trouble.** Two things. What a tactic is, against what a proof is.
+And that the tactics of Q149 were each one lemma, where he meant a
+school procedure of several steps.
+
+**What a tactic is.** A tactic is not the proof. It is a small program
+that writes a piece of the proof. The proof itself is a term, a formula
+built from the lemmas, and Lean checks that term and nothing else. The
+term is always there, and it can be shown:
+
+- `show_term` in front of tactics prints the term they built.
+- `#print name` prints the whole proof of a finished theorem.
+
+For `cancel_factor ha at h` then `exact h`, `#print` gave, in scratch:
+
+```
+fun {F} [Field F] a x y ha h =>
+  have h := mul_left_cancel a x y ha h;
+  h
+```
+
+So nothing is hidden from Lean, and nothing can be hidden from him. What
+a tactic does is keep the steps out of the text of the proof.
+
+**A tactic for a school procedure.** He is right that it need not be one
+lemma. "Multiply by the denominator, distribute, cancel", as one tactic,
+compiled in scratch:
+
+```lean
+/-- The school procedure for one denominator: multiply both sides of `h`
+by `a`, distribute, and cancel `a` in each fraction. -/
+macro "clear_denominator " a:term " using " ha:term " at " h:ident : tactic =>
+  `(tactic| (
+    mul_both_sides $a at $h
+    try simp only [add_mul] at $h:ident
+    reduce_fractions $ha at $h:ident))
+
+example {F : Type u} [Field F] (a x y z : F) (ha : a ≠ 0) (h : x / a + y / a = z) :
+    x + y = z * a := by
+  clear_denominator a using ha at h   -- h : x + y = z * a
+  exact h
+```
+
+Its three lines are the three sentences of the school rule, and each is
+one of the tactics of Q149.
+
+**Three places the steps can be seen.**
+
+| Way | The steps are | Cost |
+|---|---|---|
+| written out by hand | in the proof, each one stepped through in the InfoView | long |
+| a macro, as above | in the definition of the tactic; the proof shows one line | one step in the InfoView |
+| a tactic ending in `?` that prints "Try this" | offered back as text; one click replaces the tactic by its steps | has to be written with `elab`, a little more than a macro |
+
+The third is how `simp?` and `exact?` work, and it is the nearest to
+what he had in mind: the tactic does the procedure once, and the file
+keeps the steps. Tried in scratch as `clear_denominator?`; it printed
+
+```
+Try this:
+  mul_both_sides a at h
+  try simp only [add_mul] at h
+  reduce_fractions ha at h
+```
+
+(one name came out with a stray mark, `add_mul✝`, which has to be
+tidied before it is usable).
+
+**Where the school rule stops being simple.** For one denominator the
+steps are always the same three, so a macro is enough. For two different
+denominators the common denominator is `a * b`, and after multiplying,
+each term needs its own regrouping before its factor cancels. Done by
+hand in scratch for `x / a + y / b = z`, giving
+`x * b + y * a = z * (a * b)`, in five `rw` lines. A tactic that does
+this for any equation has to look at the terms and decide; that looking
+is what makes `field_simp` and `ring` long. The middle road: a tactic
+for each shape that comes up often, and the steps by hand for the rest.
+
+**Status:** answered; nothing but this file changed. The tactics are in
+scratch only.
+
+### Q151. Why is there no library of school-move tactics? (10 December 2026)
+
+**His words.** "I am surprised no one has made a library on github for
+this but I suppose if you already have ring/field you dont need them"
+
+**Answer.** His guess is most of it. Where `ring` and `field_simp` are
+at hand, an algebra step is one line, so a working mathematician has no
+use for named moves. The people who do want them are teachers, and they
+have made them. From memory, not looked up today:
+
+| Where | What it has |
+|---|---|
+| Heather Macbeth, *The Mechanics of Proof* (the `math2001` repository) | a small set of deliberately weak tactics for a first proofs course: `numbers`, `extra`, `rel`, `addarith`, `cancel` |
+| Patrick Massot, Verbose Lean | tactics written as sentences ("We compute", "By ... we get"), for teaching |
+| Mathlib itself | single moves under other names: `apply_fun` (do the same to both sides), `linear_combination` (say which equations, times what, add up to the goal; `ring` checks the rest), `move_add` and `move_mul` (move a named term), `cancel_denoms`, `gcongr` |
+
+`linear_combination` is the nearest thing in Mathlib to "multiply this
+equation by that and add": the person supplies the recipe and the
+machine checks it.
+
+**Why none of them fits here as it is.** Each is built on Mathlib's
+classes and on `ring` underneath. The project owns its `Field`, so it
+would need its own versions on its own lemmas, as in Q149 and Q150.
+
+**Status:** answered. Nothing decided.
+
+### Q152. Porting `ring` and others, against a small set of our own tactics (10 December 2026)
+
+**His words.** "Well I want to learn Mathlib. How hard is it to port ring
+and a few others versus just develop a small set of algebra tactics?"
+
+**Short answer.** Porting is hard and teaches Lean's tactic programming,
+not Mathlib. A small set of our own is easy. And a third way came out of
+the measuring: Lean itself has a ring solver, and it works on the
+project's `Field` after one instance. Opinion only; nothing decided,
+nothing written under `Aim/`.
+
+**Measured** in the Mathlib copy under `validation/mathlib`:
+
+| Tactic | Its own files | Lines |
+|---|---|---|
+| `ring` | 8 | 2,633 |
+| `norm_num` core and extensions, which `ring` imports | 27 | 5,975 |
+| `field_simp` | 4 | 1,458 |
+| `linear_combination` (runs `ring` at the end) | 2 | 587 |
+| `positivity` | 4 | 1,507 |
+| `gcongr` | 4 | 1,087 |
+| `linarith` | 8 | 2,044 |
+
+The files `ring` imports, followed all the way down, are 1,324 Mathlib
+files, about 403,000 lines. That is what they import, not what they
+strictly need; nobody has cut it down.
+
+**Why the line count understates it.**
+
+- `ring` is written against Mathlib's own classes (`CommSemiring`,
+  `DivisionRing`) and Mathlib's casts from `ℕ`, `ℤ` and `ℚ`. Each lemma
+  inside it would be restated and reproved for the project's classes.
+- It needs the package `Qq`, which is not Lean. The exception in
+  `AGENTS.md` allows copied tactics that import only Lean.
+- It needs `norm_num` to compute with numerals, so that comes too.
+- A copy is frozen. Mathlib rewrote `ring` once already (there is a
+  `Ring/Common.lean` now).
+
+**What each choice teaches.**
+
+| Choice | What is learned |
+|---|---|
+| port `ring` | how a normalizing tactic is programmed: `MetaM`, `Qq`, normal forms of polynomials |
+| a small set of our own | what each algebra move is, and which lemma is behind it |
+| use Mathlib's `ring` in a file that imports Mathlib | Mathlib as its users know it: which tactic for which goal, how lemmas are named |
+
+Knowing Mathlib is the third row. Porting is not on the way to it.
+
+**The third way, tried in scratch.** Lean's `grind` has a solver for
+commutative rings. It asks for an instance of `Lean.Grind.CommRing F`.
+From `[Field F]` that instance is about 35 lines: the laws are the
+project's own, the power is the borrowed one, the literals are the
+project's numerals. With it, each of these was closed by `grind` alone:
+
+```lean
+(a + b) * (a + b) = a * a + (a * b + a * b) + b * b
+(a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2
+(a - b) * (a + b) + c = a ^ 2 - b ^ 2 + c
+```
+
+and the quadratic of Q141, after the two cancellations are stated as
+facts:
+
+```lean
+  have hb := div_mul_cancel_left b a ha
+  have hc := div_mul_cancel_left c a ha
+  grind
+```
+
+**What was not done in that test.**
+
+- Seven fields of the instance were left as `sorry`. All seven are
+  bookkeeping about numerals and about reading Lean's `Nat` and `Int` in
+  the field (`ofNat_succ`, `ofNat_eq_natCast`, `intCast_neg`, and so
+  on). Until they are proved, a proof by `grind` rests on `sorry`.
+- Division is not covered. Lean's class for a field asks for
+  `0⁻¹ = 0`, and the project's convention leaves `0⁻¹` unspecified
+  (`conventions.json`). So `grind` here knows rings, and a cancellation
+  has to be handed to it, as above.
+- `grind` is a search. It is `ring` under another name as far as "magic"
+  goes.
+
+**Opinion.**
+
+1. Do not port `ring`, `field_simp` or `linarith`.
+2. For steps he wants to see: the small move tactics of Q149 and Q150,
+   on the project's lemmas. Their cost is the missing lemmas of Q148,
+   not the tactics.
+3. For steps he does not want to see: `grind`, once the instance is
+   proved. It is Lean's own, so no rule of `AGENTS.md` is touched.
+4. To learn Mathlib's `ring`, `field_simp` and `linear_combination`:
+   use them, in a file that imports Mathlib.
+
+**Status:** answered. The instance is in scratch only.
+
+### Q153. A look at `formalized-mathematics`, Landau (10 December 2026)
+
+**His words.** "look at: F:\repos\formalized-mathematics\Landau\FoundationsOfAnalysis"
+
+**What it is.** A separate repository, written today between 16:14 and
+21:56 (76 commits), that states and proves the main text of Landau's
+*Foundations of Analysis* in Lean 4.32.1 with no Mathlib: 66 Lean files,
+8,932 lines, Theorems 1 to 301, Definitions 1 to 73, Axioms 1 to 5.
+
+**What was checked here.**
+
+- `lake build Landau` succeeds (from cache).
+- No `sorry`, `admit` or `axiom` command in the sources.
+- A sweep of all 1,635 constants under `Landau`: none depends on an
+  axiom outside `propext`, `Classical.choice`, `Quot.sound`.
+- The statements of Theorems 4, 27, 161, 162, 205 and 301 read as
+  Landau's, from memory of the book, not against the page.
+
+**How it differs from this project.**
+
+- Chapter I is a model. `Natural` is a positive Lean `Nat`; the five
+  Peano axioms are theorems about `Nat`; addition is `Nat` addition;
+  most of the chapter is closed by `omega`. Landau's own proofs by
+  induction are not what the Lean proofs do.
+- The "proof object" files name Landau's induction sets, and no other
+  Lean file uses them.
+- From Chapter II on, the constructions are real ones: fractions as
+  pairs, classes, cuts as predicates, signed reals as three cases,
+  Dedekind's theorem by a union of cuts.
+- It is a finished thing with no holes. This project is the opposite
+  by intent.
+
+**Status:** looked at. Nothing decided, nothing copied.
+
+### Q154. The Halmos and Kaplansky folders of `formalized-mathematics` (10 December 2026)
+
+**His words.** "look at the Halmos and Kaplansky folders too"
+
+**What was checked here, for both.** `lake build Halmos Kaplansky`
+succeeds (from cache). No `sorry`, `admit` or `axiom` command. A sweep of
+every constant (315 under `Halmos`, 562 under `Kaplansky`): none depends
+on an axiom outside `propext`, `Classical.choice`, `Quot.sound`. The
+working tree there has uncommitted and untracked files, so it was being
+worked on at the time.
+
+**Halmos, *Naive Set Theory*.** Not a formalization of the book yet, and
+its own `PROGRESS.md` says so. 6 Lean files, 686 lines.
+
+- What exists is a first-order logic built as data: formulas with
+  de Bruijn indices, a meaning function into any domain with a
+  membership relation, a derivation calculus, and a proved soundness
+  theorem.
+- The eight axioms of the book are encoded as formulas, each with a
+  theorem saying what the formula means.
+- Five results of Section 1 are proved as derivations (equality
+  reflexive, symmetric, transitive; inclusion reflexive, transitive).
+  That file is untracked.
+- The rest is an inventory: 858 items read from the book and recorded
+  in JSON, none proved.
+
+**Kaplansky, *Set Theory and Metric Spaces*.** Sections 1.1 to 1.3 only.
+28 Lean files, 4,309 lines.
+
+- Sets are predicates (`SetOf α := α → Prop`); a partial order is a
+  structure with a relation and three laws.
+- Section 1.3 (orders and lattices) is nearly done, with all 16
+  exercises: every infinite order has an infinite chain or antichain
+  (Exercise 14), the finite chain-cover theorem (Exercise 16), the 16
+  orders on four points and the 5 lattices on five points by `decide`,
+  finite Boolean algebras as power sets.
+- The reals in its examples are Landau's cuts from the other folder.
+- Numbered theorems of the book: 0 of 79. Metric spaces (Chapters 4
+  to 6) are not started. Its manifest counts 126 verified, 28
+  inventoried, 515 located only.
+
+**Status:** looked at. Nothing decided, nothing copied, nothing changed
+in that repository.
+
+### Q155. Are the three books in `formalized-mathematics` formalized correctly? (10 December 2026)
+
+**His words.** "Are those books being formalized correctly? They were
+allowed to use mathlib"
+
+**Short answer.** What is there is correct as far as a sample against
+the pages shows. None of the three uses Mathlib. For Landau that was the
+right choice; for Kaplansky it will cost a great deal from Chapter 2 on;
+for Halmos the chosen route is correct and very unlikely to finish.
+
+**Statements compared with the book pages** (read through the
+librarian; the Lean side printed with `#check`):
+
+| Book | Compared | Result |
+|---|---|---|
+| Landau | Definitions 28, 29; Theorems 115, 132, 205, 275, 283, 300, 301 | all agree |
+| Kaplansky | Section 1.3 Exercises 2, 5, 9, 10, 11, 12, 14, 15, 16 | agree; 2 and 11 add "nonempty" |
+| Halmos | Axioms of specification, unions, powers | agree, including "x is free in S(x)" and "contains", not "equals" |
+
+The two additions in Kaplansky are right. Exercise 11 read literally is
+false: in the positive integers every subset with an upper bound has a
+least upper bound, the empty subset has a lower bound, and it has no
+greatest lower bound because there is no greatest integer.
+
+The sample is small: 9 of Landau's 379 numbered items. The page audits
+the repository claims were made by the same agent that wrote the Lean.
+
+**Where the Lean departs from the book's method (not its statements).**
+
+- Landau Chapter I: the naturals are positive Lean `Nat`, proofs by
+  `omega` (Q153).
+- Landau Chapter V §8: a function "defined for n ≤ x" is a function on
+  Lean's `Fin x.val`, counted from 0.
+
+**Mathlib.** A Mathlib on the same toolchain (4.32.1) is on this
+machine, under `validation/mathlib`.
+
+- Landau: Mathlib would add nothing. The book is the construction.
+- Kaplansky: Section 1.3 needed little. The 79 numbered theorems
+  (cardinals, Zorn, well-ordering, metric spaces, completeness,
+  compactness, Baire) are where Mathlib has everything and the
+  repository has nothing but Landau's cuts.
+- Halmos: Mathlib has `ZFSet`, a model in which pairing, union, power
+  set, separation, infinity and replacement are already there. Proving
+  the book's theorems about `ZFSet` would be ordinary Lean. The
+  repository chose instead to build each proof as a derivation tree in
+  its own logic, so that a theorem means "derivable from the eight
+  axioms". That is a stronger claim, and it is why 5 of 858 items are
+  done.
+
+**Status:** opinion given. Nothing decided, nothing changed there.
+
+### Q156. Is the Halmos formalization building set theory in its own first-order logic? (10 December 2026)
+
+**His words.** "Is the halmos one building Set theory in it's own FOL?"
+
+**Answer.** Yes. Lean is used as the metatheory, and the set theory
+lives one level down, as data.
+
+| Piece | What it is in the Lean |
+|---|---|
+| A formula | a value of the inductive type `Formula`: `equal i j`, `member i j`, `falsum`, `implies`, `conjunction`, `universal`. Variables are numbers. |
+| "or", "not", "exists" | definitions from those six |
+| A proof | a value of the inductive type `Derivation theory context p`, with one constructor for each rule of natural deduction, and double negation for classical logic |
+| An axiom of Halmos | a `Formula`, for example `PairingSentence`; a derivation may use it by the rule `source` |
+| A theorem of Halmos | a `def` whose type is `Derivation [] [] statement`, not a Lean `theorem` |
+| Meaning | `Interpret mem v p`: the truth of a formula in any type `D` with a relation `mem` |
+| Soundness | proved: what is derivable holds in every model of the theory |
+
+**What follows from that choice.**
+
+- There is no type of sets in the Lean. A set is whatever a variable
+  ranges over in a model.
+- The language has no function symbols. `{a, b}`, the ordered pair and
+  the value of a function are not terms; each is a formula saying "s is
+  the pair of a and b" (`PairFormula`, `OrderedPairFormula`,
+  `GraphValueFormula`).
+- Lean's tactics do not reach inside. A derivation is put together
+  constructor by constructor, with the variable numbers shifted by hand
+  under each quantifier.
+- Completeness is not proved, only soundness. So a fact shown true in
+  all models cannot be turned back into a derivation.
+
+**The contrast.** Landau and Kaplansky in the same repository, and
+`TypedSet` here, are the other way: a set is a Lean object (a
+predicate), and a proof is a Lean proof.
+
+**Status:** answered.
+
+### Q157. Purge Halmos and Kaplansky in `formalized-mathematics`; prompts for their agents (10 December 2026)
+
+**His words.** "well then we will have to purge Kaplansky and Halmos
+code. I am not sure why they didn't use lean. I think they looked at our
+project for guidance and made the decision. And give them prompts in
+their root directory with very explicit instructions. If they have
+everything extracted it will go faster. Check on what they have
+extracted and reuse"
+
+**What was found.**
+
+- The two agents were running: commits at 22:21, 22:24 and 22:26, and
+  `codex.exe` processes alive. So no file was deleted here. Deleting
+  under a running agent loses its work in progress and it may put the
+  files back.
+- His guess about the cause fits the files: `BUILD.md` in the Landau
+  folder says the Lean pin was read from this project's `lean-toolchain`,
+  and none of the three folders uses Mathlib.
+
+**What is extracted, and reusable.**
+
+| Book | Extracted | State |
+|---|---|---|
+| Halmos | 858 items over all 25 sections, each with page, line, a reviewed statement in English, dependencies and a name; 400 exclusions with reasons; 67 recorded issues; 112 page audits | complete |
+| Kaplansky | 669 items. Sections 1.1 to 1.3: 154 reviewed. Section 1.4 onward: 515 located by page and line only, including Theorems 1 to 79 and Lemmas 1 and 2 | first three sections only |
+
+Both also have a page-text file and page images in a cache outside the
+repository.
+
+**What was written.** Two files, and nothing else changed there:
+
+- `F:\repos\formalized-mathematics\Halmos\PROMPT.md`
+- `F:\repos\formalized-mathematics\Kaplansky\PROMPT.md`
+
+Each one: states the decision and why; says this project's no-Mathlib
+rule does not apply there; lists what to keep; lists what is forbidden;
+makes the purge the agent's own first commit (exact directories, status
+reset through its own generator); adds Mathlib pinned at `v4.32.1`
+(commit `520045ab`), the one already on this machine; gives a table from
+the book's words to Mathlib's names; and says how to treat each item.
+Every Mathlib name in the tables was checked against the copy under
+`validation/mathlib`.
+
+**Choices made in the prompts that are his to change.**
+
+- Halmos is typed by default (`Set α`, `α → β`, `Ordinal`, `Cardinal`),
+  with Mathlib's untyped `ZFSet` only for a short fixed list: the eight
+  axioms, the Kuratowski pair, `ω`, ordinals as sets.
+- A result Mathlib already has is proved by citing it in one line.
+- Exercises stay in scope for both books.
+- Landau is left alone and stays free of Mathlib.
+
+**Decided by him, same day:** "Keep it" — Halmos stays typed by default,
+with `ZFSet` for the short fixed list.
+
+**Status:** prompts written; purge not done; the agents have not been
+given the prompts.

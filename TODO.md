@@ -587,8 +587,10 @@ Listing an item does not authorize work on it in an unrelated task.
   zero-based and one-based markers. Additive arithmetic and its bridge to
   the order. Landau's own system as a certificate. Multiplication.
   Exponentiation (stage 9)
-  is deferred again. The order of work is the Landau track of the third
-  design change below, not the stage numbers.
+  is deferred again. *Taken up on 10 December 2026 on the user's
+  instruction; see the last paragraph of the design changes below.* The
+  order of work is the Landau track of the third design change below, not
+  the stage numbers.
 - **Completion condition:** the ten decisions are settled with the user,
   and stages 0 to 8, with 1b, are present, documented, and compile, each
   stage started
@@ -1026,6 +1028,11 @@ Listing an item does not authorize work on it in an unrelated task.
   `CommSemiring` certificate. Evidence: `lake build` (218 jobs) and
   `python scripts/check_conventions.py` pass; `python scripts/proof_status.py`
   counts 408 of 881 with a hole, `NumberSystems` 8 of 69.
+  **The eight are proved** (seen at commit `c4138f5`, 10 December
+  2026; the paragraph below records how): the file has no `sorry`, `lake build` (220 jobs) passes, and
+  `#print axioms` reports for each of the eight that it depends on no
+  axiom. Still open for NAT-001: the seven law instances and the
+  `CommSemiring` certificate.
   **Later on 10 December, at the user's request to complete the remaining
   multiplication proofs:** all eight statements in
   [Multiplication.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Multiplication.lean)
@@ -1033,6 +1040,49 @@ Listing an item does not authorize work on it in an unrelated task.
   unwritten. Evidence: the module compiles with `lake env lean
   Aim/NumberSystems/NaturalNumbers/Theorems/Multiplication.lean`, and
   `python scripts/check_conventions.py` passes.
+  **The instances and the certificate (10 December 2026), on the user's
+  instruction ("add the 7 instances and the certificate to
+  Multiplication.lean"):** written by Claude in that file. Each of
+  `IsZeroMul`, `IsMulOne`, `IsOneMul`, `IsMulComm`, `IsMulAdd`, `IsAddMul`
+  and `IsMulAssoc` follows its theorem, and the last declaration is
+  `instance : CommSemiring N := { }` on `[NaturalNumberMultiplication N]`.
+  The certificate is in the theorem file because he said so; the addition
+  certificate is in `Satisfies/AddCancelCommMonoid.lean`, which this file
+  now imports with `Aim/Algebra/Structures/Semiring.lean`. This closes the
+  certificate part of stage 8 named above. Evidence: `lake build` (220
+  jobs) and `check_conventions.py` pass; in scratch the certificate is
+  found for `[NaturalNumbers N]`, its `*` and `1` are the contract's own
+  by `rfl`, and `#print axioms` reports no axiom under it;
+  `python scripts/proof_status.py` counts `NumberSystems` at 77 of 77 with
+  no hole. Notes Q140.
+  **Exponentiation (10 December 2026), on the user's instruction ("write
+  the Exponentiation and cert for NaturalNumbers"):** written by Claude.
+  The contract has a fourth layer, `NaturalNumberExponentiation N`, which
+  extends the multiplication layer with `Pow N N` and the two equations
+  `pow_base` (`a ^ 0 = 1`) and `pow_succ` (`a ^ succ b = a ^ b * a`);
+  `NaturalNumbers N` now extends it
+  ([Interface](Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean)).
+  The place of the class in the chain is Claude's reading and is recorded
+  as such in the
+  [design](architecture/natural-numbers.md#a-fourth-layer-exponentiation-10-december-2026).
+  The certificate is the construction's: the
+  [`LeanNat` certificate](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/Satisfies/NaturalNumbers.lean)
+  supplies `pow := Nat.pow` and proves both equations by `rfl`.
+  [Theorems/Exponentiation.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Exponentiation.lean)
+  states seven theorems, each with a proof hole for him: `pow_one`,
+  `one_pow`, `zero_pow_succ`, `pow_add`, `mul_pow`, `pow_mul`, `pow_two`.
+  All seven were proved in a scratch file against the contract as written,
+  and `#print axioms` reports no axiom for them, so each is provable as
+  stated. Evidence:
+  `lake build Aim.NumberSystems.NumberSystemsAggregator Aim.Analysis.Calculus.CalculusAggregator`
+  succeeds (57 jobs); `python scripts/check_conventions.py` passes (245
+  files); `tests/NaturalNumbers.lean` compiles;
+  `(2 : LeanNat) ^ (3 : LeanNat) = 8` by `rfl` in scratch;
+  `python scripts/proof_status.py` counts `NumberSystems` at 78 of 85 with
+  no hole. Not verified: the root `lake build`, which fails at line 98 of
+  `Aim/Algebra/Theorems/OrderedField/Multiplication.lean`, a file with
+  changes of the user's not yet committed; the validation package. Notes
+  Q144.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
   construction of the integers.
@@ -2004,9 +2054,24 @@ Listing an item does not authorize work on it in an unrelated task.
   | Function | File | Borrowed as | Used by | Repaid by | Repaid |
   |---|---|---|---|---|---|
   | square root, `sqrtNonneg` | [SquareRoot.lean](Aim/Borrowed/SquareRoot.lean) | the open statement `exists_nonneg_square_root` | [Euclidean.lean](Aim/Analysis/Euclidean/Euclidean.lean) (`Vector.euclideanNorm`) | a proof from completeness | no |
+  | power `x ^ n`, `leanNatPow` | [Power.lean](Aim/Borrowed/Power.lean) | Lean's `Nat` as the type of the exponent; no statement is open | [Calculus.lean](Aim/Analysis/Calculus/Calculus.lean) (imported; one `example`) | exponentiation on the project's natural numbers, the power `x ^ n` with `n : N`, and a theorem that the two powers agree through the cast `↑` | no |
 
+- **The second row (the user, 10 December 2026):** "would it be hard to
+  borrow power notation? We could work it in N tomorrow and give it back
+  quickly and replace with our own. NaturalNumbers/Exponentiation.", then
+  "Yes, write it" to `Aim/Borrowed/Power.lean`. It holds `pow_zero`,
+  `pow_succ` and `pow_two`, all proved. Not decided: how `^` on `N` is
+  given (a fourth layer of the contract, or a definition by `recurse`),
+  and whether a literal exponent stays on Lean's `Nat` after the row is
+  repaid (notes Q142).
+- **Toward repaying the second row (10 December 2026):** exponentiation
+  on the project's natural numbers is written, as a layer of the contract
+  with seven statements open (NAT-001). Still needed: those proofs, the
+  power `x ^ n` of a field element with `n : N`, and the theorem that the
+  two powers agree. On `N` itself that theorem, `a ^ (↑n : N) = a ^ n`,
+  was proved in scratch and is in no file.
 - **Expected, not started, and not to be started without the user's
-  word:** exponentiation, with the build-out of the number systems; the
+  word:** the power of a field element with an exponent in `N`; the
   trigonometric functions, with the calculus refresher.
 - **Not decided:** how a function that completeness does not give (the
   trigonometric functions, the exponential) is borrowed. The opinion given

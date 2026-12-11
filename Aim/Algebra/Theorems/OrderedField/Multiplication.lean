@@ -51,12 +51,18 @@ proposition mul_lt_mul_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
 /-- Multiplication by a nonnegative right factor preserves `≤`. -/
 proposition mul_le_mul_of_nonneg_right {F : Type u} [OrderedField F] {a b c : F}
     (hab : a ≤ b) (hc : 0 ≤ c) : a * c ≤ b * c := by
-  sorry
+  have hdiff : 0 ≤ b - a := sub_nonneg.mpr hab
+  have hprod := mul_nonneg hdiff hc
+  rw [sub_mul] at hprod
+  exact sub_nonneg.mp hprod
 
 /-- Multiplication by a nonnegative left factor preserves `≤`. -/
 proposition mul_le_mul_of_nonneg_left {F : Type u} [OrderedField F] {a b c : F}
     (hab : a ≤ b) (hc : 0 ≤ c) : c * a ≤ c * b := by
-  sorry
+  have hdiff : 0 ≤ b - a := sub_nonneg.mpr hab
+  have hprod := mul_nonneg hc hdiff
+  rw [mul_sub] at hprod
+  exact sub_nonneg.mp hprod
 
 /-- Multiplication by a negative right factor reverses `<`. -/
 proposition mul_lt_mul_of_neg_right {F : Type u} [OrderedField F] {a b c : F}
@@ -71,17 +77,25 @@ proposition mul_lt_mul_of_neg_right {F : Type u} [OrderedField F] {a b c : F}
 /-- Multiplication by a negative left factor reverses `<`. -/
 proposition mul_lt_mul_of_neg_left {F : Type u} [OrderedField F] {a b c : F}
     (hab : a < b) (hc : c < 0) : c * b < c * a := by
-  sorry
+  have hmul := mul_lt_mul_of_neg_right hab hc
+  rw [IsMulComm.mul_comm b c, IsMulComm.mul_comm a c] at hmul
+  exact hmul
 
 /-- Multiplication by a nonpositive right factor reverses `≤`. -/
 proposition mul_le_mul_of_nonpos_right {F : Type u} [OrderedField F] {a b c : F}
     (hab : a ≤ b) (hc : c ≤ 0) : b * c ≤ a * c := by
-  sorry
+  have hnegc : 0 ≤ -c := neg_nonneg_of_nonpos hc
+  have hmul := mul_le_mul_of_nonneg_right hab hnegc
+  rw [mul_neg, mul_neg] at hmul
+  exact (neg_le_neg_iff (a * c) (b * c)).mp hmul
 
 /-- Multiplication by a nonpositive left factor reverses `≤`. -/
 proposition mul_le_mul_of_nonpos_left {F : Type u} [OrderedField F] {a b c : F}
     (hab : a ≤ b) (hc : c ≤ 0) : c * b ≤ c * a := by
-  sorry
+  have hnegc : 0 ≤ -c := neg_nonneg_of_nonpos hc
+  have hmul := mul_le_mul_of_nonneg_left hab hnegc
+  rw [neg_mul, neg_mul] at hmul
+  exact (neg_le_neg_iff (c * a) (c * b)).mp hmul
 
 -- ## Multiplying two inequalities, and cancelling a factor
 --
@@ -94,41 +108,65 @@ hypotheses are on the factors that stay fixed in each step.
   ∀ a b c d : F,  a < b → c ≤ d → 0 < c → 0 ≤ b → a * c < b * d -/
 lemma mul_lt_mul {F : Type u} [OrderedField F] {a b c d : F}
     (hab : a < b) (hcd : c ≤ d) (hc : 0 < c) (hb : 0 ≤ b) : a * c < b * d := by
-  sorry
+  have hmul1 := mul_lt_mul_of_pos_right hab hc
+  have hmul2 := mul_le_mul_of_nonneg_left hcd hb
+  exact lt_of_lt_of_le hmul1 hmul2
 
 /-- Multiplying a non-strict inequality by a strict one.
 
   ∀ a b c d : F,  a ≤ b → c < d → 0 ≤ c → 0 < b → a * c < b * d -/
 lemma mul_lt_mul' {F : Type u} [OrderedField F] {a b c d : F}
     (hab : a ≤ b) (hcd : c < d) (hc : 0 ≤ c) (hb : 0 < b) : a * c < b * d := by
-  sorry
+  have hmul1 := mul_le_mul_of_nonneg_right hab hc
+  have hmul2 := mul_lt_mul_of_pos_left hcd hb
+  exact lt_of_le_of_lt hmul1 hmul2
 
 /-- A nonnegative left factor can be cancelled from `<`.
 
   ∀ a b c : F,  a * b < a * c → 0 ≤ a → b < c -/
 lemma lt_of_mul_lt_mul_left {F : Type u} [OrderedField F] {a b c : F}
     (h : a * b < a * c) (ha : 0 ≤ a) : b < c := by
-  sorry
+  rcases lt_trichotomy b c with hbc | hbc | hcb
+  · exact hbc
+  · rw [hbc] at h
+    exact False.elim (lt_irrefl _ h)
+  · have hmul : a * c ≤ a * b :=
+      mul_le_mul_of_nonneg_left (le_of_lt hcb) ha
+    exact False.elim (lt_irrefl _ (lt_of_lt_of_le h hmul))
 
 /-- A nonnegative right factor can be cancelled from `<`.
 
   ∀ a b c : F,  b * a < c * a → 0 ≤ a → b < c -/
 lemma lt_of_mul_lt_mul_right {F : Type u} [OrderedField F] {a b c : F}
     (h : b * a < c * a) (ha : 0 ≤ a) : b < c := by
-  sorry
+  rcases lt_trichotomy b c with hbc | hbc | hcb
+  · exact hbc
+  · rw [hbc] at h
+    exact False.elim (lt_irrefl _ h)
+  · have hmul : c * a ≤ b * a :=
+      mul_le_mul_of_nonneg_right (le_of_lt hcb) ha
+    exact False.elim (lt_irrefl _ (lt_of_lt_of_le h hmul))
 
 /-- A positive left factor can be cancelled from `<`, both ways.
 
   ∀ a b c : F,  0 < a → (a * b < a * c ↔ b < c) -/
 lemma mul_lt_mul_iff_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
     (ha : 0 < a) : a * b < a * c ↔ b < c := by
-  sorry
+  constructor
+  · intro h
+    exact lt_of_mul_lt_mul_left h (le_of_lt ha)
+  · intro h
+    exact mul_lt_mul_of_pos_left h ha
 
 /-- A positive right factor can be cancelled from `<`, both ways.
 
   ∀ a b c : F,  0 < a → (b * a < c * a ↔ b < c) -/
 lemma mul_lt_mul_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
     (ha : 0 < a) : b * a < c * a ↔ b < c := by
-  sorry
+  constructor
+  · intro h
+    exact lt_of_mul_lt_mul_right h (le_of_lt ha)
+  · intro h
+    exact mul_lt_mul_of_pos_right h ha
 
 end Aim

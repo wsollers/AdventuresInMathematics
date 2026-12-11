@@ -12,9 +12,10 @@ The fields are exercises for the learner.
 * The three Peano axioms are facts about the inductive type `Nat`:
   its two constructors are different, `Nat.succ` is injective, and
   induction is the recursor of the type.
-* `+` and `*` are handed to `Nat.add` and `Nat.mul`. Each of the four
-  equations holds by computation: `Nat.add` and `Nat.mul` are defined by
-  recursion on their second argument, by these same equations.
+* `+`, `*` and `^` are handed to `Nat.add`, `Nat.mul` and `Nat.pow`. Each
+  of the six equations holds by computation: `Nat.add`, `Nat.mul` and
+  `Nat.pow` are defined by recursion on their second argument, by these
+  same equations.
 * `≤` and `<` are handed to `Nat.le` and `Nat.lt`, and the decision of
   `a ≤ b` to `Nat.decLe`, so the order of this construction computes.
   The two statements about the order are facts about `Nat`. Lean's core
@@ -85,6 +86,16 @@ instance : NaturalNumbers LeanNat where
     rfl
 
   mul_succ := by
+    intro a b
+    rfl
+
+  pow := Nat.pow
+
+  pow_base := by
+    intro a
+    rfl
+
+  pow_succ := by
     intro a b
     rfl
 
