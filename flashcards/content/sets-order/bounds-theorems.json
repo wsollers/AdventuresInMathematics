@@ -1,0 +1,391 @@
+[
+  {
+    "id": "aim.bounds.theorems.strength-order",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Order by strength: bounded above, has a supremum, has a maximum.",
+    "back": "Maximum implies supremum implies bounded above. Neither arrow reverses in general.",
+    "explanation": "Lean name: IsGreatest.isLUB. The second arrow is IsLUB.bddAbove.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGreatest.isLUB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.greatest-is-lub",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $a$ is the greatest element of $S$, what is the supremum of $S$?",
+    "back": "$a$.",
+    "explanation": "Lean name: IsGreatest.isLUB.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGreatest.isLUB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.lub-in-set",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $a$ is the supremum of $S$ and $a\\in S$, what is $a$?",
+    "back": "The greatest element of $S$.",
+    "explanation": "Lean name: IsLUB.isGreatest_of_mem.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB.isGreatest_of_mem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.lub-is-upper-bound",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Is a supremum of $S$ an upper bound of $S$?",
+    "back": "Yes.",
+    "explanation": "Lean name: IsLUB.mem_upperBounds.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB.mem_upperBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.lub-le-upper-bound",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How does a supremum of $S$ compare with an arbitrary upper bound $b$ of $S$?",
+    "back": "The supremum is at most $b$.",
+    "explanation": "Lean name: IsLUB.le_of_mem_upperBounds.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB.le_of_mem_upperBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.least-is-glb",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $a$ is the least element of $S$, what is the infimum of $S$?",
+    "back": "$a$.",
+    "explanation": "Lean name: IsLeast.isGLB.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLeast.isGLB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.glb-in-set",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $a$ is the infimum of $S$ and $a\\in S$, what is $a$?",
+    "back": "The least element of $S$.",
+    "explanation": "Lean name: IsGLB.isLeast_of_mem.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGLB.isLeast_of_mem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.glb-ge-lower-bound",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How does an infimum of $S$ compare with an arbitrary lower bound $b$ of $S$?",
+    "back": "$b$ is at most the infimum.",
+    "explanation": "Lean name: IsGLB.ge_of_mem_lowerBounds.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGLB.ge_of_mem_lowerBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.unique-greatest",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How many greatest elements can a set have, and which law of order is used?",
+    "back": "At most one, by antisymmetry. The same holds for least elements.",
+    "explanation": "Lean name: IsGreatest.unique. The lower form is IsLeast.unique.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGreatest.unique"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.unique-lub",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How many suprema can a set have?",
+    "back": "At most one, in an antisymmetric order. A supremum is a least element, of the set of upper bounds.",
+    "explanation": "Lean name: IsLUB.unique. The lower form is IsGLB.unique.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB.unique"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.greatest-is-maximal",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Is a greatest element maximal?",
+    "back": "Yes, in an antisymmetric order. A least element is minimal.",
+    "explanation": "Lean name: IsGreatest.isMaximal. The lower form is IsLeast.isMinimal.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGreatest.isMaximal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.only-maximal",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $S$ has a greatest element, how many maximal elements does it have?",
+    "back": "One: the greatest element is the only maximal element.",
+    "explanation": "Lean name: IsMaximal.eq_of_isGreatest. The lower form is IsMinimal.eq_of_isLeast.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsMaximal.eq_of_isGreatest"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.mem-upper-bounds",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When does $a$ belong to $\\mathrm{upperBounds}\\ S$?",
+    "back": "Exactly when $a$ is an upper bound of $S$.",
+    "explanation": "Lean name: mem_upperBounds_iff. The lower form is mem_lowerBounds_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "mem_upperBounds_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.sup-no-max",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "example",
+    "difficulty": "foundation",
+    "front": "Give a set of real numbers with a supremum and no maximum.",
+    "back": "The open interval $(0,1)$: its supremum is $1$, which is not an element.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Bounds.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.bounded-no-sup",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "example",
+    "difficulty": "foundation",
+    "front": "Give a set that is bounded above and has no supremum in its order.",
+    "back": "$\\{x\\in\\mathbb{Q}\\mid x^2<2\\}$ in the rational numbers.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Bounds.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.two-maximal",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "example",
+    "difficulty": "foundation",
+    "front": "Give a set with two maximal elements and no greatest element.",
+    "back": "The collection $\\{\\{a\\},\\{b\\}\\}$ under inclusion, with $a\\ne b$.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Bounds.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.bounds-of-empty",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "What are the upper bounds of the empty set?",
+    "back": "Every element: the condition $\\forall x\\in\\varnothing,\\ x\\le a$ holds for every $a$. So a supremum of $\\varnothing$ is a least element of the whole order.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Bounds.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.subset-bounds",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "If $S\\subseteq T$, how do the sets of upper bounds compare?",
+    "back": "Every upper bound of $T$ is an upper bound of $S$. So if both have suprema, $\\sup S\\le\\sup T$.",
+    "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Bounds.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  },
+  {
+    "id": "aim.bounds.theorems.union-bounds",
+    "stage": 318,
+    "topic": "How bounds, suprema and maxima relate",
+    "subject": "bounds",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "When is $a$ an upper bound of $S\\cup T$?",
+    "back": "Exactly when $a$ is an upper bound of $S$ and of $T$.",
+    "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Bounds.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-theorems"
+    ]
+  }
+]

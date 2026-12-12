@@ -1,0 +1,168 @@
+[
+  {
+    "id": "aim.order.comparability.comparable",
+    "stage": 311,
+    "topic": "Comparable and incomparable elements",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $a$ and $b$ are comparable.",
+    "back": "$a\\le b\\lor b\\le a$.",
+    "explanation": "Lean name: Comparable.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Comparability.lean",
+      "declaration": "Comparable"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-comparability"
+    ]
+  },
+  {
+    "id": "aim.order.comparability.incomparable",
+    "stage": 311,
+    "topic": "Comparable and incomparable elements",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $a$ and $b$ are incomparable, $a\\parallel b$.",
+    "back": "$\\lnot(a\\le b)\\land\\lnot(b\\le a)$.",
+    "explanation": "Lean name: Incomparable.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Comparability.lean",
+      "declaration": "Incomparable"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-comparability"
+    ]
+  },
+  {
+    "id": "aim.order.comparability.comparable-properties",
+    "stage": 311,
+    "topic": "Comparable and incomparable elements",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Is comparability reflexive? Symmetric?",
+    "back": "Reflexive when $\\le$ is, and always symmetric.",
+    "explanation": "Lean name: comparable_symm. The reflexive half is comparable_refl.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Comparability.lean",
+      "declaration": "comparable_symm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-comparability"
+    ]
+  },
+  {
+    "id": "aim.order.comparability.comparable-not-transitive",
+    "stage": 311,
+    "topic": "Comparable and incomparable elements",
+    "subject": "order",
+    "type": "counterexample",
+    "difficulty": "foundation",
+    "front": "Is comparability transitive?",
+    "back": "Not in general. Under inclusion $\\{a\\}$ and $\\{a,b\\}$ are comparable, and so are $\\{a,b\\}$ and $\\{b\\}$, but $\\{a\\}$ and $\\{b\\}$ are not when $a\\ne b$.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Comparability.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-comparability"
+    ]
+  },
+  {
+    "id": "aim.order.comparability.incomparable-properties",
+    "stage": 311,
+    "topic": "Comparable and incomparable elements",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Is $a\\parallel a$ possible? Is $\\parallel$ symmetric?",
+    "back": "No when $\\le$ is reflexive, so incomparable elements are different. And $\\parallel$ is symmetric.",
+    "explanation": "Lean name: incomparable_irrefl. The others are incomparable_symm and Incomparable.ne.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Comparability.lean",
+      "declaration": "incomparable_irrefl"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-comparability"
+    ]
+  },
+  {
+    "id": "aim.order.comparability.either-or",
+    "stage": 311,
+    "topic": "Comparable and incomparable elements",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How are comparable and incomparable related?",
+    "back": "$a\\parallel b\\iff\\lnot\\,\\mathrm{Comparable}\\ a\\ b$. So any two elements are comparable or incomparable.",
+    "explanation": "Lean name: incomparable_iff_not_comparable. The second sentence is comparable_or_incomparable, which is classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Comparability.lean",
+      "declaration": "incomparable_iff_not_comparable"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-comparability"
+    ]
+  },
+  {
+    "id": "aim.order.comparability.comparable-partial",
+    "stage": 311,
+    "topic": "Comparable and incomparable elements",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "In a partial order, what does \"comparable\" unfold to with $<$?",
+    "back": "$a<b\\lor a=b\\lor b<a$.",
+    "explanation": "Lean name: comparable_iff_lt_or_eq_or_gt.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Comparability.lean",
+      "declaration": "comparable_iff_lt_or_eq_or_gt"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-comparability"
+    ]
+  },
+  {
+    "id": "aim.order.comparability.total-iff-comparable",
+    "stage": 311,
+    "topic": "Comparable and incomparable elements",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State totality with comparability.",
+    "back": "The order is total exactly when every two elements are comparable.",
+    "explanation": "Lean name: isLETotal_iff_forall_comparable.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Comparability.lean",
+      "declaration": "isLETotal_iff_forall_comparable"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-comparability"
+    ]
+  }
+]

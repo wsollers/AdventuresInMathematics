@@ -1,0 +1,821 @@
+[
+  {
+    "id": "aim.sets.indexed.subset-iunion",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How does a member $F_i$ compare with $\\bigcup_j F_j$?",
+    "back": "$F_i\\subseteq\\bigcup_j F_j$.",
+    "explanation": "Lean name: Set.subset_iUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.subset_iUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.iunion-subset-iff",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $\\bigcup_i F_i\\subseteq T$?",
+    "back": "Exactly when $F_i\\subseteq T$ for every $i$.",
+    "explanation": "Lean name: Set.iUnion_subset_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.iUnion_subset_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.iinter-subset",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How does $\\bigcap_j F_j$ compare with a member $F_i$?",
+    "back": "$\\bigcap_j F_j\\subseteq F_i$.",
+    "explanation": "Lean name: Set.iInter_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.iInter_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.subset-iinter-iff",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $S\\subseteq\\bigcap_i F_i$?",
+    "back": "Exactly when $S\\subseteq F_i$ for every $i$.",
+    "explanation": "Lean name: Set.subset_iInter_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.subset_iInter_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.iunion-mono",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $F_i\\subseteq G_i$ for every $i$, compare the unions and the intersections.",
+    "back": "$\\bigcup_i F_i\\subseteq\\bigcup_i G_i$ and $\\bigcap_i F_i\\subseteq\\bigcap_i G_i$.",
+    "explanation": "Lean name: Set.iUnion_mono. The second half is iInter_mono.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.iUnion_mono"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.empty-index-union",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is a union over an empty index type?",
+    "back": "$\\varnothing$.",
+    "explanation": "Lean name: Set.iUnion_eq_empty_of_isEmpty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.iUnion_eq_empty_of_isEmpty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.empty-index-inter",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is an intersection over an empty index type?",
+    "back": "$\\mathrm{univ}$.",
+    "explanation": "Lean name: Set.iInter_eq_univ_of_isEmpty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.iInter_eq_univ_of_isEmpty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.inter-iunion",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Distribute $S\\cap\\bigcup_i F_i$.",
+    "back": "$\\bigcup_i(S\\cap F_i)$.",
+    "explanation": "Lean name: Set.inter_iUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.inter_iUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.union-iinter",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Distribute $S\\cup\\bigcap_i F_i$.",
+    "back": "$\\bigcap_i(S\\cup F_i)$.",
+    "explanation": "Lean name: Set.union_iInter. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.union_iInter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.compl-iunion",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State De Morgan's law for $\\bigl(\\bigcup_i F_i\\bigr)^{c}$.",
+    "back": "$\\bigcap_i F_i^{c}$.",
+    "explanation": "Lean name: Set.compl_iUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.compl_iUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.compl-iinter",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State De Morgan's law for $\\bigl(\\bigcap_i F_i\\bigr)^{c}$.",
+    "back": "$\\bigcup_i F_i^{c}$.",
+    "explanation": "Lean name: Set.compl_iInter. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.compl_iInter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.subset-sunion",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $S\\in C$, how does $S$ compare with $\\bigcup C$?",
+    "back": "$S\\subseteq\\bigcup C$.",
+    "explanation": "Lean name: Set.subset_sUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.subset_sUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sunion-subset-iff",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $\\bigcup C\\subseteq T$?",
+    "back": "Exactly when $S\\subseteq T$ for every $S\\in C$.",
+    "explanation": "Lean name: Set.sUnion_subset_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.sUnion_subset_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sinter-subset",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $S\\in C$, how does $\\bigcap C$ compare with $S$?",
+    "back": "$\\bigcap C\\subseteq S$.",
+    "explanation": "Lean name: Set.sInter_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.sInter_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.subset-sinter-iff",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $S\\subseteq\\bigcap C$?",
+    "back": "Exactly when $S\\subseteq T$ for every $T\\in C$.",
+    "explanation": "Lean name: Set.subset_sInter_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.subset_sInter_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sunion-mono",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $C\\subseteq D$, compare $\\bigcup C$ with $\\bigcup D$.",
+    "back": "$\\bigcup C\\subseteq\\bigcup D$. More sets enlarge the union.",
+    "explanation": "Lean name: Set.sUnion_mono.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.sUnion_mono"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sinter-anti",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $C\\subseteq D$, compare $\\bigcap C$ with $\\bigcap D$.",
+    "back": "$\\bigcap D\\subseteq\\bigcap C$. More sets shrink the intersection.",
+    "explanation": "Lean name: Set.sInter_anti.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.sInter_anti"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sunion-empty",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is the union of the empty collection?",
+    "back": "$\\varnothing$.",
+    "explanation": "Lean name: Set.sUnion_empty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.sUnion_empty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sinter-empty",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is the intersection of the empty collection?",
+    "back": "$\\mathrm{univ}$.",
+    "explanation": "Lean name: Set.sInter_empty. In ZFC this intersection is not a set. Here the ambient type bounds it.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.sInter_empty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sinter-pair",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\bigcap\\{S,T\\}$?",
+    "back": "$S\\cap T$.",
+    "explanation": "Lean name: Set.sInter_pair.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.sInter_pair"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sunion-range",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "For a family $F$, what is the union of its range?",
+    "back": "$\\bigcup_i F_i$. Forgetting the indices keeps the union.",
+    "explanation": "Lean name: Set.sUnion_range. The same holds for the intersection: sInter_range.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.sUnion_range"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sunion-union",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\bigcup(C\\cup D)$ for two collections?",
+    "back": "$\\bigcup C\\cup\\bigcup D$.",
+    "explanation": "Lean name: Set.sUnion_union. Enderton, chapter 2, exercise 21.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.sUnion_union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sinter-union",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\bigcap(C\\cup D)$ for two collections?",
+    "back": "$\\bigcap C\\cap\\bigcap D$.",
+    "explanation": "Lean name: Set.sInter_union. Enderton, chapter 2, exercise 22.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.sInter_union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.iunion-comm",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Can two indexed unions be exchanged? Two indexed intersections?",
+    "back": "Yes: $\\bigcup_i\\bigcup_j F_{ij}=\\bigcup_j\\bigcup_i F_{ij}$ and $\\bigcap_i\\bigcap_j F_{ij}=\\bigcap_j\\bigcap_i F_{ij}$.",
+    "explanation": "Lean name: Set.iUnion_comm. The second is iInter_comm.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.iUnion_comm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.union-of-inters",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Compare $\\bigcup_i\\bigcap_j F_{ij}$ with $\\bigcap_j\\bigcup_i F_{ij}$.",
+    "back": "$\\bigcup_i\\bigcap_j F_{ij}\\subseteq\\bigcap_j\\bigcup_i F_{ij}$. The reverse inclusion fails in general.",
+    "explanation": "Lean name: Set.iUnion_iInter_subset. It is $\\exists i\\,\\forall j\\Rightarrow\\forall j\\,\\exists i$, which does not reverse.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Indexed.lean",
+      "declaration": "Set.iUnion_iInter_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.biunion-empty",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\bigcup_{i\\in\\varnothing}F_i$? And $\\bigcap_{i\\in\\varnothing}F_i$?",
+    "back": "$\\varnothing$ and $\\mathrm{univ}$.",
+    "explanation": "Lean name: Set.biUnion_empty. The second is biInter_empty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.biUnion_empty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.biunion-univ",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\bigcup_{i\\in\\mathrm{univ}}F_i$?",
+    "back": "The indexed union $\\bigcup_i F_i$.",
+    "explanation": "Lean name: Set.biUnion_univ.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.biUnion_univ"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.biunion-singleton",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\bigcup_{j\\in\\{i\\}}F_j$?",
+    "back": "$F_i$. The same holds for the intersection.",
+    "explanation": "Lean name: Set.biUnion_singleton.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.biUnion_singleton"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.biunion-union",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Split $\\bigcup_{i\\in J\\cup K}F_i$.",
+    "back": "$\\bigl(\\bigcup_{i\\in J}F_i\\bigr)\\cup\\bigl(\\bigcup_{i\\in K}F_i\\bigr)$.",
+    "explanation": "Lean name: Set.biUnion_union.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.biUnion_union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.biinter-union",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Split $\\bigcap_{i\\in J\\cup K}F_i$.",
+    "back": "$\\bigl(\\bigcap_{i\\in J}F_i\\bigr)\\cap\\bigl(\\bigcap_{i\\in K}F_i\\bigr)$.",
+    "explanation": "Lean name: Set.biInter_union.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.biInter_union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.more-indices",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $J\\subseteq K$, compare the unions over $J$ and $K$, and the intersections.",
+    "back": "$\\bigcup_{i\\in J}F_i\\subseteq\\bigcup_{i\\in K}F_i$ and $\\bigcap_{i\\in K}F_i\\subseteq\\bigcap_{i\\in J}F_i$.",
+    "explanation": "Lean name: Set.biUnion_subset_biUnion_of_subset. The second is biInter_subset_biInter_of_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.biUnion_subset_biUnion_of_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sdiff-biunion",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State De Morgan's law for $S\\setminus\\bigcup_{i\\in J}F_i$, with its hypothesis.",
+    "back": "If $J$ is nonempty, $S\\setminus\\bigcup_{i\\in J}F_i=\\bigcap_{i\\in J}(S\\setminus F_i)$.",
+    "explanation": "Lean name: Set.sdiff_biUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.sdiff_biUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sdiff-biunion-nonempty",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "hypothesis",
+    "difficulty": "foundation",
+    "front": "Why must $J$ be nonempty in $S\\setminus\\bigcup_{i\\in J}F_i=\\bigcap_{i\\in J}(S\\setminus F_i)$?",
+    "back": "With no indices the left side is $S$ and the right side is $\\mathrm{univ}$.",
+    "explanation": "Lean name: Set.sdiff_biUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.sdiff_biUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sdiff-biinter",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State De Morgan's law for $S\\setminus\\bigcap_{i\\in J}F_i$.",
+    "back": "$\\bigcup_{i\\in J}(S\\setminus F_i)$, with no hypothesis on $J$.",
+    "explanation": "Lean name: Set.sdiff_biInter. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.sdiff_biInter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.sunion-as-biunion",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Write $\\bigcup C$ as a union over a set of indices.",
+    "back": "$\\bigcup_{S\\in C}S$: the index is itself a set.",
+    "explanation": "Lean name: Set.sUnion_eq_biUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.sUnion_eq_biUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.compl-sunion",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State De Morgan's law for $\\bigl(\\bigcup C\\bigr)^{c}$.",
+    "back": "$\\bigcap_{S\\in C}S^{c}$.",
+    "explanation": "Lean name: Set.compl_sUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.compl_sUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.compl-sinter",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State De Morgan's law for $\\bigl(\\bigcap C\\bigr)^{c}$.",
+    "back": "$\\bigcup_{S\\in C}S^{c}$.",
+    "explanation": "Lean name: Set.compl_sInter. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.compl_sInter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.inter-sunion",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Distribute $S\\cap\\bigcup C$.",
+    "back": "$\\bigcup_{T\\in C}(S\\cap T)$.",
+    "explanation": "Lean name: Set.inter_sUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.inter_sUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  },
+  {
+    "id": "aim.sets.indexed.union-sinter",
+    "stage": 305,
+    "topic": "Indexed unions and intersections",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Distribute $S\\cup\\bigcap C$.",
+    "back": "$\\bigcap_{T\\in C}(S\\cup T)$.",
+    "explanation": "Lean name: Set.union_sInter. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/IndexSets.lean",
+      "declaration": "Set.union_sInter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-indexed"
+    ]
+  }
+]

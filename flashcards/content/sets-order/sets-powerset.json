@@ -1,0 +1,357 @@
+[
+  {
+    "id": "aim.sets.powerset.powerset",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the power set $\\mathcal{P}(S)$.",
+    "back": "The collection of all subsets of $S$: $\\{T\\mid T\\subseteq S\\}$.",
+    "explanation": "Lean name: Set.powerset. Lean writes 𝒫 S. It binds as ⋃₀ and ⋂₀ do, so ⋃₀ 𝒫 S needs no parentheses.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Powerset.lean",
+      "declaration": "Set.powerset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.mem",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $S\\in\\mathcal{P}(T)$?",
+    "back": "Exactly when $S\\subseteq T$.",
+    "explanation": "Lean name: Set.mem_powerset_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.mem_powerset_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.always-members",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name two sets that belong to $\\mathcal{P}(S)$ for every $S$.",
+    "back": "$\\varnothing$ and $S$ itself.",
+    "explanation": "Lean name: Set.empty_mem_powerset. The second is mem_powerset_self.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.empty_mem_powerset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.subset-iff",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $\\mathcal{P}(S)\\subseteq\\mathcal{P}(T)$?",
+    "back": "Exactly when $S\\subseteq T$. Power set preserves and reflects inclusion.",
+    "explanation": "Lean name: Set.powerset_subset_powerset_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.powerset_subset_powerset_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.inter",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\mathcal{P}(S\\cap T)$?",
+    "back": "$\\mathcal{P}(S)\\cap\\mathcal{P}(T)$.",
+    "explanation": "Lean name: Set.powerset_inter.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.powerset_inter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.union",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Compare $\\mathcal{P}(S)\\cup\\mathcal{P}(T)$ with $\\mathcal{P}(S\\cup T)$.",
+    "back": "$\\mathcal{P}(S)\\cup\\mathcal{P}(T)\\subseteq\\mathcal{P}(S\\cup T)$.",
+    "explanation": "Lean name: Set.union_powerset_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.union_powerset_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.union-strict",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "counterexample",
+    "difficulty": "foundation",
+    "front": "Why can $\\mathcal{P}(S)\\cup\\mathcal{P}(T)$ be smaller than $\\mathcal{P}(S\\cup T)$?",
+    "back": "$S\\cup T$ belongs to $\\mathcal{P}(S\\cup T)$, and it is a subset of $S$ or of $T$ only when one of the two contains the other. Take $S=\\{1\\}$, $T=\\{2\\}$: the set $\\{1,2\\}$ is missing from the left side.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.sdiff",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Is $\\mathcal{P}(S\\setminus T)=\\mathcal{P}(S)\\setminus\\mathcal{P}(T)$?",
+    "back": "Never. The empty set belongs to $\\mathcal{P}(S\\setminus T)$ and not to $\\mathcal{P}(S)\\setminus\\mathcal{P}(T)$.",
+    "explanation": "Lean name: Set.powerset_sdiff_ne.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.powerset_sdiff_ne"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.empty",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\mathcal{P}(\\varnothing)$?",
+    "back": "$\\{\\varnothing\\}$: one member, the empty set.",
+    "explanation": "Lean name: Set.powerset_empty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.powerset_empty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.univ",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\mathcal{P}(\\mathrm{univ})$?",
+    "back": "The collection of all sets of elements of $X$, which is $\\mathrm{univ}$ at the type $\\mathrm{Set}\\ X$.",
+    "explanation": "Lean name: Set.powerset_univ.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.powerset_univ"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.singleton",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\mathcal{P}(\\{a\\})$?",
+    "back": "$\\{\\varnothing,\\{a\\}\\}$.",
+    "explanation": "Lean name: Set.powerset_singleton. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.powerset_singleton"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.sunion",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\bigcup\\mathcal{P}(S)$?",
+    "back": "$S$.",
+    "explanation": "Lean name: Set.sUnion_powerset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.sUnion_powerset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.sinter",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\bigcap\\mathcal{P}(S)$?",
+    "back": "$\\varnothing$, because $\\varnothing\\in\\mathcal{P}(S)$.",
+    "explanation": "Lean name: Set.sInter_powerset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.sInter_powerset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.collection-in-powerset",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "In which power set does every collection $C$ lie?",
+    "back": "$C\\subseteq\\mathcal{P}\\bigl(\\bigcup C\\bigr)$.",
+    "explanation": "Lean name: Set.subset_powerset_sUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.subset_powerset_sUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.subsets-of-iff",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $C\\subseteq\\mathcal{P}(S)$?",
+    "back": "Exactly when $\\bigcup C\\subseteq S$: the collection consists of subsets of $S$.",
+    "explanation": "Lean name: Set.subset_powerset_iff_sUnion_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.subset_powerset_iff_sUnion_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.iinter",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\mathcal{P}\\bigl(\\bigcap_i F_i\\bigr)$?",
+    "back": "$\\bigcap_i\\mathcal{P}(F_i)$.",
+    "explanation": "Lean name: Set.powerset_iInter.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.powerset_iInter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  },
+  {
+    "id": "aim.sets.powerset.iunion",
+    "stage": 306,
+    "topic": "Power sets",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Compare $\\bigcup_i\\mathcal{P}(F_i)$ with $\\mathcal{P}\\bigl(\\bigcup_i F_i\\bigr)$.",
+    "back": "$\\bigcup_i\\mathcal{P}(F_i)\\subseteq\\mathcal{P}\\bigl(\\bigcup_i F_i\\bigr)$.",
+    "explanation": "Lean name: Set.iUnion_powerset_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Powerset.lean",
+      "declaration": "Set.iUnion_powerset_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-powerset"
+    ]
+  }
+]

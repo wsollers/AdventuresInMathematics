@@ -1,0 +1,439 @@
+[
+  {
+    "id": "aim.relations.basics.relation",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a relation between elements of $X$ and elements of $Y$.",
+    "back": "A set of ordered pairs: a set of elements of $X\\times Y$.",
+    "explanation": "Lean name: Relation.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Interface/Relation.lean",
+      "declaration": "Relation"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.set-laws-apply",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Why do the laws of sets apply to relations as stated?",
+    "back": "A relation is a set of pairs. So equality, inclusion, union, intersection, difference and complement of relations are the set operations, $\\varnothing$ is the empty relation and $\\mathrm{univ}$ is the relation that holds between everything.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/Relations/Interface/Relation.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.domain",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the domain of a relation $R$.",
+    "back": "$\\{x\\mid\\exists y,\\ (x,y)\\in R\\}$.",
+    "explanation": "Lean name: Relation.domain. Feferman (2:3-15).",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Interface/Relation.lean",
+      "declaration": "Relation.domain"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.range",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the range of a relation $R$.",
+    "back": "$\\{y\\mid\\exists x,\\ (x,y)\\in R\\}$.",
+    "explanation": "Lean name: Relation.range. Feferman (2:3-16).",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Interface/Relation.lean",
+      "declaration": "Relation.range"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.converse",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the converse of a relation $R$.",
+    "back": "The pairs of $R$ with their terms exchanged: $(y,x)$ belongs to the converse exactly when $(x,y)\\in R$.",
+    "explanation": "Lean name: Relation.converse.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Interface/Relation.lean",
+      "declaration": "Relation.converse"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.converse-notation",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "notation",
+    "difficulty": "foundation",
+    "front": "Textbooks write the converse of $R$ as $R^{-1}$. What does the project write, and why?",
+    "back": "R.converse. The symbol ⁻¹ is kept for the inverse in a field.",
+    "explanation": "Lean name: Relation.converse.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Interface/Relation.lean",
+      "declaration": "Relation.converse"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.mem-domain",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $x$ in the domain of $R$?",
+    "back": "Exactly when $(x,y)\\in R$ for some $y$.",
+    "explanation": "Lean name: Relation.mem_domain_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.mem_domain_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.mem-range",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $y$ in the range of $R$?",
+    "back": "Exactly when $(x,y)\\in R$ for some $x$.",
+    "explanation": "Lean name: Relation.mem_range_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.mem_range_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.inside-box",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "In which product of sets does every relation $R$ lie?",
+    "back": "$R\\subseteq\\mathrm{dom}\\,R\\times\\mathrm{ran}\\,R$.",
+    "explanation": "Lean name: Relation.subset_domain_prod_range. Feferman (2:3-17).",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.subset_domain_prod_range"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.subset-prod-iff",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $R\\subseteq A\\times B$?",
+    "back": "Exactly when $\\mathrm{dom}\\,R\\subseteq A$ and $\\mathrm{ran}\\,R\\subseteq B$.",
+    "explanation": "Lean name: Relation.subset_prod_iff. So the domain and the range are the smallest sets that R holds between.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.subset_prod_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.domain-union",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is the domain of $R\\cup S$?",
+    "back": "$\\mathrm{dom}\\,R\\cup\\mathrm{dom}\\,S$.",
+    "explanation": "Lean name: Relation.domain_union. Suppes, Theorem 5.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.domain_union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.domain-inter",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Compare the domain of $R\\cap S$ with $\\mathrm{dom}\\,R\\cap\\mathrm{dom}\\,S$.",
+    "back": "$\\mathrm{dom}(R\\cap S)\\subseteq\\mathrm{dom}\\,R\\cap\\mathrm{dom}\\,S$. Equality fails in general.",
+    "explanation": "Lean name: Relation.domain_inter_subset. Suppes, Theorem 6.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.domain_inter_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.domain-inter-strict",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "counterexample",
+    "difficulty": "foundation",
+    "front": "Show that $\\mathrm{dom}(R\\cap S)$ can be smaller than $\\mathrm{dom}\\,R\\cap\\mathrm{dom}\\,S$.",
+    "back": "$R=\\{(1,3)\\}$ and $S=\\{(1,4)\\}$. Then $R\\cap S$ is empty, and $1$ is in both domains.",
+    "explanation": "Lean name: Relation.domain_inter_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.domain_inter_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.domain-sdiff",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Compare $\\mathrm{dom}\\,R\\setminus\\mathrm{dom}\\,S$ with the domain of $R\\setminus S$.",
+    "back": "$\\mathrm{dom}\\,R\\setminus\\mathrm{dom}\\,S\\subseteq\\mathrm{dom}(R\\setminus S)$. Equality fails in general.",
+    "explanation": "Lean name: Relation.subset_domain_sdiff. Suppes, Theorem 7.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.subset_domain_sdiff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.domain-sdiff-strict",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "counterexample",
+    "difficulty": "foundation",
+    "front": "Show that $\\mathrm{dom}(R\\setminus S)$ can be larger than $\\mathrm{dom}\\,R\\setminus\\mathrm{dom}\\,S$.",
+    "back": "$R=\\{(1,3),(1,4)\\}$ and $S=\\{(1,4)\\}$. Then $1$ is in the domain of $R\\setminus S$ and also in the domain of $S$.",
+    "explanation": "Lean name: Relation.subset_domain_sdiff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.subset_domain_sdiff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.why-union-exact",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Why is the domain of a union exact while the domain of an intersection is only an inclusion?",
+    "back": "The domain is \"there exists $y$\". There-exists passes through \"or\" in both directions. Through \"and\" it passes one way only: the two witnesses can be different.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/Relations/Theorems/Relation.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.range-union",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is the range of $R\\cup S$?",
+    "back": "$\\mathrm{ran}\\,R\\cup\\mathrm{ran}\\,S$.",
+    "explanation": "Lean name: Relation.range_union.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.range_union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.mem-converse",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $(y,x)$ in the converse of $R$?",
+    "back": "Exactly when $(x,y)\\in R$.",
+    "explanation": "Lean name: Relation.mem_converse_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.mem_converse_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.converse-converse",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is the converse of the converse of $R$?",
+    "back": "$R$.",
+    "explanation": "Lean name: Relation.converse_converse.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.converse_converse"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.domain-converse",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is the domain of the converse of $R$?",
+    "back": "The range of $R$.",
+    "explanation": "Lean name: Relation.domain_converse.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.domain_converse"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  },
+  {
+    "id": "aim.relations.basics.converse-union",
+    "stage": 324,
+    "topic": "Relations, domain, range and converse",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is the converse of $R\\cup S$?",
+    "back": "The union of the converses.",
+    "explanation": "Lean name: Relation.converse_union.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "declaration": "Relation.converse_union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-basics"
+    ]
+  }
+]

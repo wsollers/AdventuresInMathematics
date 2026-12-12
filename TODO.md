@@ -40,6 +40,36 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Publication:** automatic approval review rejected the Sites network retry,
   requesting explicit approval to publish this payload. The live app is unchanged.
 
+## FLASH-001 — Flashcards for sets, order, bounds, intervals and balls, relations
+
+- **Status:** done (11 December 2026; local content, not published).
+- **Requested by the user (11 December 2026):** "We need to make flashcards
+  for SetTheory, Order Theory, Bounds, Interval and balls, Relations".
+- **Scope:** definition and statement cards written from the Lean sources of
+  `Aim/SetTheory/`, `Aim/OrderTheory/`, `Aim/MetricSpaces/Spaces/` (balls,
+  bounded sets) and `Aim/Relations/`, with the function names that
+  `Aim/Functions/` defines from relations. No proofs: learner holes stay
+  holes.
+- **Completion condition:** every one of the five subjects has cards, each
+  card that names a Lean declaration is checked against the file it names,
+  navigation includes the cards, existing IDs remain stable, and web checks
+  pass.
+- **Evidence:** [deck notes](flashcards/content/sets-order/README.md) and
+  [generator](flashcards/content/sets-order/generate.py). 468 cards in 27
+  topics: sets 196, order theory 119, bounds 46, intervals and balls 56,
+  relations 51. 402 name a declaration, and the generator found each in its
+  file. The app now has 1,854 cards; all 25 web tests pass, including KaTeX
+  rendering, with the static UI, ordered-fields and conventions checks. A
+  local copy of the app loaded the 1,854 cards and showed the new topics.
+- **Choices made by Claude, not decided by the user:** one deck folder
+  (`sets-order`) for the five subjects; new subjects Order theory, Bounds and
+  extrema, and Intervals and balls placed after Functions; eighteen cards
+  that state a standard fact the project has not declared yet (most planned
+  under BND-001), each marked as such; no cards for
+  `Aim/OrderTheory/OrderDual.lean`, which was being written that day.
+- **Not done:** hosted publication, as for FORM-001. The statement on a card
+  was compared with the Lean statement by reading, not by a tool.
+
 ## LOGIC-001 — One sentential core, extended to first- and second-order logic
 
 - **Status:** planned (scope replaced 29 November 2026; implementation not
@@ -456,6 +486,46 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Files:** [validation set comparison](validation/mathlib/AimMathlibValidation/Set.lean),
   which today proves the two round trips only.
 
+## SET-004 — Set-builder by a named predicate, and a library of predicates
+
+- **Status:** planned (the user, 11 December 2026: "I do want to add a
+  todo for the set comprehension by predicate and not predicates applied
+  and develop a library of preds to do things with"). Nothing is written
+  and no design exists.
+- **Scope (Claude's reading, confirmed by the user on 11 December 2026:
+  "Yes, that's it"):**
+  - a set formed from a predicate passed whole, `setOf P` for
+    `P : X → Prop`, beside today's set-builder, where the predicate is
+    applied to a bound variable, `{x | P x}`;
+  - a library of predicates on the elements of a type, with operations on
+    them, so that a set is built and reasoned about through its predicate.
+- **Where it came from:** the duality questions of 11 December 2026: the
+  comparison passed in as a curried function `r : X → X → Prop`, and bounds
+  defined once for `r` (working notes,
+  [Q200 to Q204](Aim/Topology/Topology/NOTES.md)).
+- **What exists:**
+  - `setOf` and the set-builder notation, which expands to
+    `setOf fun x => …`, are in
+    [TypedSet.lean](Aim/SetTheory/Constructions/TypedSet/TypedSet.lean),
+    with the comprehension law `Set.mem_setOf_iff`;
+  - [Predicates.lean](Aim/SetTheory/Predicates.lean) holds predicates of
+    sets (`Nonempty`, `Disjoint`, `Overlaps`), not predicates of elements.
+- **Not decided:**
+  - what "not predicates applied" rules out, and whether existing
+    definitions change form;
+  - which predicates and which operations the library holds, and their
+    names;
+  - the folder and the file names;
+  - who writes the statements.
+- **Constraint:** the set rule of [AGENTS.md](AGENTS.md): only
+  `Constructions/TypedSet/TypedSet.lean` may use the fact that a set is a
+  predicate, and proofs cite the membership lemmas. Other subjects import
+  the interface files, not `Constructions/`.
+- **Completion condition:** the design is agreed with the user and
+  recorded; the agreed definitions and theorems are in the project and
+  proved; `lake build` succeeds and `python scripts/check_conventions.py`
+  passes.
+
 ## CARD-001 — Finite sets, equinumerosity, counting and countable sets
 
 - **Status:** planned (design written 30 November 2026; its five open
@@ -639,6 +709,21 @@ Listing an item does not authorize work on it in an unrelated task.
   last. The simple lemmas already stated and open: 18 of 22 in
   [Bounds.lean](Aim/OrderTheory/Bounds.lean) and both in
   [Completeness.lean](Aim/OrderTheory/Completeness.lean).
+  **Progress (11 December 2026):** `Bounds.lean` is complete, 22 of 22,
+  in his commit `ced608d`; `lake build Aim.OrderTheory.Bounds` reports no
+  `sorry`. The two in `Completeness.lean` (lines 69 and 83) are open.
+  **Progress (12 December 2026):** `exists_isGLB` is proved by him, not
+  yet committed; the file compiled up to the end of its section 2 with no
+  `sorry`. `exists_mem_gt_of_lt_isLUB` is open, and while his first
+  attempt at it is in the file `Completeness.lean` does not build.
+- **The dual order (11 December 2026), added at the user's request ("You
+  add it"):** [OrderDual.lean](Aim/OrderTheory/OrderDual.lean) defines
+  `OrderDual X`, its `≤`, and antisymmetry in the dual. With it a
+  lower-side theorem is the upper-side theorem called with
+  `(X := OrderDual X)`. The proofs in `Bounds.lean` are not changed, and
+  the decision "old school" above stands. Metaprogramming for duality is
+  ruled out by the user ("The meta programming is straight out").
+  `lake build` succeeds (228 jobs); the conventions check passes.
 - **Not decided:**
   - the folder and the file names ("maybe analysis/bounds or something");
   - which items "most" leaves out;

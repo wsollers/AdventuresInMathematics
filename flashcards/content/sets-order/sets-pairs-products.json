@@ -1,0 +1,231 @@
+[
+  {
+    "id": "aim.sets.pairs-products.pair",
+    "stage": 307,
+    "topic": "Pairs, ordered pairs and products",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the pair of $a$ and $b$.",
+    "back": "The set $\\{a,b\\}$. It has no order, and when $a=b$ it has one element.",
+    "explanation": "Lean name: Set.pair.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Pair.lean",
+      "declaration": "Set.pair"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-pairs-products"
+    ]
+  },
+  {
+    "id": "aim.sets.pairs-products.mem-pair",
+    "stage": 307,
+    "topic": "Pairs, ordered pairs and products",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $x\\in\\{a,b\\}$?",
+    "back": "Exactly when $x=a$ or $x=b$.",
+    "explanation": "Lean name: Set.mem_pair_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Pair.lean",
+      "declaration": "Set.mem_pair_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-pairs-products"
+    ]
+  },
+  {
+    "id": "aim.sets.pairs-products.pair-comm",
+    "stage": 307,
+    "topic": "Pairs, ordered pairs and products",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Does the order matter in $\\{a,b\\}$?",
+    "back": "No: $\\{a,b\\}=\\{b,a\\}$.",
+    "explanation": "Lean name: Set.pair_comm.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Pair.lean",
+      "declaration": "Set.pair_comm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-pairs-products"
+    ]
+  },
+  {
+    "id": "aim.sets.pairs-products.pair-eq-iff",
+    "stage": 307,
+    "topic": "Pairs, ordered pairs and products",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $\\{a,b\\}=\\{c,d\\}$?",
+    "back": "When $(a=c\\land b=d)\\lor(a=d\\land b=c)$. The elements need not be distinct.",
+    "explanation": "Lean name: Set.pair_eq_pair_iff. Feferman, exercise 1(a).",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Pair.lean",
+      "declaration": "Set.pair_eq_pair_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-pairs-products"
+    ]
+  },
+  {
+    "id": "aim.sets.pairs-products.ordered-pair-law",
+    "stage": 307,
+    "topic": "Pairs, ordered pairs and products",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State the one law required of an ordered pair.",
+    "back": "$(a,b)=(c,d)\\iff a=c\\land b=d$.",
+    "explanation": "Lean name: OrderedPairInterface. Any way of forming pairs that obeys this law will do. The project's ordered pair is Lean's (a, b).",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/OrderedPairInterface.lean",
+      "declaration": "OrderedPairInterface"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-pairs-products"
+    ]
+  },
+  {
+    "id": "aim.sets.pairs-products.ordered-vs-pair",
+    "stage": 307,
+    "topic": "Pairs, ordered pairs and products",
+    "subject": "sets",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "How does the ordered pair $(a,b)$ differ from the pair $\\{a,b\\}$?",
+    "back": "$\\{a,b\\}=\\{b,a\\}$ always. $(a,b)=(b,a)$ only when $a=b$.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/OrderedPairInterface.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-pairs-products"
+    ]
+  },
+  {
+    "id": "aim.sets.pairs-products.kuratowski",
+    "stage": 307,
+    "topic": "Pairs, ordered pairs and products",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the Kuratowski ordered pair of $a$ and $b$.",
+    "back": "The collection $\\{\\{a\\},\\{a,b\\}\\}$. It shows that an ordered pair can be built from sets alone.",
+    "explanation": "Lean name: Set.kuratowskiPair. Both terms must have one type. Enderton, Theorem 3A, proves that it obeys the law of an ordered pair.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Constructions/KuratowskiPair/KuratowskiPair.lean",
+      "declaration": "Set.kuratowskiPair"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-pairs-products"
+    ]
+  },
+  {
+    "id": "aim.sets.pairs-products.product",
+    "stage": 307,
+    "topic": "Pairs, ordered pairs and products",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the product $A\\times B$ of a set $A$ of elements of $X$ and a set $B$ of elements of $Y$.",
+    "back": "The set of ordered pairs $(x,y)$ with $x\\in A$ and $y\\in B$: $\\{p\\mid p_1\\in A\\land p_2\\in B\\}$, a set of elements of $X\\times Y$.",
+    "explanation": "Lean name: Set.prod. Feferman (2:3-8).",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Product.lean",
+      "declaration": "Set.prod"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-pairs-products"
+    ]
+  },
+  {
+    "id": "aim.sets.pairs-products.product-lean",
+    "stage": 307,
+    "topic": "Pairs, ordered pairs and products",
+    "subject": "sets",
+    "type": "notation",
+    "difficulty": "foundation",
+    "front": "How do the Lean sources write the product of two sets, and why not ×?",
+    "back": "A ×ˢ B, which is Set.prod A B. The symbol × is the product of two types.",
+    "explanation": "Lean name: Set.prod. It binds tighter than ∩ and ∪.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Product.lean",
+      "declaration": "Set.prod"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-pairs-products"
+    ]
+  },
+  {
+    "id": "aim.sets.pairs-products.mem-prod",
+    "stage": 307,
+    "topic": "Pairs, ordered pairs and products",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $(x,y)\\in A\\times B$?",
+    "back": "Exactly when $x\\in A$ and $y\\in B$.",
+    "explanation": "Lean name: Set.mem_prod_iff. For a pair p that is not written out, use x := p.1 and y := p.2.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Product.lean",
+      "declaration": "Set.mem_prod_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-pairs-products"
+    ]
+  },
+  {
+    "id": "aim.sets.pairs-products.prod-mono",
+    "stage": 307,
+    "topic": "Pairs, ordered pairs and products",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State monotonicity of the product of sets.",
+    "back": "If $A\\subseteq A'$ and $B\\subseteq B'$ then $A\\times B\\subseteq A'\\times B'$.",
+    "explanation": "Lean name: Set.prod_mono. Feferman (2:3-14).",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Product.lean",
+      "declaration": "Set.prod_mono"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-pairs-products"
+    ]
+  }
+]

@@ -1,0 +1,462 @@
+[
+  {
+    "id": "aim.order.reasoning.lt-irrefl",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Can $a<a$ hold in a preorder?",
+    "back": "No.",
+    "explanation": "Lean name: lt_irrefl.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Preorder.lean",
+      "declaration": "lt_irrefl"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.le-of-lt",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What does $a<b$ give about $\\le$?",
+    "back": "$a\\le b$.",
+    "explanation": "Lean name: le_of_lt.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Preorder.lean",
+      "declaration": "le_of_lt"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.ne-of-lt",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What does $a<b$ give about equality?",
+    "back": "$a\\ne b$.",
+    "explanation": "Lean name: ne_of_lt. Read from the larger side it is ne_of_gt.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Preorder.lean",
+      "declaration": "ne_of_lt"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.lt-asymm",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $a<b$, can $b<a$?",
+    "back": "No. Strict order is asymmetric.",
+    "explanation": "Lean name: lt_asymm.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Preorder.lean",
+      "declaration": "lt_asymm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.not-le-of-gt",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $a<b$, can $b\\le a$?",
+    "back": "No.",
+    "explanation": "Lean name: not_le_of_gt.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Preorder.lean",
+      "declaration": "not_le_of_gt"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.not-lt-of-ge",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $a\\le b$, can $b<a$?",
+    "back": "No.",
+    "explanation": "Lean name: not_lt_of_ge.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Preorder.lean",
+      "declaration": "not_lt_of_ge"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.lt-trans",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State transitivity of $<$.",
+    "back": "If $a<b$ and $b<c$ then $a<c$.",
+    "explanation": "Lean name: lt_trans.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Preorder.lean",
+      "declaration": "lt_trans"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.mixed-transitivity",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What do $a<b$ with $b\\le c$, and $a\\le b$ with $b<c$, give?",
+    "back": "$a<c$ in both cases. One strict step keeps the chain strict.",
+    "explanation": "Lean name: lt_of_lt_of_le. The second is lt_of_le_of_lt.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Preorder.lean",
+      "declaration": "lt_of_lt_of_le"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.build-lt",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How do you prove $a<b$ in a preorder without unfolding $<$?",
+    "back": "Prove $a\\le b$ and $\\lnot(b\\le a)$.",
+    "explanation": "Lean name: lt_of_le_not_ge.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Preorder.lean",
+      "declaration": "lt_of_le_not_ge"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.le-of-eq",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What does $a=b$ give about $\\le$?",
+    "back": "$a\\le b$.",
+    "explanation": "Lean name: le_of_eq.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Preorder.lean",
+      "declaration": "le_of_eq"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.calc-chains",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "notation",
+    "difficulty": "foundation",
+    "front": "Why can calc chain steps of $\\le$ and $<$ in the project's orders?",
+    "back": "The project registers instances of Lean's Trans for each pair of steps: ≤ with ≤, < with <, < with ≤, ≤ with <, and the same for ≥ and >.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Preorder.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.eq-iff-le-le",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State equality in terms of $\\le$ in a partial order.",
+    "back": "$a=b\\iff a\\le b\\land b\\le a$.",
+    "explanation": "Lean name: le_antisymm_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "declaration": "le_antisymm_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.lt-of-le-of-ne",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What do $a\\le b$ and $a\\ne b$ give in a partial order?",
+    "back": "$a<b$.",
+    "explanation": "Lean name: lt_of_le_of_ne.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "declaration": "lt_of_le_of_ne"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.le-iff-lt-or-eq",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Split $a\\le b$ in a partial order.",
+    "back": "$a\\le b\\iff a<b\\lor a=b$.",
+    "explanation": "Lean name: le_iff_lt_or_eq. Classical: the proof splits on whether $a=b$.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "declaration": "le_iff_lt_or_eq"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.lt-iff-le-and-ne",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State $a<b$ with $\\le$ and $\\ne$ in a partial order.",
+    "back": "$a<b\\iff a\\le b\\land a\\ne b$.",
+    "explanation": "Lean name: lt_iff_le_and_ne.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "declaration": "lt_iff_le_and_ne"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.lt-of-le-of-ne-law",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "hypothesis",
+    "difficulty": "foundation",
+    "front": "Which law of order lets $a\\le b$ and $a\\ne b$ give $a<b$?",
+    "back": "Antisymmetry. In a preorder $a\\le b$ and $b\\le a$ can hold with $a\\ne b$, and then $a<b$ fails.",
+    "explanation": "Lean name: lt_of_le_of_ne.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "declaration": "lt_of_le_of_ne"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.trichotomy",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State trichotomy in a total order.",
+    "back": "For all $a$ and $b$: $a<b$, or $a=b$, or $b<a$.",
+    "explanation": "Lean name: lt_trichotomy. Exactly one of the three holds.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "declaration": "lt_trichotomy"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.not-le",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "In a total order, what is $\\lnot(a\\le b)$?",
+    "back": "$b<a$.",
+    "explanation": "Lean name: not_le.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "declaration": "not_le"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.not-lt",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "In a total order, what is $\\lnot(a<b)$?",
+    "back": "$b\\le a$.",
+    "explanation": "Lean name: not_lt.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "declaration": "not_lt"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.lt-or-ge",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State the dichotomy of a total order.",
+    "back": "For all $a$ and $b$: $a<b$ or $b\\le a$.",
+    "explanation": "Lean name: lt_or_ge. The other form is le_or_gt.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "declaration": "lt_or_ge"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.ne-iff-lt-or-gt",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "In a total order, what is $a\\ne b$?",
+    "back": "$a<b\\lor b<a$.",
+    "explanation": "Lean name: ne_iff_lt_or_gt.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "declaration": "ne_iff_lt_or_gt"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  },
+  {
+    "id": "aim.order.reasoning.not-le-needs-total",
+    "stage": 310,
+    "topic": "Reasoning with strict and non-strict order",
+    "subject": "order",
+    "type": "hypothesis",
+    "difficulty": "foundation",
+    "front": "In which kind of order does $\\lnot(a\\le b)$ give $b<a$?",
+    "back": "In a total order only. In a partial order $a$ and $b$ can be incomparable: neither $a\\le b$ nor $b\\le a$.",
+    "explanation": "Lean name: not_le.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "declaration": "not_le"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-reasoning"
+    ]
+  }
+]

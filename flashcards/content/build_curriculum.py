@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 def read(deck,name): return json.loads((ROOT/deck/name).read_text(encoding='utf-8'))
-decks={name:read(name,'manifest.json') for name in ['formalization','ordered-fields','calculus','geometry','integrals']}
+decks={name:read(name,'manifest.json') for name in ['formalization','ordered-fields','calculus','geometry','integrals','sets-order']}
 allcards=[]
 for name,manifest in decks.items():
     for s in manifest['stages']: allcards+=read(name,s['file'])
@@ -29,6 +29,12 @@ for sid,title in [('geometry','Euclidean Geometry'),('analytic','Analytic Geomet
     if sid=='analytic': topic('coordinate-conversions','Polar, cylindrical and spherical coordinates',calc('coordinates'))
 for sid,title,keys in [('sets','Sets',['set','member','predicate']),('relations','Relations',['relation','reflexive','antisymmetric','transitive','total','antisymsym']),('functions','Functions',['function','operation','closed'])]:
     subject(sid,title);topic(sid+'-basics',title+' foundations',['aim.orderedfields.01.'+k for k in keys])
+    for s in decks['sets-order']['stages']:
+        if s['subject']==sid: topic('sets-order-'+s['file'][:-5],s['title'],s['card_ids'])
+for sid,title in [('order','Order theory'),('bounds','Bounds and extrema'),('intervals','Intervals and balls')]:
+    subject(sid,title)
+    for s in decks['sets-order']['stages']:
+        if s['subject']==sid: topic('sets-order-'+s['file'][:-5],s['title'],s['card_ids'])
 subject('algebra','Algebra and ordered fields')
 for s in decks['ordered-fields']['stages'][2:]: topic('foundations-'+str(s['stage']),s['title'],stage(s['stage']))
 topic('algebra-calculus','Algebra for calculus',[c for c in calc('algebra') if '.geometric-' not in c])

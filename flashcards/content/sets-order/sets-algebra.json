@@ -1,0 +1,694 @@
+[
+  {
+    "id": "aim.sets.algebra.union-comm",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State commutativity of union.",
+    "back": "$S\\cup T=T\\cup S$.",
+    "explanation": "Lean name: Set.union_comm.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.union_comm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.union-assoc",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State associativity of union.",
+    "back": "$(S\\cup T)\\cup U=S\\cup(T\\cup U)$.",
+    "explanation": "Lean name: Set.union_assoc.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.union_assoc"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.union-self",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\cup S$.",
+    "back": "$S$. Union is idempotent.",
+    "explanation": "Lean name: Set.union_self.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.union_self"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.inter-comm",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State commutativity of intersection.",
+    "back": "$S\\cap T=T\\cap S$.",
+    "explanation": "Lean name: Set.inter_comm.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.inter_comm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.inter-assoc",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State associativity of intersection.",
+    "back": "$(S\\cap T)\\cap U=S\\cap(T\\cap U)$.",
+    "explanation": "Lean name: Set.inter_assoc.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.inter_assoc"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.inter-self",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\cap S$.",
+    "back": "$S$. Intersection is idempotent.",
+    "explanation": "Lean name: Set.inter_self.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.inter_self"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.union-empty",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\cup\\varnothing$.",
+    "back": "$S$. The empty set is the identity for union.",
+    "explanation": "Lean name: Set.union_empty. The left form is empty_union.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.union_empty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.inter-univ",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\cap\\mathrm{univ}$.",
+    "back": "$S$. The universal set is the identity for intersection.",
+    "explanation": "Lean name: Set.inter_univ. The left form is univ_inter.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.inter_univ"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.union-univ",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\cup\\mathrm{univ}$.",
+    "back": "$\\mathrm{univ}$.",
+    "explanation": "Lean name: Set.union_univ. The left form is univ_union.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.union_univ"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.inter-empty",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\cap\\varnothing$.",
+    "back": "$\\varnothing$.",
+    "explanation": "Lean name: Set.inter_empty. The left form is empty_inter.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.inter_empty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.absorb-union",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\cup(S\\cap T)$.",
+    "back": "$S$. Union absorbs intersection.",
+    "explanation": "Lean name: Set.union_inter_self.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.union_inter_self"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.absorb-inter",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\cap(S\\cup T)$.",
+    "back": "$S$. Intersection absorbs union.",
+    "explanation": "Lean name: Set.inter_union_self.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.inter_union_self"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.distrib-inter-union",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Distribute $S\\cap(T\\cup U)$.",
+    "back": "$(S\\cap T)\\cup(S\\cap U)$.",
+    "explanation": "Lean name: Set.inter_union_distrib_left. The right form, for $(S\\cup T)\\cap U$, is inter_union_distrib_right.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.inter_union_distrib_left"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.distrib-union-inter",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Distribute $S\\cup(T\\cap U)$.",
+    "back": "$(S\\cup T)\\cap(S\\cup U)$.",
+    "explanation": "Lean name: Set.union_inter_distrib_left. The right form, for $(S\\cap T)\\cup U$, is union_inter_distrib_right.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Algebra.lean",
+      "declaration": "Set.union_inter_distrib_left"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.compl-empty",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\varnothing^{c}$?",
+    "back": "$\\mathrm{univ}$.",
+    "explanation": "Lean name: Set.compl_empty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Complement.lean",
+      "declaration": "Set.compl_empty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.compl-univ",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is $\\mathrm{univ}^{c}$?",
+    "back": "$\\varnothing$.",
+    "explanation": "Lean name: Set.compl_univ.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Complement.lean",
+      "declaration": "Set.compl_univ"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.compl-compl",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $(S^{c})^{c}$.",
+    "back": "$S$. Complement is an involution.",
+    "explanation": "Lean name: Set.compl_compl. Classical: the proof uses the law of the excluded middle.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Complement.lean",
+      "declaration": "Set.compl_compl"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.de-morgan-union",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State De Morgan's law for $(S\\cup T)^{c}$.",
+    "back": "$(S\\cup T)^{c}=S^{c}\\cap T^{c}$.",
+    "explanation": "Lean name: Set.compl_union.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Complement.lean",
+      "declaration": "Set.compl_union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.de-morgan-inter",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State De Morgan's law for $(S\\cap T)^{c}$.",
+    "back": "$(S\\cap T)^{c}=S^{c}\\cup T^{c}$.",
+    "explanation": "Lean name: Set.compl_inter. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Complement.lean",
+      "declaration": "Set.compl_inter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.compl-reverses",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $S\\subseteq T$, how do the complements compare?",
+    "back": "$T^{c}\\subseteq S^{c}$. Complement reverses inclusion.",
+    "explanation": "Lean name: Set.compl_subset_compl.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Complement.lean",
+      "declaration": "Set.compl_subset_compl"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.compl-subset-iff",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State inclusion in terms of complements.",
+    "back": "$S\\subseteq T\\iff T^{c}\\subseteq S^{c}$.",
+    "explanation": "Lean name: Set.subset_iff_compl_subset_compl. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Complement.lean",
+      "declaration": "Set.subset_iff_compl_subset_compl"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.compl-injective",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $S^{c}=T^{c}$?",
+    "back": "Exactly when $S=T$.",
+    "explanation": "Lean name: Set.compl_eq_compl_iff. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Complement.lean",
+      "declaration": "Set.compl_eq_compl_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.inter-compl",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\cap S^{c}$.",
+    "back": "$\\varnothing$.",
+    "explanation": "Lean name: Set.inter_compl_self.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Complement.lean",
+      "declaration": "Set.inter_compl_self"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.union-compl",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\cup S^{c}$.",
+    "back": "$\\mathrm{univ}$.",
+    "explanation": "Lean name: Set.union_compl_self. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Complement.lean",
+      "declaration": "Set.union_compl_self"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.compl-classical",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "hypothesis",
+    "difficulty": "foundation",
+    "front": "Which complement laws are marked classical in the Lean sources?",
+    "back": "$(S^{c})^{c}=S$, $(S\\cap T)^{c}=S^{c}\\cup T^{c}$, $S\\cup S^{c}=\\mathrm{univ}$, $S\\subseteq T\\iff T^{c}\\subseteq S^{c}$ and $S^{c}=T^{c}\\iff S=T$. Not classical: $(S\\cup T)^{c}=S^{c}\\cap T^{c}$, $S\\cap S^{c}=\\varnothing$, and $S\\subseteq T\\Rightarrow T^{c}\\subseteq S^{c}$.",
+    "explanation": "Each classical one must get a membership out of a double negation or out of a case split.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Theorems/Complement.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.sdiff-as-inter",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Write $S\\setminus T$ with intersection and complement.",
+    "back": "$S\\setminus T=S\\cap T^{c}$.",
+    "explanation": "Lean name: Set.sdiff_eq_inter_compl.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Difference.lean",
+      "declaration": "Set.sdiff_eq_inter_compl"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.sdiff-self",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\setminus S$.",
+    "back": "$\\varnothing$.",
+    "explanation": "Lean name: Set.sdiff_self.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Difference.lean",
+      "declaration": "Set.sdiff_self"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.sdiff-empty",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\setminus\\varnothing$.",
+    "back": "$S$.",
+    "explanation": "Lean name: Set.sdiff_empty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Difference.lean",
+      "declaration": "Set.sdiff_empty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.empty-sdiff",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $\\varnothing\\setminus S$.",
+    "back": "$\\varnothing$.",
+    "explanation": "Lean name: Set.empty_sdiff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Difference.lean",
+      "declaration": "Set.empty_sdiff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.sdiff-univ",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\setminus\\mathrm{univ}$.",
+    "back": "$\\varnothing$.",
+    "explanation": "Lean name: Set.sdiff_univ.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Difference.lean",
+      "declaration": "Set.sdiff_univ"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.univ-sdiff",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $\\mathrm{univ}\\setminus S$.",
+    "back": "$S^{c}$.",
+    "explanation": "Lean name: Set.univ_sdiff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Difference.lean",
+      "declaration": "Set.univ_sdiff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.sdiff-subset",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How does $S\\setminus T$ compare with $S$?",
+    "back": "$S\\setminus T\\subseteq S$.",
+    "explanation": "Lean name: Set.sdiff_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Difference.lean",
+      "declaration": "Set.sdiff_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  },
+  {
+    "id": "aim.sets.algebra.sdiff-mono",
+    "stage": 302,
+    "topic": "Laws of set algebra",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $S\\subseteq U$ and $V\\subseteq T$, compare $S\\setminus T$ with $U\\setminus V$.",
+    "back": "$S\\setminus T\\subseteq U\\setminus V$. Difference preserves inclusion in its first set and reverses it in the second.",
+    "explanation": "Lean name: Set.sdiff_mono.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Difference.lean",
+      "declaration": "Set.sdiff_mono"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-algebra"
+    ]
+  }
+]

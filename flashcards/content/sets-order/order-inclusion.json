@@ -1,0 +1,271 @@
+[
+  {
+    "id": "aim.order.inclusion.order-on-sets",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What order do the sets of elements of $X$ carry?",
+    "back": "Inclusion: $S\\le T$ is $S\\subseteq T$, and $S<T$ is proper inclusion, $S\\subseteq T\\land\\lnot(T\\subseteq S)$. A partial order, not total.",
+    "explanation": "Lean name: Set.le_iff_subset. The strict half is lt_iff_subset_and_not_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Inclusion.lean",
+      "declaration": "Set.le_iff_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.upper-bound-collection",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Under inclusion, what is an upper bound of a collection $C$?",
+    "back": "A set that contains every member of $C$.",
+    "explanation": "Lean name: Set.isUpperBound_iff_forall_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Inclusion.lean",
+      "declaration": "Set.isUpperBound_iff_forall_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.lower-bound-collection",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Under inclusion, what is a lower bound of a collection $C$?",
+    "back": "A set contained in every member of $C$.",
+    "explanation": "Lean name: Set.isLowerBound_iff_forall_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Inclusion.lean",
+      "declaration": "Set.isLowerBound_iff_forall_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.smallest-member",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Under inclusion, what is the least element of a collection $C$?",
+    "back": "The smallest set in $C$: a member contained in every member.",
+    "explanation": "Lean name: Set.isLeast_iff_forall_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Inclusion.lean",
+      "declaration": "Set.isLeast_iff_forall_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.largest-member",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Under inclusion, what is the greatest element of a collection $C$?",
+    "back": "The largest set in $C$: a member containing every member.",
+    "explanation": "Lean name: Set.isGreatest_iff_forall_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Inclusion.lean",
+      "declaration": "Set.isGreatest_iff_forall_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.always-bounded",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Is every collection bounded under inclusion?",
+    "back": "Yes. $\\mathrm{univ}$ is an upper bound and $\\varnothing$ is a lower bound of every collection.",
+    "explanation": "Lean name: Set.isUpperBound_univ. The lower half is isLowerBound_empty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Inclusion.lean",
+      "declaration": "Set.isUpperBound_univ"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.lub-is-union",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is the least upper bound of a collection $C$ under inclusion?",
+    "back": "$\\bigcup C$: the smallest set containing every member.",
+    "explanation": "Lean name: Set.isLUB_sUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Inclusion.lean",
+      "declaration": "Set.isLUB_sUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.glb-is-inter",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is the greatest lower bound of a collection $C$ under inclusion?",
+    "back": "$\\bigcap C$: the largest set contained in every member.",
+    "explanation": "Lean name: Set.isGLB_sInter.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Inclusion.lean",
+      "declaration": "Set.isGLB_sInter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.lub-two-sets",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What are the least upper bound and the greatest lower bound of $\\{S,T\\}$ under inclusion?",
+    "back": "$S\\cup T$ and $S\\cap T$.",
+    "explanation": "Lean name: Set.isLUB_union. The second is isGLB_inter.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Inclusion.lean",
+      "declaration": "Set.isLUB_union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.has-smallest-iff",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When does a collection $C$ have a smallest member, and which set is it?",
+    "back": "Exactly when $\\bigcap C\\in C$. The smallest member is then $\\bigcap C$.",
+    "explanation": "Lean name: Set.exists_isLeast_iff_sInter_mem.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Inclusion.lean",
+      "declaration": "Set.exists_isLeast_iff_sInter_mem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.has-largest-iff",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When does a collection $C$ have a largest member, and which set is it?",
+    "back": "Exactly when $\\bigcup C\\in C$. The largest member is then $\\bigcup C$.",
+    "explanation": "Lean name: Set.exists_isGreatest_iff_sUnion_mem.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Inclusion.lean",
+      "declaration": "Set.exists_isGreatest_iff_sUnion_mem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.smallest-unique",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Why does a collection have at most one smallest member?",
+    "back": "Inclusion is antisymmetric, so the theorem that a least element is unique applies. No new argument is needed.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Inclusion.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  },
+  {
+    "id": "aim.order.inclusion.union-not-member",
+    "stage": 315,
+    "topic": "Sets ordered by inclusion",
+    "subject": "order",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Is the least upper bound $\\bigcup C$ of a collection always a member of $C$?",
+    "back": "No. A supremum need not belong to the set. $\\bigcup C$ is the largest member only when it is a member.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Inclusion.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-inclusion"
+    ]
+  }
+]

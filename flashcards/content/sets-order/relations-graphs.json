@@ -1,0 +1,271 @@
+[
+  {
+    "id": "aim.relations.graphs.single-valued",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: the relation $R$ is single-valued.",
+    "back": "No $x$ has two outputs: $(x,y_1)\\in R$ and $(x,y_2)\\in R$ give $y_1=y_2$.",
+    "explanation": "Lean name: Relation.SingleValued.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Interface/FunctionGraph.lean",
+      "declaration": "Relation.SingleValued"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.total",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: the relation $R$ is total.",
+    "back": "Every $x$ has at least one output: $\\forall x,\\ \\exists y,\\ (x,y)\\in R$.",
+    "explanation": "Lean name: Relation.Total.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Interface/FunctionGraph.lean",
+      "declaration": "Relation.Total"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.total-on",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: the relation $R$ is total on the set $A$.",
+    "back": "Every $x\\in A$ has at least one output. Nothing is said about the elements outside $A$.",
+    "explanation": "Lean name: Relation.TotalOn.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Interface/FunctionGraph.lean",
+      "declaration": "Relation.TotalOn"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.total-two-meanings",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "\"Total\" is used for relations in two ways in the project. What are they?",
+    "back": "A total relation gives every $x$ an output. A total order compares every two elements: $a\\le b\\lor b\\le a$. They are different properties.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/Relations/Interface/FunctionGraph.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.total-on-iff",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State \"total on $A$\" with the domain.",
+    "back": "$R$ is total on $A$ exactly when $A\\subseteq\\mathrm{dom}\\,R$.",
+    "explanation": "Lean name: Relation.totalOn_iff_subset_domain.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/FunctionGraph.lean",
+      "declaration": "Relation.totalOn_iff_subset_domain"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.total-on-univ",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What is \"total on $\\mathrm{univ}$\"?",
+    "back": "Total.",
+    "explanation": "Lean name: Relation.totalOn_univ_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Relations/Theorems/FunctionGraph.lean",
+      "declaration": "Relation.totalOn_univ_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.graph",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the graph of a function $f:X\\to Y$.",
+    "back": "The relation $\\{(x,y)\\mid y=f(x)\\}$.",
+    "explanation": "Lean name: graph.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Functions/Interface/Function.lean",
+      "declaration": "graph"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.mem-graph",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $(x,y)$ in the graph of $f$?",
+    "back": "Exactly when $y=f(x)$.",
+    "explanation": "Lean name: mem_graph_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Functions/Theorems/Graph.lean",
+      "declaration": "mem_graph_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.graph-properties",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Which two properties does the graph of every function have?",
+    "back": "It is total and single-valued.",
+    "explanation": "Lean name: graph_singleValued. The total half is graph_total.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Functions/Theorems/Graph.lean",
+      "declaration": "graph_singleValued"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.graph-injective",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What follows when two functions have the same graph?",
+    "back": "The functions are equal.",
+    "explanation": "Lean name: graph_injective.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Functions/Theorems/Graph.lean",
+      "declaration": "graph_injective"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.graph-iff",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Which relations are graphs of functions?",
+    "back": "Exactly the relations that are total and single-valued.",
+    "explanation": "Lean name: Relation.total_and_singleValued_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Functions/Theorems/Graph.lean",
+      "declaration": "Relation.total_and_singleValued_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.graph-exists",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Given a total single-valued relation $R$, which function has graph $R$?",
+    "back": "The function that sends $x$ to the one $y$ with $(x,y)\\in R$.",
+    "explanation": "Lean name: Relation.exists_graph_eq. This is unique choice: a value is produced from a proof that exactly one exists.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/Functions/Theorems/Graph.lean",
+      "declaration": "Relation.exists_graph_eq"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  },
+  {
+    "id": "aim.relations.graphs.well-defined",
+    "stage": 326,
+    "topic": "Relations that are graphs of functions",
+    "subject": "relations",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "What does \"well defined\" ask of a rule that is given as a relation?",
+    "back": "That the relation is total, so a value exists, and single-valued, so the value is unique. Then it is the graph of exactly one function.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/Functions/Theorems/Graph.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "relations",
+      "relations-graphs"
+    ]
+  }
+]

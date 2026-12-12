@@ -1,0 +1,267 @@
+[
+  {
+    "id": "aim.order.kinds.reflexive",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "State reflexivity of $\\le$.",
+    "back": "$\\forall a,\\ a\\le a$.",
+    "explanation": "Lean name: IsLERefl.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/OrderRelations.lean",
+      "declaration": "IsLERefl"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.transitive",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "State transitivity of $\\le$.",
+    "back": "$\\forall a\\,b\\,c,\\ a\\le b\\Rightarrow b\\le c\\Rightarrow a\\le c$.",
+    "explanation": "Lean name: IsLETrans.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/OrderRelations.lean",
+      "declaration": "IsLETrans"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.antisymmetric",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "State antisymmetry of $\\le$.",
+    "back": "$\\forall a\\,b,\\ a\\le b\\Rightarrow b\\le a\\Rightarrow a=b$.",
+    "explanation": "Lean name: IsLEAntisymm.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/OrderRelations.lean",
+      "declaration": "IsLEAntisymm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.total",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "State totality of $\\le$.",
+    "back": "$\\forall a\\,b,\\ a\\le b\\lor b\\le a$.",
+    "explanation": "Lean name: IsLETotal.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/OrderRelations.lean",
+      "declaration": "IsLETotal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.strict-part",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "How is $<$ tied to $\\le$ in the project's orders?",
+    "back": "$a<b\\iff a\\le b\\land\\lnot(b\\le a)$. The strict order is the asymmetric part of the non-strict order.",
+    "explanation": "Lean name: IsLTIffLENotLE.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/OrderRelations.lean",
+      "declaration": "IsLTIffLENotLE"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.law-per-class",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Why is each law of order a class of its own?",
+    "back": "So that a theorem can assume exactly the laws it uses. A theorem about bounds that needs only antisymmetry then serves the real numbers under $\\le$ and sets under inclusion.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/OrderRelations.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.decidable",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "What does LEDecidable supply, and why is it separate from the laws of order?",
+    "back": "A decision procedure for $a\\le b$. It is data and not a proposition: it is what if branches on, and max and min need it.",
+    "explanation": "Lean name: LEDecidable.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/OrderRelations.lean",
+      "declaration": "LEDecidable"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.preorder",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a preorder.",
+    "back": "A comparison $\\le$ that is reflexive and transitive, with $<$ its strict part.",
+    "explanation": "Lean name: Preorder.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Preorder.lean",
+      "declaration": "Preorder"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.partial-order",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a partial order.",
+    "back": "A preorder that is antisymmetric: reflexive, transitive and antisymmetric.",
+    "explanation": "Lean name: PartialOrder.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "declaration": "PartialOrder"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.total-order",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a total order.",
+    "back": "A partial order in which every two elements are comparable: $a\\le b\\lor b\\le a$.",
+    "explanation": "Lean name: TotalOrder. Also called a linear order.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "declaration": "TotalOrder"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.ladder",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Which law is added at each step from preorder to partial order to total order?",
+    "back": "Antisymmetry, then totality.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/TotalOrder.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.preorder-not-partial",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "example",
+    "difficulty": "foundation",
+    "front": "Give a preorder that is not a partial order.",
+    "back": "Divisibility on the integers: $2\\mid -2$ and $-2\\mid 2$, but $2\\ne -2$.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/TotalOrder.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  },
+  {
+    "id": "aim.order.kinds.partial-not-total",
+    "stage": 309,
+    "topic": "Order laws and kinds of order",
+    "subject": "order",
+    "type": "example",
+    "difficulty": "foundation",
+    "front": "Give a partial order that is not total.",
+    "back": "Inclusion on the sets of elements of a type with two different elements $a$ and $b$: neither $\\{a\\}\\subseteq\\{b\\}$ nor $\\{b\\}\\subseteq\\{a\\}$.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/TotalOrder.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-kinds"
+    ]
+  }
+]

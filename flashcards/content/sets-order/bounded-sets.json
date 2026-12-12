@@ -1,0 +1,335 @@
+[
+  {
+    "id": "aim.intervals.bounded-sets.pair-distances",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the set of pair distances of $S$ and $T$.",
+    "back": "$\\{r\\mid\\exists x\\in S,\\ \\exists y\\in T,\\ r=d(x,y)\\}$.",
+    "explanation": "Lean name: pairDistances.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "pairDistances"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.metric-bounded",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a bounded set in a metric space.",
+    "back": "The distances between pairs of points of $S$ are bounded above.",
+    "explanation": "Lean name: IsBounded. The empty set is bounded.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "IsBounded"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.bounded-by-balls",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State \"bounded\" in a metric space with balls.",
+    "back": "$S$ is bounded exactly when, for every center $x$, some open ball with center $x$ and positive radius contains $S$.",
+    "explanation": "Lean name: isBounded_iff_forall_center.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "isBounded_iff_forall_center"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.balls-bounded",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Are open and closed balls bounded?",
+    "back": "Yes, both.",
+    "explanation": "Lean name: isBounded_openBall. The closed form is isBounded_closedBall.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "isBounded_openBall"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.finite-union-bounded",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Is a union of finitely many bounded sets bounded?",
+    "back": "Yes.",
+    "explanation": "Lean name: isBounded_fin_iUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "isBounded_fin_iUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.diameter",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $d$ is the diameter of $S$.",
+    "back": "$d=0$ when $S$ is empty. Otherwise $d$ is the supremum of the distances between pairs of points of $S$.",
+    "explanation": "Lean name: IsDiam.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "IsDiam"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.diameter-exists",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When does a set have a diameter?",
+    "back": "When it is bounded and the distances lie in a complete ordered field.",
+    "explanation": "Lean name: exists_isDiam.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "exists_isDiam"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.diameter-mono",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $S\\subseteq T$, how do the diameters compare?",
+    "back": "The diameter of $S$ is at most the diameter of $T$.",
+    "explanation": "Lean name: isDiam_mono.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "isDiam_mono"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.diameter-ball",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "For $r\\ge 0$, bound the diameters of the open and the closed ball of radius $r$.",
+    "back": "The diameter of the open ball is at most that of the closed ball, which is at most $2r$.",
+    "explanation": "Lean name: diam_bounds_of_balls.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "diam_bounds_of_balls"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.diameter-ball-strict",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "counterexample",
+    "difficulty": "foundation",
+    "front": "Can the diameter of a ball of radius $r$ be less than $2r$?",
+    "back": "Yes. In a space with one point every ball has diameter $0$.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.diameter-union",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $S$ and $T$ have a common point, bound the diameter of $S\\cup T$.",
+    "back": "It is at most the sum of the diameters of $S$ and $T$.",
+    "explanation": "Lean name: isDiam_union_le_add.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "isDiam_union_le_add"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.set-distance",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $d$ is the distance between the sets $S$ and $T$.",
+    "back": "$d$ is the infimum of the distances $d(x,y)$ with $x\\in S$ and $y\\in T$.",
+    "explanation": "Lean name: IsSetDistance.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "IsSetDistance"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.point-distance",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the distance from a point $x$ to a set $S$.",
+    "back": "The distance between $\\{x\\}$ and $S$: the infimum of $d(x,y)$ over $y\\in S$.",
+    "explanation": "Lean name: IsPointDistance.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "IsPointDistance"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.distance-zero",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "For a nonempty $S$, when is the distance from $x$ to $S$ zero?",
+    "back": "Exactly when $x$ is in the closure of $S$.",
+    "explanation": "Lean name: isPointDistance_zero_iff_mem_closure.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "isPointDistance_zero_iff_mem_closure"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.distance-lipschitz",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "For a nonempty $S$, compare the distances from $x$ and from $y$ to $S$.",
+    "back": "They differ by at most $d(x,y)$.",
+    "explanation": "Lean name: abs_sub_pointDistance_le.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean",
+      "declaration": "abs_sub_pointDistance_le"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  },
+  {
+    "id": "aim.intervals.bounded-sets.two-bounded",
+    "stage": 323,
+    "topic": "Bounded sets, diameter and distance to a set",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "The project has two meanings of \"bounded\". What are they?",
+    "back": "In an order: bounded above and bounded below. In a metric space: the distances between pairs of points are bounded above. On the real line the two agree.",
+    "explanation": "That they agree on the real line is planned under BND-001 and is not yet a Lean declaration.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSubsets.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "bounded-sets"
+    ]
+  }
+]

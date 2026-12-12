@@ -10053,3 +10053,961 @@ like the books; otherwise leave it. Either way it is his choice, and
 Route B would need an entry in `conventions.json`.
 
 **Status:** answered; no decision, no Lean written.
+
+### Q197. Bounds done. How hard is poset duality, and can it be proved? (11 December 2026)
+
+**His words.** "Bounds are completed. The question becomes how hard is it
+to prove the poset duality? And can we?"
+
+**Bounds.** Confirmed. `Bounds.lean` has no `sorry`, 22 of 22, in his
+commit `ced608d`; `lake build Aim.OrderTheory.Bounds` completes with no
+warning for that file; conventions check passes. Still open from the
+twenty of Q186: the two in `Completeness.lean`, lines 69 and 83.
+
+**What "the duality principle" is.** Davey and Priestley 1.20: if a
+statement is true in every ordered set, so is the statement with `≤` and
+`≥` exchanged. It is a statement about statements. A Lean theorem
+quantifies over elements, sets and types, not over theorems, so the
+principle as one sentence cannot be a theorem of the project.
+
+**What can be proved, and stands in for it.**
+
+1. The dual of `X`: the same elements with the order turned round. It is
+   a type, `OrderDual X`.
+2. The laws carry over: if `≤` on `X` is reflexive, transitive,
+   antisymmetric, so is `≤` on the dual.
+3. A dictionary: an upper bound in the dual is a lower bound in `X`;
+   greatest is least; supremum is infimum.
+
+With these, each lower-side theorem is the upper-side theorem applied to
+the dual, translated back by the dictionary. The principle is then used
+one theorem at a time, each use checked by Lean.
+
+**How hard. Measured, in scratch on his definitions (exit 0):** about
+100 lines. One structure, one `LE` instance, three law instances, one
+definition (a set seen in the dual), seven lemmas, none with a proof
+over five lines. Then:
+
+```lean
+theorem IsLeast.unique_by_duality {X : Type u} [LE X] [IsLEAntisymm X]
+    {S : Set X} {a b : X} (ha : IsLeast S a) (hb : IsLeast S b) : a = b := by
+  have h : toDual a = toDual b :=
+    IsGreatest.unique (isGreatest_dual_iff.mpr ha) (isGreatest_dual_iff.mpr hb)
+  exact congrArg ofDual h
+```
+
+`IsLUB.unique` from `IsGLB.unique` compiled the same way. So: yes, and
+it is easier than `exists_isGLB`.
+
+**The one real difficulty.** A set `S : Set X` is not a set of elements
+of the dual, because the dual is a different type. The set has to be
+carried across (`{x | x.ofDual ∈ S}`), and every dictionary lemma
+mentions that carried set. This is where the lines go.
+
+**A choice inside it.** The dual as a structure with one field (used in
+the scratch file: `toDual` and `ofDual` are the constructor and the
+field, and Lean never confuses `X` with its dual), or as a plain synonym
+`def OrderDual X := X` (Mathlib's way: shorter, and Lean can see through
+it, which is both the convenience and the danger).
+
+**What it saves.** Nothing in `Bounds.lean`: both sides are proved. Each
+later pair costs one direct proof plus three lines, against two direct
+proofs; and each new notion (union, subset, interval) needs its own
+dictionary lemma first. For short proofs, flipping by hand is about the
+same work. The gain is in long proofs and in seeing that the two sides
+are one fact.
+
+**Against his earlier decisions.** BND-001 says the bounds theorems are
+proved "old school", and "Order iso is a good later". The dual is the
+first relative of an order isomorphism: `X` and its dual are the same
+set with an order-reversing identity map. It fits "later", and does not
+need isomorphisms to be defined first.
+
+**Not done.** Nothing in `Aim/`. No TODO item: it is his question, not
+an agreed item. The scratch file is outside the repository.
+
+**Status:** answered; whether and when to build it is open.
+
+### Q198. Is his duality the same dual? The principle as the books state it (11 December 2026)
+
+**His words.** "I might not be talking about the same dual as you, but i
+am scared i am, I am talking about set comprehension and things on a
+postet: Theorem (Duality Principle): If a statement Φ holds for all
+posets, then its dual statement Φ∂ also holds for all posets (because Φ
+holds in P∂ if and only if Φ∂ holds in P)."
+
+**Answer.** The same dual. `P∂` is the `OrderDual X` of Q197, and the
+sentence in his brackets is the dictionary of Q197. There are two ways
+to make it Lean, and both compile in scratch.
+
+**The proof in the book has three steps.**
+
+| Step in the book | In Lean |
+| --- | --- |
+| `P∂` is a poset | the law instances on the dual |
+| `Φ` holds for all posets, so it holds in `P∂` | use the theorem at the dual type; costs nothing |
+| `Φ` holds in `P∂` iff `Φ∂` holds in `P` | the hard word is "statement" |
+
+**The word "statement".** In the book `Φ` is a variable that runs over
+sentences, and step three is proved by going through how a sentence is
+built: `x ≤ y` becomes `y ≤ x`, and "not", "and", "for all" pass the
+change inward. A Lean theorem has no variable that runs over Lean's own
+theorems. Two ways out.
+
+**Way 1, one statement at a time (Q197).** For each `Φ` that matters
+(`IsUpperBound`, `IsGreatest`, `IsLUB`), prove step three as a lemma.
+Then the lower theorems of `Bounds.lean` follow from the upper ones.
+This is the useful one for the project.
+
+**Way 2, the theorem exactly as quoted.** Make "statement" a Lean type:
+an inductive type `Formula` with `x ≤ y`, `x = y`, `x ∈ S`, "not",
+"and", "for all `x`", "for all `S`". Then `dual : Formula → Formula`
+swaps the two sides of each `≤`, `Holds` says a formula is true in an
+order, and:
+
+    theorem holds_flip_iff : Holds (flip r) v s φ ↔ Holds r v s (dual φ)
+    theorem duality_principle (φ : Formula) (h : Valid φ) : Valid (dual φ)
+
+The first is by induction on `φ`, one line per case. Whole file: 90
+lines, core Lean only, exit 0. "For all `S`" is in it, so statements
+about subsets (bounds, suprema) are covered.
+
+**What Way 2 does not do.** Its `Φ` is a `Formula`, not a Lean theorem.
+It proves the principle; it does not turn `IsGreatest.unique` into
+`IsLeast.unique`. To use it on the project's theorems each would have to
+be written again as a `Formula`. It is a piece of logic, worth doing to
+understand the principle, not a labour saver.
+
+**His phrase "set comprehension".** A subset `S` of `P` is also a subset
+of `P∂`, the same set, because `P` and `P∂` have the same elements; `∈`
+does not change under duality, only `≤` does. In Way 2 this is the case
+`mem`, which `dual` leaves alone. In Way 1 the dual is a different type,
+so `S` is carried across by set-builder, `{x | x.ofDual ∈ S}`, which is
+the difficulty named in Q197.
+
+**Status:** answered. Nothing in `Aim/`. Scratch files `Dual.lean`
+(Way 1) and `Principle.lean` (Way 2) are outside the repository.
+
+### Q199. Duality as a set theorem; partition, equivalence, excluded middle (11 December 2026)
+
+**His words.** "hmm this maybe should be a set thm. and each above has
+it's own thing. Because it reminds me of induction on sets, just sets
+partitioned by an op. Sort of equivalencey relationy. if subset a op b
+has C = true, the rest of the set should have the revers of it and not
+C. like Excluded middle"
+
+**Claude's reading.** Four ideas in one sentence. Three hold; the fourth
+mixes two different operations. The reading is Claude's; he did not
+confirm it.
+
+**1. "Should be a set theorem". Holds.** An order on `X` is a relation,
+a set of pairs. Its dual is the converse relation: the pair `(a, b)` is
+in the dual exactly when `(b, a)` is in the order. The project has this
+already, in `Aim/Relations/`: `converse` (Interface, line 63),
+`mem_converse_iff`, and `converse_converse` (Theorems, line 211), which
+says turning round twice gives the relation back. The set-level
+theorems of duality are then: the converse of a reflexive relation is
+reflexive; of a transitive one, transitive; of an antisymmetric one,
+antisymmetric. These need no order vocabulary. "Each above has its own
+thing" is then the dictionary of Q197: bounds, greatest, supremum each
+get one lemma saying what they become under the converse.
+
+**2. "Induction on sets". Holds.** The statements about an order are a
+generated set in the sense of `Aim/Induction/GeneratedSet.lean`: start
+from `x ≤ y`, `x = y`, `x ∈ S`; close under "not", "and", "for all".
+The principle (Way 2 of Q198) is proved by induction over that
+generated set: check the starting statements, then check that each
+operation keeps the property.
+
+**3. "Partitioned by an op, equivalence-relationy". Holds.** Taking the
+dual of a statement is an operation that undoes itself: the dual of the
+dual is the statement. Such an operation splits the statements into
+classes of two, `{Φ, Φ∂}`, and classes of one, the self-dual statements
+(antisymmetry is its own dual). "Is `Φ` or its dual" is an equivalence
+relation. The principle says: being true in all posets is the same for
+both members of a class.
+
+**4. "The rest has the reverse and not C, like excluded middle". Does
+not hold as said.** "Reverse" and "not" are two operations.
+
+| Operation on `a ≤ b` | Result | Truth |
+| --- | --- | --- |
+| reverse (dual) | `b ≤ a` | no fixed relation to `a ≤ b` |
+| not | `¬ a ≤ b` | the opposite of `a ≤ b` |
+
+Excluded middle is about "not": one of `Φ`, `¬Φ` is true. Duality is
+about "reverse": `Φ` and `Φ∂` are true in all posets together, or
+neither is. Both operations undo themselves, which is why they feel
+alike. One flips truth; the other keeps it.
+
+**Inside one poset there are four cases for two elements**, not two:
+`a ≤ b` only; `b ≤ a` only; both (then `a = b`); neither (incomparable,
+for example `{1}` and `{2}` under inclusion). "Not `a ≤ b`, therefore
+the reverse" is true only when the order is total; then
+`¬ a ≤ b ↔ b < a`. That is the law of totality, not excluded middle.
+
+**Inside one poset a statement and its dual are independent.** "Has a
+least element" and "has a greatest element": the natural numbers, true
+and false; the integers, false and false; `{0, 1}`, true and true. The
+principle speaks only of all posets at once.
+
+**Status:** answered; his sentence may mean something other than
+Claude's reading. Nothing written in `Aim/`.
+
+### Q200. Duality in curried form: the comparison as a function with a contract (11 December 2026)
+
+**His words.** "So I looked at it. The dual part is only like 50 lines.
+I would like to try with a curried form. and see how the theorems look
+if instead of using like lower bounds we could use a function to apply
+-w- the function having to satisfy a dualistic contract?"
+
+**Claude's reading.** Pass the comparison in as a curried function
+`r : X → X → Prop`. Define each notion once for `r`. The upper side is
+`r := ≤`, the lower side is `r` turned round. The contract is a property
+of `r` that still holds when `r` is turned round. He did not confirm the
+reading.
+
+**Tried in scratch on his definitions: 179 lines, exit 0.**
+
+```lean
+def rev (r : X → X → Prop) : X → X → Prop := fun a b => r b a
+
+structure IsAntisymmFor (r : X → X → Prop) : Prop where
+  antisymm : ∀ a b : X, r a b → r b a → a = b
+
+theorem IsAntisymmFor.rev (h : IsAntisymmFor r) : IsAntisymmFor (rev r)
+
+def IsBoundFor (r) (S : Set X) (a : X) : Prop := ∀ x : X, x ∈ S → r x a
+def boundsFor (r) (S : Set X) : Set X := {b | IsBoundFor r S b}
+def BddFor (r) (S : Set X) : Prop := ∃ b : X, b ∈ boundsFor r S
+def IsExtremeFor (r) (S : Set X) (a : X) : Prop := a ∈ S ∧ a ∈ boundsFor r S
+def IsBestBoundFor (r) (S : Set X) (a : X) : Prop :=
+  IsExtremeFor (rev r) (boundsFor r S) a
+```
+
+| One generic theorem | The pair in `Bounds.lean` it covers |
+| --- | --- |
+| `bddFor_of_mem_boundsFor` | `bddAbove_of_mem_upperBounds`, `bddBelow_of_mem_lowerBounds` |
+| `IsBestBoundFor.mem_boundsFor` | `IsLUB.mem_upperBounds`, `IsGLB.mem_lowerBounds` |
+| `IsBestBoundFor.rel_of_mem_boundsFor` | `IsLUB.le_of_mem_upperBounds`, `IsGLB.ge_of_mem_lowerBounds` |
+| `IsBestBoundFor.bddFor` | `IsLUB.bddAbove`, `IsGLB.bddBelow` |
+| `IsExtremeFor.isBestBoundFor` | `IsGreatest.isLUB`, `IsLeast.isGLB` |
+| `IsBestBoundFor.isExtremeFor_of_mem` | `IsLUB.isGreatest_of_mem`, `IsGLB.isLeast_of_mem` |
+| `IsExtremeFor.unique` (needs the contract) | `IsGreatest.unique`, `IsLeast.unique` |
+| `IsBestBoundFor.unique` (needs the contract for `rev r`) | `IsLUB.unique`, `IsGLB.unique` |
+
+Sixteen theorems from eight proofs. His names are the generic ones at
+`≤` and at `rev ≤`, each bridge an `Iff.rfl`:
+`IsLeast S a ↔ IsExtremeFor (rev (fun x y => x ≤ y)) S a`.
+
+**Where the dual contract is used.** `IsBestBoundFor.unique` is one
+line: `exact IsExtremeFor.unique hr.rev ha hb`. A best bound is an
+extreme element for `rev r`, so it needs antisymmetry of `rev r`, which
+is `IsAntisymmFor.rev`. A contract without its `.rev` theorem would
+stop here.
+
+**Against the dual type of Q197.**
+
+- Better: no second type, so the set `S` stays a `Set X` and is not
+  carried across. That was the main cost of Q197.
+- Better: the generic proof is the upper proof with `r` for `≤`; nothing
+  new to learn.
+- Worse: inside a proof at the lower side the InfoView shows
+  `hxa : rev (fun x y => x ≤ y) x a` where one wants `a ≤ x`. Lean
+  accepts it as `a ≤ x` (`exact hxa` closes the goal); it does not
+  display it so.
+- Worse: `r` and its contract are written out at every use. `≤` is found
+  from the type; `r` is not.
+- Worse: the generic names say less. "Extreme for `r`" is greatest or
+  least according to `r`.
+
+**The other reading**, also tried: a map `d : X → Y` between two ordered
+types with the contract `d a ≤ d b ↔ b ≤ a`. Then
+`IsUpperBound {y | ∃ x, x ∈ S ∧ d x = y} (d a) ↔ IsLowerBound S a`
+compiles. This is Q197 with any order-reversing map in place of
+`toDual`, and the carried set is back.
+
+**Mathlib.** It has the laws in this form, as classes on a relation
+(`IsRefl α r`, `IsTrans α r`, `IsAntisymm α r`; checked in Q201:
+`Mathlib/Order/Defs/Unbundled.lean`). It does not define bounds this
+way; see Q201 for what it does.
+
+**Status:** experiment only, in the scratch folder (`Curried.lean`).
+Nothing in `Aim/`, no decision.
+
+### Q201. Does Mathlib do this? "By duality" in the books (11 December 2026)
+
+**His words.** "Does mathlib do this. Almost every math book says by
+duallity handwaves and walks off"
+
+**Answer.** Mathlib does not hand-wave and does not use the curried
+form of Q200. It has a program that writes the dual theorem. Read from
+the local copy under `validation/mathlib/.lake/packages/mathlib`
+(commit `520045ab14`), not from memory.
+
+**1. `@[to_dual]`, the main way now.** An attribute put on a definition
+or theorem. Lean then produces the dual declaration by going through
+the statement and the proof and exchanging each thing for its dual. In
+`Mathlib/Order/Bounds/Defs.lean`:
+
+```lean
+@[to_dual /-- The set of lower bounds of a set. -/]
+def upperBounds (s : Set α) : Set α :=
+  { x | ∀ ⦃a⦄, a ∈ s → a ≤ x }
+```
+
+`lowerBounds` is not written; the attribute makes it. In
+`Mathlib/Order/Bounds/Basic.lean`, line 829:
+
+```lean
+@[to_dual]
+theorem IsLeast.unique (Ha : IsLeast s a) (Hb : IsLeast s b) : a = b :=
+  le_antisymm (Ha.right Hb.left) (Hb.right Ha.left)
+```
+
+`IsGreatest.unique` is not written either. `≤` is marked as its own
+dual with its two sides exchanged (`@[to_dual self]`,
+`Mathlib/Order/Defs/Prop.lean` line 21). The attribute appears in 142
+files, 108 times in `Order/Bounds/Basic.lean`. File:
+`Mathlib/Tactic/Translate/ToDual.lean`, copyright 2025; it shares its
+machinery with `to_additive`, which makes the `+` theorem from the `*`
+theorem.
+
+**What kind of thing it is.** The book's "by duality", done by a
+program. It is the induction of Q198 Way 2 run on Lean's own terms: the
+program walks the statement and the proof, and Lean then checks the
+result as an ordinary theorem. So nothing is taken on trust; the
+principle itself is still not a theorem, and does not need to be.
+
+**2. `OrderDual`, the older way, still there.** `def OrderDual (α) := α`
+in `Mathlib/Order/OrderDual.lean`, written `αᵒᵈ`, with `toDual` and
+`ofDual`. The dictionary lemmas exist:
+`IsLeast.dual : IsLeast s a → IsGreatest (ofDual ⁻¹' s) (toDual a)` and
+`IsLUB.dual` (`Order/Bounds/Basic.lean`, lines 82 and 86). The set is
+carried across as a preimage. This is Q197.
+
+**3. The laws in curried form, but not the bounds.**
+`IsRefl α r`, `IsAntisymm α r` in `Mathlib/Order/Defs/Unbundled.lean`
+are properties of a relation `r : α → α → Prop`. `upperBounds` and
+`IsLeast` are defined for `≤` only. So Q200's form is not Mathlib's.
+
+**The three routes, side by side.**
+
+| Route | Who uses it | Each pair costs |
+| --- | --- | --- |
+| Prove both sides by hand | `Bounds.lean` today | two proofs |
+| Dual type and dictionary (Q197) | Mathlib, older lemmas | one proof, three lines, and a carried set |
+| Comparison as a function with a contract (Q200) | neither | one proof and a bridge |
+| A program writes the dual (`to_dual`) | Mathlib now | one proof and one attribute |
+
+**For the project.** `to_dual` is a tactic-like tool with no
+mathematical content, the kind `AGENTS.md` lets into
+`Aim/Common/Tactics.lean`. It is several files of metaprogramming
+(`Mathlib/Tactic/Translate/`), not a short copy, and it would write the
+lower-side theorems that are now his exercises. Not proposed; recorded.
+
+**Status:** answered. Nothing changed in `Aim/`.
+
+### Q202. Duality for set theory: De Morgan "by duality" (11 December 2026)
+
+**His words.** "Is there on of these for set theory ie i always read
+about demorgan and such 'by duality'"
+
+**Answer.** Yes, and for sets it is stronger than for posets: the
+turning-round is done by a function he already has, the complement. So
+"by duality" for sets is a proof that can be written out, not only a
+principle about statements.
+
+**The set principle.** In a true law of sets exchange `∪` with `∩`, `∅`
+with the universal set, and turn `⊆` round; the result is a true law.
+
+**It is the order principle of Q198, for inclusion.** Sets under `⊆`
+are a poset (`Inclusion.lean`). There `S ∪ T` is the least upper bound
+of `S` and `T`, `S ∩ T` the greatest lower bound, `∅` the least element,
+the universal set the greatest. Turning `⊆` round exchanges each pair.
+
+**What sets have in addition: the complement is the dual, as a map.**
+Q200's "function with a dualistic contract" exists here. All three are
+in `Aim/SetTheory/Theorems/Complement.lean`, which is headed
+"Complements and set duality":
+
+| Contract | His theorem |
+| --- | --- |
+| reverses the order | `compl_subset_compl : S ⊆ T → Tᶜ ⊆ Sᶜ` |
+| undoes itself | `compl_compl : Sᶜᶜ = S` |
+| exchanges `∪` and `∩` | `compl_union`, `compl_inter` (De Morgan) |
+
+De Morgan's laws are not a consequence of duality for sets. They are
+the statement that the complement is the duality.
+
+**"By duality", written out.** `∩` is commutative, from `∪` is
+commutative (scratch, exit 0):
+
+```lean
+example {X : Type u} (S T : Set X) : S ∩ T = T ∩ S := by
+  rw [← compl_compl (S ∩ T)]   -- wrap in two complements
+  rw [compl_inter]              -- De Morgan: the inner one becomes a union
+  rw [union_comm]               -- the union theorem
+  rw [← compl_inter]            -- De Morgan back
+  rw [compl_compl]              -- unwrap
+```
+
+Every "by duality" for sets is this recipe: complement, De Morgan, the
+other theorem, De Morgan back, complement.
+
+**Where excluded middle is (his remark in Q199).** In `compl_compl`.
+His proof of it uses `Classical.not_not`. Without excluded middle
+`Sᶜᶜ = S` fails, the complement does not undo itself, and the recipe
+breaks. So excluded middle does belong to duality for sets, through the
+complement. It does not belong to duality for posets, which has no
+"not" in it.
+
+**A third level underneath.** `x ∈ S ∪ T` is "or", `x ∈ S ∩ T` is
+"and", `x ∈ Sᶜ` is "not". De Morgan for sets is De Morgan for "and",
+"or", "not". The same duality exchanges `∀` with `∃`
+(`compl_iUnion`, `compl_iInter`).
+
+**Mathlib** (local copy, read):
+
+- For lattices, where `⊔` and `⊓` stand for `∪` and `∩`, it uses
+  `@[to_dual]`: `le_sup_left` is written and `inf_le_left` is generated
+  (`Order/Lattice.lean`, 115 uses; `Order/CompleteLattice/Basic.lean`,
+  154).
+- For sets as such it does not: `Data/Set/Basic.lean` has no `to_dual`.
+  `union_comm` is proved from `or_comm` and `inter_comm` from
+  `and_comm`, each by hand, as in his `Algebra.lean`.
+
+**Status:** answered. Nothing changed in `Aim/`. Four `sorry` remain in
+`Complement.lean`; the three lemmas used above compile.
+
+### Q203. The dual as a call: the upper theorem at `OrderDual X` (11 December 2026)
+
+**His words.** "The meta programming is straight out. I had wanted
+something like this : Say i was proving IsMinimal.eq_of_isLeast then my
+proof would be have orderDual := OrderDual IsMaximal.eq_of_isGreatest hb
+ha S a b or something like that. like a mk ot to op. Then exat orderDual
+args if necessary. Something like that"
+
+**Decided by him.** No metaprogramming (`to_dual` of Q201 is out).
+
+**Answer.** What he describes works, nearly word for word. Scratch,
+on his `Bounds.lean`:
+
+```lean
+lemma IsMinimal.eq_of_isLeast {X : Type u} [LE X]
+  {S : Set X} {a b : X} (hb : IsMinimal S b) (ha : IsLeast S a) : b = a := by
+  have orderDual := IsMaximal.eq_of_isGreatest (X := OrderDual X) hb ha
+  exact orderDual
+```
+
+After the `have` the InfoView shows `orderDual : b = a`. No `toDual`,
+no dictionary lemma, no carried set.
+
+**The setup is ten lines.**
+
+```lean
+def OrderDual (X : Type u) : Type u := X
+
+instance {X : Type u} [LE X] : LE (OrderDual X) where
+  le := fun a b => @LE.le X _ b a
+
+instance {X : Type u} [LE X] [IsLEAntisymm X] : IsLEAntisymm (OrderDual X) where
+  le_antisymm := by
+    intro a b hab hba
+    exact le_antisymm (F := X) hba hab
+```
+
+One more instance of that size for each further law used (reflexive,
+transitive, total).
+
+**Why it works.** `OrderDual X` is a second name for the type `X`, with
+its own `≤`. `IsMinimal S b` in `X` and `IsMaximal S b` in `OrderDual X`
+unfold to the same proposition, because `x ≤ b` in the dual is defined
+as `b ≤ x` in `X`. `(X := OrderDual X)` tells Lean which type to read
+the theorem at; Lean unfolds both sides and finds them equal. This is
+the difference from Q197, where the dual was a structure and Lean could
+not see through it.
+
+**All ten lower-side theorems of `Bounds.lean` that have an upper twin
+compile as one call each:** `bddBelow_of_mem_lowerBounds`,
+`IsGLB.mem_lowerBounds`, `IsGLB.ge_of_mem_lowerBounds`, `IsGLB.bddBelow`,
+`IsLeast.isGLB`, `IsGLB.isLeast_of_mem`, `IsLeast.unique`, `IsGLB.unique`,
+`IsLeast.isMinimal`, `IsMinimal.eq_of_isLeast`. For example
+`exact IsLUB.unique (X := OrderDual X) ha hb`.
+
+**It depends on the definitions being mirror images.** His are:
+`IsMinimal` is `IsMaximal` with `x ≤ a` for `a ≤ x`, letter for letter.
+A lower definition written in another shape would not unfold to the
+upper one, and the call would fail with a type mismatch.
+
+**The safety check that passed.** The upper theorem called without
+`(X := OrderDual X)` on a lower hypothesis is refused:
+`The argument h has type IsGLB S a but is expected to have type IsLUB ?S ?a`.
+
+**The danger, also seen in scratch.** Lean accepted this:
+
+```lean
+example {X : Type u} [LE X] (a : X) (b : OrderDual X) (h : a ≤ b) : b ≤ a := by
+  exact h
+```
+
+With `a` in `X` and `b` in the dual, `a ≤ b` and `b ≤ a` came out as
+the same statement. Because the dual is only a second name, Lean lets
+an element of one stand where the other is expected and says nothing.
+A statement that mixes the two types can mean something other than what
+it reads. Rule that avoids it: `OrderDual X` appears only inside
+`(X := OrderDual X)` in a proof, never as the type of a variable in a
+statement. Mathlib uses the same definition and guards it with
+`toDual` and `ofDual`.
+
+**Status:** his wanted form works. Scratch only (`DualCall.lean`);
+nothing in `Aim/`.
+
+### Q204. The dual order added; a TODO for comprehension by predicate (11 December 2026)
+
+**His words.** "You add it", and then: "Normally i'd say i'd write it but
+there isn't much there. I do want to add a todo for the set
+comprehension by predicate and not predicates applied and develop a
+library of preds to do things with."
+
+**Added by Claude at his request.**
+
+- `Aim/OrderTheory/OrderDual.lean`: `OrderDual X` (a second name for
+  `X`), its `≤` (`a ≤ b` in the dual is `b ≤ a` in `X`), and the instance
+  that antisymmetry holds in the dual. The module comment gives the form
+  of use and the rule of Q203: write `OrderDual X` only inside
+  `(X := OrderDual X)` in a proof, never as the type of a variable in a
+  statement.
+- One import line in `OrderTheoryAggregator.lean`, and "the dual order"
+  in its list.
+
+**Not added.** Instances for the other laws (reflexive, transitive,
+total): none is needed yet. His lower-side proofs in `Bounds.lean` are
+as he wrote them.
+
+**Checks.** `lake build` of the whole project completes (228 jobs). The
+example in the module comment compiles in scratch against the real
+file, and so does `exact IsLUB.unique (X := OrderDual X) ha hb` for
+`IsGLB.unique`. Conventions check passes (249 files).
+
+**The TODO.** SET-004 in `TODO.md`, "Set-builder by a named predicate,
+and a library of predicates", status planned. His sentence is quoted
+there. The scope is Claude's reading and is marked so:
+
+- a set formed from a predicate passed whole, `setOf P`, beside
+  `{x | P x}` where the predicate is applied to a variable;
+- a library of predicates on elements, with operations on them.
+
+Found while writing it: `setOf` exists already, in
+`Constructions/TypedSet/TypedSet.lean`; `{x | p}` is notation for
+`setOf fun x => p`. `Aim/SetTheory/Predicates.lean` is about predicates
+of sets (`Nonempty`, `Disjoint`), a different thing.
+
+**Also recorded in BND-001:** the dual order exists; metaprogramming for
+duality is ruled out by him.
+
+**Status:** done as asked. He confirmed SET-004's scope the same day
+("Yes, that's it"). The points under "Not decided" in the item are still
+open.
+
+### Q205. What comes after Bounds? (11 December 2026)
+
+**His words.** "What comes after Bounds?"
+
+**Answer, from his own order of work (Q186, BND-001).**
+
+1. **`Completeness.lean`, the last two of the twenty.** Both are stated
+   and open.
+   - `exists_mem_gt_of_lt_isLUB` (line 83): if `a` is the least upper
+     bound of `S` and `b < a`, some element of `S` is above `b`. Needs a
+     total order, not completeness. The lemmas about `<` it leans on are
+     in `TotalOrder.lean` and proved: `not_le`, `not_lt`,
+     `lt_of_not_ge`.
+   - `exists_isGLB` (line 69): a nonempty set bounded below has a
+     greatest lower bound, from the least-upper-bound property applied
+     to the set of lower bounds. Marked in Q186 as the hardest of the
+     twenty.
+2. **The 30 new order theory items of Q182:** subset and inclusion laws,
+   infimum ≤ supremum, comparison of suprema, union, intersection,
+   difference, the pairwise maximum and minimum sets. None is stated
+   yet, and BND-001 leaves "who writes the statements" undecided.
+3. **The arithmetic, in analysis:** the ε forms, `abs x ≤ M`, translation
+   and dilation, suprema of `A + B`, `c A`, `-A`. This is where he said
+   "the actual analysis starts".
+
+**About the dual order and step 1.** `OrderDual` does not give
+`exists_isGLB` for free. Completeness of the dual is the
+greatest-lower-bound property of `X`, which is the thing to be proved.
+
+**Status:** answered. Next proof by his order:
+`exists_mem_gt_of_lt_isLUB`.
+
+### Q206. Where the dual order makes sense for sup and inf proofs (11 December 2026)
+
+**His words.** "I was going to use it on sup/inf proofs where it made
+sense."
+
+**Where it makes sense.** Any pair of statements that mention only the
+order and sets, where the lower statement is the upper one with `≤`
+turned round. Prove the supremum statement by hand; the infimum
+statement is one call at `(X := OrderDual X)`. Of what is coming: the
+subset laws, comparison of suprema and of infima, union and
+intersection, and the twin of the approximation lemma.
+
+**What `OrderDual.lean` lacks for that.** It has antisymmetry only. A
+theorem stated over `[TotalOrder X]` or `[PartialOrder X]` can be called
+at the dual only if the dual is known to be a total or partial order.
+Tried in scratch, exit 0, about 30 lines:
+
+- `LT (OrderDual X)`: `a < b` in the dual is `b < a` in `X`;
+- the dual of a reflexive, transitive, total order is reflexive,
+  transitive, total; the link between `<` and `≤` holds in the dual;
+- from these, `Preorder`, `PartialOrder` and `TotalOrder` for the dual,
+  each an instance with nothing to fill in.
+
+With them this compiles:
+
+```lean
+proposition exists_mem_lt_of_isGLB_lt {X : Type u} [TotalOrder X]
+  {S : Set X} {a b : X} (hb : a < b) (h : IsGLB S a) : ∃ x : X, x ∈ S ∧ x < b := by
+  exact exists_mem_gt_of_lt_isLUB (X := OrderDual X) hb h
+```
+
+That statement is not in the project; it is the lower twin of
+`exists_mem_gt_of_lt_isLUB`.
+
+**Where it does not make sense.**
+
+- `exists_isGLB` (Q205): completeness of the dual is the thing to prove.
+- A statement with both sides in it, such as infimum ≤ supremum: it is
+  its own dual, so there is no second theorem to get.
+- The arithmetic. The dual of an ordered field is not an ordered field:
+  in the dual the "positive" elements are the negative ones, and a
+  product of two negatives is not negative. There the map that turns the
+  order round is `x ↦ -x`, and the tool is the reflected set `-A`:
+  the infimum of `A` is minus the supremum of `-A`. This is the
+  "reflection" item of BND-001. It is to an ordered field what the
+  complement is to sets (Q202).
+
+**A condition on the statements.** The lower statement has to be the
+mirror image, the order of the arguments included. `b ≤ a` for `a ≤ b`,
+`a < b` for `b < a`.
+
+**Status:** answered. The 30 lines are in scratch (`DualTotal.lean`),
+not in `OrderDual.lean`. He writes them himself ("I'll write them",
+11 December 2026); Claude verifies.
+
+### Q207. What "`Set.Nonempty` (definition, not yet written)" means (12 December 2026)
+
+**His question:** the comment block at `Aim/OrderTheory/Completeness.lean`
+lines 48 to 59 says `Set.Nonempty` is a "definition, not yet written".
+What does that mean?
+
+**Answer.** It is a note left for later, and it is out of date.
+
+- The comment went in on 24 November 2026 (commit `da56c0c`). On that day
+  the project had no name for "`S` has an element", so the axiom
+  `IsOrderComplete` wrote it out: `∃ x : X, x ∈ S`. The comment says: when
+  the name exists, the axiom can be written with it.
+- The name was written three days later, 27 November (commit `f820f17`).
+  It is `Set.Nonempty` at `Aim/SetTheory/Predicates.lean:18`:
+  `def Nonempty (S : Set X) : Prop := ∃ x, x ∈ S`. `SetOrder.lean`, the
+  metric files and `IndexSets.lean` already use it.
+- So "not yet written" is no longer true. The comment was not updated.
+
+**What the restated form would change.** Nothing in the mathematics.
+`S.Nonempty` unfolds to `∃ x, x ∈ S`, `BddAbove S` to
+`∃ b, IsUpperBound S b`, and `IsLUB` is the name `IsLeastUpperBound`
+abbreviates (`Bounds.lean:155`). Checked in scratch
+(`NonemptyCheck.lean`, exit 0): the axiom as it stands accepts
+`hne : S.Nonempty` and `hbdd : BddAbove S` and returns
+`∃ a, IsLUB S a`, and `S.Nonempty ↔ ∃ x, x ∈ S` is proved by `rfl`.
+
+**One thing needed to use it there.** `Completeness.lean` imports
+`Bounds` and `Between`, and neither imports `Predicates`. Without
+`import Aim.SetTheory.Predicates` the dot form fails (scratch
+`NonemptyCheck2.lean`): "Invalid field `Nonempty`: The environment does
+not contain `Function.Nonempty`". Lean says `Function` because it has
+unfolded `Set X` to `X → Prop` while looking for the name.
+
+**Effect on his two open proofs.** None either way. With
+`hne : S.Nonempty`, `obtain ⟨x, hx⟩ := hne` works exactly as it does on
+`∃ x : X, x ∈ S`.
+
+**Status:** answered. `Completeness.lean` not changed. Whether to
+restate the axiom and `exists_isGLB` with `S.Nonempty`, or only delete
+the comment, is his choice; no file outside `Completeness.lean` supplies
+the field `exists_isLeastUpperBound` yet, so a restatement breaks
+nothing.
+
+### Q208. `obtain ⟨x, hx⟩ := hne` against `have witness := Classical.choose hne` (12 December 2026)
+
+**His question:** what is the difference in Lean between
+
+```lean
+obtain ⟨x, hx⟩ := hne
+have witness := Classical.choose hne
+```
+
+with `hne : ∃ x : X, x ∈ S`.
+
+**Answer.** `obtain` opens the proof and hands over both things in it.
+`Classical.choose` leaves the proof closed and picks an element with an
+axiom; the fact about that element has to be fetched separately.
+
+| | `obtain ⟨x, hx⟩ := hne` | `have witness := Classical.choose hne` |
+|---|---|---|
+| What appears | `x : X` and `hx : x ∈ S` | `witness : X` only |
+| `hne` afterwards | gone, used up | still there |
+| The fact `∈ S` | `hx` | `Classical.choose_spec hne`, about `Classical.choose hne` |
+| Axiom used | none | `Classical.choice` |
+| Goal may be | a proposition only | anything, a value of `X` included |
+| Textbook sentence | "Let `x` be an element of `S`." | "Let `c` be the function that picks an element of each nonempty set." |
+
+Checked in scratch (`ObtainVsChoose.lean`).
+
+**The trap in the second line as written.** `have` keeps the type of
+`witness` and forgets how it was made. So Lean no longer knows that
+`witness` is `Classical.choose hne`, and the next step fails:
+
+```lean
+have witness := Classical.choose hne
+have hw : witness ∈ S := Classical.choose_spec hne
+```
+
+> Type mismatch: `Classical.choose_spec hne` has type
+> `Classical.choose hne ∈ S` but is expected to have type `witness ∈ S`
+
+After that `have` he holds an element of `X` about which nothing is
+known. The form that works does not name the element:
+
+```lean
+have hw := Classical.choose_spec hne     -- hw : Classical.choose hne ∈ S
+```
+
+**Why `obtain` needs no axiom.** A proof of `∃ x, x ∈ S` is built from
+a witness and a fact (`⟨a, h⟩`, Q192). `obtain` is the reverse step: to
+prove a proposition from `hne`, it is enough to prove it for an
+arbitrary `x` with `hx : x ∈ S`. That is the elimination rule of `∃`,
+and it is the same as the mathematician's "let `x ∈ S`".
+
+**Why `obtain` cannot make a value.** The rule only reaches
+propositions. With goal `⊢ X` it fails: "recursor `Exists.casesOn` can
+only eliminate into `Prop`". A proof of `∃` is not allowed to tell a
+program which element it used. To define a function that returns an
+element, `Classical.choose` is the only way, and the definition is
+marked `noncomputable`. This is what `Set.Nonempty.some`
+(`Aim/SetTheory/Predicates.lean:22`) does, with
+`Nonempty.some_mem` (`Aim/SetTheory/Theorems/Predicates.lean:10`) for
+the fact.
+
+**Which to use.** Inside a proof: `obtain`. In a definition that must
+return an element: `Classical.choose`, or `hS.some` and `hS.some_mem`.
+For his two open proofs in `Completeness.lean` the goals are
+propositions, so `obtain`.
+
+**Status:** answered. Axiom check: the `obtain` proof "does not depend
+on any axioms"; the `choose` proof "depends on axioms:
+[Classical.choice]".
+
+### Q209. `exists_isGLB`: how to show the lower bounds are nonempty (12 December 2026)
+
+**His question:** "how do i show the lbs are non-empty", with this start:
+
+```lean
+  obtain ⟨x, hx⟩ := hne
+  unfold BddBelow at hbdd
+  obtain ⟨lx, hl⟩ := hbdd
+```
+
+**Answer.** It was already in his hands, and the second `obtain` took it
+apart. `BddBelow S` is by definition `∃ b : X, b ∈ lowerBounds S`
+(`Bounds.lean:97`). That sentence is "the set of lower bounds of `S` is
+nonempty", word for word. After `unfold BddBelow at hbdd` the InfoView
+shows `hbdd : ∃ b, b ∈ lowerBounds S`.
+
+Two ways to have it at the point where the axiom asks for it:
+
+- do not `obtain` it; pass `hbdd` to the axiom as it is; or
+- after the `obtain`, put it back together (Q192, witness first):
+
+```lean
+  have hlbne : ∃ b : X, b ∈ lowerBounds S := ⟨lx, hl⟩
+```
+
+Both checked in scratch (`LbsNonempty.lean`). The `unfold` is for the
+eye only; `obtain` sees through `BddBelow` without it.
+
+**What `obtain` is for and not for.** `obtain` on a hypothesis is the
+right move when the proof needs the element. Here the proof never uses
+`lx`; it only needs the fact that some lower bound exists, to hand to
+`IsOrderComplete`. `x` is different: `x` is used (next point).
+
+**A slip in his plan comments.** The plan says "x must be in lower
+bounds S". It is not: `x ∈ S`, and an element of `S` is in general not a
+lower bound of `S`. What is true is the line after it: `x` is an upper
+bound of `lowerBounds S`, because every lower bound of `S` is `≤` every
+element of `S`. So the two hypotheses change places:
+
+| Hypothesis about `S` | Gives, about `lowerBounds S` |
+|---|---|
+| `hbdd : BddBelow S` | it is nonempty |
+| `hne`, through `x ∈ S` | it is bounded above, by `x` |
+
+**The shape the axiom asks for.** The second argument of
+`IsOrderComplete.exists_isLeastUpperBound` is
+`∃ b : X, IsUpperBound (lowerBounds S) b`, written with `IsUpperBound`,
+not with `∈ upperBounds`.
+
+**Status:** answered; the nonemptiness only. The rest of the proof is
+his. `Completeness.lean` on disk still has `sorry` at line 71 (his text
+is not saved or not yet in the file).
+
+### Q210. `exists_isGLB`: how to show the lower bounds have an upper bound (12 December 2026)
+
+**His question:** "How do i show the lowers have an upper", with this
+attempt after `obtain ⟨x, hx⟩ := hne`:
+
+```lean
+  unfold IsGLB
+  unfold IsGreatest
+  have gg := hbdd.2 x
+  have hub := IsUpperBound S gg
+  have hh := hub hx
+  constructor
+  . sorry
+  . exact x
+```
+
+**Answer.** The upper bound is `x` itself, the element of `S` he already
+holds. The claim to state is
+
+```lean
+  have hxub : IsUpperBound (lowerBounds S) x := by
+```
+
+`IsUpperBound T x` unfolds to `∀ y, y ∈ T → y ≤ x`, so the proof begins
+`intro y hy` and the state is
+
+```
+hx : x ∈ S
+y : X
+hy : y ∈ lowerBounds S
+⊢ y ≤ x
+```
+
+`hy` says `y` is a lower bound of `S`, which unfolds to
+`∀ z, z ∈ S → y ≤ z`. It is a function (Q192): give it `x` and `hx` and
+it returns `y ≤ x`, which is the goal. In words: a lower bound of `S` is
+below every element of `S`, and `x` is one of them.
+
+Then the existence statement the axiom wants is the pair, witness first:
+`∃ b : X, IsUpperBound (lowerBounds S) b` from `x` and `hxub`.
+
+**What went wrong in the attempt, line by line** (run in scratch,
+`LowersUpper.lean`).
+
+- `have gg := hbdd.2 x`. `hbdd` is an `∃`. `.1` and `.2` open an `∧` or
+  a structure; they do not open an `∃` (Q208: a proof of `∃` may not
+  hand out its element except inside a proof of a proposition, by
+  `obtain`). Lean's first pass let the line through and showed
+  `gg : x ∈ S → hbdd.1 ≤ x`; the kernel then refused the whole theorem:
+  "(kernel) invalid projection `hbdd.1`". This corrects what Q193 said
+  about `.1` and `.2`: they see through `IsGreatest`, `upperBounds` and
+  `IsUpperBound`, and not through `∃`.
+- `have hub := IsUpperBound S gg`. Two things. `IsUpperBound S _` is a
+  statement, not a proof of it: `hub : Prop` in the InfoView. To claim
+  it, it goes after the colon: `have hub : IsUpperBound … := by …`. And
+  its second argument is an element of `X`; `gg` is a proof:
+  "The argument gg has type `x ∈ S → hbdd.1 ≤ x` of sort Prop but is
+  expected to have type X". Also the set is wrong: the claim is about
+  `lowerBounds S`, not `S`.
+- `have hh := hub hx`: "Function expected at hub but this term has type
+  Prop". A consequence of the line before.
+- `constructor` then `exact x`. `constructor` on
+  `∃ a, a ∈ lowerBounds S ∧ a ∈ upperBounds (lowerBounds S)` asks for
+  the witness `a` now, and `exact x` answers `x`. But `x` is only some
+  element of `S`; it is not the greatest lower bound. (Take
+  `S = {1, 2}` and `x = 2`.) The witness is the element the axiom hands
+  back. So `constructor` comes after the axiom has been called, not
+  before.
+
+**Order of the proof.**
+
+1. `x` is an upper bound of `lowerBounds S` (this question).
+2. `lowerBounds S` is nonempty: `hbdd` (Q209).
+3. Call `IsOrderComplete.exists_isLeastUpperBound (lowerBounds S)` with
+   2 and 1, and `obtain ⟨a, ha⟩` from it.
+4. Only now the goal: the witness is `a`, and two facts about it remain.
+
+The `unfold IsGLB` and `unfold IsGreatest` at the top do no harm, but
+they belong at step 4, when the goal is what is being worked on.
+
+**Status:** answered; step 1 and the order. Steps 3 and 4 are his.
+
+### Q211. `exists_isGLB` proved; first attempt at `exists_mem_gt_of_lt_isLUB` (12 December 2026)
+
+**What he sent:** no words; this proof of the approximation property.
+
+```lean
+proposition exists_mem_gt_of_lt_isLUB {X : Type u} [TotalOrder X]
+  {S : Set X} {a b : X} (hb : b < a) (h : IsLUB S a) : ∃ x : X, x ∈ S ∧ b < x := by
+  constructor
+  . constructor
+    . apply mem_lowerBounds_iff.mpr
+      intro y hy
+      apply ha.le_of_mem_upperBounds
+      apply mem_upperBounds_iff.mpr
+      intro l hl
+      exact (mem_lowerBounds_iff.mp hl) y hy
+    . exact hb
+```
+
+**`exists_isGLB` first.** It is in `Completeness.lean` now and it is
+right. Checked by compiling the file up to the end of section 2 on its
+own (scratch `GlbOnly.lean`): exit 0, no `sorry`. The whole file does
+not build at the moment, because of the proof above.
+
+**Why the proof above fails.** The lines inside are the first bullet of
+the `exists_isGLB` proof, moved into a theorem they do not belong to.
+
+- Lean stops at `apply mem_lowerBounds_iff.mpr`: "could not unify the
+  conclusion `?m.23 ∈ lowerBounds ?m.22` with the goal `?w ∈ S`". The
+  goal there is "the witness is in `S`". Lower bounds do not occur in
+  this statement at all.
+- `ha` does not exist here. The hypothesis is called `h`.
+- `exact hb` would close `b < ?w` by making the witness `a`. But `a`
+  need not be in `S`: the supremum of the open interval `(0, 1)` is `1`.
+
+**The real difficulty: there is no witness to name.** `constructor` on
+an `∃` asks for the element first (the `?w` in the InfoView). In
+`exists_isGLB` the axiom handed one over. Here nothing does: `h` says
+`a` is the least upper bound, and that does not produce an element of
+`S`. So this proof cannot be direct. It is the textbook argument by
+contradiction:
+
+1. Suppose no element of `S` is greater than `b`.
+2. Then every `x ∈ S` has `x ≤ b`. This is the step that needs the
+   total order: from "not `b < x`" to "`x ≤ b`".
+3. So `b` is an upper bound of `S`.
+4. `a` is the least upper bound, so `a ≤ b`.
+5. That contradicts `b < a`.
+
+**The Lean moves, without the proof.**
+
+- Opening: `apply Classical.byContradiction` then `intro hno`. The
+  state becomes `hno : ¬∃ x, x ∈ S ∧ b < x` and `⊢ False`. `by_contra`
+  is not in this project ("unknown tactic", checked).
+- Step 2: `not_lt` (`TotalOrder.lean:73`), `¬ a < b ↔ b ≤ a`.
+- Using `hno`: it is a function from a proof of the `∃` to `False`. To
+  use it, build the `∃` it denies, from an `x`, its membership, and
+  `b < x`.
+- Step 3: `mem_upperBounds_iff`.
+- Step 4: `IsLUB.le_of_mem_upperBounds` (`Bounds.lean:250`).
+- Step 5: `not_le_of_gt` (`Preorder.lean:43`).
+
+A route with these compiles in scratch (`ApproxRoute.lean`, ten lines).
+He has not been shown it.
+
+**Status:** `exists_isGLB` done by him. The approximation property is
+open; the idea and the lemma names given, the proof left to him.

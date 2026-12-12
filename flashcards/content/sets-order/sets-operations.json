@@ -1,0 +1,521 @@
+[
+  {
+    "id": "aim.sets.operations.union",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define $S\\cup T$.",
+    "back": "$\\{x\\mid x\\in S\\lor x\\in T\\}$.",
+    "explanation": "Lean name: Set.union.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.inter",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define $S\\cap T$.",
+    "back": "$\\{x\\mid x\\in S\\land x\\in T\\}$.",
+    "explanation": "Lean name: Set.inter.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.inter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.sdiff",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the difference $S\\setminus T$.",
+    "back": "$\\{x\\mid x\\in S\\land x\\notin T\\}$.",
+    "explanation": "Lean name: Set.diff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.diff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.compl",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the complement $S^{c}$.",
+    "back": "$\\{x\\mid x\\notin S\\}$, taken in the ambient type $X$.",
+    "explanation": "Lean name: Set.compl.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.compl"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.symmdiff",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the symmetric difference $S\\mathbin{\\triangle}T$.",
+    "back": "$\\{x\\mid(x\\in S\\land x\\notin T)\\lor(x\\in T\\land x\\notin S)\\}$: the elements that belong to exactly one of the two sets.",
+    "explanation": "Lean name: Set.symmDiff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.symmDiff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.compl-lean",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "notation",
+    "difficulty": "foundation",
+    "front": "How is the complement of S written in the Lean sources?",
+    "back": "Sᶜ, a postfix, which is Set.compl S.",
+    "explanation": "The notation is scoped: it is available inside namespace Aim and after open scoped Aim.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Set.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.symmdiff-lean",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "notation",
+    "difficulty": "foundation",
+    "front": "How is the symmetric difference written in the Lean sources, and how does it bind against ∩?",
+    "back": "S ∆ T, which is Set.symmDiff S T. It binds as ∪ does, so ∩ binds tighter: S ∩ T ∆ U is (S ∩ T) ∆ U.",
+    "explanation": "Enderton and Halmos write it A + B.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Set.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.by-setbuilder",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "How is every set operation of the project defined, and how does a proof use one?",
+    "back": "By set-builder from membership. A proof cites the membership lemma of the operation and never unfolds the representation of a set.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Set.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-subset",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $S\\subseteq T\\iff\\forall x,\\ x\\in S\\Rightarrow x\\in T$.",
+    "back": "subset_def",
+    "explanation": "Lean name: Set.subset_def.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.subset_def"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-empty",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\notin\\varnothing$.",
+    "back": "notMem_empty",
+    "explanation": "Lean name: Set.notMem_empty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.notMem_empty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-univ",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in\\mathrm{univ}$.",
+    "back": "mem_univ",
+    "explanation": "Lean name: Set.mem_univ.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_univ"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-singleton",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in\\{a\\}\\iff x=a$.",
+    "back": "mem_singleton_iff",
+    "explanation": "Lean name: Set.mem_singleton_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_singleton_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-insert",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in\\mathrm{insert}\\ a\\ S\\iff x=a\\lor x\\in S$.",
+    "back": "mem_insert_iff",
+    "explanation": "Lean name: Set.mem_insert_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_insert_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-union",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in S\\cup T\\iff x\\in S\\lor x\\in T$.",
+    "back": "mem_union_iff",
+    "explanation": "Lean name: Set.mem_union_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_union_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-inter",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in S\\cap T\\iff x\\in S\\land x\\in T$.",
+    "back": "mem_inter_iff",
+    "explanation": "Lean name: Set.mem_inter_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_inter_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-sdiff",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in S\\setminus T\\iff x\\in S\\land x\\notin T$.",
+    "back": "mem_sdiff_iff",
+    "explanation": "Lean name: Set.mem_sdiff_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_sdiff_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-symmdiff",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in S\\mathbin{\\triangle}T\\iff(x\\in S\\land x\\notin T)\\lor(x\\in T\\land x\\notin S)$.",
+    "back": "mem_symmDiff_iff",
+    "explanation": "Lean name: Set.mem_symmDiff_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_symmDiff_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-compl",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in S^{c}\\iff x\\notin S$.",
+    "back": "mem_compl_iff",
+    "explanation": "Lean name: Set.mem_compl_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_compl_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-iunion",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in\\bigcup_i S_i\\iff\\exists i,\\ x\\in S_i$.",
+    "back": "mem_iUnion_iff",
+    "explanation": "Lean name: Set.mem_iUnion_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_iUnion_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-iinter",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in\\bigcap_i S_i\\iff\\forall i,\\ x\\in S_i$.",
+    "back": "mem_iInter_iff",
+    "explanation": "Lean name: Set.mem_iInter_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_iInter_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-biunion",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in\\bigcup_{i\\in J}S_i\\iff\\exists i,\\ i\\in J\\land x\\in S_i$.",
+    "back": "mem_biUnion_iff",
+    "explanation": "Lean name: Set.mem_biUnion_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_biUnion_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-biinter",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in\\bigcap_{i\\in J}S_i\\iff\\forall i,\\ i\\in J\\Rightarrow x\\in S_i$.",
+    "back": "mem_biInter_iff",
+    "explanation": "Lean name: Set.mem_biInter_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_biInter_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-sunion",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in\\bigcup C\\iff\\exists S,\\ S\\in C\\land x\\in S$.",
+    "back": "mem_sUnion_iff",
+    "explanation": "Lean name: Set.mem_sUnion_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_sUnion_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-sinter",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Name the Lean lemma: $x\\in\\bigcap C\\iff\\forall S,\\ S\\in C\\Rightarrow x\\in S$.",
+    "back": "mem_sInter_iff",
+    "explanation": "Lean name: Set.mem_sInter_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean",
+      "declaration": "Set.mem_sInter_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  },
+  {
+    "id": "aim.sets.operations.name-rule",
+    "stage": 301,
+    "topic": "Union, intersection, difference and complement",
+    "subject": "sets",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "By what rule is a membership lemma named?",
+    "back": "mem, then the operation, then iff: mem_union_iff, mem_inter_iff, mem_sdiff_iff, mem_compl_iff. The one for $\\varnothing$ is a negation, so it is notMem_empty.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Theorems/Membership.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-operations"
+    ]
+  }
+]

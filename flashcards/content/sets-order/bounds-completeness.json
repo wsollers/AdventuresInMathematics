@@ -1,0 +1,167 @@
+[
+  {
+    "id": "aim.bounds.completeness.lub-property",
+    "stage": 319,
+    "topic": "Completeness, approximation and density",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "State the least-upper-bound property of an order.",
+    "back": "Every nonempty set that is bounded above has a least upper bound.",
+    "explanation": "Lean name: IsOrderComplete.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Completeness.lean",
+      "declaration": "IsOrderComplete"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-completeness"
+    ]
+  },
+  {
+    "id": "aim.bounds.completeness.lub-property-hypotheses",
+    "stage": 319,
+    "topic": "Completeness, approximation and density",
+    "subject": "bounds",
+    "type": "hypothesis",
+    "difficulty": "foundation",
+    "front": "Why does the least-upper-bound property ask that the set be nonempty and bounded above?",
+    "back": "A set with no upper bound has no least one. A supremum of the empty set would be a least element of the whole order, which the real numbers do not have.",
+    "explanation": "Lean name: IsOrderComplete.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Completeness.lean",
+      "declaration": "IsOrderComplete"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-completeness"
+    ]
+  },
+  {
+    "id": "aim.bounds.completeness.glb-from-lub",
+    "stage": 319,
+    "topic": "Completeness, approximation and density",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What does the least-upper-bound property give for sets that are bounded below?",
+    "back": "Every nonempty set that is bounded below has a greatest lower bound.",
+    "explanation": "Lean name: exists_isGLB. A theorem and not an axiom: apply the least-upper-bound property to the set of lower bounds.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Completeness.lean",
+      "declaration": "exists_isGLB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-completeness"
+    ]
+  },
+  {
+    "id": "aim.bounds.completeness.approximation",
+    "stage": 319,
+    "topic": "Completeness, approximation and density",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State the approximation property of a supremum.",
+    "back": "If $a$ is the supremum of $S$ and $b<a$, then some $x\\in S$ has $b<x$. Nothing smaller than the supremum is an upper bound.",
+    "explanation": "Lean name: exists_mem_gt_of_lt_isLUB.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Completeness.lean",
+      "declaration": "exists_mem_gt_of_lt_isLUB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-completeness"
+    ]
+  },
+  {
+    "id": "aim.bounds.completeness.approximation-needs",
+    "stage": 319,
+    "topic": "Completeness, approximation and density",
+    "subject": "bounds",
+    "type": "hypothesis",
+    "difficulty": "foundation",
+    "front": "What does the approximation property of a supremum need from the order?",
+    "back": "A total order. It does not need completeness: it holds for every supremum, however it was obtained.",
+    "explanation": "Lean name: exists_mem_gt_of_lt_isLUB.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Completeness.lean",
+      "declaration": "exists_mem_gt_of_lt_isLUB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-completeness"
+    ]
+  },
+  {
+    "id": "aim.bounds.completeness.dense",
+    "stage": 319,
+    "topic": "Completeness, approximation and density",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a densely ordered type.",
+    "back": "Strictly between any two elements there is a third: $a<b\\Rightarrow\\exists c,\\ a<c<b$.",
+    "explanation": "Lean name: DenselyOrdered.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Completeness.lean",
+      "declaration": "DenselyOrdered"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-completeness"
+    ]
+  },
+  {
+    "id": "aim.bounds.completeness.complete-vs-dense",
+    "stage": 319,
+    "topic": "Completeness, approximation and density",
+    "subject": "bounds",
+    "type": "example",
+    "difficulty": "foundation",
+    "front": "Give an order that is complete and not dense, and one that is dense and not complete.",
+    "back": "The integers: complete, with nothing between $0$ and $1$. The rational numbers: dense, and $\\{x\\mid x^2<2\\}$ has no supremum.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Completeness.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-completeness"
+    ]
+  },
+  {
+    "id": "aim.bounds.completeness.epsilon-form",
+    "stage": 319,
+    "topic": "Completeness, approximation and density",
+    "subject": "bounds",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "State the $\\varepsilon$ form of \"$a$ is the supremum of $S$\" in an ordered field.",
+    "back": "$a$ is an upper bound of $S$, and for every $\\varepsilon>0$ some $x\\in S$ has $a-\\varepsilon<x$.",
+    "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Completeness.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-completeness"
+    ]
+  }
+]

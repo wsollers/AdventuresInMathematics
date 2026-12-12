@@ -1,0 +1,3500 @@
+{
+  "version": 1,
+  "title": "Sets, order, bounds, intervals and balls, relations",
+  "stages": [
+    {
+      "stage": 300,
+      "subject": "sets",
+      "title": "Sets, membership and inclusion",
+      "file": "sets-basics.json",
+      "card_ids": [
+        "aim.sets.basics.three-primitives",
+        "aim.sets.basics.ext",
+        "aim.sets.basics.setof",
+        "aim.sets.basics.subset",
+        "aim.sets.basics.empty",
+        "aim.sets.basics.univ",
+        "aim.sets.basics.singleton",
+        "aim.sets.basics.insert",
+        "aim.sets.basics.subset-refl",
+        "aim.sets.basics.subset-trans",
+        "aim.sets.basics.subset-antisymm",
+        "aim.sets.basics.eq-iff-subsets",
+        "aim.sets.basics.empty-subset",
+        "aim.sets.basics.subset-univ",
+        "aim.sets.basics.subset-union",
+        "aim.sets.basics.union-subset-iff",
+        "aim.sets.basics.inter-subset",
+        "aim.sets.basics.subset-inter-iff",
+        "aim.sets.basics.union-mono",
+        "aim.sets.basics.inter-mono",
+        "aim.sets.basics.prove-subset",
+        "aim.sets.basics.prove-equal"
+      ]
+    },
+    {
+      "stage": 301,
+      "subject": "sets",
+      "title": "Union, intersection, difference and complement",
+      "file": "sets-operations.json",
+      "card_ids": [
+        "aim.sets.operations.union",
+        "aim.sets.operations.inter",
+        "aim.sets.operations.sdiff",
+        "aim.sets.operations.compl",
+        "aim.sets.operations.symmdiff",
+        "aim.sets.operations.compl-lean",
+        "aim.sets.operations.symmdiff-lean",
+        "aim.sets.operations.by-setbuilder",
+        "aim.sets.operations.name-subset",
+        "aim.sets.operations.name-empty",
+        "aim.sets.operations.name-univ",
+        "aim.sets.operations.name-singleton",
+        "aim.sets.operations.name-insert",
+        "aim.sets.operations.name-union",
+        "aim.sets.operations.name-inter",
+        "aim.sets.operations.name-sdiff",
+        "aim.sets.operations.name-symmdiff",
+        "aim.sets.operations.name-compl",
+        "aim.sets.operations.name-iunion",
+        "aim.sets.operations.name-iinter",
+        "aim.sets.operations.name-biunion",
+        "aim.sets.operations.name-biinter",
+        "aim.sets.operations.name-sunion",
+        "aim.sets.operations.name-sinter",
+        "aim.sets.operations.name-rule"
+      ]
+    },
+    {
+      "stage": 302,
+      "subject": "sets",
+      "title": "Laws of set algebra",
+      "file": "sets-algebra.json",
+      "card_ids": [
+        "aim.sets.algebra.union-comm",
+        "aim.sets.algebra.union-assoc",
+        "aim.sets.algebra.union-self",
+        "aim.sets.algebra.inter-comm",
+        "aim.sets.algebra.inter-assoc",
+        "aim.sets.algebra.inter-self",
+        "aim.sets.algebra.union-empty",
+        "aim.sets.algebra.inter-univ",
+        "aim.sets.algebra.union-univ",
+        "aim.sets.algebra.inter-empty",
+        "aim.sets.algebra.absorb-union",
+        "aim.sets.algebra.absorb-inter",
+        "aim.sets.algebra.distrib-inter-union",
+        "aim.sets.algebra.distrib-union-inter",
+        "aim.sets.algebra.compl-empty",
+        "aim.sets.algebra.compl-univ",
+        "aim.sets.algebra.compl-compl",
+        "aim.sets.algebra.de-morgan-union",
+        "aim.sets.algebra.de-morgan-inter",
+        "aim.sets.algebra.compl-reverses",
+        "aim.sets.algebra.compl-subset-iff",
+        "aim.sets.algebra.compl-injective",
+        "aim.sets.algebra.inter-compl",
+        "aim.sets.algebra.union-compl",
+        "aim.sets.algebra.compl-classical",
+        "aim.sets.algebra.sdiff-as-inter",
+        "aim.sets.algebra.sdiff-self",
+        "aim.sets.algebra.sdiff-empty",
+        "aim.sets.algebra.empty-sdiff",
+        "aim.sets.algebra.sdiff-univ",
+        "aim.sets.algebra.univ-sdiff",
+        "aim.sets.algebra.sdiff-subset",
+        "aim.sets.algebra.sdiff-mono"
+      ]
+    },
+    {
+      "stage": 303,
+      "subject": "sets",
+      "title": "Symmetric difference",
+      "file": "sets-symmetric-difference.json",
+      "card_ids": [
+        "aim.sets.symmetric-difference.as-differences",
+        "aim.sets.symmetric-difference.as-union-minus-inter",
+        "aim.sets.symmetric-difference.subset-union",
+        "aim.sets.symmetric-difference.comm",
+        "aim.sets.symmetric-difference.assoc",
+        "aim.sets.symmetric-difference.empty",
+        "aim.sets.symmetric-difference.self",
+        "aim.sets.symmetric-difference.univ",
+        "aim.sets.symmetric-difference.compl-self",
+        "aim.sets.symmetric-difference.compl-both",
+        "aim.sets.symmetric-difference.inter-distrib",
+        "aim.sets.symmetric-difference.eq-empty-iff",
+        "aim.sets.symmetric-difference.cancel",
+        "aim.sets.symmetric-difference.triangle",
+        "aim.sets.symmetric-difference.boolean-ring"
+      ]
+    },
+    {
+      "stage": 304,
+      "subject": "sets",
+      "title": "Collections, families and classes",
+      "file": "sets-collections.json",
+      "card_ids": [
+        "aim.sets.collections.collection",
+        "aim.sets.collections.family",
+        "aim.sets.collections.family-range",
+        "aim.sets.collections.family-ext",
+        "aim.sets.collections.family-pointwise",
+        "aim.sets.collections.family-vs-collection",
+        "aim.sets.collections.class",
+        "aim.sets.collections.proper-class",
+        "aim.sets.collections.iunion",
+        "aim.sets.collections.iinter",
+        "aim.sets.collections.biunion",
+        "aim.sets.collections.biinter",
+        "aim.sets.collections.sunion",
+        "aim.sets.collections.sinter",
+        "aim.sets.collections.three-unions",
+        "aim.sets.collections.binder-scope"
+      ]
+    },
+    {
+      "stage": 305,
+      "subject": "sets",
+      "title": "Indexed unions and intersections",
+      "file": "sets-indexed.json",
+      "card_ids": [
+        "aim.sets.indexed.subset-iunion",
+        "aim.sets.indexed.iunion-subset-iff",
+        "aim.sets.indexed.iinter-subset",
+        "aim.sets.indexed.subset-iinter-iff",
+        "aim.sets.indexed.iunion-mono",
+        "aim.sets.indexed.empty-index-union",
+        "aim.sets.indexed.empty-index-inter",
+        "aim.sets.indexed.inter-iunion",
+        "aim.sets.indexed.union-iinter",
+        "aim.sets.indexed.compl-iunion",
+        "aim.sets.indexed.compl-iinter",
+        "aim.sets.indexed.subset-sunion",
+        "aim.sets.indexed.sunion-subset-iff",
+        "aim.sets.indexed.sinter-subset",
+        "aim.sets.indexed.subset-sinter-iff",
+        "aim.sets.indexed.sunion-mono",
+        "aim.sets.indexed.sinter-anti",
+        "aim.sets.indexed.sunion-empty",
+        "aim.sets.indexed.sinter-empty",
+        "aim.sets.indexed.sinter-pair",
+        "aim.sets.indexed.sunion-range",
+        "aim.sets.indexed.sunion-union",
+        "aim.sets.indexed.sinter-union",
+        "aim.sets.indexed.iunion-comm",
+        "aim.sets.indexed.union-of-inters",
+        "aim.sets.indexed.biunion-empty",
+        "aim.sets.indexed.biunion-univ",
+        "aim.sets.indexed.biunion-singleton",
+        "aim.sets.indexed.biunion-union",
+        "aim.sets.indexed.biinter-union",
+        "aim.sets.indexed.more-indices",
+        "aim.sets.indexed.sdiff-biunion",
+        "aim.sets.indexed.sdiff-biunion-nonempty",
+        "aim.sets.indexed.sdiff-biinter",
+        "aim.sets.indexed.sunion-as-biunion",
+        "aim.sets.indexed.compl-sunion",
+        "aim.sets.indexed.compl-sinter",
+        "aim.sets.indexed.inter-sunion",
+        "aim.sets.indexed.union-sinter"
+      ]
+    },
+    {
+      "stage": 306,
+      "subject": "sets",
+      "title": "Power sets",
+      "file": "sets-powerset.json",
+      "card_ids": [
+        "aim.sets.powerset.powerset",
+        "aim.sets.powerset.mem",
+        "aim.sets.powerset.always-members",
+        "aim.sets.powerset.subset-iff",
+        "aim.sets.powerset.inter",
+        "aim.sets.powerset.union",
+        "aim.sets.powerset.union-strict",
+        "aim.sets.powerset.sdiff",
+        "aim.sets.powerset.empty",
+        "aim.sets.powerset.univ",
+        "aim.sets.powerset.singleton",
+        "aim.sets.powerset.sunion",
+        "aim.sets.powerset.sinter",
+        "aim.sets.powerset.collection-in-powerset",
+        "aim.sets.powerset.subsets-of-iff",
+        "aim.sets.powerset.iinter",
+        "aim.sets.powerset.iunion"
+      ]
+    },
+    {
+      "stage": 307,
+      "subject": "sets",
+      "title": "Pairs, ordered pairs and products",
+      "file": "sets-pairs-products.json",
+      "card_ids": [
+        "aim.sets.pairs-products.pair",
+        "aim.sets.pairs-products.mem-pair",
+        "aim.sets.pairs-products.pair-comm",
+        "aim.sets.pairs-products.pair-eq-iff",
+        "aim.sets.pairs-products.ordered-pair-law",
+        "aim.sets.pairs-products.ordered-vs-pair",
+        "aim.sets.pairs-products.kuratowski",
+        "aim.sets.pairs-products.product",
+        "aim.sets.pairs-products.product-lean",
+        "aim.sets.pairs-products.mem-prod",
+        "aim.sets.pairs-products.prod-mono"
+      ]
+    },
+    {
+      "stage": 308,
+      "subject": "sets",
+      "title": "Nonempty, disjoint and overlapping sets; covers",
+      "file": "sets-predicates-covers.json",
+      "card_ids": [
+        "aim.sets.predicates-covers.nonempty",
+        "aim.sets.predicates-covers.disjoint",
+        "aim.sets.predicates-covers.overlaps",
+        "aim.sets.predicates-covers.partially-overlaps",
+        "aim.sets.predicates-covers.disjoint-iff",
+        "aim.sets.predicates-covers.symmetric",
+        "aim.sets.predicates-covers.covers",
+        "aim.sets.predicates-covers.cover-inside",
+        "aim.sets.predicates-covers.subcover",
+        "aim.sets.predicates-covers.cover-in-order",
+        "aim.sets.predicates-covers.covers-elements",
+        "aim.sets.predicates-covers.covers-always",
+        "aim.sets.predicates-covers.covers-univ",
+        "aim.sets.predicates-covers.covers-mono",
+        "aim.sets.predicates-covers.covers-subset",
+        "aim.sets.predicates-covers.covers-union",
+        "aim.sets.predicates-covers.covers-trans",
+        "aim.sets.predicates-covers.covers-family"
+      ]
+    },
+    {
+      "stage": 309,
+      "subject": "order",
+      "title": "Order laws and kinds of order",
+      "file": "order-kinds.json",
+      "card_ids": [
+        "aim.order.kinds.reflexive",
+        "aim.order.kinds.transitive",
+        "aim.order.kinds.antisymmetric",
+        "aim.order.kinds.total",
+        "aim.order.kinds.strict-part",
+        "aim.order.kinds.law-per-class",
+        "aim.order.kinds.decidable",
+        "aim.order.kinds.preorder",
+        "aim.order.kinds.partial-order",
+        "aim.order.kinds.total-order",
+        "aim.order.kinds.ladder",
+        "aim.order.kinds.preorder-not-partial",
+        "aim.order.kinds.partial-not-total"
+      ]
+    },
+    {
+      "stage": 310,
+      "subject": "order",
+      "title": "Reasoning with strict and non-strict order",
+      "file": "order-reasoning.json",
+      "card_ids": [
+        "aim.order.reasoning.lt-irrefl",
+        "aim.order.reasoning.le-of-lt",
+        "aim.order.reasoning.ne-of-lt",
+        "aim.order.reasoning.lt-asymm",
+        "aim.order.reasoning.not-le-of-gt",
+        "aim.order.reasoning.not-lt-of-ge",
+        "aim.order.reasoning.lt-trans",
+        "aim.order.reasoning.mixed-transitivity",
+        "aim.order.reasoning.build-lt",
+        "aim.order.reasoning.le-of-eq",
+        "aim.order.reasoning.calc-chains",
+        "aim.order.reasoning.eq-iff-le-le",
+        "aim.order.reasoning.lt-of-le-of-ne",
+        "aim.order.reasoning.le-iff-lt-or-eq",
+        "aim.order.reasoning.lt-iff-le-and-ne",
+        "aim.order.reasoning.lt-of-le-of-ne-law",
+        "aim.order.reasoning.trichotomy",
+        "aim.order.reasoning.not-le",
+        "aim.order.reasoning.not-lt",
+        "aim.order.reasoning.lt-or-ge",
+        "aim.order.reasoning.ne-iff-lt-or-gt",
+        "aim.order.reasoning.not-le-needs-total"
+      ]
+    },
+    {
+      "stage": 311,
+      "subject": "order",
+      "title": "Comparable and incomparable elements",
+      "file": "order-comparability.json",
+      "card_ids": [
+        "aim.order.comparability.comparable",
+        "aim.order.comparability.incomparable",
+        "aim.order.comparability.comparable-properties",
+        "aim.order.comparability.comparable-not-transitive",
+        "aim.order.comparability.incomparable-properties",
+        "aim.order.comparability.either-or",
+        "aim.order.comparability.comparable-partial",
+        "aim.order.comparability.total-iff-comparable"
+      ]
+    },
+    {
+      "stage": 312,
+      "subject": "order",
+      "title": "Chains and antichains",
+      "file": "order-chains.json",
+      "card_ids": [
+        "aim.order.chains.chain",
+        "aim.order.chains.antichain",
+        "aim.order.chains.antichain-incomparable",
+        "aim.order.chains.small-sets",
+        "aim.order.chains.subsets",
+        "aim.order.chains.chain-pair",
+        "aim.order.chains.antichain-pair",
+        "aim.order.chains.chain-union",
+        "aim.order.chains.chain-nested-union",
+        "aim.order.chains.chain-and-antichain",
+        "aim.order.chains.univ-chain",
+        "aim.order.chains.chain-trichotomy",
+        "aim.order.chains.chain-maximal",
+        "aim.order.chains.antichain-maximal",
+        "aim.order.chains.maximal-elements-antichain"
+      ]
+    },
+    {
+      "stage": 313,
+      "subject": "order",
+      "title": "Maximum, minimum and betweenness",
+      "file": "order-max-min.json",
+      "card_ids": [
+        "aim.order.max-min.max",
+        "aim.order.max-min.min",
+        "aim.order.max-min.le-max",
+        "aim.order.max-min.min-le",
+        "aim.order.max-min.max-eq",
+        "aim.order.max-min.max-comm",
+        "aim.order.max-min.max-as-lub",
+        "aim.order.max-min.max-le-iff",
+        "aim.order.max-min.le-max-iff",
+        "aim.order.max-min.le-min-iff",
+        "aim.order.max-min.min-le-iff",
+        "aim.order.max-min.max-lt-iff",
+        "aim.order.max-min.lt-max-iff",
+        "aim.order.max-min.lt-min-iff",
+        "aim.order.max-min.min-lt-iff",
+        "aim.order.max-min.and-or-rule",
+        "aim.order.max-min.between",
+        "aim.order.max-min.strictly-between",
+        "aim.order.max-min.between-le"
+      ]
+    },
+    {
+      "stage": 314,
+      "subject": "order",
+      "title": "Comparing two sets",
+      "file": "order-set-comparisons.json",
+      "card_ids": [
+        "aim.order.set-comparisons.set-below",
+        "aim.order.set-comparisons.set-strictly-below",
+        "aim.order.set-comparisons.cofinal",
+        "aim.order.set-comparisons.coinitial",
+        "aim.order.set-comparisons.egli-milner",
+        "aim.order.set-comparisons.all-all-vs-all-some",
+        "aim.order.set-comparisons.below-as-bounds",
+        "aim.order.set-comparisons.strictly-below-disjoint",
+        "aim.order.set-comparisons.below-trans",
+        "aim.order.set-comparisons.below-trans-nonempty",
+        "aim.order.set-comparisons.egli-milner-laws"
+      ]
+    },
+    {
+      "stage": 315,
+      "subject": "order",
+      "title": "Sets ordered by inclusion",
+      "file": "order-inclusion.json",
+      "card_ids": [
+        "aim.order.inclusion.order-on-sets",
+        "aim.order.inclusion.upper-bound-collection",
+        "aim.order.inclusion.lower-bound-collection",
+        "aim.order.inclusion.smallest-member",
+        "aim.order.inclusion.largest-member",
+        "aim.order.inclusion.always-bounded",
+        "aim.order.inclusion.lub-is-union",
+        "aim.order.inclusion.glb-is-inter",
+        "aim.order.inclusion.lub-two-sets",
+        "aim.order.inclusion.has-smallest-iff",
+        "aim.order.inclusion.has-largest-iff",
+        "aim.order.inclusion.smallest-unique",
+        "aim.order.inclusion.union-not-member"
+      ]
+    },
+    {
+      "stage": 316,
+      "subject": "order",
+      "title": "Closure systems and closure operators",
+      "file": "order-closure.json",
+      "card_ids": [
+        "aim.order.closure.closure-system",
+        "aim.order.closure.contains-univ",
+        "aim.order.closure.generate",
+        "aim.order.closure.mem-generate",
+        "aim.order.closure.generate-contains-seed",
+        "aim.order.closure.generate-inside",
+        "aim.order.closure.generate-member",
+        "aim.order.closure.generate-smallest",
+        "aim.order.closure.generate-induction",
+        "aim.order.closure.generate-mono",
+        "aim.order.closure.generate-fixed",
+        "aim.order.closure.generate-twice",
+        "aim.order.closure.closure-operator",
+        "aim.order.closure.system-to-operator",
+        "aim.order.closure.operator-to-system",
+        "aim.order.closure.closure-systems",
+        "aim.order.closure.closure-system-inter",
+        "aim.order.closure.closure-uses"
+      ]
+    },
+    {
+      "stage": 317,
+      "subject": "bounds",
+      "title": "Bounds, extrema, suprema and infima",
+      "file": "bounds-definitions.json",
+      "card_ids": [
+        "aim.bounds.definitions.upper-bound",
+        "aim.bounds.definitions.lower-bound",
+        "aim.bounds.definitions.upper-bounds-set",
+        "aim.bounds.definitions.bdd-above",
+        "aim.bounds.definitions.bdd-below",
+        "aim.bounds.definitions.bounded",
+        "aim.bounds.definitions.greatest",
+        "aim.bounds.definitions.least",
+        "aim.bounds.definitions.lub",
+        "aim.bounds.definitions.lub-unfolded",
+        "aim.bounds.definitions.glb",
+        "aim.bounds.definitions.glb-unfolded",
+        "aim.bounds.definitions.maximal",
+        "aim.bounds.definitions.minimal",
+        "aim.bounds.definitions.greatest-vs-maximal",
+        "aim.bounds.definitions.which-must-belong",
+        "aim.bounds.definitions.majorant",
+        "aim.bounds.definitions.laws-needed",
+        "aim.bounds.definitions.duality"
+      ]
+    },
+    {
+      "stage": 318,
+      "subject": "bounds",
+      "title": "How bounds, suprema and maxima relate",
+      "file": "bounds-theorems.json",
+      "card_ids": [
+        "aim.bounds.theorems.strength-order",
+        "aim.bounds.theorems.greatest-is-lub",
+        "aim.bounds.theorems.lub-in-set",
+        "aim.bounds.theorems.lub-is-upper-bound",
+        "aim.bounds.theorems.lub-le-upper-bound",
+        "aim.bounds.theorems.least-is-glb",
+        "aim.bounds.theorems.glb-in-set",
+        "aim.bounds.theorems.glb-ge-lower-bound",
+        "aim.bounds.theorems.unique-greatest",
+        "aim.bounds.theorems.unique-lub",
+        "aim.bounds.theorems.greatest-is-maximal",
+        "aim.bounds.theorems.only-maximal",
+        "aim.bounds.theorems.mem-upper-bounds",
+        "aim.bounds.theorems.sup-no-max",
+        "aim.bounds.theorems.bounded-no-sup",
+        "aim.bounds.theorems.two-maximal",
+        "aim.bounds.theorems.bounds-of-empty",
+        "aim.bounds.theorems.subset-bounds",
+        "aim.bounds.theorems.union-bounds"
+      ]
+    },
+    {
+      "stage": 319,
+      "subject": "bounds",
+      "title": "Completeness, approximation and density",
+      "file": "bounds-completeness.json",
+      "card_ids": [
+        "aim.bounds.completeness.lub-property",
+        "aim.bounds.completeness.lub-property-hypotheses",
+        "aim.bounds.completeness.glb-from-lub",
+        "aim.bounds.completeness.approximation",
+        "aim.bounds.completeness.approximation-needs",
+        "aim.bounds.completeness.dense",
+        "aim.bounds.completeness.complete-vs-dense",
+        "aim.bounds.completeness.epsilon-form"
+      ]
+    },
+    {
+      "stage": 320,
+      "subject": "intervals",
+      "title": "Intervals and rays",
+      "file": "intervals-definitions.json",
+      "card_ids": [
+        "aim.intervals.definitions.naming",
+        "aim.intervals.definitions.icc",
+        "aim.intervals.definitions.ico",
+        "aim.intervals.definitions.ioc",
+        "aim.intervals.definitions.ioo",
+        "aim.intervals.definitions.ici",
+        "aim.intervals.definitions.ioi",
+        "aim.intervals.definitions.iic",
+        "aim.intervals.definitions.iio",
+        "aim.intervals.definitions.mem-lemmas",
+        "aim.intervals.definitions.what-order",
+        "aim.intervals.definitions.infinity",
+        "aim.intervals.definitions.icc-between"
+      ]
+    },
+    {
+      "stage": 321,
+      "subject": "intervals",
+      "title": "Intervals: inclusion, comparison and bounds",
+      "file": "intervals-theorems.json",
+      "card_ids": [
+        "aim.intervals.theorems.icc-nonempty",
+        "aim.intervals.theorems.icc-subset",
+        "aim.intervals.theorems.icc-subset-nonempty",
+        "aim.intervals.theorems.icc-below",
+        "aim.intervals.theorems.icc-strictly-below",
+        "aim.intervals.theorems.icc-egli-milner",
+        "aim.intervals.theorems.degenerate",
+        "aim.intervals.theorems.rays-meet",
+        "aim.intervals.theorems.ray-complement",
+        "aim.intervals.theorems.icc-inter",
+        "aim.intervals.theorems.bounds-icc",
+        "aim.intervals.theorems.bounds-ioo",
+        "aim.intervals.theorems.bounds-ico",
+        "aim.intervals.theorems.bounds-rays",
+        "aim.intervals.theorems.upper-bounds-ioo",
+        "aim.intervals.theorems.interval-characterised"
+      ]
+    },
+    {
+      "stage": 322,
+      "subject": "intervals",
+      "title": "Balls in a metric space",
+      "file": "balls.json",
+      "card_ids": [
+        "aim.intervals.balls.metric",
+        "aim.intervals.balls.open-ball",
+        "aim.intervals.balls.closed-ball",
+        "aim.intervals.balls.mem-open-ball",
+        "aim.intervals.balls.center-mem",
+        "aim.intervals.balls.open-ball-empty",
+        "aim.intervals.balls.open-ball-nonempty",
+        "aim.intervals.balls.closed-ball-zero",
+        "aim.intervals.balls.ball-inclusions",
+        "aim.intervals.balls.ball-on-line",
+        "aim.intervals.balls.interval-as-ball"
+      ]
+    },
+    {
+      "stage": 323,
+      "subject": "intervals",
+      "title": "Bounded sets, diameter and distance to a set",
+      "file": "bounded-sets.json",
+      "card_ids": [
+        "aim.intervals.bounded-sets.pair-distances",
+        "aim.intervals.bounded-sets.metric-bounded",
+        "aim.intervals.bounded-sets.bounded-by-balls",
+        "aim.intervals.bounded-sets.balls-bounded",
+        "aim.intervals.bounded-sets.finite-union-bounded",
+        "aim.intervals.bounded-sets.diameter",
+        "aim.intervals.bounded-sets.diameter-exists",
+        "aim.intervals.bounded-sets.diameter-mono",
+        "aim.intervals.bounded-sets.diameter-ball",
+        "aim.intervals.bounded-sets.diameter-ball-strict",
+        "aim.intervals.bounded-sets.diameter-union",
+        "aim.intervals.bounded-sets.set-distance",
+        "aim.intervals.bounded-sets.point-distance",
+        "aim.intervals.bounded-sets.distance-zero",
+        "aim.intervals.bounded-sets.distance-lipschitz",
+        "aim.intervals.bounded-sets.two-bounded"
+      ]
+    },
+    {
+      "stage": 324,
+      "subject": "relations",
+      "title": "Relations, domain, range and converse",
+      "file": "relations-basics.json",
+      "card_ids": [
+        "aim.relations.basics.relation",
+        "aim.relations.basics.set-laws-apply",
+        "aim.relations.basics.domain",
+        "aim.relations.basics.range",
+        "aim.relations.basics.converse",
+        "aim.relations.basics.converse-notation",
+        "aim.relations.basics.mem-domain",
+        "aim.relations.basics.mem-range",
+        "aim.relations.basics.inside-box",
+        "aim.relations.basics.subset-prod-iff",
+        "aim.relations.basics.domain-union",
+        "aim.relations.basics.domain-inter",
+        "aim.relations.basics.domain-inter-strict",
+        "aim.relations.basics.domain-sdiff",
+        "aim.relations.basics.domain-sdiff-strict",
+        "aim.relations.basics.why-union-exact",
+        "aim.relations.basics.range-union",
+        "aim.relations.basics.mem-converse",
+        "aim.relations.basics.converse-converse",
+        "aim.relations.basics.domain-converse",
+        "aim.relations.basics.converse-union"
+      ]
+    },
+    {
+      "stage": 325,
+      "subject": "relations",
+      "title": "Image and preimage",
+      "file": "relations-image.json",
+      "card_ids": [
+        "aim.relations.image.image",
+        "aim.relations.image.preimage",
+        "aim.relations.image.image-vs-range",
+        "aim.relations.image.preimage-laws",
+        "aim.relations.image.mem-image",
+        "aim.relations.image.mem-preimage",
+        "aim.relations.image.range-as-image",
+        "aim.relations.image.domain-as-preimage",
+        "aim.relations.image.preimage-as-image",
+        "aim.relations.image.function-range",
+        "aim.relations.image.function-image",
+        "aim.relations.image.function-preimage",
+        "aim.relations.image.one-definition",
+        "aim.relations.image.mem-function-range",
+        "aim.relations.image.mem-function-image",
+        "aim.relations.image.mem-function-preimage",
+        "aim.relations.image.function-range-as-image"
+      ]
+    },
+    {
+      "stage": 326,
+      "subject": "relations",
+      "title": "Relations that are graphs of functions",
+      "file": "relations-graphs.json",
+      "card_ids": [
+        "aim.relations.graphs.single-valued",
+        "aim.relations.graphs.total",
+        "aim.relations.graphs.total-on",
+        "aim.relations.graphs.total-two-meanings",
+        "aim.relations.graphs.total-on-iff",
+        "aim.relations.graphs.total-on-univ",
+        "aim.relations.graphs.graph",
+        "aim.relations.graphs.mem-graph",
+        "aim.relations.graphs.graph-properties",
+        "aim.relations.graphs.graph-injective",
+        "aim.relations.graphs.graph-iff",
+        "aim.relations.graphs.graph-exists",
+        "aim.relations.graphs.well-defined"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "aim.sets.basics.three-primitives",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "concept"
+    },
+    {
+      "id": "aim.sets.basics.ext",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.setof",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.subset",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.basics.empty",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.basics.univ",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.basics.singleton",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.basics.insert",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.basics.subset-refl",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.subset-trans",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.subset-antisymm",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.eq-iff-subsets",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.empty-subset",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.subset-univ",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.subset-union",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.union-subset-iff",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.inter-subset",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.subset-inter-iff",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.union-mono",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.inter-mono",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.basics.prove-subset",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "concept"
+    },
+    {
+      "id": "aim.sets.basics.prove-equal",
+      "stage": 300,
+      "topic": "Sets, membership and inclusion",
+      "type": "concept"
+    },
+    {
+      "id": "aim.sets.operations.union",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.operations.inter",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.operations.sdiff",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.operations.compl",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.operations.symmdiff",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.operations.compl-lean",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "notation"
+    },
+    {
+      "id": "aim.sets.operations.symmdiff-lean",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "notation"
+    },
+    {
+      "id": "aim.sets.operations.by-setbuilder",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "concept"
+    },
+    {
+      "id": "aim.sets.operations.name-subset",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-empty",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-univ",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-singleton",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-insert",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-union",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-inter",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-sdiff",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-symmdiff",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-compl",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-iunion",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-iinter",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-biunion",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-biinter",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-sunion",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-sinter",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.operations.name-rule",
+      "stage": 301,
+      "topic": "Union, intersection, difference and complement",
+      "type": "concept"
+    },
+    {
+      "id": "aim.sets.algebra.union-comm",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.union-assoc",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.union-self",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.inter-comm",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.inter-assoc",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.inter-self",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.union-empty",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.inter-univ",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.union-univ",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.inter-empty",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.absorb-union",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.absorb-inter",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.distrib-inter-union",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.distrib-union-inter",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.compl-empty",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.compl-univ",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.compl-compl",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.de-morgan-union",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.de-morgan-inter",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.compl-reverses",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.compl-subset-iff",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.compl-injective",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.inter-compl",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.union-compl",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.compl-classical",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "hypothesis"
+    },
+    {
+      "id": "aim.sets.algebra.sdiff-as-inter",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.sdiff-self",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.sdiff-empty",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.empty-sdiff",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.sdiff-univ",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.univ-sdiff",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.sdiff-subset",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.algebra.sdiff-mono",
+      "stage": 302,
+      "topic": "Laws of set algebra",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.as-differences",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.as-union-minus-inter",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.subset-union",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.comm",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.assoc",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.empty",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.self",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.univ",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.compl-self",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.compl-both",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.inter-distrib",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.eq-empty-iff",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.cancel",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.triangle",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.symmetric-difference.boolean-ring",
+      "stage": 303,
+      "topic": "Symmetric difference",
+      "type": "concept"
+    },
+    {
+      "id": "aim.sets.collections.collection",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.collections.family",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.collections.family-range",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.collections.family-ext",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.collections.family-pointwise",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.collections.family-vs-collection",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "concept"
+    },
+    {
+      "id": "aim.sets.collections.class",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.collections.proper-class",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.collections.iunion",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.collections.iinter",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.collections.biunion",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.collections.biinter",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.collections.sunion",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.collections.sinter",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.collections.three-unions",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "notation"
+    },
+    {
+      "id": "aim.sets.collections.binder-scope",
+      "stage": 304,
+      "topic": "Collections, families and classes",
+      "type": "notation"
+    },
+    {
+      "id": "aim.sets.indexed.subset-iunion",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.iunion-subset-iff",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.iinter-subset",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.subset-iinter-iff",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.iunion-mono",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.empty-index-union",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.empty-index-inter",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.inter-iunion",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.union-iinter",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.compl-iunion",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.compl-iinter",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.subset-sunion",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sunion-subset-iff",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sinter-subset",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.subset-sinter-iff",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sunion-mono",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sinter-anti",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sunion-empty",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sinter-empty",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sinter-pair",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sunion-range",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sunion-union",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sinter-union",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.iunion-comm",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.union-of-inters",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.biunion-empty",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.biunion-univ",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.biunion-singleton",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.biunion-union",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.biinter-union",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.more-indices",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sdiff-biunion",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sdiff-biunion-nonempty",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "hypothesis"
+    },
+    {
+      "id": "aim.sets.indexed.sdiff-biinter",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.sunion-as-biunion",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.compl-sunion",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.compl-sinter",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.inter-sunion",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.indexed.union-sinter",
+      "stage": 305,
+      "topic": "Indexed unions and intersections",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.powerset",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.powerset.mem",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.always-members",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.subset-iff",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.inter",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.union",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.union-strict",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.sets.powerset.sdiff",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.empty",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.univ",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.singleton",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.sunion",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.sinter",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.collection-in-powerset",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.subsets-of-iff",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.iinter",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.powerset.iunion",
+      "stage": 306,
+      "topic": "Power sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.pairs-products.pair",
+      "stage": 307,
+      "topic": "Pairs, ordered pairs and products",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.pairs-products.mem-pair",
+      "stage": 307,
+      "topic": "Pairs, ordered pairs and products",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.pairs-products.pair-comm",
+      "stage": 307,
+      "topic": "Pairs, ordered pairs and products",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.pairs-products.pair-eq-iff",
+      "stage": 307,
+      "topic": "Pairs, ordered pairs and products",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.pairs-products.ordered-pair-law",
+      "stage": 307,
+      "topic": "Pairs, ordered pairs and products",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.pairs-products.ordered-vs-pair",
+      "stage": 307,
+      "topic": "Pairs, ordered pairs and products",
+      "type": "concept"
+    },
+    {
+      "id": "aim.sets.pairs-products.kuratowski",
+      "stage": 307,
+      "topic": "Pairs, ordered pairs and products",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.pairs-products.product",
+      "stage": 307,
+      "topic": "Pairs, ordered pairs and products",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.pairs-products.product-lean",
+      "stage": 307,
+      "topic": "Pairs, ordered pairs and products",
+      "type": "notation"
+    },
+    {
+      "id": "aim.sets.pairs-products.mem-prod",
+      "stage": 307,
+      "topic": "Pairs, ordered pairs and products",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.pairs-products.prod-mono",
+      "stage": 307,
+      "topic": "Pairs, ordered pairs and products",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.predicates-covers.nonempty",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.predicates-covers.disjoint",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.predicates-covers.overlaps",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.predicates-covers.partially-overlaps",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.predicates-covers.disjoint-iff",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.predicates-covers.symmetric",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.predicates-covers.covers",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "definition"
+    },
+    {
+      "id": "aim.sets.predicates-covers.cover-inside",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "concept"
+    },
+    {
+      "id": "aim.sets.predicates-covers.subcover",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "concept"
+    },
+    {
+      "id": "aim.sets.predicates-covers.cover-in-order",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "concept"
+    },
+    {
+      "id": "aim.sets.predicates-covers.covers-elements",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.predicates-covers.covers-always",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.predicates-covers.covers-univ",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.predicates-covers.covers-mono",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.predicates-covers.covers-subset",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.predicates-covers.covers-union",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.predicates-covers.covers-trans",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.sets.predicates-covers.covers-family",
+      "stage": 308,
+      "topic": "Nonempty, disjoint and overlapping sets; covers",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.kinds.reflexive",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.kinds.transitive",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.kinds.antisymmetric",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.kinds.total",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.kinds.strict-part",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.kinds.law-per-class",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "concept"
+    },
+    {
+      "id": "aim.order.kinds.decidable",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "concept"
+    },
+    {
+      "id": "aim.order.kinds.preorder",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.kinds.partial-order",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.kinds.total-order",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.kinds.ladder",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "concept"
+    },
+    {
+      "id": "aim.order.kinds.preorder-not-partial",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "example"
+    },
+    {
+      "id": "aim.order.kinds.partial-not-total",
+      "stage": 309,
+      "topic": "Order laws and kinds of order",
+      "type": "example"
+    },
+    {
+      "id": "aim.order.reasoning.lt-irrefl",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.le-of-lt",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.ne-of-lt",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.lt-asymm",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.not-le-of-gt",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.not-lt-of-ge",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.lt-trans",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.mixed-transitivity",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.build-lt",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.le-of-eq",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.calc-chains",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "notation"
+    },
+    {
+      "id": "aim.order.reasoning.eq-iff-le-le",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.lt-of-le-of-ne",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.le-iff-lt-or-eq",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.lt-iff-le-and-ne",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.lt-of-le-of-ne-law",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "hypothesis"
+    },
+    {
+      "id": "aim.order.reasoning.trichotomy",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.not-le",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.not-lt",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.lt-or-ge",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.ne-iff-lt-or-gt",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.reasoning.not-le-needs-total",
+      "stage": 310,
+      "topic": "Reasoning with strict and non-strict order",
+      "type": "hypothesis"
+    },
+    {
+      "id": "aim.order.comparability.comparable",
+      "stage": 311,
+      "topic": "Comparable and incomparable elements",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.comparability.incomparable",
+      "stage": 311,
+      "topic": "Comparable and incomparable elements",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.comparability.comparable-properties",
+      "stage": 311,
+      "topic": "Comparable and incomparable elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.comparability.comparable-not-transitive",
+      "stage": 311,
+      "topic": "Comparable and incomparable elements",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.order.comparability.incomparable-properties",
+      "stage": 311,
+      "topic": "Comparable and incomparable elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.comparability.either-or",
+      "stage": 311,
+      "topic": "Comparable and incomparable elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.comparability.comparable-partial",
+      "stage": 311,
+      "topic": "Comparable and incomparable elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.comparability.total-iff-comparable",
+      "stage": 311,
+      "topic": "Comparable and incomparable elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.chain",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.chains.antichain",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.chains.antichain-incomparable",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.small-sets",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.subsets",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.chain-pair",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.antichain-pair",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.chain-union",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.chain-nested-union",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.chain-and-antichain",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.univ-chain",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.chain-trichotomy",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.chain-maximal",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.antichain-maximal",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.chains.maximal-elements-antichain",
+      "stage": 312,
+      "topic": "Chains and antichains",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.max",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.max-min.min",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.max-min.le-max",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.min-le",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.max-eq",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.max-comm",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.max-as-lub",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "concept"
+    },
+    {
+      "id": "aim.order.max-min.max-le-iff",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.le-max-iff",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.le-min-iff",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.min-le-iff",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.max-lt-iff",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.lt-max-iff",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.lt-min-iff",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.min-lt-iff",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.max-min.and-or-rule",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "concept"
+    },
+    {
+      "id": "aim.order.max-min.between",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.max-min.strictly-between",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.max-min.between-le",
+      "stage": 313,
+      "topic": "Maximum, minimum and betweenness",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.set-comparisons.set-below",
+      "stage": 314,
+      "topic": "Comparing two sets",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.set-comparisons.set-strictly-below",
+      "stage": 314,
+      "topic": "Comparing two sets",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.set-comparisons.cofinal",
+      "stage": 314,
+      "topic": "Comparing two sets",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.set-comparisons.coinitial",
+      "stage": 314,
+      "topic": "Comparing two sets",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.set-comparisons.egli-milner",
+      "stage": 314,
+      "topic": "Comparing two sets",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.set-comparisons.all-all-vs-all-some",
+      "stage": 314,
+      "topic": "Comparing two sets",
+      "type": "concept"
+    },
+    {
+      "id": "aim.order.set-comparisons.below-as-bounds",
+      "stage": 314,
+      "topic": "Comparing two sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.set-comparisons.strictly-below-disjoint",
+      "stage": 314,
+      "topic": "Comparing two sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.set-comparisons.below-trans",
+      "stage": 314,
+      "topic": "Comparing two sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.set-comparisons.below-trans-nonempty",
+      "stage": 314,
+      "topic": "Comparing two sets",
+      "type": "hypothesis"
+    },
+    {
+      "id": "aim.order.set-comparisons.egli-milner-laws",
+      "stage": 314,
+      "topic": "Comparing two sets",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.order-on-sets",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.upper-bound-collection",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.lower-bound-collection",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.smallest-member",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.largest-member",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.always-bounded",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.lub-is-union",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.glb-is-inter",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.lub-two-sets",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.has-smallest-iff",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.has-largest-iff",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.inclusion.smallest-unique",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "concept"
+    },
+    {
+      "id": "aim.order.inclusion.union-not-member",
+      "stage": 315,
+      "topic": "Sets ordered by inclusion",
+      "type": "concept"
+    },
+    {
+      "id": "aim.order.closure.closure-system",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.closure.contains-univ",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.generate",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.closure.mem-generate",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.generate-contains-seed",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.generate-inside",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.generate-member",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.generate-smallest",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.generate-induction",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.generate-mono",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.generate-fixed",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.generate-twice",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.closure-operator",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "definition"
+    },
+    {
+      "id": "aim.order.closure.system-to-operator",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.operator-to-system",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.closure-systems",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "example"
+    },
+    {
+      "id": "aim.order.closure.closure-system-inter",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.order.closure.closure-uses",
+      "stage": 316,
+      "topic": "Closure systems and closure operators",
+      "type": "concept"
+    },
+    {
+      "id": "aim.bounds.definitions.upper-bound",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.lower-bound",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.upper-bounds-set",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.bdd-above",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.bdd-below",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.bounded",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.greatest",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.least",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.lub",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.lub-unfolded",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.definitions.glb",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.glb-unfolded",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.definitions.maximal",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.minimal",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.definitions.greatest-vs-maximal",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "concept"
+    },
+    {
+      "id": "aim.bounds.definitions.which-must-belong",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "concept"
+    },
+    {
+      "id": "aim.bounds.definitions.majorant",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "notation"
+    },
+    {
+      "id": "aim.bounds.definitions.laws-needed",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "concept"
+    },
+    {
+      "id": "aim.bounds.definitions.duality",
+      "stage": 317,
+      "topic": "Bounds, extrema, suprema and infima",
+      "type": "concept"
+    },
+    {
+      "id": "aim.bounds.theorems.strength-order",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.greatest-is-lub",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.lub-in-set",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.lub-is-upper-bound",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.lub-le-upper-bound",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.least-is-glb",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.glb-in-set",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.glb-ge-lower-bound",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.unique-greatest",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.unique-lub",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.greatest-is-maximal",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.only-maximal",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.mem-upper-bounds",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.theorems.sup-no-max",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "example"
+    },
+    {
+      "id": "aim.bounds.theorems.bounded-no-sup",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "example"
+    },
+    {
+      "id": "aim.bounds.theorems.two-maximal",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "example"
+    },
+    {
+      "id": "aim.bounds.theorems.bounds-of-empty",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "concept"
+    },
+    {
+      "id": "aim.bounds.theorems.subset-bounds",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "concept"
+    },
+    {
+      "id": "aim.bounds.theorems.union-bounds",
+      "stage": 318,
+      "topic": "How bounds, suprema and maxima relate",
+      "type": "concept"
+    },
+    {
+      "id": "aim.bounds.completeness.lub-property",
+      "stage": 319,
+      "topic": "Completeness, approximation and density",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.completeness.lub-property-hypotheses",
+      "stage": 319,
+      "topic": "Completeness, approximation and density",
+      "type": "hypothesis"
+    },
+    {
+      "id": "aim.bounds.completeness.glb-from-lub",
+      "stage": 319,
+      "topic": "Completeness, approximation and density",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.completeness.approximation",
+      "stage": 319,
+      "topic": "Completeness, approximation and density",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.bounds.completeness.approximation-needs",
+      "stage": 319,
+      "topic": "Completeness, approximation and density",
+      "type": "hypothesis"
+    },
+    {
+      "id": "aim.bounds.completeness.dense",
+      "stage": 319,
+      "topic": "Completeness, approximation and density",
+      "type": "definition"
+    },
+    {
+      "id": "aim.bounds.completeness.complete-vs-dense",
+      "stage": 319,
+      "topic": "Completeness, approximation and density",
+      "type": "example"
+    },
+    {
+      "id": "aim.bounds.completeness.epsilon-form",
+      "stage": 319,
+      "topic": "Completeness, approximation and density",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.definitions.naming",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "notation"
+    },
+    {
+      "id": "aim.intervals.definitions.icc",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.definitions.ico",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.definitions.ioc",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.definitions.ioo",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.definitions.ici",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.definitions.ioi",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.definitions.iic",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.definitions.iio",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.definitions.mem-lemmas",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "notation"
+    },
+    {
+      "id": "aim.intervals.definitions.what-order",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.definitions.infinity",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.definitions.icc-between",
+      "stage": 320,
+      "topic": "Intervals and rays",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.theorems.icc-nonempty",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.theorems.icc-subset",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.theorems.icc-subset-nonempty",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "hypothesis"
+    },
+    {
+      "id": "aim.intervals.theorems.icc-below",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.theorems.icc-strictly-below",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.theorems.icc-egli-milner",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.theorems.degenerate",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.theorems.rays-meet",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.theorems.ray-complement",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.theorems.icc-inter",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.theorems.bounds-icc",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.theorems.bounds-ioo",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.theorems.bounds-ico",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.theorems.bounds-rays",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.theorems.upper-bounds-ioo",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.theorems.interval-characterised",
+      "stage": 321,
+      "topic": "Intervals: inclusion, comparison and bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.balls.metric",
+      "stage": 322,
+      "topic": "Balls in a metric space",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.balls.open-ball",
+      "stage": 322,
+      "topic": "Balls in a metric space",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.balls.closed-ball",
+      "stage": 322,
+      "topic": "Balls in a metric space",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.balls.mem-open-ball",
+      "stage": 322,
+      "topic": "Balls in a metric space",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.balls.center-mem",
+      "stage": 322,
+      "topic": "Balls in a metric space",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.balls.open-ball-empty",
+      "stage": 322,
+      "topic": "Balls in a metric space",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.balls.open-ball-nonempty",
+      "stage": 322,
+      "topic": "Balls in a metric space",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.balls.closed-ball-zero",
+      "stage": 322,
+      "topic": "Balls in a metric space",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.balls.ball-inclusions",
+      "stage": 322,
+      "topic": "Balls in a metric space",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.balls.ball-on-line",
+      "stage": 322,
+      "topic": "Balls in a metric space",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.balls.interval-as-ball",
+      "stage": 322,
+      "topic": "Balls in a metric space",
+      "type": "concept"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.pair-distances",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.metric-bounded",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.bounded-by-balls",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.balls-bounded",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.finite-union-bounded",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.diameter",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.diameter-exists",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.diameter-mono",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.diameter-ball",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.diameter-ball-strict",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.diameter-union",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.set-distance",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.point-distance",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "definition"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.distance-zero",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.distance-lipschitz",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.intervals.bounded-sets.two-bounded",
+      "stage": 323,
+      "topic": "Bounded sets, diameter and distance to a set",
+      "type": "concept"
+    },
+    {
+      "id": "aim.relations.basics.relation",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.basics.set-laws-apply",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "concept"
+    },
+    {
+      "id": "aim.relations.basics.domain",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.basics.range",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.basics.converse",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.basics.converse-notation",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "notation"
+    },
+    {
+      "id": "aim.relations.basics.mem-domain",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.basics.mem-range",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.basics.inside-box",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.basics.subset-prod-iff",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.basics.domain-union",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.basics.domain-inter",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.basics.domain-inter-strict",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.relations.basics.domain-sdiff",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.basics.domain-sdiff-strict",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.relations.basics.why-union-exact",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "concept"
+    },
+    {
+      "id": "aim.relations.basics.range-union",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.basics.mem-converse",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.basics.converse-converse",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.basics.domain-converse",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.basics.converse-union",
+      "stage": 324,
+      "topic": "Relations, domain, range and converse",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.image.image",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.image.preimage",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.image.image-vs-range",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "concept"
+    },
+    {
+      "id": "aim.relations.image.preimage-laws",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "concept"
+    },
+    {
+      "id": "aim.relations.image.mem-image",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.image.mem-preimage",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.image.range-as-image",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.image.domain-as-preimage",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.image.preimage-as-image",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.image.function-range",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.image.function-image",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.image.function-preimage",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.image.one-definition",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "concept"
+    },
+    {
+      "id": "aim.relations.image.mem-function-range",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.image.mem-function-image",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.image.mem-function-preimage",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.image.function-range-as-image",
+      "stage": 325,
+      "topic": "Image and preimage",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.graphs.single-valued",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.graphs.total",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.graphs.total-on",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.graphs.total-two-meanings",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "concept"
+    },
+    {
+      "id": "aim.relations.graphs.total-on-iff",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.graphs.total-on-univ",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.graphs.graph",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "definition"
+    },
+    {
+      "id": "aim.relations.graphs.mem-graph",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.graphs.graph-properties",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.graphs.graph-injective",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.graphs.graph-iff",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.graphs.graph-exists",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.relations.graphs.well-defined",
+      "stage": 326,
+      "topic": "Relations that are graphs of functions",
+      "type": "concept"
+    }
+  ]
+}

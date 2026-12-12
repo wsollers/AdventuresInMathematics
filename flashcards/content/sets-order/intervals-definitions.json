@@ -1,0 +1,267 @@
+[
+  {
+    "id": "aim.intervals.definitions.naming",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "notation",
+    "difficulty": "foundation",
+    "front": "How are the Lean names Icc, Ico, Ioc, Ioo, Ici, Ioi, Iic and Iio read?",
+    "back": "I for interval, then the left end, then the right end: c closed, o open, i infinite. So Ico a b is $[a,b)$ and Ioi a is $(a,\\infty)$.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.icc",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the closed interval $[a,b]$.",
+    "back": "$\\{x\\mid a\\le x\\land x\\le b\\}$.",
+    "explanation": "Lean name: Icc. The readable name is closedInterval.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Icc"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.ico",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the interval $[a,b)$.",
+    "back": "$\\{x\\mid a\\le x\\land x<b\\}$.",
+    "explanation": "Lean name: Ico. The readable name is closedOpenInterval.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Ico"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.ioc",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the interval $(a,b]$.",
+    "back": "$\\{x\\mid a<x\\land x\\le b\\}$.",
+    "explanation": "Lean name: Ioc. The readable name is openClosedInterval.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Ioc"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.ioo",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the open interval $(a,b)$.",
+    "back": "$\\{x\\mid a<x\\land x<b\\}$.",
+    "explanation": "Lean name: Ioo. The readable name is openInterval.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Ioo"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.ici",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the closed upper ray $[a,\\infty)$.",
+    "back": "$\\{x\\mid a\\le x\\}$.",
+    "explanation": "Lean name: Ici. The readable name is closedUpperRay.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Ici"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.ioi",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the open upper ray $(a,\\infty)$.",
+    "back": "$\\{x\\mid a<x\\}$.",
+    "explanation": "Lean name: Ioi. The readable name is openUpperRay.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Ioi"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.iic",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the closed lower ray $(-\\infty,b]$.",
+    "back": "$\\{x\\mid x\\le b\\}$.",
+    "explanation": "Lean name: Iic. The readable name is closedLowerRay.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Iic"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.iio",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the open lower ray $(-\\infty,b)$.",
+    "back": "$\\{x\\mid x<b\\}$.",
+    "explanation": "Lean name: Iio. The readable name is openLowerRay.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Iio"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.mem-lemmas",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "notation",
+    "difficulty": "foundation",
+    "front": "By what rule are the membership lemmas of the intervals named?",
+    "back": "mem, the interval, iff: mem_Icc_iff, mem_Ioo_iff, mem_Ici_iff and so on. Each says that membership is the endpoint condition.",
+    "explanation": "Lean name: mem_Icc_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "mem_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.what-order",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "What do the definitions of the intervals need from the type?",
+    "back": "Only the comparisons they write: $\\le$ for $[a,b]$ and the closed rays, $<$ for $(a,b)$ and the open rays, both for the half-open intervals. No law of order.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.infinity",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Is $\\infty$ an element in $[a,\\infty)$?",
+    "back": "No. A ray has one endpoint and no condition on the other side. The symbol only says so.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  },
+  {
+    "id": "aim.intervals.definitions.icc-between",
+    "stage": 320,
+    "topic": "Intervals and rays",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "State $x\\in[a,b]$ with betweenness.",
+    "back": "$x$ is between $a$ and $b$. And $x\\in(a,b)$ says that $x$ is strictly between $a$ and $b$.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-definitions"
+    ]
+  }
+]

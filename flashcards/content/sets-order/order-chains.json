@@ -1,0 +1,317 @@
+[
+  {
+    "id": "aim.order.chains.chain",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a chain.",
+    "back": "A set $S$ in which every two elements are comparable.",
+    "explanation": "Lean name: IsChain.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "IsChain"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.antichain",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define an antichain.",
+    "back": "A set $S$ in which $a\\le b$ holds between elements only when $a=b$.",
+    "explanation": "Lean name: IsAntichain.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "IsAntichain"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.antichain-incomparable",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Give the other usual form of \"antichain\".",
+    "back": "Different elements of $S$ are incomparable: $a\\ne b\\Rightarrow a\\parallel b$ for $a,b\\in S$.",
+    "explanation": "Lean name: isAntichain_iff_incomparable. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "isAntichain_iff_incomparable"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.small-sets",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Are $\\varnothing$ and $\\{a\\}$ chains? Antichains?",
+    "back": "Both are chains and both are antichains.",
+    "explanation": "Lean name: isChain_singleton. The chain $\\{a\\}$ needs reflexivity. The other three need no law.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "isChain_singleton"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.subsets",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Is a subset of a chain a chain? Of an antichain an antichain?",
+    "back": "Yes to both.",
+    "explanation": "Lean name: IsChain.subset. The second is IsAntichain.subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "IsChain.subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.chain-pair",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $\\{a,b\\}$ a chain?",
+    "back": "Exactly when $a$ and $b$ are comparable.",
+    "explanation": "Lean name: isChain_pair_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "isChain_pair_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.antichain-pair",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $\\{a,b\\}$ an antichain?",
+    "back": "Exactly when $a=b$ or $a\\parallel b$.",
+    "explanation": "Lean name: isAntichain_pair_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "isAntichain_pair_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.chain-union",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $S\\cup T$ a chain?",
+    "back": "When $S$ is a chain, $T$ is a chain, and every element of $S$ is comparable with every element of $T$.",
+    "explanation": "Lean name: isChain_union_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "isChain_union_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.chain-nested-union",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is the union of a collection of chains a chain?",
+    "back": "When the collection is nested: of any two members, one is a subset of the other.",
+    "explanation": "Lean name: isChain_sUnion. This is the step that arguments with Zorn's lemma use.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "isChain_sUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.chain-and-antichain",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How many elements can a set have that is a chain and an antichain?",
+    "back": "At most one: any two of its elements are equal.",
+    "explanation": "Lean name: IsChain.eq_of_isAntichain.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "IsChain.eq_of_isAntichain"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.univ-chain",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is the whole type a chain?",
+    "back": "Exactly when the order is total.",
+    "explanation": "Lean name: isChain_univ_iff_isLETotal. So in a total order every set is a chain: isChain_of_total.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "isChain_univ_iff_isLETotal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.chain-trichotomy",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What holds for two elements $a$, $b$ of a chain in a partial order?",
+    "back": "$a<b\\lor a=b\\lor b<a$.",
+    "explanation": "Lean name: IsChain.lt_trichotomy.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "IsChain.lt_trichotomy"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.chain-maximal",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "In a chain, how do maximal and greatest elements compare?",
+    "back": "They are the same: a maximal element of a chain is its greatest element.",
+    "explanation": "Lean name: IsChain.isGreatest_of_isMaximal. With antisymmetry, IsChain.isMaximal_iff_isGreatest. The same holds for minimal and least.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "IsChain.isGreatest_of_isMaximal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.antichain-maximal",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State \"antichain\" with maximal elements.",
+    "back": "$S$ is an antichain exactly when each of its elements is maximal in $S$. Also exactly when each is minimal in $S$.",
+    "explanation": "Lean name: isAntichain_iff_forall_isMaximal.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "isAntichain_iff_forall_isMaximal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  },
+  {
+    "id": "aim.order.chains.maximal-elements-antichain",
+    "stage": 312,
+    "topic": "Chains and antichains",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What kind of set do the maximal elements of a set form?",
+    "back": "An antichain. So do the minimal elements.",
+    "explanation": "Lean name: isAntichain_setOf_isMaximal.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "isAntichain_setOf_isMaximal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-chains"
+    ]
+  }
+]

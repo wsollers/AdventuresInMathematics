@@ -1,0 +1,376 @@
+[
+  {
+    "id": "aim.sets.predicates-covers.nonempty",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: the set $S$ is nonempty.",
+    "back": "$\\exists x,\\ x\\in S$.",
+    "explanation": "Lean name: Set.Nonempty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Predicates.lean",
+      "declaration": "Set.Nonempty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.disjoint",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $S$ and $T$ are disjoint.",
+    "back": "They have no common element: $\\forall x,\\ x\\in S\\Rightarrow x\\in T\\Rightarrow\\mathrm{False}$.",
+    "explanation": "Lean name: Set.Disjoint.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Predicates.lean",
+      "declaration": "Set.Disjoint"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.overlaps",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $S$ and $T$ overlap.",
+    "back": "They have a common element: $\\exists x,\\ x\\in S\\land x\\in T$.",
+    "explanation": "Lean name: Set.Overlaps.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Predicates.lean",
+      "declaration": "Set.Overlaps"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.partially-overlaps",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $S$ and $T$ partially overlap.",
+    "back": "They overlap, and each has an element outside the other.",
+    "explanation": "Lean name: Set.PartiallyOverlaps. Ordinary overlap also allows containment and equality.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Predicates.lean",
+      "declaration": "Set.PartiallyOverlaps"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.disjoint-iff",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Relate disjointness and overlap.",
+    "back": "$S$ and $T$ are disjoint exactly when they do not overlap.",
+    "explanation": "Lean name: Set.disjoint_iff_not_overlaps.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Predicates.lean",
+      "declaration": "Set.disjoint_iff_not_overlaps"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.symmetric",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Which of disjoint, overlapping and partially overlapping are symmetric in the two sets?",
+    "back": "All three.",
+    "explanation": "Lean name: Set.Disjoint.symm. The others are Overlaps.symm and PartiallyOverlaps.symm.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Predicates.lean",
+      "declaration": "Set.Disjoint.symm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.covers",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: the collection $C$ covers the set $S$.",
+    "back": "$S\\subseteq\\bigcup C$: every element of $S$ belongs to some member of $C$.",
+    "explanation": "Lean name: Collection.Covers.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Cover.lean",
+      "declaration": "Collection.Covers"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.cover-inside",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Must the members of a cover of $S$ lie inside $S$?",
+    "back": "No. A collection of open intervals can cover a closed one.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Cover.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.subcover",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Define: $D$ is a subcover of $C$ for $S$.",
+    "back": "$D\\subseteq C$ and $D$ covers $S$. It needs no definition of its own.",
+    "explanation": "Lean name: Collection.Covers.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Cover.lean",
+      "declaration": "Collection.Covers"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.cover-in-order",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "What other meaning does \"covers\" have in order theory?",
+    "back": "$b$ covers $a$ when $a<b$ with nothing between. That is a relation between two elements and is not a cover of a set.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Cover.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.covers-elements",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State \"$C$ covers $S$\" with elements.",
+    "back": "$\\forall x,\\ x\\in S\\Rightarrow\\exists T,\\ T\\in C\\land x\\in T$.",
+    "explanation": "Lean name: Collection.covers_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Cover.lean",
+      "declaration": "Collection.covers_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.covers-always",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What does every collection $C$ cover?",
+    "back": "Its own union, each of its members, and the empty set.",
+    "explanation": "Lean name: Collection.covers_sUnion. The others are covers_of_mem and covers_empty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Cover.lean",
+      "declaration": "Collection.covers_sUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.covers-univ",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When does $C$ cover the whole type?",
+    "back": "Exactly when $\\bigcup C=\\mathrm{univ}$.",
+    "explanation": "Lean name: Collection.covers_univ_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Cover.lean",
+      "declaration": "Collection.covers_univ_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.covers-mono",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $C$ covers $S$ and $C\\subseteq D$, what does $D$ cover?",
+    "back": "$S$. A larger collection covers what a smaller one covers.",
+    "explanation": "Lean name: Collection.Covers.mono.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Cover.lean",
+      "declaration": "Collection.Covers.mono"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.covers-subset",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $C$ covers $T$ and $S\\subseteq T$, what follows?",
+    "back": "$C$ covers $S$.",
+    "explanation": "Lean name: Collection.Covers.subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Cover.lean",
+      "declaration": "Collection.Covers.subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.covers-union",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $C$ covers $S$ and $D$ covers $T$, what covers $S\\cup T$?",
+    "back": "$C\\cup D$.",
+    "explanation": "Lean name: Collection.Covers.union.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Cover.lean",
+      "declaration": "Collection.Covers.union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.covers-trans",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $C$ covers $S$ and $D$ covers every member of $C$, what follows?",
+    "back": "$D$ covers $S$.",
+    "explanation": "Lean name: Collection.Covers.trans.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Cover.lean",
+      "declaration": "Collection.Covers.trans"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  },
+  {
+    "id": "aim.sets.predicates-covers.covers-family",
+    "stage": 308,
+    "topic": "Nonempty, disjoint and overlapping sets; covers",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When do the sets of a family $F$ cover $S$?",
+    "back": "Exactly when $S\\subseteq\\bigcup_i F_i$.",
+    "explanation": "Lean name: Collection.covers_range_iff. \"The family F covers S\" means that the range of F covers S.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Cover.lean",
+      "declaration": "Collection.covers_range_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-predicates-covers"
+    ]
+  }
+]

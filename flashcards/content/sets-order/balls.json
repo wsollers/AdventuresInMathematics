@@ -1,0 +1,229 @@
+[
+  {
+    "id": "aim.intervals.balls.metric",
+    "stage": 322,
+    "topic": "Balls in a metric space",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "State the laws of a distance $d$ on $X$ with values in an ordered field.",
+    "back": "$d(x,x)=0$. $d(x,y)\\ge 0$. $d(x,y)=0\\Rightarrow x=y$. $d(x,y)=d(y,x)$. $d(x,z)\\le d(x,y)+d(y,z)$.",
+    "explanation": "Lean name: MetricSpace. The Lean names are dist_self, dist_nonneg, eq_of_dist_eq_zero, dist_comm and dist_triangle.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricSpaces.lean",
+      "declaration": "MetricSpace"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "balls"
+    ]
+  },
+  {
+    "id": "aim.intervals.balls.open-ball",
+    "stage": 322,
+    "topic": "Balls in a metric space",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the open ball with center $x$ and radius $r$.",
+    "back": "$\\{y\\mid d(x,y)<r\\}$.",
+    "explanation": "Lean name: openBall. There is no notation for a ball: it is written openBall x r.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricBalls.lean",
+      "declaration": "openBall"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "balls"
+    ]
+  },
+  {
+    "id": "aim.intervals.balls.closed-ball",
+    "stage": 322,
+    "topic": "Balls in a metric space",
+    "subject": "intervals",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the closed ball with center $x$ and radius $r$.",
+    "back": "$\\{y\\mid d(x,y)\\le r\\}$.",
+    "explanation": "Lean name: closedBall.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricBalls.lean",
+      "declaration": "closedBall"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "balls"
+    ]
+  },
+  {
+    "id": "aim.intervals.balls.mem-open-ball",
+    "stage": 322,
+    "topic": "Balls in a metric space",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $y$ in the open ball with center $x$ and radius $\\varepsilon$?",
+    "back": "Exactly when $d(y,x)<\\varepsilon$. Equally, when $d(x,y)<\\varepsilon$.",
+    "explanation": "Lean name: mem_openBall. The second form is mem_openBall'.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricBalls.lean",
+      "declaration": "mem_openBall"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "balls"
+    ]
+  },
+  {
+    "id": "aim.intervals.balls.center-mem",
+    "stage": 322,
+    "topic": "Balls in a metric space",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When does the center belong to its open ball of radius $\\varepsilon$?",
+    "back": "Exactly when $0<\\varepsilon$.",
+    "explanation": "Lean name: center_mem_openBall.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricBalls.lean",
+      "declaration": "center_mem_openBall"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "balls"
+    ]
+  },
+  {
+    "id": "aim.intervals.balls.open-ball-empty",
+    "stage": 322,
+    "topic": "Balls in a metric space",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is the open ball of radius $\\varepsilon$ empty?",
+    "back": "Exactly when $\\varepsilon\\le 0$.",
+    "explanation": "Lean name: openBall_eq_empty.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricBalls.lean",
+      "declaration": "openBall_eq_empty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "balls"
+    ]
+  },
+  {
+    "id": "aim.intervals.balls.open-ball-nonempty",
+    "stage": 322,
+    "topic": "Balls in a metric space",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is the open ball of radius $\\varepsilon$ nonempty?",
+    "back": "Exactly when $0<\\varepsilon$.",
+    "explanation": "Lean name: nonempty_openBall.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricBalls.lean",
+      "declaration": "nonempty_openBall"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "balls"
+    ]
+  },
+  {
+    "id": "aim.intervals.balls.closed-ball-zero",
+    "stage": 322,
+    "topic": "Balls in a metric space",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "What is the closed ball of radius $0$ with center $x$? Of a negative radius?",
+    "back": "$\\{x\\}$, and $\\varnothing$.",
+    "explanation": "A standard fact. No Lean declaration of the project states it yet.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricBalls.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "balls"
+    ]
+  },
+  {
+    "id": "aim.intervals.balls.ball-inclusions",
+    "stage": 322,
+    "topic": "Balls in a metric space",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "How do the open and the closed ball with the same center and radius compare? And balls of radii $r\\le s$?",
+    "back": "The open ball is a subset of the closed ball. The ball of radius $r$ is a subset of the ball of radius $s$.",
+    "explanation": "A standard fact. No Lean declaration of the project states it yet.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricBalls.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "balls"
+    ]
+  },
+  {
+    "id": "aim.intervals.balls.ball-on-line",
+    "stage": 322,
+    "topic": "Balls in a metric space",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "On the real line with $d(x,y)=|x-y|$, what are the open and the closed ball with center $x$ and radius $r$?",
+    "back": "The intervals $(x-r,\\ x+r)$ and $[x-r,\\ x+r]$.",
+    "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricBalls.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "balls"
+    ]
+  },
+  {
+    "id": "aim.intervals.balls.interval-as-ball",
+    "stage": 322,
+    "topic": "Balls in a metric space",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Write the interval $(a,b)$ of real numbers as a ball.",
+    "back": "The open ball with center $\\frac{a+b}{2}$ and radius $\\frac{b-a}{2}$.",
+    "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/MetricSpaces/Spaces/MetricBalls.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "balls"
+    ]
+  }
+]

@@ -1,0 +1,316 @@
+[
+  {
+    "id": "aim.sets.symmetric-difference.as-differences",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Write $S\\mathbin{\\triangle}T$ as a union of two differences.",
+    "back": "$(S\\setminus T)\\cup(T\\setminus S)$.",
+    "explanation": "Lean name: Set.symmDiff_eq_sdiff_union_sdiff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_eq_sdiff_union_sdiff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.as-union-minus-inter",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Write $S\\mathbin{\\triangle}T$ with the union and the intersection.",
+    "back": "$(S\\cup T)\\setminus(S\\cap T)$.",
+    "explanation": "Lean name: Set.symmDiff_eq_union_sdiff_inter.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_eq_union_sdiff_inter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.subset-union",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How does $S\\mathbin{\\triangle}T$ compare with $S\\cup T$?",
+    "back": "$S\\mathbin{\\triangle}T\\subseteq S\\cup T$.",
+    "explanation": "Lean name: Set.symmDiff_subset_union.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_subset_union"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.comm",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State commutativity of symmetric difference.",
+    "back": "$S\\mathbin{\\triangle}T=T\\mathbin{\\triangle}S$.",
+    "explanation": "Lean name: Set.symmDiff_comm.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_comm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.assoc",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State associativity of symmetric difference.",
+    "back": "$(S\\mathbin{\\triangle}T)\\mathbin{\\triangle}U=S\\mathbin{\\triangle}(T\\mathbin{\\triangle}U)$.",
+    "explanation": "Lean name: Set.symmDiff_assoc. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_assoc"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.empty",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\mathbin{\\triangle}\\varnothing$.",
+    "back": "$S$. The empty set is the identity.",
+    "explanation": "Lean name: Set.symmDiff_empty. The left form is empty_symmDiff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_empty"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.self",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\mathbin{\\triangle}S$.",
+    "back": "$\\varnothing$. Every set is its own inverse.",
+    "explanation": "Lean name: Set.symmDiff_self.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_self"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.univ",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\mathbin{\\triangle}\\mathrm{univ}$.",
+    "back": "$S^{c}$.",
+    "explanation": "Lean name: Set.symmDiff_univ. The left form is univ_symmDiff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_univ"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.compl-self",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\mathbin{\\triangle}S^{c}$.",
+    "back": "$\\mathrm{univ}$.",
+    "explanation": "Lean name: Set.symmDiff_compl_self. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_compl_self"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.compl-both",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S^{c}\\mathbin{\\triangle}T^{c}$.",
+    "back": "$S\\mathbin{\\triangle}T$.",
+    "explanation": "Lean name: Set.compl_symmDiff_compl. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.compl_symmDiff_compl"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.inter-distrib",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Distribute $S\\cap(T\\mathbin{\\triangle}U)$.",
+    "back": "$(S\\cap T)\\mathbin{\\triangle}(S\\cap U)$.",
+    "explanation": "Lean name: Set.inter_symmDiff_distrib_left. The right form is inter_symmDiff_distrib_right.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.inter_symmDiff_distrib_left"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.eq-empty-iff",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $S\\mathbin{\\triangle}T=\\varnothing$?",
+    "back": "Exactly when $S=T$.",
+    "explanation": "Lean name: Set.symmDiff_eq_empty_iff. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_eq_empty_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.cancel",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Simplify $S\\mathbin{\\triangle}(S\\mathbin{\\triangle}T)$.",
+    "back": "$T$.",
+    "explanation": "Lean name: Set.symmDiff_symmDiff_cancel_left. Classical.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_symmDiff_cancel_left"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.triangle",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State the triangle inclusion for symmetric difference.",
+    "back": "$S\\mathbin{\\triangle}U\\subseteq(S\\mathbin{\\triangle}T)\\cup(T\\mathbin{\\triangle}U)$.",
+    "explanation": "Lean name: Set.symmDiff_subset_symmDiff_union_symmDiff. Classical. A difference between $S$ and $U$ shows up between $S$ and $T$ or between $T$ and $U$.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean",
+      "declaration": "Set.symmDiff_subset_symmDiff_union_symmDiff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  },
+  {
+    "id": "aim.sets.symmetric-difference.boolean-ring",
+    "stage": 303,
+    "topic": "Symmetric difference",
+    "subject": "sets",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "What do the laws of $\\triangle$ and $\\cap$ make of the sets of elements of $X$?",
+    "back": "A commutative ring in which $\\triangle$ is the addition, $\\varnothing$ is zero, every set is its own negative, $\\cap$ is the multiplication and $\\mathrm{univ}$ is one.",
+    "explanation": "The laws are symmDiff_comm, symmDiff_assoc, symmDiff_empty, symmDiff_self and inter_symmDiff_distrib_left.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Theorems/SymmetricDifference.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-symmetric-difference"
+    ]
+  }
+]

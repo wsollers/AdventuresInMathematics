@@ -2,6 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.OrderTheory.OrderRelations
+import Aim.OrderTheory.OrderDual
 import Aim.OrderTheory.Preorder
 import Aim.OrderTheory.PartialOrder
 import Aim.OrderTheory.TotalOrder
@@ -20,7 +21,8 @@ import Aim.OrderTheory.ClosureSystem
 /-!
 # Order Theory Module Aggregator
 
-Exports preorders, partial and total orders, comparable and incomparable elements, maximum and
-minimum, bounds with maximal and minimal elements, chains and antichains, order completeness and
-density, the sets of a type ordered by inclusion, and closure systems with the sets they generate.
+Exports the dual order, preorders, partial and total orders, comparable and incomparable elements,
+maximum and minimum, bounds with maximal and minimal elements, chains and antichains, order
+completeness and density, the sets of a type ordered by inclusion, and closure systems with the
+sets they generate.
 -/

@@ -1,0 +1,332 @@
+[
+  {
+    "id": "aim.sets.collections.collection",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a collection on $X$.",
+    "back": "A set of subsets of $X$: $\\mathrm{Collection}\\ X=\\mathrm{Set}\\,(\\mathrm{Set}\\ X)$.",
+    "explanation": "Lean name: Collection. An abbreviation and not a new type, so every set theorem applies to a collection as stated.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Collection.lean",
+      "declaration": "Collection"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.family",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define an $I$-indexed family of subsets of $X$.",
+    "back": "A function $F:I\\to\\mathrm{Set}\\ X$; its member at the index $i$ is $F_i$.",
+    "explanation": "Lean name: Family.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Family.lean",
+      "declaration": "Family"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.family-range",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the range of a family $F:I\\to\\mathrm{Set}\\ X$.",
+    "back": "The collection $\\{S\\mid\\exists i,\\ F_i=S\\}$: the sets that occur in the family, with the indices forgotten.",
+    "explanation": "Lean name: Family.range.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Family.lean",
+      "declaration": "Family.range"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.family-ext",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When are two families $F,G:I\\to\\mathrm{Set}\\ X$ equal?",
+    "back": "When $F_i=G_i$ for every index $i$.",
+    "explanation": "Lean name: Family.ext.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Family.lean",
+      "declaration": "Family.ext"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.family-pointwise",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How are $F\\subseteq G$, $F\\cup G$ and $F\\cap G$ defined for families with the same index type?",
+    "back": "Pointwise: $F_i\\subseteq G_i$ for every $i$, and $(F\\cup G)_i=F_i\\cup G_i$, $(F\\cap G)_i=F_i\\cap G_i$.",
+    "explanation": "Lean name: Family.Subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Family.lean",
+      "declaration": "Family.Subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.family-vs-collection",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "How does a family differ from a collection?",
+    "back": "A family is indexed, so it can list one set at several indices. A collection is a set of sets: no index and no repetition. Taking the range of a family gives a collection.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Family.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.class",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a class of objects of $X$ in this project.",
+    "back": "The things satisfying a predicate on $X$. In the typed construction every class is a set, so $\\mathrm{Class}\\ X$ is $\\mathrm{Set}\\ X$.",
+    "explanation": "Lean name: Class.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Class.lean",
+      "declaration": "Class"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.proper-class",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a proper class.",
+    "back": "A class that is not the extension $\\{x\\mid x\\in a\\}$ of any object $a$ of the universe.",
+    "explanation": "Lean name: Class.IsProper. This needs a universe whose objects have members of their own, as in ZFC.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Class.lean",
+      "declaration": "Class.IsProper"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.iunion",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the indexed union $\\bigcup_i S_i$.",
+    "back": "$\\{x\\mid\\exists i,\\ x\\in S_i\\}$.",
+    "explanation": "Lean name: Set.iUnion.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.iUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.iinter",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the indexed intersection $\\bigcap_i S_i$.",
+    "back": "$\\{x\\mid\\forall i,\\ x\\in S_i\\}$.",
+    "explanation": "Lean name: Set.iInter.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.iInter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.biunion",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define $\\bigcup_{i\\in J}S_i$ for a set of indices $J$.",
+    "back": "$\\{x\\mid\\exists i,\\ i\\in J\\land x\\in S_i\\}$.",
+    "explanation": "Lean name: Set.biUnion. The b is for bounded: the index is bounded by a set.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.biUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.biinter",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define $\\bigcap_{i\\in J}S_i$ for a set of indices $J$.",
+    "back": "$\\{x\\mid\\forall i,\\ i\\in J\\Rightarrow x\\in S_i\\}$.",
+    "explanation": "Lean name: Set.biInter.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.biInter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.sunion",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the union $\\bigcup C$ of a collection $C$.",
+    "back": "$\\{x\\mid\\exists S,\\ S\\in C\\land x\\in S\\}$.",
+    "explanation": "Lean name: Set.sUnion. Lean writes ⋃₀ C; the readable name is Collection.unionAll.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.sUnion"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.sinter",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the intersection $\\bigcap C$ of a collection $C$.",
+    "back": "$\\{x\\mid\\forall S,\\ S\\in C\\Rightarrow x\\in S\\}$.",
+    "explanation": "Lean name: Set.sInter. Lean writes ⋂₀ C; the readable name is Collection.interAll.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.sInter"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.three-unions",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "notation",
+    "difficulty": "foundation",
+    "front": "Which three unions does the project write, and over what does each run?",
+    "back": "⋃ i, S i runs over every index of the index type. ⋃ i ∈ J, S i runs over the indices in a set J. ⋃₀ C runs over the members of a collection C.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Set.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  },
+  {
+    "id": "aim.sets.collections.binder-scope",
+    "stage": 304,
+    "topic": "Collections, families and classes",
+    "subject": "sets",
+    "type": "notation",
+    "difficulty": "foundation",
+    "front": "How far does the body of ⋃ i, S i extend in Lean, and what follows for writing an inclusion?",
+    "back": "As far to the right as it can. So write (⋃ i, S i) ⊆ T with parentheses.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Set.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-collections"
+    ]
+  }
+]

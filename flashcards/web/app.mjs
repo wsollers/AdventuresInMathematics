@@ -402,12 +402,13 @@ async function importProgress(event) {
 
 async function init() {
   try {
-    const [manifest, unlocks, coverage, calculus, calculusUnlocks, geometry, geometryUnlocks, integrals, integralsUnlocks, curriculum, formalization, formalizationUnlocks] = await Promise.all([
+    const [manifest, unlocks, coverage, calculus, calculusUnlocks, geometry, geometryUnlocks, integrals, integralsUnlocks, curriculum, formalization, formalizationUnlocks, setsOrder, setsOrderUnlocks] = await Promise.all([
       json("manifest.json"), json("unlock-levels.json"), json("coverage.json"),
       json("../calculus/manifest.json"), json("../calculus/unlock-levels.json"),
       json("../geometry/manifest.json"), json("../geometry/unlock-levels.json"),
       json("../integrals/manifest.json"), json("../integrals/unlock-levels.json"), json("../curriculum.json"),
-      json("../formalization/manifest.json"), json("../formalization/unlock-levels.json")
+      json("../formalization/manifest.json"), json("../formalization/unlock-levels.json"),
+      json("../sets-order/manifest.json"), json("../sets-order/unlock-levels.json")
     ]);
     manifest.stages.push(...calculus.stages.map(s => ({...s, file: "../calculus/" + s.file})));
     manifest.cards.push(...calculus.cards);
@@ -421,6 +422,10 @@ async function init() {
     manifest.cards.push(...integrals.cards);
     unlocks.levels.push(...integralsUnlocks.levels);
     unlocks.default_unlocked.push(...integralsUnlocks.default_unlocked);
+    manifest.stages.push(...setsOrder.stages.map(s=>({...s,file:"../sets-order/"+s.file})));
+    manifest.cards.push(...setsOrder.cards);
+    unlocks.levels.push(...setsOrderUnlocks.levels);
+    unlocks.default_unlocked.push(...setsOrderUnlocks.default_unlocked);
     manifest.stages.unshift(...formalization.stages.map(s=>({...s,file:"../formalization/"+s.file})));
     manifest.cards.unshift(...formalization.cards);
     unlocks.levels.unshift(...formalizationUnlocks.levels);

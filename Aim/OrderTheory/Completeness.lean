@@ -68,7 +68,39 @@ This is a theorem, not an axiom: it follows from the least-upper-bound
 property applied to the set of lower bounds of `S`. -/
 theorem exists_isGLB {X : Type u} [LE X] [IsOrderComplete X]
   {S : Set X} (hne : ∃ x : X, x ∈ S) (hbdd : BddBelow S) : ∃ a : X, IsGLB S a := by
-  sorry
+  -- must be bounded below
+  -- get an x
+  -- x must be in S
+  --    x must not be empty
+  -- x must be in the upperbounds of the lowerbounds of S
+  --    must not be empty essentially free
+  obtain ⟨x, hx⟩ := hne
+
+  have hub : IsUpperBound (lowerBounds S) x := by
+    intro l hl
+    have hlower : IsLowerBound S l :=
+      mem_lowerBounds_iff.mp hl
+    exact hlower x hx
+
+  obtain ⟨a, ha⟩ :=
+    IsOrderComplete.exists_isLeastUpperBound
+      (lowerBounds S) hbdd ⟨x, hub⟩
+
+  refine ⟨a, ?_⟩
+  unfold IsGLB IsGreatest
+  constructor
+  · -- Show a ∈ lowerBounds S.
+    -- Every y ∈ S is an upper bound of lowerBounds S.
+    -- Since a is the least such upper bound, a ≤ y.
+    rw [mem_lowerBounds_iff]
+    intro y hy
+    have hy_ub : y ∈ upperBounds (lowerBounds S) := by
+      rw [mem_upperBounds_iff]
+      intro l hl
+      exact (mem_lowerBounds_iff.mp hl) y hy
+    exact IsLUB.le_of_mem_upperBounds ha hy_ub
+  · -- ha already says a is an upper bound of lowerBounds S.
+    exact IsLUB.mem_upperBounds ha
 
 -- ## 3. The approximation property
 --
@@ -82,7 +114,17 @@ the least upper bound of `S` and `b` is less than `a`, then some element of
   ∀ S : Set X, ∀ a b : X,  b < a → IsLUB S a → ∃ x : X, x ∈ S ∧ b < x -/
 proposition exists_mem_gt_of_lt_isLUB {X : Type u} [TotalOrder X]
   {S : Set X} {a b : X} (hb : b < a) (h : IsLUB S a) : ∃ x : X, x ∈ S ∧ b < x := by
-  sorry
+  apply Classical.byContradiction
+  intro h_no
+  have hb_ub : b ∈ upperBounds S := by
+    rw [mem_upperBounds_iff]
+    intro x hx
+    apply le_of_not_gt
+    intro hbx
+    exact h_no ⟨x, hx, hbx⟩
+  have hab : a ≤ b := IsLUB.le_of_mem_upperBounds h hb_ub
+  rw [IsLTIffLENotLE.lt_iff_le_not_le] at hb
+  exact hb.2 hab
 
 -- ## 4. Density
 

@@ -1,0 +1,393 @@
+[
+  {
+    "id": "aim.bounds.definitions.upper-bound",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $a$ is an upper bound of $S$.",
+    "back": "$\\forall x\\in S,\\ x\\le a$.",
+    "explanation": "Lean name: IsUpperBound.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsUpperBound"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.lower-bound",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $a$ is a lower bound of $S$.",
+    "back": "$\\forall x\\in S,\\ a\\le x$.",
+    "explanation": "Lean name: IsLowerBound.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLowerBound"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.upper-bounds-set",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the set $\\mathrm{upperBounds}\\ S$.",
+    "back": "$\\{b\\mid b\\text{ is an upper bound of }S\\}$. The set of lower bounds is defined the same way.",
+    "explanation": "Lean name: upperBounds.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "upperBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.bdd-above",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $S$ is bounded above.",
+    "back": "$S$ has at least one upper bound.",
+    "explanation": "Lean name: BddAbove. The readable name is BoundedAbove.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "BddAbove"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.bdd-below",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $S$ is bounded below.",
+    "back": "$S$ has at least one lower bound.",
+    "explanation": "Lean name: BddBelow. The readable name is BoundedBelow.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "BddBelow"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.bounded",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $S$ is bounded, in an order.",
+    "back": "$S$ is bounded above and bounded below.",
+    "explanation": "Lean name: Bounded.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "Bounded"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.greatest",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the greatest element (maximum) of $S$.",
+    "back": "An element $a$ with $a\\in S$ that is an upper bound of $S$.",
+    "explanation": "Lean name: IsGreatest. The readable name is IsMaximum.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGreatest"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.least",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the least element (minimum) of $S$.",
+    "back": "An element $a$ with $a\\in S$ that is a lower bound of $S$.",
+    "explanation": "Lean name: IsLeast. The readable name is IsMinimum.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLeast"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.lub",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the least upper bound (supremum) of $S$.",
+    "back": "The least element of the set of upper bounds of $S$.",
+    "explanation": "Lean name: IsLUB. The readable name is IsLeastUpperBound.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.lub-unfolded",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Unfold \"$a$ is the supremum of $S$\" into two conditions.",
+    "back": "$a$ is an upper bound of $S$: $\\forall x\\in S,\\ x\\le a$. And $a\\le b$ for every upper bound $b$ of $S$.",
+    "explanation": "Lean name: IsLUB.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.glb",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the greatest lower bound (infimum) of $S$.",
+    "back": "The greatest element of the set of lower bounds of $S$.",
+    "explanation": "Lean name: IsGLB. The readable name is IsGreatestLowerBound.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGLB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.glb-unfolded",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Unfold \"$a$ is the infimum of $S$\" into two conditions.",
+    "back": "$a$ is a lower bound of $S$: $\\forall x\\in S,\\ a\\le x$. And $b\\le a$ for every lower bound $b$ of $S$.",
+    "explanation": "Lean name: IsGLB.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGLB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.maximal",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a maximal element of $S$.",
+    "back": "An element $a\\in S$ with nothing else of $S$ above it: $\\forall x\\in S,\\ a\\le x\\Rightarrow a=x$.",
+    "explanation": "Lean name: IsMaximal. Davey and Priestley, 1.23.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsMaximal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.minimal",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define a minimal element of $S$.",
+    "back": "An element $a\\in S$ with nothing else of $S$ below it: $\\forall x\\in S,\\ x\\le a\\Rightarrow a=x$.",
+    "explanation": "Lean name: IsMinimal.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsMinimal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.greatest-vs-maximal",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "How does a greatest element differ from a maximal element?",
+    "back": "A greatest element is above every element of $S$. A maximal element only has nothing of $S$ above it. A set has at most one greatest element, and can have several maximal elements or none.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Bounds.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.which-must-belong",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Which of these must belong to $S$: an upper bound, a supremum, a greatest element, a maximal element?",
+    "back": "The greatest element and a maximal element. An upper bound and a supremum need not.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Bounds.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.majorant",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "notation",
+    "difficulty": "foundation",
+    "front": "What are a majorant and a minorant?",
+    "back": "Dieudonné's words for an upper bound and a lower bound.",
+    "explanation": "Lean name: IsMajorant.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsMajorant"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.laws-needed",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Which laws of order do the definitions of bounds assume?",
+    "back": "None. They use only $\\le$. A theorem that needs a law says which one, so the same theorems serve the real numbers under $\\le$ and sets under inclusion.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Bounds.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  },
+  {
+    "id": "aim.bounds.definitions.duality",
+    "stage": 317,
+    "topic": "Bounds, extrema, suprema and infima",
+    "subject": "bounds",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "What does turning the order round exchange?",
+    "back": "Upper bounds with lower bounds, greatest with least, supremum with infimum, and maximal with minimal. A theorem about the lower side is the theorem about the upper side read in the dual order.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Bounds.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "bounds",
+      "bounds-definitions"
+    ]
+  }
+]

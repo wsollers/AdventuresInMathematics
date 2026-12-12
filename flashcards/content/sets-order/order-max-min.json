@@ -1,0 +1,397 @@
+[
+  {
+    "id": "aim.order.max-min.max",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "How is $\\max(a,b)$ defined in the project?",
+    "back": "If $a\\le b$ then $b$, else $a$. It needs a decidable $\\le$.",
+    "explanation": "Lean name: max_def.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMax.lean",
+      "declaration": "max_def"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.min",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "How is $\\min(a,b)$ defined in the project?",
+    "back": "If $a\\le b$ then $a$, else $b$.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/MinMax.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.le-max",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How do $a$ and $b$ compare with $\\max(a,b)$ in a total order?",
+    "back": "$a\\le\\max(a,b)$ and $b\\le\\max(a,b)$.",
+    "explanation": "Lean name: le_max_left. The second is le_max_right.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMax.lean",
+      "declaration": "le_max_left"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.min-le",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How does $\\min(a,b)$ compare with $a$ and $b$ in a total order?",
+    "back": "$\\min(a,b)\\le a$ and $\\min(a,b)\\le b$.",
+    "explanation": "Lean name: min_le_left. The second is min_le_right.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMax.lean",
+      "declaration": "min_le_left"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.max-eq",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $\\max(a,b)=a$? When is it $b$?",
+    "back": "It is $a$ when $b\\le a$, and $b$ when $a\\le b$.",
+    "explanation": "Lean name: max_eq_left. The second is max_eq_right.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMax.lean",
+      "declaration": "max_eq_left"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.max-comm",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Are max and min commutative?",
+    "back": "Yes: $\\max(a,b)=\\max(b,a)$ and $\\min(a,b)=\\min(b,a)$.",
+    "explanation": "Lean name: max_comm. The second is min_comm.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMax.lean",
+      "declaration": "max_comm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.max-as-lub",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Which three facts say that $\\max(a,b)$ is the least upper bound of $\\{a,b\\}$?",
+    "back": "$a\\le\\max(a,b)$, $b\\le\\max(a,b)$, and if $a\\le c$ and $b\\le c$ then $\\max(a,b)\\le c$.",
+    "explanation": "Lean name: max_le.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMax.lean",
+      "declaration": "max_le"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.max-le-iff",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $\\max(a,b)\\le c$?",
+    "back": "Exactly when $a\\le c$ and $b\\le c$.",
+    "explanation": "Lean name: max_le_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMaxComparisons.lean",
+      "declaration": "max_le_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.le-max-iff",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $a\\le\\max(b,c)$?",
+    "back": "Exactly when $a\\le b$ or $a\\le c$.",
+    "explanation": "Lean name: le_max_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMaxComparisons.lean",
+      "declaration": "le_max_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.le-min-iff",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $c\\le\\min(a,b)$?",
+    "back": "Exactly when $c\\le a$ and $c\\le b$.",
+    "explanation": "Lean name: le_min_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMaxComparisons.lean",
+      "declaration": "le_min_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.min-le-iff",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $\\min(b,c)\\le a$?",
+    "back": "Exactly when $b\\le a$ or $c\\le a$.",
+    "explanation": "Lean name: min_le_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMaxComparisons.lean",
+      "declaration": "min_le_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.max-lt-iff",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $\\max(b,c)<a$?",
+    "back": "Exactly when $b<a$ and $c<a$.",
+    "explanation": "Lean name: max_lt_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMaxComparisons.lean",
+      "declaration": "max_lt_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.lt-max-iff",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $a<\\max(b,c)$?",
+    "back": "Exactly when $a<b$ or $a<c$.",
+    "explanation": "Lean name: lt_max_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMaxComparisons.lean",
+      "declaration": "lt_max_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.lt-min-iff",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $a<\\min(b,c)$?",
+    "back": "Exactly when $a<b$ and $a<c$.",
+    "explanation": "Lean name: lt_min_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMaxComparisons.lean",
+      "declaration": "lt_min_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.min-lt-iff",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $\\min(b,c)<a$?",
+    "back": "Exactly when $b<a$ or $c<a$.",
+    "explanation": "Lean name: min_lt_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/MinMaxComparisons.lean",
+      "declaration": "min_lt_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.and-or-rule",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "In comparisons with max and min, when is the answer \"and\" and when \"or\"?",
+    "back": "\"And\" when the max is on the small side or the min is on the large side: both elements must pass. \"Or\" when the max is on the large side or the min is on the small side: one element is enough.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/MinMaxComparisons.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.between",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $c$ is between $a$ and $b$.",
+    "back": "$a\\le c\\land c\\le b$, endpoints allowed.",
+    "explanation": "Lean name: Between.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Between.lean",
+      "declaration": "Between"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.strictly-between",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $c$ is strictly between $a$ and $b$.",
+    "back": "$a<c\\land c<b$.",
+    "explanation": "Lean name: StrictlyBetween.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Between.lean",
+      "declaration": "StrictlyBetween"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  },
+  {
+    "id": "aim.order.max-min.between-le",
+    "stage": 313,
+    "topic": "Maximum, minimum and betweenness",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If some element is between $a$ and $b$, how do $a$ and $b$ compare?",
+    "back": "$a\\le b$. If it is strictly between, $a<b$.",
+    "explanation": "Lean name: Between.le. The strict form is StrictlyBetween.lt.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Between.lean",
+      "declaration": "Between.le"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-max-min"
+    ]
+  }
+]

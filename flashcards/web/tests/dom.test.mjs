@@ -36,7 +36,7 @@ test("study app loads real cards, reveals an answer and saves review locally", a
         return Response.json({verdict:"correct",rating:"good",reading:"a + b = b + a",feedback:"Correct commutativity statement.",missing:""});
       }
       if(pathname.endsWith('/decks/curriculum.json')) return Response.json(JSON.parse(fs.readFileSync(path.join(dataRoot,'../curriculum.json'),'utf8')));
-      const deck = pathname.includes("/decks/formalization/") ? "formalization" : pathname.includes("/decks/integrals/") ? "integrals" : pathname.includes("/decks/calculus/") ? "calculus" : pathname.includes('/decks/geometry/') ? 'geometry' : "ordered-fields";
+      const deck = pathname.includes("/decks/formalization/") ? "formalization" : pathname.includes("/decks/integrals/") ? "integrals" : pathname.includes("/decks/calculus/") ? "calculus" : pathname.includes('/decks/geometry/') ? 'geometry' : pathname.includes('/decks/sets-order/') ? 'sets-order' : "ordered-fields";
       const marker = "/decks/" + deck + "/";
       assert.ok(pathname.includes(marker), "unexpected fetch: " + pathname);
       const relative = pathname.slice(pathname.lastIndexOf(marker) + marker.length);
@@ -50,10 +50,10 @@ test("study app loads real cards, reveals an answer and saves review locally", a
     }
     const $ = id => win.document.getElementById(id);
     assert.equal($("load-error").hidden,true, $("load-error").textContent);
-    assert.equal($("stat-total").textContent,"1386");
-    assert.equal($("stat-unlocked").textContent,"1386");
+    assert.equal($("stat-total").textContent,"1854");
+    assert.equal($("stat-unlocked").textContent,"1854");
     assert.equal(win.document.querySelectorAll("#level-list button").length,0);
-    assert.equal($("stat-new").textContent,"1385");
+    assert.equal($("stat-new").textContent,"1853");
     assert.equal($("card-category").textContent,"Reading a proof state · definition");
     assert.ok($("card-front").classList.contains("lean-text"));
     $("stage").value="topic:formalization-basic-moves";

@@ -1,0 +1,459 @@
+[
+  {
+    "id": "aim.sets.basics.three-primitives",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "In this project, through what is a set of elements of $X$ known?",
+    "back": "Three primitives: membership $x\\in S$, extensionality, and set-builder $\\{x\\mid p(x)\\}$. Every operation is defined from them by set-builder.",
+    "explanation": "Lean name: Set. Only the typed construction may use the fact that a set is a predicate.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Constructions/TypedSet/TypedSet.lean",
+      "declaration": "Set"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.ext",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State extensionality for sets.",
+    "back": "If $\\forall x,\\ x\\in S\\iff x\\in T$, then $S=T$.",
+    "explanation": "Lean name: Set.ext.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Constructions/TypedSet/TypedSet.lean",
+      "declaration": "Set.ext"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.setof",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When does $a$ belong to $\\{x\\mid p(x)\\}$?",
+    "back": "Exactly when $p(a)$ holds: $a\\in\\{x\\mid p(x)\\}\\iff p(a)$.",
+    "explanation": "Lean name: Set.mem_setOf_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Constructions/TypedSet/TypedSet.lean",
+      "declaration": "Set.mem_setOf_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.subset",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define $S\\subseteq T$.",
+    "back": "$\\forall x,\\ x\\in S\\Rightarrow x\\in T$.",
+    "explanation": "Lean name: Set.Subset. A proof rewrites with subset_def.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.Subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.empty",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the empty set $\\varnothing$ by set-builder.",
+    "back": "$\\varnothing=\\{x\\mid\\mathrm{False}\\}$. No element belongs to it.",
+    "explanation": "Membership lemma: notMem_empty.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Set.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.univ",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the universal set $\\mathrm{univ}$ of a type $X$.",
+    "back": "$\\mathrm{univ}=\\{x\\mid\\mathrm{True}\\}$. Every element of $X$ belongs to it.",
+    "explanation": "Lean name: Set.univ. Membership lemma: mem_univ.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.univ"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.singleton",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the singleton $\\{a\\}$.",
+    "back": "$\\{a\\}=\\{x\\mid x=a\\}$, so $x\\in\\{a\\}\\iff x=a$.",
+    "explanation": "Lean name: Set.singleton. Membership lemma: mem_singleton_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.singleton"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.insert",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define $\\mathrm{insert}\\ a\\ S$.",
+    "back": "$\\{x\\mid x=a\\lor x\\in S\\}$: the set $S$ with $a$ added. The set $\\{a,b\\}$ is $\\mathrm{insert}\\ a\\ \\{b\\}$.",
+    "explanation": "Lean name: Set.insert. Membership lemma: mem_insert_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Set.lean",
+      "declaration": "Set.insert"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.subset-refl",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Is $S\\subseteq S$?",
+    "back": "Yes. Every set is a subset of itself.",
+    "explanation": "Lean name: Set.subset_refl.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.subset_refl"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.subset-trans",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State transitivity of inclusion.",
+    "back": "If $S\\subseteq T$ and $T\\subseteq U$ then $S\\subseteq U$.",
+    "explanation": "Lean name: Set.subset_trans.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.subset_trans"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.subset-antisymm",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "What follows from $S\\subseteq T$ and $T\\subseteq S$?",
+    "back": "$S=T$.",
+    "explanation": "Lean name: Set.subset_antisymm.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.subset_antisymm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.eq-iff-subsets",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State equality of sets in terms of inclusion.",
+    "back": "$S=T\\iff S\\subseteq T\\land T\\subseteq S$.",
+    "explanation": "Lean name: Set.eq_iff_subset_and_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.eq_iff_subset_and_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.empty-subset",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How does $\\varnothing$ compare with an arbitrary set $S$?",
+    "back": "$\\varnothing\\subseteq S$.",
+    "explanation": "Lean name: Set.empty_subset.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.empty_subset"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.subset-univ",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How does an arbitrary set $S$ compare with $\\mathrm{univ}$?",
+    "back": "$S\\subseteq\\mathrm{univ}$.",
+    "explanation": "Lean name: Set.subset_univ.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.subset_univ"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.subset-union",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How do $S$ and $T$ compare with $S\\cup T$?",
+    "back": "$S\\subseteq S\\cup T$ and $T\\subseteq S\\cup T$.",
+    "explanation": "Lean name: Set.subset_union_left. The second half is subset_union_right.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.subset_union_left"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.union-subset-iff",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $S\\cup T\\subseteq U$?",
+    "back": "Exactly when $S\\subseteq U$ and $T\\subseteq U$.",
+    "explanation": "Lean name: Set.union_subset_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.union_subset_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.inter-subset",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "How does $S\\cap T$ compare with $S$ and with $T$?",
+    "back": "$S\\cap T\\subseteq S$ and $S\\cap T\\subseteq T$.",
+    "explanation": "Lean name: Set.inter_subset_left. The second half is inter_subset_right.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.inter_subset_left"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.subset-inter-iff",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $S\\subseteq T\\cap U$?",
+    "back": "Exactly when $S\\subseteq T$ and $S\\subseteq U$.",
+    "explanation": "Lean name: Set.subset_inter_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.subset_inter_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.union-mono",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State monotonicity of union.",
+    "back": "If $S\\subseteq U$ and $T\\subseteq V$ then $S\\cup T\\subseteq U\\cup V$.",
+    "explanation": "Lean name: Set.union_mono.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.union_mono"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.inter-mono",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State monotonicity of intersection.",
+    "back": "If $S\\subseteq U$ and $T\\subseteq V$ then $S\\cap T\\subseteq U\\cap V$.",
+    "explanation": "Lean name: Set.inter_mono.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean",
+      "declaration": "Set.inter_mono"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.prove-subset",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "How does a proof of $S\\subseteq T$ begin?",
+    "back": "Take an arbitrary $x$ with $x\\in S$, and show $x\\in T$.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  },
+  {
+    "id": "aim.sets.basics.prove-equal",
+    "stage": 300,
+    "topic": "Sets, membership and inclusion",
+    "subject": "sets",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Name two ways to prove $S=T$.",
+    "back": "Extensionality: for an arbitrary $x$, show $x\\in S\\iff x\\in T$. Mutual inclusion: show $S\\subseteq T$ and $T\\subseteq S$.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/SetTheory/Theorems/Subset.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "sets",
+      "sets-basics"
+    ]
+  }
+]

@@ -1,0 +1,231 @@
+[
+  {
+    "id": "aim.order.set-comparisons.set-below",
+    "stage": 314,
+    "topic": "Comparing two sets",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: the set $A$ is below the set $B$.",
+    "back": "$\\forall a\\in A,\\ \\forall b\\in B,\\ a\\le b$.",
+    "explanation": "Lean name: SetBelow.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "SetBelow"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-set-comparisons"
+    ]
+  },
+  {
+    "id": "aim.order.set-comparisons.set-strictly-below",
+    "stage": 314,
+    "topic": "Comparing two sets",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: the set $A$ is strictly below the set $B$.",
+    "back": "$\\forall a\\in A,\\ \\forall b\\in B,\\ a<b$.",
+    "explanation": "Lean name: SetStrictlyBelow.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "SetStrictlyBelow"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-set-comparisons"
+    ]
+  },
+  {
+    "id": "aim.order.set-comparisons.cofinal",
+    "stage": 314,
+    "topic": "Comparing two sets",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $B$ cofinally dominates $A$.",
+    "back": "$\\forall a\\in A,\\ \\exists b\\in B,\\ a\\le b$: every element of $A$ has some element of $B$ above it.",
+    "explanation": "Lean name: CofinalDominates.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "CofinalDominates"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-set-comparisons"
+    ]
+  },
+  {
+    "id": "aim.order.set-comparisons.coinitial",
+    "stage": 314,
+    "topic": "Comparing two sets",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define: $A$ coinitially minorizes $B$.",
+    "back": "$\\forall b\\in B,\\ \\exists a\\in A,\\ a\\le b$: every element of $B$ has some element of $A$ below it.",
+    "explanation": "Lean name: CoinitialMinorizes.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "CoinitialMinorizes"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-set-comparisons"
+    ]
+  },
+  {
+    "id": "aim.order.set-comparisons.egli-milner",
+    "stage": 314,
+    "topic": "Comparing two sets",
+    "subject": "order",
+    "type": "definition",
+    "difficulty": "foundation",
+    "front": "Define the Egli–Milner comparison of $A$ and $B$.",
+    "back": "Every element of $A$ has some element of $B$ above it, and every element of $B$ has some element of $A$ below it.",
+    "explanation": "Lean name: EgliMilner.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "EgliMilner"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-set-comparisons"
+    ]
+  },
+  {
+    "id": "aim.order.set-comparisons.all-all-vs-all-some",
+    "stage": 314,
+    "topic": "Comparing two sets",
+    "subject": "order",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "What separates \"A is below B\" from the Egli–Milner comparison?",
+    "back": "The quantifiers. Below is for all, for all. Egli–Milner is for all, there exists, in both directions.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/SetOrder.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-set-comparisons"
+    ]
+  },
+  {
+    "id": "aim.order.set-comparisons.below-as-bounds",
+    "stage": 314,
+    "topic": "Comparing two sets",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "State \"A is below B\" with sets of bounds.",
+    "back": "$B$ lies in the set of upper bounds of $A$. Equivalently, $A$ lies in the set of lower bounds of $B$.",
+    "explanation": "Lean name: setBelow_iff_upperBounds. The second is setBelow_iff_lowerBounds.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "setBelow_iff_upperBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-set-comparisons"
+    ]
+  },
+  {
+    "id": "aim.order.set-comparisons.strictly-below-disjoint",
+    "stage": 314,
+    "topic": "Comparing two sets",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "If $A$ is strictly below $B$, what follows about common elements?",
+    "back": "$A$ and $B$ are disjoint.",
+    "explanation": "Lean name: SetStrictlyBelow.disjoint.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "SetStrictlyBelow.disjoint"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-set-comparisons"
+    ]
+  },
+  {
+    "id": "aim.order.set-comparisons.below-trans",
+    "stage": 314,
+    "topic": "Comparing two sets",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Is \"below\" transitive for sets?",
+    "back": "Through a nonempty middle set: if $A$ is below $B$, $B$ is below $C$ and $B$ is nonempty, then $A$ is below $C$.",
+    "explanation": "Lean name: SetBelow.trans.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "SetBelow.trans"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-set-comparisons"
+    ]
+  },
+  {
+    "id": "aim.order.set-comparisons.below-trans-nonempty",
+    "stage": 314,
+    "topic": "Comparing two sets",
+    "subject": "order",
+    "type": "hypothesis",
+    "difficulty": "foundation",
+    "front": "Why must the middle set be nonempty for transitivity of \"below\"?",
+    "back": "With $B=\\varnothing$ both hypotheses hold for every $A$ and $C$, and $A$ need not be below $C$.",
+    "explanation": "Lean name: SetBelow.trans.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "SetBelow.trans"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-set-comparisons"
+    ]
+  },
+  {
+    "id": "aim.order.set-comparisons.egli-milner-laws",
+    "stage": 314,
+    "topic": "Comparing two sets",
+    "subject": "order",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "Which laws of order does the Egli–Milner comparison have on sets?",
+    "back": "Reflexive and transitive. Not antisymmetric: a strict chain $a<b<c$ gives two different sets, each compared with the other.",
+    "explanation": "Lean name: EgliMilner.trans. The others are EgliMilner.refl and exists_egliMilner_not_antisymm.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "EgliMilner.trans"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order",
+      "order-set-comparisons"
+    ]
+  }
+]

@@ -1,0 +1,328 @@
+[
+  {
+    "id": "aim.intervals.theorems.icc-nonempty",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "When is $[a,b]$ nonempty, in a preorder?",
+    "back": "Exactly when $a\\le b$.",
+    "explanation": "Lean name: nonempty_Icc_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "nonempty_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.icc-subset",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "For $a\\le b$, when is $[a,b]\\subseteq[c,d]$?",
+    "back": "Exactly when $c\\le a$ and $b\\le d$.",
+    "explanation": "Lean name: Icc_subset_Icc_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Icc_subset_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.icc-subset-nonempty",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "hypothesis",
+    "difficulty": "foundation",
+    "front": "Why does the inclusion test for closed intervals assume $a\\le b$?",
+    "back": "Otherwise $[a,b]$ is empty and lies in every interval, whatever the endpoints are.",
+    "explanation": "Lean name: Icc_subset_Icc_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Icc_subset_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.icc-below",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "For nonempty closed intervals, when is $[a,b]$ below $[c,d]$?",
+    "back": "Exactly when $b\\le c$: the inner endpoints are ordered.",
+    "explanation": "Lean name: setBelow_Icc_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "setBelow_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.icc-strictly-below",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "For nonempty closed intervals, when is $[a,b]$ strictly below $[c,d]$?",
+    "back": "Exactly when $b<c$.",
+    "explanation": "Lean name: setStrictlyBelow_Icc_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "setStrictlyBelow_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.icc-egli-milner",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "theorem",
+    "difficulty": "foundation",
+    "front": "For nonempty closed intervals, when does the Egli–Milner comparison hold from $[a,b]$ to $[c,d]$?",
+    "back": "Exactly when $a\\le c$ and $b\\le d$: corresponding endpoints are ordered.",
+    "explanation": "Lean name: egliMilner_Icc_iff.",
+    "source": {
+      "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "egliMilner_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.degenerate",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "In a partial order, what are $[a,a]$ and $(a,a)$? And $[a,b]$ when $b<a$?",
+    "back": "$[a,a]=\\{a\\}$, $(a,a)=\\varnothing$, and $[a,b]=\\varnothing$ when $b<a$.",
+    "explanation": "A standard fact. No Lean declaration of the project states it yet.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.rays-meet",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Write $[a,b]$ and $(a,b)$ as intersections of rays.",
+    "back": "$[a,b]=[a,\\infty)\\cap(-\\infty,b]$ and $(a,b)=(a,\\infty)\\cap(-\\infty,b)$.",
+    "explanation": "A standard fact. No Lean declaration of the project states it yet.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.ray-complement",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "In a total order, what is the complement of $(-\\infty,b]$?",
+    "back": "$(b,\\infty)$. And the complement of $(-\\infty,b)$ is $[b,\\infty)$.",
+    "explanation": "A standard fact. No Lean declaration of the project states it yet. It is not_le and not_lt read as sets.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.icc-inter",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "In a total order, what is $[a,b]\\cap[c,d]$?",
+    "back": "$[\\max(a,c),\\ \\min(b,d)]$.",
+    "explanation": "A standard fact. No Lean declaration of the project states it yet. It is max_le_iff and le_min_iff read as sets.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.bounds-icc",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "For $a\\le b$, give the maximum, minimum, supremum and infimum of $[a,b]$.",
+    "back": "The maximum and the supremum are $b$. The minimum and the infimum are $a$.",
+    "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.bounds-ioo",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "For real numbers $a<b$, give the supremum, infimum, maximum and minimum of $(a,b)$.",
+    "back": "The supremum is $b$ and the infimum is $a$. There is no maximum and no minimum.",
+    "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project. It uses that the order is dense.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.bounds-ico",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "For real numbers $a<b$, give the extrema of $[a,b)$.",
+    "back": "The minimum and the infimum are $a$. The supremum is $b$. There is no maximum.",
+    "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.bounds-rays",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Which rays of real numbers are bounded above? Give their suprema.",
+    "back": "$(-\\infty,b]$ and $(-\\infty,b)$, each with supremum $b$. Only the first has a maximum. The rays $[a,\\infty)$ and $(a,\\infty)$ are not bounded above.",
+    "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.upper-bounds-ioo",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "For real numbers $a<b$, what is the set of upper bounds of $(a,b)$?",
+    "back": "The ray $[b,\\infty)$. Its least element $b$ is the supremum.",
+    "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  },
+  {
+    "id": "aim.intervals.theorems.interval-characterised",
+    "stage": 321,
+    "topic": "Intervals: inclusion, comparison and bounds",
+    "subject": "intervals",
+    "type": "concept",
+    "difficulty": "foundation",
+    "front": "Which property do all the intervals and rays share?",
+    "back": "If $x$ and $y$ belong to the set and $z$ is between them, then $z$ belongs to the set.",
+    "explanation": "A standard fact. No Lean declaration of the project states it yet.",
+    "source": {
+      "note": "Reference card. No single Lean declaration of the project states this.",
+      "lean": "Aim/OrderTheory/Intervals.lean"
+    },
+    "prerequisites": [],
+    "tags": [
+      "intervals",
+      "intervals-theorems"
+    ]
+  }
+]
