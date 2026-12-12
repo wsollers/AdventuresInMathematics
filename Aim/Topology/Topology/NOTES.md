@@ -11011,3 +11011,32 @@ He has not been shown it.
 
 **Status:** `exists_isGLB` done by him. The approximation property is
 open; the idea and the lemma names given, the proof left to him.
+
+### Q212. `exists_mem_gt_of_lt_isLUB` proved; the count for the night (12 December 2026)
+
+**His message:** "ok. fixed it. How many proofs tonight".
+
+**The proof.** By contradiction, as in Q211: `Classical.byContradiction`,
+then `b ∈ upperBounds S` through `le_of_not_gt`, then `a ≤ b` from
+`IsLUB.le_of_mem_upperBounds`, then the contradiction by rewriting `hb`
+with `IsLTIffLENotLE.lt_iff_le_not_le` and taking `.2`. Verified:
+`lake build Aim.OrderTheory.Completeness` succeeds and reports no
+`sorry` in the file. The last two lines could be the one line
+`exact not_le_of_gt hb hab`; his form is equally valid.
+
+**The count.**
+
+- Since his last commit (`ced608d`, 11 December 22:03): 2 proofs, both
+  in `Completeness.lean`: `exists_isGLB` and `exists_mem_gt_of_lt_isLUB`.
+  `python scripts/proof_status.py`: OrderTheory 73 → 75 of 218 (34.4%);
+  project 559 of 938 (59.6%).
+- Before that, across 11 December: the open proofs in `Bounds.lean` went
+  from 18 (commit `1e0fdbe`, 10 December 23:16) to 0 (`ced608d`), counted
+  by `sorry` lines in the file at each commit: 3 by 02:16, 2 more by
+  14:25, 13 more by 22:03.
+- So 20 since the evening of 10 December, 15 of them since the afternoon
+  of 11 December.
+
+**Status:** BND-001's "prove what is stated" step is finished for
+`Bounds.lean` and `Completeness.lean`. The two proofs are in his commit
+`c37c35c` ("completeness, flashcards").

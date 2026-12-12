@@ -712,10 +712,11 @@ Listing an item does not authorize work on it in an unrelated task.
   **Progress (11 December 2026):** `Bounds.lean` is complete, 22 of 22,
   in his commit `ced608d`; `lake build Aim.OrderTheory.Bounds` reports no
   `sorry`. The two in `Completeness.lean` (lines 69 and 83) are open.
-  **Progress (12 December 2026):** `exists_isGLB` is proved by him, not
-  yet committed; the file compiled up to the end of its section 2 with no
-  `sorry`. `exists_mem_gt_of_lt_isLUB` is open, and while his first
-  attempt at it is in the file `Completeness.lean` does not build.
+  **Progress (12 December 2026):** `exists_isGLB` and
+  `exists_mem_gt_of_lt_isLUB` are proved by him, in his commit `c37c35c`;
+  `lake build Aim.OrderTheory.Completeness` succeeds and reports no
+  `sorry` in the file. Every statement in `Bounds.lean` and
+  `Completeness.lean` is now proved.
 - **The dual order (11 December 2026), added at the user's request ("You
   add it"):** [OrderDual.lean](Aim/OrderTheory/OrderDual.lean) defines
   `OrderDual X`, its `≤`, and antisymmetry in the dual. With it a
