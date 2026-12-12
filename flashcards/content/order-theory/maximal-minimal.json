@@ -1,0 +1,282 @@
+[
+  {
+    "id": "aim.ordertheory.maximal-minimal.maximal",
+    "type": "definition",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "Define: $a$ is a maximal element of $S$.",
+    "back": "$a\\in S$, and no other element of $S$ is above it: $a\\in S\\ \\land\\ \\forall x\\in S,\\ a\\le x\\to a=x$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23. Lean name: IsMaximal.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsMaximal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.minimal",
+    "type": "definition",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "Define: $a$ is a minimal element of $S$.",
+    "back": "$a\\in S$, and no other element of $S$ is below it: $a\\in S\\ \\land\\ \\forall x\\in S,\\ x\\le a\\to a=x$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23. Lean name: IsMinimal.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsMinimal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.difference",
+    "type": "concept",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "How does a maximal element of $S$ differ from the greatest element of $S$?",
+    "back": "The greatest element is above every element of $S$. A maximal element only has no other element of $S$ above it, and it may be incomparable to some of them.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.count",
+    "type": "concept",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "How many maximal elements can a set have? How many greatest elements?",
+    "back": "Several maximal elements, or none. At most one greatest element, when $\\le$ is antisymmetric.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.greatest-maximal",
+    "type": "theorem",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "Is a greatest element a maximal element? Which law of order is needed?",
+    "back": "Yes, when $\\le$ is antisymmetric: IsGreatest S a → IsMaximal S a. The converse fails in general.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23. Lean name: IsGreatest.isMaximal.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGreatest.isMaximal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.least-minimal",
+    "type": "theorem",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "Is a least element a minimal element? Which law of order is needed?",
+    "back": "Yes, when $\\le$ is antisymmetric: IsLeast S a → IsMinimal S a. The converse fails in general.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23. Lean name: IsLeast.isMinimal.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLeast.isMinimal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.only-maximal",
+    "type": "theorem",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "$S$ has a greatest element $a$, and $b$ is a maximal element of $S$. How are $a$ and $b$ related?",
+    "back": "$b=a$. A greatest element is the only maximal element: IsMaximal S b → IsGreatest S a → b = a. No law of order is needed.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23. Lean name: IsMaximal.eq_of_isGreatest.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsMaximal.eq_of_isGreatest"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.only-minimal",
+    "type": "theorem",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "$S$ has a least element $a$, and $b$ is a minimal element of $S$. How are $a$ and $b$ related?",
+    "back": "$b=a$. A least element is the only minimal element: IsMinimal S b → IsLeast S a → b = a. No law of order is needed.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23. Lean name: IsMinimal.eq_of_isLeast.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsMinimal.eq_of_isLeast"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.divisibility",
+    "type": "counterexample",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "Order $S=\\{2,3,4\\}$ by divisibility. Find the maximal, minimal, greatest and least elements.",
+    "back": "Maximal: $3$ and $4$. Minimal: $2$ and $3$. There is no greatest and no least element, because $3$ is incomparable to $2$ and to $4$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.inclusion",
+    "type": "example",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "Order the collection $C=\\{\\{1\\},\\{2\\},\\{1,2\\},\\{3\\}\\}$ by inclusion. Which elements are maximal? Is there a greatest?",
+    "back": "$\\{1,2\\}$ and $\\{3\\}$ are maximal. There is no greatest element, since neither contains the other.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.none",
+    "type": "example",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "Give a nonempty set with no maximal element.",
+    "back": "$\\mathbb N$ under $\\le$: each $n$ has $n+1$ above it. In $\\mathbb R$, the interval $(0,1)$ is another.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.chain",
+    "type": "theorem",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "For which sets is a maximal element always the greatest element?",
+    "back": "For chains, the sets in which every two elements are comparable: IsChain S → IsMaximal S a → IsGreatest S a.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23. Lean name: IsChain.isGreatest_of_isMaximal.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "IsChain.isGreatest_of_isMaximal"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.chain-iff",
+    "type": "theorem",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "In a chain, how are maximal and greatest related?",
+    "back": "They are the same, when $\\le$ is antisymmetric: IsChain S → (IsMaximal S a ↔ IsGreatest S a). Likewise minimal and least.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23. Lean name: IsChain.isMaximal_iff_isGreatest.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "IsChain.isMaximal_iff_isGreatest"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.maximal-minimal.total",
+    "type": "concept",
+    "stage": 303,
+    "topic": "Maximal and minimal elements",
+    "difficulty": "foundation",
+    "front": "In a totally ordered type, is there a difference between maximal and greatest?",
+    "back": "No. Every set is a chain, so a maximal element of a set is its greatest element. The difference appears only when the order is not total.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Reading: Davey and Priestley, 1.23. Lean name: isChain_of_total.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Chains.lean",
+      "declaration": "isChain_of_total"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "maximal-minimal"
+    ]
+  }
+]

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "aim.ordertheory.extrema.greatest",
+    "type": "definition",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "Define: $a$ is the greatest element (maximum) of $S$.",
+    "back": "$a\\in S$ and $a$ is an upper bound of $S$: $a\\in S\\ \\land\\ \\forall x\\in S,\\ x\\le a$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsGreatest.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGreatest"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.least",
+    "type": "definition",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "Define: $a$ is the least element (minimum) of $S$.",
+    "back": "$a\\in S$ and $a$ is a lower bound of $S$: $a\\in S\\ \\land\\ \\forall x\\in S,\\ a\\le x$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLeast.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLeast"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.names",
+    "type": "notation",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "What are the readable Lean names for IsGreatest and IsLeast?",
+    "back": "IsMaximum and IsMinimum. Each is an abbreviation, so a theorem about IsGreatest applies to IsMaximum.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsMaximum.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsMaximum"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.versus-bound",
+    "type": "concept",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "What is the one difference between the greatest element of $S$ and an upper bound of $S$?",
+    "back": "Membership. Both are at least every element of $S$. The greatest element must also belong to $S$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.unique-greatest",
+    "type": "theorem",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "How many greatest elements can a set have, and which law of order does the answer need?",
+    "back": "At most one, when $\\le$ is antisymmetric: IsGreatest S a → IsGreatest S b → a = b.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsGreatest.unique.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGreatest.unique"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.unique-least",
+    "type": "theorem",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "How many least elements can a set have, and which law of order does the answer need?",
+    "back": "At most one, when $\\le$ is antisymmetric: IsLeast S a → IsLeast S b → a = b.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLeast.unique.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLeast.unique"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.open",
+    "type": "example",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "In $\\mathbb R$, does $(0,1)$ have a greatest or a least element?",
+    "back": "Neither. For $x\\in(0,1)$, the number $\\frac{x+1}{2}$ is in $(0,1)$ and greater than $x$, and $\\frac{x}{2}$ is in $(0,1)$ and less than $x$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.closed",
+    "type": "example",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "In $\\mathbb R$, what are the greatest and least elements of $[0,1]$?",
+    "back": "$1$ and $0$. Each belongs to $[0,1]$ and bounds it.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.empty",
+    "type": "example",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "Does the empty set have a greatest element?",
+    "back": "No. A greatest element must belong to the set. Every element is an upper bound of $\\varnothing$, and none is a member.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.singleton",
+    "type": "example",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "What are the greatest and least elements of $\\{a\\}$?",
+    "back": "Both are $a$, when $\\le$ is reflexive.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.naturals",
+    "type": "example",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "Does $\\mathbb N$ have a least element? A greatest element?",
+    "back": "The least element is $0$. There is no greatest element, because $\\mathbb N$ is not bounded above.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.bounded-no-max",
+    "type": "counterexample",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "Does every nonempty set that is bounded above have a greatest element?",
+    "back": "No. In $\\mathbb R$, the interval $(0,1)$ is nonempty and bounded above by $1$, and it has no greatest element.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.extrema.pair",
+    "type": "example",
+    "stage": 301,
+    "topic": "Extrema: greatest and least elements",
+    "difficulty": "foundation",
+    "front": "In a total order, what are the greatest and least elements of $\\{a,b\\}$?",
+    "back": "$\\max(a,b)$ and $\\min(a,b)$. Here $\\max(a,b)$ is $b$ when $a\\le b$ and $a$ otherwise.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: max_def.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/MinMax.lean",
+      "declaration": "max_def"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "extrema"
+    ]
+  }
+]

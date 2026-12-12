@@ -4,13 +4,17 @@ The public entry point at https://wsollers.dev/AdventuresInMath/flashcards/ send
 
 The source JSON remains under flashcards/content/ordered-fields. The Sites Worker serves the app and deck behind the platform authorization boundary. Do not publish personal review histories in GitHub.
 
-The calculus supplement in flashcards/content/calculus contains 607 cards in 28 topic groups, available immediately through the Topic selector. Angle conversions have separate cards in both directions; coordinate conversions are split by direction and output coordinate. The app and grading Worker load all five collections, preserving existing Foundations IDs and browser review history.
+The calculus supplement in flashcards/content/calculus contains 607 cards in 28 topic groups, available immediately through the Topic selector. Angle conversions have separate cards in both directions; coordinate conversions are split by direction and output coordinate. The app and grading Worker load all six collections, preserving existing Foundations IDs and browser review history.
 
 The integrals supplement in `flashcards/content/integrals` adds 51 cards covering Riemann sums, definite integrals, integral algebra, limits of sums, and worked examples. All five topics are immediately available under Integrals.
 
 The geometry supplement adds 239 cards. The Formalization deck adds 104 cards
 and 72 checked Lean examples; see [its source and validation notes](../content/formalization/README.md).
-The complete app has 1,386 cards, with
+The order-theory deck in `flashcards/content/order-theory` adds 123 cards on bounds,
+extrema, suprema and infima, maximal elements, intervals and comparisons of sets; see
+[its notes](../content/order-theory/README.md). It appears as the subject Order theory,
+after Functions.
+The complete app has 1,509 cards, with
 navigation defined separately in flashcards/content/curriculum.json. Subjects
 begin with Formalization, Logic, Euclidean Geometry, Analytic Geometry, Vectors, Sets, Relations,
 and Functions. Derivative and integral rules are separated from standard formulas;

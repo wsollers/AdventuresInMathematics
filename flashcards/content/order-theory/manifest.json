@@ -1,0 +1,911 @@
+{
+  "version": 1,
+  "title": "Order theory: bounds, extrema and intervals",
+  "stages": [
+    {
+      "stage": 300,
+      "title": "Upper and lower bounds",
+      "file": "bounds.json",
+      "card_ids": [
+        "aim.ordertheory.bounds.upper",
+        "aim.ordertheory.bounds.lower",
+        "aim.ordertheory.bounds.member",
+        "aim.ordertheory.bounds.not-unique",
+        "aim.ordertheory.bounds.majorant",
+        "aim.ordertheory.bounds.upper-set",
+        "aim.ordertheory.bounds.lower-set",
+        "aim.ordertheory.bounds.mem-upper",
+        "aim.ordertheory.bounds.mem-lower",
+        "aim.ordertheory.bounds.bdd-above",
+        "aim.ordertheory.bounds.bdd-below",
+        "aim.ordertheory.bounds.bounded",
+        "aim.ordertheory.bounds.quantifiers",
+        "aim.ordertheory.bounds.witness-above",
+        "aim.ordertheory.bounds.witness-below",
+        "aim.ordertheory.bounds.empty",
+        "aim.ordertheory.bounds.naturals",
+        "aim.ordertheory.bounds.subset",
+        "aim.ordertheory.bounds.laws"
+      ]
+    },
+    {
+      "stage": 301,
+      "title": "Extrema: greatest and least elements",
+      "file": "extrema.json",
+      "card_ids": [
+        "aim.ordertheory.extrema.greatest",
+        "aim.ordertheory.extrema.least",
+        "aim.ordertheory.extrema.names",
+        "aim.ordertheory.extrema.versus-bound",
+        "aim.ordertheory.extrema.unique-greatest",
+        "aim.ordertheory.extrema.unique-least",
+        "aim.ordertheory.extrema.open",
+        "aim.ordertheory.extrema.closed",
+        "aim.ordertheory.extrema.empty",
+        "aim.ordertheory.extrema.singleton",
+        "aim.ordertheory.extrema.naturals",
+        "aim.ordertheory.extrema.bounded-no-max",
+        "aim.ordertheory.extrema.pair"
+      ]
+    },
+    {
+      "stage": 302,
+      "title": "Suprema and infima",
+      "file": "sup-inf.json",
+      "card_ids": [
+        "aim.ordertheory.sup-inf.lub",
+        "aim.ordertheory.sup-inf.glb",
+        "aim.ordertheory.sup-inf.lub-lean",
+        "aim.ordertheory.sup-inf.glb-lean",
+        "aim.ordertheory.sup-inf.names",
+        "aim.ordertheory.sup-inf.relation",
+        "aim.ordertheory.sup-inf.is-upper",
+        "aim.ordertheory.sup-inf.is-least",
+        "aim.ordertheory.sup-inf.is-lower",
+        "aim.ordertheory.sup-inf.is-greatest",
+        "aim.ordertheory.sup-inf.lub-bdd",
+        "aim.ordertheory.sup-inf.glb-bdd",
+        "aim.ordertheory.sup-inf.max-sup",
+        "aim.ordertheory.sup-inf.sup-max",
+        "aim.ordertheory.sup-inf.min-inf",
+        "aim.ordertheory.sup-inf.inf-min",
+        "aim.ordertheory.sup-inf.unique-lub",
+        "aim.ordertheory.sup-inf.unique-glb",
+        "aim.ordertheory.sup-inf.strength",
+        "aim.ordertheory.sup-inf.sup-no-max",
+        "aim.ordertheory.sup-inf.bdd-no-sup",
+        "aim.ordertheory.sup-inf.empty",
+        "aim.ordertheory.sup-inf.approximation",
+        "aim.ordertheory.sup-inf.epsilon",
+        "aim.ordertheory.sup-inf.glb-exists",
+        "aim.ordertheory.sup-inf.duality"
+      ]
+    },
+    {
+      "stage": 303,
+      "title": "Maximal and minimal elements",
+      "file": "maximal-minimal.json",
+      "card_ids": [
+        "aim.ordertheory.maximal-minimal.maximal",
+        "aim.ordertheory.maximal-minimal.minimal",
+        "aim.ordertheory.maximal-minimal.difference",
+        "aim.ordertheory.maximal-minimal.count",
+        "aim.ordertheory.maximal-minimal.greatest-maximal",
+        "aim.ordertheory.maximal-minimal.least-minimal",
+        "aim.ordertheory.maximal-minimal.only-maximal",
+        "aim.ordertheory.maximal-minimal.only-minimal",
+        "aim.ordertheory.maximal-minimal.divisibility",
+        "aim.ordertheory.maximal-minimal.inclusion",
+        "aim.ordertheory.maximal-minimal.none",
+        "aim.ordertheory.maximal-minimal.chain",
+        "aim.ordertheory.maximal-minimal.chain-iff",
+        "aim.ordertheory.maximal-minimal.total"
+      ]
+    },
+    {
+      "stage": 304,
+      "title": "Intervals",
+      "file": "intervals.json",
+      "card_ids": [
+        "aim.ordertheory.intervals.icc",
+        "aim.ordertheory.intervals.ico",
+        "aim.ordertheory.intervals.ioc",
+        "aim.ordertheory.intervals.ioo",
+        "aim.ordertheory.intervals.ici",
+        "aim.ordertheory.intervals.ioi",
+        "aim.ordertheory.intervals.iic",
+        "aim.ordertheory.intervals.iio",
+        "aim.ordertheory.intervals.letters",
+        "aim.ordertheory.intervals.read-ico",
+        "aim.ordertheory.intervals.read-ioc",
+        "aim.ordertheory.intervals.read-ioi",
+        "aim.ordertheory.intervals.read-iic",
+        "aim.ordertheory.intervals.readable",
+        "aim.ordertheory.intervals.membership",
+        "aim.ordertheory.intervals.relations",
+        "aim.ordertheory.intervals.nonempty",
+        "aim.ordertheory.intervals.reversed",
+        "aim.ordertheory.intervals.degenerate",
+        "aim.ordertheory.intervals.subset",
+        "aim.ordertheory.intervals.subset-hypothesis",
+        "aim.ordertheory.intervals.endpoints",
+        "aim.ordertheory.intervals.open-bounds",
+        "aim.ordertheory.intervals.ray-bounds",
+        "aim.ordertheory.intervals.nesting",
+        "aim.ordertheory.intervals.sets-not-orders",
+        "aim.ordertheory.intervals.between",
+        "aim.ordertheory.intervals.strictly-between",
+        "aim.ordertheory.intervals.between-interval",
+        "aim.ordertheory.intervals.between-le",
+        "aim.ordertheory.intervals.between-weaken",
+        "aim.ordertheory.intervals.dense"
+      ]
+    },
+    {
+      "stage": 305,
+      "title": "Comparing sets and intervals",
+      "file": "comparisons.json",
+      "card_ids": [
+        "aim.ordertheory.comparisons.below",
+        "aim.ordertheory.comparisons.strictly-below",
+        "aim.ordertheory.comparisons.cofinal",
+        "aim.ordertheory.comparisons.coinitial",
+        "aim.ordertheory.comparisons.egli-milner",
+        "aim.ordertheory.comparisons.below-upper",
+        "aim.ordertheory.comparisons.below-lower",
+        "aim.ordertheory.comparisons.empty-below",
+        "aim.ordertheory.comparisons.strict-disjoint",
+        "aim.ordertheory.comparisons.below-trans",
+        "aim.ordertheory.comparisons.below-trans-empty",
+        "aim.ordertheory.comparisons.em-refl",
+        "aim.ordertheory.comparisons.em-trans",
+        "aim.ordertheory.comparisons.em-antisymm",
+        "aim.ordertheory.comparisons.em-empty",
+        "aim.ordertheory.comparisons.icc-below",
+        "aim.ordertheory.comparisons.icc-strictly-below",
+        "aim.ordertheory.comparisons.icc-em",
+        "aim.ordertheory.comparisons.three"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "aim.ordertheory.bounds.upper",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.bounds.lower",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.bounds.member",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.bounds.not-unique",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.bounds.majorant",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "notation"
+    },
+    {
+      "id": "aim.ordertheory.bounds.upper-set",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.bounds.lower-set",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.bounds.mem-upper",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.bounds.mem-lower",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.bounds.bdd-above",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.bounds.bdd-below",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.bounds.bounded",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.bounds.quantifiers",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.bounds.witness-above",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.bounds.witness-below",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.bounds.empty",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.bounds.naturals",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.bounds.subset",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.bounds.laws",
+      "stage": 300,
+      "topic": "Upper and lower bounds",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.extrema.greatest",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.extrema.least",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.extrema.names",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "notation"
+    },
+    {
+      "id": "aim.ordertheory.extrema.versus-bound",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.extrema.unique-greatest",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.extrema.unique-least",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.extrema.open",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.extrema.closed",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.extrema.empty",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.extrema.singleton",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.extrema.naturals",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.extrema.bounded-no-max",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.ordertheory.extrema.pair",
+      "stage": 301,
+      "topic": "Extrema: greatest and least elements",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.lub",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.glb",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.lub-lean",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.glb-lean",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.names",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "notation"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.relation",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.is-upper",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.is-least",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.is-lower",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.is-greatest",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.lub-bdd",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.glb-bdd",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.max-sup",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.sup-max",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.min-inf",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.inf-min",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.unique-lub",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.unique-glb",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.strength",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.sup-no-max",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.bdd-no-sup",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.empty",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.approximation",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.epsilon",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.glb-exists",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.sup-inf.duality",
+      "stage": 302,
+      "topic": "Suprema and infima",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.maximal",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.minimal",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.difference",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.count",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.greatest-maximal",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.least-minimal",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.only-maximal",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.only-minimal",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.divisibility",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.inclusion",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.none",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.chain",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.chain-iff",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.maximal-minimal.total",
+      "stage": 303,
+      "topic": "Maximal and minimal elements",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.intervals.icc",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.intervals.ico",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.intervals.ioc",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.intervals.ioo",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.intervals.ici",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.intervals.ioi",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.intervals.iic",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.intervals.iio",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.intervals.letters",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "notation"
+    },
+    {
+      "id": "aim.ordertheory.intervals.read-ico",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "notation"
+    },
+    {
+      "id": "aim.ordertheory.intervals.read-ioc",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "notation"
+    },
+    {
+      "id": "aim.ordertheory.intervals.read-ioi",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "notation"
+    },
+    {
+      "id": "aim.ordertheory.intervals.read-iic",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "notation"
+    },
+    {
+      "id": "aim.ordertheory.intervals.readable",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "notation"
+    },
+    {
+      "id": "aim.ordertheory.intervals.membership",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.intervals.relations",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.intervals.nonempty",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.intervals.reversed",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.intervals.degenerate",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.intervals.subset",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.intervals.subset-hypothesis",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.ordertheory.intervals.endpoints",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.intervals.open-bounds",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.intervals.ray-bounds",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.intervals.nesting",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.intervals.sets-not-orders",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.intervals.between",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.intervals.strictly-between",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.intervals.between-interval",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "concept"
+    },
+    {
+      "id": "aim.ordertheory.intervals.between-le",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.intervals.between-weaken",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.intervals.dense",
+      "stage": 304,
+      "topic": "Intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.below",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.strictly-below",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.cofinal",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.coinitial",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.egli-milner",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "definition"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.below-upper",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.below-lower",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.empty-below",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.strict-disjoint",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.below-trans",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.below-trans-empty",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.em-refl",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.em-trans",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.em-antisymm",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "counterexample"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.em-empty",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "example"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.icc-below",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.icc-strictly-below",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.icc-em",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "theorem"
+    },
+    {
+      "id": "aim.ordertheory.comparisons.three",
+      "stage": 305,
+      "topic": "Comparing sets and intervals",
+      "type": "example"
+    }
+  ]
+}

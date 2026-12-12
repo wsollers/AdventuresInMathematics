@@ -1,0 +1,642 @@
+[
+  {
+    "id": "aim.ordertheory.intervals.icc",
+    "type": "definition",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Define the closed interval $[a,b]$ as a set.",
+    "back": "$\\{x \\mid a\\le x\\ \\land\\ x\\le b\\}$. In Lean it is Icc a b.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Icc.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Icc"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.ico",
+    "type": "definition",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Define the interval $[a,b)$ as a set.",
+    "back": "$\\{x \\mid a\\le x\\ \\land\\ x<b\\}$. In Lean it is Ico a b.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Ico.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Ico"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.ioc",
+    "type": "definition",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Define the interval $(a,b]$ as a set.",
+    "back": "$\\{x \\mid a<x\\ \\land\\ x\\le b\\}$. In Lean it is Ioc a b.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Ioc.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Ioc"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.ioo",
+    "type": "definition",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Define the open interval $(a,b)$ as a set.",
+    "back": "$\\{x \\mid a<x\\ \\land\\ x<b\\}$. In Lean it is Ioo a b.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Ioo.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Ioo"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.ici",
+    "type": "definition",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Define the closed upper ray $[a,\\infty)$ as a set.",
+    "back": "$\\{x \\mid a\\le x\\}$. In Lean it is Ici a.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Ici.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Ici"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.ioi",
+    "type": "definition",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Define the open upper ray $(a,\\infty)$ as a set.",
+    "back": "$\\{x \\mid a<x\\}$. In Lean it is Ioi a.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Ioi.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Ioi"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.iic",
+    "type": "definition",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Define the closed lower ray $(-\\infty,b]$ as a set.",
+    "back": "$\\{x \\mid x\\le b\\}$. In Lean it is Iic b.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Iic.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Iic"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.iio",
+    "type": "definition",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Define the open lower ray $(-\\infty,b)$ as a set.",
+    "back": "$\\{x \\mid x<b\\}$. In Lean it is Iio b.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Iio.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Iio"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.letters",
+    "type": "notation",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "What do the three letters of an interval name such as Ico mean?",
+    "back": "I is for interval. The second letter describes the left end and the third the right end: c closed, o open, i infinite.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.read-ico",
+    "type": "notation",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Which interval is Ico a b?",
+    "back": "$[a,b)$: closed at $a$ and open at $b$, so $a\\le x<b$.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Ico.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Ico"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.read-ioc",
+    "type": "notation",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Which interval is Ioc a b?",
+    "back": "$(a,b]$: open at $a$ and closed at $b$, so $a<x\\le b$.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Ioc.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Ioc"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.read-ioi",
+    "type": "notation",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Which set is Ioi a?",
+    "back": "$(a,\\infty)$: open at $a$ and infinite on the right, so $a<x$.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Ioi.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Ioi"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.read-iic",
+    "type": "notation",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Which set is Iic b?",
+    "back": "$(-\\infty,b]$: infinite on the left and closed at $b$, so $x\\le b$.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Iic.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Iic"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.readable",
+    "type": "notation",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "What are the readable Lean names of Icc, Ico, Ioc, Ioo, Ici, Ioi, Iic and Iio?",
+    "back": "In that order: closedInterval, closedOpenInterval, openClosedInterval, openInterval, closedUpperRay, openUpperRay, closedLowerRay, openLowerRay.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.closedInterval.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.closedInterval"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.membership",
+    "type": "theorem",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "How is membership in an interval unfolded in a proof?",
+    "back": "By its membership lemma: mem_Icc_iff, mem_Ico_iff, and so on for all eight. For example, x ∈ Icc a b ↔ a ≤ x ∧ x ≤ b.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.mem_Icc_iff.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.mem_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.relations",
+    "type": "concept",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Which of $\\le$ and $<$ does each interval need?",
+    "back": "Icc, Ici and Iic need only $\\le$. Ioo, Ioi and Iio need only $<$. Ico and Ioc need both. The definitions assume no law of order.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.nonempty",
+    "type": "theorem",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "In a preorder, when is $[a,b]$ nonempty?",
+    "back": "Exactly when $a\\le b$.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.nonempty_Icc_iff.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.nonempty_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.reversed",
+    "type": "example",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "In $\\mathbb R$, what is $[2,1]$?",
+    "back": "The empty set: no $x$ has $2\\le x$ and $x\\le 1$. An interval with its endpoints in the wrong order is empty; it is not an error.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.degenerate",
+    "type": "example",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "In a partial order, what are $[a,a]$ and $(a,a)$?",
+    "back": "$[a,a]=\\{a\\}$ and $(a,a)=\\varnothing$.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.subset",
+    "type": "theorem",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "In a preorder with $a\\le b$, when is $[a,b]\\subseteq[c,d]$?",
+    "back": "Exactly when $c\\le a$ and $b\\le d$.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Icc_subset_Icc_iff.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Icc_subset_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.subset-hypothesis",
+    "type": "counterexample",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Why does the criterion for $[a,b]\\subseteq[c,d]$ assume $a\\le b$?",
+    "back": "An empty interval is contained in every set. In $\\mathbb R$, $[2,1]=\\varnothing\\subseteq[5,6]$, although $5\\le 2$ is false.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Set.Icc_subset_Icc_iff.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.Icc_subset_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.endpoints",
+    "type": "example",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "In a preorder with $a\\le b$, what are the least and greatest elements of $[a,b]$?",
+    "back": "$a$ and $b$. Each belongs to $[a,b]$, and the definition of the interval makes $a$ a lower bound and $b$ an upper bound.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.open-bounds",
+    "type": "example",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "In $\\mathbb R$ with $a<b$, what are the supremum, infimum, greatest and least elements of $(a,b)$?",
+    "back": "The supremum is $b$ and the infimum is $a$. There is no greatest and no least element: such an element would be $b$ or $a$, and neither endpoint belongs to $(a,b)$.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.ray-bounds",
+    "type": "example",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "In $\\mathbb R$, is $[a,\\infty)$ bounded?",
+    "back": "It is bounded below, with least element $a$. It is not bounded above.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.nesting",
+    "type": "example",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "In a preorder, how are $(a,b)$, $[a,b)$, $(a,b]$ and $[a,b]$ ordered by inclusion?",
+    "back": "$(a,b)\\subseteq[a,b)\\subseteq[a,b]$ and $(a,b)\\subseteq(a,b]\\subseteq[a,b]$, because $x<y$ gives $x\\le y$.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.sets-not-orders",
+    "type": "concept",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Is an interval a new kind of ordered object?",
+    "back": "No. An interval is a set of elements of the ordered type. No order on intervals is chosen. They are compared as sets: by containment, by separation, or by the Egli–Milner relation.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.between",
+    "type": "definition",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Define Between a c b.",
+    "back": "$a\\le c\\ \\land\\ c\\le b$. The middle argument is the middle element.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Between.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Between.lean",
+      "declaration": "Between"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.strictly-between",
+    "type": "definition",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Define StrictlyBetween a c b.",
+    "back": "$a<c\\ \\land\\ c<b$. The middle argument is the middle element.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: StrictlyBetween.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Between.lean",
+      "declaration": "StrictlyBetween"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.between-interval",
+    "type": "concept",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "How do Between and StrictlyBetween describe intervals?",
+    "back": "$c\\in[a,b]$ exactly when Between a c b, and $c\\in(a,b)$ exactly when StrictlyBetween a c b.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Between.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Between.lean",
+      "declaration": "Between"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.between-le",
+    "type": "theorem",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "In a total order, some $c$ is between $a$ and $b$. How do $a$ and $b$ compare?",
+    "back": "$a\\le b$: Between a c b → a ≤ b. If $c$ is strictly between them, then $a<b$ (StrictlyBetween.lt).",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: Between.le.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Between.lean",
+      "declaration": "Between.le"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.between-weaken",
+    "type": "theorem",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "In a total order, does strictly between imply between?",
+    "back": "Yes: StrictlyBetween a c b → Between a c b.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: StrictlyBetween.between.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Between.lean",
+      "declaration": "StrictlyBetween.between"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.intervals.dense",
+    "type": "definition",
+    "stage": 304,
+    "topic": "Intervals",
+    "difficulty": "foundation",
+    "front": "Define a densely ordered type.",
+    "back": "Strictly between any two elements there is a third: $a<b\\to\\exists c,\\ a<c<b$. So $(a,b)$ is nonempty whenever $a<b$.",
+    "explanation": "Intervals are sets of elements of a type with $\\le$, $<$ or both; $a$, $b$, $c$, $d$ and $x$ are elements. The interval names live in the namespace Set. Lean name: DenselyOrdered.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Completeness.lean",
+      "declaration": "DenselyOrdered"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "intervals"
+    ]
+  }
+]

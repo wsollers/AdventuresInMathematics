@@ -7,7 +7,7 @@ import {selectCards,levelCardIds} from '../scheduler.mjs';
 const root=path.resolve(import.meta.dirname,'../../content');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const curriculum=read('curriculum.json');
-const cards=['formalization','ordered-fields','calculus','geometry','integrals'].flatMap(deck=>read(deck+'/manifest.json').stages.flatMap(s=>read(deck+'/'+s.file)));
+const cards=['formalization','ordered-fields','order-theory','calculus','geometry','integrals'].flatMap(deck=>read(deck+'/manifest.json').stages.flatMap(s=>read(deck+'/'+s.file)));
 const index=indexCurriculum(curriculum,cards);
 test('curriculum order and assignments cover every stable card exactly once',()=>{
   assert.deepEqual(curriculum.subjects.slice(0,8).map(s=>s.id),['formalization','logic','geometry','analytic','vectors','sets','relations','functions']);

@@ -40,6 +40,25 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Publication:** automatic approval review rejected the Sites network retry,
   requesting explicit approval to publish this payload. The live app is unchanged.
 
+## ORDCARD-001 — Flashcards for bounds, extrema and intervals
+
+- **Status:** done (11 December 2026; local content, not published).
+- **Scope:** cards for the vocabulary and statements of
+  [Bounds.lean](Aim/OrderTheory/Bounds.lean),
+  [Intervals.lean](Aim/OrderTheory/Intervals.lean),
+  [Between.lean](Aim/OrderTheory/Between.lean) and
+  [SetOrder.lean](Aim/OrderTheory/SetOrder.lean): upper and lower bounds,
+  greatest and least elements, suprema and infima, maximal and minimal
+  elements, the eight intervals, and comparisons of sets and intervals.
+- **Completion condition:** generated cards cover those topics, navigation
+  includes them, existing IDs remain stable, and web checks pass.
+- **Evidence:** [Order-theory deck](flashcards/content/order-theory/README.md)
+  has 123 cards in six topics under a new subject, Order theory. The
+  generator refuses a card whose Lean name is not declared in the file it
+  links to. All 25 web tests pass, including KaTeX rendering. Cards give
+  statements and examples only; no learner proof is given. Hosted
+  publication is not part of this item.
+
 ## LOGIC-001 — One sentential core, extended to first- and second-order logic
 
 - **Status:** planned (scope replaced 29 November 2026; implementation not

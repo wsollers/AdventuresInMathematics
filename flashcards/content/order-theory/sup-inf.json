@@ -1,0 +1,522 @@
+[
+  {
+    "id": "aim.ordertheory.sup-inf.lub",
+    "type": "definition",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "Define: $a$ is the least upper bound (supremum) of $S$.",
+    "back": "$a$ is an upper bound of $S$, and $a\\le b$ for every upper bound $b$ of $S$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLUB.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.glb",
+    "type": "definition",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "Define: $a$ is the greatest lower bound (infimum) of $S$.",
+    "back": "$a$ is a lower bound of $S$, and $b\\le a$ for every lower bound $b$ of $S$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsGLB.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGLB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.lub-lean",
+    "type": "definition",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "How is IsLUB S a defined from the earlier definitions?",
+    "back": "IsLUB S a := IsLeast (upperBounds S) a. The supremum of $S$ is the least element of the set of upper bounds of $S$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLUB.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.glb-lean",
+    "type": "definition",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "How is IsGLB S a defined from the earlier definitions?",
+    "back": "IsGLB S a := IsGreatest (lowerBounds S) a. The infimum of $S$ is the greatest element of the set of lower bounds of $S$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsGLB.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGLB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.names",
+    "type": "notation",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "What are the readable Lean names for IsLUB and IsGLB?",
+    "back": "IsLeastUpperBound and IsGreatestLowerBound. Each is an abbreviation for the short name.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLeastUpperBound.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLeastUpperBound"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.relation",
+    "type": "concept",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "Why is $a=\\sup S$ written as the relation IsLUB S a and not with a function $\\sup$?",
+    "back": "A set need not have a supremum, so there is no value to name until one is shown to exist. The relation says that $a$ is a least upper bound of $S$, and it can be stated for any set.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLeastUpperBound.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLeastUpperBound"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.is-upper",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "What does IsLUB S a say about $a$ and the elements of $S$?",
+    "back": "$a$ is an upper bound of $S$: IsLUB S a → a ∈ upperBounds S.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLUB.mem_upperBounds.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB.mem_upperBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.is-least",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "What does IsLUB S a say about $a$ and any upper bound $b$ of $S$?",
+    "back": "$a\\le b$: IsLUB S a → b ∈ upperBounds S → a ≤ b.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLUB.le_of_mem_upperBounds.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB.le_of_mem_upperBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.is-lower",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "What does IsGLB S a say about $a$ and the elements of $S$?",
+    "back": "$a$ is a lower bound of $S$: IsGLB S a → a ∈ lowerBounds S.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsGLB.mem_lowerBounds.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGLB.mem_lowerBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.is-greatest",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "What does IsGLB S a say about $a$ and any lower bound $b$ of $S$?",
+    "back": "$b\\le a$: IsGLB S a → b ∈ lowerBounds S → b ≤ a.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsGLB.ge_of_mem_lowerBounds.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGLB.ge_of_mem_lowerBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.lub-bdd",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "If $S$ has a least upper bound, is $S$ bounded above?",
+    "back": "Yes: IsLUB S a → BddAbove S.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLUB.bddAbove.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB.bddAbove"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.glb-bdd",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "If $S$ has a greatest lower bound, is $S$ bounded below?",
+    "back": "Yes: IsGLB S a → BddBelow S.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsGLB.bddBelow.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGLB.bddBelow"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.max-sup",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "If $a$ is the greatest element of $S$, what is $a$ as a bound of $S$?",
+    "back": "The least upper bound of $S$. A maximum is a supremum: IsGreatest S a → IsLUB S a.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsGreatest.isLUB.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGreatest.isLUB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.sup-max",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "When is the least upper bound $a$ of $S$ the greatest element of $S$?",
+    "back": "Exactly when $a\\in S$: IsLUB S a → a ∈ S → IsGreatest S a.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLUB.isGreatest_of_mem.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB.isGreatest_of_mem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.min-inf",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "If $a$ is the least element of $S$, what is $a$ as a bound of $S$?",
+    "back": "The greatest lower bound of $S$. A minimum is an infimum: IsLeast S a → IsGLB S a.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLeast.isGLB.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLeast.isGLB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.inf-min",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "When is the greatest lower bound $a$ of $S$ the least element of $S$?",
+    "back": "Exactly when $a\\in S$: IsGLB S a → a ∈ S → IsLeast S a.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsGLB.isLeast_of_mem.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGLB.isLeast_of_mem"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.unique-lub",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "How many least upper bounds can a set have, and which law of order does the answer need?",
+    "back": "At most one, when $\\le$ is antisymmetric: IsLUB S a → IsLUB S b → a = b.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLUB.unique.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLUB.unique"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.unique-glb",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "How many greatest lower bounds can a set have, and which law of order does the answer need?",
+    "back": "At most one, when $\\le$ is antisymmetric: IsGLB S a → IsGLB S b → a = b.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsGLB.unique.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsGLB.unique"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.strength",
+    "type": "concept",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "Put in order of strength: is bounded above, has a greatest element, has a least upper bound.",
+    "back": "Has a greatest element $\\Rightarrow$ has a least upper bound $\\Rightarrow$ is bounded above. Neither implication reverses in general.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.sup-no-max",
+    "type": "counterexample",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "Give a set that has a supremum and no greatest element.",
+    "back": "In $\\mathbb R$, the interval $(0,1)$. Its least upper bound is $1$, and $1\\notin(0,1)$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.bdd-no-sup",
+    "type": "counterexample",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "Give a nonempty set that is bounded above and has no least upper bound.",
+    "back": "In $\\mathbb Q$, the set $\\{q\\in\\mathbb Q \\mid q>0,\\ q^2<2\\}$. It is bounded above by $2$, and no rational number is its least upper bound.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.empty",
+    "type": "example",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "In $\\mathbb R$, does the empty set have a least upper bound?",
+    "back": "No. Every real number is an upper bound of $\\varnothing$, and $\\mathbb R$ has no least element.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.approximation",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "In a total order, let $a$ be the least upper bound of $S$ and let $b<a$. What follows?",
+    "back": "Some element of $S$ is greater than $b$: $\\exists x\\in S,\\ b<x$. Nothing smaller than the least upper bound is an upper bound.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: exists_mem_gt_of_lt_isLUB.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Completeness.lean",
+      "declaration": "exists_mem_gt_of_lt_isLUB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.epsilon",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "In an ordered field, state the approximation property of $a=\\sup S$ with $\\varepsilon$.",
+    "back": "For every $\\varepsilon>0$ there is $x\\in S$ with $a-\\varepsilon<x\\le a$.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.glb-exists",
+    "type": "theorem",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "Suppose every nonempty set that is bounded above has a least upper bound. Which sets have a greatest lower bound?",
+    "back": "Every nonempty set that is bounded below. This is a theorem about the least-upper-bound property and not a second axiom.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: exists_isGLB.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Completeness.lean",
+      "declaration": "exists_isGLB"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.sup-inf.duality",
+    "type": "concept",
+    "stage": 302,
+    "topic": "Suprema and infima",
+    "difficulty": "foundation",
+    "front": "How is each lower-side statement obtained from the upper-side one?",
+    "back": "Reverse the order. Upper bound becomes lower bound, greatest becomes least, supremum becomes infimum, and maximal becomes minimal.",
+    "explanation": "$S$ is a set of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "sup-inf"
+    ]
+  }
+]

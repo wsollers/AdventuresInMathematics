@@ -1,0 +1,382 @@
+[
+  {
+    "id": "aim.ordertheory.bounds.upper",
+    "type": "definition",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Define: $a$ is an upper bound of $S$.",
+    "back": "$\\forall x\\in S,\\ x\\le a$. Every element of $S$ is at most $a$.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsUpperBound.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsUpperBound"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.lower",
+    "type": "definition",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Define: $a$ is a lower bound of $S$.",
+    "back": "$\\forall x\\in S,\\ a\\le x$. The element $a$ is at most every element of $S$.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsLowerBound.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsLowerBound"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.member",
+    "type": "concept",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Must an upper bound of $S$ belong to $S$?",
+    "back": "No. In $\\mathbb R$, both $1$ and $2$ are upper bounds of $(0,1)$, and neither belongs to it.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.not-unique",
+    "type": "concept",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "If $a$ is an upper bound of $S$ and $a\\le b$, is $b$ an upper bound of $S$?",
+    "back": "Yes, when $\\le$ is transitive: $x\\le a$ and $a\\le b$ give $x\\le b$. So an upper bound is rarely the only one.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.majorant",
+    "type": "notation",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "What are a majorant and a minorant of $S$?",
+    "back": "Dieudonné's names. A majorant of $S$ is an upper bound of $S$, and a minorant of $S$ is a lower bound of $S$.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: IsMajorant.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "IsMajorant"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.upper-set",
+    "type": "definition",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Define the set of upper bounds of $S$.",
+    "back": "$\\{b \\mid \\forall x\\in S,\\ x\\le b\\}$. In Lean it is written upperBounds S.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: upperBounds.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "upperBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.lower-set",
+    "type": "definition",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Define the set of lower bounds of $S$.",
+    "back": "$\\{b \\mid \\forall x\\in S,\\ b\\le x\\}$. In Lean it is written lowerBounds S.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: lowerBounds.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "lowerBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.mem-upper",
+    "type": "theorem",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "When does $a$ belong to the set of upper bounds of $S$?",
+    "back": "Exactly when $a$ is an upper bound of $S$: a ∈ upperBounds S ↔ IsUpperBound S a.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: mem_upperBounds_iff.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "mem_upperBounds_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.mem-lower",
+    "type": "theorem",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "When does $a$ belong to the set of lower bounds of $S$?",
+    "back": "Exactly when $a$ is a lower bound of $S$: a ∈ lowerBounds S ↔ IsLowerBound S a.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: mem_lowerBounds_iff.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "mem_lowerBounds_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.bdd-above",
+    "type": "definition",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Define: $S$ is bounded above.",
+    "back": "$S$ has at least one upper bound: $\\exists b,\\ \\forall x\\in S,\\ x\\le b$. The Lean name is BddAbove, with readable name BoundedAbove.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: BddAbove.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "BddAbove"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.bdd-below",
+    "type": "definition",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Define: $S$ is bounded below.",
+    "back": "$S$ has at least one lower bound: $\\exists b,\\ \\forall x\\in S,\\ b\\le x$. The Lean name is BddBelow, with readable name BoundedBelow.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: BddBelow.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "BddBelow"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.bounded",
+    "type": "definition",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Define: $S$ is bounded.",
+    "back": "$S$ is bounded above and bounded below.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: Bounded.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "Bounded"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.quantifiers",
+    "type": "concept",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Bounded above means $\\exists b,\\ \\forall x\\in S,\\ x\\le b$. Why is $\\forall x\\in S,\\ \\exists b,\\ x\\le b$ not the same statement?",
+    "back": "In the first, one $b$ serves every $x$. The second lets $b$ depend on $x$, and it holds for every set when $\\le$ is reflexive: take $b=x$.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.witness-above",
+    "type": "theorem",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "What does a single upper bound of $S$ show about $S$?",
+    "back": "That $S$ is bounded above: a ∈ upperBounds S → BddAbove S.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: bddAbove_of_mem_upperBounds.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "bddAbove_of_mem_upperBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.witness-below",
+    "type": "theorem",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "What does a single lower bound of $S$ show about $S$?",
+    "back": "That $S$ is bounded below: a ∈ lowerBounds S → BddBelow S.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it. Lean name: bddBelow_of_mem_lowerBounds.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": "bddBelow_of_mem_lowerBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.empty",
+    "type": "example",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Which elements are upper bounds of the empty set?",
+    "back": "Every element. The condition $\\forall x\\in\\varnothing,\\ x\\le a$ holds vacuously. For the same reason every element is a lower bound of $\\varnothing$.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.naturals",
+    "type": "example",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Is $\\mathbb N$ bounded, as a set of natural numbers?",
+    "back": "It is bounded below, since $0$ is a lower bound. It is not bounded above: for any $b$, the number $b+1$ is in $\\mathbb N$ and $b+1\\le b$ is false.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.subset",
+    "type": "concept",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "If $S\\subseteq T$, how do the upper bounds of $S$ and of $T$ compare?",
+    "back": "Every upper bound of $T$ is an upper bound of $S$. The smaller set has at least as many upper bounds.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.bounds.laws",
+    "type": "concept",
+    "stage": 300,
+    "topic": "Upper and lower bounds",
+    "difficulty": "foundation",
+    "front": "Which laws of order do the definitions of bounds assume?",
+    "back": "None. They need only a relation $\\le$ on the type. A theorem that needs reflexivity, transitivity, antisymmetry or totality says so. The same definitions then serve numbers under $\\le$ and sets under inclusion.",
+    "explanation": "$S$ and $T$ are sets of elements of a type with a relation $\\le$; $a$, $b$ and $x$ are elements. No law of order is assumed unless the card names it.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Bounds.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "bounds"
+    ]
+  }
+]

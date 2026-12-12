@@ -1,0 +1,382 @@
+[
+  {
+    "id": "aim.ordertheory.comparisons.below",
+    "type": "definition",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "Define: the set $A$ is below the set $B$ (SetBelow A B).",
+    "back": "$\\forall a\\in A,\\ \\forall b\\in B,\\ a\\le b$. Every element of $A$ is at most every element of $B$.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: SetBelow.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "SetBelow"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.strictly-below",
+    "type": "definition",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "Define: the set $A$ is strictly below the set $B$ (SetStrictlyBelow A B).",
+    "back": "$\\forall a\\in A,\\ \\forall b\\in B,\\ a<b$.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: SetStrictlyBelow.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "SetStrictlyBelow"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.cofinal",
+    "type": "definition",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "Define CofinalDominates A B.",
+    "back": "Every element of $A$ has an element of $B$ above it: $\\forall a\\in A,\\ \\exists b\\in B,\\ a\\le b$.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: CofinalDominates.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "CofinalDominates"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.coinitial",
+    "type": "definition",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "Define CoinitialMinorizes A B.",
+    "back": "Every element of $B$ has an element of $A$ below it: $\\forall b\\in B,\\ \\exists a\\in A,\\ a\\le b$.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: CoinitialMinorizes.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "CoinitialMinorizes"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.egli-milner",
+    "type": "definition",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "Define the Egli–Milner relation $A\\sqsubseteq B$.",
+    "back": "Both conditions: $\\forall a\\in A,\\ \\exists b\\in B,\\ a\\le b$, and $\\forall b\\in B,\\ \\exists a\\in A,\\ a\\le b$.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: EgliMilner.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "EgliMilner"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.below-upper",
+    "type": "theorem",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "Restate SetBelow A B with upper bounds.",
+    "back": "$B$ is contained in the set of upper bounds of $A$: SetBelow A B ↔ B ⊆ upperBounds A.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: setBelow_iff_upperBounds.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "setBelow_iff_upperBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.below-lower",
+    "type": "theorem",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "Restate SetBelow A B with lower bounds.",
+    "back": "$A$ is contained in the set of lower bounds of $B$: SetBelow A B ↔ A ⊆ lowerBounds B.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: setBelow_iff_lowerBounds.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "setBelow_iff_lowerBounds"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.empty-below",
+    "type": "example",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "Is the empty set below every set?",
+    "back": "Yes. SetBelow ∅ B holds vacuously, and so does SetBelow A ∅.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.strict-disjoint",
+    "type": "theorem",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "In a preorder, what do two strictly separated sets have in common?",
+    "back": "Nothing. Strictly separated sets are disjoint: SetStrictlyBelow A B → Set.Disjoint A B.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: SetStrictlyBelow.disjoint.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "SetStrictlyBelow.disjoint"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.below-trans",
+    "type": "theorem",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "In a preorder, when do SetBelow A B and SetBelow B C give SetBelow A C?",
+    "back": "When the middle set $B$ is nonempty.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: SetBelow.trans.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "SetBelow.trans"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.below-trans-empty",
+    "type": "counterexample",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "Why does transitivity of SetBelow need a nonempty middle set?",
+    "back": "With $B=\\varnothing$ both hypotheses hold vacuously for any $A$ and $C$. In $\\mathbb R$, $\\{2\\}$ is below $\\varnothing$ and $\\varnothing$ is below $\\{1\\}$, and $\\{2\\}$ is not below $\\{1\\}$.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: SetBelow.trans.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "SetBelow.trans"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.em-refl",
+    "type": "theorem",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "In a preorder, is the Egli–Milner relation reflexive?",
+    "back": "Yes, including on the empty set: $A\\sqsubseteq A$.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: EgliMilner.refl.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "EgliMilner.refl"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.em-trans",
+    "type": "theorem",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "In a preorder, is the Egli–Milner relation transitive?",
+    "back": "Yes: $A\\sqsubseteq B$ and $B\\sqsubseteq C$ give $A\\sqsubseteq C$. No nonempty hypothesis is needed.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: EgliMilner.trans.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "EgliMilner.trans"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.em-antisymm",
+    "type": "counterexample",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "Is the Egli–Milner relation antisymmetric on sets?",
+    "back": "No. In a partial order with a strict chain of three elements there are sets $A\\ne B$ with $A\\sqsubseteq B$ and $B\\sqsubseteq A$.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: exists_egliMilner_not_antisymm.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": "exists_egliMilner_not_antisymm"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.em-empty",
+    "type": "example",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "Is $\\{a\\}\\sqsubseteq\\varnothing$?",
+    "back": "No. The first condition needs an element of $\\varnothing$ above $a$. The empty set is related only to itself.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.icc-below",
+    "type": "theorem",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "In a preorder with $a\\le b$ and $c\\le d$, when is $[a,b]$ below $[c,d]$?",
+    "back": "Exactly when $b\\le c$. The inner endpoints are compared.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: Set.setBelow_Icc_iff.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.setBelow_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.icc-strictly-below",
+    "type": "theorem",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "In a preorder with $a\\le b$ and $c\\le d$, when is $[a,b]$ strictly below $[c,d]$?",
+    "back": "Exactly when $b<c$.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: Set.setStrictlyBelow_Icc_iff.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.setStrictlyBelow_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.icc-em",
+    "type": "theorem",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "In a preorder with $a\\le b$ and $c\\le d$, when is $[a,b]\\sqsubseteq[c,d]$?",
+    "back": "Exactly when $a\\le c$ and $b\\le d$. Corresponding endpoints are compared.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation. Lean name: Set.egliMilner_Icc_iff.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/Intervals.lean",
+      "declaration": "Set.egliMilner_Icc_iff"
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  },
+  {
+    "id": "aim.ordertheory.comparisons.three",
+    "type": "example",
+    "stage": 305,
+    "topic": "Comparing sets and intervals",
+    "difficulty": "foundation",
+    "front": "In $\\mathbb R$, compare $[0,2]$ and $[1,3]$ by containment, by separation and by the Egli–Milner relation.",
+    "back": "Neither contains the other. $[0,2]$ is not below $[1,3]$, since $2\\le 1$ is false. $[0,2]\\sqsubseteq[1,3]$ holds, since $0\\le 1$ and $2\\le 3$. The three comparisons are different relations.",
+    "explanation": "$A$, $B$ and $C$ are sets of elements of a type with $\\le$; lowercase letters are elements. In this topic $a$ and $b$ are elements of the sets or endpoints of intervals, as the card says. $A\\sqsubseteq B$ is the Egli–Milner relation.",
+    "source": {
+      "note": "Order-theory reference card. The statement follows the Lean source it links to; it is not a claim that the Lean proof is complete.",
+      "lean": "Aim/OrderTheory/SetOrder.lean",
+      "declaration": null
+    },
+    "prerequisites": [],
+    "tags": [
+      "order-theory",
+      "comparisons"
+    ]
+  }
+]
