@@ -9832,7 +9832,8 @@ closes the goal. To see the readable form, state the type:
 still `sorry`. He moved to the lower side before it. Nothing depends on
 the order.
 
-**Status:** proof correct; not yet in the file.
+**Status:** proof correct. Later the same day it is in the file as
+`exact ⟨a, h⟩`, and `lake build Aim.OrderTheory.Bounds` completes.
 
 ### Q192. `h` before `a` in the `exact` (11 December 2026)
 
@@ -9867,3 +9868,188 @@ statement names them. `∃ x, P x`: `⟨x, proof of P x⟩`. `P ∧ Q`:
 `⟨proof of P, proof of Q⟩`.
 
 **Status:** settled; the working form is `exact ⟨a, h⟩`.
+
+### Q193. `IsGreatest.unique` and `IsLeast.unique`: valid but ugly (11 December 2026)
+
+**His words.** "These are valid but they are ugly. What are the proper
+lemmas to use:" followed by his two proofs: six `unfold` lines each, then
+`ha.2 b`, `hb.2 a`, `ha.1`, `hb.1`, and
+`(IsLEAntisymm.le_antisymm a b) ff gg`.
+
+**Verdict.** Both correct. `lake build Aim.OrderTheory.Bounds` completes;
+six `sorry` remain (lines 409, 416, 429, 436, 443, 450), so 16 of 22.
+
+**The one lemma to change.** `le_antisymm`, in `OrderRelations.lean`
+line 57. It is `IsLEAntisymm.le_antisymm` with `a` and `b` implicit, so
+Lean reads them off the two inequalities:
+
+    le_antisymm (hab : a ≤ b) (hba : b ≤ a) : a = b
+
+`IsLEAntisymm.le_antisymm` is the field of the class, the axiom itself.
+The rule of the project is that proofs cite the lemma, not the field.
+
+**The `unfold` lines are not needed, any of them.** `ha.2` already works:
+Lean looks through `IsGreatest` to find the `∧` when it sees `.2`, and
+looks through `upperBounds` and `IsUpperBound` to find the `∀` when
+`ha.2` is applied to `b`. `unfold` changes what is displayed, not what
+can be done. There is no lemma for "the parts of `IsGreatest`": `.1` and
+`.2` are the proper way, and Mathlib's own proof of this theorem uses
+them (`.left`, `.right`).
+
+**The short form** (checked in scratch, exit 0):
+
+```lean
+  have hab : a ≤ b := hb.2 a ha.1
+  have hba : b ≤ a := ha.2 b hb.1
+  exact le_antisymm hab hba
+```
+
+For `IsLeast.unique` the two inequalities trade owners:
+`ha.2 b hb.1 : a ≤ b` and `hb.2 a ha.1 : b ≤ a`.
+
+**How to read `hb.2 a ha.1`.** `hb.2` says `b` is an upper bound of `S`:
+for every `x`, if `x ∈ S` then `x ≤ b`. Give it the element `a` and the
+proof `ha.1 : a ∈ S`; it returns `a ≤ b`. One application replaces his
+`have ff := hb.2 a`, `have hais := ha.1`, `have ff := ff hais`.
+
+**If he wants the definitions on screen.**
+
+- State the type in the `have`. `have hab : a ≤ b := ...` shows the fact
+  and makes Lean check it; this is what replaces `unfold` as a reading aid.
+- Or name the step with the membership lemma:
+  `have hbub : IsUpperBound S b := mem_upperBounds_iff.mp hb.2`.
+- Or one line in place of six, to look and then delete:
+  `unfold IsGreatest upperBounds IsUpperBound at ha hb`.
+- Or take the hypothesis apart with names:
+  `obtain ⟨haS, haub⟩ := ha`.
+
+All four checked in scratch.
+
+**Small points.** `gg` and `ff` are each declared twice; the second
+hides the first. `have hans := ...` followed by `exact hans` is
+`exact ...`.
+
+**Status:** answered. `Bounds.lean` not changed by Claude.
+
+### Q194. A generic "order unique" lemma? (11 December 2026)
+
+**His words.** "Is it possible to make a generic order unique lemma? like
+if 2 elements are from the same poset and <= >= then = ?"
+
+**Answer.** That lemma exists, and it is the one of Q193. "If `a ≤ b` and
+`b ≤ a` then `a = b`" is antisymmetry, the third law of a poset:
+`le_antisymm` in `OrderRelations.lean` line 57. Its two-way form is
+`le_antisymm_iff` in `PartialOrder.lean` line 22:
+`a = b ↔ a ≤ b ∧ b ≤ a` (that one also needs reflexivity, for the
+direction from `=`).
+
+**So what is left in a uniqueness proof.** Only the two inequalities.
+Every "at most one" theorem in `Bounds.lean` has the same shape:
+
+1. get `a ≤ b` from what `a` and `b` are;
+2. get `b ≤ a` the same way with the roles swapped;
+3. `le_antisymm`.
+
+Antisymmetry cannot do steps 1 and 2, because they depend on the
+definition (greatest, least, supremum, infimum).
+
+**The four theorems are fewer than four.** `IsLUB S a` is by definition
+`IsLeast (upperBounds S) a`, and `IsGLB S a` is
+`IsGreatest (lowerBounds S) a`. This is the comment at the head of
+section 10 of `Bounds.lean`. So the generic lemmas for suprema and infima
+are the two he has just proved, used on a different set.
+
+**Two into one.** `IsGreatest.unique` and `IsLeast.unique` are the same
+proof with `≤` turned round. One lemma for both needs the dual order: the
+same type with `a ≤ᵈ b` defined as `b ≤ a`. The project has no dual
+order. Davey and Priestley call this the duality principle (ch. 1). Not
+proposed as work; recorded as the reason the pairs look alike.
+
+**Status:** answered. No Lean written.
+
+### Q195. The curvy `≤` in the order theory books (11 December 2026)
+
+**His words.** "All my order theory books have this ≤ as the more curvy
+version. what is that called?"
+
+**Answer.** `≼`, read "precedes or equals". The strict one is `≺`,
+"precedes". Turned round: `≽` "succeeds or equals", `≻` "succeeds".
+
+| Symbol | Read | LaTeX | Lean / VS Code |
+| --- | --- | --- | --- |
+| `≼` | precedes or equals | `\preccurlyeq` (amssymb); `\preceq` prints `⪯`, the same sign with a straight bar | `\preceq` |
+| `≺` | precedes | `\prec` | `\prec` |
+| `≽` | succeeds or equals | `\succcurlyeq`; `\succeq` prints `⪰` | `\succeq` |
+| `≻` | succeeds | `\succ` | `\succ` |
+
+The Lean column was read from the abbreviation table of the installed
+extension (leanprover.lean4 0.0.244).
+
+**Why the books use it.** It says "an order on some set, any order", and
+keeps `≤` for the usual order of the numbers. On the natural numbers a
+book can then write `2 ≼ 6` for "2 divides 6" beside `2 ≤ 6`, two orders
+on one set, without confusion. Nothing else differs: `≼` obeys the same
+three laws.
+
+**In the project.** There is no `≼`. `≤` is the notation of the class
+`LE X`, and the type `X` says which order is meant, so one sign serves
+every order. `conventions.json` has no entry for `≼`. The cost: two
+orders on one type need two types (a copy of the type with the other
+order), which is the dual-order device of Q194.
+
+**Status:** answered.
+
+### Q196. Could `LE` extend a "precedes" class? (11 December 2026)
+
+**His words.** "Could these to classes extend the order precedes?
+[LE X] [IsLEAntisymm X] IE order theory uses PreEq X and in Analysis the
+R is R <= and Uses LE?"
+
+**Short answer.** Possible in Lean, with a cost that falls on analysis.
+A second way to write `≤` gets the look of the books at no cost. No
+decision made; both were run in scratch.
+
+**"Extend" is not available in that direction.** `LE` is Lean's own
+class and cannot be made to extend a new one. What can be written is an
+instance: every type with `≤` is given a `≼`.
+
+    class PrecEq (X : Type u) where preceq : X → X → Prop
+    infix:50 " ≼ " => PrecEq.preceq
+    instance {X : Type u} [LE X] : PrecEq X where preceq := fun a b => a ≤ b
+
+**Route A, the separate class. What happened in scratch** (on `Nat`,
+with `preceq_antisymm` stated in `≼`):
+
+| Use on `≤` facts | Result |
+| --- | --- |
+| `exact preceq_antisymm h1 h2`, `h1 : m ≤ n` | works: Lean unfolds the instance |
+| `apply preceq_antisymm` | works, and the new goal reads `m ≼ n`, not `m ≤ n` |
+| `rw [a lemma stated in ≼]` on the goal `m ≤ n` | fails: `Did not find an occurrence of the pattern ?m ≼ n in the target expression m ≤ n` |
+
+`rw` matches what is written, and `≼` and `≤` are written with different
+names (`PrecEq.preceq`, `LE.le`). So in analysis every order lemma used
+with `rw` needs a bridge first, and goals change sign in mid-proof. The
+project already has one case of this: `⊆` and `≤` on sets, joined by
+`le_iff_subset` in `Inclusion.lean`. Route A makes that the case for
+every ordered type.
+
+**Route B, one class and two ways to write it.** In an order theory
+file:
+
+    local infix:50 " ≼ " => LE.le
+
+In scratch: that file's goals and hypotheses read `a ≼ b`; a file that
+imports it shows the same theorem with `≤`, and applies it to `≤` facts
+with nothing in between, because it is the same term. Nothing about
+`LE X`, `IsLEAntisymm X` or any theorem changes.
+
+**Why the books need two signs and Lean does not.** A book has no types,
+so `≼` is how it says "the order of this poset, not the usual one of the
+numbers". In Lean `≤` on `X` is looked up from `X`. `[LE X]` with `X`
+arbitrary already is the book's `(P, ≼)`.
+
+**Claude's opinion.** Not Route A. Route B if he wants the files to read
+like the books; otherwise leave it. Either way it is his choice, and
+Route B would need an entry in `conventions.json`.
+
+**Status:** answered; no decision, no Lean written.

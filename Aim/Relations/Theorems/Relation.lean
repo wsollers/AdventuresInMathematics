@@ -220,7 +220,17 @@ theorem converse_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
 /-- The domain of the converse of `R` is the range of `R`. -/
 theorem domain_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
     R.converse.domain = R.range := by
-  sorry
+  apply Set.ext
+  intro y
+  constructor
+  . --
+    intro hyConvDom
+
+    sorry
+  . --
+    intro yR
+
+    sorry
 
 /-- The converse of a union is the union of the converses. -/
 theorem converse_union {X : Type u} {Y : Type v} (R S : Relation X Y) :

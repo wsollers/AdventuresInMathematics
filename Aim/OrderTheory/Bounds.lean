@@ -302,31 +302,32 @@ lemma bddBelow_of_mem_lowerBounds {X : Type u} [LE X]
   {S : Set X} {a : X} (h : a ∈ lowerBounds S) : BddBelow S := by
   exact ⟨a, h⟩
 
-
-
-
 /-- A greatest lower bound of `S` is a lower bound of `S`.
 
   ∀ S : Set X, ∀ a : X,  IsGLB S a → a ∈ lowerBounds S -/
 lemma IsGLB.mem_lowerBounds {X : Type u} [LE X]
   {S : Set X} {a : X} (h : IsGLB S a) : a ∈ lowerBounds S := by
   unfold IsGLB at h
-  have g := h
-  sorry
---XXX
+  have h_aInLowerBounds := h.1
+  exact h_aInLowerBounds
+
 /-- A greatest lower bound of `S` is at least every lower bound of `S`.
 
   ∀ S : Set X, ∀ a b : X,  IsGLB S a → b ∈ lowerBounds S → b ≤ a -/
 lemma IsGLB.ge_of_mem_lowerBounds {X : Type u} [LE X]
   {S : Set X} {a b : X} (h : IsGLB S a) (hb : b ∈ lowerBounds S) : b ≤ a := by
-  sorry
+  unfold IsGLB at h
+  unfold IsGreatest at h
+  have h_aUpperofLower := (h.2 b) hb
+  exact h_aUpperofLower
 
 /-- A set that has a greatest lower bound is bounded below.
 
   ∀ S : Set X, ∀ a : X,  IsGLB S a → BddBelow S -/
 corollary IsGLB.bddBelow {X : Type u} [LE X]
   {S : Set X} {a : X} (h : IsGLB S a) : BddBelow S := by
-  sorry
+  have glbIsLowerBD := bddBelow_of_mem_lowerBounds (IsGLB.mem_lowerBounds h)
+  exact glbIsLowerBD
 
 /-- A minimum is an infimum: the least element of `S` is the greatest lower
 bound of `S`.
@@ -334,7 +335,13 @@ bound of `S`.
   ∀ S : Set X, ∀ a : X,  IsLeast S a → IsGLB S a -/
 proposition IsLeast.isGLB {X : Type u} [LE X]
   {S : Set X} {a : X} (h : IsLeast S a) : IsGLB S a := by
-  sorry
+  constructor
+  . -- A minimum is in the lower bounds of S
+    exact h.2
+  . -- a is in the upperbounds of the lower bounds
+    intro x hlb
+    rw [mem_lowerBounds_iff] at hlb
+    exact hlb a h.1
 
 /-- An infimum that belongs to the set is its minimum: if `a` is the greatest
 lower bound of `S` and `a` belongs to `S`, then `a` is the least element of
@@ -343,7 +350,11 @@ lower bound of `S` and `a` belongs to `S`, then `a` is the least element of
   ∀ S : Set X, ∀ a : X,  IsGLB S a → a ∈ S → IsLeast S a -/
 proposition IsGLB.isLeast_of_mem {X : Type u} [LE X]
   {S : Set X} {a : X} (h : IsGLB S a) (ha : a ∈ S) : IsLeast S a := by
-  sorry
+  unfold IsGLB at h
+  unfold IsLeast
+  unfold IsGreatest at h
+  have hans := And.intro ha h.1
+  exact hans
 
 -- ## 10. Uniqueness
 --
@@ -356,28 +367,36 @@ proposition IsGLB.isLeast_of_mem {X : Type u} [LE X]
   ∀ S : Set X, ∀ a b : X,  IsGreatest S a → IsGreatest S b → a = b -/
 theorem IsGreatest.unique {X : Type u} [LE X] [IsLEAntisymm X]
   {S : Set X} {a b : X} (ha : IsGreatest S a) (hb : IsGreatest S b) : a = b := by
-  sorry
+  have hab : a ≤ b := hb.2 a ha.1
+  have hba : b ≤ a := ha.2 b hb.1
+  exact le_antisymm hab hba
 
 /-- A set has at most one least element.
 
   ∀ S : Set X, ∀ a b : X,  IsLeast S a → IsLeast S b → a = b -/
 theorem IsLeast.unique {X : Type u} [LE X] [IsLEAntisymm X]
   {S : Set X} {a b : X} (ha : IsLeast S a) (hb : IsLeast S b) : a = b := by
-  sorry
+  have hab : a ≤ b := ha.2 b hb.1
+  have hba : b ≤ a := hb.2 a ha.1
+  exact le_antisymm hab hba
 
 /-- A set has at most one least upper bound.
 
   ∀ S : Set X, ∀ a b : X,  IsLUB S a → IsLUB S b → a = b -/
 corollary IsLUB.unique {X : Type u} [LE X] [IsLEAntisymm X]
   {S : Set X} {a b : X} (ha : IsLUB S a) (hb : IsLUB S b) : a = b := by
-  sorry
+  have hab : a ≤ b := ha.2 b hb.1
+  have hba : b ≤ a := hb.2 a ha.1
+  exact le_antisymm hab hba
 
 /-- A set has at most one greatest lower bound.
 
   ∀ S : Set X, ∀ a b : X,  IsGLB S a → IsGLB S b → a = b -/
 corollary IsGLB.unique {X : Type u} [LE X] [IsLEAntisymm X]
   {S : Set X} {a b : X} (ha : IsGLB S a) (hb : IsGLB S b) : a = b := by
-  sorry
+  have hab : a ≤ b := hb.2 a ha.1
+  have hba : b ≤ a := ha.2 b hb.1
+  exact le_antisymm hab hba
 
 -- ## 11. Maximal and minimal elements
 --
@@ -390,27 +409,61 @@ corollary IsGLB.unique {X : Type u} [LE X] [IsLEAntisymm X]
   ∀ S : Set X, ∀ a : X,  IsGreatest S a → IsMaximal S a -/
 proposition IsGreatest.isMaximal {X : Type u} [LE X] [IsLEAntisymm X]
   {S : Set X} {a : X} (h : IsGreatest S a) : IsMaximal S a := by
-  sorry
+  unfold IsMaximal
+  constructor
+  . --
+    exact h.1
+  . --
+    intro x hx
+    unfold IsGreatest at h
+    unfold upperBounds at h
+    unfold IsUpperBound at h
+    have hxlt := (h.2 x) hx
+    intro hxgt
+    exact le_antisymm hxgt hxlt
 
 /-- A least element is a minimal element.
 
   ∀ S : Set X, ∀ a : X,  IsLeast S a → IsMinimal S a -/
 proposition IsLeast.isMinimal {X : Type u} [LE X] [IsLEAntisymm X]
   {S : Set X} {a : X} (h : IsLeast S a) : IsMinimal S a := by
-  sorry
+  unfold IsMinimal
+  constructor
+  . --
+    exact h.1
+  . --
+    intro x hx
+    unfold IsLeast at h
+    unfold lowerBounds at h
+    unfold IsLowerBound at h
+    have halt := (h.2 x) hx
+    intro hxlt
+    exact le_antisymm halt hxlt
 
 /-- If `S` has a greatest element, it is the only maximal element of `S`.
 
   ∀ S : Set X, ∀ a b : X,  IsMaximal S b → IsGreatest S a → b = a -/
 lemma IsMaximal.eq_of_isGreatest {X : Type u} [LE X]
   {S : Set X} {a b : X} (hb : IsMaximal S b) (ha : IsGreatest S a) : b = a := by
-  sorry
+  unfold IsMaximal at hb
+  unfold IsGreatest at ha
+  unfold upperBounds at ha
+  unfold IsUpperBound at ha
+  have hh2 := (ha.2 b) hb.1
+  have hh1 := (hb.2 a) ha.1
+  exact (hh1 hh2)
 
 /-- If `S` has a least element, it is the only minimal element of `S`.
 
   ∀ S : Set X, ∀ a b : X,  IsMinimal S b → IsLeast S a → b = a -/
 lemma IsMinimal.eq_of_isLeast {X : Type u} [LE X]
   {S : Set X} {a b : X} (hb : IsMinimal S b) (ha : IsLeast S a) : b = a := by
-  sorry
+  unfold IsMinimal at hb
+  unfold IsLeast at ha
+  unfold lowerBounds at ha
+  unfold IsLowerBound at ha
+  have hh2 := (ha.2 b) hb.1
+  have hh1 := (hb.2 a) ha.1
+  exact (hh1 hh2)
 
 end Aim
