@@ -226,6 +226,20 @@ book items; `mathlib` records library names rather than book dependencies.
   its strict rays are Fσ in that subspace. Problem 9.9.3 uses an
   extended nonnegative supremum so unbounded errors are infinite and
   the empty domain has zero error.
+- Chapter 10 translates the ordered series of Chapter 3 by the center.
+  The extended radius controls the open ball and the exterior, not the
+  endpoints. Uniform convergence on the segment to a convergent endpoint
+  permits oriented Riemann integration even for a conditional sum.
+  Differentiation is on the open ball. A local ordered representation
+  becomes a Mathlib analytic germ by shrinking to an absolutely convergent
+  ball; the normalized derivatives then determine every coefficient.
+  Smoothness alone does not imply representation, even locally.
+- Fourier coefficients are ordinary Riemann integrals divided by π.
+  The constant mode has half weight. Both partial sums and their arithmetic
+  means include index zero. The finite kernel sums define the removable
+  values in the quotient formulas. Fejér convergence requires matching
+  endpoints on the closed period. Residual divergence is a category
+  statement, not a positive-measure assertion.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

@@ -16,12 +16,13 @@ counted as completed items or as zero gaps.
 | 7 | §§7.1–7.13, PDF 418–506, including all 153 numbered exercises and problems and Notes 161–225 | 655 | 24 | 23 |
 | 8 | §§8.1–8.10, PDF 507–558, all 75 numbered exercises and problems, Notes 226–241, orientation for Taylor's theorem and the Volterra comparison | 431 | 12 | 7 |
 | 9 | §§9.1–9.9, PDF 559–614, all 94 numbered exercises and problems, Figures 9.1–9.7 and Notes 242–249 | 359 | 13 | 7 |
+| 10 | §§10.1–10.8, PDF 615–665, all 58 numbered exercises, Figures 10.1–10.2 and Notes 250–261 | 308 | 7 | 15 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §10.1, PDF 615 (printed 593).
+Next: §11.1, PDF 666 (printed 644).
 Counts follow the module directory. The Pompeiu application on PDF 553
 is in Chapter 9; the Volterra comparison on PDF 606–607 is in Chapter 8.
-Chapters 10–13 are not counted.
+Chapters 11–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
@@ -88,6 +89,14 @@ geometric prefix. The sine example has exceptional angles, the printed
 Abel identity omits a lower boundary term, and Exercise 9.3.20 starts
 with division by zero. A narrow range interval need not have a narrow
 preimage; the Baire argument bounds the diameter of the image instead.
+Chapter 10 separates the zero denominator and strict comparison in
+Examples 10.5–6, both signs in Example 10.12, the integral limit in
+10.24 and the repeated linear term in 10.25. One segment in Theorem
+10.28 does not establish analyticity on a neighborhood, and Exercise
+10.5.6 needs care at included endpoints. Example 10.31 and three
+composition formulas have incorrect coefficients. Opposite frequencies
+invalidate Exercise 10.8.3. The Fejér proof corrects the kernel bound
+and removes the extra tolerance factor in the far integral.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
 Each counterexample and corrected result has its own entry.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).
