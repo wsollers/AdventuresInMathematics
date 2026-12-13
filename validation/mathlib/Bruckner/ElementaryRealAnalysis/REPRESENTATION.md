@@ -30,3 +30,7 @@ book items; `mathlib` records library names rather than book dependencies.
   gives the comparison on a nontrivial commutative ring. For bounds, compare
   `example_1_6` with `example_1_8`: the same open interval has no maximum
   but does have a least upper bound.
+- `SupsInfs.extSup` and `SupsInfs.extInf` take bounds in `EReal` when
+  infinities are allowed. `p035_l12` connects the finite values to `IsLUB`
+  and `IsGLB`. Exercise 1.6.22 uses the same quadratic subfield as Note 1.
+  Exercise 1.11.3 uses one order-preserving ring isomorphism for all parts.
