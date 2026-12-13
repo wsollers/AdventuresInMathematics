@@ -132,6 +132,15 @@ book items; `mathlib` records library names rather than book dependencies.
   `p329_l11_integral` uses two tag selections on the same arbitrarily
   fine partition, with sums zero and one half. Neither identifies a
   gauge integral with an ordinary or improper integral.
+- `RemovableAt`, `JumpAt` and `EssentialAt` require domain membership.
+  A jump is signed (right minus left) and requires two nontrivial
+  approaches. An absent side does not constitute an essential failure.
+  In `p362_l08`, both countable classes matter: a monotone function
+  can have a removable discontinuity at an included endpoint.
+- An inverse in Exercise 5.10.6 is prescribed only on the image.
+  Values assigned below the image change just a finite prefix.
+  In Exercise 5.10.7, extension to the closure and extension to all
+  of `ℝ` are separate conclusions.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

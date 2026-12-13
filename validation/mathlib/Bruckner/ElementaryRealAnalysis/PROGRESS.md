@@ -11,11 +11,11 @@ counted as completed items or as zero gaps.
 | 2 | §§2.1–2.14, PDF 51–124, including the challenging problems and Notes 9–35 | 465 | 22 | 9 |
 | 3 | §§3.1–3.12, PDF 125–238, including the challenging problems and Notes 36–72 | 549 | 25 | 27 |
 | 4 | §§4.1–4.7, PDF 239–284, including the challenging problems and Notes 73–88 | 378 | 24 | 4 |
-| 5 | §§5.1–5.8, PDF 285–352:22, including Notes 89–138 | 487 | 10 | 14 |
+| 5 | §§5.1–5.10, PDF 285–372, including the challenging problems and Notes 89–146 | 581 | 16 | 19 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §5.9, PDF 352:23 (printed 330).
-Later Chapter 5 sections and Chapters 6–13 are not counted.
+Next: §6.1, PDF 373 (printed 351).
+Chapters 6–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
@@ -37,7 +37,10 @@ Dirichlet function, distance, reciprocals and extrema. The decimal
 digit averages reach nine, not ten. Compactness is not necessary for
 all continuous functions on a domain to be uniformly continuous.
 Notes 121 and 137 need disjointness and surjectivity respectively;
-the corresponding exercises do not.
+the corresponding exercises do not. A monotonic function may have a
+removable endpoint, and finite lists of geometric jump weights do not
+sum to one. The inverse series may need an extension below the range;
+uniform extension from an arbitrary subset to the whole line can fail.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
 Each counterexample and corrected result has its own entry.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).
