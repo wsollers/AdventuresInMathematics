@@ -54,6 +54,16 @@ book items; `mathlib` records library names rather than book dependencies.
   take `limsup` and `liminf` **after** embedding each real term in `EReal`.
   Definitions 2.44 and 2.45 identify them with the extremal eventual
   strict bounds, including the cases where the sets of bounds are empty.
+- A finite sum over `Finset.range n` has exactly `n` terms. In a series
+  starting at one, `a 0` represents the book's first term. `OrderedSum a x`
+  (Definition 3.6) means convergence of these prefixes to `x`. `p143_l06`
+  removes the empty prefix. `p143_l09` identifies this with `HasSum` for
+  `SummationFilter.conditional ℕ`. Plain `HasSum` is unordered and implies
+  ordered convergence, not conversely.
+- In Exercise 3.2.16 the numerator contains a free `r`. The literal result
+  holds for every fixed `r`; `_index` separately solves the variant with
+  the running index. The trigonometric sums treat zero denominators
+  separately, rather than interpreting a quotient at a singularity.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

@@ -9,12 +9,16 @@
     {"id":"p108_l17","pdf":[108,108],"lines":[16,20],"issue":"Two adjacent terms attain the diameter of the inclusive tail. Only the weak inequality holds.","counterexample":"p108_l17_counterexample","correction":"example_2_42"},
     {"id":"exercise_2_14_6","pdf":[118,118],"lines":[4,9],"issue":"The terms 0, 1, 1, … converge to 1 but every prefix product vanishes. Positive terms suffice.","counterexample":"exercise_2_14_6_counterexample","correction":"exercise_2_14_6_positive"},
     {"id":"note_2_12_10","pdf":[123,123],"lines":[5,11],"issue":"The ratio −1/2 takes −1/8 to 1/16, not 1/6.","counterexample":"note_2_12_10_counterexample","correction":"note_2_12_10_corrected"},
+    {"id":"p129_l30","pdf":[129,129],"lines":[16,30],"issue":"The expansion of the sum through n stops at n−1. The closed form later in Example 3.1 uses the full sum.","counterexample":"p129_l30_counterexample","correction":"p129_l30_corrected"},
+    {"id":"exercise_3_2_12","pdf":[132,132],"lines":[36,38],"issue":"The unrestricted quotient is undefined when sin θ = 0. At θ = 0 the one-term sum is 1, not Lean's totalized 0/0. The singular sum is n cos θ.","counterexample":"exercise_3_2_12_counterexample","correction":"exercise_3_2_12_corrected"},
+    {"id":"exercise_3_2_17","pdf":[133,133],"lines":[23,42],"issue":"Strict decrease alone allows negative weights. Even zero summands violate a negative upper bound. Nonnegative nonincreasing weights suffice.","counterexample":"exercise_3_2_17_counterexample","correction":"exercise_3_2_17_corrected"},
     {"id":"p968_l14","pdf":[968,968],"lines":[11,22],"issue":"With empty indices, subtracting the union gives A, but the ambient intersection of differences is universal. The unrestricted equality is false.","counterexample":"p968_l14_counterexample","correction":"p968_l14_corrected"}
   ],
   "exclusions": [
     {"pdf":[1,22],"reason":"Front matter, navigation and preface; use the chapter dependency diagram for orientation."},
     {"pdf":[23,24],"lines":[1,14],"reason":"Section 1.1 gives history and motivation, not a mathematical proposition. The ordered-field specification is recorded in sections 1.2–1.6."},
     {"pdf":[53,100],"reason":"Historical commentary, tastes in programming or formula simplicity, and suggestions to experiment are not mathematical claims. Exercise 2.6.6 includes proved numerical enclosures instead of a computer experiment."},
+    {"pdf":[125,131],"reason":"Historical remarks, practical time estimates and preferences about convenient closed forms are not formalized. The finite sum over primes is defined symbolically."},
     {"pdf":[965,977],"reason":"Reading advice, biographies and the historical research request in A.2.13 are excluded. The square-year puzzle and the mathematical contradiction behind A.2.13 are included."},
     {"pdf":[977,979],"reason":"A.3–A.4 discuss mathematical writing and how to approach proofs, without a separate mathematical claim."},
     {"pdf":[992,1013],"reason":"Subject index, not additional exercises or results."}

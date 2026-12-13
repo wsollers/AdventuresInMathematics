@@ -49,6 +49,13 @@ import Bruckner.ElementaryRealAnalysis.Chapter02.ChallengesNewton
 import Bruckner.ElementaryRealAnalysis.Chapter02.ChallengesCosine
 import Bruckner.ElementaryRealAnalysis.Chapter02.ChallengesContractions
 import Bruckner.ElementaryRealAnalysis.Chapter02.ChallengesRecurrences
+import Bruckner.ElementaryRealAnalysis.Chapter03.Geometric
+import Bruckner.ElementaryRealAnalysis.Chapter03.Finite
+import Bruckner.ElementaryRealAnalysis.Chapter03.Ordered
+import Bruckner.ElementaryRealAnalysis.Chapter03.Progressions
+import Bruckner.ElementaryRealAnalysis.Chapter03.TrigonometricSums
+import Bruckner.ElementaryRealAnalysis.Chapter03.FiniteBounds
+import Bruckner.ElementaryRealAnalysis.Chapter03.FiniteProducts
 import Bruckner.ElementaryRealAnalysis.AppendixA.Sets
 import Bruckner.ElementaryRealAnalysis.AppendixA.SetsIntervals
 import Bruckner.ElementaryRealAnalysis.AppendixA.Functions
