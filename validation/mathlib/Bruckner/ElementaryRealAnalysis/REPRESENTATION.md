@@ -158,6 +158,14 @@ book items; `mathlib` records library names rather than book dependencies.
   below each positive budget. `definition_6_30_iff` proves equivalence
   with zero Lebesgue outer measure. Requiring finite covers instead
   characterizes sets with compact null closure (Exercise 6.8.14).
+- `HasExtendedDerivativeWithin` uses the `EReal` limit of `slope` on
+  a nontrivial punctured domain. Finite values correspond to
+  `HasDerivWithinAt`; infinite slopes do not count as differentiability.
+  `HasRightDerivativeOn` and `HasLeftDerivativeOn` require the indicated
+  approach to exist. Higher derivatives keep the original domain.
+- Magnification uses the diameter of the **whole image** of a
+  nondegenerate closed interval. `ShrinkingIntervalsWithin` allows
+  both endpoints to vary while the interval contains the center.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

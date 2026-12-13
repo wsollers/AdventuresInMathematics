@@ -13,10 +13,11 @@ counted as completed items or as zero gaps.
 | 4 | §§4.1–4.7, PDF 239–284, including the challenging problems and Notes 73–88 | 378 | 24 | 4 |
 | 5 | §§5.1–5.10, PDF 285–372, including the challenging problems and Notes 89–146 | 581 | 16 | 19 |
 | 6 | §§6.1–6.9, PDF 373–417, including the challenging problems and Notes 147–160 | 374 | 21 | 7 |
+| 7 | §§7.1–7.3.1, PDF 418–433:16, including Notes 161–172 | 116 | 3 | 2 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §7.1, PDF 418 (printed 396).
-Chapters 7–13 are not counted.
+Next: §7.3.2, PDF 433:17 (printed 411).
+The rest of Chapter 7 and Chapters 8–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
@@ -48,6 +49,10 @@ strict margin in Note 158, and the distinction between relative and
 ambient openness in Theorem 6.27. The two distances in 6.7.7 can be
 one quarter and one sixth. In 6.9.1 it is the discontinuity set that
 must be meagre, as a constant function demonstrates.
+In Chapter 7 the Dirichlet function is continuous at zero but still
+has no finite right derivative there (7.2.23). Equation (4) on PDF 431
+uses mismatched evaluation points; the corrected identity gives the
+quotient rule.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
 Each counterexample and corrected result has its own entry.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).
