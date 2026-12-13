@@ -389,7 +389,7 @@ theorem p716_l14_necessary {F : ℂ → ℂ} {N : Set ℂ} (h : AnalyticOnNhd �
 abbrev AnalyticFunctionsSatisfyBothCauchyRiemannEquations := @p716_l14_necessary
 
 /-- This implication assumes real total differentiability on the open set.
-The converse under continuity alone (Looman–Menchoff) is a separate gap. -/
+For the converse with continuity instead, see `p716_l14_sufficient` in `Looman`. -/
 theorem p716_l14_sufficient_real {F : ℂ → ℂ} {N : Set ℂ} (ho : IsOpen N)
     (hd : ∀ z ∈ N, DifferentiableAt ℝ F z)
     (hc : PlanarCauchyRiemannOn (realPart F) (imagPart F) (plane ⁻¹' N)) :

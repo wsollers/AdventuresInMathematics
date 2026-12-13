@@ -13,12 +13,12 @@ counted as completed items or as zero gaps.
 | 4 | §§4.1–4.7, PDF 239–284, including the challenging problems and Notes 73–88 | 378 | 24 | 4 |
 | 5 | §§5.1–5.10, PDF 285–372, including the challenging problems and Notes 89–146 | 581 | 16 | 19 |
 | 6 | §§6.1–6.9, PDF 373–417, including the challenging problems and Notes 147–160 | 374 | 21 | 7 |
-| 7 | §§7.1–7.13, PDF 418–506, including all 153 numbered exercises and problems and Notes 161–225 | 655 | 24 | 23 |
+| 7 | §§7.1–7.13, PDF 418–506, including all 153 numbered exercises and problems and Notes 161–225 | 656 | 24 | 22 |
 | 8 | §§8.1–8.10, PDF 507–558, all 75 numbered exercises and problems, Notes 226–241, orientation for Taylor's theorem and the Volterra comparison | 431 | 12 | 7 |
 | 9 | §§9.1–9.9, PDF 559–614, all 94 numbered exercises and problems, Figures 9.1–9.7 and Notes 242–249 | 359 | 13 | 7 |
 | 10 | §§10.1–10.8, PDF 615–665, all 58 numbered exercises, Figures 10.1–10.2 and Notes 250–261 | 308 | 7 | 15 |
 | 11 | §§11.1–11.10, PDF 666–709, all 74 numbered exercises, Figures 11.1–11.4 and Notes 262–274 | 413 | 27 | 18 |
-| 12 | §§12.1–12.8, PDF 710–815, all 83 numbered exercises, Figures 12.1–12.8 and Notes 275–287 | 609 | 31 | 37 |
+| 12 | §§12.1–12.8, PDF 710–815, all 83 numbered exercises, Figures 12.1–12.8 and Notes 275–287 | 610 | 31 | 36 |
 | 13 | §§13.1–13.11, PDF 816–904:8, 167 exercises, Figures 13.1–13.6, Notes 288–355, plus Problem 13.15.2 and Note 378 | 875 | 53 | 13 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
@@ -65,8 +65,9 @@ nearby nor ensures a nonzero image diameter. The inverse of the cube
 function has no finite slope at zero. Section 7.6 records the extra root
 in Exercise 2, the possibility of zero velocity in a chord argument, a
 missing endpoint derivative and the wrong limit in Exercise 18.
-In §7.8 the continuous Besicovitch example excluding **all** one-sided
-slopes, even infinite ones, remains unproved. Examples 7.28–29 overlook
+In §7.8 the Besicovitch construction uses unequal traversal widths to
+exclude both finite and infinite one-sided derivatives on each side.
+Examples 7.28–29 overlook
 corners and reverse the indicator signs, respectively. Opposite infinities
 need exclusions in Exercise 4; Note 202 needs a suitable enumeration or
 a summability assumption.
@@ -111,8 +112,9 @@ the informal coloring rule. The precise planar four-color theorem remains
 open. The connected-lakes construction uses expanding topological disks,
 supported homeomorphisms and a countable basis to meet the hypotheses
 of the nested-land argument.
-In Chapter 12 the continuous Cauchy–Riemann converse remains unproved
-without real differentiability. The other open readings concern the
+In Chapter 12 the Looman–Menchoff argument uses Baire category and
+rectangle integrals for the continuous Cauchy–Riemann converse, without
+assuming real total differentiability. The open readings concern the
 harmonic polynomial and missing continuity, the radical in Example 12.11,
 the moving upper endpoint, unscaled versus relative errors, the printed
 linear term, a missing subscript, a conjecture about flat sections,

@@ -294,6 +294,7 @@ import Bruckner.ElementaryRealAnalysis.Chapter07.Monotonicity
 import Bruckner.ElementaryRealAnalysis.Chapter07.MonotonicityExercises
 import Bruckner.ElementaryRealAnalysis.Chapter07.MonotonicityOscillation
 import Bruckner.ElementaryRealAnalysis.Chapter07.DiniCore
+import Bruckner.ElementaryRealAnalysis.Chapter07.Besicovitch
 import Bruckner.ElementaryRealAnalysis.Chapter07.DiniCoreOscillation
 import Bruckner.ElementaryRealAnalysis.Chapter07.DiniCoreIndicators
 import Bruckner.ElementaryRealAnalysis.Chapter07.Dini
@@ -526,6 +527,7 @@ import Bruckner.ElementaryRealAnalysis.Chapter12.TangentPlanes
 import Bruckner.ElementaryRealAnalysis.Chapter12.TangentLines
 import Bruckner.ElementaryRealAnalysis.Chapter12.Partials
 import Bruckner.ElementaryRealAnalysis.Chapter12.Harmonic
+import Bruckner.ElementaryRealAnalysis.Chapter12.Looman
 import Bruckner.ElementaryRealAnalysis.Chapter12.HarmonicCounterexample
 import Bruckner.ElementaryRealAnalysis.Chapter12.CrossPartials
 import Bruckner.ElementaryRealAnalysis.Chapter12.Mixed
