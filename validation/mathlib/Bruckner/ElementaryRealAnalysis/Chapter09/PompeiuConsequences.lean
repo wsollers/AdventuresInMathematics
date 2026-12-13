@@ -1,5 +1,6 @@
 import Bruckner.ElementaryRealAnalysis.Chapter06.NullExercises
 import Bruckner.ElementaryRealAnalysis.Chapter07.ConvexExercisesInflection
+import Bruckner.ElementaryRealAnalysis.Chapter07.DerivativeContinuityNowhere
 import Bruckner.ElementaryRealAnalysis.Chapter08.RiemannLebesgue
 import Bruckner.ElementaryRealAnalysis.Chapter08.RiemannProperties
 import Bruckner.ElementaryRealAnalysis.Chapter08.VolterraFTC
@@ -21,6 +22,9 @@ open scoped Topology
 noncomputable section
 
 variable {q : ℕ → ℝ} {a b c d : ℝ}
+
+abbrev p605_l37 := Chapter07.note_168
+abbrev HistoricalContinuousExampleWithoutFiniteDerivatives := p605_l37
 
 /-- Note 247 works on any subinterval. At the initial point we use the
 zero-length convention; the other values come from ordinary tagged sums. -/

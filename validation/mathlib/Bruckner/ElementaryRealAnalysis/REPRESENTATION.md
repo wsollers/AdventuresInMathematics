@@ -213,11 +213,19 @@ book items; `mathlib` records library names rather than book dependencies.
   allows a separate threshold for every point. `UniformLimitOn` and
   `UniformlyCauchyOn` require one threshold throughout the specified set.
   Apply these tests to prefixes for series, including conditional endpoints.
-- The forward references to §§9.7–9.8 use a signed cube root, a
+- Theorems 9.26 and 9.29 distinguish continuity from ordinary Riemann
+  integrability. Uniform convergence on compact truncations in 9.33
+  works with a common integrable majorant. Theorem 9.37 needs convergence
+  of the primitives at just one point and no continuity of the derivatives.
+- Sections 9.7–9.8 use a signed cube root, a
   geometrically weighted series starting at index one, and its inverse
   **on the image interval**. Continuity and category for a derivative
   on an open interval are measured on the interval subtype. Difference
   quotients use positive steps small enough to stay in the domain.
+  `BaireOneOn` requires continuous approximants on the actual domain;
+  its strict rays are Fσ in that subspace. Problem 9.9.3 uses an
+  extended nonnegative supremum so unbounded errors are infinite and
+  the empty domain has zero error.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.
