@@ -25,3 +25,8 @@ book items; `mathlib` records library names rather than book dependencies.
 - `ℝ` supplies the ordered field. Real completeness concerns **nonempty,
   bounded-above** sets. Neither unboundedness nor an empty set licenses
   treating the arbitrary real `sSup` value as a least upper bound.
+- The nine algebraic laws by themselves allow the one-element ring.
+  `p030_l27_trivial` exhibits the difference from `IsField`; `p030_l27`
+  gives the comparison on a nontrivial commutative ring. For bounds, compare
+  `example_1_6` with `example_1_8`: the same open interval has no maximum
+  but does have a least upper bound.

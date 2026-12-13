@@ -7,8 +7,8 @@ counted as completed items or as zero gaps.
 
 | Chapter | Reviewed scope | Implemented | Referenced | Open |
 |---|---|---:|---:|---:|
-| 1 | §§1.1–1.2, PDF 23–27 | 24 | 3 | 0 |
+| 1 | §§1.1–1.5 and §1.6 through Example 1.8, PDF 23–34; Notes 1–3 | 85 | 9 | 0 |
 
-Next: §1.3, PDF 28 (printed 6), beginning with the field laws. The rest of
+Next: Definition 1.9, PDF 35 (printed 13). The rest of
 Chapter 1, Chapters 2–13 and Appendix A are not covered by these counts.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).

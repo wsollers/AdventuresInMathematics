@@ -1,3 +1,6 @@
 import Bruckner.ElementaryRealAnalysis.Chapter01.NumberSystems
 import Bruckner.ElementaryRealAnalysis.Chapter01.RealNumbers
 import Bruckner.ElementaryRealAnalysis.Chapter01.Decimals
+import Bruckner.ElementaryRealAnalysis.Chapter01.AlgebraicStructure
+import Bruckner.ElementaryRealAnalysis.Chapter01.OrderStructure
+import Bruckner.ElementaryRealAnalysis.Chapter01.Bounds
