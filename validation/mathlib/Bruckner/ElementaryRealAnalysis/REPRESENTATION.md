@@ -171,6 +171,16 @@ book items; `mathlib` records library names rather than book dependencies.
   quotient in Exercise 7.3.14. Inverse slopes retain the image domain;
   a signed infinite slope is not a finite inverse derivative. The
   general real power rule is stated on the positive half-line.
+- The four Dini derivatives are one-sided `EReal` limsups and liminfs
+  of secant slopes. Derived numbers are subsequential limits of those
+  slopes, allowing infinity but never using the center as a sample.
+  Local extrema use neighborhoods; relative endpoint variants are
+  distinguished from the book's interior notion.
+- The forward references to §§9.7–9.8 use a signed cube root, a
+  geometrically weighted series starting at index one, and its inverse
+  **on the image interval**. Continuity and category for a derivative
+  on an open interval are measured on the interval subtype. Difference
+  quotients use positive steps small enough to stay in the domain.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

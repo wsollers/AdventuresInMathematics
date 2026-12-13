@@ -13,11 +13,12 @@ counted as completed items or as zero gaps.
 | 4 | §§4.1–4.7, PDF 239–284, including the challenging problems and Notes 73–88 | 378 | 24 | 4 |
 | 5 | §§5.1–5.10, PDF 285–372, including the challenging problems and Notes 89–146 | 581 | 16 | 19 |
 | 6 | §§6.1–6.9, PDF 373–417, including the challenging problems and Notes 147–160 | 374 | 21 | 7 |
-| 7 | §§7.1–7.3, PDF 418–443:18, including Notes 161–180 | 186 | 6 | 5 |
+| 7 | §§7.1–7.9, PDF 418–470:9, Notes 161–206 and Problem 7.13.10 | 446 | 16 | 14 |
+| 9 | Forward references only: Pompeiu (Exercises 9.7.1–14), Theorem 9.39 and Corollary 9.40, PDF 606–611 | 46 | 6 | 1 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §7.4, PDF 443:19 (printed 421).
-The rest of Chapter 7 and Chapters 8–13 are not counted.
+Next: §7.10, PDF 470:10 (printed 448).
+Unlisted sections of Chapters 7–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
@@ -54,7 +55,16 @@ has no finite right derivative there (7.2.23). Equation (4) on PDF 431
 uses mismatched evaluation points; the corrected identity gives the
 quotient rule. Differentiability at one point neither preserves intervals
 nearby nor ensures a nonzero image diameter. The inverse of the cube
-function has no finite slope at zero.
+function has no finite slope at zero. Section 7.6 records the extra root
+in Exercise 2, the possibility of zero velocity in a chord argument, a
+missing endpoint derivative and the wrong limit in Exercise 18.
+In §7.8 the continuous Besicovitch example excluding **all** one-sided
+slopes, even infinite ones, remains unproved. Examples 7.28–29 overlook
+corners and reverse the indicator signs, respectively. Opposite infinities
+need exclusions in Exercise 4; Note 202 needs a suitable enumeration or
+a summability assumption.
+In Chapter 9 a narrow range interval need not have a narrow preimage.
+The Baire argument bounds the diameter of the image instead.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
 Each counterexample and corrected result has its own entry.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).
