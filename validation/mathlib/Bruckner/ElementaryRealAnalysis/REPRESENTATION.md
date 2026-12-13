@@ -248,6 +248,15 @@ book items; `mathlib` records library names rather than book dependencies.
   which agrees with polygonal connectivity on open Euclidean sets.
   Cross products are normal in the zero-inner-product sense even when
   degenerate. Area in three-space is two-dimensional Hausdorff measure.
+- Chapter 12 uses `HasLineDerivAt` for partials and unit directional
+  derivatives. `Partial` returns a value, not evidence of existence.
+  Read mixed subscripts left to right: `12` takes the first partial,
+  then its second-coordinate derivative. The first partial must exist
+  nearby. `HasFDerivAt` is equivalent to the coordinate expansion with
+  a vanishing **relative** error; the Euclidean, sum and maximum norms
+  give the same condition. On open sets, existence and continuity of
+  all first partials are equivalent to `ContDiffOn ℝ 1`. Parameter
+  integrals use the oriented Chapter 8 bridge, including endpoint terms.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

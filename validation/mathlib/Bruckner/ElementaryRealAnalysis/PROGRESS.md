@@ -18,12 +18,13 @@ counted as completed items or as zero gaps.
 | 9 | §§9.1–9.9, PDF 559–614, all 94 numbered exercises and problems, Figures 9.1–9.7 and Notes 242–249 | 359 | 13 | 7 |
 | 10 | §§10.1–10.8, PDF 615–665, all 58 numbered exercises, Figures 10.1–10.2 and Notes 250–261 | 308 | 7 | 15 |
 | 11 | §§11.1–11.10, PDF 666–709, all 74 numbered exercises, Figures 11.1–11.4 and Notes 262–274 | 412 | 27 | 19 |
+| 12 | §§12.1–12.4, PDF 710–750:39, 37 exercises, Figures 12.1–12.5, Notes 275–281 and the continuous-partials bridge for 12.40 | 258 | 12 | 12 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §12.1, PDF 710 (printed 688).
+Next: §12.5, PDF 750:40 (printed 728).
 Counts follow the module directory. The Pompeiu application on PDF 553
 is in Chapter 9; the Volterra comparison on PDF 606–607 is in Chapter 8.
-Chapters 12–13 are not counted.
+The rest of Chapter 12 and Chapter 13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
@@ -108,6 +109,12 @@ without the stated connectedness or arc restriction. This also refutes
 the informal coloring rule. The geometric construction of Hubbard's
 connected lakes and the precise planar four-color theorem remain open;
 the nested-land argument proves connectedness given the stage properties.
+In Chapter 12 the continuous Cauchy–Riemann converse remains unproved
+without real differentiability. The other open readings concern the
+harmonic polynomial and missing continuity, the radical in Example 12.11,
+the moving upper endpoint, unscaled versus relative errors, the printed
+linear term, a missing subscript, a conjecture about flat sections,
+the maximum directional rate, the one-sided ridge and the displacement `dy`.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
 Each counterexample and corrected result has its own entry.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).
