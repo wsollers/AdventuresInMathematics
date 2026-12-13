@@ -248,30 +248,93 @@ theorem converse_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
 `(x, y) ∈ R` for some `x ∈ A`. Suppes, Theorem 34. -/
 theorem mem_image_iff {X : Type u} {Y : Type v} {R : Relation X Y} {A : Set X} {y : Y} :
     y ∈ R.image A ↔ ∃ x : X, x ∈ A ∧ (x, y) ∈ R := by
-  sorry
+  unfold image
+  exact Set.mem_setOf_iff
 
 /-- An element `x` belongs to the preimage of `B` under `R` exactly when
 `(x, y) ∈ R` for some `y ∈ B`. -/
 theorem mem_preimage_iff {X : Type u} {Y : Type v} {R : Relation X Y} {B : Set Y} {x : X} :
     x ∈ R.preimage B ↔ ∃ y : Y, y ∈ B ∧ (x, y) ∈ R := by
-  sorry
+  unfold preimage
+  exact Set.mem_setOf_iff
 
 /-- The range of `R` is the image of the whole of `X`. -/
 theorem range_eq_image_univ {X : Type u} {Y : Type v} (R : Relation X Y) :
     R.range = R.image Set.univ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hxR
+    obtain ⟨a, haR⟩ := hxR
+    refine ⟨a, ?_, ?_⟩
+    · exact Set.mem_univ
+    · exact haR
+  . --
+    intro hiu
+    obtain ⟨a, _, haR⟩ := hiu
+    exact mem_range_iff.mpr ⟨a, haR⟩
 
 /-- The domain of `R` is the preimage of the whole of `Y`. -/
 theorem domain_eq_preimage_univ {X : Type u} {Y : Type v} (R : Relation X Y) :
     R.domain = R.preimage Set.univ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hd
+    obtain ⟨a, hxd⟩ := hd
+    refine ⟨a, ?_, ?_⟩
+    . --
+      exact Set.mem_univ
+    . --
+      exact hxd
+  . --
+    intro hpiu
+    obtain ⟨a, hu, haD⟩ := hpiu
+    exact mem_domain_iff.mpr ⟨a, haD⟩
 
 /-- The preimage of `B` under `R` is the image of `B` under the converse of
 `R`. A preimage is therefore not a new idea: each theorem about images
 gives one about preimages. -/
 theorem preimage_eq_image_converse {X : Type u} {Y : Type v} (R : Relation X Y) (B : Set Y) :
     R.preimage B = R.converse.image B := by
-  sorry
+  apply Set.ext
+  intro x
+  --unfold temporary
+
+  constructor
+  . --
+    intro hxip
+    exact mem_image_iff.mpr hxip
+  . --
+    intro hic
+    rw [mem_image_iff] at hic
+    rw [mem_preimage_iff]
+    exact mem_preimage_iff.mp hic
+
+theorem mem_relation {X : Type u} {Y : Type v} (R : Relation X Y) :
+    (∀ x : X, x ∈ R.domain ↔ ∃ y : Y, (x, y) ∈ R) ∧
+    (∀ y : Y, y ∈ R.range ↔ ∃ x : X, (x, y) ∈ R) ∧
+    (∀ (x : X) (y : Y), (y, x) ∈ R.converse ↔ (x, y) ∈ R) ∧
+    (∀ (A : Set X) (y : Y), y ∈ R.image A ↔ ∃ x : X, x ∈ A ∧ (x, y) ∈ R) ∧
+    (∀ (B : Set Y) (x : X), x ∈ R.preimage B ↔ ∃ y : Y, y ∈ B ∧ (x, y) ∈ R) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  . -- the domain
+    intro x
+    exact mem_domain_iff
+  . -- the range
+    intro y
+    exact mem_range_iff
+  . -- the converse
+    intro x y
+    exact mem_converse_iff
+  . -- the image
+    intro A y
+    exact mem_image_iff
+  . -- the preimage
+    intro B x
+    exact mem_preimage_iff
 
 end Relation
 end Aim

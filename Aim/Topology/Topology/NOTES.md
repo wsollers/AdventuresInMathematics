@@ -11011,3 +11011,782 @@ He has not been shown it.
 
 **Status:** `exists_isGLB` done by him. The approximation property is
 open; the idea and the lemma names given, the proof left to him.
+
+### Q212. `exists_mem_gt_of_lt_isLUB` proved; the count for the night (12 December 2026)
+
+**His message:** "ok. fixed it. How many proofs tonight".
+
+**The proof.** By contradiction, as in Q211: `Classical.byContradiction`,
+then `b ∈ upperBounds S` through `le_of_not_gt`, then `a ≤ b` from
+`IsLUB.le_of_mem_upperBounds`, then the contradiction by rewriting `hb`
+with `IsLTIffLENotLE.lt_iff_le_not_le` and taking `.2`. Verified:
+`lake build Aim.OrderTheory.Completeness` succeeds and reports no
+`sorry` in the file. The last two lines could be the one line
+`exact not_le_of_gt hb hab`; his form is equally valid.
+
+**The count.**
+
+- Since his last commit (`ced608d`, 11 December 22:03): 2 proofs, both
+  in `Completeness.lean`: `exists_isGLB` and `exists_mem_gt_of_lt_isLUB`.
+  `python scripts/proof_status.py`: OrderTheory 73 → 75 of 218 (34.4%);
+  project 559 of 938 (59.6%).
+- Before that, across 11 December: the open proofs in `Bounds.lean` went
+  from 18 (commit `1e0fdbe`, 10 December 23:16) to 0 (`ced608d`), counted
+  by `sorry` lines in the file at each commit: 3 by 02:16, 2 more by
+  14:25, 13 more by 22:03.
+- So 20 since the evening of 10 December, 15 of them since the afternoon
+  of 11 December.
+
+**Status:** BND-001's "prove what is stated" step is finished for
+`Bounds.lean` and `Completeness.lean`. The two proofs are in his commit
+`c37c35c` ("completeness, flashcards").
+
+### Q213. A tactic for "the two sides are the same by definition" (12 December 2026)
+
+**His question:** does Lean or Mathlib have a tactic for
+"definitionally equal", for situations like
+
+```lean
+    intro hIm
+    exact hIm
+```
+
+in `Relation.mem_image_iff` (`Aim/Relations/Theorems/Relation.lean:249`).
+
+**Answer.** Yes: `rfl`. It is in Lean itself, not Mathlib. On a goal
+`P ↔ Q` it succeeds when `P` and `Q` unfold to the same statement; the
+term form is `Iff.rfl`. It replaces the whole proof, both directions:
+
+```lean
+theorem mem_image_iff … :
+    y ∈ R.image A ↔ ∃ x : X, x ∈ A ∧ (x, y) ∈ R := by
+  rfl
+```
+
+`intro h; exact h` proves `P → Q` only when `P` and `Q` are the same by
+definition, so a `constructor` whose two bullets are both
+`intro h; exact h` is always an `rfl`. His `unfold image at yIm` in the
+first bullet changes what is shown and is not needed.
+
+**Mathlib does exactly this** (local copy):
+`Set.mem_image … := Iff.rfl`, `Set.mem_preimage … := Iff.rfl`,
+`mem_upperBounds … := Iff.rfl`, `Set.mem_setOf_eq … := rfl`.
+
+**The related tools** (all in Lean; all checked in scratch,
+`MemImage.lean` and `DefEq.lean`).
+
+| Want | Write |
+|---|---|
+| Whole `↔` or `=` true by definition | `rfl` (term: `Iff.rfl`) |
+| One direction `P → Q`, same by definition | `exact id` (same as `intro h; exact h`) |
+| See a hypothesis in its unfolded form | `change <statement> at h` |
+| See the goal in its unfolded form | `show <statement>` or `change <statement>` |
+| Unfold one name | `unfold image` (at `h`) |
+
+`change` and `show` are the checked version of "this is the same thing":
+he writes the statement he believes it is, and Lean accepts it only if
+it is the same by definition.
+
+**It is a check, not a guess.** With the two conjuncts swapped,
+`y ∈ R.image A ↔ ∃ x, (x, y) ∈ R ∧ x ∈ A`, `rfl` fails: "The left-hand
+side `y ∈ R.image A` is not definitionally equal to the right-hand side
+`∃ x, (x, y) ∈ R ∧ x ∈ A`". That one is true, but it needs a proof.
+
+**Two that do not do it.** `trivial` fails on `S ≤ T → S ⊆ T` (it does
+not `intro`). `rw` does not see through a definition: it matches the
+text of the statement, which is why Q196's `rw` failed across `≼` and
+`≤`.
+
+**The project's rule.** AGENTS.md: set operations are defined by
+set-builder and "proofs cite the membership lemmas"; only
+`TypedSet.lean` may use the fact that a set is a predicate. `rfl` on
+`mem_image_iff` works because membership in `{y | …}` unfolds, the same
+fact his `intro hIm; exact hIm` uses, so `rfl` is no further from the
+rule than what he has. The form that cites the lemma, as
+`mem_converse_iff` in the same file does:
+
+```lean
+  unfold image
+  exact Set.mem_setOf_iff
+```
+
+Both compile. Which form the membership lemmas should take is his
+choice; no decision recorded.
+
+**The same applies** to `mem_upperBounds_iff` and `mem_lowerBounds_iff`
+in `Bounds.lean`, `mem_domain_iff` and `mem_range_iff` in
+`Relation.lean`, and his new `le_iff_subset` in `Inclusion.lean`
+(`rfl` checked on it).
+
+**Status:** answered. No project file changed by Claude.
+
+### Q214. `Set.mem_univ x`: how to say `x` is in the universe (12 December 2026)
+
+**His question:** "How do i get to say the trivial x in universe:
+`have xInU := Set.mem_univ x`". (He is in
+`Aim/Relations/Theorems/Relation.lean`, where `range_eq_image_univ` at
+line 269 is next.)
+
+**The error** (reproduced in scratch, `MemUniv.lean`):
+
+> Function expected at `Set.mem_univ` but this term has type
+> `?m.4 ∈ Set.univ`. Note: Expected a function because this term is
+> being applied to the argument `x`.
+
+**Why.** In this project the lemma takes `x` in curly braces
+(`Aim/SetTheory/Theorems/Membership.lean:71`):
+
+```lean
+theorem mem_univ {X : Type u} {x : X} : x ∈ univ
+```
+
+A curly-brace argument is filled in by Lean from the context; it cannot
+be passed in the ordinary position. So `Set.mem_univ` is already a
+proof, of `?x ∈ Set.univ` for an `x` still to be determined, and
+writing `x` after it tries to apply a proof to an element. This is the
+same message as `hub hx` in Q210.
+
+**Three ways to say which `x`** (all compile):
+
+```lean
+have xInU : x ∈ Set.univ := Set.mem_univ        -- state the type; Lean reads x from it
+have xInU := Set.mem_univ (x := x)              -- name the implicit argument
+have xInU := @Set.mem_univ X x                  -- @ makes every argument explicit
+```
+
+The bare `have xInU := Set.mem_univ` fails the other way: "don't know
+how to synthesize implicit argument `x`". With no type stated, nothing
+tells Lean which element is meant.
+
+**Most of the time no `have` is needed.** Where the expected type is
+already known, the bare name is enough. Inside an anonymous
+constructor for `∃ x, x ∈ Set.univ ∧ …`, the middle slot expects
+`x ∈ Set.univ`, so `Set.mem_univ` goes there as it is, as it does in
+`exact Set.mem_univ` on a goal `x ∈ Set.univ`.
+
+**Mathlib differs here.** Mathlib's `Set.mem_univ (x : α)` takes `x`
+in round brackets, so `Set.mem_univ x` is correct there. The line he
+wrote is the Mathlib call. Not changed in the project; whether
+`mem_univ` should take `x` explicitly is his choice (naming rule:
+match Mathlib where Mathlib obeys the project's rule).
+
+**Status:** answered.
+
+### Q215. `range_eq_image_univ`: assembling the pieces into the goal (12 December 2026)
+
+**His question:** "How do i assemble these chunks into one thing for
+the goal", with this state:
+
+```
+x : Y
+hxR : x ∈ {y | ∃ x, (x, y) ∈ R}
+xInU : x ∈ Set.univ
+⊢ ∃ x_1, x_1 ∈ {_x | True} ∧ (x_1, x) ∈ R
+```
+
+**Answer.** One piece is missing and one is the wrong piece.
+
+The goal asks for three things, in this order:
+
+| Slot | What it wants | Where it comes from |
+|---|---|---|
+| 1 | an element of `X`, the `x_1` | inside `hxR` |
+| 2 | that element is in the universe | `Set.mem_univ` |
+| 3 | `(that element, x) ∈ R` | inside `hxR` |
+
+- **Missing:** the element of `X`. It is locked inside `hxR`, which
+  says "there is some element of `X` paired with `x`". Open it first
+  (Q208): `obtain ⟨a, haR⟩ := hxR` gives `a : X` and
+  `haR : (a, x) ∈ R`.
+- **Wrong piece:** `xInU` is about `x`, and `x : Y` is the output. The
+  goal wants the universe fact about the input, the new `a`. `xInU` is
+  not used at all.
+
+Then the assembly is the anonymous constructor with three slots,
+witness first (Q192):
+
+```lean
+  obtain ⟨a, haR⟩ := hxR
+  exact ⟨a, Set.mem_univ, haR⟩
+```
+
+`⟨a, p, q⟩` is short for `⟨a, ⟨p, q⟩⟩`: `Exists.intro a (And.intro p q)`.
+The middle slot expects `a ∈ {_x | True}`, so the bare `Set.mem_univ`
+is enough there (Q214); `trivial` also fits.
+
+**The same in tactic steps**, one goal per slot:
+
+```lean
+  obtain ⟨a, haR⟩ := hxR
+  refine ⟨a, ?_, ?_⟩
+  · exact Set.mem_univ
+  · exact haR
+```
+
+Checked in scratch (`Assemble.lean`), four forms. Trying to fill the
+slots without the `obtain`, `exact ⟨x, xInU, hxR⟩`, fails as expected:
+"The argument `x` has type `Y` but is expected to have type `X`".
+
+**The names made this hard to see.** The element of `Y` is called `x`,
+so Lean had to rename the bound variable to `x_1`, and the state reads
+as if `x` and `x_1` were the same kind of thing. Calling the element of
+the range `y` at the `intro` gives
+`⊢ ∃ x, x ∈ Set.univ ∧ (x, y) ∈ R`, which says what is needed.
+
+**`{_x | True}`** in the goal is `Set.univ` unfolded
+(`Aim/SetTheory/Set.lean:37`). The `unfold` did that; it is not needed.
+
+**Status:** answered. His text is not in the file on disk yet
+(`range_eq_image_univ` still `sorry` there).
+
+### Q216. Can `obtain` take a member and its proof out of any "something ∈ a set"? (12 December 2026)
+
+**His question:** "so i can obtain a member and its member ship proof
+from any statement of the form someting ∈ set of something ?"
+
+**Answer.** No. `obtain` did not work because the statement was a
+membership. It worked because that membership, unfolded, was an `∃`.
+What `obtain` gives depends on what the set's defining condition is.
+
+`x ∈ {y | P y}` is `P x`. So look at `P`:
+
+| The set is built with | Example | `obtain` gives |
+|---|---|---|
+| nothing known (a variable `S`) | `h : x ∈ S` | fails; there is nothing inside |
+| `∃` | `h : y ∈ R.range` | a new element and a fact: `a : X`, `ha : (a, y) ∈ R` |
+| `∧` | `h : x ∈ A ∩ B` | two facts, no new element: `hA : x ∈ A`, `hB : x ∈ B` |
+| `∨` | `h : x ∈ A ∪ B` | two cases, with `obtain hA \| hB := h` |
+| `∀` or `→` | `h : b ∈ upperBounds S` | fails; it is a function, apply it (Q192) |
+
+All five run in scratch (`ObtainMem.lean`). The two failures:
+
+> `rcases` failed: `h : S x` is not an inductive datatype
+>
+> `rcases` failed: `h : ∀ (x : X), x ∈ S → x ≤ b` is not an inductive datatype
+
+"Not an inductive datatype" means: this statement was not built by
+putting pieces together, so there are no pieces to take out.
+
+**A correction to the wording.** In Q215 the thing obtained was not
+"a member and its membership proof". `x` was already the member of the
+range, and `hxR` was already its membership proof. What came out was a
+different element, `a : X`, and the fact `(a, x) ∈ R` that the range's
+definition promises. `a` is not said to be a member of anything.
+
+**Where the sentence is true as he said it.** `S.Nonempty`, which is
+`∃ x, x ∈ S`: `obtain ⟨a, ha⟩ := h` gives `a : X` and `ha : a ∈ S`, a
+member and its membership. The same for `BddAbove S` (a member of
+`upperBounds S`).
+
+**How to tell beforehand.** Read the definition of the set, or cite its
+membership lemma and look at the right-hand side: `mem_range_iff` ends
+in `∃ x, …`, `mem_inter_iff` in `… ∧ …`, `mem_union_iff` in `… ∨ …`,
+`mem_upperBounds_iff` in `IsUpperBound S a`, which is a `∀`.
+
+**The project's rule again.** `obtain` straight on `h : x ∈ A ∩ B`
+works only because the set is a predicate underneath. The form that
+does not depend on that rewrites with the membership lemma first
+(`rw [Set.mem_inter_iff] at h`), then `obtain`. Same point as Q213; no
+decision recorded.
+
+**Status:** answered.
+
+### Q217. `range_eq_image_univ`: first half right, second half stuck (12 December 2026)
+
+**What he sent:** no words; the proof with the first bullet finished and
+the second ending
+
+```lean
+    intro hiu
+    obtain ⟨a, hxiu⟩ := hiu
+    have hr := mem_range_iff.mpr hiu
+    sorry
+```
+
+**First bullet:** right. Compiles as written (scratch
+`RangeImage.lean`).
+
+**Second bullet: where Lean stops.**
+
+> Unknown identifier `hiu`
+
+`obtain` uses up the hypothesis it opens (Q208, the table: "`hne`
+afterwards: gone"). After `obtain ⟨a, hxiu⟩ := hiu` there is no `hiu`;
+the state is
+
+```
+a : X
+hxiu : a ∈ Set.univ ∧ (a, x) ∈ R
+⊢ x ∈ R.range
+```
+
+**A second problem behind the first.** Even with `hiu` still there,
+`mem_range_iff.mpr hiu` is refused (checked):
+
+> The argument `hiu` has type `x ∈ R.image Set.univ` but is expected to
+> have type `∃ x, (x, ?m.17) ∈ ?m.16`
+
+`mem_range_iff.mpr` wants the right-hand side of the range lemma, "some
+element is paired with `x`", one fact. `hiu` is the image statement,
+"some element is in the universe and is paired with `x`", two facts.
+They are different statements, so one cannot be handed in for the
+other. The universe half has to be dropped first.
+
+**What is left to do.** The goal `x ∈ R.range` is `∃ a, (a, x) ∈ R`:
+two slots, an element of `X` and its pairing with `x`. He holds both:
+`a`, and the second half of `hxiu`. It is the first bullet read
+backwards, with one slot fewer, because this time the universe fact is
+thrown away instead of supplied.
+
+Two ways to get at the second half of an `∧`:
+
+- `hxiu.2` (and `.1` for the first half); or
+- open it in the same `obtain`, with three names in place of two:
+  `obtain ⟨a, haU, haR⟩ := hiu`. The pattern follows the statement:
+  `∃ a, P ∧ Q` opens as `⟨a, hP, hQ⟩`, the same shape that builds it
+  (Q215).
+
+Either the anonymous constructor closes the goal directly, or
+`mem_range_iff.mpr` applied to it does; both compile.
+
+**The unused variable.** With the three-name pattern Lean will warn
+that `haU` is not used. `_` in that position says "I do not need this
+one": `⟨a, _, haR⟩`.
+
+**Status:** first half done by him. Second half: the two slots named,
+the closing line left to him.
+
+### Q218. `domain_eq_preimage_univ`: "(kernel) invalid projection `hpiu.1`" (12 December 2026)
+
+**His question:** "help : (kernel) invalid projection `hpiu.1`", lines
+279 to 297 of `Aim/Relations/Theorems/Relation.lean`. The second bullet:
+
+```lean
+    intro hpiu
+    have hl := hpiu.2
+    have hu := hl.1
+    obtain ⟨a, hu, haD⟩ := hpiu
+    exact mem_domain_iff.mpr ⟨a, haD⟩
+```
+
+**Answer.** Delete the two `have` lines. The `obtain` and the `exact`
+are right and finish the proof. Checked in scratch (`DomPre.lean`):
+with the two lines, his error exactly; without them, no error.
+
+**The cause is `have hl := hpiu.2`.** `hpiu` is
+`x ∈ R.preimage Set.univ`, which is
+`∃ y, y ∈ Set.univ ∧ (x, y) ∈ R`: an `∃`. `.1` and `.2` open an `∧`;
+they do not open an `∃` (Q210, the same error on `hbdd.2`). The only
+way into an `∃` is `obtain`.
+
+**Why the error is reported in an odd place.** Lean checks a proof
+twice. The first pass (the elaborator) accepted `hpiu.2` and showed
+
+```
+hl : hpiu.1 ∈ Set.univ ∧ (x, hpiu.1) ∈ R
+hu : hpiu.1 ∈ Set.univ
+```
+
+Here `hpiu.1` stands for "the element that `hpiu` says exists". That
+is the thing an `∃` is not allowed to give out (Q208). The second pass
+(the kernel) checks the finished proof and refuses it. So:
+
+- the message names `hpiu.1`, which he never wrote; it is what his
+  `hpiu.2` mentions inside its type;
+- the red mark is on the theorem's name, not on the line at fault,
+  because the kernel sees the whole proof at once;
+- the lines after it show no error, and the goal looks closed.
+
+A red mark on the name with "(kernel)" in the message means: look for a
+`.1` or `.2` on an `∃`.
+
+**How to tell an `∃` from an `∧` before projecting.** Hover over the
+hypothesis, or `rw` with the membership lemma at it, and read the
+outermost symbol. `mem_preimage_iff` ends in `∃ y, y ∈ B ∧ (x, y) ∈ R`:
+the `∃` is outside, the `∧` inside. So `obtain` first; after that the
+inner `∧` may be opened with `.1`/`.2`, or in the same pattern as he
+did with `⟨a, hu, haD⟩`.
+
+**A second reason the lines could not stay.** They name `hu`, and the
+`obtain` pattern names `hu` again. Lean allows this (the later one
+hides the earlier), but the first `hu` was about `hpiu.1` and the
+second about `a`.
+
+**Status:** answered. With the two lines removed the proof is complete;
+the file on disk is his to save and build.
+
+### Q219. "we don't have a `rw [mem_relation_iff]`???" (12 December 2026)
+
+**His question:** in `preimage_eq_image_converse`
+(`Aim/Relations/Theorems/Relation.lean:300`), second bullet, he wrote
+`rw [mem_relation_iff] at hic` and there is no such lemma.
+
+**Answer.** There is none, and there cannot be one. A membership lemma
+says what it means to be in a set that was *built*: it replaces the
+name by the condition in its set-builder. `R` itself was not built from
+anything. `R : Relation X Y` is a variable, an arbitrary set of pairs,
+and `(x, y) ∈ R` is as far down as the statement goes. (Q216, the first
+row: for a variable set there is nothing inside. Checked:
+`obtain` on `h : (x, y) ∈ R` gives "`h : R (x, y)` is not an inductive
+datatype".)
+
+One membership lemma per built set, and this file has all five:
+
+| Set | Lemma | Right-hand side |
+|---|---|---|
+| `R.domain` | `mem_domain_iff` | `∃ y, (x, y) ∈ R` |
+| `R.range` | `mem_range_iff` | `∃ x, (x, y) ∈ R` |
+| `R.converse` | `mem_converse_iff` | `(x, y) ∈ R` |
+| `R.image A` | `mem_image_iff` | `∃ x, x ∈ A ∧ (x, y) ∈ R` |
+| `R.preimage B` | `mem_preimage_iff` | `∃ y, y ∈ B ∧ (x, y) ∈ R` |
+
+**The one he wants is `mem_converse_iff`** (line 197):
+`(y, x) ∈ R.converse ↔ (x, y) ∈ R`. After his two rewrites the state is
+
+```
+hic : ∃ x_1, x_1 ∈ B ∧ (x_1, x) ∈ R.converse
+⊢ ∃ y, y ∈ B ∧ (x, y) ∈ R
+```
+
+The built set still showing is `R.converse`, not `R`.
+
+**But `rw [mem_converse_iff] at hic` fails here** (checked):
+
+> Did not find an occurrence of the pattern
+> `(?m.33, ?m.32) ∈ converse ?m.31` in the target expression
+> `∃ x_1, x_1 ∈ B ∧ (x_1, x) ∈ R.converse`
+
+The occurrence is there to the eye, but it mentions `x_1`, the variable
+bound by the `∃`. `rw` cannot rewrite something that mentions a bound
+variable: outside the `∃` there is no `x_1` for the lemma to be about.
+This is a general rule of `rw`: it does not work under `∃`, `∀` or
+`fun`.
+
+**Two ways round it** (both compile, scratch `PreImConv.lean`).
+
+- Open the `∃` first, then rewrite the piece.
+  `obtain ⟨y, hyB, hyx⟩ := hic` gives
+  `hyx : (y, x) ∈ R.converse` with `y` an ordinary variable, and now
+  `rw [mem_converse_iff] at hyx` works: `hyx : (x, y) ∈ R`. Then the
+  goal is three slots (Q215).
+- `simp only [mem_converse_iff] at hic`. `simp only` with a list of
+  lemmas is `rw` that can go under binders; it turns `hic` into
+  `∃ x_1, x_1 ∈ B ∧ (x, x_1) ∈ R`, which is the goal.
+
+The first is the one that shows what is happening; it is the same
+open-then-build pattern as the two theorems before this one.
+
+**The first bullet** is the mirror: open the preimage hypothesis, and
+the converse appears in the goal's last slot, where
+`rw [mem_converse_iff]` on the goal works because by then the slot is
+about named variables.
+
+**Status:** answered; the lemma named and the `rw` obstacle explained.
+The proof left to him.
+
+### Q220. One `mem_relation_iff` that stands for all the relation membership lemmas (12 December 2026)
+
+**His idea:** "i was wanting mem_relation_iff to be a union-all type
+situation where it would return if the (x,y) was in any of the
+image/pre-image ie. If we had any of those above lemmas. ie
+mem_relation_iff was equivalent to mem_domain_iff and to
+mem_range_iff ...". One name that applies whichever of the five fits.
+
+**Answer.** The thing he describes exists, but it is not a lemma. It is
+a *list of lemmas handed to `simp only`*.
+
+**Why it cannot be one lemma.** A lemma `A ↔ B` has one left-hand side,
+and `rw` looks for that one shape. The five lemmas have five different
+left-hand sides (`_ ∈ R.domain`, `_ ∈ R.range`, `_ ∈ R.converse`,
+`_ ∈ R.image _`, `_ ∈ R.preimage _`). No single statement has all five
+as its left side.
+
+**What does it.** `simp only [l₁, l₂, …]` takes a list, and rewrites
+with every lemma in the list wherever it fits, as many times as it
+fits, under `∃` as well (Q219), and ignores the ones that do not fit:
+
+```lean
+simp only [mem_domain_iff, mem_range_iff, mem_converse_iff,
+  mem_image_iff, mem_preimage_iff] at hic
+```
+
+Checked in scratch (`MemRel.lean`) on his state:
+`hic : x ∈ R.converse.image B` becomes
+`hic : ∃ x_1, x_1 ∈ B ∧ (x, x_1) ∈ R` in the one step, image and
+converse both unpacked.
+
+**`rw` with the same list does not do it.** `rw [l₁, l₂, …]` is "do
+`l₁`, then `l₂`, …", each one required. It stops at the first that does
+not fit: "Did not find an occurrence of the pattern `?m.17 ∈ domain
+?m.16`".
+
+| | `rw [list]` | `simp only [list]` |
+|---|---|---|
+| Each lemma | must apply, once, in order | applies if it fits, as often as it fits |
+| Under `∃`, `∀` | no | yes |
+| A lemma that does not fit | error | skipped (a linter warning) |
+| Shows each step | yes | no, only the result |
+
+**Giving the list one name.** Three ways, none in the project:
+
+1. Type the list each time. Nothing new to write. Lean warns "This simp
+   argument is unused" for each lemma that did not fire.
+2. A shorthand tactic, checked in scratch, with no warnings:
+
+   ```lean
+   macro "mem_relation" loc:(Lean.Parser.Tactic.location)? : tactic =>
+     `(tactic| simp only [mem_domain_iff, mem_range_iff, mem_converse_iff,
+         mem_image_iff, mem_preimage_iff] $[$loc]?)
+   ```
+
+   used as `mem_relation at hic` or `mem_relation`. This is a macro:
+   a named abbreviation for a tactic call, not a program. It is still
+   on the metaprogramming side of the line he drew in Q203 for
+   duality; whether that line covers it is his to say.
+3. Tag the lemmas (`@[simp]`, or a named set made with
+   `register_simp_attr`) and call `simp`. This is Mathlib's way: its
+   membership lemmas are `@[simp]`, and "by `simp`" unpacks them all.
+   Not tested here.
+
+**The cost.** With the list, `preimage_eq_image_converse` is
+`apply Set.ext; intro x; simp only […]` and nothing else (checked): the
+tool finds the witness and rebuilds the statement by itself. That is
+the point of it and also what it takes away: the open-then-build steps
+of Q215 to Q219 are no longer on the page. For proofs he wants to see,
+`rw` and `obtain`; for bookkeeping he has stopped wanting to see, the
+list.
+
+**Status:** answered; three options given, none chosen, nothing added
+to the project.
+
+### Q221. The same thing as a lemma, with no metaprogramming (12 December 2026)
+
+**His message:** "i do not like the meta programming (yet, i am still
+new to this, will warm up eventually) could we write a lemma, (x,y) in
+R if in domain, range etc....?"
+
+**Recorded:** no macros for now, his words above. Not a permanent
+ruling: "yet", "will warm up eventually".
+
+**Answer.** Yes. A plain lemma can carry all five facts: state them
+joined by `∧`. `simp only` accepts such a lemma and uses each part of
+the `∧` as its own rewrite rule. No macro, no attribute.
+
+The statement (checked in scratch, `MemRelLemma.lean`; proof not
+shown to him):
+
+```lean
+theorem mem_relation {X : Type u} {Y : Type v} (R : Relation X Y) :
+    (∀ x : X, x ∈ R.domain ↔ ∃ y : Y, (x, y) ∈ R) ∧
+    (∀ y : Y, y ∈ R.range ↔ ∃ x : X, (x, y) ∈ R) ∧
+    (∀ (x : X) (y : Y), (y, x) ∈ R.converse ↔ (x, y) ∈ R) ∧
+    (∀ (A : Set X) (y : Y), y ∈ R.image A ↔ ∃ x : X, x ∈ A ∧ (x, y) ∈ R) ∧
+    (∀ (B : Set Y) (x : X), x ∈ R.preimage B ↔ ∃ y : Y, y ∈ B ∧ (x, y) ∈ R) := by
+  sorry
+```
+
+Each line is one of the five existing lemmas with its variables
+written as `∀` inside the line. The proof is five holes, each closed by
+the lemma it restates.
+
+Use, on his state from Q219:
+
+```lean
+simp only [mem_relation] at hic   -- hic : ∃ x_1, x_1 ∈ B ∧ (x, x_1) ∈ R
+simp only [mem_relation]          -- ⊢ ∃ y, y ∈ B ∧ (x, y) ∈ R
+```
+
+No "unused simp argument" warnings, unlike the typed-out list of Q220.
+
+**Two things about it.**
+
+- It works with `simp only`, not with `rw`: "Invalid rewrite argument:
+  Expected an equality or iff proof … but `mem_relation ?R` is a proof
+  of (…) ∧ (…)". `rw` wants one `↔`; this is five joined by `∧`.
+- The name has no `_iff`: the statement is not an `↔`, it is a
+  conjunction of them.
+
+**The `∀` must be inside each line.** If `x`, `y`, `A`, `B` were
+arguments of the theorem instead, the domain line would still carry an
+`A` and a `B` it never mentions, and `simp` would have nothing to tell
+it what they are.
+
+**His sentence taken literally.** "`(x, y) ∈ R` if in domain, range":
+only one direction of that is true.
+
+- True: `(x, y) ∈ R → x ∈ R.domain ∧ y ∈ R.range`. This is in the file
+  already, proved by him: `subset_domain_prod_range` (line 57),
+  `R ⊆ R.domain ×ˢ R.range`.
+- False: the other direction. Take `R = {(1, 2), (3, 4)}`. Then
+  `1 ∈ R.domain` and `4 ∈ R.range`, but `(1, 4) ∉ R`. Knowing the two
+  ends separately does not say they are paired with each other.
+
+So membership of a pair in `R` cannot be recovered from the domain and
+the range, which is the other face of Q219: `(x, y) ∈ R` is the bottom,
+and the five lemmas all run down to it.
+
+**The cost is the same as Q220.** `simp only [mem_relation]` does the
+unpacking out of sight.
+
+**Status:** answered; statement given, not added to the project. His
+to write if he wants it.
+
+### Q222. "like mem relation iff x,y or y,x ->" (12 December 2026)
+
+**His message:** "like mem relation iff x,y or y,x ->". A follow-up to
+Q221, cut short. Claude's reading, not confirmed by him: a lemma about
+the pair itself, in either order, `(x, y)` in `R` or `(y, x)` in the
+converse, with the consequences on the right.
+
+**Answer.** Three statements about the pair are true. All compile in
+scratch (`PairOrders.lean`).
+
+1. **The two orders are the same fact.**
+
+   ```lean
+   (x, y) ∈ R ↔ (y, x) ∈ R.converse
+   ```
+
+   This is `mem_converse_iff` (line 197) read from right to left. No
+   new lemma is needed:
+
+   | To go | Write |
+   |---|---|
+   | `(y, x) ∈ R.converse` to `(x, y) ∈ R` | `rw [mem_converse_iff]`, or `mem_converse_iff.mp h` |
+   | `(x, y) ∈ R` to `(y, x) ∈ R.converse` | `rw [← mem_converse_iff]`, or `mem_converse_iff.mpr h` |
+
+   The arrow `←` inside `rw` means "use the lemma backwards".
+
+2. **Either order gives the two ends.** One direction only:
+
+   ```lean
+   (x, y) ∈ R ∨ (y, x) ∈ R.converse → x ∈ R.domain ∧ y ∈ R.range
+   ```
+
+   The reverse is false (Q221: `R = {(1, 2), (3, 4)}`, `1` and `4`).
+   So this one is `→`, never `↔`, and `rw` and `simp only` cannot use
+   it; it is used with `have` and `.1`, `.2`.
+
+3. **An `↔` that does reach the image.** If the set is the single
+   element `x`, nothing is lost:
+
+   ```lean
+   (x, y) ∈ R ↔ y ∈ R.image {x}
+   ```
+
+   and in the same way `(x, y) ∈ R ↔ x ∈ R.preimage {y}`. Domain and
+   range forget which `x` went with which `y`; the image of `{x}` does
+   not. This is the true form of "the pair is in `R` exactly when it
+   shows up in the image". Not in the project.
+
+**Which of these is "`mem_relation_iff`".** None by that name. 1 is
+already `mem_converse_iff`. 3 is the only new `↔`, and its natural
+names are `mem_image_singleton_iff` and `mem_preimage_singleton_iff`.
+
+**For the goal he is on** (`preimage_eq_image_converse`), only 1 is
+needed.
+
+**Status:** answered on Claude's reading; he may have meant something
+else. Nothing added to the project.
+
+### Q223. Closing with `exact mem_relation hic`; a `RelationMembership` class (12 December 2026)
+
+**His questions:** "can I close with exact mem_relation hic? and not
+use the simp? or have a RelationMembership class that had all these
+facts bundled to make it eassier to find?"
+
+All of the below run in scratch (`ExactRel.lean`).
+
+**1. `exact mem_relation hic`: no.**
+
+> Application type mismatch: The argument `hic` has type
+> `x ∈ R.converse.image B` but is expected to have type `Relation ?m.14 ?m.15`
+
+`mem_relation` is not a function from a hypothesis to a conclusion. Its
+one argument is the relation `R`, and what it returns is five facts
+joined by `∧`. With `exact` he has to say which of the five, for which
+set and element, and in which direction:
+
+```lean
+exact ((mem_relation R).2.2.2.2 B x).mpr h
+```
+
+That is the single lemma with a longer address. The same line with the
+lemma he already has:
+
+```lean
+exact mem_preimage_iff.mpr h
+```
+
+So for `exact` and `rw` the bundle is a loss; the five separate names
+*are* the way to say which fact. The bundle only pays with
+`simp only`, which does the choosing.
+
+**2. What does close his goal with `exact` and no `simp`.** At
+`hic : x ∈ R.converse.image B`, `⊢ x ∈ R.preimage B`:
+
+```lean
+exact hic
+```
+
+compiles. The two statements are the same by definition (Q213):
+`converse` is `{p | (p.2, p.1) ∈ R}`, so `(y, x) ∈ R.converse` unfolds
+to `(x, y) ∈ R`, and then image-of-the-converse and preimage are the
+same `∃`, letter for letter. The docstring of the theorem says as much:
+"A preimage is therefore not a new idea". Same caveat as Q213: this
+leans on a set being a predicate underneath; the form that cites the
+membership lemmas is the open-then-build proof of Q219.
+
+**3. A `RelationMembership` class: a structure would do it, a class
+adds nothing.**
+
+- A *class* is for something that differs from type to type, where
+  Lean should find the right version by itself: `Preorder X` is a
+  class because the order on the naturals and the order on sets are
+  different things. The five membership facts do not differ. They are
+  true of every relation in the same way; there is nothing to look up.
+- A *structure* of propositions is a bundle with named parts, and that
+  works:
+
+  ```lean
+  structure MembershipFacts (R : Relation X Y) : Prop where
+    domain   : ∀ x, x ∈ R.domain ↔ ∃ y, (x, y) ∈ R
+    range    : …
+    converse : …
+    image    : …
+    preimage : ∀ B x, x ∈ R.preimage B ↔ ∃ y, y ∈ B ∧ (x, y) ∈ R
+
+  theorem membership (R : Relation X Y) : MembershipFacts R
+  ```
+
+  Then `((membership R).preimage B x).mpr h` with `exact`, and
+  `rw [(membership R).preimage] at h`, both compile: names in place of
+  `.2.2.2.2`. But `simp only [membership]` fails ("`simp` made no
+  progress"): `simp` splits an `∧`, not a structure. So the structure
+  gives names and loses the one use the bundle had.
+
+  And `(membership R).preimage` against `mem_preimage_iff`: the same
+  five facts under longer names.
+
+**4. For finding them, three things that exist already.**
+
+- `exact?`. A tactic in Lean itself: it searches every lemma in scope
+  for one that closes the goal and prints the line. On
+  `h : ∃ y, y ∈ B ∧ (x, y) ∈ R ⊢ x ∈ R.preimage B` it answered
+
+  > Try this: exact mem_preimage_iff.mpr h
+
+  He does not need to know the name beforehand. `apply?` and `rw?` are
+  its companions. He leaves the suggested line in the proof, not the
+  `exact?`.
+- The namespace is the bundle. All five are `Relation.mem_…_iff`;
+  typing `mem_` inside `namespace Relation` and asking for completion
+  (Ctrl+Space) lists them.
+- The table of Q219, which could go in the module docstring of
+  `Relation.lean`.
+
+**Claude's opinion, not a decision:** keep the five lemmas as they
+are, add neither bundle, and use `exact?` when the name will not come.
+The naming pattern `mem_<set>_iff` is doing the job a bundle would.
+
+**Status:** answered. Nothing added to the project.

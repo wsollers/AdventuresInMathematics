@@ -70,7 +70,16 @@ instance {X : Type u} : PartialOrder (Set X) where
   ∀ S T : Set X,  S ≤ T ↔ S ⊆ T -/
 theorem le_iff_subset {X : Type u} {S T : Set X} :
     S ≤ T ↔ S ⊆ T := by
-  sorry
+  constructor
+  . --
+    intro hlt
+    rw [Set.subset_def]
+    intro x xs
+    have ht := hlt xs
+    exact ht
+  . --
+    intro hsub
+    exact hsub
 
 /-- The strict order on sets is proper inclusion.
 
