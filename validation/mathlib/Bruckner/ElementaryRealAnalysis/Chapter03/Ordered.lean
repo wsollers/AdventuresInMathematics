@@ -19,6 +19,14 @@ theorem p143_l06 (a : ℕ → ℝ) (x : ℝ) :
 
 abbrev OrderedSumStartsAtFirstTerm := p143_l06
 
+theorem p149_l27 {a : ℕ → ℝ} {x : ℝ} (h : OrderedSum a x) :
+    Tendsto a atTop (𝓝 0) := by
+  have hs := (p143_l06 a x).mp h
+  unfold OrderedSum definition_3_6 at h
+  simpa only [sum_range_succ, add_sub_cancel_left, sub_self] using hs.sub h
+
+abbrev OrderedTermsTendToZero := @p149_l27
+
 theorem p143_l09 (a : ℕ → ℝ) (x : ℝ) :
     (OrderedSum a x ↔ HasSum a x (SummationFilter.conditional ℕ)) ∧
       (HasSum a x → OrderedSum a x) := by

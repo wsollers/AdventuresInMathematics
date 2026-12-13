@@ -10,12 +10,6 @@ namespace Bruckner.ElementaryRealAnalysis.Chapter03
 open Finset Filter
 open scoped Topology
 
-private theorem termsVanish {a : ℕ → ℝ} {x : ℝ} (ha : OrderedSum a x) :
-    Tendsto a atTop (𝓝 0) := by
-  have h := (p143_l06 a x).mp ha
-  unfold OrderedSum definition_3_6 at ha
-  simpa only [sum_range_succ, add_sub_cancel_left, sub_self] using h.sub ha
-
 theorem exercise_3_2_6 (a d : ℝ) (n : ℕ) :
     ∑ k ∈ range n, (a + k * d) = (n : ℝ) * (2 * a + (n - 1) * d) / 2 := by
   induction n with
@@ -30,7 +24,7 @@ theorem exercise_3_2_6_limit (a d : ℝ) :
     (∃ x, OrderedSum (fun k => a + k * d) x) ↔ a = 0 ∧ d = 0 := by
   constructor
   · rintro ⟨x, hx⟩
-    have h := termsVanish hx
+    have h := p149_l27 hx
     have hs := (tendsto_add_atTop_iff_nat 1).mpr h
     have he : (fun k : ℕ => a + (↑(k + 1) : ℝ) * d - (a + k * d)) = fun _ => d := by
       funext k
@@ -58,7 +52,7 @@ abbrev FaulhaberPositiveIndexFormula := exercise_3_2_7
 theorem exercise_3_2_7_limit (p : ℕ) :
     ¬ ∃ x, OrderedSum (fun k => ((k : ℝ) + 1) ^ p) x := by
   rintro ⟨x, hx⟩
-  have h : (1 : ℝ) ≤ 0 := ge_of_tendsto' (termsVanish hx)
+  have h : (1 : ℝ) ≤ 0 := ge_of_tendsto' (p149_l27 hx)
     (fun k => one_le_pow₀ (le_add_of_nonneg_left (Nat.cast_nonneg k)))
   exact zero_lt_one.not_ge h
 

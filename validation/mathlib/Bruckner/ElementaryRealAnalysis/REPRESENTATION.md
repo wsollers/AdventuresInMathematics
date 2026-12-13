@@ -60,6 +60,10 @@ book items; `mathlib` records library names rather than book dependencies.
   removes the empty prefix. `p143_l09` identifies this with `HasSum` for
   `SummationFilter.conditional ℕ`. Plain `HasSum` is unordered and implies
   ordered convergence, not conversely.
+- `p135_l20` expresses unordered convergence by one finite set whose
+  every finite superset gives the required accuracy. Theorem 3.4 instead
+  controls sums on finite sets disjoint from that set. Theorem 3.5 bounds
+  the support, not the cardinality of the ambient index type.
 - In Exercise 3.2.16 the numerator contains a free `r`. The literal result
   holds for every fixed `r`; `_index` separately solves the variant with
   the running index. The trigonometric sums treat zero denominators
