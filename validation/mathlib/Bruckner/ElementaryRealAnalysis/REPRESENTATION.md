@@ -93,6 +93,22 @@ book items; `mathlib` records library names rather than book dependencies.
   holds for every fixed `r`; `_index` separately solves the variant with
   the running index. The trigonometric sums treat zero denominators
   separately, rather than interpreting a quotient at a singularity.
+- Cantor's uniqueness statement keeps `a₀/2` separate. Index `n` in
+  each sequence gives frequency `n + 1`; there is no unused `b₀`.
+  `CosineUniqueness` is a proof helper. Only the twice-integrated series
+  needs an absolute majorant, not the original pointwise ordered sum.
+- The four point classes are `interior E`, `E \ derivedSet E`,
+  `derivedSet E` and `frontier E`. Ordinary intervals use `a < b` as in
+  Appendix A. Open components may be rays or the whole line. Their
+  family is unique up to enumeration. A word of length `n` selects a
+  Cantor gap removed at step `n + 1`; both ternary expansions of each
+  endpoint are retained.
+- `LocallyBoundedOn f E` restricts the estimate to points of `E`, unlike
+  `BoundedAtPoint` in Exercise 4.4.8. Compactness uses `IsCompact`, with
+  separate sequence, nested-set and cover arguments. A Cousin cover
+  contains sufficiently short closed subintervals about each point;
+  the conclusion gives a strictly increasing partition with contiguous
+  pieces, not just a finite subcover.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

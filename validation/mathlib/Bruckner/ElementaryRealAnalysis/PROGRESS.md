@@ -10,10 +10,11 @@ counted as completed items or as zero gaps.
 | 1 | §§1.1–1.11, PDF 23–50, including the challenging problems and Notes 1–8 | 238 | 16 | 0 |
 | 2 | §§2.1–2.14, PDF 51–124, including the challenging problems and Notes 9–35 | 465 | 22 | 9 |
 | 3 | §§3.1–3.12, PDF 125–238, including the challenging problems and Notes 36–72 | 549 | 25 | 27 |
+| 4 | §§4.1–4.7, PDF 239–284, including the challenging problems and Notes 73–88 | 378 | 24 | 4 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §4.1, PDF 239:3 (printed 217).
-Chapters 4–13 are not counted.
+Next: §5.1, PDF 285:3 (printed 263).
+Chapters 5–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
@@ -26,6 +27,10 @@ the contextual claim about convergence of the formal product. The final
 sections record the missing sine factor, the missing prefix-ratio limit,
 the starting points for iterated logarithms, the subdivision sum (1/3,
 not 3) and the free exponent index in Exercise 3.12.12.
+Chapter 4 distinguishes the unique family of components from its many
+enumerations. The other three issues concern empty sets or families:
+real extremal bounds in 4.3.15, a sequence of covering intervals in
+4.5.18 and compactness of an intersection in Note 79.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
 Each counterexample and corrected result has its own entry.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).
