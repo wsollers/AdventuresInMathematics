@@ -49,6 +49,11 @@ book items; `mathlib` records library names rather than book dependencies.
   `StrictMono` and `StrictAnti`; their weak variants are `Monotone` and
   `Antitone`. Exercise 2.9.1 distinguishes a fixed point from a strictly
   decreasing Newton tail.
+- Subsequences use strictly increasing index maps. `p107_l05` translates
+  `CauchySeq` into the two-index tail condition. `seqUpper` and `seqLower`
+  take `limsup` and `liminf` **after** embedding each real term in `EReal`.
+  Definitions 2.44 and 2.45 identify them with the extremal eventual
+  strict bounds, including the cases where the sets of bounds are empty.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

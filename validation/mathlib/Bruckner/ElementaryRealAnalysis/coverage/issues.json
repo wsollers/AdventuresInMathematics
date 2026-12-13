@@ -6,6 +6,9 @@
     {"id":"p063_l20","pdf":[63,63],"lines":[20,20],"issue":"Transcendence of Real.exp 1 over ℤ still requires the polynomial nonvanishing argument."},
     {"id":"exercise_2_9_1_a","pdf":[93,93],"lines":[5,8],"issue":"The error must be measured against √β, not β. Starting at 2 with β = 4 distinguishes the two identities.","counterexample":"exercise_2_9_1_a_counterexample","correction":"exercise_2_9_1_a_corrected"},
     {"id":"p099_l06","pdf":[99,99],"lines":[4,13],"issue":"The additive numerator fails for x = 1, m = 4, n = 5. The multiplicative numerator yields the lower bound.","counterexample":"p099_l06_counterexample","correction":"p099_l06_corrected"},
+    {"id":"p108_l17","pdf":[108,108],"lines":[16,20],"issue":"Two adjacent terms attain the diameter of the inclusive tail. Only the weak inequality holds.","counterexample":"p108_l17_counterexample","correction":"example_2_42"},
+    {"id":"exercise_2_14_6","pdf":[118,118],"lines":[4,9],"issue":"The terms 0, 1, 1, … converge to 1 but every prefix product vanishes. Positive terms suffice.","counterexample":"exercise_2_14_6_counterexample","correction":"exercise_2_14_6_positive"},
+    {"id":"note_2_12_10","pdf":[123,123],"lines":[5,11],"issue":"The ratio −1/2 takes −1/8 to 1/16, not 1/6.","counterexample":"note_2_12_10_counterexample","correction":"note_2_12_10_corrected"},
     {"id":"p968_l14","pdf":[968,968],"lines":[11,22],"issue":"With empty indices, subtracting the union gives A, but the ambient intersection of differences is universal. The unrestricted equality is false.","counterexample":"p968_l14_counterexample","correction":"p968_l14_corrected"}
   ],
   "exclusions": [
