@@ -11,7 +11,7 @@
     "explanation": "Lean name: IsGreatest.isLUB. The second arrow is IsLUB.bddAbove.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsGreatest.isLUB"
     },
     "prerequisites": [],
@@ -32,7 +32,7 @@
     "explanation": "Lean name: IsGreatest.isLUB.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsGreatest.isLUB"
     },
     "prerequisites": [],
@@ -53,7 +53,7 @@
     "explanation": "Lean name: IsLUB.isGreatest_of_mem.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsLUB.isGreatest_of_mem"
     },
     "prerequisites": [],
@@ -74,7 +74,7 @@
     "explanation": "Lean name: IsLUB.mem_upperBounds.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsLUB.mem_upperBounds"
     },
     "prerequisites": [],
@@ -95,7 +95,7 @@
     "explanation": "Lean name: IsLUB.le_of_mem_upperBounds.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsLUB.le_of_mem_upperBounds"
     },
     "prerequisites": [],
@@ -116,7 +116,7 @@
     "explanation": "Lean name: IsLeast.isGLB.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsLeast.isGLB"
     },
     "prerequisites": [],
@@ -137,7 +137,7 @@
     "explanation": "Lean name: IsGLB.isLeast_of_mem.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsGLB.isLeast_of_mem"
     },
     "prerequisites": [],
@@ -158,7 +158,7 @@
     "explanation": "Lean name: IsGLB.ge_of_mem_lowerBounds.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsGLB.ge_of_mem_lowerBounds"
     },
     "prerequisites": [],
@@ -179,7 +179,7 @@
     "explanation": "Lean name: IsGreatest.unique. The lower form is IsLeast.unique.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsGreatest.unique"
     },
     "prerequisites": [],
@@ -200,7 +200,7 @@
     "explanation": "Lean name: IsLUB.unique. The lower form is IsGLB.unique.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsLUB.unique"
     },
     "prerequisites": [],
@@ -221,7 +221,7 @@
     "explanation": "Lean name: IsGreatest.isMaximal. The lower form is IsLeast.isMinimal.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsGreatest.isMaximal"
     },
     "prerequisites": [],
@@ -242,7 +242,7 @@
     "explanation": "Lean name: IsMaximal.eq_of_isGreatest. The lower form is IsMinimal.eq_of_isLeast.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "IsMaximal.eq_of_isGreatest"
     },
     "prerequisites": [],
@@ -263,7 +263,7 @@
     "explanation": "Lean name: mem_upperBounds_iff. The lower form is mem_lowerBounds_iff.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds.lean",
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
       "declaration": "mem_upperBounds_iff"
     },
     "prerequisites": [],
@@ -283,7 +283,7 @@
     "back": "The open interval $(0,1)$: its supremum is $1$, which is not an element.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/Bounds.lean"
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -302,7 +302,7 @@
     "back": "$\\{x\\in\\mathbb{Q}\\mid x^2<2\\}$ in the rational numbers.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/Bounds.lean"
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -321,7 +321,7 @@
     "back": "The collection $\\{\\{a\\},\\{b\\}\\}$ under inclusion, with $a\\ne b$.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/Bounds.lean"
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -340,7 +340,7 @@
     "back": "Every element: the condition $\\forall x\\in\\varnothing,\\ x\\le a$ holds for every $a$. So a supremum of $\\varnothing$ is a least element of the whole order.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/Bounds.lean"
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -360,7 +360,7 @@
     "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/Bounds.lean"
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -380,7 +380,7 @@
     "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/Bounds.lean"
+      "lean": "Aim/OrderTheory/Bounds/Bounds.lean"
     },
     "prerequisites": [],
     "tags": [

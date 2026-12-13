@@ -11,7 +11,7 @@
     "explanation": "Lean name: IsOrderComplete.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Completeness.lean",
+      "lean": "Aim/OrderTheory/Bounds/Completeness.lean",
       "declaration": "IsOrderComplete"
     },
     "prerequisites": [],
@@ -32,7 +32,7 @@
     "explanation": "Lean name: IsOrderComplete.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Completeness.lean",
+      "lean": "Aim/OrderTheory/Bounds/Completeness.lean",
       "declaration": "IsOrderComplete"
     },
     "prerequisites": [],
@@ -53,7 +53,7 @@
     "explanation": "Lean name: exists_isGLB. A theorem and not an axiom: apply the least-upper-bound property to the set of lower bounds.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Completeness.lean",
+      "lean": "Aim/OrderTheory/Bounds/Completeness.lean",
       "declaration": "exists_isGLB"
     },
     "prerequisites": [],
@@ -74,7 +74,7 @@
     "explanation": "Lean name: exists_mem_gt_of_lt_isLUB.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Completeness.lean",
+      "lean": "Aim/OrderTheory/Bounds/Completeness.lean",
       "declaration": "exists_mem_gt_of_lt_isLUB"
     },
     "prerequisites": [],
@@ -95,7 +95,7 @@
     "explanation": "Lean name: exists_mem_gt_of_lt_isLUB.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Completeness.lean",
+      "lean": "Aim/OrderTheory/Bounds/Completeness.lean",
       "declaration": "exists_mem_gt_of_lt_isLUB"
     },
     "prerequisites": [],
@@ -116,7 +116,7 @@
     "explanation": "Lean name: DenselyOrdered.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Completeness.lean",
+      "lean": "Aim/OrderTheory/Bounds/Completeness.lean",
       "declaration": "DenselyOrdered"
     },
     "prerequisites": [],
@@ -136,7 +136,7 @@
     "back": "The integers: complete, with nothing between $0$ and $1$. The rational numbers: dense, and $\\{x\\mid x^2<2\\}$ has no supremum.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/Completeness.lean"
+      "lean": "Aim/OrderTheory/Bounds/Completeness.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -156,7 +156,7 @@
     "explanation": "A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/Completeness.lean"
+      "lean": "Aim/OrderTheory/Bounds/Completeness.lean"
     },
     "prerequisites": [],
     "tags": [

@@ -228,7 +228,7 @@ example {F : Type u} [Aim.Field F] (a : F) : a + 0 = a := by
 
 -- ## `push_neg` knows the order of an ordered field
 
--- `not_le` and `not_lt` are tagged `@[push]` in `Aim/OrderTheory/TotalOrder.lean`.
+-- `not_le` and `not_lt` are tagged `@[push]` in `Aim/OrderTheory/Orders/TotalOrder.lean`.
 example {F : Type u} [Aim.OrderedField F] (a b : F) (h : ¬ a ≤ b) : b < a := by
   push_neg at h
   guard_hyp h : b < a

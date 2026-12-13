@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.OrderTheory.TotalOrder
+import Aim.OrderTheory.Orders.TotalOrder
 
 /-!
 # Maximum and Minimum

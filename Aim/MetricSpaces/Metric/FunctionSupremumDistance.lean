@@ -1,8 +1,8 @@
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Theorems.AbsoluteValue
 import Aim.OrderTheory.Intervals
-import Aim.OrderTheory.Bounds
-import Aim.OrderTheory.Completeness
+import Aim.OrderTheory.Bounds.Bounds
+import Aim.OrderTheory.Bounds.Completeness
 import Aim.SetTheory.Set
 import Aim.MetricSpaces.Metric.Metric
 

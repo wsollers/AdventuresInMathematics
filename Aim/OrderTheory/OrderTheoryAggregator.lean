@@ -3,18 +3,18 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.OrderTheory.OrderRelations
 import Aim.OrderTheory.OrderDual
-import Aim.OrderTheory.Preorder
-import Aim.OrderTheory.PartialOrder
-import Aim.OrderTheory.TotalOrder
+import Aim.OrderTheory.Orders.Preorder
+import Aim.OrderTheory.Orders.PartialOrder
+import Aim.OrderTheory.Orders.TotalOrder
 import Aim.OrderTheory.Comparability
 import Aim.OrderTheory.MinMax
 import Aim.OrderTheory.MinMaxComparisons
 import Aim.OrderTheory.Between
-import Aim.OrderTheory.Bounds
+import Aim.OrderTheory.Bounds.Bounds
 import Aim.OrderTheory.Chains
 import Aim.OrderTheory.SetOrder
 import Aim.OrderTheory.Intervals
-import Aim.OrderTheory.Completeness
+import Aim.OrderTheory.Bounds.Completeness
 import Aim.OrderTheory.Inclusion
 import Aim.OrderTheory.ClosureSystem
 

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.OrderTheory.Preorder
+import Aim.OrderTheory.Orders.Preorder
 
 /-!
 # Partial Orders

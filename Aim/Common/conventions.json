@@ -161,7 +161,7 @@
       "standard": "a = \\sup S",
       "lean": "IsLeastUpperBound S a",
       "why": "the supremum is a relation until a function is defined",
-      "source": "Aim/OrderTheory/Bounds.lean"
+      "source": "Aim/OrderTheory/Bounds/Bounds.lean"
     },
     {
       "standard": "0^{-1} \\text{ undefined}",

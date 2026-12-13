@@ -11,7 +11,7 @@
     "explanation": "Lean name: lt_irrefl.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Preorder.lean",
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean",
       "declaration": "lt_irrefl"
     },
     "prerequisites": [],
@@ -32,7 +32,7 @@
     "explanation": "Lean name: le_of_lt.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Preorder.lean",
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean",
       "declaration": "le_of_lt"
     },
     "prerequisites": [],
@@ -53,7 +53,7 @@
     "explanation": "Lean name: ne_of_lt. Read from the larger side it is ne_of_gt.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Preorder.lean",
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean",
       "declaration": "ne_of_lt"
     },
     "prerequisites": [],
@@ -74,7 +74,7 @@
     "explanation": "Lean name: lt_asymm.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Preorder.lean",
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean",
       "declaration": "lt_asymm"
     },
     "prerequisites": [],
@@ -95,7 +95,7 @@
     "explanation": "Lean name: not_le_of_gt.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Preorder.lean",
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean",
       "declaration": "not_le_of_gt"
     },
     "prerequisites": [],
@@ -116,7 +116,7 @@
     "explanation": "Lean name: not_lt_of_ge.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Preorder.lean",
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean",
       "declaration": "not_lt_of_ge"
     },
     "prerequisites": [],
@@ -137,7 +137,7 @@
     "explanation": "Lean name: lt_trans.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Preorder.lean",
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean",
       "declaration": "lt_trans"
     },
     "prerequisites": [],
@@ -158,7 +158,7 @@
     "explanation": "Lean name: lt_of_lt_of_le. The second is lt_of_le_of_lt.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Preorder.lean",
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean",
       "declaration": "lt_of_lt_of_le"
     },
     "prerequisites": [],
@@ -179,7 +179,7 @@
     "explanation": "Lean name: lt_of_le_not_ge.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Preorder.lean",
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean",
       "declaration": "lt_of_le_not_ge"
     },
     "prerequisites": [],
@@ -200,7 +200,7 @@
     "explanation": "Lean name: le_of_eq.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Preorder.lean",
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean",
       "declaration": "le_of_eq"
     },
     "prerequisites": [],
@@ -220,7 +220,7 @@
     "back": "The project registers instances of Lean's Trans for each pair of steps: ≤ with ≤, < with <, < with ≤, ≤ with <, and the same for ≥ and >.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/Preorder.lean"
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -240,7 +240,7 @@
     "explanation": "Lean name: le_antisymm_iff.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/PartialOrder.lean",
       "declaration": "le_antisymm_iff"
     },
     "prerequisites": [],
@@ -261,7 +261,7 @@
     "explanation": "Lean name: lt_of_le_of_ne.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/PartialOrder.lean",
       "declaration": "lt_of_le_of_ne"
     },
     "prerequisites": [],
@@ -282,7 +282,7 @@
     "explanation": "Lean name: le_iff_lt_or_eq. Classical: the proof splits on whether $a=b$.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/PartialOrder.lean",
       "declaration": "le_iff_lt_or_eq"
     },
     "prerequisites": [],
@@ -303,7 +303,7 @@
     "explanation": "Lean name: lt_iff_le_and_ne.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/PartialOrder.lean",
       "declaration": "lt_iff_le_and_ne"
     },
     "prerequisites": [],
@@ -324,7 +324,7 @@
     "explanation": "Lean name: lt_of_le_of_ne.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/PartialOrder.lean",
       "declaration": "lt_of_le_of_ne"
     },
     "prerequisites": [],
@@ -345,7 +345,7 @@
     "explanation": "Lean name: lt_trichotomy. Exactly one of the three holds.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_trichotomy"
     },
     "prerequisites": [],
@@ -366,7 +366,7 @@
     "explanation": "Lean name: not_le.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "not_le"
     },
     "prerequisites": [],
@@ -387,7 +387,7 @@
     "explanation": "Lean name: not_lt.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "not_lt"
     },
     "prerequisites": [],
@@ -408,7 +408,7 @@
     "explanation": "Lean name: lt_or_ge. The other form is le_or_gt.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_or_ge"
     },
     "prerequisites": [],
@@ -429,7 +429,7 @@
     "explanation": "Lean name: ne_iff_lt_or_gt.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "ne_iff_lt_or_gt"
     },
     "prerequisites": [],
@@ -450,7 +450,7 @@
     "explanation": "Lean name: not_le.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "not_le"
     },
     "prerequisites": [],

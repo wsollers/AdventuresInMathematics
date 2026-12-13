@@ -15,16 +15,16 @@ c:decidable | What does LEDecidable supply, and why is it separate from the laws
 ''', O + 'OrderRelations.lean')
     rows(r'''
 preorder | Define a preorder. | A comparison $\le$ that is reflexive and transitive, with $<$ its strict part. | Preorder
-''', O + 'Preorder.lean')
+''', O + 'Orders/Preorder.lean')
     rows(r'''
 partial-order | Define a partial order. | A preorder that is antisymmetric: reflexive, transitive and antisymmetric. | PartialOrder
-''', O + 'PartialOrder.lean')
+''', O + 'Orders/PartialOrder.lean')
     rows(r'''
 total-order | Define a total order. | A partial order in which every two elements are comparable: $a\le b\lor b\le a$. | TotalOrder | Also called a linear order.
 c:ladder | Which law is added at each step from preorder to partial order to total order? | Antisymmetry, then totality.
 ex:preorder-not-partial | Give a preorder that is not a partial order. | Divisibility on the integers: $2\mid -2$ and $-2\mid 2$, but $2\ne -2$.
 ex:partial-not-total | Give a partial order that is not total. | Inclusion on the sets of elements of a type with two different elements $a$ and $b$: neither $\{a\}\subseteq\{b\}$ nor $\{b\}\subseteq\{a\}$.
-''', O + 'TotalOrder.lean')
+''', O + 'Orders/TotalOrder.lean')
 
     group('order', 'order-reasoning', 'Reasoning with strict and non-strict order')
     rows(r'''
@@ -39,14 +39,14 @@ mixed-transitivity | What do $a<b$ with $b\le c$, and $a\le b$ with $b<c$, give?
 build-lt | How do you prove $a<b$ in a preorder without unfolding $<$? | Prove $a\le b$ and $\lnot(b\le a)$. | lt_of_le_not_ge
 le-of-eq | What does $a=b$ give about $\le$? | $a\le b$. | le_of_eq
 n:calc-chains | Why can calc chain steps of $\le$ and $<$ in the project's orders? | The project registers instances of Lean's Trans for each pair of steps: ≤ with ≤, < with <, < with ≤, ≤ with <, and the same for ≥ and >.
-''', O + 'Preorder.lean')
+''', O + 'Orders/Preorder.lean')
     rows(r'''
 eq-iff-le-le | State equality in terms of $\le$ in a partial order. | $a=b\iff a\le b\land b\le a$. | le_antisymm_iff
 lt-of-le-of-ne | What do $a\le b$ and $a\ne b$ give in a partial order? | $a<b$. | lt_of_le_of_ne
 le-iff-lt-or-eq | Split $a\le b$ in a partial order. | $a\le b\iff a<b\lor a=b$. | le_iff_lt_or_eq | Classical: the proof splits on whether $a=b$.
 lt-iff-le-and-ne | State $a<b$ with $\le$ and $\ne$ in a partial order. | $a<b\iff a\le b\land a\ne b$. | lt_iff_le_and_ne
 h:lt-of-le-of-ne-law | Which law of order lets $a\le b$ and $a\ne b$ give $a<b$? | Antisymmetry. In a preorder $a\le b$ and $b\le a$ can hold with $a\ne b$, and then $a<b$ fails. | lt_of_le_of_ne
-''', O + 'PartialOrder.lean')
+''', O + 'Orders/PartialOrder.lean')
     rows(r'''
 trichotomy | State trichotomy in a total order. | For all $a$ and $b$: $a<b$, or $a=b$, or $b<a$. | lt_trichotomy | Exactly one of the three holds.
 not-le | In a total order, what is $\lnot(a\le b)$? | $b<a$. | not_le
@@ -54,7 +54,7 @@ not-lt | In a total order, what is $\lnot(a<b)$? | $b\le a$. | not_lt
 lt-or-ge | State the dichotomy of a total order. | For all $a$ and $b$: $a<b$ or $b\le a$. | lt_or_ge | The other form is le_or_gt.
 ne-iff-lt-or-gt | In a total order, what is $a\ne b$? | $a<b\lor b<a$. | ne_iff_lt_or_gt
 h:not-le-needs-total | In which kind of order does $\lnot(a\le b)$ give $b<a$? | In a total order only. In a partial order $a$ and $b$ can be incomparable: neither $a\le b$ nor $b\le a$. | not_le
-''', O + 'TotalOrder.lean')
+''', O + 'Orders/TotalOrder.lean')
 
     group('order', 'order-comparability', 'Comparable and incomparable elements')
     rows(r'''

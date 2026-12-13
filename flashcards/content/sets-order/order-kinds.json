@@ -156,7 +156,7 @@
     "explanation": "Lean name: Preorder.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Preorder.lean",
+      "lean": "Aim/OrderTheory/Orders/Preorder.lean",
       "declaration": "Preorder"
     },
     "prerequisites": [],
@@ -177,7 +177,7 @@
     "explanation": "Lean name: PartialOrder.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/PartialOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/PartialOrder.lean",
       "declaration": "PartialOrder"
     },
     "prerequisites": [],
@@ -198,7 +198,7 @@
     "explanation": "Lean name: TotalOrder. Also called a linear order.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "TotalOrder"
     },
     "prerequisites": [],
@@ -218,7 +218,7 @@
     "back": "Antisymmetry, then totality.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/TotalOrder.lean"
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -237,7 +237,7 @@
     "back": "Divisibility on the integers: $2\\mid -2$ and $-2\\mid 2$, but $2\\ne -2$.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/TotalOrder.lean"
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -256,7 +256,7 @@
     "back": "Inclusion on the sets of elements of a type with two different elements $a$ and $b$: neither $\\{a\\}\\subseteq\\{b\\}$ nor $\\{b\\}\\subseteq\\{a\\}$.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/OrderTheory/TotalOrder.lean"
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean"
     },
     "prerequisites": [],
     "tags": [

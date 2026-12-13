@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.OrderTheory.Bounds
+import Aim.OrderTheory.Bounds.Bounds
 import Aim.OrderTheory.Between
 
 /-!
@@ -13,7 +13,7 @@ Two properties an ordered type may have, both stated with the order alone.
   that is bounded above has a least upper bound.
 * **Density**: between any two elements there is a third.
 
-The vocabulary of bounds is in `Aim/OrderTheory/Bounds.lean`.
+The vocabulary of bounds is in `Aim/OrderTheory/Bounds/Bounds.lean`.
 
 The Archimedean property is not here. It speaks of the natural numbers inside
 a field, so it needs addition and `1` as well as the order. It is in

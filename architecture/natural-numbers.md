@@ -1444,7 +1444,7 @@ Then, not yet checked beyond their statements:
 - Backward reach is the same order:
   `k ∈ generatedFrom n (graph succ).converse ↔ k ≤ n`.
 - The certificate that the order is a `TotalOrder`
-  (`Aim/OrderTheory/TotalOrder.lean`).
+  (`Aim/OrderTheory/Orders/TotalOrder.lean`).
 
 Order and arithmetic are two branches from the Peano axioms. Neither is
 needed for the other.

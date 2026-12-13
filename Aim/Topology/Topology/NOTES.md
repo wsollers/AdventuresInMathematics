@@ -13385,3 +13385,852 @@ folder and 18 outside it (`Intervals` 4, `TotalOrder` 3, `MinMax`,
 **Not decided:** which of the two, the folder names, and when.
 
 **Status:** proposal made; waiting for his word. Nothing moved.
+
+### Q255. "Lets consider a partial cleanup. Make a folder for Orders/ -w- PreOrder, PartialOrder, TotalOrder and Bounds/ Bounds, Completeness. The other ones seem more sensitive" (13 December 2026)
+
+His instruction; Claude made the move. Backlog item **ORD-004**, done.
+
+**Moved with `git mv`** (the working tree was clean before):
+
+- `Aim/OrderTheory/Orders/`: `Preorder.lean`, `PartialOrder.lean`,
+  `TotalOrder.lean`;
+- `Aim/OrderTheory/Bounds/`: `Bounds.lean`, `Completeness.lean`.
+
+**What changed inside files.** `import` lines and comments that name a
+path, nothing else. No declaration, proof or namespace was touched.
+The module names are now `Aim.OrderTheory.Orders.TotalOrder`,
+`Aim.OrderTheory.Bounds.Bounds`, and so on. 41 files changed, 258
+lines out and 258 in.
+
+**For his own imports from now on.** A file that wants the total order
+writes `import Aim.OrderTheory.Orders.TotalOrder`; bounds are
+`import Aim.OrderTheory.Bounds.Bounds`. The old lines no longer
+resolve.
+
+**Also updated.** `TODO.md`, `README.md`, three design files,
+`conventions.json` (one source path; `Notation.tex` rebuilt), four
+test files, and the flashcard content. The card generator for order
+theory built three of its paths from a prefix; those were fixed by
+hand and the generator rerun (468 cards, output identical to the
+rewritten files).
+
+**Not updated: these notes.** Earlier entries name
+`Aim/OrderTheory/Bounds.lean` and the like, as they were that day.
+
+**Checks.** `lake build`: "Build completed successfully (228 jobs)".
+`check_conventions.py`: PASS, 250 files. `proof_status.py`: total
+still 939; OrderTheory 81 of 218. Seven test files that reach these
+modules: no error.
+
+**Left alone, by his word:** the other eleven files.
+
+**Git.** The renames are staged by `git mv`; the edits are not staged.
+Nothing committed.
+
+**Status:** done; not committed.
+
+### Q256. "what am i doing wrong" (`comparable_refl`) (13 December 2026)
+
+His attempt, in `Aim/OrderTheory/Comparability.lean`:
+
+```lean
+lemma comparable_refl {X : Type u} [LE X] [IsLERefl X]
+  (a : X) : Comparable a a := by
+  rw [Comparable]
+  have hident : a = a := by rfl
+  have h_le := le_of_eq hident
+  sorry
+```
+
+**The error** (scratch `CompRefl.lean`), at `le_of_eq`:
+
+> failed to synthesize instance of type class `Preorder X`
+
+**Why.** The idea is right and the lemma chosen asks for too much.
+`le_of_eq` in this project is stated for `[Preorder F]`
+(`Orders/Preorder.lean`, line 123). This lemma assumes only
+`[LE X] [IsLERefl X]`: an order relation and the one law that it is
+reflexive. A preorder also has transitivity, which is not assumed
+here, so Lean cannot supply `Preorder X`.
+
+**How to read that message in general.** "failed to synthesize
+instance of type class `C X`" means: the lemma just cited needs
+`[C X]`, and the theorem being proved does not assume it. Either cite
+a lemma that needs less, or the theorem needs a stronger assumption.
+Here it is the first.
+
+**The lemma that fits.** `le_refl`, in `OrderRelations.lean`, line 48:
+
+`le_refl : ∀ {F} [LE F] [IsLERefl F] (a : F), a ≤ a`
+
+Its assumptions are exactly the ones in his statement. It gives
+`a ≤ a` from `a` alone, so the detour through `a = a` is not needed:
+reflexivity is the statement `a ≤ a` itself.
+
+**The rest.** After `rw [Comparable]` the goal is `a ≤ a ∨ a ≤ a`. An
+"or" goal is closed by choosing a side (`left` or `right`) and proving
+that side. Both sides are the same here, so either works.
+
+**Matching assumptions to lemmas.** The square brackets in a statement
+are the budget. `[LE X] [IsLERefl X]` buys `le_refl` and nothing that
+needs transitivity or antisymmetry. `#check @le_of_eq` shows what a
+lemma costs before it is used.
+
+**Status:** answered with the lemma name; the two closing lines left
+to him.
+
+### Q257. "do we have a proof that or is commutative? A or B -> B or A?" (13 December 2026)
+
+**The project has none of its own.** Nothing under `Aim/` states it
+(searched for `or_comm`, `Or.symm`, `Or.comm`). The logic folder is
+paused.
+
+**Lean has it, in its core library, not Mathlib** (checked in scratch
+`OrComm.lean`, which imports only project files):
+
+| Name | Statement | Used as |
+|---|---|---|
+| `Or.symm` | `a ∨ b → b ∨ a` | `exact Or.symm h`, or `exact h.symm` |
+| `Or.comm` | `a ∨ b ↔ b ∨ a` | `.mp`, `.mpr` |
+| `or_comm` | `a ∨ b ↔ b ∨ a` | `rw [or_comm]` |
+
+`#print axioms Or.symm`: depends on no axioms.
+
+**By hand it is five lines**, the shape he has written before
+(`domain_union`): split the "or" with `rcases h with hA | hB`; in the
+first case the fact is `A`, which is the *right* side of `B ∨ A`; in
+the second it is `B`, the *left* side. `left` and `right` are swapped
+against the case names. That swap is the whole proof.
+
+**Where it is needed next.** `comparable_symm` in `Comparability.lean`:
+`Comparable a b` is `a ≤ b ∨ b ≤ a`, and `Comparable b a` is
+`b ≤ a ∨ a ≤ b`. After unfolding both, the step is exactly
+`Or.symm`. `comparable_comm_iff` after it is `Or.comm`, or two uses of
+`comparable_symm`.
+
+**Status:** answered.
+
+### Q258. "I know i hit it in comp symm that's why i was asking. add a note/todo when we do logic to include the whole suite of those theorems as well" (13 December 2026)
+
+His instruction. Added as backlog item **LOGIC-003**, planned, with a
+pointer line in `Aim/Logic/logic-todo.md` under Propositional. Not to
+be started before logic is resumed.
+
+**What the item holds.** His words; a proposed list of the laws
+(commutativity, associativity, idempotence, absorption, distribution,
+the laws with `True` and `False`, De Morgan, double negation,
+contraposition, the denial of an implication, "or" as an implication,
+excluded middle, "if and only if"); and which directions need the law
+of excluded middle. The list is Claude's proposal and is marked so.
+
+**One thing he has to decide when the time comes: the level.** "Or is
+commutative" can be two different theorems.
+
+1. About Lean's own propositions: for `A B : Prop`, `A ∨ B → B ∨ A`.
+   This is what `comparable_symm` uses.
+2. About the formulas of the logic he will build: `p ∨ q` and `q ∨ p`
+   are two different formulas with the same truth value under every
+   assignment.
+
+The logic design (LOGIC-001) builds the second, and withdrew an
+earlier plan for the first. His example is the first. The item
+records this as not decided.
+
+**Until then.** Lean's core has them; checked names: `Or.symm`,
+`Or.comm`, `And.comm`, `or_assoc`, `and_assoc`, `and_or_left`,
+`or_and_left`, `not_or` (no axioms), and
+`Classical.not_and_iff_not_or_not`, `Classical.not_not`,
+`Classical.em` (these need choice).
+
+**Status:** recorded.
+
+### Q259. "As a programmer And isn't technically comm or symm with shortcutting because of side effects. Lean doesn't have those issues correct?" (13 December 2026)
+
+**Correct, for three separate reasons** (checked in scratch
+`AndSC.lean`).
+
+1. **`A ∧ B` on propositions is never evaluated.** It is a statement,
+   and a proof of it is a pair: a proof of `A` and a proof of `B`.
+   Nothing runs, so there is no order of running. `And.comm` depends on
+   no axioms.
+2. **`&&` on `Bool` does short-circuit in compiled code, and it does
+   not matter.** A Lean function has no side effects and always returns
+   a value, so skipping the second operand changes the time taken and
+   never the answer. `Bool.and_comm : (x && y) = (y && x)` is a
+   theorem.
+3. **The guard idiom is not needed for safety.** `x != 0 && y / x > 1`
+   protects a C program from a crash. In Lean `10 / 0` is `0`; division
+   is total.
+
+**Where order does matter in Lean.**
+
+- *Effects are in `IO`, and visibly so.* `a <&&> b` on two `IO Bool`
+  actions runs `b` only when `a` gives `true`. Swapping the operands
+  printed different lines. The type says `IO`, so this cannot be
+  confused with `∧`.
+- *When the second statement needs the first to make sense.*
+  `∃ h : i < xs.size, xs[i] = 0`: the second half cannot be written
+  without `h`. This is the logical form of "check the index, then
+  read". It is not an `∧` and cannot be swapped. An ordinary `∧` joins
+  two statements that each make sense alone, which is why it commutes.
+
+**Status:** answered.
+
+### Q260. "why can't i do this: `rw [<-Or.symm]`" (`comparable_comm_iff`) (13 December 2026)
+
+His attempt:
+
+```lean
+lemma comparable_comm_iff {X : Type u} [LE X]
+  {a b : X} : Comparable a b ↔ Comparable b a := by
+  rw [<-Or.symm]
+  sorry
+```
+
+**The error** (scratch `CommIff.lean`):
+
+> Invalid rewrite argument: Expected an equality or iff proof or
+> definition name, but `Or.symm ?a` is a proof of `?m.7 ∨ ?m.6`
+
+**Two separate things are wrong.**
+
+1. **`rw` replaces one thing by another, so it needs a lemma with two
+   sides: `=` or `↔`.** `Or.symm` is `a ∨ b → b ∨ a`, an implication.
+   An implication goes one way and cannot be used to replace. The
+   two-sided form is `Or.comm : a ∨ b ↔ b ∨ a` (also `or_comm`). The
+   arrow `←` does not help: it reverses a two-sided lemma, it does not
+   make a one-sided lemma two-sided.
+
+   | Lemma shape | Used with |
+   |---|---|
+   | `P → Q` | `exact`, `apply`, or give it a proof: `Or.symm h` |
+   | `P ↔ Q`, `x = y` | `rw`, and also `.mp` / `.mpr` |
+
+2. **There is no `∨` in the goal yet.** With `Or.comm` in place of
+   `Or.symm`, the next error is: "Did not find an occurrence of the
+   pattern `?m.6 ∨ ?m.7` in the target expression
+   `Comparable a b ↔ Comparable b a`". `rw` matches what is written,
+   and what is written is the name `Comparable`. Unfold first:
+   `rw [Comparable, Comparable]` gives
+   `a ≤ b ∨ b ≤ a ↔ b ≤ a ∨ a ≤ b`. (One `Comparable` in the list
+   unfolds only one of the two; that is the first-match rule of Q230.)
+
+**After both fixes.** The goal is an `↔` between an "or" and the same
+"or" turned round, which is the statement of `Or.comm` itself, so
+`exact Or.comm` closes it. `rw [Or.comm]` also closes it: it turns the
+left side round, both sides become the same, and `rw` finishes with
+`rfl`.
+
+**The other route**, once `comparable_symm` is proved: `constructor`,
+then `comparable_symm` in each direction. This reuses his own lemma
+and needs no unfolding.
+
+**Status:** answered; the lines left to him.
+
+### Q261. "so if i did a constructor, intro h, then I could rw Or.symm?" (13 December 2026)
+
+**No to `rw`, yes to `Or.symm`.** The same error comes back after
+`constructor` and `intro h` (scratch `CommIff2.lean`): `rw` never
+accepts an implication, wherever it is used, on the goal or `at h`.
+
+What `constructor` and `intro h` change is that there is now a
+hypothesis to *feed* to `Or.symm`. After unfolding, the state is
+
+`h : a ≤ b ∨ b ≤ a   ⊢ b ≤ a ∨ a ≤ b`
+
+and `Or.symm` is a function from the first to the second. It is used
+the way a function is used:
+
+| Form | Reads as |
+|---|---|
+| `exact Or.symm h` | apply the function to `h`; the result is the goal |
+| `apply Or.symm` then `exact h` | the goal would follow from the other order; that is `h` |
+| `rw [Or.comm] at h` then `exact h` | the two-sided lemma turns `h` round; then `h` is the goal |
+
+The third is the `rw` way, and it uses `Or.comm`, not `Or.symm`.
+
+**Rule to keep.** An implication is a function: give it its
+hypothesis (`exact`, `apply`). An `↔` or `=` is a replacement: `rw`.
+
+**Status:** answered.
+
+### Q262. "in the constructor case I can rw @ h but not at the goal?" (13 December 2026)
+
+**Both work.** `rw` treats the goal and a hypothesis the same way.
+Checked in scratch `CommIff3.lean`, with `Or.comm`:
+
+| Line | Before | After |
+|---|---|---|
+| `rw [Or.comm] at h` | `h : a ≤ b ∨ b ≤ a` | `h : b ≤ a ∨ a ≤ b` |
+| `rw [Or.comm]` (the goal) | `⊢ b ≤ a ∨ a ≤ b` | `⊢ a ≤ b ∨ b ≤ a` |
+
+Either one makes `h` and the goal the same statement, and `exact h`
+closes it. Use one, not both: both together turn each round and leave
+them different again.
+
+**If the goal version failed for him, the likely cause** is that `h`
+was unfolded and the goal was not. `rw [Comparable] at h` unfolds only
+`h`. The goal still reads `Comparable b a`, and `rw [Or.comm]` then
+says: "Did not find an occurrence of the pattern `?m ∨ ?m` in the
+target expression `Comparable b a`". The goal needs its own
+`rw [Comparable]`. The same failure happens `at h` when `h` is not
+unfolded.
+
+**Rule.** Each place is unfolded separately: `rw [Comparable]` for the
+goal, `rw [Comparable] at h` for `h`, or `rw [Comparable] at h ⊢` for
+both at once (`⊢` is typed `\vdash` or `\|-`).
+
+**Status:** answered.
+
+### Q263. "How do i take this = apart" (`comparable_iff_lt_or_eq_or_gt`) (13 December 2026)
+
+His attempt, second direction:
+
+```lean
+    intro h
+    have h2 := le_of_lt_or_eq h.1
+```
+
+**The error** (scratch `CompTri.lean`):
+
+> Invalid projection: … `h` has type `a < b ∨ a = b ∨ b < a` which is
+> not a one-constructor inductive type.
+
+**Why.** `.1` and `.2` take the two parts out of an "and", where both
+parts are present. An "or" holds one of its parts and does not say
+which, so there is no first part to take. An "or" is taken apart by
+cases, one goal for each possibility.
+
+**How the three-part "or" is read.** `∨` groups to the right:
+`a < b ∨ (a = b ∨ b < a)`. One line splits all three:
+
+`rcases h with hlt | heq | hgt`
+
+That gives three goals, each `⊢ Comparable a b`, with `hlt : a < b`,
+then `heq : a = b`, then `hgt : b < a`. For the same reason, to choose
+the middle part of a three-part "or" as a goal it is `right` then
+`left`; the last part is `right` then `right`.
+
+**Using the equation `heq : a = b`.** An equation is not taken apart;
+it is used to replace. Three ways, all checked:
+
+| Line | Effect |
+|---|---|
+| `rw [heq]` | every `a` in the goal becomes `b`: `⊢ Comparable b b`, which is `comparable_refl b` |
+| `subst heq` | `b` is replaced by `a` everywhere and `heq` disappears: `⊢ Comparable a a` |
+| `le_of_eq heq` | gives `a ≤ b` directly, for the left side of the unfolded goal |
+
+**Lemmas for the other cases, all in `Orders/`.**
+
+- `le_of_lt : a < b → a ≤ b` for the two strict cases.
+- `lt_or_eq_of_le : a ≤ b → a < b ∨ a = b` for the first direction,
+  once on each case of `h`. In the case `b ≤ a` it gives
+  `b < a ∨ b = a`; the equation is the wrong way round and `.symm`
+  turns it.
+- `le_of_lt_or_eq` (the one he reached for) takes the two-part
+  `a < b ∨ a = b`. His `h` has three parts, so it does not fit `h`
+  whole. It, and `le_of_eq`, are still holes in `Preorder.lean`; a
+  hole can be cited, and the theorem citing it then rests on the hole.
+
+**Table to keep.**
+
+| Hypothesis | How to open it |
+|---|---|
+| `A ∧ B` | `h.1`, `h.2`, or `obtain ⟨hA, hB⟩ := h` |
+| `A ∨ B` | `rcases h with hA \| hB` (a goal for each) |
+| `∃ x, P x` | `obtain ⟨x, hx⟩ := h` |
+| `x = y` | not opened: `rw [h]`, `subst h`, or cite it |
+
+**Status:** answered with the tools and lemma names; the proof left to
+him.
+
+### Q264. "Or.assoc???" (`comparable_iff_lt_or_eq_or_gt`, first case) (13 December 2026)
+
+His lines:
+
+```lean
+      have h2 := lt_or_eq_of_le hl
+      rw [Or.assoc]
+      left
+      exact h2
+```
+
+**The idea is right.** `h2 : a < b ∨ a = b` is the first two parts of
+the goal `a < b ∨ a = b ∨ b < a`, and regrouping the goal so that
+those two parts are together is exactly what associativity does. Two
+details are off (scratch `OrAssoc.lean`, `OrAssoc2.lean`).
+
+1. **The name.** `Unknown constant Or.assoc`. Lean's core has
+   `Or.comm` and `Or.symm` but spells associativity only as
+   `or_assoc`:
+
+   `or_assoc : (a ∨ b) ∨ c ↔ a ∨ b ∨ c`
+
+2. **The direction.** The goal is already the right side of that
+   lemma: `a < b ∨ (a = b ∨ b < a)`. `rw [or_assoc]` looks for the
+   left side, `(_ ∨ _) ∨ _`, and reports that the pattern is not
+   found. He wants to go from the right side to the left, which is the
+   arrow: `rw [← or_assoc]`. The goal becomes
+   `(a < b ∨ a = b) ∨ b < a`, and his `left` and `exact h2` then
+   close it.
+
+**Reading a displayed "or".** Lean prints `A ∨ B ∨ C` for
+`A ∨ (B ∨ C)` and leaves those brackets out. Brackets are printed
+only for the other grouping, `(A ∨ B) ∨ C`. So no brackets means
+grouped to the right.
+
+**Naming pattern in Lean's core,** which explains the guess failing:
+the dotted names (`Or.symm`, `Or.comm`, `Or.inl`, `Or.elim`) are few;
+most laws are spelled with an underscore (`or_assoc`, `or_comm`,
+`and_assoc`, `or_self`, `not_or`). When a dotted guess fails, try the
+underscore form.
+
+**Without regrouping.** Split `h2` instead:
+`rcases h2 with hlt | heq`, then `left` for the first and
+`right; left` for the second. Longer, and needs no associativity.
+
+**Status:** answered.
+
+### Q265. "how do i isolate the middle of 3 ors?" (13 December 2026)
+
+`A ∨ B ∨ C` is `A ∨ (B ∨ C)`: two parts, of which the second is
+itself an "or". The middle is the left part of the right part.
+Checked in scratch `Mid.lean`.
+
+**When it is the goal** (to prove `B` and so the whole):
+
+| Line | Goal after |
+|---|---|
+| start | `A ∨ B ∨ C` |
+| `right` | `B ∨ C` |
+| `left` | `B` |
+
+The three positions: first is `left`; middle is `right`, `left`; last
+is `right`, `right`. As one term: `Or.inr (Or.inl hB)`.
+
+**When it is a hypothesis:** `rcases h with h1 | h2 | h3`; the middle
+is the second goal, with `h2 : B`.
+
+**To move the middle to the front instead:**
+`or_left_comm : a ∨ b ∨ c ↔ b ∨ a ∨ c`. After `rw [or_left_comm]`
+the goal is `B ∨ A ∨ C` and `left` reaches `B`.
+
+**In his proof.** The second case has `hr : b ≤ a`, and
+`lt_or_eq_of_le hr` gives `b < a ∨ b = a`. Those are the *last* and
+the *middle* parts of the goal `a < b ∨ a = b ∨ b < a`, in the other
+order and with the equation turned round, so regrouping with
+`or_assoc` does not line them up as it did in the first case. Split
+it: `rcases h2 with hlt | heq`; `hlt` goes to the last position
+(`right`, `right`), `heq` to the middle (`right`, `left`) with
+`heq.symm`.
+
+**Status:** answered.
+
+### Q266. "that feels like mostly lean code instead of logic" (his finished `comparable_iff_lt_or_eq_or_gt`) (13 December 2026)
+
+**His proof compiles** as pasted (scratch `Tri2.lean`). It cites
+`le_of_eq`, which is still a hole in `Orders/Preorder.lean`, so it
+rests on that hole.
+
+**The logic is all there.** Counted: two directions, five cases, and
+five citations (`lt_or_eq_of_le` twice, `le_of_lt` twice, `le_of_eq`
+once, and `.symm`). That is the whole paper proof:
+
+> (⇒) Suppose `a ≤ b` or `b ≤ a`. If `a ≤ b`, then `a < b` or `a = b`.
+> If `b ≤ a`, then `b < a` or `b = a`, that is `a = b`. In each case
+> one of the three holds.
+> (⇐) If `a < b` then `a ≤ b`. If `a = b` then `a ≤ b`. If `b < a`
+> then `b ≤ a`. In each case `a` and `b` are comparable.
+
+**What is Lean and not logic.** One thing: saying *which part* of an
+"or" was just proved. On paper "so one of the three holds" is left to
+the reader. Lean has to be told: `left`, `right`. Those lines are a
+real step of logic ("from `B`, infer `A ∨ B`") that a book never
+writes down. The feeling is that bookkeeping made visible.
+
+**Three places where his version has more of it than needed.**
+
+1. `rw [Or.comm]`, `rw [or_assoc]`, `right`, `left` in the case
+   `b < a`. The goal goes `(a = b ∨ b < a) ∨ a < b`, then
+   `a = b ∨ b < a ∨ a < b`, then the middle. On the original goal
+   `b < a` is the last part, so `right`, `right` does the same in two
+   lines with no regrouping.
+2. `left -- Do a rw [Comparable]`: his own comment is right. It works
+   by unfolding (the SET-005 habit).
+3. `rcases h with hA | hB` and then `rcases hB with hl | hr`: one
+   three-way split does both.
+
+**What makes a proof read as logic in the file** (form, no new
+mathematics):
+
+- *Write the type in every `have`.*
+  `have h2 : a < b ∨ a = b := lt_or_eq_of_le hl` shows the
+  mathematical fact in the text. Without the type the fact is visible
+  only in the InfoView, and the file shows only a lemma name.
+- *Name a hypothesis for what it says.* `hlt : a < b`, `heq : a = b`,
+  `hgt : b < a`. In his text `hl` is `a ≤ b` in one place and `b < a`
+  in another, and `hr` likewise; the inner ones hide the outer.
+- *Put the English sentence in the bullet comment.* The bullets are
+  `. --` with nothing after. "Case `a ≤ b`" and "Case `b < a`" there
+  give the paper proof as the outline.
+
+**Status:** answered; his proof stands as written.
+
+### Q267. "how do i do the not of this" (`comparable_iff_not_incomparable`, `push_neg`) (13 December 2026)
+
+His attempt: `constructor`, `intro h`, `push_neg`, with the goal
+`¬ a ∥ b`.
+
+**The error** (scratch `NotInc.lean`):
+"`push_neg` made no progress on the goal".
+
+**Why.** `push_neg` moves a "not" inward through `∧`, `∨`, `∀`, `∃`.
+The goal `¬ a ∥ b` shows none of those: the "not" stands in front of a
+name. Same lesson as Q260: a tactic works on what is written. Unfold
+first, `rw [Incomparable]`, and the goal is `¬(¬a ≤ b ∧ ¬b ≤ a)`.
+
+**Three ways from there, all checked** (`NotInc.lean`,
+`NotInc2.lean`).
+
+1. *No tactic for negation at all.* `¬ P` means `P → False`. So a
+   goal `¬ P` is opened with `intro`, like any implication:
+   `intro hInc` gives `hInc : a ∥ b` and the goal `False`. Unfold
+   both; then `hInc : ¬a ≤ b ∧ ¬b ≤ a` and `h : a ≤ b ∨ b ≤ a`. Split
+   `h`. In the case `hab : a ≤ b`, `hInc.1` is `¬ a ≤ b`, a function
+   from `a ≤ b` to `False`, so `exact hInc.1 hab`. The other case uses
+   `hInc.2`.
+2. *`push_neg` after unfolding.* The goal becomes
+   `¬a ≤ b → b ≤ a`: the "or" comes out written as an implication.
+3. *`push_neg +distrib` after unfolding.* The goal becomes
+   `a ≤ b ∨ b ≤ a`, which is `h`.
+
+**The other direction is not symmetric.** From `¬(¬A ∧ ¬B)` to
+`A ∨ B` cannot be proved without the law of excluded middle. This is
+one of the laws marked classical in LOGIC-003. `push_neg` uses it
+without saying so. By hand: `apply Classical.byContradiction`,
+`intro hno` (`hno : ¬(a ≤ b ∨ b ≤ a)`), `rw [not_or] at hno`, and then
+`hno` is exactly what `h` denies: `exact h hno`.
+
+**A shorter route through his own lemma.** He has already proved
+`incomparable_iff_not_comparable : a ∥ b ↔ ¬ Comparable a b` (lines
+185–197). Rewriting with it turns the goal into
+`Comparable a b ↔ ¬¬ Comparable a b`, which is double negation,
+`Classical.not_not` read backwards.
+
+**Rule to keep.** To prove `¬ P`: `intro h`, then derive `False`. To
+use `hn : ¬ P`: give it a proof of `P`, `hn hP`, and the result is
+`False`.
+
+**Status:** answered; the proof left to him.
+
+### Q268. "My contrapositive didn't work" (`comparable_iff_not_incomparable`) (13 December 2026)
+
+His attempt: `contrapositive` as the first line, on the goal
+`Comparable a b ↔ ¬ a ∥ b`.
+
+**The error** (scratch `Contra.lean`):
+
+> contrapositive expects a nondependent implication P → Q between
+> propositions
+
+**Why.** The contrapositive is defined for an implication: `P → Q`
+becomes `¬Q → ¬P`. The goal is an `↔`, which is two implications.
+The project's tactic (`Aim/Common/Tactics.lean`, line 90) accepts
+only `P → Q`, at the goal or `at h`. So `constructor` first, then
+`contrapositive` in a direction.
+
+**What it gives in each direction** (traced):
+
+| Direction | Goal before | After `contrapositive` |
+|---|---|---|
+| first | `Comparable a b → ¬ a ∥ b` | `¬¬ a ∥ b → ¬ Comparable a b` |
+| second | `¬ a ∥ b → Comparable a b` | `¬ Comparable a b → ¬¬ a ∥ b` |
+
+- In the first it does harm: a double negation appears. That
+  direction is better done directly (Q267, way 1).
+- In the second it helps. This is the direction that needs classical
+  logic, and the tactic supplies it (its proof term is
+  `Classical.byContradiction`). After it: `intro hnc`; his lemma
+  `incomparable_iff_not_comparable.mpr hnc` gives `a ∥ b`; and
+  `¬¬ P` from `P` is `intro hn`, `exact hn hInc`. Checked
+  (`Contra2.lean`).
+
+**When to reach for it.** When the conclusion `Q` is hard to produce
+and `¬Q` is a useful thing to assume. Not when `Q` is already a
+negation, because `¬Q` is then a double negation.
+
+**There is no "contrapositive of an iff" in the core library.**
+`not_iff_not` (`(¬a ↔ ¬b) ↔ (a ↔ b)`) is a Mathlib name; unknown
+here. A candidate for the LOGIC-003 list.
+
+**Status:** answered.
+
+### Q269. "how do i say h and h2 are contradictory" (13 December 2026)
+
+State: `h : Comparable a b`, `h2 : a ∥ b`, goal `False`. He tried
+`exact ⟨h, h2⟩`.
+
+**The error** (scratch `Absurd.lean`): "Invalid `⟨...⟩` notation: The
+expected type `False` has no constructors". The brackets *build* a
+proof from parts (a pair for `∧`, a witness and a proof for `∃`).
+`False` has nothing to build it from; it can only come out of a
+denial applied to a fact.
+
+**`h` and `h2` are not yet a contradiction to Lean.** A contradiction
+is a statement `P` beside its denial `¬ P`. `Comparable a b` and
+`a ∥ b` are two different names; that one denies the other is a
+theorem, his `incomparable_iff_not_comparable`. `contradiction` on
+the state as it stands fails.
+
+**So: one line to make `h2` the denial of `h`.**
+`rw [incomparable_iff_not_comparable] at h2` gives
+`h2 : ¬ Comparable a b`.
+
+**Then any of three, all checked:**
+
+| Line | Reads as |
+|---|---|
+| `contradiction` | Lean looks for some `P` and `¬ P` among the hypotheses |
+| `exact h2 h` | `h2` is a function from `Comparable a b` to `False`; apply it to `h` |
+| `exact absurd h h2` | `absurd : P → ¬ P → anything`; works for any goal, not only `False` |
+
+**To remember.** `¬ P` is `P → False`. A denial is a function; feed it
+the fact. `contradiction` is the tactic that does the looking.
+
+**Status:** answered.
+
+### Q270. "how do i resolve a double negative" (13 December 2026)
+
+Second direction of `comparable_iff_not_incomparable`. After his
+`rw [incomparable_iff_not_comparable]` and `intro h` the state is
+`h : ¬¬Comparable a b`, goal `Comparable a b`. (His first direction,
+with `rw … at h2` and `contradiction`, is done.)
+
+**The lemma:** `Classical.not_not : ¬¬a ↔ a`, in Lean's core. All
+checked in scratch `NotNot.lean`.
+
+| Line | Reads as |
+|---|---|
+| `rw [Classical.not_not] at h` then `exact h` | replace `¬¬P` by `P` in `h` |
+| `exact Classical.not_not.mp h` | the same lemma used as a function |
+| `exact Classical.byContradiction h` | `h : ¬¬P` is `¬P → False`, which is what proof by contradiction asks for |
+| `push_neg at h` then `exact h` | the project's tactic removes the double negation |
+
+**A word on "tautology".** `¬¬P → P` is not provable from the rules
+for the connectives alone. It is the law of excluded middle in
+another form, and `#print axioms Classical.not_not` lists
+`propext, Classical.choice, Quot.sound`. The other way round,
+`P → ¬¬P`, needs nothing: `intro hn`, `exact hn h`
+(`not_not_intro`). This is the asymmetry recorded in LOGIC-003. It is
+a tautology of classical logic, which is the logic of his books, so
+citing `Classical.not_not` is the right thing to do.
+
+**Status:** answered.
+
+### Q271. "how do i chain the last two lemmas for the comparable or incomparable lemma" (13 December 2026)
+
+The lemma: `comparable_or_incomparable (a b : X) : Comparable a b ∨ a ∥ b`.
+His `comparable_iff_not_incomparable` is now proved in the file (both
+directions).
+
+**The two lemmas alone do not give it.** Each of them translates one
+statement into another. Neither produces an "or" from nothing.
+Rewriting the goal with both, one after the other, gives
+`¬¬Comparable a b ∨ ¬Comparable a b`: they go round in a circle
+(scratch `Em.lean`). The missing piece is a *starting fact*, and it is
+the law of excluded middle: `Classical.em P : P ∨ ¬ P`.
+
+**So the proof is one translation and one fact.** Three ways, all
+checked:
+
+| Route | Lines |
+|---|---|
+| Translate the goal, then cite | `rw [incomparable_iff_not_comparable]` turns the goal into `Comparable a b ∨ ¬Comparable a b`; that is `Classical.em (Comparable a b)` |
+| Two cases | `by_cases h : Comparable a b`; in the first `left`, `exact h`; in the second `h : ¬Comparable a b`, `right`, and the first lemma's `.mpr` turns `h` into `a ∥ b` |
+| With the other lemma | `rw [comparable_iff_not_incomparable]` gives `¬a ∥ b ∨ a ∥ b`, which is `Classical.em (a ∥ b)` turned round: `Or.symm` |
+
+Only one of his two lemmas is needed in any route.
+
+**Chaining in general** (what he asked, and has not done before).
+Four ways to use one lemma after another:
+
+1. *One after another in `rw`:* `rw [lemma1, lemma2] at h`. Each
+   rewrites what the one before left.
+2. *Feed one into the next:* `lemma2.mp (lemma1.mp h)`. Read from the
+   inside out. `.mp` uses an `↔` left to right, `.mpr` right to left.
+3. *Step by step with `have`:* `have h1 : … := lemma1.mp h`, then
+   `have h2 : … := lemma2.mp h1`. The same as 2, with each fact named
+   and its type written. Best for reading.
+4. *`Iff.trans`,* which joins `A ↔ B` and `B ↔ C` into `A ↔ C`, for
+   when the result has to be an `↔` itself.
+
+**Status:** answered; the proof left to him.
+
+### Q272. "how do i do a rw to expand the def of ∥" (13 December 2026)
+
+`rw [Incomparable]` for the goal, `rw [Incomparable] at h` for a
+hypothesis. Both were run earlier today (Q267, scratch `NotInc.lean`
+and `NotInc2.lean`): `a ∥ b` becomes `¬a ≤ b ∧ ¬b ≤ a`.
+
+**Why that name.** `∥` is notation only. Line 47 of
+`Comparability.lean` says `scoped infix:50 " ∥ " => Incomparable`, so
+`a ∥ b` is `Incomparable a b` displayed differently. `rw` wants the
+name of the definition, never the symbol.
+
+**To find the name behind any symbol:** hover over it in the editor,
+or Ctrl-click it to go to the line that declares it.
+
+**Same pattern for the others in use today:** `≤` on a set is not
+unfolded this way (it is a class field), but `Comparable`,
+`Incomparable`, `IsChain` and the like are plain definitions and
+`rw [Name]` opens each.
+
+**Status:** answered.
+
+### Q273. "how do i sub b in for a" (`Incomparable.ne`) (13 December 2026)
+
+State after his lines: `hab : a = b`, `h1 : ¬a ≤ b`, `h2 : ¬b ≤ a`,
+goal `False` (the goal `a ≠ b` is `a = b → False`, so his `intro hab`
+was the right opening).
+
+**An equation is used with `rw`.** Checked in scratch `Ne.lean`:
+
+| Line | Replaces | `h1` becomes |
+|---|---|---|
+| `rw [hab] at h1` | every `a` by `b` (left side by right side) | `¬b ≤ b` |
+| `rw [← hab] at h1` | every `b` by `a` (right side by left side) | `¬a ≤ a` |
+| `subst hab` | `b` by `a` everywhere, in every hypothesis and the goal, and `hab` and `b` disappear | `h : ¬a ≤ a ∧ ¬a ≤ a` |
+
+**Direction, to remember.** `rw [h]` with `h : left = right` finds
+`left` and writes `right`. The arrow `←` turns it round.
+
+**The last step.** `h1 : ¬b ≤ b` denies something reflexivity proves.
+`le_refl b : b ≤ b` (this is why the lemma assumes `[IsLERefl X]`).
+A denial is a function: give it the fact (Q269).
+
+Only one of `h1`, `h2` is needed.
+
+**Status:** answered.
+
+### Q274. "explain syntax: `exact { le_total := h }`" (13 December 2026)
+
+For `isLETotal_iff_forall_comparable`, the direction whose goal is
+`IsLETotal X`. The line is not in his file as saved; where he met it
+was not said.
+
+**What `IsLETotal X` is.** A class, which is a structure: a record
+with named fields. Line 31 of `OrderRelations.lean`:
+
+```lean
+class IsLETotal (X : Type u) [LE X] : Prop where
+  le_total : ∀ a b : X, a ≤ b ∨ b ≤ a
+```
+
+One field, named `le_total`. A proof of `IsLETotal X` is a record
+with that field filled in.
+
+**The syntax.** `{ field := value }` builds a record by naming its
+fields. `{ le_total := h }` is the record whose `le_total` is `h`.
+With two fields it would be `{ f1 := v1, f2 := v2 }`. It is the same
+idea as a designated initializer in C or an object literal: the name
+on the left is the field, the value on the right fills it.
+
+**Four spellings of the same thing, all checked** (scratch
+`Struct.lean`):
+
+| Line | Form |
+|---|---|
+| `exact { le_total := h }` | by field name |
+| `exact ⟨h⟩` | by position; the brackets he uses for `∧` and `∃` |
+| `exact IsLETotal.mk h` | the constructor by its own name |
+| `constructor` then `exact h` | as tactics; the goal becomes the field |
+
+The fourth is his usual style and shows the field's statement in the
+InfoView: `⊢ ∀ (a b : X), a ≤ b ∨ b ≤ a`.
+
+**Building and reading are opposite directions.**
+
+- *Build:* have the field, want the class. Any row above.
+- *Read:* have `[IsLETotal X]`, want the field.
+  `IsLETotal.le_total a b : a ≤ b ∨ b ≤ a`.
+
+**One thing to notice in this theorem.** His `h` will be
+`∀ a b : X, Comparable a b`, and the field wants
+`∀ a b : X, a ≤ b ∨ b ≤ a`. `{ le_total := h }` is accepted anyway,
+because Lean unfolds `Comparable` to check it. That is the unfolding
+habit of SET-005; to cite instead, `intro a b`, `have := h a b`,
+`rw [Comparable] at …`.
+
+**Status:** answered.
+
+### Q275. His proof of `isLETotal_iff_forall_comparable`, pasted with no question (13 December 2026)
+
+```lean
+  constructor
+  . intro htot
+    intro a b
+    rw [Comparable]
+    exact IsLETotal.le_total a b
+  . intro h
+    exact { le_total := h }
+```
+
+**It compiles** (scratch `Tot.lean`) and depends on no axioms.
+
+**Two things worth knowing about it.**
+
+1. *How the first direction finds totality.* `IsLETotal.le_total a b`
+   does not mention `htot`. It works because `IsLETotal X` is a class:
+   once `intro htot` has put it among the hypotheses, Lean finds it by
+   itself, the same way it finds `[LE X]`. Written with the hypothesis
+   named, the line is `exact htot.le_total a b`, which shows where the
+   fact comes from.
+2. *The second direction closes by unfolding* (noted in Q274): `h`
+   speaks of `Comparable a b` and the field of `a ≤ b ∨ b ≤ a`.
+   Citing instead: `constructor`, `intro a b`,
+   `have hab : Comparable a b := h a b`, `rw [Comparable] at hab`,
+   `exact hab`. Checked.
+
+**Counts after it.** `python scripts/proof_status.py`: OrderTheory 91
+of 218 without a hole (81 this morning).
+
+**Status:** verified.
+
+### Q276. "help with contradiction again" (`not_incomparable_of_total`) (13 December 2026)
+
+His lines: `intro hc`, `rw [Incomparable] at hc`,
+`have hd := le_total a b`, `contradiction`.
+
+**The state where `contradiction` fails** (scratch `NIT.lean`):
+
+`hc : ¬a ≤ b ∧ ¬b ≤ a`, `hd : a ≤ b ∨ b ≤ a`, goal `False`.
+
+**Why.** `contradiction` does no reasoning. It looks through the
+hypotheses for one statement `P` and another that reads exactly
+`¬ P`. Here `hc` is an "and" of two denials and `hd` is an "or" of two
+facts. They do contradict, and a person sees it, but no hypothesis is
+the literal denial of another. This is the same point as Q269, one
+step further on.
+
+**Three ways to bring them to that shape, all checked.**
+
+1. *Split the "or".* `rcases hd with hab | hba`. In the first case
+   `hab : a ≤ b` and `hc.1 : ¬a ≤ b`, so `exact hc.1 hab`. In the
+   second, `exact hc.2 hba`. (For `contradiction` to see it, the half
+   has to be taken out first:
+   `have hnab : ¬a ≤ b := hc.1`, then `contradiction`.)
+2. *Turn `hc` into the denial of `hd`.* De Morgan,
+   `not_or : ¬(p ∨ q) ↔ ¬p ∧ ¬q`, read backwards:
+   `rw [← not_or] at hc` gives `hc : ¬(a ≤ b ∨ b ≤ a)`. Now `hc` is
+   exactly `¬` of `hd`, and his `contradiction` works.
+3. *Through his own lemma, no contradiction at all.*
+   `rw [← comparable_iff_not_incomparable]` turns the goal
+   `¬ a ∥ b` into `Comparable a b`, which is `comparable_of_total a b`
+   (the corollary just before), or `rw [Comparable]` and
+   `le_total a b`.
+
+**Rule.** Before `contradiction`, look at the two hypotheses in the
+InfoView and ask: is one of them the other with `¬` in front,
+character for character? If not, reshape one of them first.
+
+**Status:** answered.

@@ -1111,7 +1111,7 @@
       "type": "axiom",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "IsLERefl.le_refl"
       },
       "prerequisites": []
@@ -1124,7 +1124,7 @@
       "type": "axiom",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "IsLETrans.le_trans"
       },
       "prerequisites": []
@@ -1137,7 +1137,7 @@
       "type": "axiom",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "IsLEAntisymm.le_antisymm"
       },
       "prerequisites": []
@@ -1150,7 +1150,7 @@
       "type": "axiom",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "IsLETotal.le_total"
       },
       "prerequisites": []
@@ -1163,7 +1163,7 @@
       "type": "concept",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "LEDecidable.decLE"
       },
       "prerequisites": []
@@ -1176,7 +1176,7 @@
       "type": "axiom",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "IsLTIffLENotLE.lt_iff_le_not_le"
       },
       "prerequisites": []
@@ -1215,7 +1215,7 @@
       "type": "concept",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_trichotomy"
       },
       "prerequisites": [
@@ -1261,7 +1261,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "not_lt"
       },
       "prerequisites": [
@@ -1276,7 +1276,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "not_lt"
       },
       "prerequisites": [
@@ -1291,7 +1291,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "not_le"
       },
       "prerequisites": [
@@ -1306,7 +1306,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "not_le"
       },
       "prerequisites": [
@@ -1321,7 +1321,7 @@
       "type": "counterexample",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "IsLETotal.le_total"
       },
       "prerequisites": [
@@ -1433,7 +1433,7 @@
       "type": "definition",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/Bounds.lean",
+        "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
         "declaration": "IsUpperBound"
       },
       "prerequisites": []
@@ -1446,7 +1446,7 @@
       "type": "definition",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/Bounds.lean",
+        "lean": "Aim/OrderTheory/Bounds/Bounds.lean",
         "declaration": "IsLeastUpperBound"
       },
       "prerequisites": []
@@ -1459,7 +1459,7 @@
       "type": "definition",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/Completeness.lean",
+        "lean": "Aim/OrderTheory/Bounds/Completeness.lean",
         "declaration": "IsOrderComplete"
       },
       "prerequisites": []
@@ -2754,7 +2754,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_irrefl"
       },
       "prerequisites": []
@@ -2767,7 +2767,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "le_of_lt"
       },
       "prerequisites": []
@@ -2780,7 +2780,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "not_le_of_gt"
       },
       "prerequisites": []
@@ -2793,7 +2793,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_asymm"
       },
       "prerequisites": []
@@ -2806,7 +2806,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_trans"
       },
       "prerequisites": []
@@ -2819,7 +2819,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_of_lt_of_le"
       },
       "prerequisites": []
@@ -2832,7 +2832,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "le_iff_lt_or_eq"
       },
       "prerequisites": []
@@ -2845,7 +2845,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_trichotomy"
       },
       "prerequisites": []
@@ -3001,7 +3001,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "max_comm"
       },
       "prerequisites": []
@@ -3014,7 +3014,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_irrefl"
       },
       "prerequisites": []
@@ -3027,7 +3027,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "le_of_lt"
       },
       "prerequisites": []
@@ -3040,7 +3040,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "not_le_of_gt"
       },
       "prerequisites": []
@@ -3053,7 +3053,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_asymm"
       },
       "prerequisites": []
@@ -3066,7 +3066,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_trans"
       },
       "prerequisites": []
@@ -3079,7 +3079,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_of_lt_of_le"
       },
       "prerequisites": []
@@ -3092,7 +3092,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_of_le_of_lt"
       },
       "prerequisites": []
@@ -3105,7 +3105,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "le_iff_lt_or_eq"
       },
       "prerequisites": []
@@ -3118,7 +3118,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_trichotomy"
       },
       "prerequisites": []
@@ -3443,7 +3443,7 @@
       "type": "theorem",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "max_comm"
       },
       "prerequisites": []
@@ -3649,7 +3649,7 @@
       "type": "dependency",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_irrefl"
       },
       "prerequisites": [
@@ -3664,7 +3664,7 @@
       "type": "proof",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_irrefl"
       },
       "prerequisites": [
@@ -3679,7 +3679,7 @@
       "type": "dependency",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_trans"
       },
       "prerequisites": [
@@ -3694,7 +3694,7 @@
       "type": "proof",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_trans"
       },
       "prerequisites": [
@@ -4849,7 +4849,7 @@
       "type": "dependency",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "le_of_lt"
       },
       "prerequisites": [
@@ -4864,7 +4864,7 @@
       "type": "proof",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "le_of_lt"
       },
       "prerequisites": [
@@ -4879,7 +4879,7 @@
       "type": "dependency",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "not_le_of_gt"
       },
       "prerequisites": [
@@ -4894,7 +4894,7 @@
       "type": "proof",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "not_le_of_gt"
       },
       "prerequisites": [
@@ -4909,7 +4909,7 @@
       "type": "dependency",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_asymm"
       },
       "prerequisites": [
@@ -4924,7 +4924,7 @@
       "type": "proof",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_asymm"
       },
       "prerequisites": [
@@ -4939,7 +4939,7 @@
       "type": "dependency",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_of_lt_of_le"
       },
       "prerequisites": [
@@ -4954,7 +4954,7 @@
       "type": "proof",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_of_lt_of_le"
       },
       "prerequisites": [
@@ -4969,7 +4969,7 @@
       "type": "dependency",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_of_le_of_lt"
       },
       "prerequisites": [
@@ -4984,7 +4984,7 @@
       "type": "proof",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_of_le_of_lt"
       },
       "prerequisites": [
@@ -4999,7 +4999,7 @@
       "type": "dependency",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "le_iff_lt_or_eq"
       },
       "prerequisites": [
@@ -5014,7 +5014,7 @@
       "type": "proof",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "le_iff_lt_or_eq"
       },
       "prerequisites": [
@@ -5029,7 +5029,7 @@
       "type": "dependency",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_trichotomy"
       },
       "prerequisites": [
@@ -5044,7 +5044,7 @@
       "type": "proof",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "lt_trichotomy"
       },
       "prerequisites": [
@@ -5779,7 +5779,7 @@
       "type": "dependency",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "max_comm"
       },
       "prerequisites": [
@@ -5794,7 +5794,7 @@
       "type": "proof",
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
-        "lean": "Aim/OrderTheory/TotalOrder.lean",
+        "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
         "declaration": "max_comm"
       },
       "prerequisites": [

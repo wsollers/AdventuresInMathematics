@@ -79,7 +79,7 @@ Vector spaces (added 10 December 2026): the class is
 `CoordinateSpace/Examples.lean` were added the same day.
 
 Order completeness is a property of an order and is defined in
-`Aim/OrderTheory/Completeness.lean`. `CompleteOrderedField` uses it.
+`Aim/OrderTheory/Bounds/Completeness.lean`. `CompleteOrderedField` uses it.
 
 `OrderedField_Lemmas.md` is the statement worklist. The flashcard deck under
 `flashcards/content/ordered-fields` cites these files and their declarations

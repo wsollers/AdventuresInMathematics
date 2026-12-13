@@ -146,6 +146,59 @@ Listing an item does not authorize work on it in an unrelated task.
   satisfaction certificates. Substantial model/proof/type theory work follows
   analysis; this planning discussion does not change that sequence.
 
+## LOGIC-003 — The laws of the connectives, as a full suite
+
+- **Status:** planned (requested 13 December 2026; to be done when logic
+  is resumed, not before).
+- **Requested by the user (13 December 2026):** after meeting the need for
+  `A ∨ B → B ∨ A` in `comparable_symm`: "add a note/todo when we do logic
+  to include the whole suite of those theorems as well".
+- **Scope:** the project's own statements and proofs of the standard laws
+  of "and", "or", "not", "implies" and "if and only if", so that a proof
+  elsewhere in the project can cite a project lemma for each.
+- **The list (Claude's proposal, to be confirmed when the item is taken
+  up):**
+  - commutativity and associativity of "or" and of "and";
+  - idempotence (`A ∨ A`, `A ∧ A`) and absorption;
+  - each distributes over the other;
+  - the laws with `True` and `False` (identity and domination);
+  - De Morgan's two laws;
+  - double negation, contraposition, and the denial of an implication;
+  - "or" written as an implication (`A ∨ B` and `¬A → B`);
+  - excluded middle and non-contradiction;
+  - "if and only if" as two implications, and its symmetry and
+    transitivity.
+- **Classical and not.** Several of these have a direction that cannot be
+  proved without the law of excluded middle: `¬(A ∧ B) → ¬A ∨ ¬B`,
+  `¬¬A → A`, the reverse of contraposition, `(¬A → B) → A ∨ B`, and
+  excluded middle itself. The rest need no axiom. Each statement should
+  say which it is; `#print axioms` checks it.
+- **Not decided — the level.** There are two things this can mean, and
+  they are different theorems:
+  1. laws about Lean's own propositions (`A B : Prop`), which is what
+     `comparable_symm` needs and what a proof in order theory can cite;
+  2. laws about the formulas of the logic in LOGIC-001, where
+     `p ∨ q` and `q ∨ p` are two formulas that are logically equivalent
+     (stage 1 of [logic foundations](architecture/logic-foundations.md),
+     "Proof obligations", item 2).
+  The design of LOGIC-001 builds the second and withdrew an earlier
+  interface for the first. His example is the first. Which is wanted, or
+  both, is his to say. Also not decided: the file, and the lemma names
+  (Lean's core names are `Or.comm`, `And.comm`, `or_assoc`, `not_or` and
+  so on; names declared in `namespace Aim` would sit beside them).
+- **Until then:** Lean's core library, not Mathlib, has these, and a proof
+  may cite them: `Or.symm`, `Or.comm`, `or_comm`, `And.comm`, `or_assoc`,
+  `and_assoc`, `and_or_left`, `or_and_left`, `not_or`,
+  `Classical.not_and_iff_not_or_not`, `Classical.not_not`, `Classical.em`.
+  Checked in a scratch file on 13 December 2026.
+- **Completion condition:** every law in the confirmed list is stated in a
+  project file with a proof and no `sorry`, each marked as needing excluded
+  middle or not, and `comparable_symm` and `comparable_comm_iff` in
+  [Comparability.lean](Aim/OrderTheory/Comparability.lean) can be closed by
+  citing project lemmas.
+- **Context:** LOGIC-001; [logic checklist](Aim/Logic/logic-todo.md);
+  [working notes](Aim/Topology/Topology/NOTES.md), Q257 and Q258.
+
 ## TFAE-001 — "The following are equivalent" lists
 
 - **Status:** planned (the user, 10 December 2026: "add TFAE to the todo").
@@ -699,7 +752,7 @@ Listing an item does not authorize work on it in an unrelated task.
   ordinals, which wait for SET-002. Whether transfinite recursion is proved
   from IND-001 or on its own. None is settled.
 - **Dependencies:** a total order
-  ([TotalOrder.lean](Aim/OrderTheory/TotalOrder.lean)) and chains
+  ([TotalOrder.lean](Aim/OrderTheory/Orders/TotalOrder.lean)) and chains
   ([Chains.lean](Aim/OrderTheory/Chains.lean)), present as exercises, for
   the first part; the axiom of choice as a named statement
   ([Choice.lean](Aim/Logic/Choice.lean) is empty) for Zorn's lemma and the
@@ -724,7 +777,7 @@ Listing an item does not authorize work on it in an unrelated task.
   - [Inclusion.lean](Aim/OrderTheory/Inclusion.lean): the partial order
     `S ≤ T :⟺ S ⊆ T` on `Set X` (a global instance, as in Mathlib) and 24
     statements that read the vocabulary of
-    [Bounds.lean](Aim/OrderTheory/Bounds.lean) for collections.
+    [Bounds.lean](Aim/OrderTheory/Bounds/Bounds.lean) for collections.
   - [ClosureSystem.lean](Aim/OrderTheory/ClosureSystem.lean):
     `Collection.IsClosureSystem`, `Collection.generate`,
     `IsClosureOperator` and 29 statements.
@@ -734,7 +787,7 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Completion condition:** every statement in the three theorem files is
   proved; so are the lemmas they cite in
   [Indexed.lean](Aim/SetTheory/Theorems/Indexed.lean) and
-  [Bounds.lean](Aim/OrderTheory/Bounds.lean); `lake build` succeeds and
+  [Bounds.lean](Aim/OrderTheory/Bounds/Bounds.lean); `lake build` succeeds and
   `#print axioms` on the statements of the three files shows no `sorryAx`.
 - **Progress (10 December 2026):** the statements are written and compile;
   both order files are in
@@ -775,6 +828,43 @@ Listing an item does not authorize work on it in an unrelated task.
   `python scripts/check_conventions.py` pass.
 - **Not decided:** whether to change the instances, and who writes it.
 - **Context:** working notes, [Q246](Aim/Topology/Topology/NOTES.md).
+
+## ORD-004 — `Aim/OrderTheory`: a partial move into `Orders/` and `Bounds/`
+
+- **Status:** done (13 December 2026).
+- **Requested by the user (13 December 2026):** "We need to reorg it a bit.
+  the main directory became a collect all", then "Lets consider a partial
+  cleanup. Make a folder for Orders/ -w- PreOrder, PartialOrder, TotalOrder
+  and Bounds/ Bounds, Completeness. The other ones seem more sensitive and
+  not something to be trifled with".
+- **Scope:** five files moved with `git mv`, contents unchanged apart from
+  `import` lines and comments that name a path:
+  - [Orders/Preorder.lean](Aim/OrderTheory/Orders/Preorder.lean),
+    [Orders/PartialOrder.lean](Aim/OrderTheory/Orders/PartialOrder.lean),
+    [Orders/TotalOrder.lean](Aim/OrderTheory/Orders/TotalOrder.lean);
+  - [Bounds/Bounds.lean](Aim/OrderTheory/Bounds/Bounds.lean),
+    [Bounds/Completeness.lean](Aim/OrderTheory/Bounds/Completeness.lean).
+  The module names are now `Aim.OrderTheory.Orders.…` and
+  `Aim.OrderTheory.Bounds.…`. Namespaces are unchanged.
+- **Completion condition:** the five files are in the two folders, every
+  `import` and every path reference in the tracked files points at the new
+  place, and the project builds.
+- **Evidence:** `lake build` completes (228 jobs);
+  `python scripts/check_conventions.py` passes (250 files);
+  `python scripts/proof_status.py` gives the same total of 939 statements;
+  the seven test files that reach these modules compile with no error;
+  the card generator `flashcards/content/sets-order/generate.py`, which
+  checks each named declaration against its file, runs (468 cards).
+  References rewritten in 41 files, among them this file, `README.md`,
+  three files under `architecture/`, `Aim/Common/conventions.json` and the
+  flashcard content.
+- **Left where they were, by his word:** `OrderRelations`, `OrderDual`,
+  `Comparability`, `MinMax`, `MinMaxComparisons`, `Between`, `Chains`,
+  `SetOrder`, `Intervals`, `Inclusion`, `ClosureSystem`. The two other
+  groups proposed (maximum and minimum; orders on sets) are not agreed.
+- **Not changed:** the working notes
+  [NOTES.md](Aim/Topology/Topology/NOTES.md). Its earlier entries name the
+  old paths, as they were on the day.
 
 ## BND-001 — The algebra of bounds and extrema, proved directly
 
@@ -843,14 +933,14 @@ Listing an item does not authorize work on it in an unrelated task.
   this is where the actuaal analysis starts. Chapter 1". Read as: the
   least upper bound and greatest lower bound lemmas first, the arithmetic
   last. The simple lemmas already stated and open: 18 of 22 in
-  [Bounds.lean](Aim/OrderTheory/Bounds.lean) and both in
-  [Completeness.lean](Aim/OrderTheory/Completeness.lean).
+  [Bounds.lean](Aim/OrderTheory/Bounds/Bounds.lean) and both in
+  [Completeness.lean](Aim/OrderTheory/Bounds/Completeness.lean).
   **Progress (11 December 2026):** `Bounds.lean` is complete, 22 of 22,
-  in his commit `ced608d`; `lake build Aim.OrderTheory.Bounds` reports no
+  in his commit `ced608d`; `lake build Aim.OrderTheory.Bounds.Bounds` reports no
   `sorry`. The two in `Completeness.lean` (lines 69 and 83) are open.
   **Progress (12 December 2026):** `exists_isGLB` and
   `exists_mem_gt_of_lt_isLUB` are proved by him, in his commit `c37c35c`;
-  `lake build Aim.OrderTheory.Completeness` succeeds and reports no
+  `lake build Aim.OrderTheory.Bounds.Completeness` succeeds and reports no
   `sorry` in the file. Every statement in `Bounds.lean` and
   `Completeness.lean` is now proved.
 - **The dual order (11 December 2026), added at the user's request ("You
@@ -898,7 +988,7 @@ Listing an item does not authorize work on it in an unrelated task.
 
 - **Status:** planned (the user, 12 December 2026: "Add all three", after
   a pasted review of the repository). No decision on the fix.
-- **The point:** [Bounds.lean](Aim/OrderTheory/Bounds.lean), lines 185 and
+- **The point:** [Bounds.lean](Aim/OrderTheory/Bounds/Bounds.lean), lines 185 and
   193, defines `IsMaximal S a` as `a ∈ S ∧ ∀ x, x ∈ S → a ≤ x → a = x`,
   with only `[LE X]`. This is the definition of Davey and Priestley, 1.23,
   who work in partial orders. Where two different elements are each below
@@ -916,7 +1006,7 @@ Listing an item does not authorize work on it in an unrelated task.
   the present one on a partial order. The files brought in line with the
   decision, `lake build` and the conventions check passing.
 - **Depends on it:** the theorems on maximal and minimal elements in
-  [Bounds.lean](Aim/OrderTheory/Bounds.lean), and the chain and antichain
+  [Bounds.lean](Aim/OrderTheory/Bounds/Bounds.lean), and the chain and antichain
   statements in [Chains.lean](Aim/OrderTheory/Chains.lean), lines 239 to
   262 and after. They are stated with the present definition.
 - **Not decided:** which of the three, and who writes it.
@@ -1034,10 +1124,10 @@ Listing an item does not authorize work on it in an unrelated task.
     `max_le_iff` and `le_min_iff`; all twelve lemmas of
     [MinMaxComparisons.lean](Aim/OrderTheory/MinMaxComparisons.lean) are
     open;
-  - [Preorder.lean](Aim/OrderTheory/Preorder.lean) has six open
+  - [Preorder.lean](Aim/OrderTheory/Orders/Preorder.lean) has six open
     (`ne_of_gt`, `le_of_eq`, `le_of_lt_or_eq`, `lt_of_le_not_ge`,
     `lt_of_lt_of_eq`, `lt_of_eq_of_lt`) and
-    [TotalOrder.lean](Aim/OrderTheory/TotalOrder.lean) five (`lt_or_ge`,
+    [TotalOrder.lean](Aim/OrderTheory/Orders/TotalOrder.lean) five (`lt_or_ge`,
     `le_or_gt`, `lt_iff_not_ge`, `lt_or_gt_of_ne`, `ne_iff_lt_or_gt`).
     Steps 1 to 5 use `le_refl`, `le_trans`, `le_of_lt`, `lt_irrefl`,
     `lt_of_lt_of_le`, `lt_of_le_of_lt`, which are proved; gluing uses
@@ -1105,7 +1195,7 @@ Listing an item does not authorize work on it in an unrelated task.
   collection is a meet of σ-algebras); integration later (functions
   ordered pointwise); topology (the open sets under inclusion); and
   `IsOrderComplete` in
-  [Completeness.lean](Aim/OrderTheory/Completeness.lean), which is the
+  [Completeness.lean](Aim/OrderTheory/Bounds/Completeness.lean), which is the
   conditionally complete case. Each can be done on sets or on the order
   directly first; the lattice is the general statement written once there
   are instances to join.
@@ -1872,7 +1962,7 @@ Listing an item does not authorize work on it in an unrelated task.
   lemmas, [Laws/Operation.lean](Aim/Algebra/Laws/Operation.lean),
   [Structures/Monoid.lean](Aim/Algebra/Structures/Monoid.lean), and the
   order classes up to
-  [TotalOrder.lean](Aim/OrderTheory/TotalOrder.lean). The imports have no
+  [TotalOrder.lean](Aim/OrderTheory/Orders/TotalOrder.lean). The imports have no
   cycle: the laws import nothing, the bundles import the laws, and the
   contract imports the laws and not the bundles. Run end to end in a
   scratch file against the repository, none of it added: from the
@@ -1962,9 +2052,9 @@ Listing an item does not authorize work on it in an unrelated task.
   (it sits between Addition and Negation in the import chain) and further
   statements in Addition, Negation, Subtraction, Multiplication, Signs,
   Division and Halves. In order theory:
-  [Preorder.lean](Aim/OrderTheory/Preorder.lean),
-  [PartialOrder.lean](Aim/OrderTheory/PartialOrder.lean),
-  [TotalOrder.lean](Aim/OrderTheory/TotalOrder.lean) and the new file
+  [Preorder.lean](Aim/OrderTheory/Orders/Preorder.lean),
+  [PartialOrder.lean](Aim/OrderTheory/Orders/PartialOrder.lean),
+  [TotalOrder.lean](Aim/OrderTheory/Orders/TotalOrder.lean) and the new file
   [MinMaxComparisons.lean](Aim/OrderTheory/MinMaxComparisons.lean). Four in
   [AbsoluteValue.lean](Aim/Algebra/Theorems/AbsoluteValue.lean). Ten
   lemmas were renamed to the names the pinned Mathlib uses
@@ -1982,7 +2072,7 @@ Listing an item does not authorize work on it in an unrelated task.
   `AbsoluteValue.lean` only:** the 22 open statements in those two files
   were proved in scratch in file order. They rest on six open lemmas
   outside the two files: `lt_of_le_not_ge`
-  ([Preorder.lean](Aim/OrderTheory/Preorder.lean)), `neg_le_neg` and
+  ([Preorder.lean](Aim/OrderTheory/Orders/Preorder.lean)), `neg_le_neg` and
   `neg_pos` (Negation), `sub_pos`, `sub_lt_iff_lt_add` and
   `lt_sub_iff_add_lt` (Subtraction). So those six are enough ahead of the
   two files; the whole of Addition, Negation and Subtraction is not. Two
@@ -2384,7 +2474,7 @@ Listing an item does not authorize work on it in an unrelated task.
   the supremum `1` and infimum `0` of its set of terms, and the diameter
   of a ball (at most `2r`, and exactly `2r` on the line). All of it
   compiles on the design, with `IsLUB` and `IsGLB` from
-  [Bounds.lean](Aim/OrderTheory/Bounds.lean) and Lean's `Nat` as the index.
+  [Bounds.lean](Aim/OrderTheory/Bounds/Bounds.lean) and Lean's `Nat` as the index.
   One statement was proved in full (two points of a ball of radius `r` are
   less than `r + r` apart); it still depends on the open lemma
   `add_lt_add_of_lt_of_le`. See
@@ -2573,7 +2663,7 @@ Listing an item does not authorize work on it in an unrelated task.
   not completion of the courses or a claim that all foundations are proved.
 - **Dependencies and destinations:** the
   [field interface](Aim/Algebra/Structures/Field.lean),
-  [order completeness](Aim/OrderTheory/Completeness.lean),
+  [order completeness](Aim/OrderTheory/Bounds/Completeness.lean),
   [intervals](Aim/OrderTheory/Intervals.lean),
   [metric interface](Aim/MetricSpaces/Metric/Metric.lean),
   [analysis](Aim/Analysis/AnalysisAggregator.lean), and
@@ -2786,7 +2876,7 @@ Listing an item does not authorize work on it in an unrelated task.
   that file now depends on more of Lean than before. At that tag Mathlib
   itself warns that `push_neg` is deprecated in favour of `push Not`; the
   copy keeps the one spelling `push_neg`. `not_le` and `not_lt` are tagged
-  in [TotalOrder.lean](Aim/OrderTheory/TotalOrder.lean); checks are in
+  in [TotalOrder.lean](Aim/OrderTheory/Orders/TotalOrder.lean); checks are in
   [tests/Tactics.lean](tests/Tactics.lean) and
   [tests/Algebra.lean](tests/Algebra.lean).
 - **Open decisions (the user's):** how often to update; whether a name in

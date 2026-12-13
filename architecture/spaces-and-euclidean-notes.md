@@ -539,7 +539,7 @@ name, as in `dist_self (line F) x`.
 
 | Meaning | Name | State |
 | --- | --- | --- |
-| every nonempty set bounded above has a least upper bound | `IsOrderComplete` | exists, in [Completeness.lean](../Aim/OrderTheory/Completeness.lean) |
+| every nonempty set bounded above has a least upper bound | `IsOrderComplete` | exists, in [Completeness.lean](../Aim/OrderTheory/Bounds/Completeness.lean) |
 | every Cauchy sequence converges | `MetricSpace.IsComplete` | to be defined |
 
 In the metric folder "complete" means the second. For the field, the notes
@@ -1062,7 +1062,7 @@ def harmonicIn (F : Type u) [OrderedField F] : Nat → Set.Ioc (0 : F) 1 :=
 ```
 
 `IsLUB` and `IsGLB` are the project's own, from
-[Bounds.lean](../Aim/OrderTheory/Bounds.lean). The cast `(n : F)` is the one
+[Bounds.lean](../Aim/OrderTheory/Bounds/Bounds.lean). The cast `(n : F)` is the one
 in [Numerals.lean](../Aim/Algebra/Numerals.lean).
 
 | Statement | Hypothesis on `F` | Status in the sketch |
@@ -1169,8 +1169,8 @@ import Aim.Algebra.Theorems.Field
 import Aim.Algebra.Theorems.AbsoluteValue
 import Aim.OrderTheory.Intervals
 import Aim.OrderTheory.MinMax
-import Aim.OrderTheory.Bounds
-import Aim.OrderTheory.Preorder
+import Aim.OrderTheory.Bounds.Bounds
+import Aim.OrderTheory.Orders.Preorder
 import Aim.Algebra.Numerals
 import Aim.Algebra.Theorems.OrderedField.Addition
 import Aim.SetTheory.Predicates

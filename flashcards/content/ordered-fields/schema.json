@@ -73,9 +73,9 @@
               "Aim/Algebra/Theorems/OrderedField/Subtraction.lean",
               "Aim/Algebra/Theorems/AbsoluteValue.lean",
               "Aim/Algebra/Theorems/CompleteOrderedField.lean",
-              "Aim/OrderTheory/TotalOrder.lean",
-              "Aim/OrderTheory/Bounds.lean",
-              "Aim/OrderTheory/Completeness.lean",
+              "Aim/OrderTheory/Orders/TotalOrder.lean",
+              "Aim/OrderTheory/Bounds/Bounds.lean",
+              "Aim/OrderTheory/Bounds/Completeness.lean",
               "Aim/Algebra/Archimedean.lean"
             ]
           },

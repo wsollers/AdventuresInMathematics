@@ -3,9 +3,9 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Laws.Operation
 import Aim.Algebra.Laws.Ordered
-import Aim.OrderTheory.TotalOrder
+import Aim.OrderTheory.Orders.TotalOrder
 import Aim.OrderTheory.MinMax
-import Aim.OrderTheory.Completeness
+import Aim.OrderTheory.Bounds.Completeness
 
 /-!
 # Fields
@@ -20,7 +20,7 @@ generates the projection instances automatically.
   comparison, with absolute value as a derived operation.
 * `CompleteOrderedField`: an ordered field that is order complete. This is
   the axiomatic interface for the real numbers. Order completeness itself is
-  a property of the order and is defined in `Aim/OrderTheory/Completeness.lean`.
+  a property of the order and is defined in `Aim/OrderTheory/Bounds/Completeness.lean`.
 
 The lemmas derived from these axioms are in `Aim/Algebra/Theorems/`.
 -/

@@ -9,7 +9,7 @@
     "back": "For all $a \\in F,\\; \\lnot(a < a)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_irrefl"
     },
     "prerequisites": [],
@@ -28,7 +28,7 @@
     "back": "For all $a, b \\in F,\\; a < b \\to a \\le b$ \\; (Unpacker 1: extracts positive half of $a < b$)",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "le_of_lt"
     },
     "prerequisites": [],
@@ -47,7 +47,7 @@
     "back": "For all $a, b \\in F,\\; a < b \\to \\lnot(b \\le a)$ \\; (Unpacker 2: extracts roadblock of $a < b$)",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "not_le_of_gt"
     },
     "prerequisites": [],
@@ -66,7 +66,7 @@
     "back": "For all $a, b \\in F,\\; a < b \\to \\lnot(b < a)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_asymm"
     },
     "prerequisites": [],
@@ -85,7 +85,7 @@
     "back": "For all $a, b, c \\in F,\\; a < b \\to b < c \\to a < c$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_trans"
     },
     "prerequisites": [],
@@ -104,7 +104,7 @@
     "back": "For all $a, b, c \\in F,\\; (a < b \\to b \\le c \\to a < c)$ \\; and \\; $(a \\le b \\to b < c \\to a < c)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_of_lt_of_le"
     },
     "prerequisites": [],
@@ -123,7 +123,7 @@
     "back": "For all $a, b \\in F,\\; a \\le b \\leftrightarrow (a < b \\lor a = b)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "le_iff_lt_or_eq"
     },
     "prerequisites": [],
@@ -142,7 +142,7 @@
     "back": "For all $a, b \\in F,\\; a < b \\lor a = b \\lor b < a$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_trichotomy"
     },
     "prerequisites": [],
@@ -370,7 +370,7 @@
     "back": "For all $x, y \\in F,\\; \\max(x, y) = \\max(y, x)$ \\; and \\; $|x + y| \\le |x| + |y|$ \\; where $|x| := \\max(x, -x)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "max_comm"
     },
     "prerequisites": [],
@@ -389,7 +389,7 @@
     "back": "$\\neg(a<a)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_irrefl"
     },
     "prerequisites": [],
@@ -408,7 +408,7 @@
     "back": "$a<b\\Rightarrow a\\le b$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "le_of_lt"
     },
     "prerequisites": [],
@@ -427,7 +427,7 @@
     "back": "$a<b\\Rightarrow\\neg(b\\le a)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "not_le_of_gt"
     },
     "prerequisites": [],
@@ -446,7 +446,7 @@
     "back": "$a<b\\Rightarrow\\neg(b<a)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_asymm"
     },
     "prerequisites": [],
@@ -465,7 +465,7 @@
     "back": "$a<b\\land b<c\\Rightarrow a<c$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_trans"
     },
     "prerequisites": [],
@@ -484,7 +484,7 @@
     "back": "$a<b\\land b\\le c\\Rightarrow a<c$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_of_lt_of_le"
     },
     "prerequisites": [],
@@ -503,7 +503,7 @@
     "back": "$a\\le b\\land b<c\\Rightarrow a<c$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_of_le_of_lt"
     },
     "prerequisites": [],
@@ -522,7 +522,7 @@
     "back": "$a\\le b\\Leftrightarrow(a<b\\lor a=b)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "le_iff_lt_or_eq"
     },
     "prerequisites": [],
@@ -541,7 +541,7 @@
     "back": "$a<b\\lor a=b\\lor b<a$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_trichotomy"
     },
     "prerequisites": [],
@@ -1016,7 +1016,7 @@
     "back": "$\\max(a,b)=\\max(b,a)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "max_comm"
     },
     "prerequisites": [],

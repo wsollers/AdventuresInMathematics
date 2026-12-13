@@ -9,7 +9,7 @@
     "back": "For all $a \\in F,\\; a \\le a$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "IsLERefl.le_refl"
     },
     "prerequisites": [],
@@ -28,7 +28,7 @@
     "back": "For all $a, b, c \\in F,\\; a \\le b \\to b \\le c \\to a \\le c$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "IsLETrans.le_trans"
     },
     "prerequisites": [],
@@ -47,7 +47,7 @@
     "back": "For all $a, b \\in F,\\; a \\le b \\to b \\le a \\to a = b$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "IsLEAntisymm.le_antisymm"
     },
     "prerequisites": [],
@@ -66,7 +66,7 @@
     "back": "For all $a, b \\in F,\\; a \\le b \\lor b \\le a$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "IsLETotal.le_total"
     },
     "prerequisites": [],
@@ -85,7 +85,7 @@
     "back": "A procedure to decide the comparison, needed for computational branching; it is not a mathematical order axiom.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "LEDecidable.decLE"
     },
     "prerequisites": [],
@@ -104,7 +104,7 @@
     "back": "For all $a, b \\in F,\\; a < b \\leftrightarrow (a \\le b \\land \\lnot(b \\le a))$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "IsLTIffLENotLE.lt_iff_le_not_le"
     },
     "prerequisites": [],
@@ -161,7 +161,7 @@
     "back": "Trichotomy leaves exactly three cases: $A<B$, $A=B$, or $B<A$. Negating one comparison selects its exact complement among those cases.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_trichotomy"
     },
     "prerequisites": [
@@ -235,7 +235,7 @@
     "back": "$B\\le A$. The direction swaps and equality is added. In Mathlib: `not_lt`.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "not_lt"
     },
     "prerequisites": [
@@ -260,7 +260,7 @@
     "back": "$A\\le B$. Since $A>B$ means $B<A$, this is `not_lt` with $A$ and $B$ swapped.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "not_lt"
     },
     "prerequisites": [
@@ -284,7 +284,7 @@
     "back": "$B<A$. The direction swaps and equality is dropped. In Mathlib: `not_le`.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "not_le"
     },
     "prerequisites": [
@@ -309,7 +309,7 @@
     "back": "$A<B$. Since $A\\ge B$ means $B\\le A$, this is `not_le` with $A$ and $B$ swapped.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "not_le"
     },
     "prerequisites": [
@@ -333,7 +333,7 @@
     "back": "A partial order can contain incomparable elements. For sets, $A\\nsubseteq B$ does not imply $B\\subseteq A$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "IsLETotal.le_total"
     },
     "prerequisites": [

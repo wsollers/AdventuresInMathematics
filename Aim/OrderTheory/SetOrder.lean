@@ -1,5 +1,5 @@
-import Aim.OrderTheory.PartialOrder
-import Aim.OrderTheory.Bounds
+import Aim.OrderTheory.Orders.PartialOrder
+import Aim.OrderTheory.Bounds.Bounds
 import Aim.SetTheory.Predicates
 
 /-!

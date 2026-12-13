@@ -2,15 +2,15 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.SetTheory.Theorems.Indexed
-import Aim.OrderTheory.PartialOrder
-import Aim.OrderTheory.Bounds
+import Aim.OrderTheory.Orders.PartialOrder
+import Aim.OrderTheory.Bounds.Bounds
 
 /-!
 # Sets Ordered by Inclusion
 
 The sets of elements of `X` form a partial order under inclusion: `S ≤ T`
 means `S ⊆ T`. With that instance the vocabulary of
-`Aim/OrderTheory/Bounds.lean` applies to a collection `C : Collection X`, and
+`Aim/OrderTheory/Bounds/Bounds.lean` applies to a collection `C : Collection X`, and
 the phrases of ordinary mathematics become statements:
 
 | Phrase | Statement |

@@ -147,7 +147,7 @@ example (P : Prop) (h : ¬ P) : ¬ P := by
 
 -- No rule is built in for a relation: `¬ a ≤ b` on `Nat` is left alone here.
 -- A tagged lemma supplies the rule. The project's own `not_le` and `not_lt`
--- are tagged in Aim/OrderTheory/TotalOrder.lean and tested in tests/Algebra.lean.
+-- are tagged in Aim/OrderTheory/Orders/TotalOrder.lean and tested in tests/Algebra.lean.
 example (a b : Nat) (h : ¬ a ≤ b) : ¬ a ≤ b := by
   fail_if_success push_neg at h
   exact h

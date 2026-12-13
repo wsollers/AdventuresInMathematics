@@ -6,7 +6,7 @@
 |---|---|---|
 | Sets | 196 | `Aim/SetTheory/` |
 | Order theory | 119 | `Aim/OrderTheory/`, except the two files below |
-| Bounds and extrema | 46 | `Aim/OrderTheory/Bounds.lean`, `Completeness.lean` |
+| Bounds and extrema | 46 | `Aim/OrderTheory/Bounds/Bounds.lean`, `Completeness.lean` |
 | Intervals and balls | 56 | `Aim/OrderTheory/Intervals.lean`, `Aim/MetricSpaces/Spaces/` |
 | Relations | 51 | `Aim/Relations/`, and the names `Aim/Functions/` defines from them |
 

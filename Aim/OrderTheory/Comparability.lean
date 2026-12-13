@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.OrderTheory.PartialOrder
+import Aim.OrderTheory.Orders.PartialOrder
 
 /-!
 # Comparable and Incomparable Elements
@@ -105,21 +105,28 @@ lemma comparable_of_lt {X : Type u} [Preorder X]
   ∀ a : X,  Comparable a a -/
 lemma comparable_refl {X : Type u} [LE X] [IsLERefl X]
   (a : X) : Comparable a a := by
-  sorry
+  rw [Comparable]
+  have h_le := le_refl a
+  left
+  exact h_le
 
 /-- Comparability is symmetric.
 
   ∀ a b : X,  Comparable a b → Comparable b a -/
 lemma comparable_symm {X : Type u} [LE X]
   {a b : X} (h : Comparable a b) : Comparable b a := by
-  sorry
+  rw [Comparable]
+  rw [Comparable] at h
+  have h2 := Or.symm h
+  exact h2
 
 /-- The two orders of writing a comparability are equivalent.
 
   ∀ a b : X,  Comparable a b ↔ Comparable b a -/
 lemma comparable_comm_iff {X : Type u} [LE X]
   {a b : X} : Comparable a b ↔ Comparable b a := by
-  sorry
+  rw [Comparable, Comparable]
+  exact Or.comm
 
 /-- In a partial order, two elements are comparable exactly when one of the
 three cases of trichotomy holds.
@@ -127,7 +134,48 @@ three cases of trichotomy holds.
   ∀ a b : X,  Comparable a b ↔ a < b ∨ a = b ∨ b < a -/
 proposition comparable_iff_lt_or_eq_or_gt {X : Type u} [PartialOrder X]
   {a b : X} : Comparable a b ↔ a < b ∨ a = b ∨ b < a := by
-  sorry
+  --rw [le_of_lt_or_eq]
+  constructor
+  . --
+    intro h
+    rw [Comparable] at h
+    rcases h with hl | hr
+    . --
+      have h2 := lt_or_eq_of_le hl
+      rw [← or_assoc]
+      left
+      exact h2
+    . --
+      have h2 := lt_or_eq_of_le hr
+      rcases h2 with hl | hr
+      . --
+        rw [Or.comm]
+        rw [or_assoc]
+        right
+        left
+        exact hl
+      . --
+        right
+        left
+        exact (hr.symm)
+  . --
+    intro h
+    rcases h with hA | hB
+    . --
+      have h2 := le_of_lt hA
+      left -- Do a rw [Comparable]
+      exact h2
+    . --
+      rw [Comparable]
+      rcases hB with hl | hr
+      . --
+        have h2 := le_of_eq hl
+        left
+        exact h2
+      . --
+        have h2 := le_of_lt hr
+        right
+        exact h2
 
 -- ## 3. Incomparable elements
 
@@ -136,7 +184,17 @@ proposition comparable_iff_lt_or_eq_or_gt {X : Type u} [PartialOrder X]
   ∀ a b : X,  a ∥ b ↔ ¬ Comparable a b -/
 lemma incomparable_iff_not_comparable {X : Type u} [LE X]
   {a b : X} : a ∥ b ↔ ¬ Comparable a b := by
-  sorry
+  constructor
+  . --
+    intro h
+    rw [Comparable]
+    push_neg
+    exact h
+  . --
+    rw [Comparable]
+    intro h
+    push_neg at h
+    exact h
 
 /-- Two elements are comparable if and only if they are not incomparable
 (classical).
@@ -144,35 +202,56 @@ lemma incomparable_iff_not_comparable {X : Type u} [LE X]
   ∀ a b : X,  Comparable a b ↔ ¬ a ∥ b -/
 lemma comparable_iff_not_incomparable {X : Type u} [LE X]
   {a b : X} : Comparable a b ↔ ¬ a ∥ b := by
-  sorry
+
+  constructor
+  . --
+    intro h
+    intro h2
+    rw [incomparable_iff_not_comparable] at h2
+    contradiction
+  . --
+    rw [incomparable_iff_not_comparable]
+    intro h
+    exact Classical.not_not.mp h
 
 /-- Any two elements are comparable or incomparable (classical).
 
   ∀ a b : X,  Comparable a b ∨ a ∥ b -/
 lemma comparable_or_incomparable {X : Type u} [LE X]
   (a b : X) : Comparable a b ∨ a ∥ b := by
-  sorry
+  rw [incomparable_iff_not_comparable]
+  exact Classical.em (Comparable a b)
 
 /-- No element is incomparable with itself.
 
   ∀ a : X,  ¬ a ∥ a -/
 lemma incomparable_irrefl {X : Type u} [LE X] [IsLERefl X]
   (a : X) : ¬ a ∥ a := by
-  sorry
+  intro h
+  rw [Incomparable] at h
+  exact h.1 (IsLERefl.le_refl a)
 
 /-- Incomparability is symmetric.
 
   ∀ a b : X,  a ∥ b → b ∥ a -/
 lemma incomparable_symm {X : Type u} [LE X]
   {a b : X} (h : a ∥ b) : b ∥ a := by
-  sorry
+  rw [Incomparable]
+  rw [Incomparable] at h
+  exact ⟨h.2, h.1⟩
 
 /-- Incomparable elements are different.
 
   ∀ a b : X,  a ∥ b → a ≠ b -/
 lemma Incomparable.ne {X : Type u} [LE X] [IsLERefl X]
   {a b : X} (h : a ∥ b) : a ≠ b := by
-  sorry
+  rw [Incomparable] at h
+  intro hab
+  have h1 := h.1
+  have h2 := h.2
+  rw [hab] at h1
+  have hr := le_refl b
+  contradiction
 
 -- ## 4. Total orders
 --
@@ -183,20 +262,34 @@ lemma Incomparable.ne {X : Type u} [LE X] [IsLERefl X]
   IsLETotal X ↔ ∀ a b : X, Comparable a b -/
 theorem isLETotal_iff_forall_comparable {X : Type u} [LE X] :
   IsLETotal X ↔ ∀ a b : X, Comparable a b := by
-  sorry
+  constructor
+  . --
+    intro htot
+    intro a b
+    rw [Comparable]
+    exact htot.le_total a b
+  . --
+    intro h
+    exact { le_total := h }
 
 /-- In a total order, every two elements are comparable.
 
   ∀ a b : X,  Comparable a b -/
 corollary comparable_of_total {X : Type u} [LE X] [IsLETotal X]
   (a b : X) : Comparable a b := by
-  sorry
+  rw [Comparable]
+  exact le_total a b
 
 /-- In a total order, no two elements are incomparable.
 
   ∀ a b : X,  ¬ a ∥ b -/
 corollary not_incomparable_of_total {X : Type u} [LE X] [IsLETotal X]
   (a b : X) : ¬ a ∥ b := by
-  sorry
+  intro hc
+  rw [Incomparable] at hc
+  have hd := le_total a b
+  rcases IsLETotal.le_total a b with hab | hba
+  · exact hc.1 hab
+  · exact hc.2 hba
 
 end Aim

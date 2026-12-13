@@ -1,6 +1,6 @@
-"""Bounds and extrema cards: Aim/OrderTheory/Bounds.lean and Completeness.lean."""
-B = 'Aim/OrderTheory/Bounds.lean'
-C = 'Aim/OrderTheory/Completeness.lean'
+"""Bounds and extrema cards: Aim/OrderTheory/Bounds/Bounds.lean and Completeness.lean."""
+B = 'Aim/OrderTheory/Bounds/Bounds.lean'
+C = 'Aim/OrderTheory/Bounds/Completeness.lean'
 PLANNED = 'A standard fact. It is planned under BND-001 and is not yet a Lean declaration of the project.'
 
 

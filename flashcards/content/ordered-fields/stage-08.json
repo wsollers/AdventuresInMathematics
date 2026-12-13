@@ -261,7 +261,7 @@
     "back": "Identify the applicable identity, inverse, associativity, or order laws.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_irrefl"
     },
     "prerequisites": [
@@ -282,7 +282,7 @@
     "back": "Assume $a<a$. The strict-order definition gives $a\\le a$ and $\\neg(a\\le a)$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_irrefl"
     },
     "prerequisites": [
@@ -303,7 +303,7 @@
     "back": "Identify the applicable identity, inverse, associativity, or order laws.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_trans"
     },
     "prerequisites": [
@@ -324,7 +324,7 @@
     "back": "From $a<b<c$, get $a\\le c$. If $c\\le a$, transitivity gives $b\\le a$, contradicting $a<b$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_trans"
     },
     "prerequisites": [
@@ -2042,7 +2042,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "le_of_lt"
     },
     "prerequisites": [
@@ -2064,7 +2064,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "le_of_lt"
     },
     "prerequisites": [
@@ -2087,7 +2087,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "not_le_of_gt"
     },
     "prerequisites": [
@@ -2109,7 +2109,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "not_le_of_gt"
     },
     "prerequisites": [
@@ -2132,7 +2132,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_asymm"
     },
     "prerequisites": [
@@ -2154,7 +2154,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_asymm"
     },
     "prerequisites": [
@@ -2177,7 +2177,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_of_lt_of_le"
     },
     "prerequisites": [
@@ -2199,7 +2199,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_of_lt_of_le"
     },
     "prerequisites": [
@@ -2222,7 +2222,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_of_le_of_lt"
     },
     "prerequisites": [
@@ -2244,7 +2244,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_of_le_of_lt"
     },
     "prerequisites": [
@@ -2267,7 +2267,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "le_iff_lt_or_eq"
     },
     "prerequisites": [
@@ -2289,7 +2289,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "le_iff_lt_or_eq"
     },
     "prerequisites": [
@@ -2312,7 +2312,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_trichotomy"
     },
     "prerequisites": [
@@ -2334,7 +2334,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "lt_trichotomy"
     },
     "prerequisites": [
@@ -3437,7 +3437,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "max_comm"
     },
     "prerequisites": [
@@ -3459,7 +3459,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/OrderTheory/TotalOrder.lean",
+      "lean": "Aim/OrderTheory/Orders/TotalOrder.lean",
       "declaration": "max_comm"
     },
     "prerequisites": [

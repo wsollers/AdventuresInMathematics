@@ -47,6 +47,10 @@ Source: Enderton §1.1–1.7.
       assignments, their extension to formulas, tautology, tautological
       implication.
 - [ ] Move `Sentential.lean` to `Propositional/Proof.lean`.
+- [ ] The laws of the connectives as a full suite (commutativity,
+      associativity, distribution, De Morgan, double negation and the
+      rest). Tracked as LOGIC-003 in the root `TODO.md`; the level
+      (Lean's propositions or the formulas here) is not decided.
 - [ ] Later: unique readability, compactness.
 
 ## FirstOrder

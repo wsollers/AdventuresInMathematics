@@ -8,7 +8,7 @@ import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
 
 The forms of the least-upper-bound property that use subtraction. The form
 that needs only the order, `exists_mem_gt_of_lt_isLUB`, is in
-`Aim/OrderTheory/Completeness.lean`.
+`Aim/OrderTheory/Bounds/Completeness.lean`.
 -/
 
 namespace Aim

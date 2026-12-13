@@ -1,5 +1,5 @@
-import Aim.OrderTheory.TotalOrder
-import Aim.OrderTheory.Bounds
+import Aim.OrderTheory.Orders.TotalOrder
+import Aim.OrderTheory.Bounds.Bounds
 
 /-! Check that partial-order reasoning works without totality or decidability. -/
 

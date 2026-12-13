@@ -1,4 +1,4 @@
-import Aim.OrderTheory.TotalOrder
+import Aim.OrderTheory.Orders.TotalOrder
 import Aim.NumberSystems.NaturalNumbers.Theorems.Ordering
 
 /-!

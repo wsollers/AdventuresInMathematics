@@ -1,4 +1,4 @@
-import Aim.OrderTheory.Preorder
+import Aim.OrderTheory.Orders.Preorder
 
 /-! A preorder must allow distinct elements to be mutually comparable. -/
 
