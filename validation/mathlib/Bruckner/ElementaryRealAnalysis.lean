@@ -22,6 +22,8 @@ import Bruckner.ElementaryRealAnalysis.Chapter02.CountableEnumeration
 import Bruckner.ElementaryRealAnalysis.Chapter02.CountableDecimals
 import Bruckner.ElementaryRealAnalysis.Chapter02.CountableSets
 import Bruckner.ElementaryRealAnalysis.Chapter02.CountableCardinality
+import Bruckner.ElementaryRealAnalysis.Chapter02.HermiteExponential
+import Bruckner.ElementaryRealAnalysis.Chapter02.LindemannPi
 import Bruckner.ElementaryRealAnalysis.Chapter02.Convergence
 import Bruckner.ElementaryRealAnalysis.Chapter02.ConvergenceExercises
 import Bruckner.ElementaryRealAnalysis.Chapter02.Divergence
@@ -516,6 +518,7 @@ import Bruckner.ElementaryRealAnalysis.Chapter11.CompactInverse
 import Bruckner.ElementaryRealAnalysis.Chapter11.CompactDistance
 import Bruckner.ElementaryRealAnalysis.Chapter11.ConnectedBoundaries
 import Bruckner.ElementaryRealAnalysis.Chapter11.ConnectedLakes
+import Bruckner.ElementaryRealAnalysis.Chapter11.WadaLakes
 import Bruckner.ElementaryRealAnalysis.Chapter11.CrossProduct
 import Bruckner.ElementaryRealAnalysis.Chapter11.ConnectedPolygonal
 import Bruckner.ElementaryRealAnalysis.Chapter11.Connected

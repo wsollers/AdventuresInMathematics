@@ -8,7 +8,7 @@ counted as completed items or as zero gaps.
 | Chapter | Reviewed scope | Implemented | Referenced | Open |
 |---|---|---:|---:|---:|
 | 1 | §§1.1–1.11, PDF 23–50, including the challenging problems and Notes 1–8 | 238 | 16 | 0 |
-| 2 | §§2.1–2.14, PDF 51–124, including the challenging problems and Notes 9–35 | 465 | 22 | 9 |
+| 2 | §§2.1–2.14, PDF 51–124, including the challenging problems and Notes 9–35 | 467 | 22 | 7 |
 | 3 | §§3.1–3.12, PDF 125–238, including the challenging problems and Notes 36–72 | 549 | 25 | 27 |
 | 4 | §§4.1–4.7, PDF 239–284, including the challenging problems and Notes 73–88 | 378 | 24 | 4 |
 | 5 | §§5.1–5.10, PDF 285–372, including the challenging problems and Notes 89–146 | 581 | 16 | 19 |
@@ -17,7 +17,7 @@ counted as completed items or as zero gaps.
 | 8 | §§8.1–8.10, PDF 507–558, all 75 numbered exercises and problems, Notes 226–241, orientation for Taylor's theorem and the Volterra comparison | 431 | 12 | 7 |
 | 9 | §§9.1–9.9, PDF 559–614, all 94 numbered exercises and problems, Figures 9.1–9.7 and Notes 242–249 | 359 | 13 | 7 |
 | 10 | §§10.1–10.8, PDF 615–665, all 58 numbered exercises, Figures 10.1–10.2 and Notes 250–261 | 308 | 7 | 15 |
-| 11 | §§11.1–11.10, PDF 666–709, all 74 numbered exercises, Figures 11.1–11.4 and Notes 262–274 | 412 | 27 | 19 |
+| 11 | §§11.1–11.10, PDF 666–709, all 74 numbered exercises, Figures 11.1–11.4 and Notes 262–274 | 413 | 27 | 18 |
 | 12 | §§12.1–12.8, PDF 710–815, all 83 numbered exercises, Figures 12.1–12.8 and Notes 275–287 | 609 | 31 | 37 |
 | 13 | §§13.1–13.3, PDF 816–832:28, 27 exercises, Figure 13.1 and Notes 288–294 | 176 | 18 | 0 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
@@ -25,7 +25,8 @@ counted as completed items or as zero gaps.
 Next: §13.4, PDF 832:29 (printed 810).
 Counts follow the module directory. The Pompeiu application on PDF 553
 is in Chapter 9; the Volterra comparison on PDF 606–607 is in Chapter 8.
-The transcendence proofs for π and e are outstanding. The other Chapter 2
+The proofs for π and e use the factorial estimate in Mathlib's analytical
+part of Lindemann–Weierstrass, not just irrationality. The Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
 bound, zero factors in geometric means and a wrong denominator in Note 26.
@@ -106,9 +107,10 @@ The limit law scales the output, not the input. A subsequence limit
 need not be an accumulation point, and extrema and nearest points
 need nonempty sets. Disjoint bounded open sets can share a frontier
 without the stated connectedness or arc restriction. This also refutes
-the informal coloring rule. The geometric construction of Hubbard's
-connected lakes and the precise planar four-color theorem remain open;
-the nested-land argument proves connectedness given the stage properties.
+the informal coloring rule. The precise planar four-color theorem remains
+open. The connected-lakes construction uses expanding topological disks,
+supported homeomorphisms and a countable basis to meet the hypotheses
+of the nested-land argument.
 In Chapter 12 the continuous Cauchy–Riemann converse remains unproved
 without real differentiability. The other open readings concern the
 harmonic polynomial and missing continuity, the radical in Example 12.11,
