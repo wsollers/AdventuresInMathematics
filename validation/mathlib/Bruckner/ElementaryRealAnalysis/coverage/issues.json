@@ -17,6 +17,7 @@
     {"id":"p139_l46","pdf":[139,139],"lines":[45,47],"issue":"The reciprocal bands miss magnitudes above one unless the first band has no upper cutoff.","counterexample":"p139_l46_counterexample","correction":"p139_l46_corrected"},
     {"id":"p148_l28","pdf":[148,148],"lines":[26,34],"issue":"All p-harmonic series have first term one. Strict comparison applies only afterwards.","counterexample":"p148_l28_counterexample","correction":"p148_l28_corrected"},
     {"id":"exercise_3_4_28","pdf":[153,154],"lines":[37,15],"issue":"The printed child interval misses zero at the initial zero digit. Choose the half-open interval with the zero-based label instead.","counterexample":"exercise_3_4_28_counterexample","correction":"exercise_3_4_28_corrected"},
+    {"id":"exercise_3_5_14","pdf":[161,161],"lines":[4,14],"issue":"At n = 0 the coefficient is unspecified and the denominator vanishes. The positive-index version has sharp threshold p > 1/2.","counterexample":"exercise_3_5_14_obstruction","correction":"exercise_3_5_14_corrected"},
     {"id":"p968_l14","pdf":[968,968],"lines":[11,22],"issue":"With empty indices, subtracting the union gives A, but the ambient intersection of differences is universal. The unrestricted equality is false.","counterexample":"p968_l14_counterexample","correction":"p968_l14_corrected"}
   ],
   "exclusions": [

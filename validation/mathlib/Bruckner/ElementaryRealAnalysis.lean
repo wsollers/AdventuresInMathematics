@@ -65,6 +65,15 @@ import Bruckner.ElementaryRealAnalysis.Chapter03.SpecialSeriesValues
 import Bruckner.ElementaryRealAnalysis.Chapter03.SpecialSeriesIntegral
 import Bruckner.ElementaryRealAnalysis.Chapter03.SpecialSeriesPowers
 import Bruckner.ElementaryRealAnalysis.Chapter03.SpecialSeriesLimits
+import Bruckner.ElementaryRealAnalysis.Chapter03.Criteria
+import Bruckner.ElementaryRealAnalysis.Chapter03.CriteriaDigits
+import Bruckner.ElementaryRealAnalysis.Chapter03.CriteriaParts
+import Bruckner.ElementaryRealAnalysis.Chapter03.CriteriaProducts
+import Bruckner.ElementaryRealAnalysis.Chapter03.CriteriaSchwarz
+import Bruckner.ElementaryRealAnalysis.Chapter03.CriteriaVariation
+import Bruckner.ElementaryRealAnalysis.Chapter03.IntegralRemainders
+import Bruckner.ElementaryRealAnalysis.Chapter03.DerivativeSeries
+import Bruckner.ElementaryRealAnalysis.Chapter03.EulerConstant
 import Bruckner.ElementaryRealAnalysis.AppendixA.Sets
 import Bruckner.ElementaryRealAnalysis.AppendixA.SetsIntervals
 import Bruckner.ElementaryRealAnalysis.AppendixA.Functions

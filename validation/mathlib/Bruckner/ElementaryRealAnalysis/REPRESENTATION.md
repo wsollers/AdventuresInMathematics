@@ -64,6 +64,16 @@ book items; `mathlib` records library names rather than book dependencies.
   every finite superset gives the required accuracy. Theorem 3.4 instead
   controls sums on finite sets disjoint from that set. Theorem 3.5 bounds
   the support, not the cardinality of the ambient index type.
+- Definition 3.13 uses inclusive blocks with distinct endpoints. `p156_l29`
+  compares both prefixes to a later one, so it needs no singleton blocks.
+  For real terms, `definition_3_15_iff` identifies absolute convergence
+  with `Summable`. Conditional convergence does not give that implication.
+- Exercises 3.6.21–24 use the real upper-endpoint limit of the integral.
+  The finite error is measured through `n + 1`, not `n`. Note 58 brackets
+  Euler's constant tightly enough to distinguish truncation from rounding.
+  In Exercise 3.6.24 the derivative at one is from the right; monotonicity
+  already gives interval integrability, so continuity of the derivative is
+  not required.
 - In Exercise 3.2.16 the numerator contains a free `r`. The literal result
   holds for every fixed `r`; `_index` separately solves the variant with
   the running index. The trigonometric sums treat zero denominators
