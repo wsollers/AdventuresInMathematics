@@ -257,6 +257,11 @@ book items; `mathlib` records library names rather than book dependencies.
   give the same condition. On open sets, existence and continuity of
   all first partials are equivalent to `ContDiffOn ℝ 1`. Parameter
   integrals use the oriented Chapter 8 bridge, including endpoint terms.
+  A vector derivative is a continuous linear map, not necessarily onto.
+  The Jacobian has output coordinates as rows and input directions as
+  columns. The chain rule multiplies these matrices in composition order.
+  Implicit solutions are unique in the indicated local box, not on
+  arbitrary sheets of the equation. Area ratios use absolute determinants.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.
