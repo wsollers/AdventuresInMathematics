@@ -17,12 +17,13 @@ counted as completed items or as zero gaps.
 | 8 | §§8.1–8.10, PDF 507–558, all 75 numbered exercises and problems, Notes 226–241, orientation for Taylor's theorem and the Volterra comparison | 431 | 12 | 7 |
 | 9 | §§9.1–9.9, PDF 559–614, all 94 numbered exercises and problems, Figures 9.1–9.7 and Notes 242–249 | 359 | 13 | 7 |
 | 10 | §§10.1–10.8, PDF 615–665, all 58 numbered exercises, Figures 10.1–10.2 and Notes 250–261 | 308 | 7 | 15 |
+| 11 | §§11.1–11.10, PDF 666–709, all 74 numbered exercises, Figures 11.1–11.4 and Notes 262–274 | 412 | 27 | 19 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §11.1, PDF 666 (printed 644).
+Next: §12.1, PDF 710 (printed 688).
 Counts follow the module directory. The Pompeiu application on PDF 553
 is in Chapter 9; the Volterra comparison on PDF 606–607 is in Chapter 8.
-Chapters 11–13 are not counted.
+Chapters 12–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
@@ -97,6 +98,16 @@ Examples 10.5–6, both signs in Example 10.12, the integral limit in
 composition formulas have incorrect coefficients. Opposite frequencies
 invalidate Exercise 10.8.3. The Fejér proof corrects the kernel bound
 and removes the extra tolerance factor in the far integral.
+Chapter 11 distinguishes the degenerate quadratic, an extra square,
+the nonuniqueness of the norm in Note 265, the frontier converse,
+the truncated coordinate sum, vertical rays and the open strip.
+The limit law scales the output, not the input. A subsequence limit
+need not be an accumulation point, and extrema and nearest points
+need nonempty sets. Disjoint bounded open sets can share a frontier
+without the stated connectedness or arc restriction. This also refutes
+the informal coloring rule. The geometric construction of Hubbard's
+connected lakes and the precise planar four-color theorem remain open;
+the nested-land argument proves connectedness given the stage properties.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
 Each counterexample and corrected result has its own entry.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).

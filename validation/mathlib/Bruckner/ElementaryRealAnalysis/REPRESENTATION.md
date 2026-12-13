@@ -240,6 +240,14 @@ book items; `mathlib` records library names rather than book dependencies.
   values in the quotient formulas. Fejér convergence requires matching
   endpoints on the closed period. Residual divergence is a category
   statement, not a positive-measure assertion.
+- Chapter 11 uses `EuclideanSpace ℝ (Fin n)` with `i : Fin n` indexing
+  coordinate `i + 1`. The sum and maximum norms are separate functions.
+  `AccPt` permits points outside the set, unlike the member-only wording
+  on PDF 674. Limits use deleted relative neighborhoods; continuity also
+  covers isolated points. Connected means `IsPreconnected` (no separation),
+  which agrees with polygonal connectivity on open Euclidean sets.
+  Cross products are normal in the zero-inner-product sense even when
+  degenerate. Area in three-space is two-dimensional Hausdorff measure.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.
