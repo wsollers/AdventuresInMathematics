@@ -13186,3 +13186,202 @@ Theorem 4 says the range is the image of the whole domain.
 written `∃ x : X, x ∈ A ∧ …`. `X` as a subset of itself is `Set.univ`.
 
 **Status:** answered.
+
+### Q251. "Consider tests/FunctionExample.lean render an opinion" (13 December 2026)
+
+The file is in his commit `ddcd0c7` ("Demonstrate graph-defined
+functions and LeanNat addition in one example"). Its header says
+"Place this file in `tests/`", so it was written elsewhere and brought
+in. This entry is an opinion. Nothing is decided from it.
+
+**What it is.** In `namespace William`: `abbrev LeanFunction X Y :=
+X → Y`; a structure `Function X Y` holding a relation with proofs that
+it is total and single-valued, written `X ⟶ Y`; `toFun` by
+`Classical.choose`; `ofFun` from `Aim.graph`; extensionality and both
+round trips; `domain`, `range`, `image`, `preimage` from the stored
+graph; `Injective`, `Surjective`, `comp`; then addition both ways, and
+a function `shift` given by an equation.
+
+**Checked.** `lake env lean tests/FunctionExample.lean`: no error, no
+`sorry`, no Mathlib. `shift` depends on `propext` only;
+`shift_eq_add` on `Classical.choice`. The folder `tests` is not a
+library root in the lakefile, so `lake build` does not compile this
+file; it was compiled directly.
+
+**What is good.**
+
+- It is SET-006 in small: the function built from sets as a
+  construction, certified against Lean's function by the two round
+  trips `toFun_ofFun` and `ofFun_toFun`, with no contract class
+  (Q244, point 4).
+- Step 8 is the best part. A function is given by an equation,
+  `a + y = (a + a) + x`, and existence and uniqueness become two
+  proofs, the second by cancellation. This is what "well defined"
+  means, shown on arithmetic he has.
+- The two `#print axioms` lines show where choice enters: building the
+  graph function needs none; reading a value from it does.
+- `domain_eq_univ` is a theorem. The earlier pasted pieces defined the
+  domain as the set of everything (Q236, Q245).
+- It says itself that the graph function does not compute.
+
+**What to be careful with.**
+
+1. *The names are the reverse of his direction.* In SET-006,
+   `Function` is the `abbrev` that everything is written with and the
+   function built from sets is the second construction. Here
+   `Function` is the structure and the `abbrev` is `LeanFunction`.
+2. *It contains his next hard hole.* Scratch `FnExProbe.lean`: from
+   this file, `∃ g : X → Y, Aim.graph g = R` for a total single-valued
+   `R` follows in two lines (`toFun`, then `ofFun_toFun`). That is the
+   open direction of `total_and_singleValued_iff`. Reading steps 2 to
+   4 closely gives that proof away.
+3. *The sugar hides the cost.* `CoeFun`, a scoped `Coe` from bare
+   functions, and a macro `fn` make `add 2 3` look like a call. It is
+   `(add.toFun 2).toFun 3`, two uses of choice. Checked: `rfl` fails on
+   `add (2 : LeanNat) 3 = 5`; `#eval add (2 : Nat) 3` is refused;
+   outside the namespace a bare `fun n => n + 1` is not accepted as a
+   `William.Function`. Every use needs `add_apply`. This is Q238 seen
+   in practice. The `fn` macro is metaprogramming, which he has set
+   aside for now.
+4. *`Injective` and `Surjective` are defined on chosen values* and
+   compared with Lean's `_root_.Function.Injective`. The design's rule
+   is one definition, on the graph, and project-owned names.
+5. *`comp` goes out to Lean functions and back* (`ofFun` of the
+   composite of the `toFun`s). It is not composition of relations.
+6. *Form.* `variable`, term-mode proofs, `change` at lines 78, 105 and
+   110, `@[simp]`. Acceptable in `tests/`; not his form for `Aim/`.
+7. `⟶` is the arrow Mathlib uses for morphisms in a category.
+
+**Opinion given.** Keep it in `tests/` as a demonstration. It is not a
+model to copy into `Aim/`. When SET-006 is written, what carries over
+is the structure, `toFun`, `ofFun` and the two round trips, with the
+names turned round, the coercions and the macro left out, and the
+proofs written by him.
+
+**Status:** opinion given. Nothing decided, nothing changed.
+
+### Q252. "This is a by definition proof … It isn't just x in X. x must be in X and have a value defined in f and that value must be y. and then i try and think about implementing that in lean and just flatline" (13 December 2026)
+
+On `mem_range_iff` in `Aim/Functions/Theorems/Image.lean`. The file now
+has the skeleton only: `constructor`, `intro hR`, `sorry`, `intro hF`,
+`sorry`.
+
+**He is right about the mathematics.** In a set theory book the
+function *is* its set of pairs, and the statement is two definitions
+put end to end:
+
+- `y ∈ ran f` means there is `x` with `(x, y) ∈ f` (definition of the
+  range);
+- `(x, y) ∈ f` means `f(x) = y` (definition of the notation `f(x)`:
+  the one `y` paired with `x`).
+
+**What differs in Lean.** A Lean function is not a set of pairs. It is
+a rule, and `f x` is the primitive thing. The set of pairs is built
+from the rule and has its own name, `graph f`. So each "by definition"
+of the book is a lemma with a name, and the proof consists of citing
+them. Nothing else is in it.
+
+| The book says | In Lean |
+|---|---|
+| "by definition of the range of `f`" | `rw [range]`: `range f` is `(graph f).range` |
+| "by definition of the range of a set of pairs" | `Relation.mem_range_iff` |
+| "by definition of `f(x)`" | `mem_graph_iff : (x, y) ∈ graph f ↔ y = f x` |
+
+**His three conditions, and where each one went.**
+
+- "`x` must be in `X`": that is the type. `∃ x : X` can only produce an
+  `x` of type `X`.
+- "`x` must have a value defined in `f`": always true for
+  `f : X → Y`. A Lean function has a value at every `x : X`. A book
+  needs "`x ∈ dom f`" because its functions can be partial; here that
+  condition is `graph_total f`, already proved, and never has to be
+  said.
+- "that value must be `y`": this is the equation `f x = y`.
+
+So `∃ x : X, f x = y` says all three and hides nothing.
+
+**How not to go blank: write the book's proof as sentences first, then
+one Lean line for each sentence.** Forward direction (states checked
+in scratch `FnRange.lean`):
+
+| Sentence | What it does to the hypothesis | Tool |
+|---|---|---|
+| Suppose `y ∈ ran f` | `hR : y ∈ range f` | `intro hR` (written) |
+| The range of `f` is the range of its graph | `y ∈ (graph f).range` | `rw [range] at hR` |
+| So some `x` has `(x, y)` in the graph | `∃ x, (x, y) ∈ graph f` | `rw [Relation.mem_range_iff] at hR` |
+| Take such an `x` | `x : X`, `hx : (x, y) ∈ graph f` | `obtain` |
+| Being in the graph means `y = f x` | `hx : y = f x` | `rw [mem_graph_iff] at hx` |
+| So `x` is the witness, with the equation turned round | goal closed | `exact` with `x` and `hx.symm` |
+
+The backward direction is the same six sentences read from the bottom:
+take the `x` and the equation out of `hF`, turn the equation round,
+make the pair with `mem_graph_iff.mpr`, and give `x` and the pair to
+`Relation.mem_range_iff.mpr`, after `rw [range]` on the goal.
+
+**The habit.** In each direction there is one statement in the
+language of sets of pairs and one in the language of calls. Translate
+the hypothesis one definition at a time, looking at the InfoView after
+each line, until it is in the goal's language. Every line is one of
+the three rows of the first table.
+
+**Status:** answered with the plan; the Lean left to him.
+
+### Q253. A remark: "You can tell i like order theory it is chock full of stuff" (13 December 2026)
+
+Not a question. Recorded as a statement of what he likes, with the
+counts at the time: `Aim/OrderTheory` is the second-largest folder by
+statements and has the most open holes of any folder.
+
+**Status:** noted.
+
+### Q254. "We need to reorg it a bit. the main directory became a collect all." (13 December 2026)
+
+On `Aim/OrderTheory`. A proposal was made. No file was moved.
+
+**What is there.** Sixteen Lean files, an aggregator and
+`READINGS.MD`, all in one flat folder. Each file holds its definitions
+and its theorems together. The other subject folders have subfolders
+(`Relations` and `Functions`: `Interface` and `Theorems`; `Algebra`:
+`Structures`, `Laws`, `Theorems`).
+
+**The files fall into four groups by what they import.**
+
+| Group | Files |
+|---|---|
+| The kinds of order | `OrderRelations`, `Preorder`, `PartialOrder`, `TotalOrder`, `OrderDual`, `Comparability` |
+| Maximum, minimum, between | `MinMax`, `MinMaxComparisons`, `Between` |
+| Bounds and extrema | `Bounds`, `Completeness`, `Chains` |
+| Orders on sets | `SetOrder`, `Intervals`, `Inclusion`, `ClosureSystem` |
+
+**Two ways to reorganize.**
+
+1. *Topic folders, move only.* Four subfolders, one for each group.
+   Files are moved with `git mv` and only `import` lines change. No
+   declaration, proof or namespace changes, and history follows the
+   files.
+2. *Interface and Theorems, as in `Relations`.* Each file is split
+   into its definitions and its theorems. Consistent with the newer
+   folders, and a larger change: sixteen files are cut in two and
+   every proof changes file.
+
+**Claude's recommendation:** 1 now. It answers the complaint, and 2
+can be done later one file at a time inside the topic folders.
+
+**What a move touches** (counted): about 20 `import` lines inside the
+folder and 18 outside it (`Intervals` 4, `TotalOrder` 3, `MinMax`,
+`Completeness` and `Bounds` 2 each); 36 path references in `TODO.md`,
+30 in `README.md`, 15 across `architecture/`, 1 in
+`conventions.json`; 310 in the flashcard content under
+`flashcards/content`, which is generated from the Lean sources.
+
+**Two cautions.**
+
+- `Comparability.lean` has uncommitted changes in the working tree at
+  the time of writing. A move should wait until that is committed.
+- He has another session working on functions. A move of sixteen files
+  should be one commit, made when that session is not in the middle of
+  a change, or the two will conflict as `TODO.md` did (Q249).
+
+**Not decided:** which of the two, the folder names, and when.
+
+**Status:** proposal made; waiting for his word. Nothing moved.

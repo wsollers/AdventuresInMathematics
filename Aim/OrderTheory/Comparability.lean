@@ -55,14 +55,20 @@ scoped infix:50 " ∥ " => Incomparable
   ∀ a b : X,  Comparable a b ↔ a ≤ b ∨ b ≤ a -/
 lemma comparable_iff {X : Type u} [LE X]
   {a b : X} : Comparable a b ↔ a ≤ b ∨ b ≤ a := by
-  sorry
+  rfl
 
 /-- Two elements are incomparable if and only if neither is at most the other.
 
   ∀ a b : X,  a ∥ b ↔ ¬ a ≤ b ∧ ¬ b ≤ a -/
 lemma incomparable_iff {X : Type u} [LE X]
   {a b : X} : a ∥ b ↔ ¬ a ≤ b ∧ ¬ b ≤ a := by
-  sorry
+  constructor
+  . --
+    intro hinc
+    exact hinc
+  . --
+    intro hinc
+    exact hinc
 
 -- ## 2. Comparable elements
 
@@ -71,21 +77,28 @@ lemma incomparable_iff {X : Type u} [LE X]
   ∀ a b : X,  a ≤ b → Comparable a b -/
 lemma comparable_of_le {X : Type u} [LE X]
   {a b : X} (h : a ≤ b) : Comparable a b := by
-  sorry
+  rw [Comparable]
+  left
+  exact h
 
 /-- If `b ≤ a` then `a` and `b` are comparable.
 
   ∀ a b : X,  b ≤ a → Comparable a b -/
 lemma comparable_of_ge {X : Type u} [LE X]
   {a b : X} (h : b ≤ a) : Comparable a b := by
-  sorry
+  rw [Comparable]
+  right
+  exact h
 
 /-- If `a < b` then `a` and `b` are comparable.
 
   ∀ a b : X,  a < b → Comparable a b -/
 lemma comparable_of_lt {X : Type u} [Preorder X]
   {a b : X} (h : a < b) : Comparable a b := by
-  sorry
+  rw [Comparable]
+  left
+  have hlt := le_of_lt h
+  exact hlt
 
 /-- Every element is comparable with itself.
 
