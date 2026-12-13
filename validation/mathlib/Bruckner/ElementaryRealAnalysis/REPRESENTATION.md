@@ -1,0 +1,27 @@
+# Reading the comparison
+
+This is an independent Mathlib treatment, not a dependency of `Aim`. Module
+paths are relative to `validation/mathlib`, whose manifest pins Mathlib
+`520045ab14e26149ee970e2e617ca04b09bde5d6` (v4.32.1). The two `Bruckner`
+import lists are separate from the existing `AimMathlibValidation` library.
+They are not new Lake targets. A green build of the existing targets does
+not establish that these files elaborate.
+
+Look up a book label in `coverage/manifest.json`, then compare the statement,
+its domain and its hypotheses before comparing proofs. `file` is relative to
+this directory. Add `Bruckner.ElementaryRealAnalysis.` and the chapter name
+to a local declaration name. A PascalCase alias names the same declaration;
+aliases and proof helpers do not increase coverage counts. Dependencies are
+book items; `mathlib` records library names rather than book dependencies.
+
+- Counting starts at one. Use `ℕ+`, a positive hypothesis, or an explicit
+  index shift. For subtraction and exact division in §1.2 the test is
+  solvability of an equation, not Lean's truncated operations.
+- Fractions use `ℚ`, with positive denominators for cross multiplication
+  and nonzero divisors for division. Integer and rational inclusions are casts.
+- A decimal is an integer floor plus a fractional digit series. Index 0
+  means tenths. A zero tail is periodic. Existence of a representation is
+  not uniqueness: the maximal repeating digit can also encode a carry.
+- `ℝ` supplies the ordered field. Real completeness concerns **nonempty,
+  bounded-above** sets. Neither unboundedness nor an empty set licenses
+  treating the arbitrary real `sSup` value as a least upper bound.
