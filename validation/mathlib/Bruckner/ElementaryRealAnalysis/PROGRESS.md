@@ -1,9 +1,10 @@
 # Formalization progress
 
 **Lean was not run and the proofs remain unverified.** `implemented` means
-a proof script was written, `referenced` a definition reused, and `open`
-an identified item without a full solution. Unprocessed pages are not
-counted as completed items or as zero gaps.
+a definition or proof script was written, `referenced` a definition reused,
+and `open` an original claim not established as stated. Counts are source
+records, not independent theorems. The 1,593 numbered exercises and problems
+include items with multiple records for parts, counterexamples or corrections.
 
 | Chapter | Reviewed scope | Implemented | Referenced | Open |
 |---|---|---:|---:|---:|
@@ -19,10 +20,16 @@ counted as completed items or as zero gaps.
 | 10 | §§10.1–10.8, PDF 615–665, all 58 numbered exercises, Figures 10.1–10.2 and Notes 250–261 | 308 | 7 | 15 |
 | 11 | §§11.1–11.10, PDF 666–709, all 74 numbered exercises, Figures 11.1–11.4 and Notes 262–274 | 413 | 27 | 18 |
 | 12 | §§12.1–12.8, PDF 710–815, all 83 numbered exercises, Figures 12.1–12.8 and Notes 275–287 | 610 | 31 | 36 |
-| 13 | §§13.1–13.11, PDF 816–904:8, 167 exercises, Figures 13.1–13.6, Notes 288–355, plus Problem 13.15.2 and Note 378 | 875 | 53 | 13 |
+| 13 | §§13.1–13.15, PDF 816–964, all 266 numbered exercises and problems, Figures 13.1–13.11 and Notes 288–386 | 1367 | 74 | 34 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
+| **Total** | **7,431 source records** | **6908** | **319** | **204** |
 
-Next: §13.12, PDF 904:9 (printed 882).
+The source pass ends at PDF 991. Next unresolved proof: §11.10, PDF 705:16–28
+(printed 683), `p705_l17`. `PlanarFourColorStatement` names the proposition;
+there is no proof of it here. The other 203 open records preserve problematic
+readings of the original text, with linked counterexamples, obstructions or
+corrections. A correction does not establish the original.
+
 Counts follow the module directory. The Pompeiu application on PDF 553
 is in Chapter 9; the Volterra comparison on PDF 606–607 is in Chapter 8.
 The proofs for π and e use the factorial estimate in Mathlib's analytical
@@ -67,8 +74,8 @@ in Exercise 2, the possibility of zero velocity in a chord argument, a
 missing endpoint derivative and the wrong limit in Exercise 18.
 In §7.8 the Besicovitch construction uses unequal traversal widths to
 exclude both finite and infinite one-sided derivatives on each side.
-Examples 7.28–29 overlook
-corners and reverse the indicator signs, respectively. Opposite infinities
+Examples 7.28–29 overlook corners and reverse the indicator signs,
+respectively. Opposite infinities
 need exclusions in Exercise 4; Note 202 needs a suitable enumeration or
 a summability assumption.
 Section 7.10 separates distinct endpoints, absolute slope bounds,
@@ -131,8 +138,20 @@ displacement and starts open-interval reciprocal sequences at 1/2.
 Other open readings involve a free center, the argument of a function
 in an integral, empty domains, surjectivity, the equality case in a
 binary-sequence distance, and the proposed dense and countable families.
-The antipodal map on a sphere is not a counterexample for a solid ball.
+The antipodal map refutes the fixed-point assertion on the boundary
+sphere. `p881_l06_corrected` uses cubical parity, compactness and radial
+projection for Brouwer's theorem on the solid closed ball.
 Picard estimates use absolute bounds on both sides of the initial point.
+The compactness section distinguishes strict from weak separation, finite
+nets from diameter bounds and diagonal subsequences from their tails.
+The nearest-pair claim needs more than one compact and one closed set.
+The Peano polygons require a rectangle fitted to the field bound.
+The category arguments correct two tolerance estimates, a reversed
+diagram label and the punctured singleton in the Hausdorff space.
+Note 383 needs a metric bounded by one for the stated construction.
+In Problem 13.15.12 the reciprocal term controls approach to zero, not
+to one; the complete replacement controls both endpoints.
+
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
 Each counterexample and corrected result has its own entry.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).

@@ -248,6 +248,10 @@ book items; `mathlib` records library names rather than book dependencies.
   which agrees with polygonal connectivity on open Euclidean sets.
   Cross products are normal in the zero-inner-product sense even when
   degenerate. Area in three-space is two-dimensional Hausdorff measure.
+  `PlanarFourColorStatement` is a `Prop`, not a theorem. Its finite graph
+  has distinct vertices and injective edge paths with disjoint interiors
+  avoiding all vertices. The five open sets in `p705_l19_counterexample`
+  satisfy only the informal adjacency rule, not a drawing hypothesis.
 - Chapter 12 uses `HasLineDerivAt` for partials and unit directional
   derivatives. `Partial` returns a value, not evidence of existence.
   Read mixed subscripts left to right: `12` takes the first partial,
@@ -274,6 +278,14 @@ book items; `mathlib` records library names rather than book dependencies.
   theorem, not for uniqueness. For the implicit graph on `[a,b] × ℝ`,
   the step `1/β` gives the uniform factor `1 − α/β` by the vertical
   mean-value estimate. No continuity of the vertical derivative is used.
+  The sequential definition of compactness is `IsSeqCompact`; its metric
+  equivalence with `IsCompact` is `definition_13_88_iff`. Peano existence
+  uses Euler polygons and Arzelà–Ascoli, not the Lipschitz assumption
+  used for Picard uniqueness. Typical means membership in the residual
+  filter of the specified space. In Theorem 13.121 that space consists of
+  nonempty compact subsets of `[0,1]` with Hausdorff distance. Problem
+  13.15.16 uses `lp` at infinity indexed by the entire metric carrier,
+  so its embedding does not require separability.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

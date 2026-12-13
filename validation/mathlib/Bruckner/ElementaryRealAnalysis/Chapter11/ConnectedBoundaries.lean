@@ -2,8 +2,10 @@ import Bruckner.ElementaryRealAnalysis.Chapter04.ComponentsExamples
 import Bruckner.ElementaryRealAnalysis.Chapter04.CantorGaps
 import Bruckner.ElementaryRealAnalysis.Chapter11.Connected
 import Mathlib.Analysis.Normed.Module.RCLike.Real
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Topology.MetricSpace.Bounded
+import Mathlib.Topology.Path
 import Mathlib.Topology.Perfect
 
 /-! §11.10, PDF 705. The questions here ask only for disjoint open sets,
@@ -286,6 +288,21 @@ theorem p705_l14_counterexample :
   rcases hgap with ⟨x, ⟨hl, hr⟩, hx⟩ | ⟨x, ⟨hl, hr⟩, hx⟩ <;> linarith
 
 abbrev CommonBoundaryCanBeDisconnectedAndContainAnArc := p705_l14_counterexample
+
+/-- Open statement, not a proof. The book does not specify admissible maps.
+Use a finite graph drawn in the plane, indexing each edge once by its
+increasing pair of endpoints. Simple arcs may meet only at shared vertices. -/
+def p705_l17 : Prop :=
+  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Fin n → Rn 2), Function.Injective p →
+    let E := {ij : Fin n × Fin n // ij.1 < ij.2 ∧ G.Adj ij.1 ij.2}
+    ∀ γ : (e : E) → Path (p e.val.1) (p e.val.2),
+      let arc := fun e : E => (γ e) '' Ioo (0 : unitInterval) 1
+      (∀ e, Function.Injective (γ e)) →
+      (∀ e, Disjoint (arc e) (range p)) →
+      Pairwise (fun e f => Disjoint (arc e) (arc f)) →
+      G.Colorable 4
+
+abbrev PlanarFourColorStatement := p705_l17
 
 theorem p705_l25 {B : Set (Rn 2)} {U : Fin 5 → Set (Rn 2)}
     (hb : B.Nontrivial) (hf : ∀ i, frontier (U i) = B) (k : ℕ) :
