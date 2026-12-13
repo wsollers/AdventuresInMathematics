@@ -176,6 +176,20 @@ book items; `mathlib` records library names rather than book dependencies.
   slopes, allowing infinity but never using the center as a sample.
   Local extrema use neighborhoods; relative endpoint variants are
   distinguished from the book's interior notion.
+- For strong differentiation use `HasStrictDerivAt`, equivalently a
+  limit off the diagonal in the product neighborhood. Strict straddling
+  is a different test. Denjoy–Young–Saks uses almost-everywhere
+  statements for volume without requiring a measurable function.
+- The Taylor remainder uses ordinary differentiability of the last
+  required order, not continuity of that derivative. For the integral
+  form use Chapter 8's arbitrary tagged sums, negating the value when
+  the limits reverse and assigning zero when they coincide.
+- Chapter 8 reuses §4.5 partitions on `a < b`. Tag `i` belongs to
+  `[x i, x (i+1)]`. Cauchy's first method adds continuity to the same
+  mesh test as Definition 8.12. Theorem 8.1 has both a nested-bounds
+  proof and an interval-integral comparison by rectangle errors.
+  Darboux sums use bounded cell images; weighted oscillation instead
+  takes values in `ℝ≥0∞` so unbounded cells cannot appear finite.
 - The forward references to §§9.7–9.8 use a signed cube root, a
   geometrically weighted series starting at index one, and its inverse
   **on the image interval**. Continuity and category for a derivative

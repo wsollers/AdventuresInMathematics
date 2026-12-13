@@ -13,12 +13,13 @@ counted as completed items or as zero gaps.
 | 4 | §§4.1–4.7, PDF 239–284, including the challenging problems and Notes 73–88 | 378 | 24 | 4 |
 | 5 | §§5.1–5.10, PDF 285–372, including the challenging problems and Notes 89–146 | 581 | 16 | 19 |
 | 6 | §§6.1–6.9, PDF 373–417, including the challenging problems and Notes 147–160 | 374 | 21 | 7 |
-| 7 | §§7.1–7.9, PDF 418–470:9, Notes 161–206 and Problem 7.13.10 | 446 | 16 | 14 |
+| 7 | §§7.1–7.13, PDF 418–506, including all 153 numbered exercises and problems and Notes 161–225 | 655 | 24 | 23 |
+| 8 | §§8.1–8.2 through Exercise 14, Exercise 17, Notes 226–227, and the tagged integral and oscillation definitions used in later proofs | 77 | 1 | 0 |
 | 9 | Forward references only: Pompeiu (Exercises 9.7.1–14), Theorem 9.39 and Corollary 9.40, PDF 606–611 | 46 | 6 | 1 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §7.10, PDF 470:10 (printed 448).
-Unlisted sections of Chapters 7–13 are not counted.
+Next: Exercise 8.2.15, PDF 517:12 (printed 495).
+Unlisted sections of Chapters 8–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
@@ -63,6 +64,13 @@ slopes, even infinite ones, remains unproved. Examples 7.28–29 overlook
 corners and reverse the indicator signs, respectively. Opposite infinities
 need exclusions in Exercise 4; Note 202 needs a suitable enumeration or
 a summability assumption.
+Section 7.10 separates distinct endpoints, absolute slope bounds,
+summable distance series and nonaffine analytic germs from their
+unrestricted versions. Section 7.11 corrects a polynomial derivative,
+the domain of a quotient and the conclusion about a derivative ratio
+in Note 215. The reciprocal Taylor estimate cannot cross the pole at
+−2. Strict straddling in Problem 7.13.1 misses the center value; the
+equivalence holds with continuity there.
 In Chapter 9 a narrow range interval need not have a narrow preimage.
 The Baire argument bounds the diameter of the image instead.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
