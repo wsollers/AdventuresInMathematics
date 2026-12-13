@@ -74,6 +74,16 @@ book items; `mathlib` records library names rather than book dependencies.
   In Exercise 3.6.24 the derivative at one is from the right; monotonicity
   already gives interval integrability, so continuity of the derivative is
   not required.
+- Power series start at degree zero. `PowerRadius` uses `ℝ≥0∞`; the
+  interior and exterior tests do not decide the two endpoints. A
+  rearrangement permutes positions, including positions with zero terms.
+  `RearrangementsGreedy` contains only the construction used by the
+  Riemann rearrangement proofs, not extra book items.
+- `FormalProduct` is the finite diagonal convolution, not a limit over
+  squares. Theorem 3.53 uses the proof deferred to Theorem 3.60. Cesàro
+  means include the zeroth partial sum `a 0`, and Abel limits approach
+  one from the left. The double-series predicates distinguish squares,
+  rectangles, disks, both iterated orders and the unordered family.
 - In Exercise 3.2.16 the numerator contains a free `r`. The literal result
   holds for every fixed `r`; `_index` separately solves the variant with
   the running index. The trigonometric sums treat zero denominators
