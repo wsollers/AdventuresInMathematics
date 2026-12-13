@@ -19,12 +19,12 @@ counted as completed items or as zero gaps.
 | 10 | §§10.1–10.8, PDF 615–665, all 58 numbered exercises, Figures 10.1–10.2 and Notes 250–261 | 308 | 7 | 15 |
 | 11 | §§11.1–11.10, PDF 666–709, all 74 numbered exercises, Figures 11.1–11.4 and Notes 262–274 | 412 | 27 | 19 |
 | 12 | §§12.1–12.8, PDF 710–815, all 83 numbered exercises, Figures 12.1–12.8 and Notes 275–287 | 609 | 31 | 37 |
+| 13 | §§13.1–13.3, PDF 816–832:28, 27 exercises, Figure 13.1 and Notes 288–294 | 176 | 18 | 0 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §13.1, PDF 816 (printed 794).
+Next: §13.4, PDF 832:29 (printed 810).
 Counts follow the module directory. The Pompeiu application on PDF 553
 is in Chapter 9; the Volterra comparison on PDF 606–607 is in Chapter 8.
-Chapter 13 is not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail

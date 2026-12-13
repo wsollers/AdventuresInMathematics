@@ -262,6 +262,12 @@ book items; `mathlib` records library names rather than book dependencies.
   columns. The chain rule multiplies these matrices in composition order.
   Implicit solutions are unique in the indicated local box, not on
   arbitrary sheets of the equation. Area ratios use absolute determinants.
+- Chapter 13 uses `MetricSpace` for an installed distance and `MetricLaws`
+  for comparing candidate distances without changing instances. Definition
+  13.6 adds `Nonempty` explicitly. Sequence coordinate zero is the book's
+  first coordinate. Sup distance on `C(Icc a b, ℝ)` is distinct from the
+  integral metric, which needs `a < b`; on a singleton the latter cannot
+  separate functions. Arbitrary bounded maps need not be continuous.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.
