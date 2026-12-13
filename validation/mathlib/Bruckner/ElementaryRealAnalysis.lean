@@ -15,3 +15,11 @@ import Bruckner.ElementaryRealAnalysis.Chapter01.ChallengesCompleteField
 import Bruckner.ElementaryRealAnalysis.Chapter01.ChallengesNaturals
 import Bruckner.ElementaryRealAnalysis.Chapter01.ChallengesDensity
 import Bruckner.ElementaryRealAnalysis.Chapter01.ChallengesSubgroups
+import Bruckner.ElementaryRealAnalysis.AppendixA.Sets
+import Bruckner.ElementaryRealAnalysis.AppendixA.SetsIntervals
+import Bruckner.ElementaryRealAnalysis.AppendixA.Functions
+import Bruckner.ElementaryRealAnalysis.AppendixA.FunctionsDomains
+import Bruckner.ElementaryRealAnalysis.AppendixA.FunctionsIntervals
+import Bruckner.ElementaryRealAnalysis.AppendixA.Proofs
+import Bruckner.ElementaryRealAnalysis.AppendixA.Induction
+import Bruckner.ElementaryRealAnalysis.AppendixA.Quantifiers

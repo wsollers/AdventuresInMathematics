@@ -1,8 +1,12 @@
 {
-  "open": [],
+  "open": [
+    {"id":"p968_l14","pdf":[968,968],"lines":[11,22],"issue":"With empty indices, subtracting the union gives A, but the ambient intersection of differences is universal. The unrestricted equality is false.","counterexample":"p968_l14_counterexample","correction":"p968_l14_corrected"}
+  ],
   "exclusions": [
     {"pdf":[1,22],"reason":"Front matter, navigation and preface; use the chapter dependency diagram for orientation."},
     {"pdf":[23,24],"lines":[1,14],"reason":"Section 1.1 gives history and motivation, not a mathematical proposition. The ordered-field specification is recorded in sections 1.2–1.6."},
+    {"pdf":[965,977],"reason":"Reading advice, biographies and the historical research request in A.2.13 are excluded. The square-year puzzle and the mathematical contradiction behind A.2.13 are included."},
+    {"pdf":[977,979],"reason":"A.3–A.4 discuss mathematical writing and how to approach proofs, without a separate mathematical claim."},
     {"pdf":[992,1013],"reason":"Subject index, not additional exercises or results."}
   ]
 }
