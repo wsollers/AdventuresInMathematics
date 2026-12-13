@@ -84,6 +84,11 @@ book items; `mathlib` records library names rather than book dependencies.
   means include the zeroth partial sum `a 0`, and Abel limits approach
   one from the left. The double-series predicates distinguish squares,
   rectangles, disks, both iterated orders and the unordered family.
+- `OrderedProduct` first removes a finite prefix, then requires nonzero
+  factors and a nonzero limit of the remaining partial products. The
+  prefix is multiplied back in, so a zero factor can give a zero value
+  but cannot conceal divergence of the tail. `AbsoluteProduct` applies
+  the absolute value to the increments in `1 + a k`.
 - In Exercise 3.2.16 the numerator contains a free `r`. The literal result
   holds for every fixed `r`; `_index` separately solves the variant with
   the running index. The trigonometric sums treat zero denominators

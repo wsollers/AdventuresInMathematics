@@ -9,11 +9,11 @@ counted as completed items or as zero gaps.
 |---|---|---:|---:|---:|
 | 1 | §§1.1–1.11, PDF 23–50, including the challenging problems and Notes 1–8 | 238 | 16 | 0 |
 | 2 | §§2.1–2.14, PDF 51–124, including the challenging problems and Notes 9–35 | 465 | 22 | 9 |
-| 3 | §§3.1–3.10, PDF 125–222:20, including Notes 36–61 | 481 | 20 | 21 |
+| 3 | §§3.1–3.12, PDF 125–238, including the challenging problems and Notes 36–72 | 549 | 25 | 27 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §3.11, PDF 222:21 (printed 200).
-The rest of Chapter 3 and Chapters 4–13 are not counted.
+Next: §4.1, PDF 239:3 (printed 217).
+Chapters 4–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
@@ -22,7 +22,10 @@ Chapter 3 records indexing, sign, endpoint and domain obstructions. Among
 them are the zero weight in 3.5.14, the one-sided range in Note 56, the
 complex boundary in 3.6.25 and the missing reciprocal in 3.8.2. The
 literal reading of the product claim on PDF 209 is distinguished from
-the contextual claim about convergence of the formal product.
+the contextual claim about convergence of the formal product. The final
+sections record the missing sine factor, the missing prefix-ratio limit,
+the starting points for iterated logarithms, the subdivision sum (1/3,
+not 3) and the free exponent index in Exercise 3.12.12.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
 Each counterexample and corrected result has its own entry.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).
