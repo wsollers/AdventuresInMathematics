@@ -268,6 +268,12 @@ book items; `mathlib` records library names rather than book dependencies.
   first coordinate. Sup distance on `C(Icc a b, ℝ)` is distinct from the
   integral metric, which needs `a < b`; on a singleton the latter cannot
   separate functions. Arbitrary bounded maps need not be continuous.
+  Topological equivalence does not identify Cauchy sequences. An onto
+  distance-preserving map is an `IsometryEquiv`; an embedding only needs
+  `Isometry`. Completeness is used for existence in the contraction
+  theorem, not for uniqueness. For the implicit graph on `[a,b] × ℝ`,
+  the step `1/β` gives the uniform factor `1 − α/β` by the vertical
+  mean-value estimate. No continuity of the vertical derivative is used.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.
