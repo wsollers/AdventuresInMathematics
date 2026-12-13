@@ -13147,3 +13147,42 @@ added and none removed; no backlog ID appears twice.
 concluded: no commit was made.
 
 **Status:** resolved in the file; merge commit left to him.
+
+### Q250. "Can you give me the rigorous theorem statement in modern mathematical language English of the 4 theorems in Image.lean" (13 December 2026)
+
+**Setting.** `X` and `Y` are sets, `f : X → Y` is a function, `A ⊆ X`,
+`B ⊆ Y`.
+
+**Definitions used.**
+
+- The graph of `f` is `Γ_f = {(x, y) ∈ X × Y : y = f(x)}`.
+- For a relation `R ⊆ X × Y`:
+  `ran R = {y ∈ Y : there is x ∈ X with (x, y) ∈ R}`,
+  `R[A] = {y ∈ Y : there is x ∈ A with (x, y) ∈ R}`,
+  `R⁻¹[B] = {x ∈ X : there is y ∈ B with (x, y) ∈ R}`.
+- For the function: `ran f := ran Γ_f`, `f[A] := Γ_f[A]`,
+  `f⁻¹[B] := Γ_f⁻¹[B]`.
+
+**The four theorems.**
+
+1. `mem_range_iff`. For every `y ∈ Y`:
+   `y ∈ ran f` if and only if there exists `x ∈ X` such that
+   `f(x) = y`.
+2. `mem_image_iff`. For every `A ⊆ X` and every `y ∈ Y`:
+   `y ∈ f[A]` if and only if there exists `x ∈ A` such that
+   `f(x) = y`.
+3. `mem_preimage_iff`. For every `B ⊆ Y` and every `x ∈ X`:
+   `x ∈ f⁻¹[B]` if and only if `f(x) ∈ B`.
+4. `range_eq_image_univ`. `ran f = f[X]`.
+
+**What each one says.** With the range, image and preimage defined
+through the graph, 1 to 3 state that these agree with the definitions
+a textbook writes directly: `ran f = {f(x) : x ∈ X}`,
+`f[A] = {f(x) : x ∈ A}`, `f⁻¹[B] = {x ∈ X : f(x) ∈ B}`. Theorem 3 has
+no "there exists" because a function has exactly one value at `x`.
+Theorem 4 says the range is the image of the whole domain.
+
+**Lean against the English.** "There exists `x ∈ A` such that …" is
+written `∃ x : X, x ∈ A ∧ …`. `X` as a subset of itself is `Set.univ`.
+
+**Status:** answered.
