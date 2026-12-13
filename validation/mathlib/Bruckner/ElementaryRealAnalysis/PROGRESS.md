@@ -14,11 +14,11 @@ counted as completed items or as zero gaps.
 | 5 | §§5.1–5.10, PDF 285–372, including the challenging problems and Notes 89–146 | 581 | 16 | 19 |
 | 6 | §§6.1–6.9, PDF 373–417, including the challenging problems and Notes 147–160 | 374 | 21 | 7 |
 | 7 | §§7.1–7.13, PDF 418–506, including all 153 numbered exercises and problems and Notes 161–225 | 655 | 24 | 23 |
-| 8 | §§8.1–8.2 through Exercise 14, Exercise 17, Notes 226–227, and the tagged integral and oscillation definitions used in later proofs | 77 | 1 | 0 |
+| 8 | §§8.1–8.6, PDF 507–544, all 59 numbered exercises, Notes 226–235 and the orientation convention for Taylor's theorem | 312 | 10 | 3 |
 | 9 | Forward references only: Pompeiu (Exercises 9.7.1–14), Theorem 9.39 and Corollary 9.40, PDF 606–611 | 46 | 6 | 1 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: Exercise 8.2.15, PDF 517:12 (printed 495).
+Next: §8.7, PDF 545 (printed 523).
 Unlisted sections of Chapters 8–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
@@ -71,6 +71,10 @@ the domain of a quotient and the conclusion about a derivative ratio
 in Note 215. The reciprocal Taylor estimate cannot cross the pole at
 −2. Strict straddling in Problem 7.13.1 misses the center value; the
 equivalence holds with continuity there.
+Chapter 8 corrects the discontinuity claim at zero in Example 8.14.
+A shared endpoint can tag two cells, but the weighted estimate still
+holds. In the single-partition criterion the comparison with the old
+sum is non-strict and that sum runs over the old partition.
 In Chapter 9 a narrow range interval need not have a narrow preimage.
 The Baire argument bounds the diameter of the image instead.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.

@@ -190,6 +190,16 @@ book items; `mathlib` records library names rather than book dependencies.
   proof and an interval-integral comparison by rectangle errors.
   Darboux sums use bounded cell images; weighted oscillation instead
   takes values in `ℝ≥0∞` so unbounded cells cannot appear finite.
+- Cauchy's second method takes limits of proper continuous truncations.
+  Separate the unboundedness in Definition 8.10 from the existence of a
+  truncation limit. At an interior singularity or on the whole line the
+  two limits must exist independently; symmetric cancellation is not enough.
+- Theorem 8.17 tests relative discontinuities on the entire closed
+  interval. A partition node need not inherit either adjacent cell's
+  oscillation bound. Endpoint pairs have zero volume in the necessity
+  proof; sufficiency removes a measurable null hull before integration.
+  `theorem_8_17_value` identifies any ordinary tagged value with the
+  interval integral. Step brackets bound the integrand even at the cuts.
 - The forward references to §§9.7–9.8 use a signed cube root, a
   geometrically weighted series starting at index one, and its inverse
   **on the image interval**. Continuity and category for a derivative
