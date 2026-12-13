@@ -141,6 +141,11 @@ book items; `mathlib` records library names rather than book dependencies.
   Values assigned below the image change just a finite prefix.
   In Exercise 5.10.7, extension to the closure and extension to all
   of `ℝ` are separate conclusions.
+- `DenseIn A B` means `B ⊆ closure A`, not density of the trace
+  `A ∩ B` in the subtype. Thus rational points are dense in irrational
+  points. Relative nowhere density in Exercise 6.3.6 uses the trace.
+  The category game uses nondegenerate closed intervals. First category
+  is `IsMeagre`; residual sets belong to the filter `residual ℝ`.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

@@ -12,10 +12,11 @@ counted as completed items or as zero gaps.
 | 3 | §§3.1–3.12, PDF 125–238, including the challenging problems and Notes 36–72 | 549 | 25 | 27 |
 | 4 | §§4.1–4.7, PDF 239–284, including the challenging problems and Notes 73–88 | 378 | 24 | 4 |
 | 5 | §§5.1–5.10, PDF 285–372, including the challenging problems and Notes 89–146 | 581 | 16 | 19 |
+| 6 | §§6.1–6.4, PDF 373–384, Notes 147–155 and Problems 6.9.3–4 | 127 | 5 | 1 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §6.1, PDF 373 (printed 351).
-Chapters 6–13 are not counted.
+Next: §6.5, PDF 385 (printed 363).
+The rest of Chapter 6 and Chapters 7–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
@@ -41,6 +42,8 @@ the corresponding exercises do not. A monotonic function may have a
 removable endpoint, and finite lists of geometric jump weights do not
 sum to one. The inverse series may need an extension below the range;
 uniform extension from an arbitrary subset to the whole line can fail.
+In Chapter 6, Note 148 requires the entire sequence of rational
+singletons, not a finite prefix.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
 Each counterexample and corrected result has its own entry.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).
