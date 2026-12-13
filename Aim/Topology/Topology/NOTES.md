@@ -13125,3 +13125,25 @@ once: after it, every proof about `range f` cites
 
 **Status:** answered with hints. Proof left to him. No project file
 changed.
+
+### Q249. "resolve the conflict on TODO.md" (13 December 2026)
+
+**What had happened.** His local commit `eb1a33d` ("hold") and two
+commits on `origin/main` (`c5ff8b2`, "TODO: add INT-001, intervals
+that work", and the merge `3af4ebe`) both started from `00e125d`. A
+merge of `origin/main` was in progress and stopped on `TODO.md`.
+
+**The conflict.** One region. Each side had added a new section at the
+same place, after BND-001 and before LAT-001: BND-002 on this side
+(Q247), INT-001 on the other. Neither side changed a line of the
+other's.
+
+**Resolution.** Both kept, BND-002 first, then INT-001, one blank line
+between. Checked: no conflict marker left; against this side the file
+has 158 lines added and none removed; against the other side 188
+added and none removed; no backlog ID appears twice.
+
+**Git state after.** `TODO.md` is staged as resolved. The merge is not
+concluded: no commit was made.
+
+**Status:** resolved in the file; merge commit left to him.
