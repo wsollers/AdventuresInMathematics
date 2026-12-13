@@ -146,6 +146,18 @@ book items; `mathlib` records library names rather than book dependencies.
   points. Relative nowhere density in Exercise 6.3.6 uses the trace.
   The category game uses nondegenerate closed intervals. First category
   is `IsMeagre`; residual sets belong to the filter `residual ℝ`.
+- `NonemptyPerfect` adds nonemptiness to Mathlib's `Perfect`.
+  `IsRealCantorSet` also requires boundedness and nowhere density.
+  The middle-third construction uses the Chapter 4 gap addresses;
+  halving ternary digits identifies the two ends of each gap.
+- `IsFσ` means the complement is `IsGδ`. `OscillationWithin` uses
+  `Metric.ediam` in `ℝ≥0∞`, intersecting the domain with an open
+  interval without deleting the center. Its sublevels are open in the
+  ambient line before restriction and relatively open after restriction.
+- `IsNullSet` uses countably many open intervals with summable lengths
+  below each positive budget. `definition_6_30_iff` proves equivalence
+  with zero Lebesgue outer measure. Requiring finite covers instead
+  characterizes sets with compact null closure (Exercise 6.8.14).
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.
