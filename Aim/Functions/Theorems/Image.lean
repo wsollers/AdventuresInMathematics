@@ -35,7 +35,15 @@ universe u v
 of `f`. -/
 theorem mem_range_iff {X : Type u} {Y : Type v} {f : X → Y} {y : Y} :
     y ∈ range f ↔ ∃ x : X, f x = y := by
-  sorry
+  constructor
+  . --
+    intro hR
+    sorry
+  . --
+    intro hF
+
+    sorry
+
 
 /-- An element `y` belongs to the image of `A` under `f` exactly when `y`
 is the value of `f` at some element of `A`. -/

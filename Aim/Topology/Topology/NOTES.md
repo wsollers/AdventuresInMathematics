@@ -11790,3 +11790,1338 @@ are, add neither bundle, and use `exact?` when the name will not come.
 The naming pattern `mem_<set>_iff` is doing the job a bundle would.
 
 **Status:** answered. Nothing added to the project.
+
+### Q224. `mem_relation` proved by Claude at his request (12 December 2026)
+
+**His message:** "I leave proof of mem_relation to you the rest are
+proven: mem_relation". He wrote the statement of Q221 into
+`Aim/Relations/Theorems/Relation.lean` with `sorry`.
+
+**Done.** The proof, in his bullet style, one bullet for each of the
+five parts:
+
+```lean
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  . -- the domain
+    intro x
+    exact mem_domain_iff
+  . -- the range
+    intro y
+    exact mem_range_iff
+  . -- the converse
+    intro x y
+    exact mem_converse_iff
+  . -- the image
+    intro A y
+    exact mem_image_iff
+  . -- the preimage
+    intro B x
+    exact mem_preimage_iff
+```
+
+`refine ⟨?_, ?_, ?_, ?_, ?_⟩` splits the four `∧` into five goals
+(Q215: `⟨a, b, c⟩` nests to the right). Each goal is a `∀`, so `intro`
+names the variables, and what is left is the existing lemma word for
+word.
+
+**Verified.** `lake build Aim.Relations.Theorems.Relation` succeeds;
+`python scripts/check_conventions.py` passes (249 files, 7 rules).
+`python scripts/proof_status.py`: Relations 17 of 20 (85.0%), project
+566 of 939 (60.3%).
+
+**"The rest are proven":** true of the image and preimage section, all
+five by him. The file still has three holes higher up: `range_union`
+(line 187), `domain_converse` (line 221, both bullets) and
+`converse_union` (line 236).
+
+**Two things noticed, not changed.**
+
+- `mem_relation` has no docstring; every other theorem in the file has
+  one.
+- His `preimage_eq_image_converse` closes each direction with a
+  membership lemma of the *other* set (`mem_image_iff.mpr hxip` on a
+  preimage hypothesis). It compiles because the two sides are the same
+  by definition (Q223, point 2); the two `rw` lines in the second
+  bullet do nothing the `exact` needs.
+
+**Status:** done. SET-001 in `TODO.md` has a progress line for today.
+The Lean, this proof included, is in his commit `00e125d` ("relation").
+
+### Q225. What is the next set of proofs? (12 December 2026)
+
+**His question:** "what is the next set of proofs", after the image
+and preimage section of `Relation.lean`.
+
+**Answer.** Eight stated holes are left in relations and functions, in
+this order of dependency.
+
+| Order | File | Holes |
+|---|---|---|
+| 1 | `Aim/Relations/Theorems/Relation.lean` | `range_union` (187), `domain_converse` (221), `converse_union` (236) |
+| 2 | `Aim/Functions/Theorems/Image.lean` | `mem_range_iff` (36), `mem_image_iff` (42), `mem_preimage_iff` (51), `range_eq_image_univ` (56) |
+| 3 | `Aim/Functions/Theorems/Graph.lean` | `total_and_singleValued_iff` (102) |
+
+- Group 1 finishes the file he is in. `range_union` is `domain_union`
+  (proved by him, line 117) with the two coordinates exchanged.
+  `domain_converse` is started: both bullets have their `intro` and a
+  `sorry`.
+- Group 2 is the same four statements for a function `f : X → Y`. The
+  module docstring gives the route: unfold the function's definition to
+  reach the relation's, cite the relation's membership lemma, then
+  `mem_graph_iff`. They rest on what he proved today.
+- Group 3 is older and stands alone.
+
+After these, relations and functions have no stated hole. Past that
+nothing is stated: the 30 new order-theory items and the arithmetic of
+bounds (BND-001, Q205) need statements first, and so do the later ranks
+of SET-001.
+
+**Status:** answered. The order is a proposal; no item started.
+
+### Q226. "these ones are important for measure theory for sure" (12 December 2026)
+
+**His remark,** about the eight open proofs of Q225.
+
+**Answer.** Yes, and of the eight the function ones matter most:
+`mem_preimage_iff` for a function, `x ∈ preimage f B ↔ f x ∈ B`
+(`Aim/Functions/Theorems/Image.lean:51`).
+
+- A function `f` is *measurable* when the preimage of every measurable
+  set is measurable. A random variable is a measurable function; the
+  event "`f` lands in `B`" is `preimage f B`. The definition is written
+  with the preimage and nothing else.
+- The preimage under a function keeps every set operation: union,
+  intersection, complement, and countable unions. That is why the
+  measurable sets pull back along `f` to a σ-algebra, and it is the
+  reason the definition uses preimages.
+- The image does not: `f (A ∩ B)` can be smaller than `f A ∩ f B`, and
+  the image of a complement is not the complement of the image.
+- For a relation that is not a function the preimage loses the same
+  laws (the docstring of `Relation.preimage` says so). The laws come
+  from `f` having exactly one output. So the theorem for measure theory
+  is the function form, group 2 of Q225.
+
+**Not in the project yet.** The laws themselves are not stated
+anywhere under `Aim/`: preimage of a union, of an intersection, of a
+complement, of an indexed union (checked by search). They would come
+after `mem_preimage_iff`, each a one-step consequence of it. Not added;
+a TODO is not opened on a remark.
+
+**Status:** noted. Nothing changed in the project.
+
+### Q227. `range_union`: where `rw [Set.mem_union_iff]` applies (12 December 2026)
+
+**His question:** "how do i do the rw mem_union ?", with
+
+```lean
+    intro hUnion
+    rw [Set.mem_union_iff] at hUnion
+    refine Set.mem_union_iff.mpr ?_
+    rw [mem_range_iff] at hUnion
+    rw [mem_range_iff, mem_range_iff]
+```
+
+**Answer.** The lemma is right; it is being used one step too early.
+`Set.mem_union_iff` is `x ∈ S ∪ T ↔ x ∈ S ∨ x ∈ T`: it rewrites a
+statement of the shape "*something* `∈` *a union*". Follow `hUnion`:
+
+| Step | `hUnion` | Is there "`_ ∈ _ ∪ _`"? |
+|---|---|---|
+| after `intro` | `y ∈ (R ∪ S).range` | No. `y` is in a *range*. The union is inside it, not what `y` belongs to. |
+| after `rw [mem_range_iff] at hUnion` | `∃ x, (x, y) ∈ R ∪ S` | Yes, but under the `∃`, about the bound `x` (Q219). `rw` cannot reach it. |
+| after `obtain ⟨x, hx⟩ := hUnion` | `hx : (x, y) ∈ R ∪ S` | Yes, in the open. |
+| after `rw [Set.mem_union_iff] at hx` | `hx : (x, y) ∈ R ∨ (x, y) ∈ S` | done |
+
+Both failures reproduced (scratch `RangeUnion.lean`):
+
+> Did not find an occurrence of the pattern `?m.28 ∈ ?m.26 ∪ ?m.27` in
+> the target expression `y ∈ (R ∪ S).range`
+>
+> … in the target expression `∃ x, (x, y) ∈ R ∪ S`
+
+So the order is: range lemma, open the `∃`, then the union lemma.
+Peel from the outside in: the outermost thing `y` belongs to is a
+range, so `mem_range_iff` goes first.
+
+**The goal side is different, and his lines there are right.** The
+goal is `y ∈ R.range ∪ S.range`: here `y` *is* in a union, so
+`Set.mem_union_iff` applies at once, and then `mem_range_iff` twice,
+once for each side: `⊢ (∃ x, (x, y) ∈ R) ∨ ∃ x, (x, y) ∈ S`.
+`refine Set.mem_union_iff.mpr ?_` and `rw [Set.mem_union_iff]` do the
+same thing.
+
+**He has written this proof already.** `domain_union`, line 117 of the
+same file, first bullet:
+
+```lean
+    rw [mem_domain_iff] at hUD
+    …
+    obtain ⟨y, hy⟩ := hUD
+    rw [Set.mem_union_iff] at hy
+    rcases hy with hR | hS
+```
+
+`range_union` is that proof with `domain` read as `range` and the two
+letters exchanged. After the `rcases`, each case picks a side (`left`,
+`right`) and fills the two slots of the `∃`.
+
+**Status:** answered; the order of the rewrites given, the rest
+pointed at his own `domain_union`.
+
+### Q228. `range_union`: `exact hR` against a goal `∃ x, (x, y) ∈ R` (12 December 2026)
+
+**What he sent:** no words; the first bullet of `range_union` with the
+rewrites now in the right order (Q227), stopping at
+
+```lean
+    rcases hx with hR|hS
+    . --
+      left
+      exact hR
+```
+
+**Everything down to `left` is right.** Lean stops at `exact hR`
+(scratch `RangeUnion2.lean`):
+
+> Type mismatch: `hR` has type `(x, y) ∈ R` but is expected to have
+> type `∃ x, (x, y) ∈ R`
+
+State at that line:
+
+```
+x : X
+hR : (x, y) ∈ R
+⊢ ∃ x, (x, y) ∈ R
+```
+
+**Why.** `hR` is a fact about one particular `x`. The goal says "there
+is some `x`". They are different statements, even though his `x` is the
+one that makes the goal true. An `∃` goal is two slots (Q192, Q215):
+the element, then the fact about it. He holds both; they have to be
+handed over together, witness first.
+
+The two `x` in the state are not the same letter: `x : X` in the
+context is his element, and the `x` after `∃` is a bound name. Lean
+does not connect them until he supplies the first as the witness.
+
+**He wrote this line yesterday.** `domain_union`, line 131:
+`exact ⟨y, hR⟩`. The same here with his `x`.
+
+**The second case** is the mirror: `right`, and the pair with `hS`.
+
+**Status:** answered. One line from done on the first bullet; the
+second bullet (`∪` of the ranges back to the range of the union) is
+still to write.
+
+### Q229. "Check Relation.lean" (12 December 2026)
+
+He finished the last three holes himself: `range_union`,
+`domain_converse`, `converse_union`.
+
+**Checks run.**
+
+- `lake build Aim.Relations.Theorems.Relation`: "Build completed
+  successfully (9 jobs)", no `sorry` warning.
+- No `sorry` left in the file.
+- `python scripts/proof_status.py`: Relations 20 of 20 (100%), total
+  569 of 939 (60.6%).
+- `python scripts/check_conventions.py`: PASS, 249 files, 7 rules.
+
+**`range_union`** (line 187). Both directions cite the lemmas at every
+step. The second bullet uses `rcases hUnion with ⟨x, hR⟩ | ⟨x, hS⟩`,
+which opens the `∨` and each `∃` in one line, and `refine ⟨x, ?_⟩` to
+give the witness and keep working on the fact. Nothing to change.
+
+**Two places close because Lean looks inside the definition** instead
+of through a cited lemma (Q213). Both compile. The project rule is that
+proofs cite the membership lemmas, so these are the lines to tighten if
+he wants the file uniform.
+
+1. `domain_converse`, lines 263 and 268: `exact hyConvDom` and
+   `exact yR`. The hypothesis is `∃ x, (y, x) ∈ R.converse` and the goal
+   is `∃ x, (x, y) ∈ R`. They differ by `mem_converse_iff` under the
+   `∃`. His commented-out `rw [mem_converse_iff] at hyConvDom` is the
+   right idea and fails for the reason in Q219: `rw` does not rewrite
+   under `∃`. Two forms that cite it (scratch `RelCheck.lean`): open
+   the `∃` first with `obtain ⟨x, hx⟩`, then `rw [mem_converse_iff] at
+   hx`, then `exact ⟨x, hx⟩`; or `simp only [mem_converse_iff] at
+   hyConvDom`, which does go under `∃`.
+2. `converse_union`, line 290: `rcases ha with hl | hr` on
+   `xXy ∈ R.converse ∪ S.converse` with no `rw [Set.mem_union_iff] at
+   ha` before it. `rcases` unfolds the union to an "or" itself. Adding
+   the `rw` line first makes it cite the lemma (checked in scratch).
+
+**A reading point, not an error.** `converse_union` uses `intro xXy`,
+so after `rw [mem_converse_iff]` the state reads
+`(xXy.snd, xXy.fst) ∈ R ∪ S`. In `converse_converse` he wrote
+`intro ⟨x, y⟩`, which names the two parts and gives `(y, x)` in the
+state.
+
+**Status:** answered. `Relation.lean` has no holes. Next are the four
+in `Aim/Functions/Theorems/Image.lean` and one in
+`Aim/Functions/Theorems/Graph.lean` (Q225).
+
+### Q230. "which lines close with unfold instead of lemma" (12 December 2026)
+
+**Correction to Q229.** Q229 named two places. That count covered only
+the three proofs written since the last check. Across the whole file
+there are more.
+
+**How the list was made.** A scratch copy of `Relation.lean`
+(`RelLocked.lean`, and `RelLocked2.lean` for a second pass) with one
+line added after `universe u v`:
+
+```lean
+attribute [local irreducible] Set.Mem setOf Set.union Set.inter Set.diff
+  Set.prod Set.Subset Set.univ domain range converse image preimage
+```
+
+That stops Lean looking inside those definitions. `unfold`, `rw [domain]`
+and every cited lemma still work. Each line that then fails was closing
+by unfolding. One failure hides the later lines of the same bullet, so
+the second pass repaired three lines (60, 332, 349) to expose what was
+behind them. Lines 66 and 68 stayed hidden and are read by hand.
+
+**The lines.**
+
+| Theorem | Line | What the line does | Lemma not cited |
+|---|---|---|---|
+| `mem_domain_iff` | 34, 38 | `exact` between `x ∈ {x \| P x}` and `P x` | `Set.mem_setOf_iff` |
+| `mem_range_iff` | 49, 53 | the same | `Set.mem_setOf_iff` |
+| `subset_domain_prod_range` | 60 | `intro` on a `⊆` goal | `Set.subset_def` |
+| | 64 | `constructor` on a product membership | `Set.mem_prod_iff` |
+| | 66, 68 | `⟨_, hxy⟩` for a set-builder membership (by hand) | `Set.mem_setOf_iff` |
+| `subset_prod_iff` | 108 | gives `R ⊆ A ×ˢ B` where line 79 turned the goal into the `∀` form | `Set.subset_def` |
+| `domain_union` | 134 | `⟨y, hS⟩` for `x ∈ S.domain` | `mem_domain_iff` |
+| | 138 | `exists_or.mpr xU` reads three domain memberships as `∃` | `mem_domain_iff` |
+| `domain_inter_subset` | 152 | `constructor` on `x ∈ R.domain ∩ S.domain` | `Set.mem_inter_iff` |
+| `mem_converse_iff` | 240 | `exact hReg` after `unfold converse` | `Set.mem_setOf_iff` |
+| `domain_converse` | 263, 268 | `exact` across `(y, x) ∈ R.converse` and `(x, y) ∈ R` under `∃` | `mem_converse_iff` |
+| `converse_union` | 290 | `rcases` on a union membership | `Set.mem_union_iff` |
+| `range_eq_image_univ` | 332 | `obtain` on `x ∈ R.range` | `mem_range_iff` |
+| | 333 | `refine ⟨a, ?_, ?_⟩` on `x ∈ R.image Set.univ` | `mem_image_iff` |
+| | 338 | `obtain` on `x ∈ R.image Set.univ` | `mem_image_iff` |
+| `domain_eq_preimage_univ` | 349 | `obtain` on `x ∈ R.domain` | `mem_domain_iff` |
+| | 350 | `refine ⟨a, ?_, ?_⟩` on `x ∈ R.preimage Set.univ` | `mem_preimage_iff` |
+| | 357 | `obtain` on `x ∈ R.preimage Set.univ` | `mem_preimage_iff` |
+| `preimage_eq_image_converse` | 372 | `mem_image_iff.mpr hxip` reads a preimage membership as an `∃` about the converse | `mem_preimage_iff`, `mem_converse_iff` |
+| | 377 | `mem_preimage_iff.mp hic` reads that `∃` as a preimage membership | `mem_converse_iff` |
+
+**Line 134 has a cause worth knowing.** Line 127 is one
+`rw [mem_domain_iff]`. `rw` fixes the lemma to the first match,
+`x ∈ R.domain`, and rewrites only that. `x ∈ S.domain` is left as it
+was, so the `right` case builds the pair against an unopened
+membership. `range_union` has `rw [mem_range_iff, mem_range_iff]`, one
+for each, and passes.
+
+**Proofs that pass with everything locked:** `subset_domain_sdiff`,
+`range_union`, `converse_converse`, `mem_image_iff`,
+`mem_preimage_iff`, `mem_relation`; also `subset_prod_iff` apart from
+line 108 and `converse_union` apart from line 290.
+
+**Two kinds.** Lines 34, 38, 49, 53 and 240 are inside the membership
+lemmas, the one place where the definition is opened. The form that
+cites is the one he used for `mem_image_iff`: `unfold`, then
+`exact Set.mem_setOf_iff`. The other lines are in theorems that come
+after the membership lemmas and step around them.
+
+**Status:** answered. Nothing in the project file was changed. All of
+these compile today; they are the lines to change if the file is to
+follow the rule that proofs cite the membership lemmas.
+
+### Q231. "show me how you would fix thm at 363" (12 December 2026)
+
+`preimage_eq_image_converse`. He asked to be shown, so the proof was
+given in the chat and not written into the project file. Both forms
+compile with the definitions locked as in Q230 (scratch
+`PreImFix.lean`).
+
+**The idea.** Each side is a membership that hides an `∃`. Open the one
+he holds with its own lemma, take the three pieces out, and build the
+other side with its own lemma. The only thing that differs between the
+two sides is the pair: `(x, y) ∈ R` on one, `(y, x) ∈ R.converse` on
+the other. `mem_converse_iff` is the line that turns one into the other.
+
+```lean
+  apply Set.ext
+  intro x
+  constructor
+  . -- from the preimage to the image under the converse
+    intro hxPre
+    rw [mem_preimage_iff] at hxPre
+    obtain ⟨y, hyB, hxy⟩ := hxPre
+    rw [mem_image_iff]
+    refine ⟨y, hyB, ?_⟩
+    rw [mem_converse_iff]
+    exact hxy
+  . -- from the image under the converse to the preimage
+    intro hxIm
+    rw [mem_image_iff] at hxIm
+    obtain ⟨y, hyB, hyx⟩ := hxIm
+    rw [mem_converse_iff] at hyx
+    rw [mem_preimage_iff]
+    exact ⟨y, hyB, hyx⟩
+```
+
+**Against his version.** His line 372, `exact mem_image_iff.mpr hxip`,
+hands a preimage membership to a lemma that wants an `∃` about the
+converse; Lean accepts it by unfolding `preimage` and `converse`. His
+lines 375 to 377 rewrite the goal with `mem_preimage_iff` and then
+apply `mem_preimage_iff.mp` to `hic`, which is not a preimage
+membership; again accepted by unfolding. In the fixed form each `rw`
+names the set that is actually in the statement at that line.
+
+**Why `obtain` before `rw [mem_converse_iff]`.** The pair sits under the
+`∃` (Q219). After `obtain` it is a plain hypothesis `hyx` and `rw`
+reaches it.
+
+**Short form**, same lemmas, four lines:
+
+```lean
+  apply Set.ext
+  intro x
+  rw [mem_preimage_iff, mem_image_iff]
+  simp only [mem_converse_iff]
+```
+
+`simp only` goes under the `∃`, turns the converse pair round, and the
+two sides are then the same statement.
+
+**Status:** answered. Project file unchanged.
+
+### Q232. "add reworking these to the todo" (12 December 2026)
+
+Added to the root backlog as **SET-005**, status planned: rework the
+lines of `Relation.lean` listed in Q230 so that each cites its
+membership lemma. Completion condition: the file compiles with the
+definitions locked (the one `attribute [local irreducible] …` line of
+Q230). Not decided: who writes it. Nothing in the Lean was changed.
+
+**Status:** recorded.
+
+### Q233. "what is the next set of thms" (12 December 2026)
+
+Asked again after `Relation.lean` was finished (first asked as Q225).
+Relations is 20 of 20, so the next holes are the five under
+`Aim/Functions`, which is 7 of 12.
+
+`Aim/Functions/Theorems/Image.lean`, four holes, in file order:
+
+1. `mem_range_iff` (line 36): `y ∈ range f ↔ ∃ x : X, f x = y`.
+2. `mem_image_iff` (line 42):
+   `y ∈ image f A ↔ ∃ x : X, x ∈ A ∧ f x = y`.
+3. `mem_preimage_iff` (line 51): `x ∈ preimage f B ↔ f x ∈ B`.
+4. `range_eq_image_univ` (line 56): `range f = image f Set.univ`.
+
+`Aim/Functions/Theorems/Graph.lean`, one hole:
+
+5. `total_and_singleValued_iff` (line 102), first direction only: from
+   `R.Total ∧ R.SingleValued` to `∃ f : X → Y, graph f = R`. The second
+   direction is written.
+
+**Order.** 1 to 3 are the membership lemmas of the function file; 4
+cites 1 and 2 and is the function form of the `range_eq_image_univ` he
+proved for relations. 5 is the hard one: a function has to be produced
+from a relation, so a value has to be chosen for each `x`
+(`Classical.choose`, Q208).
+
+**Status:** answered.
+
+### Q234. "There are namespace issues. Compare function to relation. Is Function laid out as well as Relation?" (12 December 2026)
+
+He did not paste an error. These are the ones reproduced in scratch
+(`FnNames.lean`), all from one cause.
+
+**The cause.** `Relation` is a project type, so its notions live in
+`Aim.Relation` and are written `R.range`. A function is Lean's bare
+`X → Y`, which is not a project type, so by the namespace rule in
+`AGENTS.md` its notions are declared directly in `Aim`: `Aim.graph`,
+`Aim.range`, `Aim.image`, `Aim.preimage`. The design says so
+(`architecture/relations-functions-maps.md`, "Files and namespaces").
+The lemma names then come in pairs that differ only by the prefix:
+
+| Function (in `Aim`) | Relation (in `Aim.Relation`) |
+|---|---|
+| `mem_range_iff` | `Relation.mem_range_iff` |
+| `mem_image_iff` | `Relation.mem_image_iff` |
+| `mem_preimage_iff` | `Relation.mem_preimage_iff` |
+| `range_eq_image_univ` | `Relation.range_eq_image_univ` |
+
+**What goes wrong in `Image.lean`.**
+
+1. Inside the proof of `mem_range_iff`, the short name `mem_range_iff`
+   is the theorem being proved, not the relation lemma.
+   `rw [mem_range_iff]` after `unfold range` gives "Did not find an
+   occurrence of the pattern `?m ∈ range ?m`" against the goal
+   `y ∈ (graph f).range ↔ …`. The pattern says `range ?m`, the
+   function's range: that is how to see which lemma Lean took.
+2. In every later theorem of the file the short name is the function
+   lemma, for the same reason. It fails on `y ∈ (graph f).range`.
+3. The fix for both: write the prefix, `Relation.mem_range_iff`. After
+   `unfold range`, `rw [Relation.mem_range_iff]` leaves
+   `(∃ x, (x, y) ∈ graph f) ↔ ∃ x, f x = y`.
+4. `f.range` fails: "The environment does not contain
+   `Function.range`". Dot notation on a function looks in Lean's own
+   root namespace `Function`. Write `range f`.
+5. Inside a `namespace Relation` block (there is one in `Graph.lean`
+   from line 96) the short names flip: `range f` is read as
+   `Relation.range f` and fails with a type mismatch;
+   `mem_range_iff` is the relation's. Write `Aim.range f` there.
+6. `open Relation` does not help: `range` still means the function's,
+   and `range R` fails.
+
+**Layout, side by side.**
+
+| | Relations | Functions |
+|---|---|---|
+| Carrier | project type `Relation X Y` | bare `X → Y` |
+| Namespace | `Aim.Relation` | `Aim` |
+| Written | `R.range`, `R.image A` | `range f`, `image f A` |
+| Interface and theorem files | paired by name: `Relation`, `FunctionGraph` | not paired: `Function.lean` against `Graph.lean` and `Image.lean` |
+| Reading list | `READINGS.MD` | none |
+| Proofs | 20 of 20 | 7 of 12 |
+| Size | domain, range, converse, image, preimage, single-valued, total | graph, range, image, preimage; the rest parked by his word of 9 December |
+
+`Graph.lean` in `Aim/Functions` also declares two theorems in
+`namespace Relation` (`total_and_singleValued_iff`,
+`exists_graph_eq`). That follows the rule (the namespace is the type,
+not the folder) and they need `graph`, so they cannot sit in
+`Aim/Relations`.
+
+**Answer given.** Functions follows the same rules and the design; it
+is not laid out wrongly. It is less comfortable to work in, because a
+bare function has no namespace of its own, and it is less finished.
+The clash is cured by writing `Relation.` in front of the relation
+lemma. Changes that would make the two folders match (renaming
+`Graph.lean`/`Image.lean`, a namespace for functions, a reading list)
+are his to decide; none was made.
+
+**Status:** answered. No project file changed.
+
+### Q235. "Is there a way to make a Function type that auto unfolds and is substitutable interoperable with the lean Function" (12 December 2026)
+
+**Yes: an `abbrev`.** The same device as `Relation`, `Collection` and
+`BinaryOperation` in this project.
+
+```lean
+abbrev Function (X : Type u) (Y : Type v) : Type (max u v) := X → Y
+```
+
+`Function X Y` and `X → Y` are then one type. Lean unfolds an `abbrev`
+on its own wherever it needs to, so nothing is wrapped and nothing is
+converted. With it, a `namespace Function` holds `graph`, `range`,
+`image` and `preimage`, as `namespace Relation` holds the relation's.
+
+**Checked in scratch** (`FnAbbrev.lean`, `FnAbbrev2.lean`; failures in
+`FnAbbrevFail.lean`). Nothing was written into the project.
+
+What works:
+
+- `f : Function X Y` is applied as `f x`.
+- Dot notation: `f.range`, `f.image A`, `f.graph`.
+- A bare `g : X → Y` or a `fun` is accepted where `Function X Y` is
+  asked for, and a `Function X Y` where `X → Y` is asked for.
+  `f = g` between the two typechecks.
+- A lemma stated for `Function` applies to a bare function:
+  `Function.mem_range_iff.mp h`, and `rw [Function.mem_range_iff] at h`.
+- The lemma names no longer clash: `Function.mem_range_iff` and
+  `Relation.mem_range_iff`. Inside `namespace Function` the short name
+  is the function's, inside `namespace Relation` the relation's.
+- Lean's own `Function` names are still reached from inside `Aim`:
+  `g ∘ f`, `Function.comp`, `Function.const`, and `g.comp f`.
+- A second name on top: `abbrev Seq X := Function Nat X` gives
+  `a.range` for a sequence `a : Seq X`.
+
+What does not work, and why. Dot notation is chosen from how the type
+is written, not from what it unfolds to:
+
+- `g.range` for `g : X → Y` declared with the bare arrow: "The
+  environment does not contain `Function.range`".
+- `(g ∘ f).range` and `(fun n => n + 1).range`: the same. A type
+  ascription `(g ∘ f : Function X Z).range` does not cure it.
+- For those, the prefix form works: `Function.range (g ∘ f)`.
+
+**One thing to know.** If the project later declares its own
+`Function.Injective`, then inside `namespace Aim` that name means the
+project's. Lean's is still there as `_root_.Function.Injective`.
+
+**Against the design.** `architecture/relations-functions-maps.md`
+records three devices tried on 3 December 2026: a coercion to
+relations, dot notation on the bare arrow, and a wrapper structure
+`Fn`. It rejects the wrapper because every Lean function would have to
+be wrapped. An `abbrev` is not in that record; it wraps nothing, which
+was the objection. The namespace rule in `AGENTS.md` is kept, since
+`Function` would be the name of a type.
+
+**Not decided.** Whether to adopt it. Adopting means changing
+`Interface/Function.lean`, `Theorems/Graph.lean`, `Theorems/Image.lean`
+and the operation files under `Aim/Functions`, the design document, and
+the cards of FLASH-001 that quote these names.
+
+**Status:** answered. No project file changed.
+
+### Q236. "We will be declaring Injective etc ... later. Opinions on this recomendation" (12 December 2026)
+
+He pasted code from another source: `namespace William`, a
+`structure Function α β` with one field `toFun`, three coercion
+instances (`CoeFun`, `CoeHead`, `CoeTail`), and `domain`, `codomain`,
+`range`, `image`, `preimage`, `Injective`, `Surjective`, `Bijective`,
+`comp` in its namespace. This entry is an opinion on pasted code. No
+decision is made from it.
+
+**It compiles as pasted** (scratch `Wrap.lean`), and its examples pass.
+
+**What the probes show** (scratch `WrapProbe.lean`).
+
+1. It is a second type, not a name for `X → Y`. Q235 asked for a type
+   that unfolds on its own; this is the opposite. A coercion carries a
+   value across, and Lean inserts one only where it already knows the
+   type it wants.
+2. `Function.range bare` for `bare : Nat → Nat` fails: "Application
+   type mismatch … expected to have type `Function ?m.1 Nat`". So does
+   `bare.range`. With the `abbrev` of Q235 the first works.
+3. `funext x` on `f = g` fails: "could not unify the conclusion of
+   `funext`". A wrapped function is a structure, not a function.
+4. Goals show the field everywhere: `f.toFun 3 = 3`,
+   `(g.comp f).toFun x = g.toFun (f.toFun x)`.
+5. Two spellings of one thing: `g.comp f` and `⇑g ∘ ⇑f`. They are equal
+   by `rfl` and do not look alike, so `rw` with a lemma about one does
+   not find the other. `mk_apply` is the first of the bridge lemmas such
+   a wrapper needs.
+6. The last pasted example,
+   `Function.Injective (fun n : Nat => n + 1)`, does not use the
+   wrapper. With full names shown it is Lean's own
+   `Function.Injective`. So the file holds two notions of injective,
+   and which one is meant depends on the argument.
+7. `domain` and `codomain` are the set of everything on each side.
+   They carry no information.
+
+**Against the project.**
+
+- The design tried this wrapper on 3 December 2026 as `Fn` and rejected
+  it: it holds nothing `f` does not, and every Lean function would have
+  to be wrapped (`architecture/relations-functions-maps.md`). The
+  wrapper that does carry information is `Map A B`, with its domain and
+  codomain sets.
+- The pasted code declares its own `Set` as a predicate and defines
+  `range`, `image`, `preimage` by `fun b => …`. The project rule is
+  set-builder and membership lemmas.
+- `range` is not the range of the graph, so the one shared concept of
+  range for relations and functions is lost.
+- It uses `variable` and Greek letters; his rule is `{X : Type u}` in
+  every theorem.
+
+**What is good in it.** One namespace for `Injective`, `Surjective`,
+`Bijective`, `comp`, and dot notation on anything declared with the
+type. The `abbrev` gives both without the costs above.
+
+**The `abbrev` with a project `Injective`** (scratch `AbbrevInj.lean`).
+
+- `f : Function X Y`, then `f.Injective` is `Aim.Function.Injective`.
+- `g : X → Y` declared bare, then `g.Injective` is Lean's
+  `_root_.Function.Injective`, with no warning. The prefix form
+  `Function.Injective g` inside `Aim` is the project's.
+- The two statements are equivalent, and a proof of one is turned into
+  the other in one line.
+- `funext` works, and goals show no field: `g.comp f x = g (f x)`.
+- The rule that avoids the mix: declare functions as `Function X Y` in
+  statements. The wrapper has the same two notions (point 6), so it
+  does not remove this.
+
+**Opinion given.** Not the wrapper. The `abbrev` of Q235 if a
+`Function` type is wanted.
+
+**Status:** opinion given. Nothing decided, nothing changed.
+
+### Q237. "Can we have a construction and an interface and satisfies like set?" (12 December 2026)
+
+**Yes.** It compiles in scratch (`FnContract.lean`), with no `sorry`.
+Nothing was written into the project.
+
+**The set pattern** (`architecture/set-interfaces.md`): a contract
+class, constructions under `Constructions/<Name>/`, a certificate under
+`Constructions/<Name>/Satisfies/`, and one concrete type that the rest
+of the project uses. No theorem outside carries the class.
+
+**The same for functions.** It is closest to the ordered pair, which
+has Lean's pair and the Kuratowski pair.
+
+| Role | For functions |
+|---|---|
+| Contract | `FunctionInterface X Y F`: `F` represents the functions from `X` to `Y` |
+| Construction 1 | Lean's function: `abbrev Function X Y := X → Y` (Q235). The one the project uses |
+| Construction 2 | a function built from sets: a relation with proofs that it is total and single-valued |
+| Certificates | one instance of the contract for each |
+
+**The contract tested**, three primitives that mirror membership,
+comprehension and extensionality for sets:
+
+```lean
+class FunctionInterface (X : Type u) (Y : Type v) (F : Type w) where
+  apply : F → X → Y
+  ofRule : (X → Y) → F
+  apply_ofRule : ∀ (r : X → Y) (x : X), apply (ofRule r) x = r x
+  ext : ∀ {f g : F}, (∀ x : X, apply f x = apply g x) → f = g
+```
+
+- **application**: a function has a value at each `x`;
+- **a function from every rule**: as every property gives a set;
+- **extensionality**: two functions with the same values are equal.
+
+The choice of primitives is his. A second form, not tested, states the
+contract with the graph and no Lean arrow: a total single-valued
+relation from each function, and a function from each such relation.
+
+**The certificates.**
+
+- Lean's function: application is `f x`, the rule is the function
+  itself, extensionality is `funext`. Three short proofs.
+- The function built from sets: the value at `x` is
+  `Classical.choose (F.total x)`, the one `y` with `(x, y)` in the
+  graph. `ofRule r` is `graph r` with `graph_total r` and
+  `graph_singleValued r`. Extensionality uses single-valuedness and
+  `Set.ext`. This is the mathematics of the hole he has next,
+  `total_and_singleValued_iff`, and of `exists_graph_eq`. It depends on
+  `Classical.choice`; the design's requirement 7 asks that such places
+  be marked.
+
+**One model.** `ofRule (apply f) = f` was proved from the contract
+alone. So any representation is in one-to-one correspondence with
+Lean's functions, as for sets, and for the same reason no theorem
+downstream should carry `[FunctionInterface X Y F]`. The project keeps
+using the concrete type.
+
+**What it does and does not settle.**
+
+- It gives the `abbrev Function` a home, as the typed set is the home
+  of `Set`, and with it the namespace of Q234 and Q235.
+- It makes the textbook function, a set of pairs, a real second
+  construction with a proved certificate.
+- The contract by itself does not fix any name clash. The `abbrev`
+  does that.
+
+**Against the design.** `architecture/relations-functions-maps.md`,
+"Interface, contract and certificates", gives two reasons why
+`Aim/Relations` has no contract: a relation is a set and adds no
+primitive, and Lean has no relation type to certify against. Neither
+holds for functions: a function has application, and Lean has a
+function type.
+
+**His own rule.** Prove what is stated before building the next thing.
+`Aim/Functions` has five open holes, and the fifth is the heart of the
+second certificate.
+
+**Status:** answered. Not decided, not in the backlog, no project file
+changed.
+
+### Q238. "Is this substitutable for lean's?" (12 December 2026)
+
+Asked of the contract and two constructions of Q237. Checked in scratch
+(`FnSubst.lean`).
+
+**Construction 1, the `abbrev`: yes, completely.** It is Lean's
+function under another name. `Function X Y = (X → Y)` holds by `rfl`.
+A `Function X Y` goes where `X → Y` is asked for and the reverse, with
+no conversion. `#eval` gives `6` for `double 3`.
+
+**Construction 2, the function built from sets: no.** It is a
+different type. It carries the same information, and every crossing is
+written out.
+
+- `F x` fails: "Function expected".
+- Passing `F` where `X → Y` is asked for fails: "Application type
+  mismatch". `F.apply` is the Lean function and is accepted.
+- Passing a Lean function `g` where a `GraphFunction` is asked for
+  fails the same way. `FunctionInterface.ofRule g` is accepted.
+- The round trip `apply (ofRule g) = g` is not `rfl` ("Type mismatch").
+  It is a theorem, proved with `funext` and `apply_ofRule`.
+- It does not compute. `#eval doubleG.apply 3` is refused because
+  `apply` depends on `Classical.choose`, and `doubleG.apply 3 = 6` is
+  not `rfl`; it is proved by `apply_ofRule`.
+
+A `CoeFun` instance would make `F x` typecheck. It would not make the
+round trip `rfl` or make it compute.
+
+**A generic `F` under the class: no**, for the same reasons; values are
+`FunctionInterface.apply f x`.
+
+**This is the same picture as sets and pairs.** The project uses the
+typed set and Lean's pair everywhere. The ZFC set and the Kuratowski
+pair are second constructions with certificates and are not what other
+files are written with. Here the `abbrev` is the one that is used, and
+the function built from sets is the certificate that the textbook
+definition gives the same thing.
+
+**Status:** answered. No project file changed.
+
+### Q239. "Does mathlib use leans built in function exclusively?" (12 December 2026)
+
+Checked against the Mathlib sources in `validation/mathlib`.
+
+**For a plain function: yes.** Mathlib has no wrapper and no second
+name for `α → β`. Everything about an ordinary function takes the bare
+arrow:
+
+- `Function.Injective`, `Surjective`, `Bijective`
+  (`Logic/Function/Defs.lean`; `Injective` and `Surjective` are in Lean
+  core);
+- `Set.image f s`, `Set.preimage f s`, `Set.range f`
+  (`Data/Set/Defs.lean`, `Data/Set/Operations.lean`), in the namespace
+  `Set`, not `Function`;
+- a function on a set: the bare function with a predicate,
+  `Set.MapsTo f s t`, `Set.InjOn f s`. There is no `Map A B`.
+
+**It has many other function-like types, each a structure.** A new type
+is made only where the function carries something extra:
+
+- `Equiv`, written `α ≃ β`: a function with a two-sided inverse;
+- `Function.Embedding`, `α ↪ β`: a function with a proof it is
+  injective;
+- `MonoidHom`, `RingHom`, `LinearMap`, `OrderHom`, `ContinuousMap`: a
+  function with a proof it preserves a structure;
+- `Finsupp`, `α →₀ M`: a function that is zero off a finite set;
+- `PFun`, `α →. β`: a partial function, defined as `α → Part β`.
+
+These are the wrapper pattern of Q236, used where the wrapper holds
+information. They are tied back to plain functions by one class,
+`DFunLike` (`FunLike`), which gives each the coercion that lets
+`f x` be written (`Data/FunLike/Basic.lean`).
+
+**Functions as sets of pairs exist in two places.**
+
+- `Data/Rel.lean` has `Function.graph f` and proves
+  `f '' s = (Function.graph f).image s` and the preimage form. That is
+  a theorem in Mathlib and the definition in this project. The same
+  file has `(∃! f, Function.graph f = R) ↔ ∀ a, ∃! b, a ~[R] b`, the
+  Mathlib form of his hole `total_and_singleValued_iff`.
+- `SetTheory/ZFC/Basic.lean` has `ZFSet.IsFunc x y f`: `f` is a subset
+  of `x × y` relating each element of `x` to exactly one element of
+  `y`. This is the textbook function inside the ZFC model. It is not
+  used by the rest of Mathlib.
+
+**Against Q235 to Q238.** Mathlib has nothing like the `abbrev
+Function`, and no contract class for functions. Its bundled types
+match his `Map A B` and his future homomorphisms in kind. A contract
+with two constructions would be his own, as `SetInterface` is.
+
+**Status:** answered. No project file changed.
+
+### Q240. "what about this opinion" (bundling a function in a structure with `CoeFun`) (12 December 2026)
+
+He pasted a second piece from another source: bundle `toFun : α → β` in
+a `structure` with extra fields, add a `CoeFun` instance so `f x`
+works, build further with `extends`, and tag with `@[ext]`. This entry
+is an opinion on pasted text. No decision is made from it.
+
+**It is accurate, and it answers a different question.** It describes
+how to make a function that carries something extra. It is not a way
+to make a `Function` type that stands in for Lean's (Q235, Q238). The
+first pasted wrapper (Q236) was this pattern with nothing extra in it,
+which is why it had costs and no gain.
+
+**Checked in scratch** (`Bundle.lean`, with `Aim.Set` for its `Set`).
+Every example compiles.
+
+- "`α → β` is a primitive type, so fields cannot be added to it":
+  true.
+- `ext x` on the `Hom` example works and leaves
+  `f.toFun x = g.toFun x`. The generated `Hom.ext` asks only for
+  `x.toFun = y.toFun`; the proof field is not asked for, as its note
+  says.
+- One comment is wrong: an extended structure does not inherit
+  `CoeFun`. Without the second instance `op x` fails with "Function
+  expected". The text does then write that instance.
+- Mathlib does not write a `CoeFun` instance per structure. It writes
+  one `FunLike` instance per structure and gets the coercion from that
+  (Q239). Without Mathlib, `CoeFun` directly is what there is.
+
+**The `Operation` example is the part to be careful with.** It puts
+the domain and codomain sets in as fields beside a function on the
+whole type.
+
+- Two operations that agree on the domain and differ outside it are
+  unequal. Checked: with an empty domain, `fun _ => 0` and `fun _ => 1`
+  give `op0 ≠ op1`. The design's requirement 6 is that a value outside
+  the domain never affects a statement about a map.
+- The type `Operation α β` does not say which sets. Two operations
+  with different domains have one type, so "compose these two" needs a
+  proof at each use that the sets match.
+- The design's `Map A B` avoids both: the sets are parameters of the
+  type, and the function is on the subtype `{x // x ∈ A}`
+  (`architecture/relations-functions-maps.md`, lines 500 to 502).
+- "Operation" already means something else in the project
+  (`BinaryOperation`).
+
+**Where the pattern belongs in this project.** `Map A B`, and later
+homomorphisms and isometries: types where the structure holds
+information. No file under `Aim/` has a `toFun` field yet.
+
+**What the text leaves out**, measured in Q236: a bare function is not
+accepted where the structure is asked for unless a coercion the other
+way is added; goals show `toFun`; `funext` does not apply directly;
+composition has two spellings.
+
+**Opinion given.** Correct as a description of bundling. Use it for
+`Map A B` and structure-preserving maps, with the sets as parameters.
+Not for the plain function.
+
+**Status:** opinion given. Nothing decided, nothing changed.
+
+### Q241. "In the end this is like the kur pair, and the zfc set … Is it even possible to prove what we will need to prove on a lean function without passing in other info?" (12 December 2026)
+
+**His direction, in his words:** "we should change this to that. Have
+the fancy function in a construction, and a thin wrapper around a
+LeanFunc like the leannat. Just an abbrev. Prove the things in the
+other construction." Recorded in the backlog as **SET-006**, planned,
+with Claude's reading marked as a reading. Nothing written in the
+project.
+
+**The question: yes, for almost everything.** Checked in scratch
+(`BareFn.lean`), every proof taking only `f`.
+
+**Why.** A function built from sets has to carry two proofs, that it
+is total and that it is single-valued, and equality needs a third
+fact. A Lean function `f : X → Y` has all three from its type:
+
+- total: `f x` exists for every `x : X` (his `graph_total f`);
+- single-valued: `f x` is one value (his `graph_singleValued f`);
+- extensional: `funext`.
+
+Both of his theorems take `f` and nothing else. That is the answer in
+small: the type does the work the fields do in the other
+construction.
+
+**Proved from `f` alone in scratch:** the textbook membership forms of
+range, image and preimage (his four holes in `Image.lean`); preimage
+of a union and of an intersection; image of a union; a composite of
+injective functions is injective; surjective exactly when the range is
+everything; a bijection has an inverse.
+
+**Where more is needed. Three different things.**
+
+1. *An axiom, not an argument.* Producing a function, from a relation
+   or as an inverse, uses `Classical.choice`. `exists_inverse` takes
+   only `f` and its two properties and depends on that axiom. His hole
+   `total_and_singleValued_iff` is the same.
+2. *A real extra argument.*
+   - A left inverse of an injective function needs an element of `X`
+     to send the unused values to. Without it the statement is false:
+     the function from `Empty` to `Unit` is injective and there is no
+     function back (both checked).
+   - Anything about a domain or codomain that is a set smaller than
+     the type: restricting, "onto `B`", an inverse on a set. The type
+     `X → Y` does not hold the set. This is what `Map A B` is for.
+3. *Ordinary hypotheses.* Injective, monotone, continuous,
+   structure-preserving. These are statements about `f`, passed as
+   hypotheses as a textbook does.
+
+**On "like the leannat".** `LeanNat` is `def LeanNat : Type := Nat`,
+a `def`. For the function he said "Just an abbrev", and that is needed:
+only an `abbrev` is used interchangeably with `X → Y` (Q235, Q238).
+The natural numbers are then used through their class; sets through
+the concrete type. Which of the two the functions follow is recorded
+as not decided, with Claude's recommendation for the concrete type.
+
+**Status:** answered; direction recorded as SET-006. No Lean changed.
+
+### Q242. "what happens if i assign something I know is not single valued to leans function like x2 + y2 = 1 … will it reject it?" (12 December 2026)
+
+**Yes, and earlier than a check: it cannot be written.** Tested in
+scratch (`Circle.lean`) with the circle over Lean's integers,
+`circle : Relation Int Int := {p | p.1 * p.1 + p.2 * p.2 = 1}`.
+
+**1. Handing the relation to a function type.**
+`def f : Int → Int := circle` gives
+
+> Type mismatch: `circle` has type `Relation Int Int` but is expected
+> to have type `Int → Int`
+
+A set of pairs and a function are different types. Lean does not look
+at whether the pairs are single-valued; it stops at the type.
+
+**2. Why there is nothing to check.** A Lean function is written as a
+rule, `fun x => …`, and a rule gives one value for each input. There is
+no syntax that gives two. The nearest thing is two patterns for one
+input:
+
+```lean
+def g : Int → Int
+  | 0 => 1
+  | 0 => -1
+  | n => n
+```
+
+Lean reports "Redundant alternative: Any expression matching `0` will
+match one of the preceding alternatives". The first line wins; the
+second is refused as dead.
+
+**3. The function built from sets is where a check exists, and the
+check is a proof.** `GraphFunction` asks for `total` and
+`singleValued`. For the circle neither proof can be written, because
+both statements are false, and both were proved false:
+
+- `¬ circle.SingleValued`: `(0, 1)` and `(0, -1)` are both on it;
+- `¬ circle.Total`: no `y` has `2 * 2 + y * y = 1`.
+
+`⟨circle, sorry, sorry⟩` is accepted with the warning "declaration
+uses `sorry`". That is the only way in, and it is marked. It was also
+proved that no `GraphFunction` has the circle as its graph.
+
+**4. Getting a function out of a many-valued relation.** For a
+relation that is total and two-valued, `y * y = x * x`:
+`pick x := Classical.choose (pm_total x)` is a Lean function. It is one
+branch chosen from the relation, not the relation:
+
+- `graph pick ⊆ pm` (proved);
+- `graph pick ≠ pm` (proved: the graph is single-valued, `pm` is not);
+- it is `noncomputable`: `#eval pick 1` is refused. Nothing says
+  whether `pick 1` is `1` or `-1`.
+
+For the circle even this fails, since `Classical.choose` needs the
+proof of totality and there is none. What a textbook does is the same:
+it takes a branch, `fun x => sqrt (1 - x^2)` on `[-1, 1]`, and that is
+a `Map` on a set, not a function on the whole type.
+
+**In one line.** Lean's function cannot hold a many-valued thing, so
+it never has to reject one. The construction from sets can be offered
+one, and it is refused because the proof cannot be given.
+
+**Status:** answered. No project file changed.
+
+### Q243. "with the lean function how do i handle the union of the images etc... theorems. How does mathlib do it?" (12 December 2026)
+
+**How it is stated.** For a bare `f : X → Y`, with sets on both sides
+of the equation. Nothing about `f` is passed beyond `f`:
+
+```lean
+theorem image_union {X : Type u} {Y : Type v} (f : X → Y) (A B : Set X) :
+    image f (A ∪ B) = image f A ∪ image f B
+```
+
+The function is one thing and its image is a set; the theorem is an
+equation between sets, so the proof starts with `Set.ext` and works on
+memberships.
+
+**Two ways to prove it in this project**, both checked in scratch
+(`BareFn.lean`, `ImageLaws.lean`).
+
+1. *Direct.* `Set.ext`, then the function's membership lemma
+   (`mem_image_iff` of `Image.lean`, one of his four holes) and
+   `Set.mem_union_iff`. The same shape as his `range_union`.
+2. *Once for relations, then one line.* Because `image f A` is defined
+   as `(graph f).image A`, a law proved for every relation gives the
+   function's law by unfolding:
+
+   ```lean
+     unfold image
+     exact Relation.image_union (graph f) A B
+   ```
+
+   A law that needs the function to be single-valued cites the theorem
+   that says so:
+
+   ```lean
+     unfold preimage
+     exact Relation.preimage_inter (graph_singleValued f) B C
+   ```
+
+   This is where the property of a function enters. It is cited, not
+   passed in (Q241).
+
+**Which laws hold for every relation and which need a function.**
+
+| Law | Every relation | Needs |
+|---|---|---|
+| image of a union | yes | |
+| image of an intersection, `⊆` only | yes | equality: injective |
+| preimage of a union | yes | |
+| preimage of an intersection | `⊆` only | single-valued for `=` |
+| preimage of a difference | | single-valued |
+| preimage of a complement | | total and single-valued |
+| `image f (preimage f T) ⊆ T` | | single-valued |
+| `S ⊆ preimage f (image f S)` | | total |
+
+The design lists these under "Laws to state"
+(`architecture/relations-functions-maps.md`). None is stated under
+`Aim/` yet.
+
+**How Mathlib does it** (`Mathlib/Data/Set/Image.lean`,
+`Data/Set/Operations.lean`, `Data/Set/Lattice/Image.lean`).
+
+- Stated for a bare function, with notation `f '' s` for the image and
+  `f ⁻¹' s` for the preimage, in the namespace `Set`:
+  `Set.image_union (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t`.
+- Mathlib defines image and preimage directly by set-builder,
+  `preimage f s := {x | f x ∈ s}`, not through a graph. So the
+  membership lemmas `mem_image` and `mem_preimage` are `Iff.rfl`, and
+  the preimage laws are `rfl`: `preimage_union`, `preimage_inter` and
+  `preimage_compl` each have the one-word proof `rfl`.
+- `image_union` is proved by a tactic that searches (`grind`);
+  `image_inter_subset` from monotonicity; `image_inter` takes the
+  hypothesis `(H : Injective f)`.
+- The indexed forms are `image_iUnion` and `preimage_iUnion`.
+- The link between the two: `image_subset_iff : f '' s ⊆ t ↔ s ⊆ f ⁻¹' t`,
+  with `image_preimage_subset` and `subset_preimage_image` from it.
+- Mathlib's `Data/Rel.lean` proves afterwards that
+  `f '' s = (Function.graph f).image s`. In this project that equation
+  is the definition, and the textbook form is the theorem.
+
+**The difference in one line.** Mathlib's preimage laws are true by
+unfolding, so it writes `rfl`. Here the rule is to cite membership
+lemmas, so each is a short proof by `Set.ext`, or one line from the
+relation's law.
+
+**Status:** answered. No project file changed.
+
+### Q244. "Give me your honest opinion" (12 December 2026)
+
+Asked after Q234 to Q243, on the function layout. This entry is
+Claude's opinion, asked for. It decides nothing.
+
+**The opinion, in order of how sure Claude is.**
+
+1. *The five holes first.* The four in `Image.lean` and
+   `total_and_singleValued_iff` are needed under every layout
+   discussed, and their statements survive a rename. Tonight three
+   proofs were finished and then ten questions went to layout; none of
+   the ten changed a theorem he has to prove. His own rule is to prove
+   before scaffolding.
+2. *The function built from sets is worth doing.* It is the definition
+   in the books he is reading, it is small (one structure, one
+   certificate), and its hard step is the hole he has next. It is real
+   mathematics: unique choice.
+3. *The `abbrev` is a modest gain, and now is the cheap time.* It
+   gives a namespace and dot notation, and it takes `range`, `image`
+   and `preimage` off the top level of `Aim`, where bare names that
+   general will collide later. `Aim/Functions` has four definitions
+   and about a dozen theorems, so the move is mechanical today. The
+   costs are real: a habit (declare `Function X Y`, or dot notation
+   picks Lean's own names without warning), and one more step away
+   from Mathlib, which uses the bare arrow and `Set.image`. The name
+   clash that started this (Q234) is cured by typing `Relation.`; the
+   clash alone would not justify the change.
+4. *The contract class is ceremony.* It has one model, no theorem will
+   ever assume it, and its `ofRule` field already mentions Lean's
+   arrow, so it says "be in one-to-one correspondence with `X → Y`" in
+   more words. Stating the certificate directly against Lean's
+   function, as two round-trip theorems, says the same and matches his
+   own words ("a construction that satisfies the lean type"). The
+   class is harmless and consistent with sets and pairs; Claude would
+   leave it out.
+5. *The wrapper structures (Q236, Q240) are not a decision for now.*
+   They are the right tool for `Map A B` and for homomorphisms, and
+   neither is being written.
+6. *SET-005, citing lemmas in `Relation.lean`, is style.* The proofs
+   are correct. Do it when a file is open for another reason.
+
+**What Claude is not sure of.** Whether the dot-notation habit in
+point 3 is a nuisance in practice; it has only been tested in scratch,
+not lived with. And whether a project `Function` namespace that sits
+in front of Lean's inside `Aim` will confuse more than it helps once
+`Injective` and `comp` are declared.
+
+**Suggested order:** the five holes; then the `abbrev` move in one
+sitting; then the second construction with its certificate; the class
+only if he still wants it then.
+
+**Status:** opinion given. Nothing decided, nothing changed.
+
+### Q245. "This is Astra 6.3s opinion" (an `abbrev` for the function type) (12 December 2026)
+
+He pasted a third piece from another AI. It recommends
+`abbrev Function (α : Sort u) (β : Sort v) := α → β`, with `range`,
+`image`, `preimage`, `Injective`, `Surjective`, `Bijective` in its
+namespace, and a table comparing `abbrev`, `def` and a structure. This
+entry is an opinion on pasted text. No decision is made from it.
+
+**It is right on the main point, and it is the same recommendation as
+Q235.** What he wants is one type under two names, and `abbrev` gives
+that.
+
+**Checked.** The whole piece compiles in the `validation/mathlib`
+package (scratch `AstraMathlib.lean`), every example included:
+`William.add = Nat.add := rfl`, `range f = Set.range f := rfl`,
+`Injective f ↔ Function.Injective f := Iff.rfl`. The table's column
+for `def` was tested without Mathlib (scratch `DefFn.lean`) and is
+accurate: a `def` is callable, interchangeable both ways, takes dot
+notation and `funext`; it fails only where Lean looks for a class
+instance (`Inhabited (Fn Nat Nat)` is not found; with `abbrev` it is).
+
+**What does not carry over to this project.**
+
+- The agreements "by `rfl`" with Mathlib hold because its definitions
+  are copies of Mathlib's, on Mathlib's `Set`. Here `range f` is
+  `(graph f).range` on `Aim.Set`, a different set type, and the core
+  imports no Mathlib. "Existing proofs can be reused directly" is not
+  true for `Aim/`. Agreement with Mathlib is the job of
+  `validation/mathlib` (SET-003).
+- It defines sets and the three notions directly, not through the
+  graph, so the link to relations is absent.
+- `domain` and `codomain` are again the set of everything (Q236).
+- `variable` and Greek letters; his form is `{X : Type u}` in each
+  theorem.
+- `Sort` in place of `Type` lets the type hold implications between
+  propositions as well. Harmless, and not needed here.
+
+**What it leaves out**, both confirmed again in this run:
+
+- Dot notation follows how the type is written. Inside its namespace,
+  `f.Injective` for `f : Nat → Nat` is Lean's
+  `_root_.Function.Injective`; for `f : Function Nat Nat` it is
+  `William.Function.Injective`. `f.range` for a bare `f` fails. The
+  text uses only the prefix form and never meets this.
+- Inside the namespace the project's `Function` sits in front of
+  Lean's. All of its examples that mention Lean's `Function.Injective`
+  are written outside the namespace.
+
+**On "like the leannat".** `LeanNat` is a `def`. By the table and the
+test, a `def` would do nearly everything for functions too; the
+`abbrev` is still the better choice because class instances are found
+through it.
+
+**Opinion given.** Agrees with Q235 and Q244 point 3. Take the idea
+(`abbrev`, own namespace). Do not take the definitions as written.
+
+**Status:** opinion given. Nothing decided, nothing changed.
+
+### Q246. A pasted review of the whole repository at `00e125d` (12 December 2026)
+
+He pasted a long review from another AI and asked for it to be looked
+at. This entry is an opinion on pasted text. No decision is made from
+it and nothing was added to the backlog.
+
+**Its facts were checked, and they hold.** Each file and line it cites
+exists and says what it reports. Its three mathematical claims were
+tested in scratch (`Review.lean`), and all compile.
+
+| Its point | Checked | Claude's view |
+|---|---|---|
+| A. `Max` and `Min` instances ask only for `[LE X] [LEDecidable X]` (`MinMax.lean` 18 to 22) | True. With equality as the order on two elements, `max left right = left`, and `right ≤ max left right` is false | Real, small. Every theorem about `max` already asks for `TotalOrder`. Changing the instance also changes `max_def` |
+| B. `IsMaximal` is `a ∈ S ∧ ∀ x ∈ S, a ≤ x → a = x` with only `[LE X]` (`Bounds.lean` 185) | True. With every element below every other on two elements, `left` is greatest and neither element is maximal | Half the story. His theorem `IsGreatest.isMaximal` already asks for `[IsLEAntisymm X]`, which is exactly the law that fails in that example. The definition is Davey and Priestley's, written for partial orders. Mathlib's `Maximal` ends in `y ≤ x` |
+| C. `0⁻¹` is left free, so two constructions of the reals can differ there and no map preserving `⁻¹` everywhere joins them | The argument is correct. `ERRATA.md` E-05 records the choice, not this consequence. No isomorphism of fields is defined in the project yet | The sharpest point in the review. Nothing is wrong today. It has to be settled when the constructions of the reals are compared |
+| D. Order on the natural numbers sits above multiplication and exponentiation in the class chain | True; the file says so | Structural, low priority |
+| Proofs unfold where a lemma exists; `graph_singleValued` | True. Its proposed two-line proof compiles | Same finding as SET-005. `Membership.lean` has `change` and `conv … whnf` at lines 61, 90, 110, 132, 151, 170 |
+| Names like `gg`, `kk`, `qq`, `hh` | True, about 86 lines under `Aim/` | Fair |
+| `R2` and `R3` ask for `CompleteOrderedField` to be a vector space | True | Right mathematically. Whether `R2` is "the real plane" by intent is his form (his word on normed spaces) |
+| Topology: keep binary intersection, do not change to finite | Correct: with the whole space open, finite intersections follow by induction | Agree. Stating "finite" also needs CARD-001, which is not built |
+| Functions: an `abbrev`, keep the graph definitions, no wrapper | Same conclusion as Q235, Q236, Q244 | Agree |
+| First milestone: the recursion theorem on a Peano system | That is IND-001 layer 3 in the backlog. Layer 2 is his next hole, `total_and_singleValued_iff` | It recommends what the backlog already says |
+
+**What to discount.**
+
+- The praise and the table of grades at the end. They are not
+  checkable and carry no information.
+- It reviewed `00e125d`, before today's proofs in `Relation.lean`.
+- Its milestone list is one opinion on order. It does not know his
+  direction of 9 December (relations and functions first, from the
+  reading) or the target of 11 December.
+- Not checked by Claude: what it says about `tests/MetricFit.lean` and
+  the generated-set file beyond that they exist.
+
+**What it has in common with Q244.** Its "biggest risk" is the one
+named there: time going to the architecture of mathematics and not to
+mathematics.
+
+**If any of it is taken up, the three worth writing down** are C (when
+constructions of the reals are compared), B (before more is built on
+`IsMaximal`), and A (small). His rule is that nothing is recorded from
+another AI's text without his word.
+
+**Status:** opinion given. Nothing decided, nothing changed.
+
+### Q247. "Add all three" (12 December 2026)
+
+His word, in answer to the question whether to put the three
+definition points of Q246 in the backlog. Added to the root `TODO.md`:
+
+- **ORD-003**, planned: `Max` and `Min` are declared for orders that
+  are not total (`MinMax.lean` 18 to 22).
+- **BND-002**, planned: `IsMaximal` and `IsMinimal` on an order that is
+  not antisymmetric (`Bounds.lean` 185 and 193).
+- **ALG-004**, deferred: the inverse at zero and what an isomorphism of
+  fields must preserve. Revisit when the first isomorphism of fields is
+  defined or the real numbers get a second construction.
+
+Each records the scratch check of 12 December, what already holds (no
+false statement is proved in any of the three), the candidate fixes,
+and that the choice among them is not decided. No Lean was changed.
+
+**Status:** recorded.
+
+### Q248. "How does the Math we have with functions interact with relations and with function calls … I would have assumed our function would know the old function be able to do calls" (12 December 2026)
+
+He pasted his start on the function's `mem_range_iff`
+(`Aim/Functions/Theorems/Image.lean`; not yet saved into the file):
+
+```lean
+    intro hR
+    rw [range] at hR
+    obtain ⟨x, hX⟩ := hR
+    exact ⟨x, hX⟩
+```
+
+**The error** (scratch `FnRange.lean`), at `exact ⟨x, hX⟩`:
+
+> Application type mismatch: The argument `hX` has type
+> `(x, y) ∈ graph f` but is expected to have type `f x = y`
+
+State there: `hX : (x, y) ∈ graph f`, goal `∃ x, f x = y`.
+
+**The picture.** There is one function, Lean's `f : X → Y`. "Our
+function" is not a second object. What the project adds is sets made
+from `f`:
+
+- `f x` is a call. It is a value of type `Y`.
+- `graph f` is a set of pairs, `{p | p.2 = f p.1}`. The call is inside
+  this definition, and this is the only place a call appears.
+- `range f` is `(graph f).range`, a set of elements of `Y`. It is
+  defined from the pairs and mentions no call.
+
+So a statement about `range f` talks about pairs in a set. A statement
+`f x = y` talks about a call. They are different kinds of statement,
+and one lemma is the door between them:
+
+`mem_graph_iff : (x, y) ∈ graph f ↔ y = f x` (`Graph.lean`, proved by
+him).
+
+A set does not run the function. Membership in `graph f` is a
+proposition; `mem_graph_iff` is what says that proposition is the
+equation about the call.
+
+**The chain for this theorem**, one lemma for each step (states from
+the scratch run):
+
+| Statement | Step to the next |
+|---|---|
+| `y ∈ range f` | `rw [range]` (or `unfold range`) |
+| `y ∈ (graph f).range` | `Relation.mem_range_iff` |
+| `∃ x, (x, y) ∈ graph f` | `obtain`, then `mem_graph_iff` on the piece |
+| `y = f x` | `.symm` |
+| `f x = y` | |
+
+**What his four lines did.** `rw [range]` took the first step.
+`obtain` on `y ∈ (graph f).range` took the second by unfolding (the
+kind of line SET-005 lists); the citing form is
+`rw [Relation.mem_range_iff] at hR` first. The prefix matters: inside
+this theorem the short name `mem_range_iff` is the theorem itself
+(Q234). He stopped one step short: `hX` is still about a pair.
+
+**Two things missing before the `exact`.**
+
+1. `mem_graph_iff` on `hX`, to turn the pair into the equation.
+2. The equation comes out as `y = f x` and the goal wants `f x = y`:
+   `hX.symm`.
+
+**The second bullet** is the same chain read upwards: from `x` and
+`f x = y`, make `(x, y) ∈ graph f` with `mem_graph_iff.mpr` (flip the
+equation first), then hand `⟨x, …⟩` to `Relation.mem_range_iff.mpr`.
+
+**Why it is built this way.** `range f` could have been defined as
+`{y | ∃ x, f x = y}`, as Mathlib's `Set.range` is; then this theorem
+would be one line. The project's decision of 3 December was one
+definition of range, on relations, and this theorem is the price paid
+once: after it, every proof about `range f` cites
+`mem_range_iff` and works with calls, and never sees `graph`.
+
+**Status:** answered with hints. Proof left to him. No project file
+changed.

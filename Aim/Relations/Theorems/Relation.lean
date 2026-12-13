@@ -186,7 +186,39 @@ theorem subset_domain_sdiff {X : Type u} {Y : Type v} (R S : Relation X Y) :
 `domain_union`. -/
 theorem range_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
     (R ∪ S).range = R.range ∪ S.range := by
-  sorry
+  apply Set.ext
+  intro y
+  constructor
+  . --
+    intro hUnion
+    rw [mem_range_iff] at hUnion
+    obtain ⟨x, hx⟩ := hUnion
+    rw [Set.mem_union_iff] at hx
+    rw [Set.mem_union_iff]
+    rw [mem_range_iff, mem_range_iff]
+    rcases hx with hR|hS
+    . --
+      left
+      exact ⟨x, hR⟩
+    . --
+      right
+      exact ⟨x, hS⟩
+  . --
+    intro hUnion
+    rw [Set.mem_union_iff] at hUnion
+    rw [mem_range_iff, mem_range_iff] at hUnion
+    rw [mem_range_iff]
+    rcases hUnion with ⟨x, hR⟩ | ⟨x, hS⟩
+    . --
+      refine ⟨x, ?_⟩
+      rw [Set.mem_union_iff]
+      left
+      exact hR
+    . --
+      refine ⟨x, ?_⟩
+      rw [Set.mem_union_iff]
+      right
+      exact hS
 
 -- ## The converse
 
@@ -225,18 +257,49 @@ theorem domain_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
   constructor
   . --
     intro hyConvDom
-
-    sorry
+    rw [mem_domain_iff] at hyConvDom
+    --rw [mem_converse_iff] at hyConvDom
+    rw [mem_range_iff]
+    exact hyConvDom
   . --
     intro yR
-
-    sorry
+    rw [mem_domain_iff]
+    rw [mem_range_iff] at yR
+    exact yR
 
 /-- The converse of a union is the union of the converses. -/
 theorem converse_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
     (R ∪ S).converse = R.converse ∪ S.converse := by
-
-  sorry
+  apply Set.ext
+  intro xXy
+  constructor
+  . --
+    intro hInUnion
+    rw [mem_converse_iff] at hInUnion
+    rw [Set.mem_union_iff]
+    rw [mem_converse_iff]
+    rw [mem_converse_iff]
+    rw [Set.mem_union_iff] at hInUnion
+    exact hInUnion
+  . --
+    --rw [Set.mem_union_iff]
+    --rw [mem_converse_iff]
+    --rw [mem_converse_iff]
+    --rw [mem_converse_iff]
+    intro ha
+    rcases ha with hl | hr
+    . --
+      rw [mem_converse_iff]
+      rw [Set.mem_union_iff]
+      rw [mem_converse_iff] at hl
+      left
+      exact hl
+    . --
+      rw [mem_converse_iff]
+      rw [Set.mem_union_iff]
+      rw [mem_converse_iff] at hr
+      right
+      exact hr
 
 -- ## The image and the preimage of a set
 --
@@ -334,6 +397,7 @@ theorem mem_relation {X : Type u} {Y : Type v} (R : Relation X Y) :
     exact mem_image_iff
   . -- the preimage
     intro B x
+
     exact mem_preimage_iff
 
 end Relation

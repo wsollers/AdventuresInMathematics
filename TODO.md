@@ -437,6 +437,26 @@ Listing an item does not authorize work on it in an unrelated task.
   used as a type, composition, identity, restrictions, the fiber,
   `Injective`, `SurjectiveOn`. Not written: `Family.range F = range F`
   (true, proved in scratch; `Family.lean` does not import functions).
+- **Progress (12 December 2026): the five image and preimage holes in
+  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean) are
+  proved by the learner:** `mem_image_iff`, `mem_preimage_iff`,
+  `range_eq_image_univ`, `domain_eq_preimage_univ` and
+  `preimage_eq_image_converse`. He also stated `mem_relation`, the five
+  membership lemmas of the file joined by `∧` for use with
+  `simp only [mem_relation]`, and left its proof to Claude ("I leave
+  proof of mem_relation to you"); Claude wrote that proof. Evidence:
+  `lake build Aim.Relations.Theorems.Relation` succeeds, and the
+  conventions check passes. Three holes remain in the file:
+  `range_union`, `domain_converse` and `converse_union`. Proof count
+  after: Relations 17 of 20. His questions on the way are Q213 to Q224
+  of [the working notes](Aim/Topology/Topology/NOTES.md). The Lean is in
+  his commit `00e125d` ("relation").
+- Progress (12 December 2026, later): the learner proved the last three,
+  `range_union`, `domain_converse` and `converse_union`. The file has no
+  `sorry`. Evidence: `lake build Aim.Relations.Theorems.Relation`
+  succeeds with no `sorry` warning, the conventions check passes, and
+  `python scripts/proof_status.py` gives Relations 20 of 20. Notes Q227
+  to Q229. Not committed at the time of writing.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
@@ -525,6 +545,99 @@ Listing an item does not authorize work on it in an unrelated task.
   recorded; the agreed definitions and theorems are in the project and
   proved; `lake build` succeeds and `python scripts/check_conventions.py`
   passes.
+
+## SET-005 — `Relation.lean`: rework the lines that close by unfolding
+
+- **Status:** planned (the user, 12 December 2026: "add reworking these to
+  the todo"). Nothing is reworked yet.
+- **Scope:** in
+  [Relation.lean](Aim/Relations/Theorems/Relation.lean), every proof
+  compiles, and ten theorems have lines that close because Lean looks
+  inside a definition instead of through a cited membership lemma. Rework
+  those lines so that each cites its lemma, as the rule on sets in
+  `AGENTS.md` asks. The lines, as numbered on 12 December 2026:
+  - `mem_domain_iff` 34 and 38, `mem_range_iff` 49 and 53,
+    `mem_converse_iff` 240: `Set.mem_setOf_iff`;
+  - `subset_domain_prod_range` 60 (`Set.subset_def`), 64
+    (`Set.mem_prod_iff`), 66 and 68 (`Set.mem_setOf_iff`);
+  - `subset_prod_iff` 108: `Set.subset_def`;
+  - `domain_union` 134 and 138: `mem_domain_iff`;
+  - `domain_inter_subset` 152: `Set.mem_inter_iff`;
+  - `domain_converse` 263 and 268: `mem_converse_iff`;
+  - `converse_union` 290: `Set.mem_union_iff`;
+  - `range_eq_image_univ` 332, 333 and 338: `mem_range_iff`,
+    `mem_image_iff`;
+  - `domain_eq_preimage_univ` 349, 350 and 357: `mem_domain_iff`,
+    `mem_preimage_iff`;
+  - `preimage_eq_image_converse` 372 and 377: `mem_preimage_iff`,
+    `mem_converse_iff`.
+- **Completion condition:** a copy of the file with this line added after
+  `universe u v` compiles with no error:
+  `attribute [local irreducible] Set.Mem setOf Set.union Set.inter Set.diff Set.prod Set.Subset Set.univ domain range converse image preimage`.
+  The project file itself still builds with no `sorry`, and
+  `python scripts/check_conventions.py` passes.
+- **Evidence for the list:** that locked copy, compiled in scratch on
+  12 December 2026, fails at exactly these lines. Lines 66 and 68 were
+  hidden behind the failure at line 64 and are from reading. The table and
+  the method are in the working notes,
+  [Q230](Aim/Topology/Topology/NOTES.md).
+- **One worked example:** `preimage_eq_image_converse`, shown to the user
+  in the conversation and recorded in the working notes,
+  [Q231](Aim/Topology/Topology/NOTES.md). It is not in the project file.
+- **Not decided:** who writes the rework. Under the coach role the learner
+  writes the Lean under `Aim/` unless he asks otherwise in words. Whether
+  the locked-copy check becomes a script is also not decided.
+- **Not in scope:** other files. No other file has been checked this way.
+
+## SET-006 — Functions: a contract, Lean's function as an `abbrev`, and the function built from sets as a second construction
+
+- **Status:** planned (the user, 12 December 2026: "In the end this is like
+  the kur pair, and the zfc set. A construction that satisfies the lean
+  type. It should satisfy the math type but the closest we have is a lean
+  type. we should change this to that. Have the fancy function in a
+  construction, and a thin wrapper around a LeanFunc like the leannat. Just
+  an abbrev. Prove the things in the other construction."). Nothing is
+  written in the project.
+- **Scope (Claude's reading of those words, not yet confirmed by the
+  user):**
+  - Lean's function under a project name, `abbrev Function X Y := X → Y`,
+    as the construction the project is written with, laid out as
+    [LeanNat](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/LeanNat.lean)
+    and `LeanPair` are. It is an `abbrev` and not a `def`, so that it and
+    `X → Y` are used interchangeably;
+  - the function built from sets, a relation with proofs that it is total
+    and single-valued, as a second construction, as the Kuratowski pair
+    and the ZFC set are;
+  - a certificate for each. The proofs that carry content are in the
+    second construction.
+- **Completion condition:** the contract (if one is kept), the two
+  constructions and their certificates are in the project and compile;
+  the notions of [Function.lean](Aim/Functions/Interface/Function.lean)
+  and the theorems under `Aim/Functions/Theorems/` are stated for
+  `Function X Y` in `namespace Function`; `lake build` and
+  `python scripts/check_conventions.py` pass; the design
+  [relations, functions, operations, and maps](architecture/relations-functions-maps.md)
+  records the layout.
+- **Evidence that it can be done:** scratch files of 12 December 2026,
+  none in the project. A contract `FunctionInterface X Y F` (application,
+  a function from every rule, extensionality) with both certificates
+  compiles with no `sorry`; the second depends on `Classical.choice`.
+  From the contract alone, `ofRule (apply f) = f`. Working notes,
+  [Q235 to Q241](Aim/Topology/Topology/NOTES.md).
+- **Not decided:**
+  - what "satisfies" is stated against: a contract class as tested, or
+    Lean's function type directly ("A construction that satisfies the
+    lean type");
+  - the names (`Function`, `LeanFunction`, `GraphFunction`) and the
+    folders;
+  - whether later theorems use the concrete `Function X Y`, as with
+    `Aim.Set`, or carry the class, as with the natural numbers. Claude's
+    recommendation is the concrete type, for the reason given for sets;
+  - who writes it, and whether it comes before or after the five open
+    holes under `Aim/Functions` (his rule: prove before scaffolding).
+- **Depends on nothing new.** The second certificate uses
+  `mem_graph_iff`, `graph_total` and `graph_singleValued`, which are
+  proved.
 
 ## CARD-001 — Finite sets, equinumerosity, counting and countable sets
 
@@ -642,6 +755,27 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Context:** the working notes,
   [Q161 to Q164](Aim/Topology/Topology/NOTES.md).
 
+## ORD-003 — `Max` and `Min` are declared for orders that are not total
+
+- **Status:** planned (the user, 12 December 2026: "Add all three", after
+  a pasted review of the repository). No decision on the fix.
+- **The point:** [MinMax.lean](Aim/OrderTheory/MinMax.lean), lines 18 to
+  22, declares `Max X` and `Min X` for any `[LE X] [LEDecidable X]`, by
+  `if a ≤ b then b else a`. On an order that is not total the result need
+  not be above both arguments. Checked in scratch on 12 December 2026:
+  with equality as the order on a type with two elements,
+  `max left right = left`, and `right ≤ max left right` is false.
+- **What already holds:** every theorem about `max` and `min` in that file
+  after `max_def` and `min_def` asks for `TotalOrder`. No false statement
+  is proved.
+- **Completion condition:** a decision recorded here, and the file brought
+  in line with it. The candidate is to ask for `TotalOrder` in the two
+  instances and in `max_def` and `min_def`; joins and meets for partial
+  orders belong to LAT-001. `lake build` and
+  `python scripts/check_conventions.py` pass.
+- **Not decided:** whether to change the instances, and who writes it.
+- **Context:** working notes, [Q246](Aim/Topology/Topology/NOTES.md).
+
 ## BND-001 — The algebra of bounds and extrema, proved directly
 
 - **Status:** planned (the user, 11 December 2026: "There is a lot of
@@ -757,6 +891,34 @@ Listing an item does not authorize work on it in an unrelated task.
   folder AdvancedMath; its generator is
   `output/docs/bounds-and-extrema/build.py` (git-ignored). Extend the
   notes as statements are added.
+
+## BND-002 — `IsMaximal` and `IsMinimal` on an order that is not antisymmetric
+
+- **Status:** planned (the user, 12 December 2026: "Add all three", after
+  a pasted review of the repository). No decision on the fix.
+- **The point:** [Bounds.lean](Aim/OrderTheory/Bounds.lean), lines 185 and
+  193, defines `IsMaximal S a` as `a ∈ S ∧ ∀ x, x ∈ S → a ≤ x → a = x`,
+  with only `[LE X]`. This is the definition of Davey and Priestley, 1.23,
+  who work in partial orders. Where two different elements are each below
+  the other, an element can be greatest and not maximal. Checked in
+  scratch on 12 December 2026: with every element below every other on a
+  type with two elements, `left` is the greatest element of the whole
+  type and neither element is maximal.
+- **What already holds:** `IsGreatest.isMaximal` and `IsLeast.isMinimal`
+  in the same file ask for `[IsLEAntisymm X]`, the law that fails in that
+  example. No false statement is proved.
+- **Completion condition:** a decision recorded here among: keep the
+  definition and say in its comment that it is the notion for partial
+  orders; ask for antisymmetry in the definition; or use the form that
+  ends in `x ≤ a`, which Mathlib's `Maximal` uses and which agrees with
+  the present one on a partial order. The files brought in line with the
+  decision, `lake build` and the conventions check passing.
+- **Depends on it:** the theorems on maximal and minimal elements in
+  [Bounds.lean](Aim/OrderTheory/Bounds.lean), and the chain and antichain
+  statements in [Chains.lean](Aim/OrderTheory/Chains.lean), lines 239 to
+  262 and after. They are stated with the present definition.
+- **Not decided:** which of the three, and who writes it.
+- **Context:** working notes, [Q246](Aim/Topology/Topology/NOTES.md).
 
 ## LAT-001 — Lattices in order theory
 
@@ -1711,6 +1873,32 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Dependencies:** ALG-001, gap 1 (the bundle that joins `+` and `≤`).
   The order lemmas the proofs cite would be restated with the same weaker
   hypothesis; they are steps 4, 13 and 14 of the order of work in ANA-001.
+
+## ALG-004 — The inverse at zero, and what an isomorphism of fields must preserve
+
+- **Status:** deferred (the user, 12 December 2026: "Add all three", after
+  a pasted review of the repository).
+- **The point:** [Field.lean](Aim/Algebra/Structures/Field.lean) supplies
+  `x⁻¹` for every `x` and asks for the inverse law only for `x ≠ 0`, so
+  `0⁻¹` is left free. This is intentional and recorded as E-05 in
+  [ERRATA.md](Aim/Algebra/ERRATA.md). A consequence not recorded there:
+  two constructions that satisfy `CompleteOrderedField` can differ in
+  `0⁻¹`, and then no bijection that preserves `⁻¹` at every element joins
+  them, since it would send `0⁻¹` of one to `0⁻¹` of the other.
+- **Why it matters:** `AGENTS.md` asks that the constructions of the real
+  numbers (Dedekind cuts, Cauchy sequences, nested intervals) be related
+  by proved isomorphisms.
+- **Completion condition:** a decision recorded here and in E-05 among:
+  add `0⁻¹ = 0` to the contract, as Mathlib does; define the inverse only
+  on nonzero elements; or keep the contract and state that an isomorphism
+  of fields preserves `⁻¹` only at nonzero elements. The definition of an
+  isomorphism of fields, when written, follows the decision.
+- **Revisit trigger:** the first definition of an isomorphism between two
+  fields or ordered fields, or the first second construction of the real
+  numbers, whichever comes first.
+- **State today:** no isomorphism of fields is defined under `Aim/`, so
+  nothing is wrong yet.
+- **Context:** working notes, [Q246](Aim/Topology/Topology/NOTES.md).
 
 ## RAT-001 — The rational numbers as a declared contract
 
