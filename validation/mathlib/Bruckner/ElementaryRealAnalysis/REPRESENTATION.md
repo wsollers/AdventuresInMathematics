@@ -166,6 +166,11 @@ book items; `mathlib` records library names rather than book dependencies.
 - Magnification uses the diameter of the **whole image** of a
   nondegenerate closed interval. `ShrinkingIntervalsWithin` allows
   both endpoints to vary while the interval contains the center.
+- The chain rule distinguishes inner values that repeat the central
+  value from those permitting cancellation. `dslope` extends the outer
+  quotient in Exercise 7.3.14. Inverse slopes retain the image domain;
+  a signed infinite slope is not a finite inverse derivative. The
+  general real power rule is stated on the positive half-line.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.
