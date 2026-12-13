@@ -11,10 +11,10 @@ counted as completed items or as zero gaps.
 | 2 | §§2.1–2.14, PDF 51–124, including the challenging problems and Notes 9–35 | 465 | 22 | 9 |
 | 3 | §§3.1–3.12, PDF 125–238, including the challenging problems and Notes 36–72 | 549 | 25 | 27 |
 | 4 | §§4.1–4.7, PDF 239–284, including the challenging problems and Notes 73–88 | 378 | 24 | 4 |
-| 5 | §5.1 and §§5.2.1–4, PDF 285–313:15, including Notes 89–105 | 148 | 0 | 1 |
+| 5 | §§5.1–5.8, PDF 285–352:22, including Notes 89–138 | 487 | 10 | 14 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §5.2.5, PDF 313:16 (printed 291).
+Next: §5.9, PDF 352:23 (printed 330).
 Later Chapter 5 sections and Chapters 6–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
@@ -32,8 +32,12 @@ Chapter 4 distinguishes the unique family of components from its many
 enumerations. The other three issues concern empty sets or families:
 real extremal bounds in 4.3.15, a sequence of covering intervals in
 4.5.18 and compactness of an intersection in Note 79.
-Example 5.5 needs the real square-root domain to accumulate at the
-center. Even a function with limit zero can fail this condition.
+Chapter 5 records domain and endpoint issues for square roots, the
+Dirichlet function, distance, reciprocals and extrema. The decimal
+digit averages reach nine, not ten. Compactness is not necessary for
+all continuous functions on a domain to be uniformly continuous.
+Notes 121 and 137 need disjointness and surjectivity respectively;
+the corresponding exercises do not.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
 Each counterexample and corrected result has its own entry.
 See [the manifest](coverage/manifest.json) and [issues](coverage/issues.json).

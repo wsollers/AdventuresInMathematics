@@ -119,6 +119,19 @@ book items; `mathlib` records library names rather than book dependencies.
   quotient we require a nonzero limiting denominator and restrict to its
   nonzero locus. A real square root also needs the nonnegative part
   of the domain to accumulate at the center.
+- Function upper and lower limits use `EReal`. Relative continuity
+  uses `ContinuousWithinAt` at a domain member, including isolated
+  points. For composition, `MapsTo` ensures that the inner values
+  are in the outer domain. They may equal the limiting value.
+- `IntermediateValueOn` uses ordered arguments and the strict interval
+  between their values in either order. The domain is an interval in
+  applications. The digit-mean example uses canonical decimals and
+  realizes nine without a tail of nines.
+- The Chapter 5 integral previews concern ordinary Riemann sums.
+  `p345_l11` uses constant mesh control on a one-coordinate box.
+  `p329_l11_integral` uses two tag selections on the same arbitrarily
+  fine partition, with sums zero and one half. Neither identifies a
+  gauge integral with an ordinary or improper integral.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.
