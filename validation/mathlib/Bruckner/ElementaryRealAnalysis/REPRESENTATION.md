@@ -39,6 +39,16 @@ book items; `mathlib` records library names rather than book dependencies.
   last-place unit, not exact equality or nearest rounding. In particular
   the fourth and fifth displays are not nearest roundings. The proof of
   convergence bounds the absolute error by `(1/2)^n` for every `n`.
+- A sequence is a function `ℕ → ℝ` with the first book term at index zero
+  unless a positive index is explicitly given. `p061_l22` equates
+  `Set.Countable` with being empty or the range of a sequence. Decimal
+  diagonalization uses digits 5 and 6 to avoid carries; Note 14 reuses
+  Appendix A's Note 387 for the two representations of one half.
+- Finite limits use `Filter.Tendsto` at `atTop`; an infinite limit is not
+  a real limit. In Definitions 2.24–2.27, increasing and decreasing mean
+  `StrictMono` and `StrictAnti`; their weak variants are `Monotone` and
+  `Antitone`. Exercise 2.9.1 distinguishes a fixed point from a strictly
+  decreasing Newton tail.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.
