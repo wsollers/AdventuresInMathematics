@@ -109,6 +109,16 @@ book items; `mathlib` records library names rather than book dependencies.
   contains sufficiently short closed subintervals about each point;
   the conclusion gives a strictly increasing partition with contiguous
   pieces, not just a finite subcover.
+- A real function on `E` is represented by any total extension. Limits
+  use `𝓝[E \ {x}] x` with `x ∈ derivedSet E`; membership of `x` in `E`
+  is not required. Without accumulation the filter is bottom, so every
+  candidate would satisfy `Tendsto`. One-sided limits require the
+  corresponding side to accumulate. Infinite limits use `atTop` or
+  `atBot`, not real values chosen to represent infinity.
+- Algebraic combinations use the intersection of the domains. For a
+  quotient we require a nonzero limiting denominator and restrict to its
+  nonzero locus. A real square root also needs the nonnegative part
+  of the domain to accumulate at the center.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

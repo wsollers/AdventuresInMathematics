@@ -147,6 +147,16 @@ import Bruckner.ElementaryRealAnalysis.Chapter04.ChallengeRelative
 import Bruckner.ElementaryRealAnalysis.Chapter04.ChallengeDistance
 import Bruckner.ElementaryRealAnalysis.Chapter04.ChallengeDistanceSets
 import Bruckner.ElementaryRealAnalysis.Chapter04.ChallengeConnected
+import Bruckner.ElementaryRealAnalysis.Chapter05.Limits
+import Bruckner.ElementaryRealAnalysis.Chapter05.LimitExamples
+import Bruckner.ElementaryRealAnalysis.Chapter05.LimitDomains
+import Bruckner.ElementaryRealAnalysis.Chapter05.LimitSequences
+import Bruckner.ElementaryRealAnalysis.Chapter05.LimitSides
+import Bruckner.ElementaryRealAnalysis.Chapter05.LimitSidesInfinite
+import Bruckner.ElementaryRealAnalysis.Chapter05.LimitBounds
+import Bruckner.ElementaryRealAnalysis.Chapter05.LimitAlgebra
+import Bruckner.ElementaryRealAnalysis.Chapter05.LimitAlgebraProofs
+import Bruckner.ElementaryRealAnalysis.Chapter05.LimitAlgebraOrder
 import Bruckner.ElementaryRealAnalysis.AppendixA.Sets
 import Bruckner.ElementaryRealAnalysis.AppendixA.SetsIntervals
 import Bruckner.ElementaryRealAnalysis.AppendixA.Functions
