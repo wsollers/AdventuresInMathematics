@@ -136,7 +136,7 @@ theorem p541_l26 {U : Set ℝ} (ho : IsOpen U) (hc : RiemannExceptionalSet f a b
 
 abbrev UniformControlOfCellsOutsideExceptionalCover := @p541_l26
 
-private theorem widthsInOpenCover {n : ℕ} {x : ℕ → ℝ} {S : Finset ℕ} {U : Set ℝ}
+theorem widthsInOpenCover {n : ℕ} {x : ℕ → ℝ} {S : Finset ℕ} {U : Set ℝ}
     (hp : IntervalPartition a b n x) (hS : S ⊆ Finset.range n)
     (hs : ∀ i ∈ S, Icc (x i) (x (i + 1)) ⊆ U) :
     ENNReal.ofReal (∑ i ∈ S, (x (i + 1) - x i)) ≤ volume U := by

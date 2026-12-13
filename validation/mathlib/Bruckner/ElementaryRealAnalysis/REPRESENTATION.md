@@ -200,6 +200,19 @@ book items; `mathlib` records library names rather than book dependencies.
   proof; sufficiency removes a measurable null hull before integration.
   `theorem_8_17_value` identifies any ordinary tagged value with the
   interval integral. Step brackets bound the integrand even at the cuts.
+- Improper Riemann integrals require ordinary integrability of the
+  truncations, not their continuity. Definition 8.30 instead compares
+  **each whole cell width** to a positive radius at its tag. Cousin's
+  lemma supplies partitions; local chord errors give the integral of a
+  derivative without a uniform radius. Cauchy extension is proved for
+  gauge-integrable truncations themselves, not only for continuous data.
+  Keep the literal infimum of lower sums in 8.10.1 distinct from the
+  supremum used for Darboux equivalence.
+- Chapter 9 uses index zero for the first function. `FunctionPartialSum F n`
+  adds the first `n` terms, so length zero gives zero. `PointwiseLimitOn`
+  allows a separate threshold for every point. `UniformLimitOn` and
+  `UniformlyCauchyOn` require one threshold throughout the specified set.
+  Apply these tests to prefixes for series, including conditional endpoints.
 - The forward references to §§9.7–9.8 use a signed cube root, a
   geometrically weighted series starting at index one, and its inverse
   **on the image interval**. Continuity and category for a derivative

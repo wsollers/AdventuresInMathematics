@@ -14,12 +14,14 @@ counted as completed items or as zero gaps.
 | 5 | §§5.1–5.10, PDF 285–372, including the challenging problems and Notes 89–146 | 581 | 16 | 19 |
 | 6 | §§6.1–6.9, PDF 373–417, including the challenging problems and Notes 147–160 | 374 | 21 | 7 |
 | 7 | §§7.1–7.13, PDF 418–506, including all 153 numbered exercises and problems and Notes 161–225 | 655 | 24 | 23 |
-| 8 | §§8.1–8.6, PDF 507–544, all 59 numbered exercises, Notes 226–235 and the orientation convention for Taylor's theorem | 312 | 10 | 3 |
-| 9 | Forward references only: Pompeiu (Exercises 9.7.1–14), Theorem 9.39 and Corollary 9.40, PDF 606–611 | 46 | 6 | 1 |
+| 8 | §§8.1–8.10, PDF 507–558, all 75 numbered exercises and problems, Notes 226–241, orientation for Taylor's theorem and the Volterra comparison | 431 | 12 | 7 |
+| 9 | §9.1 and Definitions 9.2–3, 9.9, 9.11; Pompeiu (Exercises 9.7.1–18 and Note 247), Theorem 9.39 and Corollary 9.40 | 70 | 8 | 1 |
 | A | §§A.1–A.9, PDF 965–991, including Notes 387–393 | 177 | 7 | 1 |
 
-Next: §8.7, PDF 545 (printed 523).
-Unlisted sections of Chapters 8–13 are not counted.
+Next: §9.2, PDF 562 line 24 (printed 540).
+Counts follow the module directory. The Pompeiu application on PDF 553
+is in Chapter 9; the Volterra comparison on PDF 606–607 is in Chapter 8.
+Unlisted sections of Chapters 9–13 are not counted.
 The transcendence proofs for π and e are outstanding. The other Chapter 2
 issues concern six terms versus six updates, the ratio of an exponential
 graph, the Newton error identity, a binomial numerator, an attained tail
@@ -75,6 +77,11 @@ Chapter 8 corrects the discontinuity claim at zero in Example 8.14.
 A shared endpoint can tag two cells, but the weighted estimate still
 holds. In the single-partition criterion the comparison with the old
 sum is non-strict and that sum runs over the old partition.
+The reversed increment on PDF 553 changes the sign. Even with the sign
+fixed, a local derivative estimate need not hold with one common mesh.
+Problem 8.10.1 prints an infimum for the lower integral; the identity
+on the unit interval refutes this convention and parts (b) and (d).
+Separate results use the supremum of lower sums.
 In Chapter 9 a narrow range interval need not have a narrow preimage.
 The Baire argument bounds the diameter of the image instead.
 The unrestricted difference-of-union formula on A-4 fails for empty indices.
