@@ -815,6 +815,8 @@ Listing an item does not authorize work on it in an unrelated task.
     bound has it too; on the line a ball is an interval; "bounded" in its
     five forms (bounded above and below, inside an interval, inside a
     ball, `abs x ≤ M`, the metric `IsBounded`).
+- **Intervals (12 December 2026):** the bounds and extrema of intervals
+  and rays are worked as INT-001, with the set operations on intervals.
 - **Breakout (11 December 2026)**, asked for by the user ("what is the
   final break out of where the new bounds theorems go"). Of the 104 items
   of Volume III ch. 3: 27 are in `Aim/OrderTheory/` already; 30 are new
@@ -919,6 +921,162 @@ Listing an item does not authorize work on it in an unrelated task.
   262 and after. They are stated with the present definition.
 - **Not decided:** which of the three, and who writes it.
 - **Context:** working notes, [Q246](Aim/Topology/Topology/NOTES.md).
+
+## INT-001 — Intervals that work: membership, bounds, extrema, set operations
+
+- **Status:** planned (the user, 12 December 2026: "Intervals need to
+  work", and, of the first four steps below, "add the general equivalence
+  and the six preorder rows now, prove the upper side directly, and add
+  the dual bridging lemmas at the same time since every later lower-side
+  theorem will use them"; asked for as "a backlog item for tomorrow").
+  Nothing is written. No statement below was compiled: the session that
+  listed them had no Lean toolchain.
+- **Relation to BND-001:** this item carries the line "bounds and extrema
+  of each kind of interval and ray" of BND-001, and adds the set
+  operations on intervals, which BND-001 does not list. Balls on the real
+  line, the carry lemmas other than the one in step 2, and the arithmetic
+  stay in BND-001. The decisions of BND-001 apply here: "old school"
+  proofs, "Bare order", no metaprogramming for duality.
+- **Where it stands (text scan of `origin/main` at `c37c35c`, 12 December
+  2026; not a build):**
+  - [Intervals.lean](Aim/OrderTheory/Intervals.lean): 2 proved
+    (`mem_Icc_iff`, `mem_Ici_iff`), 11 open (`mem_Ico_iff`, `mem_Ioc_iff`,
+    `mem_Ioo_iff`, `mem_Ioi_iff`, `mem_Iic_iff`, `mem_Iio_iff`,
+    `nonempty_Icc_iff`, `Icc_subset_Icc_iff`, `setBelow_Icc_iff`,
+    `setStrictlyBelow_Icc_iff`, `egliMilner_Icc_iff`).
+  - [Between.lean](Aim/OrderTheory/Between.lean): 0 proved, 3 open
+    (`StrictlyBetween.between`, `Between.le`, `StrictlyBetween.lt`).
+  - Nothing in the project gives the set of bounds of any particular set.
+    There is no theorem joining an interval to `upperBounds`,
+    `lowerBounds`, `IsGreatest`, `IsLeast`, `IsLUB` or `IsGLB`, none
+    joining `Set.Icc` to `Between`, and none on the union, intersection,
+    complement or difference of intervals.
+  - [OrderDual.lean](Aim/OrderTheory/OrderDual.lean) has the type, its
+    `≤` and antisymmetry. It has no `<`, no reflexivity and no
+    transitivity in the dual.
+- **Scope, part 1, in the order of work.** Steps 2 to 4 are the user's
+  recommendation quoted above. Order levels follow "Bare order".
+  1. *The statements already in the files.* Prove the six open membership
+     lemmas (each is the definition unfolded, as `mem_Icc_iff` is), then
+     the five open `Icc` statements and the three `Between` lemmas. Every
+     later step rewrites with the membership lemmas.
+  2. *The general equivalence*, over `[Preorder X]`:
+     `IsLUB S b ↔ upperBounds S = Set.Ici b`, and its dual
+     `IsGLB S a ↔ lowerBounds S = Set.Iic a`. Left to right uses
+     transitivity, right to left reflexivity. It gives the carry lemma of
+     BND-001 (sets with the same upper bounds have the same least upper
+     bound) in one line.
+  3. *The six preorder rows:*
+     - `a ≤ b → upperBounds (Set.Icc a b) = Set.Ici b`
+     - `a ≤ b → lowerBounds (Set.Icc a b) = Set.Iic a`
+     - `a < b → upperBounds (Set.Ioc a b) = Set.Ici b`
+     - `a < b → lowerBounds (Set.Ico a b) = Set.Iic a`
+     - `upperBounds (Set.Iic b) = Set.Ici b`
+     - `lowerBounds (Set.Ici a) = Set.Iic a`
+
+     The upper-side rows are proved directly. The hypothesis puts the
+     closed endpoint in the set; without it the interval is empty and
+     every element is a bound.
+  4. *The dual bridge*, in `OrderDual.lean`: reflexivity and transitivity
+     instances for `OrderDual X` (the file's own rule: "a law not yet
+     listed is added when a proof first needs it"), and three lemmas: the
+     lower bounds of `S` in `X` are its upper bounds in the dual;
+     `Set.Iic b` in `X` is `Set.Ici b` in the dual; `Set.Icc a b` in `X`
+     is `Set.Icc b a` in the dual. The lower-side rows of steps 2 and 3
+     are then the upper-side rows called with `(X := OrderDual X)`. The
+     half-open rows need `<` in the dual as well (an `LT` instance, and
+     `Set.Ico a b` in `X` is `Set.Ioc b a` in the dual).
+  5. *Closed ends are extrema*, over `[Preorder X]`:
+     `a ≤ b → IsGreatest (Set.Icc a b) b`, `a ≤ b → IsLeast (Set.Icc a b) a`,
+     `a < b → IsGreatest (Set.Ioc a b) b`, `a < b → IsLeast (Set.Ico a b) a`,
+     `IsGreatest (Set.Iic b) b`, `IsLeast (Set.Ici a) a`. The least upper
+     bound and greatest lower bound follow by `IsGreatest.isLUB` and
+     `IsLeast.isGLB`, which are proved; `BddAbove`, `BddBelow` and
+     `Bounded` for the bounded kinds follow from the endpoints being
+     bounds (`b` is an upper bound and `a` a lower bound of each of
+     `Icc`, `Ico`, `Ioc`, `Ioo`, with no hypothesis).
+  6. *Set operations*, about fourteen statements:
+     - rays cut out intervals, needing only `≤` and `<`:
+       `Set.Ici a ∩ Set.Iic b = Set.Icc a b`,
+       `Set.Ici a ∩ Set.Iio b = Set.Ico a b`,
+       `Set.Ioi a ∩ Set.Iic b = Set.Ioc a b`,
+       `Set.Ioi a ∩ Set.Iio b = Set.Ioo a b`;
+     - complements of rays, over `[TotalOrder X]` (by `not_le` and
+       `not_lt`, which are proved): `(Set.Ici a)ᶜ = Set.Iio a`,
+       `(Set.Iio a)ᶜ = Set.Ici a`, `(Set.Iic b)ᶜ = Set.Ioi b`,
+       `(Set.Ioi b)ᶜ = Set.Iic b`;
+     - complements of intervals, over `[TotalOrder X]`, from the two
+       groups above and De Morgan (`compl_inter` is in the project):
+       `(Set.Icc a b)ᶜ = Set.Iio a ∪ Set.Ioi b`,
+       `(Set.Ioo a b)ᶜ = Set.Iic a ∪ Set.Ici b`,
+       `(Set.Ico a b)ᶜ = Set.Iio a ∪ Set.Ici b`,
+       `(Set.Ioc a b)ᶜ = Set.Iic a ∪ Set.Ioi b`;
+     - intersections, over a total order with `max` and `min`:
+       `Set.Ioo a b ∩ Set.Ioo c d = Set.Ioo (max a c) (min b d)` and the
+       same for `Set.Icc`. The line topology in
+       [TopologicalSpace.lean](Aim/Topology/TopologicalSpaces/TopologicalSpace.lean)
+       is stated with `Set.Ioo` and wants the first of these.
+- **Scope, part 2, after part 1:**
+  - open ends, over a dense total order: `a < b → IsLUB (Set.Ioo a b) b`,
+    `a < b → IsGLB (Set.Ioo a b) a`, the same at the open end of `Ico` and
+    `Ioc` and for the rays `Iio`, `Ioi`, and "no greatest element" and "no
+    least element" at an open end. These are false in a general partial
+    order: in the integers `Set.Ioo 0 2` is `{1}`, with least upper
+    bound 1;
+  - rays are unbounded: `Set.Ici a` and `Set.Ioi a` are not bounded above
+    where the order has no greatest element, and dually;
+  - gluing (`a ≤ b → b ≤ c → Set.Ico a b ∪ Set.Ico b c = Set.Ico a c`,
+    total order), removing an endpoint (`Set.Icc a b \ {b} = Set.Ico a b`,
+    partial order), differences of rays, and the degenerate cases
+    `Set.Ioo a a = ∅`, `Set.Icc a a = {a}`.
+- **What the steps need that is open or missing:**
+  - the intersection statements of step 6 need `max_lt_iff`, `lt_min_iff`,
+    `max_le_iff` and `le_min_iff`; all twelve lemmas of
+    [MinMaxComparisons.lean](Aim/OrderTheory/MinMaxComparisons.lean) are
+    open;
+  - [Preorder.lean](Aim/OrderTheory/Preorder.lean) has six open
+    (`ne_of_gt`, `le_of_eq`, `le_of_lt_or_eq`, `lt_of_le_not_ge`,
+    `lt_of_lt_of_eq`, `lt_of_eq_of_lt`) and
+    [TotalOrder.lean](Aim/OrderTheory/TotalOrder.lean) five (`lt_or_ge`,
+    `le_or_gt`, `lt_iff_not_ge`, `lt_or_gt_of_ne`, `ne_iff_lt_or_gt`).
+    Steps 1 to 5 use `le_refl`, `le_trans`, `le_of_lt`, `lt_irrefl`,
+    `lt_of_lt_of_le`, `lt_of_le_of_lt`, which are proved; gluing uses
+    `lt_or_ge`;
+  - part 2 needs a `DenselyOrdered` instance for an ordered field (from
+    `midpoint_between` in
+    [Halves.lean](Aim/Algebra/Theorems/OrderedField/Halves.lean)) and a
+    class saying "no greatest element" with an instance (from
+    `lt_add_one`). Neither exists. Both sit in the algebra folder.
+- **Constraints:**
+  - `Intervals.lean` imports `SetOrder.lean`, which imports `Bounds.lean`.
+    A statement that names both `upperBounds` and `Set.Ici` cannot go in
+    `Bounds.lean`; it goes in `Intervals.lean` or a file that imports it;
+  - `Aim/OrderTheory/` imports no algebra (as in BND-001);
+  - `OrderDual.lean` says: "Write `OrderDual X` only inside
+    `(X := OrderDual X)` in a proof. Do not give a variable in a statement
+    the type `OrderDual X`." The three bridging lemmas of step 4 name the
+    dual in their statements through `(X := OrderDual X)`. Whether that is
+    inside the rule is to be settled when they are written.
+- **Not decided:**
+  - who writes the statements (open in BND-001 as well). The proofs are
+    the learner's;
+  - the files: everything in `Intervals.lean`, or new files beside it
+    (bounds of intervals; set operations on intervals);
+  - whether `Between` and `StrictlyBetween` are joined to `Set.Icc` and
+    `Set.Ioo` by a lemma each (`x ∈ Set.Icc a b ↔ Between a x b`);
+  - the name of the "no greatest element" class.
+- **Completion condition:** the part 1 statements are in the project and
+  proved, the fourteen statements already open in `Intervals.lean` and
+  `Between.lean` are proved, `lake build` succeeds, and
+  `python scripts/check_conventions.py` passes. Part 2 is closed
+  separately, or moved to its own item.
+- **Not in scope:** balls and the arithmetic of bounds (BND-001); finite
+  unions of intervals (CARD-001); order isomorphisms; flashcards for the
+  new statements (FLASH-001).
+- **Context:** the plan in
+  [lra-coverage-bounds-sets-order.md](architecture/lra-coverage-bounds-sets-order.md)
+  lists "Bounds and extrema of the eight kinds of interval" under order
+  theory.
 
 ## LAT-001 — Lattices in order theory
 
