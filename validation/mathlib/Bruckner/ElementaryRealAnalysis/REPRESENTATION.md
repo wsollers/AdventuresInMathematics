@@ -34,6 +34,11 @@ book items; `mathlib` records library names rather than book dependencies.
   infinities are allowed. `p035_l12` connects the finite values to `IsLUB`
   and `IsGLB`. Exercise 1.6.22 uses the same quadratic subfield as Note 1.
   Exercise 1.11.3 uses one order-preserving ring isomorphism for all parts.
+- `RootTwoIterate n` means the book's term `x_(n+1)`. The Newton table
+  uses exact fractions and compares the displayed decimals to within one
+  last-place unit, not exact equality or nearest rounding. In particular
+  the fourth and fifth displays are not nearest roundings. The proof of
+  convergence bounds the absolute error by `(1/2)^n` for every `n`.
 - Appendix A takes intersections in the ambient type, not inside a
   particular minuend. The empty union is empty, but the empty intersection
   is universal. Compare `p968_l14_counterexample` and `p968_l14_corrected`.

@@ -15,6 +15,7 @@ import Bruckner.ElementaryRealAnalysis.Chapter01.ChallengesCompleteField
 import Bruckner.ElementaryRealAnalysis.Chapter01.ChallengesNaturals
 import Bruckner.ElementaryRealAnalysis.Chapter01.ChallengesDensity
 import Bruckner.ElementaryRealAnalysis.Chapter01.ChallengesSubgroups
+import Bruckner.ElementaryRealAnalysis.Chapter02.Newton
 import Bruckner.ElementaryRealAnalysis.AppendixA.Sets
 import Bruckner.ElementaryRealAnalysis.AppendixA.SetsIntervals
 import Bruckner.ElementaryRealAnalysis.AppendixA.Functions

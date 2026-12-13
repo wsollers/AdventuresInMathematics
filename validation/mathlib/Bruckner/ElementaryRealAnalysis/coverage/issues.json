@@ -1,5 +1,6 @@
 {
   "open": [
+    {"id":"p052_l29","pdf":[52,52],"lines":[28,29],"issue":"Reading the sixth step as x₆ makes the stated tolerance false. Six updates from x₁ give x₇, consistent with the indexed inequality on lines 25–27.","counterexample":"p052_l29_counterexample","correction":"p052_l29_corrected"},
     {"id":"p968_l14","pdf":[968,968],"lines":[11,22],"issue":"With empty indices, subtracting the union gives A, but the ambient intersection of differences is universal. The unrestricted equality is false.","counterexample":"p968_l14_counterexample","correction":"p968_l14_corrected"}
   ],
   "exclusions": [
