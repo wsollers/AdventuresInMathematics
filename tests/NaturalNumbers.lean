@@ -6,6 +6,7 @@ import Aim.NumberSystems.NaturalNumbers.Satisfies.LinearOrder
 import Aim.NumberSystems.NaturalNumbers.Satisfies.IsOrderedAddMonoid
 import Aim.OrderTheory.MinMax
 import Aim.Algebra.Theorems.Operation
+import Aim.Algebra.Theorems.OrderedField.Addition.AdditionSigns
 import Aim.NumberSystems.NaturalNumbers.Constructions.LeanNat.Satisfies.NaturalNumbers
 
 /-! Checks for the natural-number contract: that `0`, `1` and the larger
@@ -203,6 +204,35 @@ example {N : Type u} [Aim.NaturalNumbers N] {a b c : N} (h : a + b ≤ a + c) :
 
 example (a b c : Aim.LeanNat) (h : a + b ≤ a + c) : b ≤ c := by
   exact le_of_add_le_add_left_test h
+
+-- The lemmas of `Aim/Algebra/Theorems/OrderedField/Addition/` are stated
+-- with the same three binders, so the natural numbers have them.
+example {N : Type u} [Aim.NaturalNumbers N] {a b : N} (h : a < b) (c : N) :
+    a + c < b + c := by
+  exact Aim.add_lt_add_left h c
+
+example {N : Type u} [Aim.NaturalNumbers N] {a b : N} (h : a < b) (c : N) :
+    c + a < c + b := by
+  exact Aim.add_lt_add_right h c
+
+example {N : Type u} [Aim.NaturalNumbers N] {a b c : N} (h : a + c ≤ b + c) :
+    a ≤ b := by
+  exact Aim.le_of_add_le_add_right h
+
+example {N : Type u} [Aim.NaturalNumbers N] {a b c : N} (h : a + c < b + c) :
+    a < b := by
+  exact Aim.lt_of_add_lt_add_right h
+
+example {N : Type u} [Aim.NaturalNumbers N] {a b c : N} (h : c + a < c + b) :
+    a < b := by
+  exact Aim.lt_of_add_lt_add_left h
+
+example {N : Type u} [Aim.NaturalNumbers N] {a b : N}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b := by
+  exact Aim.add_nonneg ha hb
+
+example (a b c : Aim.LeanNat) : a + b ≤ a + c ↔ b ≤ c := by
+  exact Aim.add_le_add_iff_left a
 
 -- The short names of the laws of `+` reach the natural numbers. Outside
 -- `namespace NaturalNumbers` the name `add_comm` is the law.

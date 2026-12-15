@@ -2463,8 +2463,40 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Status:** active. Planned on 15 December 2026 ("Ok, We will fix this
   today. But do it smartly. Develop a design with an example ... Lets plan
   first"); steps 1 to 3 of the design's order of work were written the
-  same day on his word ("Yes, write them"). Steps 4 to 6 are not started
-  and not authorized.
+  same day on his word ("Yes, write them"). Step 4 is done for two of its
+  six places, `Addition/` and `Subtraction/`, on his word the same day
+  ("Yes, change them"). The rest of step 4, and steps 5 and 6, are not
+  started and not authorized.
+- **Done in part, step 4 (15 December 2026):** the 117 lemmas of
+  [Addition/](Aim/Algebra/Theorems/OrderedField/Addition/AdditionAggregator.lean)
+  and [Subtraction/](Aim/Algebra/Theorems/OrderedField/Subtraction/SubtractionAggregator.lean),
+  and the two rule sections of their `Rules.lean` files, no longer ask
+  `{F : Type u} [OrderedField F]`. The binders are the design's:
+  `Addition/` (52 lemmas) asks
+  `{X : Type u} [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X]`,
+  and `Subtraction/` (65 lemmas) asks
+  `{X : Type u} [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]`.
+  - *Proofs.* Three citations in `Addition.lean` renamed from
+    `IsAddLEAddLeft.add_le_add_left` to
+    `IsOrderedAddMonoid.add_le_add_left`. `Addition.lean` imports the
+    certificate `Satisfies/IsOrderedAddMonoid.lean`. Five proofs of his
+    in `Addition.lean` added `-c` to both sides, which a monoid does not
+    have, and were replaced by proofs that cancel `c`, on his word
+    ("Lower it"): `le_of_add_le_add_right`, `le_of_add_le_add_left`,
+    `lt_of_add_lt_add_right`, `lt_of_add_lt_add_left` in full, and eight
+    lines of `add_lt_add_right`. His proofs are in commit `bf2d607`.
+  - *The natural numbers have the lemmas of `Addition/`*: seven checks in
+    [tests/NaturalNumbers.lean](tests/NaturalNumbers.lean).
+  - *Evidence.* `lake build` passes (276 jobs); the 18 files under
+    `tests/` compile; `check_conventions.py`, the notation check and the
+    flashcard validator pass. In scratch: the tactics work at the new
+    rungs, and an ordered abelian group, an ordered field and
+    `[CommRing Z] [LinearOrder Z] [IsStrictOrderedRing Z]` reach the
+    lemmas. `lt_of_add_lt_add_right`, `lt_of_add_lt_add_left` and
+    `add_lt_add_iff_right` no longer rest on `sorryAx`. Not run: the
+    validation project against Mathlib.
+  - *Not done in step 4:* `Operation.lean`, `AbsoluteValue/`,
+    `Field.lean`, `Multiplication/`.
 - **Done, steps 1 to 3 (15 December 2026):**
   - *Law names.* In [Theorems/Operation.lean](Aim/Algebra/Theorems/Operation.lean):
     the short names `add_assoc`, `add_comm`, `mul_assoc`, `mul_comm`,

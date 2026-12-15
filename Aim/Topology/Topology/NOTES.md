@@ -19353,3 +19353,305 @@ the 18 test files and the checks were run in Q374 on the working folder
 with those files present; the committed state alone was not built.
 
 **Status:** committed on `main`; not pushed.
+
+---
+
+### Q382. "I am getting a bit frustrated just trying to find lemmas" — `sub_nonneg` again (15 December 2026)
+
+**What he had.** The first direction of `sub_nonneg`, in
+`Subtraction.lean`:
+
+```lean
+    intro hab
+    rw [neg_le_sub_iff_le_add.mpr] at hab a 0 b
+```
+
+**The trouble behind it.** This is the third lemma tried at this place
+(`sub_le_iff_le_add` in Q379, now `neg_le_sub_iff_le_add`). Each was
+picked by the words in its name (`le`, `sub`, `add`) and then pushed at
+the hypothesis. Claude's reading: he is looking for one lemma that turns
+`0 ≤ a - b` into `b ≤ a`. There is none, because that lemma is
+`sub_nonneg` itself.
+
+**The method: state the step, let Lean name the lemma.** `exact?` is in
+Lean itself and searches every lemma in scope by its statement (first
+noted at "`exact?`. A tactic in Lean itself", above). It does not need
+the name. Write the next line wanted as a `have`, with the statement
+spelled out, and put `by exact?` for the proof. Compiled at his place:
+
+| What was asked | What `exact?` answered |
+|---|---|
+| the whole goal, `hab : 0 ≤ a - b ⊢ b ≤ a` | "`exact?` could not close the goal" |
+| `have h : 0 + b ≤ a - b + b := by exact?` | `exact IsAddLEAddLeft.add_le_add_left 0 (a - b) hab b` |
+| `a - b + b = a` | `exact sub_add_cancel a b` |
+| `0 + b = b` | `exact IsZeroAdd.zero_add b` |
+
+So the search works one step at a time and fails on the whole goal. The
+first answer is the axiom; `add_le_add_left hab b` in `Addition.lean` is
+the same thing under the project's name.
+
+Two cautions. `exact?` also answers with lemmas that are still `sorry`.
+`rw? at hab` works too but gave about twenty candidates here, most of
+them useless (`0` as `a * 0`, as `[].sum`); two were to the point:
+`rw [← neg_zero] at hab` and `rw [sub_eq_add_neg] at hab`.
+
+To look up by eye: `ordered_field_reference.pdf` lists the statements,
+and row 34 of `WORK_ORDER.md` names the lemmas for this proof. To read a
+statement from a name: `#check @name`.
+
+**His line: three faults.**
+
+- **`rw` takes the `↔` itself.** `.mpr` turns it into a one-way
+  implication, and `rw` cannot rewrite with that: "Invalid rewrite
+  argument: Expected an equality or iff proof or definition name, but
+  `neg_le_sub_iff_le_add.mpr ?a✝` is a proof of
+  `-?m.15 ≤ ?m.14 - ?m.16`". With `rw`, no `.mp` and no `.mpr`; `←`
+  turns the direction.
+- **What follows `at` is a list of hypotheses.** `at hab a 0 b` asks
+  for a rewrite in `hab`, in `a`, in `0` and in `b`. The elements for
+  the lemma go with the lemma. Its letters are in curly brackets, so
+  they are given by name: `neg_le_sub_iff_le_add (a := a) (b := 0)
+  (c := b)`. Same fault as the `X.mpr a b 0` of Q379.
+- **The shape does not match as written.** The lemma is
+  `-b ≤ a - c ↔ c ≤ a + b`: its left side starts with a negation.
+  `hab` starts with `0`. "Did not find an occurrence of the pattern
+  `-?m.15 ≤ ?m.14 - ?m.16` in the target expression `0 ≤ a - b`".
+
+**His lemma was nearer than the two before.** `0` is `-0`. With `0`
+rewritten as `-0` (`neg_zero`, backwards) the lemma applies and leaves
+`b ≤ a + 0`; `add_zero` finishes. Compiled in scratch, three rewrites.
+But `neg_le_sub_iff_le_add` is still `sorry` in `Negation.lean`, so a
+proof along this route rests on an open lemma until that one is proved.
+
+**The route of the work order, unchanged from Q379.** Add `b` to both
+sides of `hab` (`add_le_add_left`), then tidy with `zero_add` and
+`sub_add_cancel`. The other direction adds `-b` to both sides of
+`b ≤ a` and tidies with `add_neg_cancel`. All four are proved. Both
+directions compiled again today. The proof is his to write; a full
+proof was offered and not given.
+
+**Status:** answered; no Lean changed. Probe files:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\955166572610\scratchpad\ProbeHis.lean`,
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\955166572610\scratchpad\ProbeHis2.lean`,
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\955166572610\scratchpad\ProbeFind.lean`.
+
+---
+
+### Q383. "I thought we were changing these from ordered fields?" — the binder of `sub_nonneg` (15 December 2026)
+
+**His words.** "I thought we were changing these from ordered fields?
+`lemma sub_nonneg {F : Type u} [OrderedField F] {a b : F} :`"
+
+**He is right that it was agreed; it has not been done.** It is ALG-005
+in `TODO.md`, agreed today. The design's order of work has six steps.
+Steps 1 to 3 were written today (law names, the classes and their
+certificates, `Sub` at the group). Step 4 is the binders, file by file:
+`Operation.lean`, `Addition/`, `Subtraction/`, `AbsoluteValue/`,
+`Field.lean`, `Multiplication/`. It is not started. He has not given
+the word for it, and "who writes step 4" is on the design's list of
+things not decided. So every lemma in `Theorems/OrderedField/` still
+asks for `[OrderedField F]`: 323 of them in 18 files.
+
+**What `sub_nonneg` becomes** (design, "The worked example" and the
+table "What changes in the existing files"):
+
+```lean
+lemma sub_nonneg {X : Type u}
+    [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X} :
+    0 ≤ a - b ↔ b ≤ a
+```
+
+**Checked in scratch today.**
+
+- With the imports `Subtraction.lean` has now, that statement fails:
+  "invalid binder annotation, type is not a class instance".
+  `IsOrderedAddMonoid` is not in reach. With one more import,
+  `Aim.Algebra.Theorems.OrderedField.Satisfies.IsOrderedAddMonoid`, it
+  is accepted.
+- An ordered field reaches the new statement: an `example` under
+  `[OrderedField F]` closed by the lemma compiled.
+- At the new rung the ordered-field `add_le_add_left` cannot be cited:
+  "failed to synthesize instance of type class `OrderedField X`".
+  `exact?` gives the step as
+  `exact IsOrderedAddMonoid.add_le_add_left 0 (a - b) hab b`.
+
+**What it means for the proof he is writing.** Of the four lemmas of
+Q382, three already ask only for their law (`zero_add`,
+`sub_add_cancel`, `add_neg_cancel`) and work at either rung. Only
+`add_le_add_left` changes. Step 4 does `Addition/` before
+`Subtraction/`, so once `add_le_add_left` is restated lower, a proof
+written today under `[OrderedField F]` still compiles after its own
+binder changes.
+
+**Warning given.** The design file's worked example is `sub_nonneg`
+itself, with a full proof (`architecture/algebra-laws-rungs-certificates.md`,
+"Two derived lemmas"). He may not want to read that part.
+
+**Status:** answered; no Lean changed. The open point, step 4 for
+`Addition/` and `Subtraction/`, was settled in Q384. Probe file:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\955166572610\scratchpad\ProbeRung.lean`.
+
+---
+
+### Q384. "Yes, change them" — the binders of `Addition/` and `Subtraction/` (15 December 2026)
+
+**His words.** "Yes, change them", to the question of Q383: "Should I
+change the binders in Addition/ and Subtraction/ now?"
+
+**What was done.** Step 4 of ALG-005 for two of its six places. The 117
+lemmas (`Addition.lean` 16, `AdditionSigns.lean` 36, `Negation.lean` 34,
+`Subtraction.lean` 31) and the rule sections of the two `Rules.lean`
+files:
+
+```lean
+-- before
+lemma sub_nonneg {F : Type u} [OrderedField F] {a b : F} :
+-- after
+lemma sub_nonneg {X : Type u}
+    [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X} :
+```
+
+- The type letter is `X` everywhere in those files, in the binders and
+  in the English statements (`∀ a b : X`).
+- `Addition.lean` has one more import, the certificate
+  `Satisfies/IsOrderedAddMonoid.lean`.
+- The names and the statements are unchanged, and nothing that cites
+  these lemmas was touched.
+
+**His proofs.** None rewritten. Three citations in `Addition.lean`
+changed name: `IsAddLEAddLeft.add_le_add_left` (the ordered field's
+axiom) is now `IsOrderedAddMonoid.add_le_add_left` (the law of the
+mixin), in `add_le_add_left`, `add_le_add_right` and
+`le_of_add_le_add_right`. Same arguments. His unfinished `sub_nonneg`
+(`constructor`, `intro hab`, two `sorry`) is as he left it.
+
+**One thing differs from the design: `Addition/` is at the group.** The
+design puts `Addition/` at `[AddCancelCommMonoid X]`, the rung the
+natural numbers reach. Five of his proofs add `-c` to both sides:
+`le_of_add_le_add_right`, `le_of_add_le_add_left`, `add_lt_add_right`,
+`lt_of_add_lt_add_right`, `lt_of_add_lt_add_left`. A monoid has no `-c`,
+so at the lower rung those five would not compile, and the other
+lemmas cite them. Claude's choice: put the whole folder at the group,
+so that his proofs stand and no open lemma is stated lower than the
+lemmas its proof will cite. The cost: the natural numbers do not have
+these lemmas yet. To lower the folder the five are proved again by
+cancellation. Not decided; his call.
+
+**What it changes for him, writing proofs there.**
+
+- A proof in these two folders may cite the lemmas of these two
+  folders, the laws (`zero_add`, `sub_add_cancel`, `add_neg_cancel`,
+  `neg_neg`), and order theory.
+- It may not cite a lemma that still asks for `[OrderedField F]`
+  (`Multiplication/`, `Division/`, `AbsoluteValue/`). The message will
+  be "failed to synthesize instance of type class `OrderedField X`".
+- The ordered field's axiom `IsAddLEAddLeft.add_le_add_left` is not in
+  reach there. The project's name `add_le_add_left hab c` is, and so is
+  `IsOrderedAddMonoid.add_le_add_left a b hab c`.
+- For `sub_nonneg` the route of Q382 compiles as written at the new
+  rung, with `add_le_add_left hab b`.
+
+**Checks.**
+
+| Check | Result |
+|---|---|
+| `lake build` | success, 276 jobs |
+| the 18 files under `tests/` | all compile |
+| `check_conventions.py` | PASS, 301 files |
+| `build_notation.py --check`, flashcard validator | pass |
+| the tactics at the new rung (`add_both_sides`, `cancel_add`, `aim_sub_order`) | compile, in scratch |
+| an ordered field reaches the lemmas, by `exact`, by `rw`, through a tactic | compiles, in scratch |
+| `[CommRing Z] [LinearOrder Z] [IsStrictOrderedRing Z]` reaches `add_lt_add_left` and `neg_le_self` | compiles, in scratch |
+| validation project against Mathlib | not run |
+
+`proof_status.py --folder Algebra`: 291 without a hole, 352 with one, of
+643. No `sorry` was added. `add_lt_add_right` and what cites it still
+rest on `sorryAx`, through `lt_of_le_not_ge` in order theory, which is
+open; that was so before.
+
+**Records.** `TODO.md` ALG-005; the design file, new section "Done in
+part: step 4"; a paragraph at the top of `WORK_ORDER.md`. Not changed:
+`Aim/Algebra/OrderedField_Lemmas.md`, which still says sections 4 to 8
+assume `[OrderedField F]`, and the reference PDF.
+
+**Status:** done for the two folders; not committed. `Addition/` was
+lowered afterwards, Q385. Left of step 4:
+`Operation.lean`, `AbsoluteValue/`, `Field.lean`, `Multiplication/`.
+Probe files:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\955166572610\scratchpad\ProbeAfter.lean`,
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\955166572610\scratchpad\ProbeAx.lean`.
+
+---
+
+### Q385. "Lower it" — `Addition/` at the natural numbers' rung (15 December 2026)
+
+**His words.** "Lower it", to the question of Q384: "Should Addition/
+stay at the group rung for now?"
+
+**What was done.** The 52 lemmas of `Addition.lean` and
+`AdditionSigns.lean`, and the rule section of `Addition/Rules.lean`, now
+ask what the design says:
+
+```lean
+lemma add_le_add_iff_left {X : Type u}
+    [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] (a : X) {b c : X} :
+```
+
+`Subtraction/` stays at `[AddCommGroup X]`: its statements have `-a` and
+`a - b`.
+
+**Five of his proofs were replaced.** This is the one place where his
+Lean was rewritten, and it was said beforehand ("Lowering the folder
+means proving those five again by cancellation"). Each added `-c` to
+both sides; a monoid has no `-c`. Each now cancels `c` instead.
+
+| Lemma | Proof now |
+|---|---|
+| `le_of_add_le_add_left` | one line: the law `IsOrderedCancelAddMonoid.le_of_add_le_add_left c a b h` |
+| `le_of_add_le_add_right` | `IsAddComm.add_comm` twice to bring `c` in front, then the same law |
+| `add_lt_add_right` | his proof kept; the eight lines from `add_le_add_left hge (-c)` to the second `add_zero` are now `have hba : b ≤ a := le_of_add_le_add_left hge` |
+| `lt_of_add_lt_add_right` | `rw [IsLTIffLENotLE.lt_iff_le_not_le] at h ⊢`, `constructor`; the `≤` half by `le_of_add_le_add_right`, the "not `≥`" half by `add_le_add_left` |
+| `lt_of_add_lt_add_left` | the same with `le_of_add_le_add_left` and `add_le_add_right` |
+
+His own five proofs are in commit `bf2d607`
+(`git show bf2d607:Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean`).
+
+**Where the cancelling law comes from.** `c + a ≤ c + b → a ≤ b` is
+proved once, in `Aim/Algebra/Theorems/Ordered.lean`, from cancellation
+for `=` and the totality of the order: if not `a ≤ b` then `b ≤ a`, so
+`c + b ≤ c + a`, so the two sums are equal, so `a = b`.
+
+**What it changes for him.**
+
+- In `Addition/` a proof cannot write `-c` or `a - b`. The message is
+  "failed to synthesize instance of type class `Neg X`". To undo an
+  addition there, cite `le_of_add_le_add_right`,
+  `le_of_add_le_add_left`, `lt_of_add_lt_add_right`,
+  `lt_of_add_lt_add_left`, or the four `add_..._iff_...` lemmas.
+- In `Subtraction/` nothing changes from Q384. `-c` is there.
+- The natural numbers now have every lemma of `Addition/`.
+
+**Checks.**
+
+| Check | Result |
+|---|---|
+| `lake build` | success, 276 jobs |
+| the 18 files under `tests/` | all compile; seven new checks in `tests/NaturalNumbers.lean` apply `add_lt_add_left`, `add_lt_add_right`, `le_of_add_le_add_right`, `lt_of_add_lt_add_right`, `lt_of_add_lt_add_left`, `add_nonneg` and `add_le_add_iff_left` to the natural numbers |
+| `check_conventions.py`, `build_notation.py --check`, flashcard validator | pass |
+| an ordered abelian group, an ordered field and `[CommRing Z] [LinearOrder Z] [IsStrictOrderedRing Z]` reach `Addition/` | compiles, in scratch |
+| `add_both_sides` and `cancel_add` | compile, in scratch |
+| validation project against Mathlib | not run |
+
+**Fewer lemmas rest on a hole.** `#print axioms`: `lt_of_add_lt_add_right`,
+`lt_of_add_lt_add_left` and `add_lt_add_iff_right` rested on `sorryAx`
+through `add_lt_add_right`, and no longer do. `add_lt_add_right` still
+does, through `lt_of_le_not_ge` in order theory, which is open, and so
+do `add_lt_add` and `add_lt_add_iff_left`, which cite it.
+`proof_status.py --folder Algebra` is unchanged: 291 without a hole, 352
+with one, of 643.
+
+**Records.** `TODO.md` ALG-005; the design file, section "Done in part:
+step 4"; the table at the top of `WORK_ORDER.md`.
+
+**Status:** done; not committed. Probe file:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\955166572610\scratchpad\ProbeLow.lean`.

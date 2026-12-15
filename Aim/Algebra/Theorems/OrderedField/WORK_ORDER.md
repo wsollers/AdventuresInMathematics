@@ -16,6 +16,18 @@ so nothing that is needed stands below the place where it is needed.
 
 88 open lemmas when this file was made. The 6 already proved are left out.
 
+Since 15 December 2026 the lemmas of `Addition/` and `Subtraction/` no
+longer ask for `[OrderedField F]`. The names, the statements and the Uses
+column are unchanged.
+
+| Folder | Binders | A proof there may cite |
+|---|---|---|
+| `Addition/` | `{X : Type u} [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X]` | `Addition/`, the laws of `+` and `0`, order theory. No `-c` and no `a - b`: a monoid has neither |
+| `Subtraction/` | `{X : Type u} [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]` | the same, and `Subtraction/`, `-c`, `a - b` and their laws |
+
+Neither may cite a lemma that still asks for an ordered field
+(`Multiplication/`, `Division/`, `AbsoluteValue/`).
+
 22 more were added to `Subtraction.lean` on 15 December 2026, numbers 89
 to 110. They are listed in their own section near the end.
 
