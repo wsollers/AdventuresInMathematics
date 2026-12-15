@@ -770,6 +770,14 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Status:** active (the user, 10 December 2026: "Yes, both", to making
   the two order files right and adding the cover vocabulary as statements
   with holes).
+- **Set aside (14 December 2026), by the user:** "I think i need more
+  study before attacking the Closure and Chains. So I think we will move
+  on to metric theory". The 29 open statements of
+  [ClosureSystem.lean](Aim/OrderTheory/ClosureSystem.lean) and the 27 of
+  [Chains.lean](Aim/OrderTheory/Chains.lean) wait. No statement is
+  removed and the status of this item is not changed. **Revisit
+  trigger:** he says the reading for closure systems and chains is done.
+  The work now is ANA-001 (its entry of the same date).
 - **Scope:** three files of statements for the learner, so that topology,
   metric spaces and later measure theory can speak of the smallest set with
   a property, of a generated set and of a cover without going back to
@@ -881,11 +889,83 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## BND-001 — The algebra of bounds and extrema, proved directly
 
-- **Status:** planned (the user, 11 December 2026: "There is a lot of
+- **Status:** active since 15 December 2026, when the first statements
+  were written (see "First statements" below). Planned by the user,
+  11 December 2026: ("There is a lot of
   theorems like that that needs to go in. Its the algebra of extreme", and
   "I think most of the bounding theorems should stay. Just not in order
   theory maybe analysis/bounds or something. Bound algebra... etc").
-  Nothing is written.
+  On 11 December nothing was written.
+- **Next in the order of work (14 December 2026), by the user:** the
+  arithmetic part of this item (the 35 analysis items) is the first of
+  four stages he named that day; see "Order of work (14 December 2026,
+  later)" under ANA-001. The status stays `planned` until a statement is
+  written.
+- **File for the arithmetic part (15 December 2026), at the user's
+  word:** [BoundsAlgebra.lean](Aim/Analysis/RealLine/Bounds/BoundsAlgebra.lean).
+- **First statements (15 December 2026), at the user's word** ("Lets add
+  sup and inf approximation / characterization"): Bartle 2.3.3 and 2.3.4,
+  page 38, read in the library. Six statements, all open, his to prove.
+  In [Bounds.lean](Aim/Analysis/RealLine/Bounds/Bounds.lean), using the
+  order only: `isSup_iff_forall_lt_exists_mem_gt` (2.3.3) and
+  `isInf_iff_forall_gt_exists_mem_lt`. In `BoundsAlgebra.lean`, the ε
+  form (2.3.4): `IsSup.exists_mem_sub_lt`, `IsInf.exists_mem_lt_add`
+  (one way), `isSup_iff_forall_pos_exists_mem_sub_lt`,
+  `isInf_iff_forall_pos_exists_mem_lt_add` (two ways). The book's
+  "nonempty" is not used and is left out; the book's "an upper bound
+  `u`" is the first half of the right side. All six were proved in
+  scratch before the `sorry` was put in. The two order forms rest on
+  nothing open. The four ε forms rest on `sub_lt_iff_lt_add` and
+  `sub_pos` (open, `Subtraction.lean`) and on `lt_add_of_pos_right`,
+  whose own proof rests on something open; the identity they need,
+  `add_sub_cancel` (until that day `sub_add_cancel_left`), is proved.
+  Evidence: `lake build
+  Aim.Analysis.AnalysisAggregator` (85 jobs), `check_conventions.py`
+  PASS (262 files); `proof_status.py` counts `Bounds.lean` 2 of 4 and
+  `BoundsAlgebra.lean` 0 of 4. Not written: the one-way order form for
+  the infimum in order theory, the mirror of
+  `exists_mem_gt_of_lt_isLUB`. Notes Q341.
+- **Subtraction filled in (15 December 2026), at the user's word**
+  ("Yes, rename"; "Let's get the rest of the subtraction lemmas in even
+  the <=. That way we resolve all arithmetic soon"). Renamed to
+  Mathlib's names: `sub_add_cancel_right` to `sub_add_cancel` and
+  `sub_add_cancel_left` to `add_sub_cancel`, in
+  [Operation.lean](Aim/Algebra/Theorems/Operation.lean) and every use;
+  the flashcards show the new names and keep their card ids. Stated,
+  all open, his to prove: 22 order lemmas in
+  [Subtraction.lean](Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean)
+  (now 31) and 17 identities in `Operation.lean` (now 54 of 71). Each
+  statement is Mathlib's. The 22 are numbers 89 to 110 of
+  [WORK_ORDER.md](Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md).
+  Evidence: a copy of `Subtraction.lean` without his unfinished line
+  compiles, and six dependent files compile against it;
+  `check_conventions.py` PASS (262 files); the flashcard validator
+  PASS. **Not verified by a full `lake build`:** it stops at
+  `Subtraction.lean` 22:8, his line `rw [sub_pos] at h` in
+  `sub_nonneg`, and every file that imports `Subtraction.lean` waits on
+  it. Notes Q345, Q346. **Seen afterwards (01:31, 15 December), not
+  Claude's work in this session:** `Subtraction.lean` rewritten with a
+  tactic `aim_sub_order` and a new `Aim/Common/AimRing.lean`; no
+  `sorry` left in it, and 21 of its 31 lemmas fail to compile. Left as
+  found.
+- **Subtraction proofs verified (15 December 2026).** The targeted Lake build
+  succeeds. Lean reports only `propext` for each of the 31 subtraction lemmas,
+  including the strict inequalities. See [the proofs](Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean).
+- **Elementary algebra moves (15 December 2026).** The [ordered-field modules](Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean) group theorems and rules by operation. [Lean examples](tests/PlainAlgebra.lean) cover cancellation, expansion, absolute values, signed comparisons and clearing denominators.
+- **File layout proposed (15 December 2026), not decided**, asked for by
+  the user ("Let's plan this. We can have a file for TSets ...,
+  Algebra/Linearity ..., existence and uniqueness, anything else"). In
+  `Aim/OrderTheory/Bounds/`: the existing two files, a new
+  `BoundsSets.lean` (subset, union, intersection, difference,
+  complement, indexed family and collection, comparison, carrying) and a
+  new `RelativeBounds.lean`. In `Aim/Analysis/RealLine/Bounds/`:
+  `Bounds.lean`, `BoundsEpsilon.lean` (ε forms, `abs x ≤ M`),
+  `SetArithmetic.lean` (the sets `S + c`, `c S`, `-S`, `S + T` and the
+  rest, with membership lemmas), `BoundsLinear.lean` (translation,
+  dilation, reflection, sums, differences; 20 items) and
+  `BoundsAlgebra.lean` (absolute value, reciprocal, product, quotient;
+  7 items). No file for existence and uniqueness: both are collocated
+  already. No file is created. The tables are in notes Q343.
 - **Decided by the user (11 December 2026):**
   - The bounding theorems of Volume III, chapter 3, go into the project.
   - Where they go, as refined the same day ("The bounds of collections,
@@ -1173,7 +1253,7 @@ Listing an item does not authorize work on it in an unrelated task.
     `lt_or_ge`;
   - part 2 needs a `DenselyOrdered` instance for an ordered field (from
     `midpoint_between` in
-    [Halves.lean](Aim/Algebra/Theorems/OrderedField/Halves.lean)) and a
+    [Halves.lean](Aim/Algebra/Theorems/OrderedField/Division/Halves.lean)) and a
     class saying "no greatest element" with an instance (from
     `lt_add_one`). Neither exists. Both sit in the algebra folder.
 - **Constraints:**
@@ -1825,7 +1905,7 @@ Listing an item does not authorize work on it in an unrelated task.
   `(2 : LeanNat) ^ (3 : LeanNat) = 8` by `rfl` in scratch;
   `python scripts/proof_status.py` counts `NumberSystems` at 78 of 85 with
   no hole. Not verified: the root `lake build`, which fails at line 98 of
-  `Aim/Algebra/Theorems/OrderedField/Multiplication.lean`, a file with
+  `Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean`, a file with
   changes of the user's not yet committed; the validation package. Notes
   Q144.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
@@ -2078,7 +2158,7 @@ Listing an item does not authorize work on it in an unrelated task.
   each topic; flashcard sources and their schema use the new paths.
   Follow-up: smoke tests are now named evaluation lemmas in
   [MinMax.lean](Aim/OrderTheory/MinMax.lean) and
-  [AbsoluteValue.lean](Aim/Algebra/Theorems/AbsoluteValue.lean), with
+  [AbsoluteValue.lean](Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean), with
   `add_add_rev` in [Operation.lean](Aim/Algebra/Theorems/Operation.lean).
   Redundant associativity, reflexivity, and decidability checks were removed
   in favor of the existing law, `le_refl`, and comparison instance.
@@ -2088,7 +2168,7 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Added on 7 December 2026, for parity with Mathlib on strict order:**
   68 statements with open proofs, placed by topic. In the ordered-field
   folder: the new file
-  [AdditionSigns.lean](Aim/Algebra/Theorems/OrderedField/AdditionSigns.lean)
+  [AdditionSigns.lean](Aim/Algebra/Theorems/OrderedField/Addition/AdditionSigns.lean)
   (it sits between Addition and Negation in the import chain) and further
   statements in Addition, Negation, Subtraction, Multiplication, Signs,
   Division and Halves. In order theory:
@@ -2096,7 +2176,7 @@ Listing an item does not authorize work on it in an unrelated task.
   [PartialOrder.lean](Aim/OrderTheory/Orders/PartialOrder.lean),
   [TotalOrder.lean](Aim/OrderTheory/Orders/TotalOrder.lean) and the new file
   [MinMaxComparisons.lean](Aim/OrderTheory/MinMaxComparisons.lean). Four in
-  [AbsoluteValue.lean](Aim/Algebra/Theorems/AbsoluteValue.lean). Ten
+  [AbsoluteValue.lean](Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean). Ten
   lemmas were renamed to the names the pinned Mathlib uses
   (`not_le_of_gt`, `not_lt_of_ge`, `div_le_div_iff_of_pos_right`,
   `div_lt_div_iff_of_pos_right`, `div_le_iff₀`, `div_lt_iff₀`,
@@ -2132,7 +2212,7 @@ Listing an item does not authorize work on it in an unrelated task.
 - **State on 6 December 2026:** `abs` is defined for `[OrderedField F]` in
   [Structures/Field.lean](Aim/Algebra/Structures/Field.lean), and every
   statement in
-  [Theorems/AbsoluteValue.lean](Aim/Algebra/Theorems/AbsoluteValue.lean)
+  [Theorems/AbsoluteValue.lean](Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean)
   assumes the same. So do the order lemmas their proofs cite, in
   [Theorems/OrderedField/OrderedFieldAggregator.lean](Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean). No
   ordered class exists between `TotalOrder` and `OrderedField` (ALG-001,
@@ -2400,7 +2480,10 @@ Listing an item does not authorize work on it in an unrelated task.
   has no open proof. The 18 open statements that followed are in
   [MetricBallsParked.lean](MetricBallsParked.lean) at the root, which nothing
   imports. The notation `B[M](x, r)` and its closed form are removed
-  everywhere; a ball is written `openBall x r`. How the metric-space
+  everywhere; a ball is written `openBall x r`. (Changed 15 December
+  2026, at the user's word: a ball has notation again, `B(x, ε)` and
+  `B[x, ε]`; see "Ball notation" under the
+  real-line entries below.) How the metric-space
   statements are to be put on the pair is under discussion (notes Q100);
   diameters in [MetricSubsets.lean](Aim/MetricSpaces/Spaces/MetricSubsets.lean)
   (14 open) are untouched apart from the notation.
@@ -2642,6 +2725,152 @@ Listing an item does not authorize work on it in an unrelated task.
   proofs, one step at a time, in the order of the list named under "Order
   of work" below; Claude verifies and coaches and does not write into
   `Aim/` unless asked.
+- **Order of work (14 December 2026, later), by the user:** "we won't be
+  able to make much progress in metric spaces. We need to bo bounds
+  extremals and sups in R in analysis. Then the lite topology of the real
+  line then sequences then metric sequences. I think that is the proper
+  order". This replaces the entry "Resumed" below as the next work.
+  1. Bounds, extrema and suprema on the real line, in analysis: the 35
+     analysis items of BND-001. None is written in Lean.
+  2. The light topology of the real line. Scope, by the user the same
+     day: "the topology of the real line will be from intervals to balls
+     and metric open sets. No topology per-se." So: an interval, a ball
+     on the line, a set open by balls. No `TopologicalSpace`, no
+     statement about a topology.
+  3. Sequences. `Sequence` and `Sequence.IsCauchy` are defined
+     (`Aim/Analysis/Sequences/`); convergence is not, and nothing is
+     stated.
+  4. Sequences in a metric space. `MetricSpace.IsCauchy` is defined
+     (`Aim/MetricSpaces/Sequence/`); nothing is stated.
+  **Folder for stages 1 and 2 (14 December 2026), at the user's word**
+  ("Yes, create it"): `Aim/Analysis/RealLine/`, with
+  [Bounds.lean](Aim/Analysis/RealLine/Bounds/Bounds.lean) (stage 1),
+  [Balls.lean](Aim/Analysis/RealLine/Balls.lean) and
+  [OpenSets.lean](Aim/Analysis/RealLine/OpenSets.lean) (stage 2), and
+  [RealLineAggregator.lean](Aim/Analysis/RealLine/RealLineAggregator.lean),
+  imported by the analysis aggregator. Each file has a header, a module
+  docstring and an empty `namespace Aim`; none has a declaration. Rule of
+  the folder: it imports order theory and algebra, nothing from
+  `Aim/Topology/` or `Aim/MetricSpaces/`. It stays beside
+  `Aim/Analysis/Euclidean/` and is not under an `Rn` folder (notes Q321,
+  Q322). Evidence: `lake build Aim.Analysis.RealLine.RealLineAggregator`
+  (48 jobs) and `Aim.Analysis.AnalysisAggregator` (84 jobs);
+  `check_conventions.py` PASS (260 files); a walk of the imports reaches
+  47 modules, none under `Topology` or `MetricSpaces`. Layout only: it
+  adds no statement.
+  Not decided: who writes the statements, and whether the instance
+  `MetricSpaces.RealLine` moves to a joining file once `OpenSets.lean`
+  has its theorem.
+  **Ball notation (15 December 2026), at the user's word** ("use the same
+  notation for metric Balls as for Neighborhood"): his neighborhood
+  notation is `V(ε, a)`, radius first, followed by the proof `hε`.
+  [MetricBalls.lean](Aim/MetricSpaces/Spaces/MetricBalls.lean) now has
+  `B(x, ε)` for `openBall x ε` and `B[x, ε]` for `closedBall x ε`: center
+  first, radius second. (First written radius first, `B(r, x)`, to match
+  `V(ε, a)`; changed the same day at his word, "My bad, The Ball should
+  be B(r,e)", read by Claude as center then ε and confirmed by him
+  ("Yes, center first"); notes Q340.) The closed form is Claude's choice, not asked for by name. No statement is
+  rewritten: Lean reads and prints the notation, and `openBall x r` is
+  still accepted. Two rows added to the deviations table of
+  `conventions.json` (`V(ε, a) hε`; `B(x, ε), B[x, ε]`), `Notation.tex`
+  regenerated. Sutherland, Definition 5.27, page 51, read for the book's
+  form `B_r(x)`. Evidence: `lake build` of the metric and analysis
+  aggregators (96 jobs), `tests/MetricFit.lean` and
+  `tests/CoordinateSpace.lean` compile, `check_conventions.py` PASS (262
+  files), no `B(` or `B[` was in the Lean sources before. Not changed:
+  the parked file at the root, which nothing imports. Notes Q339.
+  **A `Bounds` folder in the real line (15 December 2026), at the user's
+  word** ("Make a Bounds folder, move Bounds in there, then add a
+  BoundsAlgebra.lean. It is time"): `Aim/Analysis/RealLine/Bounds/` holds
+  [Bounds.lean](Aim/Analysis/RealLine/Bounds/Bounds.lean) (moved; `IsSup`,
+  `IsInf`, `exists_isSup`, `exists_isInf`) and the new
+  [BoundsAlgebra.lean](Aim/Analysis/RealLine/Bounds/BoundsAlgebra.lean)
+  (header, docstring with the BND-001 list, empty `namespace Aim`; no
+  declaration). No aggregator in the subfolder, as in
+  `Aim/OrderTheory/Bounds/`: the real-line aggregator imports both files.
+  `conventions.json` points to the new path and `Notation.tex` is
+  regenerated. Evidence: `lake build Aim.Analysis.AnalysisAggregator`
+  (85 jobs), `check_conventions.py` PASS (262 files),
+  `build_notation.py --check`; the folder reaches 48 modules, none under
+  `Topology` or `MetricSpaces`.
+  **Proved by the user by 15 December 2026:** the five statements of
+  [Balls.lean](Aim/Analysis/RealLine/Balls.lean) (its completion
+  condition below is met: `proof_status.py` counts 5 of 5, and the build
+  above succeeds) and the two of `Bounds.lean`. Three of the five in
+  `Balls.lean` rest on `abs_lt_iff`, `abs_sub_lt_iff` and
+  `eq_of_forall_pos_abs_sub_lt`, which are open.
+  **The Completeness Property in analysis (15 December 2026), at the
+  user's word** ("we need 2.3.6 somewhere in analysis till we build R"):
+  Bartle 2.3.6, page 39, read in the library, is an assumption in the
+  book. The project already assumes it the same way, by the class
+  `CompleteOrderedField` (the field `exists_isLeastUpperBound` of
+  `IsOrderComplete`); no axiom is added.
+  [Bounds.lean](Aim/Analysis/RealLine/Bounds/Bounds.lean) now states it with the
+  analysis names: `exists_isSup` (2.3.6) and `exists_isInf` (the
+  paragraph after it), both over `[CompleteOrderedField R]`, both open,
+  his to prove; each is one line in scratch, from the class field and
+  from `exists_isGLB`. Evidence: the file builds (34 jobs),
+  `check_conventions.py` PASS (261 files), and the folder still reaches
+  no file under `Topology` or `MetricSpaces`. Notes Q336.
+  **`Balls.lean` set to the book (14 December 2026), at the user's word**
+  ("Fix it to the book"): the user began the file with
+  `EpsilonNeighborhood` and one statement. It now follows Bartle and
+  Sherbert, *Introduction to Real Analysis*, 4th edition, section 2.2,
+  page 35, read in the library: Definition 2.2.7 (his definition, kept
+  with its proof argument `0 < ε`), the remark after it
+  (`mem_epsilonNeighborhood_iff_sub`,
+  `mem_epsilonNeighborhood_iff_lt_and_lt`), Theorem 2.2.8
+  (`eq_of_forall_mem_epsilonNeighborhood`), with
+  `mem_epsilonNeighborhood_iff` and his `self_mem_epsilonNeighborhood`
+  (not in the book; its invented hypothesis removed). The notation
+  `V[ε](a)` is corrected. Five statements, all open, his to prove; each
+  was proved in a scratch copy. Examples 2.2.9 are not stated.
+  Completion condition for the file's present content: the five proved.
+  Evidence: analysis builds (84 jobs), `check_conventions.py` PASS (261
+  files). Notes Q331.
+  **Supremum and infimum (14 December 2026), by the user:** "In analysis
+  we will refer to the LUB/GLB as sup/inf", and, asked whether that is
+  wording only or also Lean names, "Abbrevs". Done the same day:
+  `IsSup S a` and `IsInf S a` are `abbrev`s of `IsLUB S a` and
+  `IsGLB S a` in [Bounds.lean](Aim/Analysis/RealLine/Bounds/Bounds.lean), over
+  `[LE X]`; `conventions.json` has the notation entry and the two name
+  pairs, and `Notation.tex` is regenerated. They add no proof hole.
+  Lemma names keep `isLUB`. Evidence: `lake build
+  Aim.Analysis.AnalysisAggregator` (84 jobs), `check_conventions.py`
+  PASS (260 files), `build_notation.py --check`. Notes Q329.
+  **Start recommended, not confirmed:** the 9 open lemmas of
+  [Subtraction.lean](Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean),
+  then the ε form of the supremum in `RealLine/Bounds/BoundsAlgebra.lean`, which
+  compiles in scratch from `sub_lt_iff_lt_add`, `sub_pos`, lemmas already
+  proved, and one identity not stated (`a - (a - b) = b`). Notes Q328. Seen that day: the ordered-field files the
+  stage 1 proofs are expected to cite have open proofs
+  (`Subtraction.lean` 9 of 9, `Halves.lean` 7 of 7, `Negation.lean` 12 of
+  16, `Division.lean` 11 of 11, `AbsoluteValue.lean` 11 of 24); which
+  item needs which lemma was not checked. Notes Q318.
+- **Resumed (14 December 2026), by the user:** "I think we will move on
+  to metric theory", after setting aside closure systems and chains
+  (ORD-002). Where the folder stands that day:
+  `lake build Aim.MetricSpaces.MetricSpacesAggregator` succeeds (68 jobs);
+  `python scripts/proof_status.py --folder MetricSpaces --files` counts
+  9 proved and 16 open of 25. Open:
+  [MetricSubsets.lean](Aim/MetricSpaces/Spaces/MetricSubsets.lean), 14 of
+  14; the field `isTopology` of `TopologicalSpace.ofDist` and two bullets
+  of the instance `MetricSpaces.RealLine` in
+  [MetricSpaces.lean](Aim/MetricSpaces/Spaces/MetricSpaces.lean); and
+  [FunctionSupremumDistance.lean](Aim/MetricSpaces/Metric/FunctionSupremumDistance.lean).
+  The parking of 9 December below was about Ó Searcóid sections 1.2 to
+  1.5; its trigger is not met (`Injective` and a set used as a type are
+  not written). The order of 10 December above, "Distance and balls
+  first", needs neither, so that is the part resumed. Found the same
+  day: the unfinished proof of `MetricSpaces.RealLine` cites `lt_min`
+  ([MinMaxComparisons.lean](Aim/OrderTheory/MinMaxComparisons.lean)) and
+  `ne_of_gt` ([Preorder.lean](Aim/OrderTheory/Orders/Preorder.lean)), both
+  open. Notes Q317.
+- **Real-line metric (14 December 2026):** Both directions of
+  `MetricSpaces.RealLine.isOpen_iff_ballOpen` are now proved in the
+  [real-line instance](Aim/MetricSpaces/Spaces/MetricSpaces.lean).
+  The targeted module builds. Its proof uses existing learner lemmas,
+  including `lt_min` and `abs_sub_lt_iff`, whose proofs are still open.
 - **Parked (9 December 2026), by the user:** "lets unfortuneatly park
   metric spaces and transition to relations then to functions". Sections
   1.2 to 1.5 of Ó Searcóid use the range and injectivity of a function, a
@@ -2822,7 +3051,7 @@ Listing an item does not authorize work on it in an unrelated task.
     ([Group.lean](Aim/Algebra/Structures/Group.lean), "Not here"), so the
     induced distance is written `norm (x + -y)`.
   - `zero_le_one` in
-    [Signs.lean](Aim/Algebra/Theorems/OrderedField/Signs.lean) is open, and
+    [Signs.lean](Aim/Algebra/Theorems/OrderedField/Multiplication/Signs.lean) is open, and
     the third lemma above rests on it.
 - **Not checked.** The four axioms of `NormedSpaces.R2` were not proved in
   scratch.

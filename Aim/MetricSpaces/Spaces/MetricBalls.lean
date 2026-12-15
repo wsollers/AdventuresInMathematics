@@ -11,8 +11,11 @@ metric space, and the first lemmas about the open ball: when an element
 belongs to it, when the center belongs to it, when it is empty and when it
 is not. All five are proved.
 
-There is no notation for a ball: it is written `openBall x r` and
-`closedBall x r` (10 December 2026).
+Notation (15 December 2026): `B(x, ε)` is `openBall x ε` and `B[x, ε]` is
+`closedBall x ε`. The center is written first and the radius second, the
+order of the arguments of `openBall`. The ε-neighborhood on the real line
+(`Aim/Analysis/RealLine/Balls.lean`) is written the other way round,
+`V(ε, a)`. Before that date a ball had no notation (10 December 2026).
 
 The statements that followed, about closed balls, a ball inside a ball,
 open and closed sets, interior, closure and boundary, were moved on
@@ -39,7 +42,20 @@ def closedBall {X : Type u} {R : Type v} [OrderedField R]
     [M : MetricSpace X R] (location : X) (radius : R) : Set X :=
   {x : X | dist location x ≤ radius}
 
-lemma mem_openBall {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
+/-- `B(x, ε)` is the open ball centered on `x` of radius `ε`: Sutherland,
+Definition 5.27, page 51, where it is written with the radius as a
+subscript, `B_ε(x)`. The center is first and the radius second.
+
+  B(x, ε)  :=  openBall x ε -/
+notation "B(" x ", " ε ")" => openBall x ε
+
+/-- `B[x, ε]` is the closed ball centered on `x` of radius `ε`. The square
+brackets mark the closed ball, as they mark the closed interval.
+
+  B[x, ε]  :=  closedBall x ε -/
+notation "B[" x ", " ε "]" => closedBall x ε
+
+lemma mem_openBall{X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
     {x y : X} {ε : R} :
     y ∈ openBall x ε ↔ dist y x < ε := by
   constructor

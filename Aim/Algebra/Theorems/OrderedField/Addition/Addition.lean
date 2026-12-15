@@ -62,21 +62,8 @@ proposition add_le_add {F : Type u} [OrderedField F] {a b c d : F}
 /-- Adding the same element on the right preserves `<`. -/
 proposition add_lt_add_right {F : Type u} [OrderedField F] {a b : F}
     (hab : a < b) (c : F) : a + c < b + c := by
-  have hab_le := le_of_lt hab
-  have hsum_le:= add_le_add_right hab_le c
-  have hstrict := lt_of_le_not_ge hsum_le
-  apply hstrict
-  intro hge
-  have hba := add_le_add_right hge (-c)
-  rw [IsAddAssoc.add_assoc] at hba
-  rw [IsAddNeg.add_neg] at hba
-  rw [add_zero] at hba
-  rw [IsAddAssoc.add_assoc] at hba
-  rw [IsAddNeg.add_neg] at hba
-  rw [add_zero] at hba
-  have hne := ne_of_lt hab
-  have heq := le_antisymm hab_le hba
-  exact hne heq
+  rw [IsLTIffLENotLE.lt_iff_le_not_le] at hab ⊢
+  exact ⟨add_le_add_right hab.1 c, fun h => hab.2 (le_of_add_le_add_right h)⟩
 
 /-- Adding the same element on the left preserves `<`. -/
 proposition add_lt_add_left {F : Type u} [OrderedField F] {a b : F}

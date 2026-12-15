@@ -1098,7 +1098,7 @@ Caveats:
 
 - `#print axioms` on the ball statement reports `sorryAx`: its steps check,
   but `add_lt_add_of_lt_of_le` in
-  [Addition.lean](../Aim/Algebra/Theorems/OrderedField/Addition.lean) is
+  [Addition.lean](../Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean) is
   still a hole. The two statements about `(0, 1]` marked proved rest on the
   stated rows they cite.
 - The user's last item read "the diameter of the ball B (r < 2)" and was
@@ -1166,13 +1166,13 @@ build.
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Structures.Monoid
 import Aim.Algebra.Theorems.Field
-import Aim.Algebra.Theorems.AbsoluteValue
+import Aim.Algebra.Theorems.OrderedField.AbsoluteValue.AbsoluteValue
 import Aim.OrderTheory.Intervals
 import Aim.OrderTheory.MinMax
 import Aim.OrderTheory.Bounds.Bounds
 import Aim.OrderTheory.Orders.Preorder
 import Aim.Algebra.Numerals
-import Aim.Algebra.Theorems.OrderedField.Addition
+import Aim.Algebra.Theorems.OrderedField.Addition.Addition
 import Aim.SetTheory.Predicates
 import Aim.SetTheory.Set
 import Aim.SetTheory.Collection
@@ -1786,7 +1786,7 @@ How to read the list:
 
 Files: the order lemmas are in
 [Theorems/OrderedField/OrderedFieldAggregator.lean](../Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean),
-[Theorems/AbsoluteValue.lean](../Aim/Algebra/Theorems/AbsoluteValue.lean)
+[Theorems/AbsoluteValue.lean](../Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean)
 and [MinMax.lean](../Aim/OrderTheory/MinMax.lean), with the worklist in
 [OrderedField_Lemmas.md](../Aim/Algebra/OrderedField_Lemmas.md). The set
 lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).

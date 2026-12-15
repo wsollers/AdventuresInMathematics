@@ -343,7 +343,7 @@ theorem exists_nat_gt {R : Type u} [CompleteOrderedField R] (x : R) :
       exact ⟨n + 1, rfl⟩
     rw [leanNatCast_add_one] at hsucc
     apply le_of_add_le_add_right (c := 1)
-    rw [sub_add_cancel_right]
+    rw [sub_add_cancel]
     exact hsucc
   -- but `s - 1 < s`
   have hle : s ≤ s - 1 := hs.le_of_mem_upperBounds hsub

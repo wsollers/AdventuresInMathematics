@@ -14,7 +14,6 @@ import Aim.Algebra.Theorems.Operation
 import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Theorems.Field
 import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
-import Aim.Algebra.Theorems.AbsoluteValue
 import Aim.Algebra.Theorems.CompleteOrderedField
 import Aim.Algebra.Theorems.PositiveCone
 import Aim.Algebra.Sums.Finite

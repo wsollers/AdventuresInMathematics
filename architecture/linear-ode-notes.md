@@ -167,7 +167,7 @@ declarations.
 ```lean
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Theorems.Field
-import Aim.Algebra.Theorems.AbsoluteValue
+import Aim.Algebra.Theorems.OrderedField.AbsoluteValue.AbsoluteValue
 import Aim.OrderTheory.Intervals
 import Aim.Algebra.Numerals
 import Aim.SetTheory.Set

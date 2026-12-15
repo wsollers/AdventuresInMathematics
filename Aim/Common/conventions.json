@@ -164,6 +164,12 @@
       "source": "Aim/OrderTheory/Bounds/Bounds.lean"
     },
     {
+      "standard": "a = \\sup S,\\ a = \\inf S \\text{ (analysis)}",
+      "lean": "IsSup S a, IsInf S a",
+      "why": "in analysis the least upper bound is called the supremum and the greatest lower bound the infimum; the two names are abbreviations of IsLUB and IsGLB",
+      "source": "Aim/Analysis/RealLine/Bounds/Bounds.lean"
+    },
+    {
       "standard": "0^{-1} \\text{ undefined}",
       "lean": "0⁻¹",
       "why": "the inverse is a total function; its value at 0 is unspecified, so inverse lemmas assume a nonzero element",
@@ -198,6 +204,18 @@
       "lean": "v[i], v i",
       "why": "a vector with n entries is a function on the positions 0 to n - 1, so positions start at 0; v[i] takes the position as a natural number and is refused when it is out of range, v i takes a position of Fin n; the two are equal by rfl, and the theorems are stated with v i",
       "source": "Aim/Algebra/CoordinateSpace/CoordinateSpace.lean"
+    },
+    {
+      "standard": "V_\\varepsilon(a)",
+      "lean": "V(ε, a) hε",
+      "why": "a subscript cannot be typed as part of a name, so the radius is written first, inside the brackets; hε is the proof that ε is positive, which the book's definition requires",
+      "source": "Aim/Analysis/RealLine/Balls.lean"
+    },
+    {
+      "standard": "B_r(x),\\ \\overline{B}_r(x)",
+      "lean": "B(x, ε), B[x, ε]",
+      "why": "a subscript cannot be typed as part of a name, so the radius goes inside the brackets: the center first, the radius second, the order of the arguments of openBall; round brackets for the open ball and square brackets for the closed ball; a ball takes no proof that ε is positive",
+      "source": "Aim/MetricSpaces/Spaces/MetricBalls.lean"
     }
   ],
   "names": [
@@ -205,6 +223,8 @@
     {"lean": "IsGreatest", "readable": "IsMaximum", "meaning": "the greatest element of a set"},
     {"lean": "IsLUB", "readable": "IsLeastUpperBound", "meaning": "the least upper bound (supremum) of a set"},
     {"lean": "IsGLB", "readable": "IsGreatestLowerBound", "meaning": "the greatest lower bound (infimum) of a set"},
+    {"lean": "IsLUB", "readable": "IsSup", "meaning": "the supremum of a set, the name used in analysis"},
+    {"lean": "IsGLB", "readable": "IsInf", "meaning": "the infimum of a set, the name used in analysis"},
     {"lean": "BddAbove", "readable": "BoundedAbove", "meaning": "a set that has an upper bound"},
     {"lean": "BddBelow", "readable": "BoundedBelow", "meaning": "a set that has a lower bound"},
     {"lean": "Icc", "readable": "closedInterval", "meaning": "The closed interval from `a` to `b`"},

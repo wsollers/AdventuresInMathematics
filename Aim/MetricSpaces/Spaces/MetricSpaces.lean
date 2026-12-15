@@ -5,6 +5,7 @@ import Aim.MetricSpaces.Metric.Metric
 import Aim.Topology.TopologicalSpaces.TopologicalSpace
 import Aim.SetTheory.Theorems.Membership
 import Aim.OrderTheory.MinMaxComparisons
+import Aim.OrderTheory.Intervals
 /-!
 # Metric Spaces
 
@@ -108,7 +109,7 @@ The topology is given: it is `TopologicalSpaces.RealLine`, the sets that
 contain an open interval about each of their elements. Because it is given,
 `isOpen_iff_ballOpen` has to be proved: a set contains an open interval about
 each of its elements if and only if it contains a ball about each of its
-elements. It is open. -/
+elements. -/
 instance MetricSpaces.RealLine {R : Type u} [OrderedField R] : MetricSpace R R where
   dist := absolute_value_metric.dist
   dist_self := absolute_value_metric.dist_self
@@ -119,32 +120,36 @@ instance MetricSpaces.RealLine {R : Type u} [OrderedField R] : MetricSpace R R w
   toTopologicalSpace := TopologicalSpaces.RealLine
   isOpen_iff_ballOpen := by
     intro U
+    change U ∈ {V : Set R | ∀ x, x ∈ V →
+      ∃ a b : R, StrictlyBetween a x b ∧ Set.Ioo a b ⊆ V} ↔ _
+    rw [Set.mem_setOf_iff]
     constructor
-    . -- (⇒) an open set is ball-open
-      intro htso
-      unfold TopologicalSpace.BallOpen
-      intro x hxInU
-      unfold TopologicalSpace.IsOpen at htso
-      have hOpenInterval := (htso x) hxInU
-      obtain ⟨a, b ,ha ,hb⟩ := hOpenInterval
-      rw [StrictlyBetween] at ha
-      rw [Set.subset_def]       at hb
-      have hActInter := hb x
-      let hdbx := absolute_value_metric.dist b x
-      let hdxa := absolute_value_metric.dist a x
-      let hmin := (min hdbx hdxa)
-      refine ⟨hmin, ?_, ?_⟩
-      . -- 0 < hmin
-        apply lt_min
-        . exact absolute_value_metric.dist_pos_of_ne (ne_of_gt ha.2)
-        . exact absolute_value_metric.dist_pos_of_ne (ne_of_lt ha.1)
-      . -- the ball is a subset of U
-
-        sorry
-    . -- (⇐) a ball-open set is open
-      intro ho
-
-      sorry
-
+    · -- An interval about x contains a ball of the smaller endpoint distance.
+      intro hU x hx
+      obtain ⟨a, b, ⟨hax, hxb⟩, hI⟩ := hU x hx
+      refine ⟨min (x - a) (b - x), lt_min (sub_pos.mpr hax) (sub_pos.mpr hxb), ?_⟩
+      intro y hy
+      have hdist : abs (x - y) < min (x - a) (b - x) := Set.mem_setOf_iff.mp hy
+      rw [abs_sub_comm x y, lt_min_iff] at hdist
+      apply hI
+      apply Set.mem_Ioo_iff.mpr
+      have hleft := (abs_lt_iff.mp hdist.1).1
+      rw [neg_sub] at hleft
+      have hay := lt_sub_iff_add_lt.mp hleft
+      rw [sub_add_cancel] at hay
+      have hyb := (abs_sub_lt_iff.mp hdist.2).2
+      rw [add_sub_cancel] at hyb
+      exact ⟨hay, hyb⟩
+    · -- The ball of radius r about x is the interval (x - r, x + r).
+      intro hU x hx
+      obtain ⟨r, hr, hball⟩ := hU x hx
+      have hxr := lt_add_of_pos_right x hr
+      refine ⟨x - r, x + r, ⟨sub_lt_iff_lt_add.mpr hxr, hxr⟩, ?_⟩
+      intro y hy
+      apply hball
+      apply Set.mem_setOf_iff.mpr
+      change abs (x - y) < r
+      rw [abs_sub_comm x y]
+      exact abs_sub_lt_iff.mpr (Set.mem_Ioo_iff.mp hy)
 
 end Aim

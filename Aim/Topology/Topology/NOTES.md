@@ -944,8 +944,8 @@ witnesses and then the two parts, all in one pair of brackets.
 
 | Fact | Lemma | File | Proved? |
 | --- | --- | --- | --- |
-| `x < x + 1` | `lt_add_one x` | `Aim/Algebra/Theorems/OrderedField/Signs.lean` | no, a hole |
-| `x - 1 < x` | `sub_lt_iff_lt_add : a - c < b ↔ a < b + c` turns it into `x < x + 1` | `Aim/Algebra/Theorems/OrderedField/Subtraction.lean` | no, a hole |
+| `x < x + 1` | `lt_add_one x` | `Aim/Algebra/Theorems/OrderedField/Multiplication/Signs.lean` | no, a hole |
+| `x - 1 < x` | `sub_lt_iff_lt_add : a - c < b ↔ a < b + c` turns it into `x < x + 1` | `Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean` | no, a hole |
 
 Both are stated and compile, so the proof can cite them. Both are `sorry`
 inside, so the field will be proved only up to those two holes.
@@ -1011,10 +1011,10 @@ Claude checked in a scratch file that both techniques close `empty_mem`.
 ### Import for the order lemmas (7 December 2026)
 
 At William's request Claude added
-`import Aim.Algebra.Theorems.OrderedField.Signs` to
+`import Aim.Algebra.Theorems.OrderedField.Multiplication.Signs` to
 `TopologicalSpace.lean`. It supplies `lt_add_one` and `zero_lt_one`.
 `sub_lt_iff_lt_add` is in a different file,
-`Aim.Algebra.Theorems.OrderedField.Subtraction`; at William's next request
+`Aim.Algebra.Theorems.OrderedField.Subtraction.Subtraction`; at William's next request
 Claude added that import as well.
 
 ### Q23. Why `x < x + 1` is not closed by `trivial` (7 December 2026)
@@ -1724,7 +1724,7 @@ here is taken from it.
 | `OrderTheory/MinMaxComparisons.lean` | 12 | 0 |
 | `OrderTheory/Intervals.lean` | 13 | 1 |
 | `OrderTheory/Between.lean` | 3 | 0 |
-| `Algebra/Theorems/AbsoluteValue.lean` | 24 | 3 |
+| `Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean` | 24 | 3 |
 | `Algebra/Theorems/OrderedField/` (nine files) | 94 | 6 |
 | `MetricSpaces/Metric/Metric.lean` | 2 | 2 |
 
@@ -1738,9 +1738,9 @@ finding the lemma, and crossing from one vocabulary to another.
 | --- | --- | --- | --- |
 | `abs (x - y) < ε` as two inequalities | `abs_sub_lt_iff` | `AbsoluteValue.lean` | open |
 | `a < min b c` | `lt_min`, `lt_min_iff` | `MinMaxComparisons.lean` | open |
-| `0 < a - b` | `sub_pos` | `OrderedField/Subtraction.lean` | open |
-| `a < a + b` for `0 < b` | `lt_add_of_pos_right` | `OrderedField/AdditionSigns.lean` | open |
-| move a term across `<` | `lt_sub_iff_add_lt`, `sub_lt_iff_lt_add` | `OrderedField/Subtraction.lean` | open |
+| `0 < a - b` | `sub_pos` | `OrderedField/Subtraction/Subtraction.lean` | open |
+| `a < a + b` for `0 < b` | `lt_add_of_pos_right` | `OrderedField/Addition/AdditionSigns.lean` | open |
+| move a term across `<` | `lt_sub_iff_add_lt`, `sub_lt_iff_lt_add` | `OrderedField/Subtraction/Subtraction.lean` | open |
 | membership in `(a, b)` | `Set.mem_Ioo_iff` | `Intervals.lean` | open |
 
 **Not stated anywhere under `Aim/`** (checked by search; each statement
@@ -1749,8 +1749,8 @@ compiled in a scratch file):
 | Statement | Belongs in | Why |
 | --- | --- | --- |
 | `Ioo_subset_Ioo : c ≤ a → b ≤ d → Ioo a b ⊆ Ioo c d` | `OrderTheory/Intervals.lean` | order only |
-| `sub_lt_self : 0 < b → a - b < a` | `OrderedField/Subtraction.lean` | the twin of `lt_add_of_pos_right` |
-| `le_sub_iff_add_le : a ≤ c - b ↔ a + b ≤ c`, `sub_le_iff_le_add` | `OrderedField/Subtraction.lean` | only the `<` forms are stated |
+| `sub_lt_self : 0 < b → a - b < a` | `OrderedField/Subtraction/Subtraction.lean` | the twin of `lt_add_of_pos_right` |
+| `le_sub_iff_add_le : a ≤ c - b ↔ a + b ≤ c`, `sub_le_iff_le_add` | `OrderedField/Subtraction/Subtraction.lean` | only the `<` forms are stated |
 | `a < x → x < b → ∃ r, 0 < r ∧ Ioo (x - r) (x + r) ⊆ Ioo a b` | a new file for intervals in an ordered field | needs intervals and subtraction together |
 | `dist_pos_of_ne`, `dist_pos_iff` for `[MetricSpace X R]` | `MetricSpaces/Spaces/` | where analysis is stated |
 | `dist x y = abs (x - y)` on the line | beside `MetricSpaces.RealLine` | true by `rfl`, and `rw` needs it by name (Q31) |
@@ -2160,7 +2160,7 @@ positive `a`: `a * b < a * 0`, and `a * 0 = 0`.
 
 **The move has a name here.** It is "scale by a positive" in Part 2c of
 `architecture/algebra-moves-and-certificates.md`. The lemma is in
-`Aim/Algebra/Theorems/OrderedField/Multiplication.lean`, which `Signs.lean`
+`Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean`, which `Signs.lean`
 imports:
 
 | Move | Lemma | Statement |
@@ -2334,7 +2334,7 @@ used.
 
 **His words.** "Do this one: mul_lt_mul_of_pos_left".
 
-**The proof**, in `Aim/Algebra/Theorems/OrderedField/Multiplication.lean`:
+**The proof**, in `Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean`:
 
 ```lean
 proposition mul_lt_mul_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
@@ -2581,7 +2581,7 @@ interval of an absolute value, `-r < r` for a ball on the line,
 evidence.
 
 **Added at his word** ("Yes, add it"): `neg_le_self` is in
-`Aim/Algebra/Theorems/OrderedField/Negation.lean`, before `neg_lt_self`,
+`Aim/Algebra/Theorems/OrderedField/Subtraction/Negation.lean`, before `neg_lt_self`,
 with its two-line proof. It rests on `neg_nonpos_of_nonneg`, which is
 open. The goal of Q50 is now `exact neg_le_self hpos`.
 
@@ -5816,15 +5816,15 @@ its own proof has a hole. They do not follow what a proved theorem rests on.
 
 | File | Open | Proved |
 |---|---:|---:|
-| `OrderedField/Addition.lean` | 10 | 6 |
-| `OrderedField/AdditionSigns.lean` | 8 | 0 |
-| `OrderedField/Subtraction.lean` | 9 | 0 |
-| `OrderedField/Negation.lean` | 12 | 4 |
-| `OrderedField/Multiplication.lean` | 11 | 4 |
-| `OrderedField/Signs.lean` | 3 | 8 |
-| `OrderedField/Inverse.lean` | 2 | 0 |
-| `OrderedField/Division.lean` | 11 | 0 |
-| `OrderedField/Halves.lean` | 7 | 0 |
+| `OrderedField/Addition/Addition.lean` | 10 | 6 |
+| `OrderedField/Addition/AdditionSigns.lean` | 8 | 0 |
+| `OrderedField/Subtraction/Subtraction.lean` | 9 | 0 |
+| `OrderedField/Subtraction/Negation.lean` | 12 | 4 |
+| `OrderedField/Multiplication/Multiplication.lean` | 11 | 4 |
+| `OrderedField/Multiplication/Signs.lean` | 3 | 8 |
+| `OrderedField/Division/Inverse.lean` | 2 | 0 |
+| `OrderedField/Division/Division.lean` | 11 | 0 |
+| `OrderedField/Division/Halves.lean` | 7 | 0 |
 | **Ordered field** | **73** | 22 |
 | `AbsoluteValue.lean` | 11 | 13 |
 | **Ordered field and absolute value** | **84** | 35 |
@@ -6022,7 +6022,7 @@ already has cite them, so both files rest on them.
 Multiplication needs G1 to G4. Absolute value needs G2 and G3, and for
 `abs_sub_lt_iff` only also G5 and G6, which rest on G1.
 
-**C. `OrderedField/Multiplication.lean`, the eleven open, top to bottom.**
+**C. `OrderedField/Multiplication/Multiplication.lean`, the eleven open, top to bottom.**
 The file order works as it stands.
 
 | # | Lemma | Uses |
@@ -6540,7 +6540,7 @@ rests on this hole until it is proved.
 ### Q128. `add_comm` will not rewrite `c + b + -c` (10 December 2026)
 
 **His words.** "comm help", on `add_lt_add_left` in
-`Aim/Algebra/Theorems/OrderedField/Addition.lean`, with the last line
+`Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean`, with the last line
 
 ```lean
 rw [IsAddComm.add_comm c (-c)] at mm
@@ -6603,7 +6603,7 @@ get done?"
 
 **The list** is Q116, the order for the day: multiplication on `N` with
 its certificate (A), the six gate lemmas (B), the eleven of
-`OrderedField/Multiplication.lean` (C) and the eleven of
+`OrderedField/Multiplication/Multiplication.lean` (C) and the eleven of
 `AbsoluteValue.lean` (D). 36 proofs and one certificate.
 
 **Checked against the files at commit `c127f6d`, each lemma by name.**
@@ -6612,12 +6612,12 @@ its certificate (A), the six gate lemmas (B), the eleven of
 |---|---|---|
 | A. Multiplication on `N` | 0 of 8 | `Theorems/Multiplication.lean` exists and is imported; none of the eight is stated; no `CommSemiring` certificate |
 | B. The gate | 0 of 6 | all six open |
-| C. `OrderedField/Multiplication.lean` | 0 of 11 | all eleven open |
+| C. `OrderedField/Multiplication/Multiplication.lean` | 0 of 11 | all eleven open |
 | D. `AbsoluteValue.lean` | 0 of 11 | all eleven open |
 
 **What was proved that day instead**, none of it on the list:
 
-- `OrderedField/Addition.lean`: all ten open lemmas closed; the file has
+- `OrderedField/Addition/Addition.lean`: all ten open lemmas closed; the file has
   no `sorry`.
 - `PositiveCone.lean`: `sorry` lines 27 to 17. `coneLT_zero_iff` is
   proved; `setOf_coneLT_zero` is started.
@@ -7074,12 +7074,12 @@ files at commit `c4138f5`, each lemma by name.
 |---|---|---|---|
 | A. Multiplication on `N` | 8 of 8 | +8 | all eight proved; the seven instances and the `CommSemiring` certificate are not written |
 | B. The gate | 0 of 6 | 0 | all six open |
-| C. `OrderedField/Multiplication.lean` | 0 of 11 | 0 | all eleven open |
+| C. `OrderedField/Multiplication/Multiplication.lean` | 0 of 11 | 0 | all eleven open |
 | D. `AbsoluteValue.lean` | 0 of 11 | 0 | all eleven open |
 
 **8 of 36.** Part A is done but for its last step.
 
-**Proved since Q129 and not on the list.** `OrderedField/AdditionSigns.lean`:
+**Proved since Q129 and not on the list.** `OrderedField/Addition/AdditionSigns.lean`:
 all eight closed (`add_nonneg`, `add_pos`, `add_pos_of_pos_of_nonneg`,
 `add_pos_of_nonneg_of_pos`, `add_nonpos`, `add_neg`, `lt_add_of_pos_right`,
 `lt_add_of_pos_left`); the file has no `sorry`.
@@ -7313,7 +7313,7 @@ jobs. `python scripts/check_conventions.py`: PASS, 244 files.
 already named `pow` in `conventions.json`.
 
 **The full `lake build` fails, and not from this.** One error, in
-`Aim/Algebra/Theorems/OrderedField/Multiplication.lean`, which had
+`Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean`, which had
 changes not yet committed before this question and does not import the
 new file:
 
@@ -7405,7 +7405,7 @@ and `NaturalNumbers/Theorems/Exponentiation.lean`. The header has a table
 of what each gives.
 
 - **Not imported:** the theorems of an ordered field and of the absolute
-  value. They pass through `OrderedField/Multiplication.lean`, which does
+  value. They pass through `OrderedField/Multiplication/Multiplication.lean`, which does
   not compile (Q143, line 98), so importing them would stop this file too.
 - **One `example` was added** (`x ^ 2 = x * x` by `pow_two`). The
   conventions check reads a file named after its folder, with imports and
@@ -7436,7 +7436,7 @@ of what each gives.
   hole; the project 520 of 908.
 
 **Not checked.** The root `lake build` still fails at line 98 of
-`OrderedField/Multiplication.lean` and nowhere else. The validation
+`OrderedField/Multiplication/Multiplication.lean` and nowhere else. The validation
 package was not built.
 
 **Status:** written, not committed. Seven holes open for him. Q143's
@@ -8218,7 +8218,7 @@ Count, sorry count, total, percentage by top level folder"
 
 **Counts** from `python scripts/proof_status.py` at commit `148f941`.
 Root `lake build` succeeds (222 jobs); the error at
-`OrderedField/Multiplication.lean:98` is gone.
+`OrderedField/Multiplication/Multiplication.lean:98` is gone.
 
 | Folder | Proved | With `sorry` | Total | Proved % |
 |---|---:|---:|---:|---:|
@@ -15295,9 +15295,9 @@ order theory aggregator included.
    `lt_iff_not_ge`, `lt_or_gt_of_ne`, `ne_iff_lt_or_gt`). Each is a few
    lines. Later files cite them.
 3. If time is left: `abs_le_iff`, `abs_lt_iff`, `abs_sub_lt_iff` in
-   `Aim/Algebra/Theorems/AbsoluteValue.lean`. They are the form in which
+   `Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean`. They are the form in which
    the new `Sequence.IsCauchy` will be used. Not checked: whether they
-   need the open lemmas of `OrderedField/Negation.lean` (12 open) or
+   need the open lemmas of `OrderedField/Subtraction/Negation.lean` (12 open) or
    `Subtraction.lean` (9 open).
 
 **Not recommended today:** `Chains.lean` (27 open), `ClosureSystem.lean`
@@ -15968,3 +15968,1585 @@ At the start of the day (Q306): project 608 of 941, order theory 115 of
 220. Today: 5 more proved, 3 statements added.
 
 **Status:** settled.
+
+### Q317. "I think i need more study before attacking the Closure and Chains. So I think we will move on to metric theory" (14 December 2026)
+
+**His decision.** Closure systems and chains wait until he has studied
+more. The work moves to metric spaces.
+
+**What waits.** `ClosureSystem.lean`, 29 open. `Chains.lean`, 27 open.
+Nothing is removed. Recorded under ORD-002 in `TODO.md`.
+
+**How this sits with the parking of 9 December.** On that day he parked
+metric spaces until the function layer has `range`, `Injective` and a
+set used as a type. `range` is written (11 December). `Injective` and a
+set used as a type are not. That parking was about Ó Searcóid sections
+1.2 to 1.5. His order of 10 December, "Distance and balls first its all
+distance", needs none of the three. So balls, bounded sets, diameter and
+the distance between sets can be worked now.
+
+**Where the metric folder stands.** It builds (68 jobs). 9 proved, 16
+open of 25.
+
+| File | Proved | Open | What is open |
+|---|---:|---:|---|
+| `Metric/Metric.lean` | 2 | 0 | |
+| `Spaces/MetricBalls.lean` | 5 | 0 | |
+| `Spaces/BundledMetricSpace.lean` | 1 | 0 | |
+| `Spaces/MetricSubsets.lean` | 0 | 14 | bounded sets, diameter, set distance |
+| `Spaces/MetricSpaces.lean` | 0 | 1 | `isTopology` of `ofDist`; two bullets of `MetricSpaces.RealLine` |
+| `Metric/FunctionSupremumDistance.lean` | 1 | 1 | the supremum exists; five metric axioms |
+
+**Two order lemmas the metric proofs already use and that are open.**
+His unfinished proof of `MetricSpaces.RealLine` (line 138 onward) cites
+`lt_min` (`MinMaxComparisons.lean`) and `ne_of_gt` (`Preorder.lean`).
+Both end in `sorry`. The file compiles, and the proof rests on them.
+
+**Order recommended.**
+
+1. `ne_of_gt` and `lt_min`. Two short proofs, and his metric proof
+   stops resting on holes.
+2. `MetricSubsets.lean`, the ones that need only the triangle inequality
+   and the bounds lemmas he has proved: `isBounded_closedBall`,
+   `isBounded_openBall`, `isDiam_mono`, `diam_bounds_of_balls`,
+   `isBounded_iff_forall_center`, `isDiam_union_le_add`,
+   `abs_sub_pointDistance_le`.
+3. The three that need completeness: `exists_isDiam`,
+   `exists_isSetDistance`, `setDistance_spec`.
+4. Left for later: the three that speak of closure or interior
+   (`isDiam_closure_iff`, `isPointDistance_zero_iff_mem_closure`,
+   `mem_interior_iff_pos_pointDistance_compl`) and
+   `isBounded_fin_iUnion`, which needs induction on `Fin n`.
+
+The grouping in 2 to 4 is from reading the statements. No proof of them
+was tried.
+
+**Reading.** The header of `MetricSubsets.lean` says the order follows
+Sutherland, chapter 5.
+
+**Status:** his decision recorded; the recommendation is open.
+Superseded the same day by Q318.
+
+### Q318. "We need to bo bounds extremals and sups in R in analysis. Then the lite topology of the real line then sequences then metric sequences" (14 December 2026)
+
+**His words.** "we won't be able to make much progress in metric spaces.
+We need to bo bounds extremals and sups in R in analysis. Then the lite
+topology of the real line then sequences then metric sequences. I think
+that is the proper order"
+
+**The order, and what exists for each stage.**
+
+| Stage | Subject | In the project today |
+|---|---|---|
+| 1 | bounds, extrema and suprema on the real line, in analysis | nothing; BND-001 lists 35 items, none written in Lean |
+| 2 | light topology of the real line | `TopologicalSpace`; the instance `MetricSpaces.RealLine`, unfinished; empty files under `Aim/Topology/` |
+| 3 | sequences | `Sequence`, `Sequence.IsCauchy`; no convergence, no statement |
+| 4 | sequences in a metric space | `MetricSpace.IsCauchy`; no statement |
+
+**Why he is right about metric spaces.** A diameter is a supremum of
+distances and a set distance is an infimum. Proofs in
+`MetricSubsets.lean` need the arithmetic of suprema (an upper bound of a
+sum, the ε form), which is stage 1 and is not written.
+
+**Stage 1 in detail** (from `architecture/lra-coverage-bounds-sets-order.md`,
+sorted on 11 December):
+
+- bounded if and only if `abs x ≤ M`: 1 item;
+- the ε forms of supremum and infimum: 2;
+- displacement, dilation, reflection: 8;
+- set arithmetic, `A + c`, `c A`, `-A`, `A + B`, `A - B`, `abs A`, `A⁻¹`,
+  `A B`, `A / B`: 22;
+- two examples with intervals: 2.
+
+All 35 are over `[OrderedField F]`, with the supremum as a hypothesis
+`IsLUB A a` (his direction of 11 December). None needs completeness.
+
+**What stands under stage 1.** The ordered-field lemma files these
+proofs are expected to cite have open proofs:
+
+| File | Proved | Open |
+|---|---:|---:|
+| `OrderedField/Addition/Addition.lean` | 16 | 0 |
+| `OrderedField/Multiplication/Multiplication.lean` | 15 | 0 |
+| `OrderedField/Multiplication/Signs.lean` | 8 | 3 |
+| `OrderedField/Subtraction/Negation.lean` | 4 | 12 |
+| `OrderedField/Subtraction/Subtraction.lean` | 0 | 9 |
+| `OrderedField/Division/Halves.lean` | 0 | 7 |
+| `OrderedField/Division/Division.lean` | 0 | 11 |
+| `OrderedField/Division/Inverse.lean` | 0 | 2 |
+| `AbsoluteValue.lean` | 13 | 11 |
+
+Which item needs which lemma was not checked. Expected by reading:
+`-A` needs negation; the ε forms need subtraction; `c A` and `A / B`
+need division; "bounded iff `abs x ≤ M`" needs `abs_le_iff`.
+
+**One remark on the order of stages 2 and 3.** Abbott has sequences
+(chapter 2) before the topology of the line (chapter 3). His order works
+if stage 2 keeps to what is said with ε-neighbourhoods: open sets, closed
+sets, interior. A statement that describes a closed set or a limit point
+by a convergent sequence waits for stage 3.
+
+**Not decided:** the file under `Aim/Analysis/` for stage 1; who writes
+the statements.
+
+**Status:** the order is recorded under ANA-001 and BND-001 in
+`TODO.md`. Nothing written under `Aim/`.
+
+### Q319. "the topology of the real line will be from intervals to balls and metric open sets. No topology per-se." (14 December 2026)
+
+**His scope for stage 2 of Q318.** Three steps, in this order:
+
+1. intervals (he has them: `Intervals.lean`);
+2. balls on the line: a ball is an open interval,
+   `openBall x r = Ioo (x - r) (x + r)`, and the closed ball is `Icc`;
+3. sets open by balls: every point of the set has a ball about it inside
+   the set.
+
+No `TopologicalSpace`, no axioms of a topology, no closure or interior
+through a topology.
+
+**What exists for it.**
+
+- `openBall`, `closedBall` and five lemmas, proved (`MetricBalls.lean`).
+- `TopologicalSpace.BallOpen d U` (`MetricSpaces.lean`, line 42): the
+  definition of step 3, for any distance. Its name carries
+  `TopologicalSpace`, and the file imports the topology.
+- "A ball on the line is an interval" is not stated anywhere. It was a
+  candidate under BND-001 on 11 December, checked in scratch then, not
+  agreed.
+
+**This removes my remark in Q318** about closed sets and limit points:
+stage 2 has none of them, so nothing in it waits for sequences.
+
+**One thing to settle when he reaches step 3.** The class `MetricSpace`
+stores a topology, and the real-line instance has to prove that open by
+balls and open in that topology agree. That proof is the unfinished one
+at `MetricSpaces.lean` line 138. Stage 2 as he scoped it can be stated
+with `BallOpen` alone and does not need that proof.
+
+**Status:** recorded under ANA-001 in `TODO.md`.
+
+### Q320. "why can't i use hxInU: to close an open set is ball-open?" (14 December 2026)
+
+**Where.** `MetricSpaces.RealLine`, field `isOpen_iff_ballOpen`, the
+bullet "the ball is a subset of U" (`MetricSpaces.lean`, line 142).
+
+**The state after `intro x hx`** (printed by Lean from a scratch copy):
+
+```
+x✝ : R
+hxInU : x✝ ∈ U
+ha : a < x✝ ∧ x✝ < b
+hb : ∀ (x : R), x ∈ Set.Ioo a b → x ∈ U
+hActInter : x✝ ∈ Set.Ioo a b → x✝ ∈ U
+x : R
+hx : x ∈ {y | absolute_value_metric.dist x✝ y < hmin}
+⊢ x ∈ U
+```
+
+**Answer.** There are two points named `x`. The first `intro x hxInU`
+(line 127) named the centre. The second `intro x hx` (line 144) named an
+arbitrary point of the ball and took the name over; Lean now shows the
+centre as `x✝`. `hxInU` says the centre is in `U`. The goal asks for the
+other point. Same shadowing as `a_1` in Q314.
+
+**Two more things in the same bullet.**
+
+- `hActInter := hb x` was made at line 133, so it is `hb` at the centre.
+  It can only give `x✝ ∈ U`, which is `hxInU` again.
+- In the file on disk he has since tried `Set.right_mem_Ioo`. Lean:
+  "Unknown constant `Aim.Set.right_mem_Ioo`". There is no such lemma
+  because it is false: `b` is not in `Ioo a b`. (`right_mem_Icc` is for
+  the closed interval.)
+
+**What the bullet needs.** Call the second point `y`. Show
+`y ∈ Ioo a b`, then `hb y` gives `y ∈ U`.
+
+- `hx` says `abs (x - y) < min (abs (b - x)) (abs (a - x))`.
+- `min_le_left`, `min_le_right` (proved) split it into two strict
+  inequalities.
+- `x < b`, so `abs (b - x) = b - x`. With `y - x ≤ abs (x - y)`:
+  `y - x < b - x`, so `y < b`.
+- `a < x`, so `abs (a - x) = x - a`. With `x - y ≤ abs (x - y)`:
+  `x - y < x - a`, so `a < y`.
+
+This is the route in English. It was not compiled.
+
+**What it rests on.** `abs_of_neg` is open (`AbsoluteValue.lean`, line
+83). The moves `y - x < b - x → y < b` are in `Subtraction.lean`, 9 of 9
+open. This is the stage 1 material of Q318, met in the first proof.
+
+**A simpler radius, offered.** `min (b - x) (x - a)` in place of
+`min (dist b x) (dist a x)`. Positive by subtraction alone, and the two
+`abs_of_…` steps go away. Not checked in scratch.
+
+**Status:** answered. The proof is his.
+
+### Q321. "lets do the 'metric topology of the real line' - lite in Analysis. Where do you suggest it go" (14 December 2026)
+
+**Recommended:** a new folder `Aim/Analysis/RealLine/`.
+
+| File | Holds | Stage of Q318 |
+|---|---|---|
+| `Bounds.lean` | the arithmetic of bounds and suprema (BND-001, analysis part) | 1 |
+| `Balls.lean` | the ball about `x` of radius `r`; it is `Ioo (x - r) (x + r)`; the closed ball is `Icc` | 2 |
+| `OpenSets.lean` | open by intervals, open by balls, the two agree | 2 |
+| `RealLineAggregator.lean` | imports only | |
+
+**Why there.**
+
+- `Aim/Analysis/` has no file for the line itself: `Sequences/`,
+  `Calculus/`, `Euclidean/`, and four empty files.
+- The name `RealLine` is already the project's name for an ordered field
+  seen as a line (`MetricSpaces.RealLine`, `TopologicalSpaces.RealLine`).
+- Stage 1 and stage 2 are both about subsets of the line, so one folder
+  holds both.
+
+**The import rule that makes it "lite".** These files import order
+theory (`Intervals.lean`, `Between.lean`, `MinMax`) and algebra
+(`AbsoluteValue.lean`, the ordered-field theorems). They import nothing
+from `Aim/Topology/` and nothing from `Aim/MetricSpaces/Spaces/`. Then
+"no topology per se" is checked by Lean and not by habit. The distance
+is written `abs (x - y)`.
+
+**Why not the other places.**
+
+- `Aim/MetricSpaces/`: `MetricSpaces.lean` imports the topology, and the
+  class `MetricSpace` stores one.
+- `Aim/Topology/`: he said no topology.
+- `Aim/OrderTheory/`: it has no `+` and no `abs`.
+
+**What it pays back.** The unfinished `isOpen_iff_ballOpen` of
+`MetricSpaces.RealLine` (Q320) is the theorem of `OpenSets.lean`. Proved
+once there, the metric instance cites it in one line.
+
+**One thing that follows, not decided.** For that citation
+`MetricSpaces.lean` would import `Aim/Analysis/RealLine/`. The design
+note of 6 December says "`Analysis/` imports the metric folder", the
+other direction. No file cycle arises. The clean way is to move the
+instance `MetricSpaces.RealLine` into a joining file that imports both,
+as the note does for metric and topology. To decide when the theorem is
+proved.
+
+**Status:** recommendation given; nothing created.
+
+### Q322. "How does that differ from the euclidean that we have or should we have an Rn folder that holds RealLine?" (14 December 2026)
+
+**What `Aim/Analysis/Euclidean/Euclidean.lean` is.** The Euclidean norm
+and metric on `Vector F n`, over a complete ordered field, with the
+square root borrowed. 7 declarations.
+
+| | Real line (proposed) | Euclidean (exists) |
+|---|---|---|
+| The points | `F` itself | `Vector F n`, that is `Fin n → F` |
+| Has an order `<` | yes | no |
+| Intervals, bounds, suprema | yes | none: they need the order |
+| Distance | `abs (x - y)` | square root of a sum of squares |
+| Needs | `[OrderedField F]` | `[CompleteOrderedField F]` and `Borrowed/SquareRoot.lean` |
+| Imports | order theory, algebra | `Aim/MetricSpaces/`, which imports the topology |
+
+**The line is not `R1`.** `R1 F` is `Fin 1 → F`: a function with one
+value. It is a different type from `F`, with no `<` on it. The two are
+joined by a statement that is already in `Euclidean.lean`, open:
+`realLine_dist_eq_euclidean_one`, the distance on the line equals the
+Euclidean distance of `R1.mk x` and `R1.mk y`.
+
+**An `Rn` folder holding `RealLine`: not recommended.**
+
+- The dependence runs the other way. `Rn` is built from the line (its
+  entries are elements of `F`); the line is not built from `Rn`.
+- What stages 1 and 2 say is true only in dimension one: "a ball is an
+  interval", suprema, bounds. Under `Rn` they would look like the case
+  `n = 1` of something general, and they are not.
+- `Rn` has its places already: `Aim/Algebra/CoordinateSpace/` for the
+  algebra, `Aim/Analysis/Euclidean/` for the norm and metric.
+- It would put a folder that must not import the metric folder inside
+  one that does.
+
+**So:** `Aim/Analysis/RealLine/` and `Aim/Analysis/Euclidean/` side by
+side. `Euclidean` may import `RealLine`; never the reverse.
+
+**What carries over to `Rn` later.** "Open by balls" does, word for
+word. "A ball is an interval" does not; with the max distance a ball in
+`Rn` is a box, a product of intervals.
+
+**Status:** answered; nothing created.
+
+### Q323. "Yes, create it" (14 December 2026)
+
+**Created.** `Aim/Analysis/RealLine/`:
+
+| File | For | Imports |
+|---|---|---|
+| `Bounds.lean` | stage 1 | `OrderTheory/Bounds/Bounds`, `Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue` |
+| `Balls.lean` | stage 2, a ball is an interval | `OrderTheory/Intervals`, `Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue` |
+| `OpenSets.lean` | stage 2, open by intervals and by balls | `Balls`, `OrderTheory/MinMaxComparisons` |
+| `RealLineAggregator.lean` | imports only | the three |
+
+Each has a header, a module docstring and an empty `namespace Aim`. No
+definition, no statement, no name chosen for him. The analysis
+aggregator imports the new aggregator.
+
+**Checked.** The folder builds (48 jobs). The analysis aggregator builds
+(84 jobs). `check_conventions.py` PASS, 260 files. A walk of the imports
+from the new aggregator reaches 47 modules, none under `Topology` or
+`MetricSpaces`.
+
+**Status:** done. Recorded under ANA-001 in `TODO.md`.
+
+### Q324. "How do we make bounds, intervals and abs value, and extremals work together smoothly" (14 December 2026)
+
+**Answer in one line.** Make the interval the meeting place. Each of the
+other three gets one two-way lemma into intervals or rays. A proof then
+has three moves: translate in, one interval step, translate out.
+
+**The joins, and where each stands.**
+
+| From | Statement | Status |
+|---|---|---|
+| absolute value | `abs x ≤ a ↔ -a ≤ x ∧ x ≤ a` (`abs_le_iff`) | stated, open |
+| absolute value | `abs x < a ↔ -a < x ∧ x < a` (`abs_lt_iff`) | stated, open |
+| absolute value | `abs (x - y) < ε ↔ y - ε < x ∧ x < y + ε` (`abs_sub_lt_iff`) | stated, open |
+| absolute value | the same with `≤` | not stated |
+| ball | `abs (x - c) < r ↔ x ∈ Ioo (c - r) (c + r)` | not stated; one line from `abs_sub_lt_iff` |
+| bound | `a ∈ upperBounds S ↔ S ⊆ Iic a`, and the dual | not stated |
+| bounded | `Bounded S ↔ ∃ a b, S ⊆ Icc a b` | not stated |
+| supremum | `IsLUB S b ↔ upperBounds S = Ici b` | planned, INT-001 step 2 |
+| extremum | `a ≤ b → IsGreatest (Icc a b) b`, and five like it | planned, INT-001 step 5 |
+| interval in interval | `Icc_subset_Icc_iff` | proved by him today |
+| interval in interval | `c ≤ a → b ≤ d → Ioo a b ⊆ Ioo c d` | not stated |
+| bounded, with `abs` | `Bounded S ↔ ∃ M, ∀ x ∈ S, abs x ≤ M` | BND-001, not stated |
+
+Mathlib's names, read in the local copy: `mem_upperBounds_iff_subset_Iic`,
+`Ioo_subset_Ioo`, `isLUB_Icc`, `isGreatest_Icc`, `upperBounds_Icc`,
+`Real.ball_eq_Ioo`, `Real.closedBall_eq_Icc`. Mathlib's `abs_le` and
+`abs_lt` are the project's `abs_le_iff` and `abs_lt_iff`.
+
+**Compiled in scratch** (`Hub.lean`, imports the project): the bound,
+bounded, ball and open-interval rows, with full proofs; the ball row is
+`rw [mem_Ioo_iff]; exact abs_sub_lt_iff`. The closed-ball row and the
+`abs` form of bounded compile as statements only. An example closes "a
+ball inside an open interval lies in `U`" with no absolute value in the
+proof after the first rewrite.
+
+**Three habits that keep it smooth.**
+
+1. The absolute value is met once, at the door. After `abs_lt_iff` or
+   `abs_sub_lt_iff` no proof unfolds `abs` or splits on a sign.
+2. A supremum is a hypothesis `IsLUB S a`. The endpoints of an interval
+   are found with the interval lemmas, not by unfolding `upperBounds`.
+3. A term changes sides with `sub_lt_iff_lt_add` and
+   `lt_sub_iff_add_lt`, and nothing else.
+
+**What everything rests on.** By reading, not compiled: `max_le_iff` and
+`max_lt_iff` (`MinMaxComparisons.lean`, open) give `abs_le_iff` and
+`abs_lt_iff`; those with the two subtraction lemmas (`Subtraction.lean`,
+open) give `abs_sub_lt_iff`; that gives the ball. Six to eight proofs
+carry the rest.
+
+**Found while checking.** `MetricSpaces.lean` on disk now has a complete
+proof of `isOpen_iff_ballOpen`, in both directions. I did not write it.
+It is not his proof of Q320: the radius is `min (x - a) (b - x)`, and it
+cites `abs_lt_iff`, `abs_sub_lt_iff`, `lt_min_iff`, `sub_pos`,
+`lt_sub_iff_add_lt`, `sub_lt_iff_lt_add`. The file compiles. Every one
+of those six is open. `MetricSubsets.lean` is also changed on disk, not
+by me. The other session is the likely source; not confirmed.
+
+**Status:** answered. No statement written under `Aim/`.
+
+### Q325. "How do we get an interval or ball from absolute value or vice-versa ... or from a sup/inf to a set of upper lower bounds and possibly a ray ... Or will we not need these kind of things?" (14 December 2026)
+
+**Short answer.** We need them. Each conversion is one lemma. It has one
+of two shapes:
+
+- about one point, with `↔`: used with `rw [...] at h` or `.mp` / `.mpr`;
+- about the whole set, with `=`: used with `rw [...]` on a goal or
+  hypothesis that names the set.
+
+**The conversions.**
+
+| From → to | Lemma | Shape |
+|---|---|---|
+| distance → two inequalities | `abs (x - y) < ε ↔ y - ε < x ∧ x < y + ε` (`abs_sub_lt_iff`, in the project, open) | point |
+| distance → open interval | `abs (x - c) < r ↔ x ∈ Ioo (c - r) (c + r)` | point |
+| ball → open interval | `{x \| abs (x - c) < r} = Ioo (c - r) (c + r)` | set |
+| closed ball → closed interval | `{x \| abs (x - c) ≤ r} = Icc (c - r) (c + r)` | set |
+| open interval → ball | `Ioo a b` is the ball about `(a + b) / 2` of radius `(b - a) / 2` | set |
+| upper bound → ray | `a ∈ upperBounds S ↔ S ⊆ Iic a` | point |
+| supremum → set of upper bounds → ray | `IsLUB S b ↔ upperBounds S = Ici b` | set |
+| infimum → set of lower bounds → ray | `IsGLB S a ↔ lowerBounds S = Iic a` | set |
+
+"Vice versa" is the same lemma read right to left: `.mpr`, or `rw [← …]`.
+
+**Compiled in scratch** (`Convert.lean`, imports the project): rows 2, 3
+and 4 with full proofs, given `abs_sub_lt_iff` and a closed version
+`abs_sub_le_iff` that the project does not have. Row 7, left to right,
+with a full proof from `IsLUB.le_of_mem_upperBounds`,
+`IsLUB.mem_upperBounds` and `le_trans`; right to left not written. Two
+uses compile: `rw [abs_sub_lt_iff] at h` turns a distance hypothesis
+into two inequalities, and `rw [ball_eq_Ioo]` turns a goal about a ball
+into a goal about an interval. Row 5 was not compiled; it needs halves
+(`Halves.lean`, 7 of 7 open).
+
+**Where each is needed.**
+
+| Conversion | First use |
+|---|---|
+| ball → interval | stage 2 itself; the proof of `isOpen_iff_ballOpen` does it by hand twice |
+| closed ball → closed interval | the diameter of a closed ball; bounded sets |
+| upper bound → ray, supremum → ray | INT-001 steps 2 and 3: the supremum of `Icc a b` is `b` |
+| bounded ↔ inside an interval ↔ `abs x ≤ M` | stage 1, the first item of the list |
+| open interval → ball | not needed for stage 2; needed when a statement starts from an interval and wants a centre |
+
+**Status:** answered. None of the unstated rows is in the project.
+
+### Q326. "Do e have lemmas that go from |xa - xb| < eps to it's expanded inequality or will that not be needed in these proofs?" (14 December 2026)
+
+**Yes, three, in `Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean`. All three
+are stated and open.**
+
+| Line | Name | Statement |
+|---|---|---|
+| 195 | `abs_le_iff` | `abs x ≤ a ↔ -a ≤ x ∧ x ≤ a` |
+| 205 | `abs_lt_iff` | `abs x < a ↔ -a < x ∧ x < a` |
+| 225 | `abs_sub_lt_iff` | `abs (x - y) < ε ↔ y - ε < x ∧ x < y + ε` |
+
+`abs_sub_lt_iff` is the one he asked for. Its docstring: "the form in
+which limit definitions are used".
+
+**Missing:** the same with `≤`,
+`abs (x - y) ≤ ε ↔ y - ε ≤ x ∧ x ≤ y + ε`. Needed for a closed ball.
+
+**Needed: yes.** They are the only way in and out of `abs` that does not
+split on a sign. Used already in `MetricSpaces.lean`, lines 136, 140 and
+153, in the proof of `isOpen_iff_ballOpen` now on disk. Every ε proof
+about a limit will use `abs_sub_lt_iff`.
+
+**In use** (compiled in scratch, `AbsSub.lean`):
+
+- left half: `(abs_sub_lt_iff.mp h).1 : y - ε < x`
+- right half: `(abs_sub_lt_iff.mp h).2 : x < y + ε`
+- back: `abs_sub_lt_iff.mpr ⟨h1, h2⟩ : abs (x - y) < ε`
+- or on a hypothesis: `rw [abs_sub_lt_iff] at h`
+
+**Mathlib differs.** Its `abs_sub_lt_iff` has the right-hand side
+`x - y < ε ∧ y - x < ε`. The project's form is the interval form. The
+docstring says so.
+
+**How `abs_sub_lt_iff` follows.** Tried in scratch:
+`rw [abs_lt_iff, lt_sub_iff_add_lt, sub_lt_iff_lt_add]` leaves
+
+```
+⊢ -ε + y < x ∧ x < ε + y ↔ y - ε < x ∧ x < y + ε
+```
+
+which is commutativity of `+` and the definition of `-`. Not finished in
+scratch. So the order is: `abs_lt_iff` first, then the two subtraction
+lemmas, then this one.
+
+**Status:** answered. The three proofs are his.
+
+### Q327. "Lets make a table of the various objects/structures we will need and indicate if we have an easy way to go between them" (14 December 2026)
+
+Status of every lemma was read from the files that day. "ready" is
+proved; "open" is stated with `sorry`; "missing" is not stated; "by
+definition" means `rw [Name]` or `obtain`, with no lemma.
+
+**The objects.**
+
+| | Object | In Lean |
+|---|---|---|
+| A | distance inequality | `abs (x - c) < r`, `abs (x - c) ≤ r` |
+| B | pair of inequalities | `a < x ∧ x < b` |
+| C | betweenness | `StrictlyBetween a x b`, `Between a x b` |
+| D | point of an interval | `x ∈ Ioo a b`, `x ∈ Icc a b` |
+| E | ball | `{x \| abs (x - c) < r}`; in a metric space `openBall c r` |
+| F | ray | `Iic a`, `Ici a` |
+| G | upper bound, lower bound | `a ∈ upperBounds S` |
+| H | bounded | `BddAbove S`, `Bounded S` |
+| I | supremum, infimum | `IsLUB S a`, `IsGLB S a` |
+| J | greatest, least element | `IsGreatest S a`, `IsLeast S a` |
+| K | maximum, minimum of two | `max a b`, `min a b` |
+| L | one set below another | `SetBelow S T` |
+| M | open set | by intervals; by balls |
+| N | subset | `S ⊆ T` |
+
+**The crossings.**
+
+| Between | Lemma | Status |
+|---|---|---|
+| A ↔ B | `abs_lt_iff`, `abs_le_iff`, `abs_sub_lt_iff` | open |
+| A ↔ B, closed, with a centre | `abs (x - y) ≤ ε ↔ y - ε ≤ x ∧ x ≤ y + ε` | missing |
+| A ↔ K | `abs_eq_max` | ready |
+| K ↔ inequalities, one way | `max_le`, `le_min`, `le_max_left`, `min_le_left` | ready |
+| K ↔ inequalities, two way | `max_le_iff`, `max_lt_iff`, `le_min_iff`, `lt_min_iff`, `lt_min` | open |
+| a term from one side to the other | `sub_lt_iff_lt_add`, `lt_sub_iff_add_lt`, `sub_pos` | open |
+| B ↔ D | `mem_Ioo_iff`, `mem_Icc_iff` and the other six | ready |
+| B ↔ C | `rw [StrictlyBetween]` | by definition |
+| C ↔ D | `x ∈ Icc a b ↔ Between a x b` | missing |
+| A ↔ D | `abs (x - c) < r ↔ x ∈ Ioo (c - r) (c + r)` | missing |
+| E ↔ interval | the ball is `Ioo (c - r) (c + r)`; the closed ball is `Icc` | missing |
+| interval → E | `Ioo a b` is the ball about the midpoint | missing; needs halves |
+| E ↔ metric ball | `mem_openBall'` | ready |
+| metric ball ↔ closed | membership of `closedBall` | missing |
+| N ↔ each point | `Set.subset_def` | ready |
+| `Icc ⊆ Icc` ↔ endpoints | `Icc_subset_Icc_iff` | ready |
+| `Ioo ⊆ Ioo` ← endpoints | `c ≤ a → b ≤ d → Ioo a b ⊆ Ioo c d` | missing |
+| interval nonempty ↔ endpoints | `nonempty_Icc_iff` ready; `nonempty_Ioo_iff` open | part |
+| G ↔ its predicate | `mem_upperBounds_iff`, `mem_lowerBounds_iff` | ready |
+| G → H | `bddAbove_of_mem_upperBounds` | ready |
+| H → G | `obtain ⟨a, ha⟩ := h` | by definition |
+| I → G | `IsLUB.mem_upperBounds`, `IsLUB.le_of_mem_upperBounds` | ready |
+| I → H | `IsLUB.bddAbove`, `IsGLB.bddBelow` | ready |
+| J ↔ I | `IsGreatest.isLUB`, `IsLUB.isGreatest_of_mem`, and the duals | ready |
+| I → a point of the set near it | `exists_mem_gt_of_lt_isLUB` | ready |
+| I → the same with ε | `0 < ε → ∃ x ∈ S, a - ε < x` | missing |
+| H → I exists | the completeness axiom; `exists_isGLB` | ready |
+| G ↔ F | `a ∈ upperBounds S ↔ S ⊆ Iic a` | missing |
+| I ↔ F | `IsLUB S b ↔ upperBounds S = Ici b` | missing; INT-001 step 2 |
+| interval → G, I, J | `upperBounds (Icc a b) = Ici b`, `IsGreatest (Icc a b) b` | missing; INT-001 steps 3, 5 |
+| H ↔ interval | `Bounded S ↔ ∃ a b, S ⊆ Icc a b` | missing |
+| H ↔ A | `Bounded S ↔ ∃ M, ∀ x ∈ S, abs x ≤ M` | missing; BND-001 |
+| H ↔ metric `IsBounded` | on the line the two agree | missing |
+| L ↔ G | `setBelow_iff_upperBounds`, `setBelow_iff_lowerBounds` | open |
+| L for intervals | `setBelow_Icc_iff` | ready |
+| M by intervals ↔ M by balls | inside the instance `MetricSpaces.RealLine`, not a theorem of its own | proved on disk, rests on open lemmas |
+
+**Count.** 36 crossings: 14 ready, 2 by definition, 1 in part, 4 open,
+14 missing, 1 proved inside an instance.
+
+**What the table says.**
+
+- Inside order theory the crossings are ready: bound, bounded, supremum,
+  greatest element, point of an interval, subset.
+- The absolute value has every crossing stated and none proved.
+- Nothing joins an interval to a bound, a supremum or a ball. That is
+  where the missing ones sit.
+
+**Status:** table made. Nothing written under `Aim/`.
+
+### Q328. "In analysis we will refer to the LUB/GLB as sup/inf. Lets determine where we start." (14 December 2026)
+
+**His decision.** In analysis the least upper bound is called the
+supremum, sup, and the greatest lower bound the infimum, inf.
+
+**What the project has for that today.**
+
+- Lean: `IsLUB S a`, `IsGLB S a`, with the readable names
+  `IsLeastUpperBound`, `IsGreatestLowerBound`.
+- `conventions.json`: the standard notation `a = \sup S` is written
+  `IsLeastUpperBound S a`, "the supremum is a relation until a function
+  is defined".
+- No `IsSup`, `IsInf`, `sup S` or `inf S` anywhere under `Aim/`.
+
+**Not settled: how the word reaches the Lean.** Two ways.
+
+1. Wording only. The docstrings and English statements of analysis say
+   supremum and sup; the Lean stays `IsLUB S a`. No change to any file.
+2. Lean names as well: `IsSup S a` and `IsInf S a` as abbreviations of
+   `IsLUB` and `IsGLB`, the way `IsLeastUpperBound` is one. Lemma names
+   keep `isLUB` either way, since that is how the proved ones are named.
+
+A function `sup S` is neither: it was deferred on 10 December until the
+real numbers are constructed.
+
+**Where to start. Recommended: `Subtraction.lean`, then the ε form of
+the supremum.**
+
+Why `Subtraction.lean`:
+
+- every statement of stage 1 moves a term across an inequality;
+- all 9 are open, and what they rest on is now proved (`Addition.lean`
+  16 of 16, `AdditionSigns.lean` 8 of 8);
+- `WORK_ORDER.md` in that folder gives the order, numbers 34 to 42.
+
+Why the ε form next. It is the tool of his "old school" route for
+BND-001 ("each law by its own argument from the definitions and the
+approximation lemma"):
+
+```
+IsLUB S a ↔ a ∈ upperBounds S ∧ ∀ ε, 0 < ε → ∃ x, x ∈ S ∧ a - ε < x
+```
+
+Compiled in scratch (`EpsSup.lean`) with a full proof, both directions.
+What the proof cites:
+
+| Lemma | Status |
+|---|---|
+| `exists_mem_gt_of_lt_isLUB` | proved |
+| `IsLUB.mem_upperBounds`, `mem_upperBounds_iff`, `mem_lowerBounds_iff` | proved |
+| `lt_add_of_pos_right`, `le_of_not_gt`, `lt_of_lt_of_le`, `lt_irrefl` | proved |
+| `sub_lt_iff_lt_add` | open, `Subtraction.lean` |
+| `sub_pos` | open, `Subtraction.lean` |
+| `a - (a - b) = b` | not stated (Mathlib: `sub_sub_cancel`) |
+
+So after `Subtraction.lean` and one small identity, the first theorem of
+stage 1 rests on nothing open.
+
+**The order after that.**
+
+| Step | Work | Opens the way to |
+|---|---|---|
+| 1 | `Subtraction.lean`, 9 open | everything below |
+| 2 | ε form of the supremum and of the infimum, in `RealLine/Bounds.lean` | the algebra of suprema |
+| 3 | `Negation.lean`, 12 open | `-S`: negation exchanges supremum and infimum |
+| 4 | `max_le_iff`, `max_lt_iff`, `lt_min`, `lt_min_iff` | step 5 |
+| 5 | `abs_le_iff`, `abs_lt_iff`, `abs_sub_lt_iff` | bounded iff `abs x ≤ M`; the ball as an interval |
+| 6 | `S + c`, then `S + T` | the rest of the 35 |
+
+Steps 4 and 5 are also what stage 2 (`Balls.lean`) waits on.
+
+**Status:** his decision recorded. The form of the name and the start
+are his to confirm.
+
+### Q329. "Abbrevs" (14 December 2026)
+
+**His answer** to "wording only, or also Lean names": abbreviations.
+
+**Written,** in `Aim/Analysis/RealLine/Bounds.lean`:
+
+```lean
+abbrev IsSup {X : Type u} [LE X]
+  (S : Set X) (a : X) : Prop :=
+  IsLUB S a
+
+abbrev IsInf {X : Type u} [LE X]
+  (S : Set X) (a : X) : Prop :=
+  IsGLB S a
+```
+
+Over `[LE X]`, the same as `IsLUB`. Placed in analysis because he said
+"in analysis"; order theory keeps `IsLUB` and `IsLeastUpperBound`.
+
+**How they behave** (scratch, `SupAbbrev.lean`, compiled):
+
+| With `h : IsSup S a` | Works |
+|---|---|
+| `h.mem_upperBounds`, `h.unique hb` | yes: dot notation reaches the `IsLUB` lemmas |
+| `IsLUB.bddAbove h`, `exists_mem_gt_of_lt_isLUB hb h` | yes: a lemma about `IsLUB` takes it as it stands |
+| `exact h` for a goal `IsLUB S a`, and the reverse | yes |
+| `rw [IsSup] at h`, then `rw [IsLUB] at h` | yes |
+| `rw [IsLUB] at h` straight away | no: "Failed to rewrite using equation theorems for `IsLUB`" |
+
+The last row is the one trap: `rw` looks for the written name. Unfold
+`IsSup` first, or `unfold IsSup IsLUB at h`.
+
+**Lemma names.** They keep `isLUB` and `isGLB`
+(`IsLUB.mem_upperBounds`, `exists_mem_gt_of_lt_isLUB`). A new lemma in
+analysis may be stated with `IsSup`; whether its name says `isSup` or
+`isLUB` is not decided.
+
+**Conventions.** `conventions.json`: one notation entry
+(`a = sup S` in analysis is `IsSup S a`) and two name pairs.
+`Notation.tex` regenerated.
+
+**Checked.** Analysis builds (84 jobs). `check_conventions.py` PASS,
+260 files. `build_notation.py --check` up to date.
+
+**Status:** done.
+
+### Q330. "We are in balls.lean doing epsilon neighborhood" (14 December 2026)
+
+**What he wrote** in `Aim/Analysis/RealLine/Balls.lean`:
+`EpsilonNeighborhood a ε hε`, the set `{x | abs (x - a) < ε}`, with a
+proof of `0 < ε` as third argument; `EpsilonNeighborhoodAtOne`; a
+notation `V[ε](a)`; and `self_mem_epsilonNeighborhood`, open.
+
+**The book.** Bartle and Sherbert, *Introduction to Real Analysis*, 4th
+edition, section 2.2, printed page 35 (PDF 50), read in the library.
+
+- 2.2.7 Definition: for `a` real and `ε > 0`, the ε-neighborhood of `a`
+  is `V_ε(a) := {x : |x - a| < ε}`. His definition matches.
+- After it: `x ∈ V_ε(a)` is equivalent to `-ε < x - a < ε` and to
+  `a - ε < x < a + ε`. These are `abs_lt_iff` and `abs_sub_lt_iff`.
+- 2.2.8 Theorem: if `x` belongs to `V_ε(a)` for every `ε > 0`, then
+  `x = a`. Proof from 2.1.9.
+- 2.2.9 (a): each element of `{x : 0 < x < 1}` has an ε-neighborhood
+  inside it; take ε the smaller of `a` and `1 - a`.
+
+**Four findings.** The file compiles, with the one `sorry`.
+
+1. *The docstring is not the book.* It says "Bartle Theorem 2.2.8 (first
+   half): `a` is always in `V_ε(a)`". Theorem 2.2.8 has no halves and
+   says something else (above). `a ∈ V_ε(a)` is true and useful; the
+   book does not state it there. The book's 2.2.8 is already in the
+   project as `eq_of_forall_pos_abs_sub_lt` (`AbsoluteValue.lean`, line
+   276, open).
+2. *The hypothesis `h_abs_sub_self` is not needed.* `sub_self`
+   (`Operation.lean`, line 294) and `abs_zero` (proved) give it. In
+   scratch the statement without that hypothesis is proved by: unfold
+   the definition, `Set.mem_setOf_iff`, `sub_self`, `abs_zero`, `hε`.
+   `#print axioms`: `[propext]`, so it rests on no open proof.
+3. *The notation fails when used.* It expands to
+   `EpsilonNeighborhood abs a ε (by assumption)`; the `abs` is one
+   argument too many. Lean accepts the `notation` line and reports the
+   error at the first use: "Application type mismatch ... `a` has type
+   `R` but is expected to have type `?m → ?m`". Without `abs` it works
+   (scratch).
+4. *The module docstring is behind.* "No definition or statement is
+   written yet", and "the order of `F`" where the file says `R`.
+
+**Opinion asked of nobody, given once: the argument `_hε`.** It works.
+What it costs: every mention of the set carries a proof; the notation
+needs `by assumption`; "for every ε > 0" becomes
+`∀ (ε : R) (hε : 0 < ε), x ∈ EpsilonNeighborhood a ε hε`; and
+`EpsilonNeighborhood a ε hε = Ioo (a - ε) (a + ε)` is harder to rewrite
+with. Without it, a radius that is not positive gives the empty set and
+no theorem is lost: the theorems take `0 < ε` as a hypothesis, as
+`self_mem_epsilonNeighborhood` already does. Mathlib's `ball` has no
+such argument. His choice.
+
+**Compiled in scratch** (`EpsNbhd2.lean`): the membership lemma
+`x ∈ EpsilonNeighborhood a ε hε ↔ abs (x - a) < ε`, and Bartle 2.2.8
+stated with the neighborhood, in three lines from
+`eq_of_forall_pos_abs_sub_lt`.
+
+**Status:** reviewed. Nothing changed in his file.
+
+### Q331. "Fix it to the book" (14 December 2026)
+
+**Done,** in `Aim/Analysis/RealLine/Balls.lean`, against Bartle and
+Sherbert section 2.2, page 35.
+
+| In the file | Book | Change |
+|---|---|---|
+| `EpsilonNeighborhood a ε hε` | Definition 2.2.7 | kept as he wrote it, with the proof argument; docstring cites the book |
+| notation `V[ε](a)` | the book's `V_ε(a)` | the stray `abs` removed; it works now |
+| `EpsilonNeighborhoodAtOne` | not in the book | kept, marked so |
+| `mem_epsilonNeighborhood_iff` | the definition unfolded | new |
+| `mem_epsilonNeighborhood_iff_sub` | remark: `-ε < x - a < ε` | new |
+| `mem_epsilonNeighborhood_iff_lt_and_lt` | remark: `a - ε < x < a + ε` | new |
+| `self_mem_epsilonNeighborhood` | not in the book | kept; the hypothesis `h_abs_sub_self` removed; docstring no longer says 2.2.8 |
+| `eq_of_forall_mem_epsilonNeighborhood` | Theorem 2.2.8 | new |
+
+Five statements, all `sorry`, his to prove. The three new names are
+mine, by the naming rule; he has not seen them before.
+
+**The `_hε` argument stays.** The book's definition has `ε > 0` in it,
+and he did not ask to drop it.
+
+**Not stated:** Examples 2.2.9 (a), (b), (c).
+
+**Each one is provable.** A scratch copy with the five proofs filled in
+compiles. What each needs:
+
+| Statement | Needs | Open underneath |
+|---|---|---|
+| `mem_epsilonNeighborhood_iff` | unfold, `Set.mem_setOf_iff` | nothing |
+| `self_mem_epsilonNeighborhood` | the line above, `sub_self`, `abs_zero` | nothing |
+| `mem_epsilonNeighborhood_iff_sub` | `abs_lt_iff` | `abs_lt_iff` |
+| `mem_epsilonNeighborhood_iff_lt_and_lt` | `abs_sub_lt_iff` | `abs_sub_lt_iff` |
+| `eq_of_forall_mem_epsilonNeighborhood` | `eq_of_forall_pos_abs_sub_lt` | `eq_of_forall_pos_abs_sub_lt` |
+
+**Not checked:** that Bartle's Theorem 2.1.9 is the statement
+`eq_of_forall_pos_abs_sub_lt`. The docstring says only that the book's
+proof cites 2.1.9. Page 2.1.9 was not read.
+
+**Checked.** Analysis builds (84 jobs). `check_conventions.py` PASS,
+261 files. `Balls.lean`: 0 proved, 5 open.
+
+**Seen, not mine:** a file `Aim/Analysis/RealLine/template.lean`
+appeared in the folder. No declarations.
+
+**Status:** done. The five proofs are his.
+
+### Q332. "Do we have a lemma to collapse this back to ball form : -ε < x - a ∧ x - a < ε" (14 December 2026)
+
+**Yes: `abs_lt_iff`, read right to left.** The same lemma goes both
+ways; there is no second lemma for the return.
+
+| Have | Want | Write |
+|---|---|---|
+| `h : -ε < x - a ∧ x - a < ε` | `abs (x - a) < ε` | `abs_lt_iff.mpr h` |
+| the same, as a hypothesis to change | `h : abs (x - a) < ε` | `rw [← abs_lt_iff] at h` |
+| goal `-ε < x - a ∧ x - a < ε` | goal `abs (x - a) < ε` | `rw [← abs_lt_iff]` |
+| `h1 : -ε < x - a`, `h2 : x - a < ε` | `abs (x - a) < ε` | `abs_lt_iff.mpr ⟨h1, h2⟩` |
+| `h : -ε < x - a ∧ x - a < ε` | `x ∈ EpsilonNeighborhood a ε hε` | `(mem_epsilonNeighborhood_iff_sub hε).mpr h` |
+
+All five compile in scratch (`Collapse.lean`, imports `Balls.lean`).
+
+**The arrow.** `.mp` opens the absolute value, `.mpr` closes it. In
+`rw`, the plain name opens and `←` closes.
+
+**Both lemmas are open:** `abs_lt_iff` (`AbsoluteValue.lean`, line 205)
+and `mem_epsilonNeighborhood_iff_sub` (his, in `Balls.lean`). If he is
+proving the second, the first is the lemma to use, after
+`mem_epsilonNeighborhood_iff`.
+
+**Status:** answered.
+
+### Q333. "How do i group : ⊢ a - ε < x ∧ x < a + ε so that i can move a - eps back into the abs" (14 December 2026)
+
+**No grouping is needed.** That goal is the right-hand side of
+`abs_sub_lt_iff`, with `y := a`:
+
+```
+abs_sub_lt_iff : abs (x - y) < ε ↔ y - ε < x ∧ x < y + ε
+```
+
+- `rw [← abs_sub_lt_iff]` turns the goal into `abs (x - a) < ε`;
+- or, with `h : abs (x - a) < ε` in hand, `exact abs_sub_lt_iff.mp h`.
+
+Both compile in scratch (`Group.lean`).
+
+**Which lemma for which shape.**
+
+| Shape | Lemma |
+|---|---|
+| `-ε < x - a ∧ x - a < ε` (the difference in the middle) | `abs_lt_iff` |
+| `a - ε < x ∧ x < a + ε` (`x` alone in the middle) | `abs_sub_lt_iff` |
+
+**By hand, if he wants to see the terms move** (scratch, `Group2.lean`,
+compiles). From `h : -ε < x - a ∧ x - a < ε`, after `constructor`:
+
+- left: `lt_sub_iff_add_lt.mp h.1` gives `-ε + a < x`; then
+  `rw [IsAddComm.add_comm]` and `rw [← sub_eq_add_neg]` make it
+  `a - ε < x`;
+- right: `sub_lt_iff_lt_add.mp h.2` gives `x < ε + a`; then
+  `rw [IsAddComm.add_comm]` makes it `x < a + ε`.
+
+Each half is moved on its own; nothing is moved while the `∧` is whole.
+This by-hand route is the proof of `abs_sub_lt_iff` itself.
+
+**A name to know.** Commutativity of `+` is `IsAddComm.add_comm` in this
+project. Plain `add_comm` is "Unknown identifier".
+
+**Seen.** `Balls.lean` on disk still has the five `sorry`; his proof in
+progress is not saved yet.
+
+**Status:** answered.
+
+### Q334. "How do i get neighborhood notation working? V(sub epsilon (a) or V(\eps, a)?" (15 December 2026)
+
+**Where the file stands.** He has proved three of the five:
+`mem_epsilonNeighborhood_iff`, `mem_epsilonNeighborhood_iff_sub`,
+`mem_epsilonNeighborhood_iff_lt_and_lt`. The file does not compile:
+`apply hε` at line 127 in `self_mem_epsilonNeighborhood` ("could not
+unify `0 < ε` with `a ∈ EpsilonNeighborhood a ε hε`"). The goal has to be
+opened first, with `rw [mem_epsilonNeighborhood_iff hε]`.
+
+**The forms, tested in scratch.**
+
+| Form | Result |
+|---|---|
+| `V[ε](a)`, the one in the file | works as input when `hε : 0 < ε` is a hypothesis |
+| `V(ε, a)` | the same; declared by `notation "V(" ε ", " a ")" => EpsilonNeighborhood a ε (by assumption)` |
+| `V_ε(a)` | cannot work: Lean reads `V_ε` as one name ("Unknown identifier `V_ε`") |
+| a true subscript | Unicode has no subscript ε |
+
+**Three limits of any form, as long as the definition takes `hε`.**
+
+1. *It needs a hypothesis in view.* `V(1, a)` fails: "Tactic
+   `assumption` failed ... ⊢ 0 < 1". So does a radius like
+   `min a (1 - a)`, until its positivity is a named hypothesis.
+2. *Lean does not print it back.* The InfoView shows
+   `a ∈ EpsilonNeighborhood a ε hε`, because the notation has a tactic
+   in it and Lean cannot invert it. A display rule fixes that:
+
+   ```lean
+   @[app_unexpander Aim.EpsilonNeighborhood]
+   def unexpandEpsilonNeighborhood : Lean.PrettyPrinter.Unexpander
+     | `($_ $a $ε $_) => `(V($ε, $a))
+     | _ => throw ()
+   ```
+
+   Compiled: the goal then prints `a ∈ V(ε, a)`. It worked with plain
+   `notation`; with `scoped notation` and a scoped attribute it did not
+   fire in the test, cause not found.
+3. *The opening token is taken.* After `"V("` is a notation, a thing
+   named `V` cannot be written `V(x)`: "unexpected token ')'; expected
+   ','". `"V["` does the same to `V[i]`. It reaches every file that
+   imports `Balls.lean`. `V (x)` with a space still works.
+
+**Without the proof argument all three go away.** With
+`def EpsilonNeighborhood (a ε : R) : Set R`, one line
+`notation "V(" ε ", " a ")" => EpsilonNeighborhood a ε` works as input,
+is printed back by Lean (`⊢ a ∈ W(ε, a)` in the test, under another
+name), and accepts `V(1, a)`. Limit 3 stays. This is the opinion of
+Q330 again, now with a cost he can see; his choice.
+
+**Status:** answered. Nothing changed in his file.
+
+### Q335. "How do i construct the neighborhood witness" in `self_mem_epsilonNeighborhood` (15 December 2026)
+
+**There is no witness to construct.** A witness belongs to `∃`. The goal
+`a ∈ EpsilonNeighborhood a ε hε` has no `∃` and no `∧`. It is one
+inequality, with `a` put in place of `x`:
+
+```
+a ∈ {x | abs (x - a) < ε}     is     abs (a - a) < ε
+```
+
+The point is given (it is `a`). What is owed is a proof that it passes
+the test of the set.
+
+**When each tool applies.**
+
+| Goal | Tool |
+|---|---|
+| `∃ x, P x` | `refine ⟨x, ?_⟩`: a witness and a proof |
+| `P ∧ Q` | `constructor`: two proofs |
+| `x ∈ {y \| P y}` | open the membership, then prove `P x` |
+
+Tried `refine ⟨?_, ?_⟩` on this goal in scratch: "Invalid `⟨...⟩`
+notation: the expected type ... is not an inductive type".
+
+**The steps, with the goal Lean shows after each** (scratch,
+`SelfMem.lean`, compiles):
+
+| Step | Goal after it |
+|---|---|
+| `rw [mem_epsilonNeighborhood_iff hε]` | `abs (a - a) < ε` |
+| `rw [sub_self]` | `abs 0 < ε` |
+| `rw [abs_zero]` | `0 < ε` |
+| `exact hε` | done |
+
+`mem_epsilonNeighborhood_iff` is his own lemma, proved yesterday. This
+is its first use. `sub_self` and `abs_zero` are proved, so the theorem
+rests on nothing open.
+
+**Why `apply hε` failed (Q334).** `hε` proves `0 < ε`; the goal was
+still the membership. After the three rewrites the goal is `0 < ε` and
+`hε` closes it.
+
+**Status:** answered. The proof is his to type.
+
+### Q336. "we need 2.3.6 somewhere in analysis till we build R i think" (15 December 2026)
+
+**The book.** Bartle and Sherbert, section 2.3, printed page 39 (PDF
+54), read in the library. 2.3.6, the Completeness Property: every
+nonempty set of real numbers that has an upper bound has a supremum.
+The book says this cannot be proved from the field and order
+properties, takes it as its last assumption about the real numbers, and
+on that ground calls them a complete ordered field. The paragraph after
+it deduces the same for infima by reflecting the set.
+
+**The project already assumes it, the same way.**
+
+| Book | Project |
+|---|---|
+| "a complete ordered field" | `class CompleteOrderedField F extends OrderedField F, IsOrderComplete F` |
+| 2.3.6, the assumption | the field `IsOrderComplete.exists_isLeastUpperBound` |
+| infima, deduced | `exists_isGLB`, proved, in `Bounds/Completeness.lean` |
+
+So nothing is missing and no `axiom` is wanted. A theorem that needs
+2.3.6 says `[CompleteOrderedField R]` where the others say
+`[OrderedField R]`. When the real numbers are built, an instance of
+that class discharges it.
+
+**Added, so that analysis has it under its own names,** in
+`Aim/Analysis/RealLine/Bounds.lean`:
+
+```lean
+theorem exists_isSup {R : Type u} [CompleteOrderedField R]
+    {S : Set R} (hne : S.Nonempty) (hbdd : BddAbove S) :
+    ∃ a : R, IsSup S a
+
+theorem exists_isInf {R : Type u} [CompleteOrderedField R]
+    {S : Set R} (hne : S.Nonempty) (hbdd : BddBelow S) :
+    ∃ a : R, IsInf S a
+```
+
+Both `sorry`, his. In scratch each is one line:
+`IsOrderComplete.exists_isLeastUpperBound S hne hbdd`, and
+`exists_isGLB hne hbdd`. Neither rests on an open proof.
+
+Two imports added to the file: `Bounds/Completeness` and
+`SetTheory/Predicates` (for `S.Nonempty`). The module docstring no
+longer says "no statement in this file needs completeness".
+
+**Checked.** The file builds (34 jobs). `check_conventions.py` PASS,
+261 files. The folder still reaches nothing under `Topology` or
+`MetricSpaces`.
+
+**Status:** done. Two proofs are his.
+
+### Q337. "exact IsOrderComplete.exists_isLeastUpperBound S hne hbdd ... exact exists_isGLB hne hbdd why do the calls differ?" (15 December 2026)
+
+**Both are now in his file and it compiles.** `exists_isSup` and
+`exists_isInf` are proved. For a moment the second line was
+`IsOrderComplete.exists_isGLB S hne hbdd`; he corrected it.
+
+**Two differences, each from how the thing was declared.** The types, as
+Lean prints them:
+
+```
+IsOrderComplete.exists_isLeastUpperBound :
+  ∀ {X} {inst : LE X} [self : IsOrderComplete X] (S : Set X),
+    (∃ x, x ∈ S) → (∃ b, IsUpperBound S b) → ∃ a, IsLeastUpperBound S a
+
+exists_isGLB :
+  ∀ {X} [inst : LE X] [IsOrderComplete X] {S : Set X},
+    (∃ x, x ∈ S) → BddBelow S → ∃ a, IsGLB S a
+```
+
+| | `exists_isLeastUpperBound` | `exists_isGLB` |
+|---|---|---|
+| What it is | a field of the class `IsOrderComplete`: the assumption | a theorem, proved from that assumption |
+| Its name | carries the class: `IsOrderComplete.…` | plain: it was declared in `namespace Aim` |
+| The set | `(S : Set X)`, round brackets: written by the caller | `{S : Set X}`, braces: Lean reads it off `hne` |
+
+**The prefix.** A field of a class or structure is always named
+`ClassName.field`. A theorem gets a prefix only if its author wrote one.
+
+**The `S`.** The field was written `∀ S : Set X, …` inside the class,
+and a `∀` there makes the argument explicit. The theorem was written
+with `{S : Set X}` before the colon. Giving `S` to the theorem anyway:
+"Application type mismatch: the argument `S` has type `Set X` but is
+expected to have type `∃ x, x ∈ ?m`", because the first explicit
+argument is the proof that the set is nonempty. To name it all the
+same: `exists_isGLB (S := S) hne hbdd` (compiles).
+
+**How to find out without asking.** `#check @name` prints every
+argument with its brackets. Round: write it. Braces: Lean fills it.
+Square: Lean finds the instance.
+
+**Status:** answered.
+
+### Q338. "Make a Bounds folder, move Bounds in there, then add a BoundsAlgebra.lean. It is time" (15 December 2026)
+
+**Done.**
+
+| Before | After |
+|---|---|
+| `Aim/Analysis/RealLine/Bounds.lean` | `Aim/Analysis/RealLine/Bounds/Bounds.lean` |
+| | `Aim/Analysis/RealLine/Bounds/BoundsAlgebra.lean`, new |
+
+- `Bounds.lean` keeps `IsSup`, `IsInf`, `exists_isSup`, `exists_isInf`.
+  Its docstring no longer describes the arithmetic.
+- `BoundsAlgebra.lean` imports `Bounds.lean`. Header, docstring, empty
+  `namespace Aim`. The docstring carries the list of BND-001 and his
+  rule of 11 December (each law by its own argument, from the
+  definitions and the ε form; no order isomorphism). No statement.
+- No aggregator inside the subfolder, as in `Aim/OrderTheory/Bounds/`.
+  `RealLineAggregator.lean` imports the two files.
+- The import is now `Aim.Analysis.RealLine.Bounds.Bounds`.
+- `conventions.json` source path updated; `Notation.tex` regenerated.
+- Stale build outputs of the old module name removed from `.lake/build`,
+  so an old import cannot resolve by accident.
+
+**Checked.** Analysis builds (85 jobs). `check_conventions.py` PASS,
+262 files. The folder reaches 48 modules, none under `Topology` or
+`MetricSpaces`.
+
+**His progress, seen in the count.** `Balls.lean` 5 of 5 proved.
+`Bounds.lean` 2 of 2 proved. Three of the five in `Balls.lean` cite
+open lemmas of `AbsoluteValue.lean`.
+
+**The first statement for the new file,** when he wants it: the ε form
+of the supremum (Q328), compiled in scratch then. It waits on
+`sub_lt_iff_lt_add` and `sub_pos`.
+
+**Status:** done.
+
+### Q339. "use the same notation for metric Balls as for Neighborhood." (15 December 2026)
+
+**His neighborhood notation, as it stands in `Balls.lean`:**
+
+```lean
+notation "V(" ε ", " a ")" => EpsilonNeighborhood a ε
+```
+
+Radius first, center second. The proof follows outside the brackets:
+`a ∈ V(ε, a) hε`. Without `hε` Lean fails ("failed to synthesize
+Membership R (0 < ε → Set R)"), because `V(ε, a)` alone is still a
+function waiting for the proof.
+
+**Added to `Aim/MetricSpaces/Spaces/MetricBalls.lean`:**
+
+```lean
+notation "B(" r ", " x ")" => openBall x r
+notation "B[" r ", " x "]" => closedBall x r
+```
+
+| Book | Lean | Means |
+|---|---|---|
+| `V_ε(a)` (Bartle 2.2.7) | `V(ε, a) hε` | `EpsilonNeighborhood a ε hε` |
+| `B_r(x)` (Sutherland 5.27, p. 51) | `B(r, x)` | `openBall x r` |
+| closed ball | `B[r, x]` | `closedBall x r` |
+
+**One difference that stays.** A ball takes no proof that the radius is
+positive (`openBall x r` is defined for every `r`, and is empty when
+`r ≤ 0`: `openBall_eq_empty`). So nothing follows `B(r, x)`.
+
+**The closed form is my choice.** He asked for "the same notation";
+`B[r, x]` is that form with square brackets, as for a closed interval.
+His to strike.
+
+**What Lean does with it.** It reads `B(r, x)` and it prints it:
+`#check @nonempty_openBall` now shows `B(ε, x).Nonempty ↔ 0 < ε`. The
+five lemmas are not rewritten, and `openBall x r` is still accepted.
+
+**The cost.** `B(` and `B[` are now tokens in every file that imports
+`MetricBalls.lean`. A set named `B` applied or indexed with no space
+(`B(x)`, `B[i]`) would be read as a ball. None exists: no `B(` or `B[`
+was in the Lean sources.
+
+**History.** On 10 December he had the notation `B[M](x, r)` removed
+("a ball is written `openBall x r`"). This reverses that, in a new
+form. The module docstring and the TODO entry of 10 December say so.
+
+**Also.** Two rows in the deviations table of `conventions.json`; the
+row for `V(ε, a) hε` was missing and is added with it.
+
+**Seen, not changed.** The docstring over his `V(` notation still
+describes the earlier form: it says `V[ε](a)` and that the proof "is
+looked for among the hypotheses". Neither is true of the line below it.
+
+**Checked.** Metric spaces and analysis build (96 jobs). The two test
+files that use balls compile. `check_conventions.py` PASS, 262 files.
+
+**Status:** done. Order of the two arguments changed in Q340.
+
+### Q340. "My bad, The Ball should be B(r,e)" (15 December 2026)
+
+**How I read it.** The second place is `e`, which is ε, the radius. So
+the first place is the center: center first, radius second. That is the
+reverse of what Q339 put in, and "my bad" says the instruction of Q339
+is what was wrong. **This reading is mine and is not confirmed.** The
+other reading: `r` the radius and `e` an element, which is what Q339
+already had, with a letter changed.
+
+**Now in `MetricBalls.lean`:**
+
+```lean
+notation "B(" x ", " ε ")" => openBall x ε
+notation "B[" x ", " ε "]" => closedBall x ε
+```
+
+| | Lean | Order |
+|---|---|---|
+| ε-neighborhood | `V(ε, a) hε` | radius, center |
+| open ball | `B(x, ε)` | center, radius |
+| closed ball | `B[x, ε]` | center, radius |
+
+**The letters in the declaration do not matter.** `x` and `ε` there are
+placeholders for the two places; `B(p, r)` and `B(a, δ)` are read the
+same way. Only the order is fixed by the declaration. I used `x` and
+`ε` because the five lemmas of the file use them.
+
+**What matches now.** The order is that of the function itself,
+`openBall x ε`, and of Mathlib's `Metric.ball x ε`. What no longer
+matches is `V(ε, a)`, which is radius first.
+
+**Checked.** Metric spaces and analysis build (96 jobs). The two test
+files compile. `check_conventions.py` PASS, 262 files. Lean prints
+`nonempty_openBall` as `B(x, ε).Nonempty ↔ 0 < ε`. The deviations row
+in `conventions.json` is changed to `B(x, ε), B[x, ε]`.
+
+**To undo, if I misread:** swap the two names on the left of each
+`notation` line.
+
+**Status:** done. Confirmed by him the same day: "Yes, center first".
+
+### Q341. "Lets add sup and inf approximation / characterization" (15 December 2026)
+
+**The book.** Bartle and Sherbert, section 2.3, printed page 38 (PDF
+53), read in the library.
+
+- Before the lemmas, four statements about an upper bound `u` of `S`
+  are listed as equivalent: least among upper bounds; nothing below `u`
+  is an upper bound; every `z < u` is exceeded by an element of `S`;
+  for every `ε > 0` an element of `S` exceeds `u - ε`.
+- Lemma 2.3.3: `u` is the supremum of a nonempty `S` if and only if
+  `s ≤ u` for all `s` in `S`, and every `v < u` is exceeded by some
+  element of `S`.
+- Lemma 2.3.4: an upper bound `u` of a nonempty `S` is the supremum if
+  and only if for every `ε > 0` some element of `S` exceeds `u - ε`.
+  The book proves this one: put `ε := u - v`.
+- The infimum versions are not stated there.
+
+**Added: six statements, all `sorry`, his.**
+
+| Name | File | Statement |
+|---|---|---|
+| `isSup_iff_forall_lt_exists_mem_gt` | `Bounds.lean` | `IsSup S a ↔ a ∈ upperBounds S ∧ ∀ b, b < a → ∃ x, x ∈ S ∧ b < x` |
+| `isInf_iff_forall_gt_exists_mem_lt` | `Bounds.lean` | `IsInf S a ↔ a ∈ lowerBounds S ∧ ∀ b, a < b → ∃ x, x ∈ S ∧ x < b` |
+| `IsSup.exists_mem_sub_lt` | `BoundsAlgebra.lean` | `IsSup S a → 0 < ε → ∃ x, x ∈ S ∧ a - ε < x` |
+| `IsInf.exists_mem_lt_add` | `BoundsAlgebra.lean` | `IsInf S a → 0 < ε → ∃ x, x ∈ S ∧ x < a + ε` |
+| `isSup_iff_forall_pos_exists_mem_sub_lt` | `BoundsAlgebra.lean` | `IsSup S a ↔ a ∈ upperBounds S ∧ ∀ ε, 0 < ε → ∃ x, x ∈ S ∧ a - ε < x` |
+| `isInf_iff_forall_pos_exists_mem_lt_add` | `BoundsAlgebra.lean` | `IsInf S a ↔ a ∈ lowerBounds S ∧ ∀ ε, 0 < ε → ∃ x, x ∈ S ∧ x < a + ε` |
+
+"Approximation" is the two one-way lemmas. "Characterization" is the
+four with `↔`.
+
+**Why two files.** The first two use only `<`. The other four use
+`a - ε` and `a + ε`, which is arithmetic, so they open
+`BoundsAlgebra.lean`.
+
+**Two places where the Lean is not the book, both said in the
+docstrings.**
+
+- The book says "nonempty". The hypothesis is not used in either
+  direction, so it is left out.
+- The book's 2.3.4 supposes `u` is an upper bound, then states an
+  equivalence. Here "is an upper bound" is the first half of the right
+  side, so 2.3.3 and 2.3.4 have the same shape and `rw` then
+  `constructor` gives the two goals.
+
+**Names.** By the rule: the property first (`isSup`), then `iff`, then
+the right side read left to right. The one-way pair is in the namespace
+of its main hypothesis, so from `h : IsSup S a` it is
+`h.exists_mem_sub_lt hε` (checked: dot notation works through the
+abbreviation). Mathlib's nearest are `IsLUB.exists_between_sub_self`
+and `IsGLB.exists_between_self_add`, which also carry `∧ b ≤ a`;
+Mathlib has `lt_isLUB_iff` for the order form and no single `↔` for
+the ε form.
+
+**All six proved in scratch first** (`SupChar.lean`), then `sorry` put
+in. What each rests on:
+
+| Statement | Needs | Open among them |
+|---|---|---|
+| sup, order form | `exists_mem_gt_of_lt_isLUB`, `le_of_not_gt`, `not_lt_of_ge` | none |
+| inf, order form | the same argument written out; no mirror lemma exists | none |
+| sup, ε one way | `sub_lt_iff_lt_add`, `lt_add_of_pos_right`, the order form | `sub_lt_iff_lt_add`; `lt_add_of_pos_right` rests on something open |
+| inf, ε one way | `lt_add_of_pos_right`, the order form | the same |
+| sup, ε two ways | `sub_pos`, `sub_lt_iff_lt_add`, `sub_add_cancel_left`, `lt_of_add_lt_add_right` | `sub_pos`, `sub_lt_iff_lt_add` |
+| inf, ε two ways | `sub_pos`, `sub_add_cancel_left` | `sub_pos` |
+
+Correction to Q328: the identity needed is not missing. It is
+`sub_add_cancel_left : y + (x - y) = x`, proved, in `Operation.lean`.
+
+**Suggested order for him.** The two order forms first: they rest on
+nothing open. Then the ε forms, each a short step from an order form.
+
+**Seen.** `lt_add_of_pos_right` has a proof but `#print axioms` shows
+`sorryAx` under it, though `AdditionSigns.lean` counts 8 of 8. The
+count is by file, not by dependence.
+
+**Checked.** Analysis builds (85 jobs). `check_conventions.py` PASS,
+262 files. Count: `Bounds.lean` 2 of 4, `BoundsAlgebra.lean` 0 of 4.
+BND-001 is now `active`.
+
+**Status:** done. Six proofs are his.
+
+### Q342. "What are the theorems that were in my previous project" (15 December 2026)
+
+**Read as:** the bounds chapter of the LRA volumes (Volume III, Book I,
+Chapter 3), which is where the list for `BoundsAlgebra.lean` comes
+from. Source: `architecture/lra-coverage-bounds-sets-order.md`, made
+11 December 2026. Not re-read from the volumes today.
+
+**The chapter: 104 items.** On 11 December: 27 already in order theory,
+30 new for order theory, 35 for analysis, 12 waiting.
+
+**The 35 for analysis, by group.**
+
+| Group | Items | Today |
+|---|---|---|
+| Bounded if and only if `abs x ≤ M` | 1 | not written |
+| ε characterization of the supremum, of the infimum | 2 | stated today (Q341), open |
+| Displacement, dilation, reflection: 1 definition, 7 on bounds | 8 | not written |
+| Set arithmetic: 2 definitions, 19 on the supremum and infimum, 1 on bounds of a sum | 22 | not written |
+| Two examples: the supremum depends on the ambient set | 2 | not written |
+
+The 7 on bounds: translation keeps upper bounds, keeps lower bounds;
+positive dilation keeps upper, keeps lower; negative dilation sends
+lower to upper, upper to lower; reflection swaps them.
+
+The 19: supremum and infimum of `S + c` (2); of `c S` for `c > 0` (2)
+and `c < 0` (2); negation exchanges them (1); of `S + T` (2); of
+`S - T` (2); supremum of a dilation (1); of `abs S` (1); of `S⁻¹` (2);
+of `S T` (2); of `S / T` (2).
+
+**What they wait on.** On 11 December the document said "image of a
+set under a function, not written". `image` is now in
+`Aim/Functions/Interface/Function.lean`. There is still no `S + T`,
+`c S`, `-S` or `S⁻¹` for sets: no definition and no instance. Those
+two definitions of the volume are the next thing the file needs.
+
+**Status:** answered.
+
+### Q343. "Let's plan this. We can have a file for TSets (union, intersection, indexed, monotone ...), Algebra/Linearity/linear combinations(scalar mult, translation, reflection etc), existence and uniqueness, anything else so that they get colaocated correctly?" (15 December 2026)
+
+**A proposal. Nothing is created and nothing is decided.**
+
+**The rule that fixes the folder** (his, 11 December): only `≤` and set
+operations, order theory, over the bare order; `+`, `*`, `-x`, `x⁻¹`,
+`abs`, analysis, over an ordered field. So his three groups fall in two
+folders.
+
+**Order theory, `Aim/OrderTheory/Bounds/`.**
+
+| File | Holds | Items | State |
+|---|---|---|---|
+| `Bounds.lean` | definitions, first lemmas, **uniqueness** | 22 | exists, 22 of 22 |
+| `Completeness.lean` | **existence**: the axiom, `exists_isGLB`, a bounded nonempty set has both; approximation by `<` | 2, and 2 to add | exists, 2 of 2 |
+| `BoundsSets.lean` | his "Sets": subset (bounds kept; sup monotone, inf antitone), union, intersection, difference, complement, indexed family and collection, `inf ≤ sup`, comparison of suprema, carrying a bound between sets | about 20 | new |
+| `RelativeBounds.lean` | bounds, supremum and infimum relative to an ambient set | 5 | new |
+| `Intervals.lean` | bounds and extrema of intervals; "the supremum need not belong to the set" | INT-001 | exists |
+
+**Analysis, `Aim/Analysis/RealLine/Bounds/`.**
+
+| File | Holds | Items | State |
+|---|---|---|---|
+| `Bounds.lean` | `IsSup`, `IsInf`; Bartle 2.3.3; **existence** under the analysis names | 4 | exists |
+| `BoundsEpsilon.lean` | the ε forms; bounded if and only if `abs x ≤ M` | 5 | the ε forms are in `BoundsAlgebra.lean` today |
+| `SetArithmetic.lean` | the sets themselves: `S + c`, `c S`, `-S`, `S + T`, `S - T`, `abs S`, `S⁻¹`, `S T`, `S / T`, each with its membership lemma | definitions | new |
+| `BoundsLinear.lean` | his "Linearity": translation, dilation, reflection and their bounds; sup and inf of `S + c`, `c S`, `-S`, `S + T`, `S - T` | 20 | new |
+| `BoundsAlgebra.lean` | what is not linear: `abs S`, `S⁻¹`, `S T`, `S / T` | 7 | exists |
+
+**Existence and uniqueness: no file of its own, in my view.** Both are
+already collocated. Uniqueness is four proved lemmas beside the
+definitions. Existence is `Completeness.lean`, with its analysis names
+in the analysis `Bounds.lean`. A separate file would hold restatements.
+
+**"Anything else": four things.**
+
+1. `SetArithmetic.lean`. None of the 27 arithmetic statements can be
+   written before `S + T` and the others mean something. Still open
+   from 11 December: named definitions or set-builder in each statement.
+2. Relative bounds: 5 items of the volume, order only.
+3. Later, not now: monotone images (8 items, wait on continuity);
+   pairwise maximum and minimum sets (5, need the image of a pair);
+   "bounded" in five forms (needs balls, so outside the lite folder).
+4. Two files already named `Bounds.lean`, one in each folder. New names
+   should not repeat.
+
+**"Monotone" has two readings.** The supremum is monotone under `⊆`:
+in `BoundsSets.lean`. A monotone function and the supremum of its
+image: a later file. I took the first.
+
+**Do not confuse with `Inclusion.lean`.** That file is about the order
+`⊆` on `Set X` (the least upper bound of a collection is its union).
+`BoundsSets.lean` is about bounds, in `X`, of a union of subsets of `X`.
+
+**When to create.** Each file with its first statement, not before:
+six statements are open now.
+
+**Status:** proposed; awaits his word.
+
+### Q344. `sub_nonneg`: `rw [sub_pos] at h`, and "do we have to add these for <= etc... too" (15 December 2026)
+
+**His attempt.** In `sub_nonneg`, with `h : 0 ≤ a - b`, he wrote
+`rw [sub_pos] at h`.
+
+**Lean's error:** "Unknown identifier `sub_pos`" (Subtraction.lean
+22:8). Two reasons it cannot work:
+
+1. `sub_pos` is declared below `sub_nonneg` in the file. A proof can
+   cite only what is above it.
+2. Were it above, it still would not match. `sub_pos` rewrites
+   `0 < a - b`. The hypothesis is `0 ≤ a - b`.
+
+**The answer: for this lemma, nothing is to be added.** `sub_nonneg` is
+itself the `≤` version of `sub_pos`. It is proved from the `≤` lemmas
+of addition, which exist and are proved. This is also what
+`WORK_ORDER.md` says for number 34: `add_le_add_right`.
+
+**What exists for `≤` and for `<`.**
+
+| Group | `≤` | `<` |
+|---|---|---|
+| Addition, 16 lemmas | stated, proved | stated, proved |
+| Sign of a difference | `sub_nonneg`, `sub_nonpos` | `sub_pos`, `sub_neg` |
+| Subtract from both sides | not stated | `sub_lt_sub_right`, `sub_lt_sub_left`, `sub_lt_sub` |
+| Move a term across | not stated | `lt_sub_iff_add_lt`, `sub_lt_iff_lt_add` |
+
+**So five `≤` lemmas are not stated:** `sub_le_sub_right`,
+`sub_le_sub_left`, `sub_le_sub`, `le_sub_iff_add_le`,
+`sub_le_iff_le_add`. They are not needed today: the ε forms use `<`
+only. They will be wanted for the supremum of `S - T` and wherever an
+upper bound is moved across a subtraction. Add them when a proof first
+asks for one.
+
+**The route for `sub_nonneg`** (scratch `SubNonneg.lean`, compiles).
+The idea: add `b` to both sides, or add `-b`.
+
+(⇒) from `h : 0 ≤ a - b`:
+
+| Step | After it |
+|---|---|
+| `have hadd : 0 + b ≤ a - b + b := add_le_add_right h b` | `hadd : 0 + b ≤ a - b + b` |
+| `rw [zero_add] at hadd` | `hadd : b ≤ a - b + b` |
+| `rw [sub_add_cancel_right] at hadd` | `hadd : b ≤ a` |
+| `exact hadd` | done |
+
+(⇐) from `h : b ≤ a`:
+
+| Step | After it |
+|---|---|
+| `have hadd : b + -b ≤ a + -b := add_le_add_right h (-b)` | `hadd : b + -b ≤ a + -b` |
+| `rw [← sub_eq_add_neg, ← sub_eq_add_neg] at hadd` | `hadd : b - b ≤ a - b` |
+| `rw [sub_self] at hadd` | `hadd : 0 ≤ a - b` |
+| `exact hadd` | done |
+
+`sub_pos`, `sub_nonpos` and `sub_neg` go the same way, with
+`add_lt_add_right` where the sign is strict.
+
+**Status:** answered. The proof is his to type.
+
+### Q345. "Compae what we have for subtraction with mathlib" (15 December 2026)
+
+**How it was made.** `#check @name` on every project lemma with `sub`
+in its name (28, vectors left out), and on 75 names in the local
+Mathlib (`validation/mathlib`, `import Mathlib`). The Mathlib side is
+the names I asked for, not a full listing of Mathlib.
+
+**The project has 28.** 12 identities in `Operation.lean` and 3 in
+`Field.lean`, all proved. 9 order lemmas in `Subtraction.lean`, all
+open. 4 with `abs` in `AbsoluteValue.lean`: `abs_sub_comm` proved,
+three open.
+
+**Same name and same statement: 19.**
+`sub_eq_add_neg`, `sub_self`, `sub_zero`, `neg_sub`, `sub_sub`,
+`add_sub_cancel_right`, `add_sub_cancel_left`, `mul_sub`, `sub_mul`;
+all nine of `Subtraction.lean` (`sub_nonneg`, `sub_pos`, `sub_nonpos`,
+`sub_neg`, `sub_lt_sub_right`, `sub_lt_sub_left`, `sub_lt_sub`,
+`lt_sub_iff_add_lt`, `sub_lt_iff_lt_add`), with the same implicit and
+explicit arguments; `abs_sub_comm`, `abs_abs_sub_abs_le_abs_sub`.
+
+**Same statement, other name: 5.**
+
+| Project | Statement | Mathlib |
+|---|---|---|
+| `sub_eq_zero_iff` | `x - y = 0 ↔ x = y` | `sub_eq_zero` (the project adds `_iff` by rule) |
+| `add_neg_eq_sub` | `a + -b = a - b` | none; `sub_eq_add_neg` backwards |
+| `add_eq_iff_eq_sub` | `x + a = b ↔ x = b - a` | `eq_sub_iff_add_eq`, the two sides swapped |
+| `add_eq_iff_eq_sub_left` | `a + x = b ↔ x = b - a` | `eq_sub_iff_add_eq'`, the two sides swapped |
+| `eq_of_forall_pos_abs_sub_lt` | `(∀ ε, 0 < ε → abs (x - y) < ε) → x = y` | none; nearest `eq_of_abs_sub_le_all`, with `≤` |
+
+**Same name, different statement: 3. Two are a clash.**
+
+| Name | Project | Mathlib |
+|---|---|---|
+| `sub_add_cancel_right` | `x - y + y = x` | `a - (b + a) = -b` |
+| `sub_add_cancel_left` | `y + (x - y) = x` | `a - (a + b) = -b` |
+| `abs_sub_lt_iff` | `… ↔ y - ε < x ∧ x < y + ε` | `… ↔ a - b < c ∧ b - a < c` (known, Q326) |
+
+Mathlib's names for the project's two statements: `sub_add_cancel`
+(`a - b + b = a`) and `add_sub_cancel` (`a + (b - a) = b`). The
+project's `add_sub_cancel_right` and `add_sub_cancel_left` do agree
+with Mathlib.
+
+Uses of the two clashing names: `MetricSpaces.lean` 139 and 141,
+`tests/MetricFit.lean` 346, `WORK_ORDER.md` rows 41 and 42, the table
+comments in `Operation.lean`. Renaming is his decision; nothing is
+renamed.
+
+**In Mathlib and not in the project** (of the names checked).
+
+| Group | Names |
+|---|---|
+| The five `≤` forms (Q344) | `sub_le_sub_right`, `sub_le_sub_left`, `sub_le_sub`, `le_sub_iff_add_le`, `sub_le_iff_le_add` |
+| A positive amount taken off | `sub_lt_self : 0 < b → a - b < a`, `sub_le_self`, and the `↔` of each |
+| Both sides, as `↔` | `sub_le_sub_iff_right`, `sub_le_sub_iff_left`, `sub_lt_sub_iff_right`, `sub_lt_sub_iff_left`, `sub_le_sub_iff` |
+| The term on the other side of `+` | `le_sub_iff_add_le'`, `sub_le_iff_le_add'`, `lt_sub_iff_add_lt'`, `sub_lt_iff_lt_add'` |
+| Swap across | `sub_le_comm`, `le_sub_comm`, `sub_lt_comm`, `lt_sub_comm` |
+| Identities | `zero_sub`, `sub_ne_zero`, `sub_neg_eq_add`, `neg_add_eq_sub`, `sub_eq_neg_add`, `sub_sub_cancel : a - (a - b) = b`, `sub_sub_cancel_left`, `sub_add_eq_sub_sub`, `sub_add_eq_add_sub`, `add_sub_assoc`, `sub_sub_sub_cancel_right`, `sub_add_sub_cancel`, `sub_right_inj`, `sub_left_inj`, `sub_eq_iff_eq_add`, `eq_sub_of_add_eq`, `sub_eq_of_eq_add` |
+| With `abs` | `abs_sub_le_iff`, `abs_sub_abs_le_abs_sub` |
+
+**The two that today's work would use.** `sub_lt_self` is the step
+`a - ε < a` of the ε form, which I got in scratch from
+`sub_lt_iff_lt_add` and `lt_add_of_pos_right`. `sub_sub_cancel` is the
+identity I called missing in Q328.
+
+**Where Mathlib states them.** Over an additive group with an order
+and one monotonicity law (`AddRightMono`), not over an ordered field.
+The project states the nine over `[OrderedField F]`.
+
+**Status:** answered. Nothing changed in Lean.
+
+### Q346. "Yes, rename", then "Let's get the rest of the subtraction lemmas in even the <=. That way we resolve all arithmetic soon" (15 December 2026)
+
+**1. The rename.**
+
+| Old name | New name, Mathlib's | Statement |
+|---|---|---|
+| `sub_add_cancel_right` | `sub_add_cancel` | `x - y + y = x` |
+| `sub_add_cancel_left` | `add_sub_cancel` | `y + (x - y) = x` |
+
+Changed: the two declarations and their table comments in
+`Operation.lean`; `MetricSpaces.lean` 139 and 141;
+`tests/MetricFit.lean` 346; rows 41 and 42 of `WORK_ORDER.md`.
+
+**Earlier entries of these notes keep the old names.** In the route of
+Q344, read `rw [sub_add_cancel] at hadd`. In Q341, read
+`add_sub_cancel`.
+
+**Flashcards.** In `flashcards/content/ordered-fields/`: the
+`declaration` fields and the six card fronts now say the new names.
+**The card ids are not changed** (`…lean-sub_add_cancel_right` and the
+like): reviews are stored under the id, so a new id would lose the
+history of those eight cards. `validate.py` PASS. The copy under
+`tmp/flashcards-site/` is not touched.
+
+**2. Added: 39 statements, all `sorry`, his.**
+
+In `Subtraction.lean`, 22 (the file is now 31):
+
+| Group | Names |
+|---|---|
+| `≤`, both sides | `sub_le_sub_right`, `sub_le_sub_left`, `sub_le_sub` |
+| `≤`, move a term | `le_sub_iff_add_le`, `sub_le_iff_le_add` |
+| The term in front of `+` | `le_sub_iff_add_le_left`, `sub_le_iff_le_add_left`, `lt_sub_iff_add_lt_left`, `sub_lt_iff_lt_add_left` |
+| Both sides, as `↔` | `sub_le_sub_iff_right`, `sub_le_sub_iff_left`, `sub_lt_sub_iff_right`, `sub_lt_sub_iff_left`, `sub_le_sub_iff` |
+| Take off a nonnegative or positive | `sub_le_self`, `sub_lt_self`, `sub_le_self_iff`, `sub_lt_self_iff` |
+| Exchange across | `sub_le_comm`, `le_sub_comm`, `sub_lt_comm`, `lt_sub_comm` |
+
+In `Operation.lean`, 17 identities, after `sub_sub`: `zero_sub`,
+`sub_ne_zero_iff`, `sub_neg_eq_add`, `neg_add_eq_sub`,
+`sub_eq_neg_add`, `sub_sub_cancel`, `sub_sub_cancel_left`,
+`sub_add_eq_sub_sub`, `sub_add_eq_add_sub`, `add_sub_assoc`,
+`sub_sub_sub_cancel_right`, `sub_add_sub_cancel`, `sub_right_inj`,
+`sub_left_inj`, `sub_eq_iff_eq_add`, `eq_sub_of_add_eq`,
+`sub_eq_of_eq_add`.
+
+**Where a name is not Mathlib's.**
+
+- The four that Mathlib marks with a prime (`sub_lt_iff_lt_add'`) end
+  in `_left` here: the project's rule is no primes, and
+  `add_eq_iff_eq_sub_left` is the precedent.
+- `sub_ne_zero_iff` is Mathlib's `sub_ne_zero`; its neighbor here is
+  `sub_eq_zero_iff`.
+
+**Not added.** Mathlib's own `sub_add_cancel_right` and
+`sub_add_cancel_left` (`a - (b + a) = -b`, `a - (a + b) = -b`): the
+names were freed today, and putting other statements under them the
+same day would mislead. The two with `abs` (`abs_sub_le_iff`,
+`abs_sub_abs_le_abs_sub`): absolute value, not subtraction. No
+flashcards for the 39.
+
+**The statements are true.** Each is Mathlib's, read from `#check`,
+and an ordered field is an ordered additive group. They were not
+proved in scratch.
+
+**`WORK_ORDER.md`.** The 22 are numbers 89 to 110, in their own section
+near the end, so no earlier number moves. The 17 identities are named
+there and not numbered: they use no order.
+
+**The build is stopped by his line, not by these.**
+`Subtraction.lean` 22:8, `rw [sub_pos] at h` inside `sub_nonneg`:
+"Unknown identifier `sub_pos`" (Q344). Every file that imports
+`Subtraction.lean` waits on it: the rest of the ordered-field folder,
+analysis, metric spaces.
+
+**How it was checked all the same.** A copy of `Subtraction.lean`
+without that one line compiles: 0 errors, 31 `sorry`. With that copy
+standing in, these compile with 0 errors: `MetricSpaces.lean`,
+`tests/MetricFit.lean`, `tests/CoordinateSpace.lean`,
+`AbsoluteValue.lean`, `BoundsAlgebra.lean`, `Balls.lean`. The stand-in
+was removed afterwards. `check_conventions.py` PASS, 262 files.
+**Not done: a full `lake build`.**
+
+**Counts.** `Operation.lean` 54 of 71. `Subtraction.lean` 0 of 31.
+Project: 621 proved, 375 open, 996.
+
+**Status:** done, apart from the full build, which waits on line 22.
+
+**Afterwards, the same hour: `Subtraction.lean` was rewritten, not by
+me.** Seen at 01:31 on 15 December, after my last edit to it:
+
+- a new file `Aim/Common/AimRing.lean`, imported by `Subtraction.lean`;
+- eight private helper theorems and a tactic `aim_sub_order`;
+- all 31 lemmas, his nine and my 22, with a proof and no `sorry`; his
+  line `rw [sub_pos] at h` is gone;
+- the file does not compile: "`simp` made no progress" at 21 of the 31.
+
+I changed nothing in it and reverted nothing. It may be a file in the
+middle of being written. Two things for him to weigh if it is to stay:
+the project rule that copied or convenience tactics live in
+`Aim/Common/Tactics.lean` and only there, and that these 31 were proof
+holes left for him. The full build still does not pass, now for this
+reason and not for line 22.

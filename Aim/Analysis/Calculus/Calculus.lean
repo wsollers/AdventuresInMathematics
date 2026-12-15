@@ -31,7 +31,7 @@ What the imports give:
 
 Not imported: the theorems of an ordered field
 (`Aim/Algebra/Theorems/OrderedField/`) and of the absolute value
-(`Aim/Algebra/Theorems/AbsoluteValue.lean`).
+(`Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean`).
 
 Two theorems named `pow_two` are in reach. `pow_two` is the borrowed one,
 for `x ^ 2` in a field. `NaturalNumbers.pow_two` is for `a ^ (2 : N)`.

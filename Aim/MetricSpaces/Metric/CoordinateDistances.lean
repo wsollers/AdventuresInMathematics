@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.CoordinateSpace.CoordinateSpace
-import Aim.Algebra.Theorems.AbsoluteValue
+import Aim.Algebra.Theorems.OrderedField.AbsoluteValue.AbsoluteValue
 import Aim.MetricSpaces.Metric.Metric
 
 /-!

@@ -57,6 +57,7 @@ lemma exists_isDiam {X : Type u} {R : Type v} [CompleteOrderedField R] [M : Metr
 lemma isDiam_mono {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
     {S T : Set X} {a b : R} (h : S ⊆ T) (ha : IsDiam S a) (hb : IsDiam T b) :
     a ≤ b := by
+
   sorry
 
 lemma isDiam_closure_iff {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]

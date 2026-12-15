@@ -8,8 +8,8 @@ import Aim.SetTheory.Theorems.Membership
 import Aim.OrderTheory.Intervals
 import Aim.Algebra.Numerals
 import Aim.OrderTheory.Between
-import Aim.Algebra.Theorems.OrderedField.Signs
-import Aim.Algebra.Theorems.OrderedField.Subtraction
+import Aim.Algebra.Theorems.OrderedField.Multiplication.Signs
+import Aim.Algebra.Theorems.OrderedField.Subtraction.Subtraction
 /-!
 # Topological Spaces
 

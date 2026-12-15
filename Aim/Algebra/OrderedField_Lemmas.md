@@ -5,14 +5,14 @@ axiom mixins in those files; nothing here needs `IsOrderComplete` or `Archimedea
 
 The ordered-field lemmas are split by topic in `Theorems/OrderedField/`:
 
-- [Addition](Theorems/OrderedField/Addition.lean)
-- [Negation](Theorems/OrderedField/Negation.lean)
-- [Subtraction](Theorems/OrderedField/Subtraction.lean)
-- [Multiplication](Theorems/OrderedField/Multiplication.lean)
-- [Signs](Theorems/OrderedField/Signs.lean)
-- [Inverse](Theorems/OrderedField/Inverse.lean)
-- [Division](Theorems/OrderedField/Division.lean)
-- [Halves](Theorems/OrderedField/Halves.lean)
+- [Addition](Theorems/OrderedField/Addition/Addition.lean)
+- [Negation](Theorems/OrderedField/Subtraction/Negation.lean)
+- [Subtraction](Theorems/OrderedField/Subtraction/Subtraction.lean)
+- [Multiplication](Theorems/OrderedField/Multiplication/Multiplication.lean)
+- [Signs](Theorems/OrderedField/Multiplication/Signs.lean)
+- [Inverse](Theorems/OrderedField/Division/Inverse.lean)
+- [Division](Theorems/OrderedField/Division/Division.lean)
+- [Halves](Theorems/OrderedField/Division/Halves.lean)
 
 Conventions
 - Variables `x y z w a b c : F`, `n m : Nat`. Sections 1–3 assume `[Field F]`; sections 4–8 assume `[OrderedField F]`.

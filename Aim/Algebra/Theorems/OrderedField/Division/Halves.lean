@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Division
+import Aim.Algebra.Theorems.OrderedField.Division.Division
 import Aim.Algebra.Numerals
 
 /-!

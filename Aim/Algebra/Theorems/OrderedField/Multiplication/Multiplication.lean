@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Subtraction
+import Aim.Algebra.Theorems.OrderedField.Subtraction.Subtraction
 
 /-!
 # Multiplication and order
@@ -84,15 +84,15 @@ proposition mul_lt_mul_of_neg_left {F : Type u} [OrderedField F] {a b c : F}
 /-- Multiplication by a nonpositive right factor reverses `≤`. -/
 proposition mul_le_mul_of_nonpos_right {F : Type u} [OrderedField F] {a b c : F}
     (hab : a ≤ b) (hc : c ≤ 0) : b * c ≤ a * c := by
-  have hnegc : 0 ≤ -c := neg_nonneg_of_nonpos hc
+  have hnegc : 0 ≤ -c := by aim_sub_order
   have hmul := mul_le_mul_of_nonneg_right hab hnegc
   rw [mul_neg, mul_neg] at hmul
-  exact (neg_le_neg_iff (a * c) (b * c)).mp hmul
+  exact (show -(a * c) ≤ -(b * c) ↔ b * c ≤ a * c by aim_sub_order).mp hmul
 
 /-- Multiplication by a nonpositive left factor reverses `≤`. -/
 proposition mul_le_mul_of_nonpos_left {F : Type u} [OrderedField F] {a b c : F}
     (hab : a ≤ b) (hc : c ≤ 0) : c * b ≤ c * a := by
-  have hnegc : 0 ≤ -c := neg_nonneg_of_nonpos hc
+  have hnegc : 0 ≤ -c := by aim_sub_order
   have hmul := mul_le_mul_of_nonneg_left hab hnegc
   rw [neg_mul, neg_mul] at hmul
   exact (neg_le_neg_iff (c * a) (c * b)).mp hmul

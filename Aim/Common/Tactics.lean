@@ -57,7 +57,17 @@ constructively. Negations are kept literally (including double negations).
 Introduce any outer quantified variables first. A hypothesis cannot be replaced
 if the target or another hypothesis depends on its proof.
 
-The contrapositive tactic is project-owned; the rewriting macros and
+`aim_sub_order` proves additive order shifts using the ordered-field rules in
+`Aim.Algebra.Theorems.OrderedField.Subtraction.Rules`.
+
+`aim_algebra` combines the elementary moves registered by the ordered-field
+operation modules. Use `add_both_sides c at h`, `multiply_both_sides c at h`,
+`cancel_add`, `cancel_mul`, or `cross_multiply` for an individual step.
+The cancellation and fraction tactics also accept `at h`. Strict order
+uses the sign of the factor, and cancelling in an equation requires it to
+be nonzero.
+
+The contrapositive and subtraction-order tactics are project-owned; the rewriting macros and
 `push_neg` are adapted from Mathlib.
 -/
 
@@ -338,3 +348,125 @@ elab (name := pushNeg) "push_neg" cfg:optConfig loc:(location)? : tactic => do
     fun _ => throwError "`push_neg` made no progress anywhere"
 
 end Aim.Common.Tactics
+
+namespace Aim
+
+initialize aimRingExt : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `aim_ring "Additive normalization for Aim."
+
+initialize aimOrderCancelExt : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `aim_order_cancel "Cancel common summands in inequalities."
+
+initialize aimOrderSumExt : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `aim_order_sum "Sort and cancel summands in endpoint differences."
+
+initialize aimComparisonExt : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `aim_comparison "Normalize negated order comparisons."
+
+initialize aimAbsExt : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `aim_abs_rule "Evaluate absolute values and prove their basic bounds."
+
+initialize aimProductExt : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `aim_product "Expand and sort products."
+
+initialize aimFactorCancelExt : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `aim_factor_cancel "Cancel a common factor using its sign or a nonzero proof."
+
+initialize aimCrossExt : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `aim_cross "Clear one fraction using its denominator hypothesis."
+
+initialize aimFractionExt : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `aim_fraction "Simplify field inverses and quotients."
+
+/-- Close additive order shifts by comparing the differences of the endpoints. -/
+macro "aim_sub_order" : tactic =>
+  `(tactic| (
+    repeat intro
+    try (constructor <;> intro)
+    all_goals
+      try simp only [aim_ring] at *
+      try simp only [aim_order_cancel] at *
+      first
+      | assumption
+      | first
+        | apply $(Lean.mkIdent `Aim.le_of_le_of_diff_eq) (by assumption)
+        | apply $(Lean.mkIdent `Aim.lt_of_lt_of_diff_eq) (by assumption)
+        simp only [aim_ring, aim_order_sum] <;> done))
+
+-- The laws below are provided by the operation modules at the tactic call site.
+macro "aim_side_condition" : tactic =>
+  `(tactic| first
+    | assumption
+    | exact $(Lean.mkIdent `Aim.ne_of_lt) (by assumption)
+    | exact Ne.symm ($(Lean.mkIdent `Aim.ne_of_lt) (by assumption))
+    | exact $(Lean.mkIdent `Aim.le_of_lt) (by assumption)
+    | fail "no matching sign or nonzero hypothesis")
+
+/-- Add the given term to both sides of a hypothesis and simplify the sums. -/
+macro "add_both_sides " c:term " at " h:ident : tactic =>
+  `(tactic| (
+    first
+    | replace $h := $(Lean.mkIdent `Aim.add_le_add_right) $h $c
+    | replace $h := $(Lean.mkIdent `Aim.add_lt_add_right) $h $c
+    | replace $h := congrArg (· + $c) $h
+    | replace $h := fun e => $h (($(Lean.mkIdent `Aim.add_eq_add_iff_right) _ _ $c).mp e)
+    try simp only [aim_ring] at $h:ident))
+
+/-- Cancel a shared summand in the goal or in a hypothesis. -/
+macro "cancel_add" loc:(Lean.Parser.Tactic.location)? : tactic =>
+  `(tactic| simp only [ne_eq, aim_order_cancel] $[$loc]?)
+
+/-- Multiply both sides of a hypothesis. The sign determines the order direction. -/
+macro "multiply_both_sides " c:term " at " h:ident : tactic =>
+  `(tactic| (
+    first
+    | replace $h := congrArg (· * $c) $h
+    | replace $h := (($(Lean.mkIdent `Aim.mul_lt_mul_iff_of_pos_right)
+        (show 0 < $c from by assumption)).mpr $h)
+    | replace $h := (($(Lean.mkIdent `Aim.mul_lt_mul_iff_of_neg_right)
+        (show $c < 0 from by assumption)).mpr $h)
+    | replace $h := $(Lean.mkIdent `Aim.mul_le_mul_of_nonneg_right) $h
+        (show 0 ≤ $c from by aim_side_condition)
+    | replace $h := $(Lean.mkIdent `Aim.mul_le_mul_of_nonpos_right) $h
+        (show $c ≤ 0 from by aim_side_condition)
+    | replace $h := fun e => $h (($(Lean.mkIdent `Aim.mul_eq_mul_right_iff)
+        (show $c ≠ 0 from by aim_side_condition)).mp e)
+    try simp (disch := aim_side_condition) only [aim_fraction] at $h:ident))
+
+/-- Cancel a common factor when its sign or a nonzero proof is available. -/
+macro "cancel_mul" loc:(Lean.Parser.Tactic.location)? : tactic =>
+  `(tactic| simp (disch := aim_side_condition) only [ne_eq, aim_factor_cancel] $[$loc]?)
+
+/-- Clear fractions in a comparison with known denominator signs or nonzero proofs. -/
+macro "cross_multiply" loc:(Lean.Parser.Tactic.location)? : tactic =>
+  `(tactic| simp (disch := aim_side_condition) only [ne_eq, aim_cross] $[$loc]?)
+
+register_label_attr aim_order_step
+
+/-- Close a short order chain in either direction using the local hypotheses. -/
+macro "aim_order" : tactic =>
+  `(tactic| (
+    (try simp only [aim_comparison] at *) <;> first
+    | assumption
+    | solve_by_elim (maxDepth := 4) only [*, Eq.symm, Ne.symm]
+        using $(Lean.mkIdent `aim_order_step)))
+
+/-- Simplify absolute values using the local sign hypotheses and elementary bounds. -/
+macro "aim_abs" loc:(Lean.Parser.Tactic.location)? : tactic =>
+  `(tactic| simp (disch := aim_side_condition) only [aim_abs_rule] $[$loc]?)
+
+/-- Solve elementary algebra by clearing fractions, cancelling and expanding. -/
+macro "aim_algebra" : tactic =>
+  `(tactic| (
+    first
+    | assumption
+    | (try cross_multiply at *) <;>
+      (try simp (disch := aim_side_condition) only
+        [aim_abs_rule, aim_comparison, ne_eq, aim_order_cancel, aim_factor_cancel, aim_fraction] at *) <;>
+      (try simp (disch := aim_side_condition) only
+        [aim_ring, aim_order_sum, aim_fraction, aim_product] at *) <;>
+      first | assumption | rfl | ac_rfl | exact Eq.symm (by assumption)
+            | exact Ne.symm (by assumption) | aim_sub_order | aim_order
+    | aim_sub_order))
+
+end Aim

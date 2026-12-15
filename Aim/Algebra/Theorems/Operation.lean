@@ -371,8 +371,8 @@ lemma add_sub_cancel_left {R : Type u}
   rw [IsAddNeg.add_neg]
   rw [add_zero]
 
--- | `lemma` | `sub_add_cancel_right` | `x - y + y = x` | `sub_add_cancel_left` | — |
-lemma sub_add_cancel_right {R : Type u}
+-- | `lemma` | `sub_add_cancel` | `x - y + y = x` | `add_sub_cancel` | — |
+lemma sub_add_cancel {R : Type u}
   [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
   (x y : R) : x - y + y = x := by
   rw [IsSubEqAddNeg.sub_eq_add_neg]
@@ -381,8 +381,8 @@ lemma sub_add_cancel_right {R : Type u}
   rw [add_zero]
 
 
--- | `lemma` | `sub_add_cancel_left` | `y + (x - y) = x` | `sub_add_cancel_right` | — |
-lemma sub_add_cancel_left {R : Type u}
+-- | `lemma` | `add_sub_cancel` | `y + (x - y) = x` | `sub_add_cancel` | — |
+lemma add_sub_cancel {R : Type u}
   [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
   (x y : R) : y + (x - y) = x := by
   rw [IsSubEqAddNeg.sub_eq_add_neg]
@@ -405,6 +405,170 @@ lemma sub_sub {R : Type u}
   rw [<- neg_add_rev y z] at heq
   rw [add_neg_eq_sub x (y + z)] at heq
   exact heq
+
+-- ## Subtraction: the remaining identities
+--
+-- Added 15 December 2026. The statements are Mathlib's, and so are the
+-- names, except `sub_ne_zero_iff`, which Mathlib calls `sub_ne_zero`.
+-- Each is stated with the nine classes the lemmas above use; a proof may
+-- need fewer.
+
+-- | `lemma` | `zero_sub` | `0 - x = -x` | `sub_zero` | — |
+/-- Subtracting from zero is negation.
+
+  ∀ x : R,  0 - x = -x -/
+lemma zero_sub {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x : R) : 0 - x = -x := by
+  sorry
+
+-- | `lemma` | `sub_ne_zero_iff` | `x - y ≠ 0 ↔ x ≠ y` | `sub_eq_zero_iff` | — |
+/-- A difference is not zero exactly when the two elements differ.
+
+  ∀ x y : R,  x - y ≠ 0 ↔ x ≠ y -/
+lemma sub_ne_zero_iff {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x y : R) : x - y ≠ 0 ↔ x ≠ y := by
+  sorry
+
+-- | `lemma` | `sub_neg_eq_add` | `x - -y = x + y` | — | — |
+/-- Subtracting a negation is adding.
+
+  ∀ x y : R,  x - -y = x + y -/
+lemma sub_neg_eq_add {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x y : R) : x - -y = x + y := by
+  sorry
+
+-- | `lemma` | `neg_add_eq_sub` | `-x + y = y - x` | `sub_eq_neg_add` | — |
+/-- A negation added in front is a subtraction.
+
+  ∀ x y : R,  -x + y = y - x -/
+lemma neg_add_eq_sub {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x y : R) : -x + y = y - x := by
+  sorry
+
+-- | `lemma` | `sub_eq_neg_add` | `x - y = -y + x` | `neg_add_eq_sub` | — |
+/-- A subtraction is a negation added in front.
+
+  ∀ x y : R,  x - y = -y + x -/
+lemma sub_eq_neg_add {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x y : R) : x - y = -y + x := by
+  sorry
+
+-- | `lemma` | `sub_sub_cancel` | `x - (x - y) = y` | `sub_sub_cancel_left` | — |
+/-- Subtracting a difference from its first term leaves the second.
+
+  ∀ x y : R,  x - (x - y) = y -/
+lemma sub_sub_cancel {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x y : R) : x - (x - y) = y := by
+  sorry
+
+-- | `lemma` | `sub_sub_cancel_left` | `x - y - x = -y` | `sub_sub_cancel` | — |
+/-- Subtracting the first term from a difference leaves the negation of
+the second.
+
+  ∀ x y : R,  x - y - x = -y -/
+lemma sub_sub_cancel_left {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x y : R) : x - y - x = -y := by
+  sorry
+
+-- | `lemma` | `sub_add_eq_sub_sub` | `x - (y + z) = x - y - z` | `sub_sub` | — |
+/-- Subtracting a sum is subtracting each term. `sub_sub` read from right
+to left.
+
+  ∀ x y z : R,  x - (y + z) = x - y - z -/
+lemma sub_add_eq_sub_sub {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x y z : R) : x - (y + z) = x - y - z := by
+  sorry
+
+-- | `lemma` | `sub_add_eq_add_sub` | `x - y + z = x + z - y` | — | — |
+/-- A subtraction followed by an addition may be done in the other order.
+
+  ∀ x y z : R,  x - y + z = x + z - y -/
+lemma sub_add_eq_add_sub {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x y z : R) : x - y + z = x + z - y := by
+  sorry
+
+-- | `lemma` | `add_sub_assoc` | `x + y - z = x + (y - z)` | — | — |
+/-- Brackets may be moved across an addition followed by a subtraction.
+
+  ∀ x y z : R,  x + y - z = x + (y - z) -/
+lemma add_sub_assoc {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x y z : R) : x + y - z = x + (y - z) := by
+  sorry
+
+-- | `lemma` | `sub_sub_sub_cancel_right` | `x - z - (y - z) = x - y` | — | — |
+/-- The same element subtracted from both terms of a difference cancels.
+
+  ∀ x y z : R,  x - z - (y - z) = x - y -/
+lemma sub_sub_sub_cancel_right {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x y z : R) : x - z - (y - z) = x - y := by
+  sorry
+
+-- | `lemma` | `sub_add_sub_cancel` | `x - y + (y - z) = x - z` | — | — |
+/-- Two differences with a common middle term add to the difference of
+the outer terms.
+
+  ∀ x y z : R,  x - y + (y - z) = x - z -/
+lemma sub_add_sub_cancel {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  (x y z : R) : x - y + (y - z) = x - z := by
+  sorry
+
+-- | `lemma` | `sub_right_inj` | `x - y = x - z ↔ y = z` | `sub_left_inj` | — |
+/-- Subtracting from the same element is injective.
+
+  ∀ x y z : R,  x - y = x - z ↔ y = z -/
+lemma sub_right_inj {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  {x y z : R} : x - y = x - z ↔ y = z := by
+  sorry
+
+-- | `lemma` | `sub_left_inj` | `y - x = z - x ↔ y = z` | `sub_right_inj` | — |
+/-- Subtracting the same element is injective.
+
+  ∀ x y z : R,  y - x = z - x ↔ y = z -/
+lemma sub_left_inj {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  {x y z : R} : y - x = z - x ↔ y = z := by
+  sorry
+
+-- | `lemma` | `sub_eq_iff_eq_add` | `x - y = z ↔ x = z + y` | `add_eq_iff_eq_sub` | — |
+/-- A subtracted term moves across `=` as an added term.
+
+  ∀ x y z : R,  x - y = z ↔ x = z + y -/
+lemma sub_eq_iff_eq_add {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  {x y z : R} : x - y = z ↔ x = z + y := by
+  sorry
+
+-- | `lemma` | `eq_sub_of_add_eq` | `x + z = y → x = y - z` | `sub_eq_of_eq_add` | — |
+/-- An added term moves across `=` as a subtracted term.
+
+  ∀ x y z : R,  x + z = y → x = y - z -/
+lemma eq_sub_of_add_eq {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  {x y z : R} (h : x + z = y) : x = y - z := by
+  sorry
+
+-- | `lemma` | `sub_eq_of_eq_add` | `x = z + y → x - y = z` | `eq_sub_of_add_eq` | — |
+/-- An added term on the right of `=` moves to the left as a subtracted
+term.
+
+  ∀ x y z : R,  x = z + y → x - y = z -/
+lemma sub_eq_of_eq_add {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
+  {x y z : R} (h : x = z + y) : x - y = z := by
+  sorry
 
 -- ## Multiplication and division: identities, inverses, cancellation, distributivity
 

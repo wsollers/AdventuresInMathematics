@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Addition
+import Aim.Algebra.Theorems.OrderedField.Addition.Addition
 
 /-!
 # Signs and sums

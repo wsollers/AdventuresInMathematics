@@ -1000,12 +1000,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of sub add cancel right.",
+    "front": "Recall the statement of sub add cancel.",
     "back": "$x - y + y = x$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "sub_add_cancel_right"
+      "declaration": "sub_add_cancel"
     },
     "prerequisites": [],
     "tags": [
@@ -1019,12 +1019,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Does sub add cancel right require a nonzero element?",
+    "front": "Does sub add cancel require a nonzero element?",
     "back": "No. This additive identity or cancellation law holds for every element of an additive group.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "sub_add_cancel_right"
+      "declaration": "sub_add_cancel"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-sub_add_cancel_right"
@@ -1041,12 +1041,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of sub add cancel left.",
+    "front": "Recall the statement of add sub cancel.",
     "back": "$y + (x - y) = x$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "sub_add_cancel_left"
+      "declaration": "add_sub_cancel"
     },
     "prerequisites": [],
     "tags": [
@@ -1060,12 +1060,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Does sub add cancel left require a nonzero element?",
+    "front": "Does add sub cancel require a nonzero element?",
     "back": "No. This additive identity or cancellation law holds for every element of an additive group.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "sub_add_cancel_left"
+      "declaration": "add_sub_cancel"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-sub_add_cancel_left"

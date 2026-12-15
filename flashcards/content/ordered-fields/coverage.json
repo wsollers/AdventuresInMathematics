@@ -659,7 +659,7 @@
       ]
     },
     {
-      "declaration": "sub_add_cancel_right",
+      "declaration": "sub_add_cancel",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.lean-sub_add_cancel_right",
@@ -669,7 +669,7 @@
       ]
     },
     {
-      "declaration": "sub_add_cancel_left",
+      "declaration": "add_sub_cancel",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.lean-sub_add_cancel_left",

@@ -66,12 +66,15 @@ $R^{-1}$ & \texttt{R.converse} & $^{-1}$ is kept for the inverse in a field; the
 $X \text{ (as a set)}$ & \texttt{Set.univ} & a type is not a set; the set of all its elements has a name \\
 $|x|$ & \texttt{abs x} & no bar notation yet \\
 $a = \sup S$ & \texttt{IsLeastUpperBound S a} & the supremum is a relation until a function is defined \\
+$a = \sup S,\ a = \inf S \text{ (analysis)}$ & \texttt{IsSup S a, IsInf S a} & in analysis the least upper bound is called the supremum and the greatest lower bound the infimum; the two names are abbreviations of IsLUB and IsGLB \\
 $0^{-1} \text{ undefined}$ & \texttt{0$^{-1}$} & the inverse is a total function; its value at 0 is unspecified, so inverse lemmas assume a nonzero element \\
 $n \in \mathbb{N} \subseteq \mathbb{R}$ & \texttt{natCast n} & a natural number is sent into a field by an explicit map \\
 $i \cdot a,\ a \le n \text{ for an index } i \text{ or a dimension } n$ & \texttt{$\uparrow$i * a, a $\le$ $\uparrow$n} & an index or a dimension is an element of Lean's own Nat, not of the project's natural numbers; Lean reads it in another type by itself, as 0 with 1 added that many times, and shows the map as $\uparrow$ \\
 $n + 1$ & \texttt{succ n} & successor is primitive; addition is defined from it \\
 $\mathbb{N} = \{1, 2, 3, \dots\}$ & \texttt{0} & the natural numbers here start at 0; Landau's and Feferman's start at 1 \\
 $v_i,\ 1 \le i \le n$ & \texttt{v[i], v i} & a vector with n entries is a function on the positions 0 to n - 1, so positions start at 0; v[i] takes the position as a natural number and is refused when it is out of range, v i takes a position of Fin n; the two are equal by rfl, and the theorems are stated with v i \\
+$V_\varepsilon(a)$ & \texttt{V($\varepsilon$, a) h$\varepsilon$} & a subscript cannot be typed as part of a name, so the radius is written first, inside the brackets; h$\varepsilon$ is the proof that $\varepsilon$ is positive, which the book's definition requires \\
+$B_r(x),\ \overline{B}_r(x)$ & \texttt{B(x, $\varepsilon$), B[x, $\varepsilon$]} & a subscript cannot be typed as part of a name, so the radius goes inside the brackets: the center first, the radius second, the order of the arguments of openBall; round brackets for the open ball and square brackets for the closed ball; a ball takes no proof that $\varepsilon$ is positive \\
 \bottomrule
 \end{longtable}
 
@@ -87,6 +90,8 @@ Lean name & Readable name & Meaning \\
 \texttt{IsGreatest} & \texttt{IsMaximum} & the greatest element of a set \\
 \texttt{IsLUB} & \texttt{IsLeastUpperBound} & the least upper bound (supremum) of a set \\
 \texttt{IsGLB} & \texttt{IsGreatestLowerBound} & the greatest lower bound (infimum) of a set \\
+\texttt{IsLUB} & \texttt{IsSup} & the supremum of a set, the name used in analysis \\
+\texttt{IsGLB} & \texttt{IsInf} & the infimum of a set, the name used in analysis \\
 \texttt{BddAbove} & \texttt{BoundedAbove} & a set that has an upper bound \\
 \texttt{BddBelow} & \texttt{BoundedBelow} & a set that has a lower bound \\
 \texttt{Icc} & \texttt{closedInterval} & The closed interval from \texttt{a} to \texttt{b} \\
