@@ -82,4 +82,24 @@ attribute [aim_cross] div_mul_swap
   clear_div_le_left_pos clear_div_le_left_neg
   clear_div_le_right_pos clear_div_le_right_neg
 
+theorem div_same_eq_iff {F : Type u} [Field F] {a b c : F} (hc : c ≠ 0) :
+    a / c = b / c ↔ a = b := by
+  rw [clear_div_eq_left_nonzero hc, div_mul_cancel_right b c hc]
+
+theorem div_same_lt_iff_pos {F : Type u} [OrderedField F] {a b c : F} (hc : 0 < c) :
+    a / c < b / c ↔ a < b := by
+  rw [clear_div_lt_left_pos hc, div_mul_cancel_right b c (Ne.symm (ne_of_lt hc))]
+
+theorem div_same_lt_iff_neg {F : Type u} [OrderedField F] {a b c : F} (hc : c < 0) :
+    a / c < b / c ↔ b < a := by
+  rw [clear_div_lt_left_neg hc, div_mul_cancel_right b c (ne_of_lt hc)]
+
+theorem div_same_le_iff_pos {F : Type u} [OrderedField F] {a b c : F} (hc : 0 < c) :
+    a / c ≤ b / c ↔ a ≤ b := by
+  rw [clear_div_le_left_pos hc, div_mul_cancel_right b c (Ne.symm (ne_of_lt hc))]
+
+theorem div_same_le_iff_neg {F : Type u} [OrderedField F] {a b c : F} (hc : c < 0) :
+    a / c ≤ b / c ↔ b ≤ a := by
+  rw [clear_div_le_left_neg hc, div_mul_cancel_right b c (ne_of_lt hc)]
+
 end Aim

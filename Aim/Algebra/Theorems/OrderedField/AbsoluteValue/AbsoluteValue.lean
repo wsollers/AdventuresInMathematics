@@ -277,4 +277,222 @@ theorem eq_of_forall_pos_abs_sub_lt {F : Type u} [OrderedField F]
   {x y : F} (h : ∀ ε : F, 0 < ε → abs (x - y) < ε) : x = y := by
   sorry
 
+-- ## Evaluation and zero: the remaining statements
+
+/-- The absolute value of a positive element is the element.
+
+  ∀ x : F,  0 < x → |x| = x -/
+lemma abs_of_pos {F : Type u} [OrderedField F] {x : F}
+    (h : 0 < x) : abs x = x := by
+  sorry
+
+/-- The absolute value of one is one.
+
+  |1 : F| = 1 -/
+lemma abs_one {F : Type u} [OrderedField F] :
+    abs (1 : F) = 1 := by
+  sorry
+
+/-- The absolute value is nonzero exactly when the element is.
+
+  ∀ x : F,  |x| ≠ 0 ↔ x ≠ 0 -/
+lemma abs_ne_zero {F : Type u} [OrderedField F] {x : F} :
+    abs x ≠ 0 ↔ x ≠ 0 := by
+  sorry
+
+/-- The absolute value is nonpositive only for zero.
+
+  ∀ x : F,  |x| ≤ 0 ↔ x = 0 -/
+lemma abs_nonpos_iff {F : Type u} [OrderedField F] {x : F} :
+    abs x ≤ 0 ↔ x = 0 := by
+  sorry
+
+/-- The absolute value is the element exactly when the element is nonnegative.
+
+  ∀ x : F,  |x| = x ↔ 0 ≤ x -/
+lemma abs_eq_self {F : Type u} [OrderedField F] {x : F} :
+    abs x = x ↔ 0 ≤ x := by
+  sorry
+
+/-- The absolute value is the negation exactly when the element is nonpositive.
+
+  ∀ x : F,  |x| = -x ↔ x ≤ 0 -/
+lemma abs_eq_neg_self {F : Type u} [OrderedField F] {x : F} :
+    abs x = -x ↔ x ≤ 0 := by
+  sorry
+
+/-- What holds of an element and of its negation holds of its absolute value.
+
+  ∀ (P : F → Prop) (x : F),  P x → P (-x) → P (|x|) -/
+lemma abs_by_cases {F : Type u} [OrderedField F] (P : F → Prop) {x : F}
+    (h₁ : P x) (h₂ : P (-x)) : P (abs x) := by
+  sorry
+
+-- ## Comparison: the remaining statements
+
+/-- The negation of the absolute value is at most the element.
+
+  ∀ x : F,  -|x| ≤ x -/
+lemma neg_abs_le {F : Type u} [OrderedField F] (x : F) :
+    -abs x ≤ x := by
+  sorry
+
+/-- An element is at most `|y|` exactly when it is at most `y` or at most `-y`.
+
+  ∀ x y : F,  x ≤ |y| ↔ x ≤ y ∨ x ≤ -y -/
+lemma le_abs {F : Type u} [OrderedField F] {x y : F} :
+    x ≤ abs y ↔ x ≤ y ∨ x ≤ -y := by
+  sorry
+
+/-- An element and its negation both at most `y` give `|x| ≤ |y|`.
+
+  ∀ x y : F,  x ≤ y → -x ≤ y → |x| ≤ |y| -/
+lemma abs_le_abs {F : Type u} [OrderedField F] {x y : F}
+    (h₀ : x ≤ y) (h₁ : -x ≤ y) : abs x ≤ abs y := by
+  sorry
+
+/-- Absolute value keeps `≤` above a nonnegative element.
+
+  ∀ x y : F,  0 ≤ x → x ≤ y → |x| ≤ |y| -/
+lemma abs_le_abs_of_nonneg {F : Type u} [OrderedField F] {x y : F}
+    (hx : 0 ≤ x) (hxy : x ≤ y) : abs x ≤ abs y := by
+  sorry
+
+/-- An element between two others has absolute value at most the larger of theirs.
+
+  ∀ x y z : F,  x ≤ y → y ≤ z → |y| ≤ max (|x|) (|z|) -/
+lemma abs_le_max_abs_abs {F : Type u} [OrderedField F] {x y z : F}
+    (hxy : x ≤ y) (hyz : y ≤ z) : abs y ≤ max (abs x) (abs z) := by
+  sorry
+
+-- ## Equations with absolute value
+
+/-- `|x|` equals a nonnegative `y` exactly when `x` is `y` or `-y`.
+
+  ∀ x y : F,  0 ≤ y → (|x| = y ↔ x = y ∨ x = -y) -/
+lemma abs_eq {F : Type u} [OrderedField F] {x y : F}
+    (hy : 0 ≤ y) : abs x = y ↔ x = y ∨ x = -y := by
+  sorry
+
+/-- Two elements have the same absolute value exactly when they are equal or negations of each other.
+
+  ∀ x y : F,  |x| = |y| ↔ x = y ∨ x = -y -/
+lemma abs_eq_abs {F : Type u} [OrderedField F] {x y : F} :
+    abs x = abs y ↔ x = y ∨ x = -y := by
+  sorry
+
+/-- Elements whose difference has nonpositive absolute value are equal.
+
+  ∀ x y : F,  |x - y| ≤ 0 → x = y -/
+lemma eq_of_abs_sub_nonpos {F : Type u} [OrderedField F] {x y : F}
+    (h : abs (x - y) ≤ 0) : x = y := by
+  sorry
+
+/-- Elements whose difference has absolute value at most every positive `ε` are equal.
+
+  ∀ x y : F,  (∀ ε : F, 0 < ε → |x - y| ≤ ε) → x = y -/
+lemma eq_of_abs_sub_le_all {F : Type u} [OrderedField F] {x y : F}
+    (h : ∀ ε : F, 0 < ε → abs (x - y) ≤ ε) : x = y := by
+  sorry
+
+-- ## Triangle inequalities: the remaining forms
+
+/-- The triangle inequality for a difference.
+
+  ∀ x y : F,  |x - y| ≤ |x| + |y| -/
+lemma abs_sub {F : Type u} [OrderedField F] (x y : F) :
+    abs (x - y) ≤ abs x + abs y := by
+  sorry
+
+/-- The triangle inequality through a middle element.
+
+  ∀ x y z : F,  |x - z| ≤ |x - y| + |y - z| -/
+lemma abs_sub_le {F : Type u} [OrderedField F] (x y z : F) :
+    abs (x - z) ≤ abs (x - y) + abs (y - z) := by
+  sorry
+
+/-- The reverse triangle inequality, without the outer absolute value.
+
+  ∀ x y : F,  |x| - |y| ≤ |x - y| -/
+lemma abs_sub_abs_le_abs_sub {F : Type u} [OrderedField F] (x y : F) :
+    abs x - abs y ≤ abs (x - y) := by
+  sorry
+
+/-- The triangle inequality for three summands.
+
+  ∀ x y z : F,  |x + y + z| ≤ |x| + |y| + |z| -/
+lemma abs_add_three {F : Type u} [OrderedField F] (x y z : F) :
+    abs (x + y + z) ≤ abs x + abs y + abs z := by
+  sorry
+
+/-- `|x - y| ≤ z` exactly when both differences are at most `z`.
+
+  ∀ x y z : F,  |x - y| ≤ z ↔ x - y ≤ z ∧ y - x ≤ z -/
+lemma abs_sub_le_iff {F : Type u} [OrderedField F] {x y z : F} :
+    abs (x - y) ≤ z ↔ x - y ≤ z ∧ y - x ≤ z := by
+  sorry
+
+/-- Two elements of `[0, z)` are at distance less than `z`.
+
+  ∀ x y z : F,  0 ≤ x → x < z → 0 ≤ y → y < z → |x - y| < z -/
+lemma abs_sub_lt_of_nonneg_of_lt {F : Type u} [OrderedField F] {x y z : F}
+    (hx : 0 ≤ x) (hxz : x < z) (hy : 0 ≤ y) (hyz : y < z) : abs (x - y) < z := by
+  sorry
+
+-- ## Absolute value and squares
+
+/-- The square of the absolute value is the square of the element.
+
+  ∀ x : F,  |x| * |x| = x * x -/
+lemma abs_mul_abs_self {F : Type u} [OrderedField F] (x : F) :
+    abs x * abs x = x * x := by
+  sorry
+
+/-- A square is its own absolute value.
+
+  ∀ x : F,  |x * x| = x * x -/
+lemma abs_mul_self {F : Type u} [OrderedField F] (x : F) :
+    abs (x * x) = x * x := by
+  sorry
+
+/-- Absolute values are in the same order as squares, for `≤`.
+
+  ∀ x y : F,  |x| ≤ |y| ↔ x * x ≤ y * y -/
+lemma abs_le_iff_mul_self_le {F : Type u} [OrderedField F] {x y : F} :
+    abs x ≤ abs y ↔ x * x ≤ y * y := by
+  sorry
+
+/-- Absolute values are in the same order as squares, for `<`.
+
+  ∀ x y : F,  |x| < |y| ↔ x * x < y * y -/
+lemma abs_lt_iff_mul_self_lt {F : Type u} [OrderedField F] {x y : F} :
+    abs x < abs y ↔ x * x < y * y := by
+  sorry
+
+/-- The absolute value is at most one exactly when the square is.
+
+  ∀ x : F,  |x| ≤ 1 ↔ x * x ≤ 1 -/
+lemma abs_le_one_iff_mul_self_le_one {F : Type u} [OrderedField F] {x : F} :
+    abs x ≤ 1 ↔ x * x ≤ 1 := by
+  sorry
+
+-- ## Absolute value of an inverse and of a quotient
+--
+-- Mathlib states these with no hypothesis, because its field has
+-- `0⁻¹ = 0`. Here the inverted element is asked to be nonzero.
+
+/-- The absolute value of the inverse of a nonzero element is the inverse of the absolute value.
+
+  ∀ x : F,  x ≠ 0 → |x|⁻¹ = (|x|)⁻¹ -/
+lemma abs_inv {F : Type u} [OrderedField F] {x : F}
+    (hx : x ≠ 0) : abs x⁻¹ = (abs x)⁻¹ := by
+  sorry
+
+/-- The absolute value of a quotient by a nonzero element is the quotient of the absolute values.
+
+  ∀ x y : F,  y ≠ 0 → |x / y| = |x| / |y| -/
+lemma abs_div {F : Type u} [OrderedField F] (x : F) {y : F}
+    (hy : y ≠ 0) : abs (x / y) = abs x / abs y := by
+  sorry
+
 end Aim

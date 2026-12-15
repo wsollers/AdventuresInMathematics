@@ -570,6 +570,143 @@ lemma sub_eq_of_eq_add {R : Type u}
   {x y z : R} (h : x = z + y) : x - y = z := by
   sorry
 
+-- ## Addition and negation: the remaining identities
+
+-- | `lemma` | `add_left_comm` | `x + (y + z) = y + (x + z)` | — | — |
+/-- The first two of three summands exchange.
+
+  ∀ x y z : R,  x + (y + z) = y + (x + z) -/
+lemma add_left_comm {R : Type u}
+  [Add R] [IsAddAssoc R] [IsAddComm R]
+  (x y z : R) : x + (y + z) = y + (x + z) := by
+  sorry
+
+-- | `lemma` | `add_right_comm` | `x + y + z = x + z + y` | — | — |
+/-- The last two of three summands exchange.
+
+  ∀ x y z : R,  x + y + z = x + z + y -/
+lemma add_right_comm {R : Type u}
+  [Add R] [IsAddAssoc R] [IsAddComm R]
+  (x y z : R) : x + y + z = x + z + y := by
+  sorry
+
+-- | `lemma` | `add_add_add_comm` | `x + y + (z + w) = x + z + (y + w)` | — | — |
+/-- The two middle summands of a sum of two sums exchange.
+
+  ∀ x y z w : R,  x + y + (z + w) = x + z + (y + w) -/
+lemma add_add_add_comm {R : Type u}
+  [Add R] [IsAddAssoc R] [IsAddComm R]
+  (x y z w : R) : x + y + (z + w) = x + z + (y + w) := by
+  sorry
+
+-- | `lemma` | `add_left_inj` | `y + x = z + x ↔ y = z` | — | — |
+/-- A summand on the right cancels from both sides of `=`, as an equivalence.
+
+  ∀ x y z : R,  y + x = z + x ↔ y = z -/
+lemma add_left_inj {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  (x : R) {y z : R} : y + x = z + x ↔ y = z := by
+  sorry
+
+-- | `lemma` | `add_right_inj` | `x + y = x + z ↔ y = z` | — | — |
+/-- A summand on the left cancels from both sides of `=`, as an equivalence.
+
+  ∀ x y z : R,  x + y = x + z ↔ y = z -/
+lemma add_right_inj {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  (x : R) {y z : R} : x + y = x + z ↔ y = z := by
+  sorry
+
+-- | `lemma` | `neg_add_cancel_left` | `-x + (x + y) = y` | — | — |
+/-- A negation in front cancels the first summand.
+
+  ∀ x y : R,  -x + (x + y) = y -/
+lemma neg_add_cancel_left {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  (x y : R) : -x + (x + y) = y := by
+  sorry
+
+-- | `lemma` | `add_neg_cancel_left` | `x + (-x + y) = y` | — | — |
+/-- An element in front cancels its negation as first summand.
+
+  ∀ x y : R,  x + (-x + y) = y -/
+lemma add_neg_cancel_left {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  (x y : R) : x + (-x + y) = y := by
+  sorry
+
+-- | `lemma` | `neg_add_cancel_right` | `x + -y + y = x` | — | — |
+/-- An added negation and then the element cancel.
+
+  ∀ x y : R,  x + -y + y = x -/
+lemma neg_add_cancel_right {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  (x y : R) : x + -y + y = x := by
+  sorry
+
+-- | `lemma` | `add_neg_cancel_right` | `x + y + -y = x` | — | — |
+/-- An added element and then its negation cancel.
+
+  ∀ x y : R,  x + y + -y = x -/
+lemma add_neg_cancel_right {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  (x y : R) : x + y + -y = x := by
+  sorry
+
+-- | `lemma` | `add_eq_zero_iff_eq_neg` | `x + y = 0 ↔ x = -y` | — | — |
+/-- A sum is zero exactly when the first summand is the negation of the second.
+
+  ∀ x y : R,  x + y = 0 ↔ x = -y -/
+lemma add_eq_zero_iff_eq_neg {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  {x y : R} : x + y = 0 ↔ x = -y := by
+  sorry
+
+-- | `lemma` | `add_eq_zero_iff_neg_eq` | `x + y = 0 ↔ -x = y` | — | — |
+/-- A sum is zero exactly when the negation of the first summand is the second.
+
+  ∀ x y : R,  x + y = 0 ↔ -x = y -/
+lemma add_eq_zero_iff_neg_eq {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  {x y : R} : x + y = 0 ↔ -x = y := by
+  sorry
+
+-- | `lemma` | `eq_neg_iff_add_eq_zero` | `x = -y ↔ x + y = 0` | — | — |
+/-- `add_eq_zero_iff_eq_neg` read the other way.
+
+  ∀ x y : R,  x = -y ↔ x + y = 0 -/
+lemma eq_neg_iff_add_eq_zero {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  {x y : R} : x = -y ↔ x + y = 0 := by
+  sorry
+
+-- | `lemma` | `neg_eq_zero` | `-x = 0 ↔ x = 0` | — | — |
+/-- A negation is zero exactly when the element is.
+
+  ∀ x : R,  -x = 0 ↔ x = 0 -/
+lemma neg_eq_zero {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  {x : R} : -x = 0 ↔ x = 0 := by
+  sorry
+
+-- | `lemma` | `neg_ne_zero` | `-x ≠ 0 ↔ x ≠ 0` | — | — |
+/-- A negation is nonzero exactly when the element is.
+
+  ∀ x : R,  -x ≠ 0 ↔ x ≠ 0 -/
+lemma neg_ne_zero {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  {x : R} : -x ≠ 0 ↔ x ≠ 0 := by
+  sorry
+
+-- | `lemma` | `neg_inj` | `-x = -y ↔ x = y` | — | — |
+/-- Elements with the same negation are equal.
+
+  ∀ x y : R,  -x = -y ↔ x = y -/
+lemma neg_inj {R : Type u}
+  [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
+  {x y : R} : -x = -y ↔ x = y := by
+  sorry
+
 -- ## Multiplication and division: identities, inverses, cancellation, distributivity
 
 -- | `corollary` | `mul_one` | `x * 1 = x` | `one_mul` (ax) | Z b |

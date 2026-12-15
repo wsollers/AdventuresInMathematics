@@ -100,4 +100,211 @@ lemma lt_add_of_pos_left {F : Type u} [OrderedField F] (a : F) {b : F}
   rw [IsZeroAdd.zero_add] at hadd
   exact hadd
 
+-- ## Adding an element of known sign: the remaining cases
+
+/-- A negative element plus a nonpositive one is negative.
+
+  ∀ a b : F,  a < 0 → b ≤ 0 → a + b < 0 -/
+lemma add_neg_of_neg_of_nonpos {F : Type u} [OrderedField F] {a b : F}
+    (ha : a < 0) (hb : b ≤ 0) : a + b < 0 := by
+  sorry
+
+/-- A nonpositive element plus a negative one is negative.
+
+  ∀ a b : F,  a ≤ 0 → b < 0 → a + b < 0 -/
+lemma add_neg_of_nonpos_of_neg {F : Type u} [OrderedField F] {a b : F}
+    (ha : a ≤ 0) (hb : b < 0) : a + b < 0 := by
+  sorry
+
+/-- Adding a nonnegative element on the right does not go below.
+
+  ∀ a b : F,  0 ≤ b → a ≤ a + b -/
+lemma le_add_of_nonneg_right {F : Type u} [OrderedField F] {a b : F}
+    (h : 0 ≤ b) : a ≤ a + b := by
+  sorry
+
+/-- Adding a nonnegative element on the left does not go below.
+
+  ∀ a b : F,  0 ≤ b → a ≤ b + a -/
+lemma le_add_of_nonneg_left {F : Type u} [OrderedField F] {a b : F}
+    (h : 0 ≤ b) : a ≤ b + a := by
+  sorry
+
+/-- Adding a nonpositive element on the right does not go above.
+
+  ∀ a b : F,  b ≤ 0 → a + b ≤ a -/
+lemma add_le_of_nonpos_right {F : Type u} [OrderedField F] {a b : F}
+    (h : b ≤ 0) : a + b ≤ a := by
+  sorry
+
+/-- Adding a nonpositive element on the left does not go above.
+
+  ∀ a b : F,  b ≤ 0 → b + a ≤ a -/
+lemma add_le_of_nonpos_left {F : Type u} [OrderedField F] {a b : F}
+    (h : b ≤ 0) : b + a ≤ a := by
+  sorry
+
+/-- Adding a negative element on the right goes strictly below.
+
+  ∀ a b : F,  b < 0 → a + b < a -/
+lemma add_lt_of_neg_right {F : Type u} [OrderedField F] (a : F) {b : F}
+    (h : b < 0) : a + b < a := by
+  sorry
+
+/-- Adding a negative element on the left goes strictly below.
+
+  ∀ a b : F,  b < 0 → b + a < a -/
+lemma add_lt_of_neg_left {F : Type u} [OrderedField F] (a : F) {b : F}
+    (h : b < 0) : b + a < a := by
+  sorry
+
+-- ## The same as equivalences
+
+/-- An element is at most itself plus `b` exactly when `b` is nonnegative.
+
+  ∀ a b : F,  a ≤ a + b ↔ 0 ≤ b -/
+lemma le_add_iff_nonneg_right {F : Type u} [OrderedField F] (a : F) {b : F} :
+    a ≤ a + b ↔ 0 ≤ b := by
+  sorry
+
+/-- An element is at most `b` plus itself exactly when `b` is nonnegative.
+
+  ∀ a b : F,  a ≤ b + a ↔ 0 ≤ b -/
+lemma le_add_iff_nonneg_left {F : Type u} [OrderedField F] (a : F) {b : F} :
+    a ≤ b + a ↔ 0 ≤ b := by
+  sorry
+
+/-- An element is strictly below itself plus `b` exactly when `b` is positive.
+
+  ∀ a b : F,  a < a + b ↔ 0 < b -/
+lemma lt_add_iff_pos_right {F : Type u} [OrderedField F] (a : F) {b : F} :
+    a < a + b ↔ 0 < b := by
+  sorry
+
+/-- An element is strictly below `b` plus itself exactly when `b` is positive.
+
+  ∀ a b : F,  a < b + a ↔ 0 < b -/
+lemma lt_add_iff_pos_left {F : Type u} [OrderedField F] (a : F) {b : F} :
+    a < b + a ↔ 0 < b := by
+  sorry
+
+/-- An element plus `b` is at most the element exactly when `b` is nonpositive.
+
+  ∀ a b : F,  a + b ≤ a ↔ b ≤ 0 -/
+lemma add_le_iff_nonpos_right {F : Type u} [OrderedField F] (a : F) {b : F} :
+    a + b ≤ a ↔ b ≤ 0 := by
+  sorry
+
+/-- `a` plus an element is at most the element exactly when `a` is nonpositive.
+
+  ∀ a b : F,  a + b ≤ b ↔ a ≤ 0 -/
+lemma add_le_iff_nonpos_left {F : Type u} [OrderedField F] {a b : F} :
+    a + b ≤ b ↔ a ≤ 0 := by
+  sorry
+
+/-- `a` plus an element is strictly below the element exactly when `a` is negative.
+
+The statement is Mathlib's, and so is the name: in Mathlib `right` here
+names the side of the element that stays, not the side of `a`.
+
+  ∀ a b : F,  a + b < b ↔ a < 0 -/
+lemma add_lt_iff_neg_right {F : Type u} [OrderedField F] {a : F} (b : F) :
+    a + b < b ↔ a < 0 := by
+  sorry
+
+/-- An element plus `b` is strictly below the element exactly when `b` is negative.
+
+  ∀ a b : F,  a + b < a ↔ b < 0 -/
+lemma add_lt_iff_neg_left {F : Type u} [OrderedField F] {a b : F} :
+    a + b < a ↔ b < 0 := by
+  sorry
+
+-- ## A bound, then an element of known sign
+
+/-- A bound from above still holds after a nonnegative element is added on the right.
+
+  ∀ a b c : F,  b ≤ c → 0 ≤ a → b ≤ c + a -/
+lemma le_add_of_le_of_nonneg {F : Type u} [OrderedField F] {a b c : F}
+    (hbc : b ≤ c) (ha : 0 ≤ a) : b ≤ c + a := by
+  sorry
+
+/-- A bound from above still holds after a nonnegative element is added on the left.
+
+  ∀ a b c : F,  0 ≤ a → b ≤ c → b ≤ a + c -/
+lemma le_add_of_nonneg_of_le {F : Type u} [OrderedField F] {a b c : F}
+    (ha : 0 ≤ a) (hbc : b ≤ c) : b ≤ a + c := by
+  sorry
+
+/-- A strict bound from above still holds after a positive element is added on the right.
+
+  ∀ a b c : F,  b < c → 0 < a → b < c + a -/
+lemma lt_add_of_lt_of_pos {F : Type u} [OrderedField F] {a b c : F}
+    (hbc : b < c) (ha : 0 < a) : b < c + a := by
+  sorry
+
+/-- A strict bound from above still holds after a positive element is added on the left.
+
+  ∀ a b c : F,  0 < a → b < c → b < a + c -/
+lemma lt_add_of_pos_of_lt {F : Type u} [OrderedField F] {a b c : F}
+    (ha : 0 < a) (hbc : b < c) : b < a + c := by
+  sorry
+
+/-- A strict bound from above still holds after a nonnegative element is added.
+
+  ∀ a b c : F,  b < c → 0 ≤ a → b < c + a -/
+lemma lt_add_of_lt_of_nonneg {F : Type u} [OrderedField F] {a b c : F}
+    (hbc : b < c) (ha : 0 ≤ a) : b < c + a := by
+  sorry
+
+/-- A bound from above becomes strict after a positive element is added.
+
+  ∀ a b c : F,  b ≤ c → 0 < a → b < c + a -/
+lemma lt_add_of_le_of_pos {F : Type u} [OrderedField F] {a b c : F}
+    (hbc : b ≤ c) (ha : 0 < a) : b < c + a := by
+  sorry
+
+/-- A bound from below still holds after a nonpositive element is added.
+
+  ∀ a b c : F,  b ≤ c → a ≤ 0 → b + a ≤ c -/
+lemma add_le_of_le_of_nonpos {F : Type u} [OrderedField F] {a b c : F}
+    (hbc : b ≤ c) (ha : a ≤ 0) : b + a ≤ c := by
+  sorry
+
+/-- A strict bound from below still holds after a nonpositive element is added.
+
+  ∀ a b c : F,  b < c → a ≤ 0 → b + a < c -/
+lemma add_lt_of_lt_of_nonpos {F : Type u} [OrderedField F] {a b c : F}
+    (hbc : b < c) (ha : a ≤ 0) : b + a < c := by
+  sorry
+
+/-- A bound from below becomes strict after a negative element is added.
+
+  ∀ a b c : F,  b ≤ c → a < 0 → b + a < c -/
+lemma add_lt_of_le_of_neg {F : Type u} [OrderedField F] {a b c : F}
+    (hbc : b ≤ c) (ha : a < 0) : b + a < c := by
+  sorry
+
+/-- A strict bound from below still holds after a negative element is added.
+
+  ∀ a b c : F,  b < c → a < 0 → b + a < c -/
+lemma add_lt_of_lt_of_neg {F : Type u} [OrderedField F] {a b c : F}
+    (hbc : b < c) (ha : a < 0) : b + a < c := by
+  sorry
+
+-- ## A sum of nonnegative elements, and three summands
+
+/-- A sum of two nonnegative elements is zero exactly when both are zero.
+
+  ∀ a b : F,  0 ≤ a → 0 ≤ b → (a + b = 0 ↔ a = 0 ∧ b = 0) -/
+lemma add_eq_zero_iff_of_nonneg {F : Type u} [OrderedField F] {a b : F}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) : a + b = 0 ↔ a = 0 ∧ b = 0 := by
+  sorry
+
+/-- Three inequalities add.
+
+  ∀ a b c d e f : F,  a ≤ d → b ≤ e → c ≤ f → a + b + c ≤ d + e + f -/
+lemma add_le_add_three {F : Type u} [OrderedField F] {a b c d e f : F}
+    (h₁ : a ≤ d) (h₂ : b ≤ e) (h₃ : c ≤ f) : a + b + c ≤ d + e + f := by
+  sorry
+
 end Aim

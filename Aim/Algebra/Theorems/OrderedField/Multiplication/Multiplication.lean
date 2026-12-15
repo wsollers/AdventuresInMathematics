@@ -169,4 +169,48 @@ lemma mul_lt_mul_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
   · intro h
     exact mul_lt_mul_of_pos_right h ha
 
+-- ## Multiplication and `≤`: the remaining forms
+
+/-- Two inequalities multiply when the two factors that are used as multipliers are nonnegative.
+
+  ∀ a b c d : F,  a ≤ b → c ≤ d → 0 ≤ c → 0 ≤ b → a * c ≤ b * d -/
+lemma mul_le_mul {F : Type u} [OrderedField F] {a b c d : F}
+    (hab : a ≤ b) (hcd : c ≤ d) (hc : 0 ≤ c) (hb : 0 ≤ b) : a * c ≤ b * d := by
+  sorry
+
+/-- A positive factor on the left cancels from both sides of `≤`.
+
+  ∀ a b c : F,  0 < a → (a * b ≤ a * c ↔ b ≤ c) -/
+lemma mul_le_mul_iff_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
+    (ha : 0 < a) : a * b ≤ a * c ↔ b ≤ c := by
+  sorry
+
+/-- A negative factor on the left cancels from both sides of `≤` and reverses it.
+
+  ∀ a b c : F,  c < 0 → (c * a ≤ c * b ↔ b ≤ a) -/
+lemma mul_le_mul_left_of_neg {F : Type u} [OrderedField F] {a b c : F}
+    (hc : c < 0) : c * a ≤ c * b ↔ b ≤ a := by
+  sorry
+
+/-- A negative factor on the left cancels from both sides of `<` and reverses it.
+
+  ∀ a b c : F,  c < 0 → (c * a < c * b ↔ b < a) -/
+lemma mul_lt_mul_left_of_neg {F : Type u} [OrderedField F] {a b c : F}
+    (hc : c < 0) : c * a < c * b ↔ b < a := by
+  sorry
+
+/-- A positive factor on the left cancels from `≤`.
+
+  ∀ a b c : F,  a * b ≤ a * c → 0 < a → b ≤ c -/
+lemma le_of_mul_le_mul_left {F : Type u} [OrderedField F] {a b c : F}
+    (h : a * b ≤ a * c) (ha : 0 < a) : b ≤ c := by
+  sorry
+
+/-- A positive factor on the right cancels from `≤`.
+
+  ∀ a b c : F,  b * a ≤ c * a → 0 < a → b ≤ c -/
+lemma le_of_mul_le_mul_right {F : Type u} [OrderedField F] {a b c : F}
+    (h : b * a ≤ c * a) (ha : 0 < a) : b ≤ c := by
+  sorry
+
 end Aim

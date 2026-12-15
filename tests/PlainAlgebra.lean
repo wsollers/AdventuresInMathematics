@@ -85,3 +85,91 @@ example (_h : a < b) : True := by
   fail_if_success have : a * c < b * c := by aim_algebra
   trivial
 end
+
+-- Step-by-step rearrangements of expressions, equations and inequalities.
+section
+variable {F : Type} [OrderedField F] (x y a b c m : F)
+
+example (h : x * (a - b) + c = y) : x * a - x * b + c = y := by
+  expand_products at h
+  exact h
+
+example (h : a * x + b * x ≤ c) : (a + b) * x ≤ c := by
+  factor_common at h
+  exact h
+
+example : x * a - x * b = x * (a - b) := by factor_common
+
+example (h : 2 * x + x + b = y) : 3 * x + b = y := by
+  rewrite_expr (2 * x + x) as (3 * x) at h
+  exact h
+
+example : (a + b) * x = x * b + a * x := by
+  rewrite_expr ((a + b) * x) as (x * b + a * x)
+
+example (hm : m ≠ 0) (h : x * m + b = y) : x = (y - b) / m := by
+  subtract_both_sides b at h
+  divide_both_sides m at h
+  exact h
+
+example (hm : m < 0) (h : x * m + b ≤ y) : (y - b) / m ≤ x := by
+  subtract_both_sides b at h
+  divide_both_sides m at h
+  exact h
+
+example (hm : m < 0) (h : x * m > y) : x < y / m := by
+  divide_both_sides m at h
+  exact h
+
+example (hm : 0 < m) (h : x * m ≥ y) : x ≥ y / m := by
+  divide_both_sides m at h
+  exact h
+
+example (hm : m ≠ 0) (h : x * m ≠ y) : x ≠ y / m := by
+  divide_both_sides m at h
+  exact h
+
+example (h : x < y) : x < y := by
+  fail_if_success divide_both_sides m at h
+  exact h
+
+example (h : x = y) : x = y := by
+  fail_if_success divide_both_sides (0 : F) at h
+  fail_if_success rewrite_expr x as (x + 1) at h
+  exact h
+end
+
+-- The suggestion must be replayable, and asking must leave the proof untouched.
+/--
+info: Prove each direction of the equivalence.
+  [apply] constructor
+Next goal: a < c - b → a + b < c
+---
+info: Introduce the next variable or hypothesis.
+  [apply] intro h
+Next goal: a + b < c
+---
+info: Undo the subtraction on both sides.
+  [apply] add_both_sides b at h
+h becomes a + b < c
+-/
+#guard_msgs in
+example {F : Type} [OrderedField F] (a b c : F) : a < c - b ↔ a + b < c := by
+  help?
+  constructor
+  · help?
+    intro h
+    help? at h
+    add_both_sides b at h
+    exact h
+  · intro h
+    subtract_both_sides b at h
+    exact h
+
+/--
+info: No checked move found on this hypothesis. For a factor or denominator, check whether its sign or nonzero proof is available.
+-/
+#guard_msgs in
+example {F : Type} [OrderedField F] (a b c : F) (h : a * c < b * c) : a * c < b * c := by
+  help? at h
+  exact h

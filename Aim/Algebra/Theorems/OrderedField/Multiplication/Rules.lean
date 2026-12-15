@@ -20,6 +20,8 @@ attribute [aim_product] IsMulAssoc.mul_assoc mul_left_comm IsMulComm.mul_comm
   IsMulAdd.mul_add IsAddMul.add_mul IsZeroMul.zero_mul IsMulZero.mul_zero
   IsOneMul.one_mul IsMulOne.mul_one neg_mul mul_neg
 
+attribute [aim_expand] IsMulAdd.mul_add IsAddMul.add_mul mul_sub sub_mul
+
 theorem mul_eq_mul_right_iff {F : Type u} [Field F] {a b c : F} (hc : c ≠ 0) :
     a * c = b * c ↔ a = b :=
   ⟨mul_right_cancel c a b hc, congrArg (· * c)⟩

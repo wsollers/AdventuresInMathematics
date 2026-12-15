@@ -17550,3 +17550,275 @@ the project rule that copied or convenience tactics live in
 `Aim/Common/Tactics.lean` and only there, and that these 31 were proof
 holes left for him. The full build still does not pass, now for this
 reason and not for line 22.
+
+**Later (02:03):** he committed it as `7c82378 tactic`. The
+ordered-field folder is now one subfolder for each operation, each with
+a `Rules.lean`, and the tactics are in `Aim/Common/Tactics.lean`. The
+build passes again. The rewrite was the other tool's (Codex), run by
+him.
+
+### Q347. "we should check the other operations as well. Just pull the bandaid off in one shot" (15 December 2026)
+
+**What was compared.** Every public lemma under
+`Aim/Algebra/Theorems/`, 255 of them, against the Mathlib of
+`validation/mathlib` (v4.32.1), by `#check`. Then about 450 Mathlib
+names for addition, negation, multiplication, inverse, division and
+absolute value, looked up the same way. **The 450 are a list I wrote
+from memory of Mathlib; they are not a crawl of Mathlib, so a lemma I
+did not think of is not counted.**
+
+**Result for the 255.**
+
+| | Count |
+|---|---|
+| Same name and same statement as Mathlib | 154 |
+| Same name, read by hand (below) | 29 |
+| Name not in Mathlib | 72 |
+
+Of the 72, 25 are the project's own (`BinaryOperation.lean`) and have no
+Mathlib twin.
+
+**Added: 222 statements, each Mathlib's, each `sorry`.**
+
+| File | Added | What |
+|---|---|---|
+| `Addition/AdditionSigns.lean` | 28 | adding an element of known sign, with `≤`, as `↔`, after a bound |
+| `Subtraction/Negation.lean` | 18 | `neg_le`, `le_neg`, an element against its negation, a negation against a sum |
+| `Multiplication/Multiplication.lean` | 6 | `mul_le_mul`, cancelling a factor from `≤` |
+| `Multiplication/Signs.lean` | 25 | signs with `≤`, squares and order, multiplying by an element compared with 1 |
+| `Division/Inverse.lean` | 24 | the inverse reverses order, an inverse against 1, moving `c⁻¹` across |
+| `Division/Division.lean` | 25 | signs of a quotient, moving a denominator across, a quotient against 1 |
+| `Division/Halves.lean` | 8 | `two_mul`, `sub_half`, `exists_between`, `le_of_forall_pos_lt_add` |
+| `AbsoluteValue/AbsoluteValue.lean` | 27 | `abs_eq`, `le_abs`, triangle forms, absolute value and squares |
+| `Theorems/Field.lean` | 46 | `mul_eq_zero`, `-1 * a`, inverses, division identities |
+| `Theorems/Operation.lean` | 15 | `add_left_comm`, `neg_inj`, `neg_add_cancel_left` and the like |
+
+The names are in `WORK_ORDER.md`, in the section "Added 15 December
+2026".
+
+**How the 222 were checked.**
+
+1. Each is stated in a scratch file over Mathlib's ordered field and
+   proved there by Mathlib's lemma of the same name: 224 of 224, no
+   error. So no statement is mistyped. (Two were then dropped, below.)
+2. Mathlib's field has `0⁻¹ = 0`; the project's does not. Each of the
+   statements with `⁻¹` or `/` was read by hand for this: in every one
+   the hypotheses make each denominator nonzero, or the statement holds
+   whatever `0⁻¹` is (`add_div`, `neg_div`, `zero_div`,
+   `mul_le_of_le_div₀`).
+3. `lake build` of the algebra, analysis and metric-space aggregators:
+   success, 124 jobs. The three test files compile.
+   `check_conventions.py` PASS, 276 files. Flashcard validator PASS.
+
+**The finding that needs his decision: `0⁻¹`.**
+
+`Field` asks `a * a⁻¹ = 1` of the nonzero elements only
+(`IsMulInvCancel`). Nothing says what `0⁻¹` is. Mathlib's field has the
+law `0⁻¹ = 0`. **42 statements of Mathlib cannot be proved here as
+written**, so they were not stated:
+
+| Family | Count | Names |
+|---|---|---|
+| Inverse | 14 | `inv_zero`, `inv_eq_zero`, `inv_pos`, `inv_nonneg`, `inv_lt_zero`, `inv_nonpos`, `inv_inv`, `mul_inv`, `mul_inv_rev`, `inv_neg`, `neg_inv`, `inv_div`, `inv_eq_iff_eq_inv`, `inv_inj` |
+| Division and order | 14 | `div_nonpos_of_nonpos_of_nonneg`, `div_nonpos_of_nonneg_of_nonpos`, `div_nonneg_of_nonpos`, `div_pos_iff`, `div_neg_iff`, `div_nonneg_iff`, `div_nonpos_iff`, `one_div_pos`, `one_div_neg`, `one_div_nonneg`, `one_div_nonpos`, `div_le_div_of_nonneg_right`, `div_le_of_le_mul₀`, `div_le_one_of_le₀` |
+| Division identities | 12 | `div_zero`, `div_eq_zero_iff`, `div_ne_zero_iff`, `div_mul_div_comm`, `div_div`, `div_div_eq_mul_div`, `mul_div_mul_left`, `mul_div_mul_right`, `div_div_cancel₀`, `div_neg`, `neg_div_neg_eq`, `one_div_one_div` |
+| Absolute value | 2 | `abs_inv`, `abs_div` |
+
+Example. `inv_pos : 0 < a⁻¹ ↔ 0 < a`. At `a = 0` the right side is
+false, and the left side is `0 < 0⁻¹`, which nothing here decides.
+
+The two ways:
+
+- **Keep the field as it is.** State the 42 with `a ≠ 0` or `0 < a`
+  added. `div_nonneg` in `Division.lean` already does this: it asks
+  `0 < b` where Mathlib asks `0 ≤ b`. The statements differ from
+  Mathlib's.
+- **Add the law `0⁻¹ = 0` to `Field`.** The 42 are then Mathlib's word
+  for word. Every construction of a number system must then prove
+  `0⁻¹ = 0`, and the field is no longer the textbook's.
+
+**Same name as Mathlib, other statement.** Not changed.
+
+| Name | Here | Mathlib |
+|---|---|---|
+| `add_le_add_right` | `a ≤ b → a + c ≤ b + c` | `b ≤ c → a + b ≤ a + c` |
+| `add_le_add_left` | `a ≤ b → c + a ≤ c + b` | `b ≤ c → b + a ≤ c + a` |
+| `add_lt_add_right`, `add_lt_add_left` | as the two above, with `<` | as the two above, with `<` |
+| `neg_add` | `-x + x = 0` | `-(a + b) = -a + -b` |
+| `div_mul_cancel_right` | `y ≠ 0 → x / y * y = x` | `a / (b * a) = b⁻¹` |
+| `div_mul_cancel_left` | `y ≠ 0 → y * (x / y) = x` | `a / (a * b) = b⁻¹` |
+| `mul_eq_mul_right_iff` | `c ≠ 0 → (a * c = b * c ↔ a = b)` | `a * c = b * c ↔ a = b ∨ c = 0` |
+| `mul_self_pos` | `a ≠ 0 → 0 < a * a` | `0 < a * a ↔ a ≠ 0` |
+| `div_nonneg` | `0 ≤ a → 0 < b → 0 ≤ a / b` | `0 ≤ a → 0 ≤ b → 0 ≤ a / b` |
+| `neg_unique`, `inv_unique` | one equation gives `y = -x`, `y = x⁻¹` | two equations give `y = z` |
+| `abs_sub_lt_iff` | `y - ε < x ∧ x < y + ε` | `a - b < c ∧ b - a < c` |
+
+The first three rows matter most. **In this Mathlib `right` and `left`
+of `add_le_add_right` are the other way round from the project.**
+Mathlib changed them; the project has the older meaning, which is also
+the one the name suggests. A proof copied from current Mathlib will
+have them swapped.
+
+**Same statement, other name.** Not renamed.
+
+| Here | Mathlib |
+|---|---|
+| `neg_add` | `neg_add_cancel` |
+| `neg_unique`, `neg_unique_left` | `eq_neg_of_add_eq_zero_right`, `eq_neg_of_add_eq_zero_left` |
+| `inv_mul_cancel` | `inv_mul_cancel₀` |
+| `mul_left_cancel`, `mul_right_cancel` | `mul_left_cancel₀`, `mul_right_cancel₀` |
+| `mul_div_cancel_right`, `mul_div_cancel_left` | `mul_div_cancel_right₀`, `mul_div_cancel_left₀` |
+| `div_mul_cancel_right`, `div_mul_cancel_left` | `div_mul_cancel₀`, `mul_div_cancel₀` |
+| `abs_eq_zero_iff`, `abs_le_iff`, `abs_lt_iff` | `abs_eq_zero`, `abs_le`, `abs_lt` |
+| `abs_eq_max`, `neg_le_abs_self` | `abs_eq_max_neg`, `neg_le_abs` |
+| `add_eq_add_iff_right`, `add_eq_add_iff_left` (in `Addition/Rules.lean`) | `add_left_inj`, `add_right_inj` (now also stated, in `Operation.lean`) |
+| `mul_eq_mul_right_iff`, `div_same_eq_iff` (in the `Rules.lean` files) | `mul_left_inj'`, `div_left_inj'` |
+| `mul_le_mul_iff_of_neg_right`, `mul_lt_mul_iff_of_neg_right` | `mul_le_mul_right_of_neg`, `mul_lt_mul_right_of_neg` |
+
+**Not added, for other reasons.**
+
+- Laws that are fields of a class here: `add_comm`, `add_assoc`,
+  `mul_comm`, `mul_assoc`, `one_mul`, `mul_add`, `mul_pos`. They are
+  written `IsAddComm.add_comm`. A short name for each is a separate
+  decision.
+- Already in a `Rules.lean`, private: `abs_abs`, `mul_left_comm`. A
+  public one beside the private one would be read ambiguously there.
+- A second name for a statement that is in: `left_distrib`,
+  `right_distrib`, `add_left_cancel_iff`, `add_right_cancel_iff`,
+  `zero_lt_two`, `div_two_lt_of_pos`, `neg_div'`, and `div_le_one₀`
+  with its three twins.
+- Mathlib marks them with a prime and no describing word offers itself:
+  `mul_lt_mul''`, `mul_right_inj'`, `add_div'`, `div_add'`, `abs_add'`.
+- Need the numerals 3 and 4, or `2` in the absolute-value file:
+  `zero_lt_three`, `zero_lt_four`, `abs_two`.
+- `mul_eq_mul_left_iff`: its twin on the right has the other statement
+  here (table above).
+- True in a group and false in a field: `div_le_div''`, `div_eq_one`,
+  `div_div_self'`. They came up only because the lookup was by name.
+
+**Names of mine.** The four that Mathlib marks with a prime
+(`le_div_iff₀'`) are `le_div_iff_left₀`, `div_le_iff_left₀`,
+`lt_div_iff_left₀`, `div_lt_iff_left₀`: the same word as
+`sub_le_iff_le_add_left` (Q346).
+
+**Statements over `[Field F]` that need less.** The 46 in `Field.lean`
+are stated for a whole field. Several hold with fewer laws
+(`mul_right_comm` needs associativity and commutativity). They can move
+to `Operation.lean` later; the names would not change.
+
+**While this was done the other tool was editing** `Tactics.lean` and
+the `Rules.lean` files (last seen 02:20). I wrote to none of those. The
+ten files I wrote to were not among its open changes.
+
+**Counts.** Project: 693 proved, 566 open, 1259 (55.0%). The share fell
+from 62.3% because 222 open statements were added.
+
+**Status:** done for the 222. Open: the decision on `0⁻¹`, and whether
+any name in the two tables is to change.
+
+### Q348. "is 0-1 the additive inverse of 0?" (15 December 2026)
+
+**No.** `0⁻¹` is the **multiplicative** inverse of 0: the raised `-1`
+is "inverse", so `0⁻¹` is what `1 / 0` would be. My answer to Q347
+wrote it without saying how to read it.
+
+| Written | Read | Value in a field |
+|---|---|---|
+| `-0` | the additive inverse of 0 | `0` (`neg_zero`, proved in `Operation.lean`) |
+| `0 - 1` | zero minus one | `-1` |
+| `0⁻¹` | the multiplicative inverse of 0 | none in mathematics; in Lean, an element nothing is known about |
+
+**Why 0 has no inverse.** An inverse of 0 is an `x` with `0 * x = 1`.
+But `0 * x = 0` (`zero_mul`) and `0 ≠ 1`. So no `x` will do. That is
+why the field axiom says `a ≠ 0 → a * a⁻¹ = 1`.
+
+**Why Lean still has a `0⁻¹`.** In Lean `⁻¹` is a function `F → F`, and
+a function has a value at every element, 0 included. So `0⁻¹` is some
+element of `F`. The axioms do not say which. Mathlib settles it with
+one more law, `0⁻¹ = 0`: a convention, chosen so that lemmas such as
+`(a⁻¹)⁻¹ = a` need no hypothesis. It does not make 0 invertible:
+`0 * 0⁻¹` is still `0`, not `1`.
+
+**The decision of Q347, said again.** Either the 42 lemmas say
+`a ≠ 0`, or the field gains the convention `0⁻¹ = 0`.
+
+**Status:** answered. Nothing changed in Lean.
+
+### Q349. "Are these lemma's we would most likely not use or will we hit them?" (15 December 2026)
+
+**Both. About fifteen will be hit; the rest most likely not.** This is
+my judgment of where analysis goes, not a count from a book.
+
+| Group | Count | Names | Met in analysis? |
+|---|---|---|---|
+| Fraction arithmetic | about 15 | `mul_inv`, `inv_inv`, `inv_neg`, `inv_div`, `div_div`, `div_mul_div_comm`, `div_div_eq_mul_div`, `mul_div_mul_left`, `mul_div_mul_right`, `div_neg`, `abs_inv`, `abs_div`, `div_le_div_of_nonneg_right`, `one_div_pos` | **Yes.** Limit of a quotient, limit of `1 / x`, `1 / n < ε`, the geometric sum, any `ε / (2 * M)`. |
+| The convention itself | 5 | `inv_zero`, `div_zero`, `inv_eq_zero`, `div_eq_zero_iff`, `div_ne_zero_iff` | **No.** They only say what happens when one divides by 0. |
+| The rest | about 22 | the four sign `↔` (`div_pos_iff` and the like), `inv_pos`, `inv_nonneg`, the other `one_div` signs, `inv_inj`, `one_div_one_div`, `div_div_cancel₀` and so on | **Seldom.** The one direction that gets used is already in the project with its hypothesis: `inv_pos_of_pos`, `div_pos`, `div_le_div_iff_of_pos_right`, `div_le_iff₀`. |
+
+**The point for the decision.** In every place where the fifteen are
+met, the denominator is already known to be nonzero: it is a positive
+`ε`, or `2`, or an `abs b` with `b ≠ 0`, or a limit assumed nonzero. So
+the form with `a ≠ 0` can always be applied. The cost is one more
+argument at each use.
+
+**What `0⁻¹ = 0` buys.** Nothing in the mathematics. It lets `mul_inv`
+and `inv_inv` be used with no side condition, which matters to a
+tactic that rewrites with them blindly. Mathlib's own `field_simp`
+still asks for the nonzero facts.
+
+**Status:** answered. Nothing changed in Lean. The decision of Q347 is
+still open.
+
+### Q350. "Yes, state them" (15 December 2026)
+
+**Decided by this: the field stays as it is.** No law `0⁻¹ = 0`. The
+lemmas that need it are stated with the inverted elements nonzero.
+
+**Stated: 14, all `sorry`.** In Q349 I said "about fifteen" and named
+fourteen; these are the fourteen.
+
+| File | Name | Statement here | What Mathlib does not ask |
+|---|---|---|---|
+| `Field.lean` | `inv_inv` | `a ≠ 0 → a⁻¹⁻¹ = a` | `a ≠ 0` |
+| | `mul_inv` | `a ≠ 0 → b ≠ 0 → (a * b)⁻¹ = a⁻¹ * b⁻¹` | both |
+| | `inv_neg` | `a ≠ 0 → (-a)⁻¹ = -a⁻¹` | `a ≠ 0` |
+| | `inv_div` | `a ≠ 0 → b ≠ 0 → (a / b)⁻¹ = b / a` | both |
+| | `div_neg` | `b ≠ 0 → a / -b = -(a / b)` | `b ≠ 0` |
+| | `div_div` | `b ≠ 0 → c ≠ 0 → a / b / c = a / (b * c)` | both |
+| | `div_div_eq_mul_div` | `b ≠ 0 → c ≠ 0 → a / (b / c) = a * c / b` | both |
+| | `div_mul_div_comm` | `b ≠ 0 → d ≠ 0 → a / b * (c / d) = a * c / (b * d)` | both |
+| | `mul_div_mul_left` | `b ≠ 0 → c ≠ 0 → c * a / (c * b) = a / b` | `b ≠ 0` |
+| | `mul_div_mul_right` | `b ≠ 0 → c ≠ 0 → a * c / (b * c) = a / b` | `b ≠ 0` |
+| `Division/Division.lean` | `div_le_div_of_pos_right` | `a ≤ b → 0 < c → a / c ≤ b / c` | Mathlib has `0 ≤ c`, under the name `div_le_div_of_nonneg_right` |
+| | `one_div_pos_of_pos` | `0 < a → 0 < 1 / a` | Mathlib has `one_div_pos`, an `↔` |
+| `AbsoluteValue/AbsoluteValue.lean` | `abs_inv` | `x ≠ 0 → |x⁻¹| = |x|⁻¹` | `x ≠ 0` |
+| | `abs_div` | `y ≠ 0 → |x / y| = |x| / |y|` | `y ≠ 0` |
+
+**Names.** Twelve keep Mathlib's name with the hypothesis added, as
+`inv_mul_cancel` and `div_nonneg` already do. Two are named by what
+they assume: `div_le_div_of_pos_right` (twin of
+`div_lt_div_of_pos_right`) and `one_div_pos_of_pos` (twin of
+`inv_pos_of_pos`).
+
+**`mul_inv` is now two things.** `Aim.mul_inv` is the lemma above.
+`IsMulInv.mul_inv` is the group law `a * a⁻¹ = 1`, a field of a class.
+They do not clash, since the second is always written with its class.
+
+**Order to prove them.** `mul_inv` and `inv_inv` first. The other eight
+in `Field.lean` and the two with `abs` use them.
+
+**Checked.** Each proved from Mathlib's lemma in a scratch file, so the
+statements are typed right. Each read by hand for `0⁻¹`: with the
+hypotheses, every inverted element is nonzero. `lake build` of the
+algebra, analysis and metric-space aggregators: success, 124 jobs. The
+three test files compile. `check_conventions.py` PASS, 276 files.
+Flashcard validator PASS.
+
+**Left unstated, 28 of the 42.** The convention itself (`inv_zero`,
+`div_zero`, `inv_eq_zero`, `div_eq_zero_iff`, `div_ne_zero_iff`) and
+the ones seldom met (Q349). State one when a proof asks for it.
+
+**Counts.** `Field.lean` 13 of 69. `Division.lean` 0 of 38.
+`AbsoluteValue.lean` 13 of 53. Project: 693 proved, 580 open, 1273.
+
+**Status:** done.

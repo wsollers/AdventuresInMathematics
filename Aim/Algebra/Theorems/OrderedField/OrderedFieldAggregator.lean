@@ -11,14 +11,36 @@ import Aim.Algebra.Theorems.OrderedField.AbsoluteValue.AbsoluteValueAggregator
 Addition, signs and sums, negation, subtraction, multiplication, signs of
 products and squares, inverses, division, halves and the ε-principle.
 
-Import this module to use `aim_algebra` for elementary identities and
-`aim_order` for short comparison chains. For an explicit algebra step use
-`add_both_sides c at h`, `multiply_both_sides c at h`, `cancel_add`,
-`cancel_mul`, or `cross_multiply`. The last three also work at a hypothesis.
-The order rules apply to ascending and descending comparisons. When clearing
-a denominator, supply a proof of its sign for an inequality or a proof
-that it is nonzero for an equation or disequality.
+## Elementary algebra moves
 
-Use `aim_abs` to simplify an absolute value with a known sign or to apply
-the basic absolute-value bounds, including the triangle inequality.
+Type `help?` in a proof for a checked next step. Select the suggestion in
+Lean’s infoview to replace `help?` with the move. Until then the proof
+state stays the same. Use `help? at h` to focus on a particular hypothesis.
+For example, with `h : a < c - b` and goal `a + b < c`, it suggests
+`add_both_sides b at h` and previews `h : a + b < c`.
+
+Use `at h` to work on a hypothesis. Expression rewrites and cancellation
+act on the goal when the location is omitted.
+
+| Move | Example | Effect |
+| --- | --- | --- |
+| Distribute | `expand_products at h` | Expand products over sums and differences. |
+| Factor | `factor_common at h` | Turn `p*x + q*x` into `(p+q)*x`, or extract a shared left factor. |
+| Collect or rearrange | `rewrite_expr (2*x + x) as (3*x) at h` | Prove the replacement by elementary algebra and rewrite that expression. |
+| Add or subtract | `subtract_both_sides b at h` | Remove an added term on both sides. The companion move is `add_both_sides`. |
+| Multiply or divide | `divide_both_sides c at h` | Divide both sides and cancel. The companion move is `multiply_both_sides`. |
+| Cancel | `cancel_add at h`, `cancel_mul at h` | Remove a common summand or factor. |
+| Clear fractions | `cross_multiply at h` | Clear denominators using nonzero or sign hypotheses. |
+| Evaluate absolute value | `aim_abs at h` | Apply a known sign, simplify negations, or use a basic absolute-value bound. |
+
+Division of equations and disequalities requires a nonzero denominator.
+Division of inequalities requires a strict sign. A negative divisor reverses
+the comparison, including when written with `>` or `≥`.
+
+For example, from `h : x * m + b ≤ y` and `hm : m < 0`,
+`subtract_both_sides b at h` gives `x * m ≤ y - b`.
+Then `divide_both_sides m at h` gives `(y - b) / m ≤ x`.
+
+Use `aim_algebra` to finish an elementary identity and `aim_order` to
+finish a short comparison chain.
 -/

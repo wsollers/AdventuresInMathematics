@@ -77,4 +77,64 @@ theorem le_of_forall_pos_le_add {F : Type u} [OrderedField F] {x y : F}
     (h : ∀ ε : F, 0 < ε → x ≤ y + ε) : x ≤ y := by
   sorry
 
+-- ## Halves and doubles: the remaining statements
+
+/-- Twice an element is the element added to itself.
+
+  ∀ x : F,  2 * x = x + x -/
+lemma two_mul {F : Type u} [OrderedField F] (x : F) :
+    2 * x = x + x := by
+  sorry
+
+/-- An element times two is the element added to itself.
+
+  ∀ x : F,  x * 2 = x + x -/
+lemma mul_two {F : Type u} [OrderedField F] (x : F) :
+    x * 2 = x + x := by
+  sorry
+
+/-- Half of a nonnegative element is at most the element.
+
+  ∀ x : F,  0 ≤ x → x / 2 ≤ x -/
+lemma half_le_self {F : Type u} [OrderedField F] {x : F}
+    (h : 0 ≤ x) : x / 2 ≤ x := by
+  sorry
+
+/-- An element less its half is its half.
+
+  ∀ x : F,  x - x / 2 = x / 2 -/
+lemma sub_half {F : Type u} [OrderedField F] (x : F) :
+    x - x / 2 = x / 2 := by
+  sorry
+
+/-- The first of two elements is strictly below their midpoint exactly when it is strictly below the second.
+
+  ∀ x y : F,  x < (x + y) / 2 ↔ x < y -/
+lemma left_lt_add_div_two {F : Type u} [OrderedField F] {x y : F} :
+    x < (x + y) / 2 ↔ x < y := by
+  sorry
+
+/-- The midpoint of two elements is strictly below the second exactly when the first is.
+
+  ∀ x y : F,  (x + y) / 2 < y ↔ x < y -/
+lemma add_div_two_lt_right {F : Type u} [OrderedField F] {x y : F} :
+    (x + y) / 2 < y ↔ x < y := by
+  sorry
+
+/-- Between two elements in strict order there is a third: the order is dense.
+
+`midpoint_between` names the element; this statement only asserts one.
+
+  ∀ x y : F,  x < y → ∃ z : F, x < z ∧ z < y -/
+lemma exists_between {F : Type u} [OrderedField F] {x y : F}
+    (h : x < y) : ∃ z : F, x < z ∧ z < y := by
+  sorry
+
+/-- An element strictly below `y + ε` for every positive `ε` is at most `y`.
+
+  ∀ x y : F,  (∀ ε : F, 0 < ε → x < y + ε) → x ≤ y -/
+lemma le_of_forall_pos_lt_add {F : Type u} [OrderedField F] {x y : F}
+    (h : ∀ ε : F, 0 < ε → x < y + ε) : x ≤ y := by
+  sorry
+
 end Aim

@@ -139,4 +139,187 @@ lemma mul_neg_iff {F : Type u} [OrderedField F] {a b : F} :
     a * b < 0 ↔ 0 < a ∧ b < 0 ∨ a < 0 ∧ 0 < b := by
   sorry
 
+-- ## The sign of a product, with `≤`
+
+/-- A nonnegative element times a nonpositive one is nonpositive.
+
+  ∀ a b : F,  0 ≤ a → b ≤ 0 → a * b ≤ 0 -/
+lemma mul_nonpos_of_nonneg_of_nonpos {F : Type u} [OrderedField F] {a b : F}
+    (ha : 0 ≤ a) (hb : b ≤ 0) : a * b ≤ 0 := by
+  sorry
+
+/-- A nonpositive element times a nonnegative one is nonpositive.
+
+  ∀ a b : F,  a ≤ 0 → 0 ≤ b → a * b ≤ 0 -/
+lemma mul_nonpos_of_nonpos_of_nonneg {F : Type u} [OrderedField F] {a b : F}
+    (ha : a ≤ 0) (hb : 0 ≤ b) : a * b ≤ 0 := by
+  sorry
+
+/-- The product of two nonpositive elements is nonnegative.
+
+  ∀ a b : F,  a ≤ 0 → b ≤ 0 → 0 ≤ a * b -/
+lemma mul_nonneg_of_nonpos_of_nonpos {F : Type u} [OrderedField F] {a b : F}
+    (ha : a ≤ 0) (hb : b ≤ 0) : 0 ≤ a * b := by
+  sorry
+
+/-- A product is nonnegative exactly when both factors are nonnegative or both are nonpositive.
+
+  ∀ a b : F,  0 ≤ a * b ↔ 0 ≤ a ∧ 0 ≤ b ∨ a ≤ 0 ∧ b ≤ 0 -/
+lemma mul_nonneg_iff {F : Type u} [OrderedField F] {a b : F} :
+    0 ≤ a * b ↔ 0 ≤ a ∧ 0 ≤ b ∨ a ≤ 0 ∧ b ≤ 0 := by
+  sorry
+
+/-- A product is nonpositive exactly when one factor is nonnegative and the other is nonpositive.
+
+  ∀ a b : F,  a * b ≤ 0 ↔ 0 ≤ a ∧ b ≤ 0 ∨ a ≤ 0 ∧ 0 ≤ b -/
+lemma mul_nonpos_iff {F : Type u} [OrderedField F] {a b : F} :
+    a * b ≤ 0 ↔ 0 ≤ a ∧ b ≤ 0 ∨ a ≤ 0 ∧ 0 ≤ b := by
+  sorry
+
+/-- The factors of a positive product are both positive or both negative.
+
+  ∀ a b : F,  0 < a * b → 0 < a ∧ 0 < b ∨ a < 0 ∧ b < 0 -/
+lemma pos_and_pos_or_neg_and_neg_of_mul_pos {F : Type u} [OrderedField F] {a b : F}
+    (h : 0 < a * b) : 0 < a ∧ 0 < b ∨ a < 0 ∧ b < 0 := by
+  sorry
+
+/-- In a positive product, one factor is positive exactly when the other is.
+
+  ∀ a b : F,  0 < a * b → (0 < a ↔ 0 < b) -/
+lemma pos_iff_pos_of_mul_pos {F : Type u} [OrderedField F] {a b : F}
+    (h : 0 < a * b) : 0 < a ↔ 0 < b := by
+  sorry
+
+-- ## Squares and order
+
+/-- Squaring keeps `≤` between nonnegative elements.
+
+  ∀ a b : F,  0 ≤ a → a ≤ b → a * a ≤ b * b -/
+lemma mul_self_le_mul_self {F : Type u} [OrderedField F] {a b : F}
+    (ha : 0 ≤ a) (hab : a ≤ b) : a * a ≤ b * b := by
+  sorry
+
+/-- Squaring keeps `<` between nonnegative elements.
+
+  ∀ a b : F,  0 ≤ a → a < b → a * a < b * b -/
+lemma mul_self_lt_mul_self {F : Type u} [OrderedField F] {a b : F}
+    (ha : 0 ≤ a) (hab : a < b) : a * a < b * b := by
+  sorry
+
+/-- Nonnegative elements are in the same order as their squares, for `≤`.
+
+  ∀ a b : F,  0 ≤ a → 0 ≤ b → (a ≤ b ↔ a * a ≤ b * b) -/
+lemma mul_self_le_mul_self_iff {F : Type u} [OrderedField F] {a b : F}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) : a ≤ b ↔ a * a ≤ b * b := by
+  sorry
+
+/-- Nonnegative elements are in the same order as their squares, for `<`.
+
+  ∀ a b : F,  0 ≤ a → 0 ≤ b → (a < b ↔ a * a < b * b) -/
+lemma mul_self_lt_mul_self_iff {F : Type u} [OrderedField F] {a b : F}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) : a < b ↔ a * a < b * b := by
+  sorry
+
+-- ## Multiplying by an element compared with one
+
+/-- A nonnegative element does not go below when multiplied on the right by an element at least one.
+
+  ∀ a b : F,  0 ≤ a → 1 ≤ b → a ≤ a * b -/
+lemma le_mul_of_one_le_right {F : Type u} [OrderedField F] {a b : F}
+    (ha : 0 ≤ a) (hb : 1 ≤ b) : a ≤ a * b := by
+  sorry
+
+/-- A nonnegative element does not go below when multiplied on the left by an element at least one.
+
+  ∀ a b : F,  0 ≤ b → 1 ≤ a → b ≤ a * b -/
+lemma le_mul_of_one_le_left {F : Type u} [OrderedField F] {a b : F}
+    (hb : 0 ≤ b) (ha : 1 ≤ a) : b ≤ a * b := by
+  sorry
+
+/-- A nonnegative element does not go above when multiplied on the right by an element at most one.
+
+  ∀ a b : F,  0 ≤ a → b ≤ 1 → a * b ≤ a -/
+lemma mul_le_of_le_one_right {F : Type u} [OrderedField F] {a b : F}
+    (ha : 0 ≤ a) (hb : b ≤ 1) : a * b ≤ a := by
+  sorry
+
+/-- A nonnegative element does not go above when multiplied on the left by an element at most one.
+
+  ∀ a b : F,  0 ≤ b → a ≤ 1 → a * b ≤ b -/
+lemma mul_le_of_le_one_left {F : Type u} [OrderedField F] {a b : F}
+    (hb : 0 ≤ b) (ha : a ≤ 1) : a * b ≤ b := by
+  sorry
+
+/-- A positive element goes strictly above when multiplied on the right by an element above one.
+
+  ∀ a b : F,  0 < a → 1 < b → a < a * b -/
+lemma lt_mul_of_one_lt_right {F : Type u} [OrderedField F] {a b : F}
+    (ha : 0 < a) (hb : 1 < b) : a < a * b := by
+  sorry
+
+/-- A positive element goes strictly above when multiplied on the left by an element above one.
+
+  ∀ a b : F,  0 < b → 1 < a → b < a * b -/
+lemma lt_mul_of_one_lt_left {F : Type u} [OrderedField F] {a b : F}
+    (hb : 0 < b) (ha : 1 < a) : b < a * b := by
+  sorry
+
+/-- A positive element goes strictly below when multiplied on the right by an element below one.
+
+  ∀ a b : F,  0 < a → b < 1 → a * b < a -/
+lemma mul_lt_of_lt_one_right {F : Type u} [OrderedField F] {a b : F}
+    (ha : 0 < a) (hb : b < 1) : a * b < a := by
+  sorry
+
+/-- A positive element goes strictly below when multiplied on the left by an element below one.
+
+  ∀ a b : F,  0 < b → a < 1 → a * b < b -/
+lemma mul_lt_of_lt_one_left {F : Type u} [OrderedField F] {a b : F}
+    (hb : 0 < b) (ha : a < 1) : a * b < b := by
+  sorry
+
+-- ## A product compared with one
+
+/-- The product of two elements at least one is at least one.
+
+  ∀ a b : F,  1 ≤ a → 1 ≤ b → 1 ≤ a * b -/
+lemma one_le_mul_of_one_le_of_one_le {F : Type u} [OrderedField F] {a b : F}
+    (ha : 1 ≤ a) (hb : 1 ≤ b) : 1 ≤ a * b := by
+  sorry
+
+/-- The product of an element at most one and an element between zero and one is at most one.
+
+  ∀ a b : F,  a ≤ 1 → 0 ≤ b → b ≤ 1 → a * b ≤ 1 -/
+lemma mul_le_one₀ {F : Type u} [OrderedField F] {a b : F}
+    (ha : a ≤ 1) (hb₀ : 0 ≤ b) (hb : b ≤ 1) : a * b ≤ 1 := by
+  sorry
+
+/-- An element at least one times an element above one is above one.
+
+  ∀ a b : F,  1 ≤ a → 1 < b → 1 < a * b -/
+lemma one_lt_mul_of_le_of_lt {F : Type u} [OrderedField F] {a b : F}
+    (ha : 1 ≤ a) (hb : 1 < b) : 1 < a * b := by
+  sorry
+
+/-- An element above one times an element at least one is above one.
+
+  ∀ a b : F,  1 < a → 1 ≤ b → 1 < a * b -/
+lemma one_lt_mul_of_lt_of_le {F : Type u} [OrderedField F] {a b : F}
+    (ha : 1 < a) (hb : 1 ≤ b) : 1 < a * b := by
+  sorry
+
+/-- A nonnegative element below one times an element at most one is below one.
+
+  ∀ a b : F,  0 ≤ a → a < 1 → b ≤ 1 → a * b < 1 -/
+lemma mul_lt_one_of_nonneg_of_lt_one_left {F : Type u} [OrderedField F] {a b : F}
+    (ha₀ : 0 ≤ a) (ha : a < 1) (hb : b ≤ 1) : a * b < 1 := by
+  sorry
+
+/-- An element at most one times a nonnegative element below one is below one.
+
+  ∀ a b : F,  a ≤ 1 → 0 ≤ b → b < 1 → a * b < 1 -/
+lemma mul_lt_one_of_nonneg_of_lt_one_right {F : Type u} [OrderedField F] {a b : F}
+    (ha : a ≤ 1) (hb₀ : 0 ≤ b) (hb : b < 1) : a * b < 1 := by
+  sorry
+
 end Aim

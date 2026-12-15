@@ -187,6 +187,42 @@ The 17 identities added the same day are in
 [`Operation.lean`](../Operation.lean), under "Subtraction: the remaining
 identities". They use no order and are not numbered here.
 
+## Added 15 December 2026: the rest of Mathlib's arithmetic
+
+222 statements that Mathlib has and the project lacked, each with Mathlib's
+statement, each open. They are not numbered and have no "Uses" column:
+within a file they stand in an order in which each can be proved from
+what is above it or in an earlier file.
+
+| File | Added | Names |
+| --- | --- | --- |
+| [AdditionSigns.lean](Addition/AdditionSigns.lean) | 28 | `add_neg_of_neg_of_nonpos`, `add_neg_of_nonpos_of_neg`, `le_add_of_nonneg_right`, `le_add_of_nonneg_left`, `add_le_of_nonpos_right`, `add_le_of_nonpos_left`, `add_lt_of_neg_right`, `add_lt_of_neg_left`, `le_add_iff_nonneg_right`, `le_add_iff_nonneg_left`, `lt_add_iff_pos_right`, `lt_add_iff_pos_left`, `add_le_iff_nonpos_right`, `add_le_iff_nonpos_left`, `add_lt_iff_neg_right`, `add_lt_iff_neg_left`, `le_add_of_le_of_nonneg`, `le_add_of_nonneg_of_le`, `lt_add_of_lt_of_pos`, `lt_add_of_pos_of_lt`, `lt_add_of_lt_of_nonneg`, `lt_add_of_le_of_pos`, `add_le_of_le_of_nonpos`, `add_lt_of_lt_of_nonpos`, `add_lt_of_le_of_neg`, `add_lt_of_lt_of_neg`, `add_eq_zero_iff_of_nonneg`, `add_le_add_three` |
+| [Negation.lean](Subtraction/Negation.lean) | 18 | `neg_le`, `le_neg`, `neg_le_of_neg_le`, `le_neg_of_le_neg`, `neg_lt_of_neg_lt`, `lt_neg_of_lt_neg`, `neg_le_self_iff`, `neg_lt_self_iff`, `le_neg_self_iff`, `lt_neg_self_iff`, `neg_le_iff_add_nonneg`, `neg_lt_iff_pos_add`, `lt_neg_iff_add_neg`, `neg_le_sub_iff_le_add`, `neg_add_le_iff_le_add`, `le_neg_add_iff_add_le`, `neg_add_lt_iff_lt_add`, `lt_neg_add_iff_add_lt` |
+| [Multiplication.lean](Multiplication/Multiplication.lean) | 6 | `mul_le_mul`, `mul_le_mul_iff_of_pos_left`, `mul_le_mul_left_of_neg`, `mul_lt_mul_left_of_neg`, `le_of_mul_le_mul_left`, `le_of_mul_le_mul_right` |
+| [Signs.lean](Multiplication/Signs.lean) | 25 | `mul_nonpos_of_nonneg_of_nonpos`, `mul_nonpos_of_nonpos_of_nonneg`, `mul_nonneg_of_nonpos_of_nonpos`, `mul_nonneg_iff`, `mul_nonpos_iff`, `pos_and_pos_or_neg_and_neg_of_mul_pos`, `pos_iff_pos_of_mul_pos`, `mul_self_le_mul_self`, `mul_self_lt_mul_self`, `mul_self_le_mul_self_iff`, `mul_self_lt_mul_self_iff`, `le_mul_of_one_le_right`, `le_mul_of_one_le_left`, `mul_le_of_le_one_right`, `mul_le_of_le_one_left`, `lt_mul_of_one_lt_right`, `lt_mul_of_one_lt_left`, `mul_lt_of_lt_one_right`, `mul_lt_of_lt_one_left`, `one_le_mul_of_one_le_of_one_le`, `mul_le_one₀`, `one_lt_mul_of_le_of_lt`, `one_lt_mul_of_lt_of_le`, `mul_lt_one_of_nonneg_of_lt_one_left`, `mul_lt_one_of_nonneg_of_lt_one_right` |
+| [Inverse.lean](Division/Inverse.lean) | 24 | `inv_le_inv₀`, `inv_lt_inv₀`, `inv_anti₀`, `inv_strictAnti₀`, `inv_le_inv_of_neg`, `inv_lt_inv_of_neg`, `inv_le_one₀`, `inv_lt_one₀`, `one_le_inv₀`, `one_lt_inv₀`, `inv_le_one_of_one_le₀`, `inv_lt_one_of_one_lt₀`, `inv_le_comm₀`, `le_inv_comm₀`, `inv_lt_comm₀`, `lt_inv_comm₀`, `inv_mul_le_iff₀`, `le_inv_mul_iff₀`, `mul_inv_le_iff₀`, `le_mul_inv_iff₀`, `inv_mul_lt_iff₀`, `lt_inv_mul_iff₀`, `mul_inv_lt_iff₀`, `lt_mul_inv_iff₀` |
+| [Division.lean](Division/Division.lean) | 25 | `div_neg_of_pos_of_neg`, `div_pos_of_neg_of_neg`, `one_div_le_one_div_of_le`, `one_div_lt_one_div_of_lt`, `div_le_div_of_nonneg_left`, `div_lt_div_of_pos_left`, `div_lt_div_of_pos_right`, `div_le_div_iff_of_pos_left`, `div_lt_div_iff_of_pos_left`, `le_div_iff_left₀`, `div_le_iff_left₀`, `lt_div_iff_left₀`, `div_lt_iff_left₀`, `le_div_iff_of_neg`, `div_le_iff_of_neg`, `lt_div_iff_of_neg`, `div_lt_iff_of_neg`, `div_le_one`, `div_lt_one`, `one_le_div`, `one_lt_div`, `div_le_self`, `div_lt_self`, `le_div_self`, `mul_le_of_le_div₀` |
+| [Halves.lean](Division/Halves.lean) | 8 | `two_mul`, `mul_two`, `half_le_self`, `sub_half`, `left_lt_add_div_two`, `add_div_two_lt_right`, `exists_between`, `le_of_forall_pos_lt_add` |
+| [AbsoluteValue.lean](AbsoluteValue/AbsoluteValue.lean) | 27 | `abs_of_pos`, `abs_one`, `abs_ne_zero`, `abs_nonpos_iff`, `abs_eq_self`, `abs_eq_neg_self`, `abs_by_cases`, `neg_abs_le`, `le_abs`, `abs_le_abs`, `abs_le_abs_of_nonneg`, `abs_le_max_abs_abs`, `abs_eq`, `abs_eq_abs`, `eq_of_abs_sub_nonpos`, `eq_of_abs_sub_le_all`, `abs_sub`, `abs_sub_le`, `abs_sub_abs_le_abs_sub`, `abs_add_three`, `abs_sub_le_iff`, `abs_sub_lt_of_nonneg_of_lt`, `abs_mul_abs_self`, `abs_mul_self`, `abs_le_iff_mul_self_le`, `abs_lt_iff_mul_self_lt`, `abs_le_one_iff_mul_self_le_one` |
+| [Field.lean](../Field.lean) | 46 | `neg_one_mul`, `mul_neg_one`, `neg_eq_neg_one_mul`, `neg_mul_eq_neg_mul`, `neg_mul_eq_mul_neg`, `neg_mul_comm`, `mul_right_comm`, `mul_mul_mul_comm`, `mul_eq_zero`, `zero_eq_mul`, `mul_ne_zero`, `mul_ne_zero_iff`, `mul_self_eq_zero`, `mul_eq_zero_of_left`, `mul_eq_zero_of_right`, `mul_self_eq_mul_self_iff`, `mul_self_eq_one_iff`, `inv_one`, `inv_eq_one_div`, `eq_inv_of_mul_eq_one_left`, `eq_inv_of_mul_eq_one_right`, `inv_eq_of_mul_eq_one_left`, `inv_eq_of_mul_eq_one_right`, `div_self`, `div_one`, `one_div`, `zero_div`, `mul_one_div`, `div_ne_zero`, `neg_div`, `add_div`, `sub_div`, `div_sub_div_same`, `mul_div_assoc`, `div_mul_eq_mul_div`, `mul_div_right_comm`, `div_eq_iff`, `eq_div_iff`, `eq_div_of_mul_eq`, `div_eq_of_eq_mul`, `div_eq_one_iff_eq`, `div_eq_div_iff`, `div_add_div`, `div_sub_div`, `same_add_div`, `same_sub_div` |
+| [Operation.lean](../Operation.lean) | 15 | `add_left_comm`, `add_right_comm`, `add_add_add_comm`, `add_left_inj`, `add_right_inj`, `neg_add_cancel_left`, `add_neg_cancel_left`, `neg_add_cancel_right`, `add_neg_cancel_right`, `add_eq_zero_iff_eq_neg`, `add_eq_zero_iff_neg_eq`, `eq_neg_iff_add_eq_zero`, `neg_eq_zero`, `neg_ne_zero`, `neg_inj` |
+
+42 statements of Mathlib need a value for `0⁻¹`. A field here asks
+`a * a⁻¹ = 1` of the nonzero elements only, so they cannot be proved as
+Mathlib writes them. Decided 15 December 2026: the field stays as it is,
+and the ones analysis will use are stated with the inverted elements
+nonzero. 14 are in, all open:
+
+| File | Added | Names |
+| --- | --- | --- |
+| [Field.lean](../Field.lean) | 10 | `inv_inv`, `mul_inv`, `inv_neg`, `inv_div`, `div_neg`, `div_div`, `div_div_eq_mul_div`, `div_mul_div_comm`, `mul_div_mul_left`, `mul_div_mul_right` |
+| [Division.lean](Division/Division.lean) | 2 | `div_le_div_of_pos_right`, `one_div_pos_of_pos` |
+| [AbsoluteValue.lean](AbsoluteValue/AbsoluteValue.lean) | 2 | `abs_inv`, `abs_div` |
+
+Prove `mul_inv` and `inv_inv` first: the other eight in `Field.lean` and
+the two with `abs` use them. The remaining 28 of the 42 are not stated;
+the list is in the notes, Q347 and Q350.
+
 ## Small facts the proofs will want that are not in the project
 
 Each is a few rewrites, done inline or as a `have`.

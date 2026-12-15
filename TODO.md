@@ -951,7 +951,48 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Subtraction proofs verified (15 December 2026).** The targeted Lake build
   succeeds. Lean reports only `propext` for each of the 31 subtraction lemmas,
   including the strict inequalities. See [the proofs](Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean).
-- **Elementary algebra moves (15 December 2026).** The [ordered-field modules](Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean) group theorems and rules by operation. [Lean examples](tests/PlainAlgebra.lean) cover cancellation, expansion, absolute values, signed comparisons and clearing denominators.
+- **Elementary algebra moves (15 December 2026).** The [ordered-field modules](Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean) group theorems and rules by operation. [Lean examples](tests/PlainAlgebra.lean) cover expansion and factoring, collecting terms, isolating a variable, absolute values, signed comparisons and clearing denominators.
+- **The other operations filled in (15 December 2026), at the user's
+  word** ("we should check the other operations as well. Just pull the
+  bandaid off in one shot"). All 255 public lemmas under
+  `Aim/Algebra/Theorems/` compared with Mathlib v4.32.1 by `#check`,
+  and about 450 Mathlib names looked up (a list written from memory,
+  not a crawl). Stated, all open: 222 lemmas with Mathlib's statements,
+  in `Addition/AdditionSigns.lean` (28), `Subtraction/Negation.lean`
+  (18), `Multiplication/Multiplication.lean` (6),
+  `Multiplication/Signs.lean` (25), `Division/Inverse.lean` (24),
+  `Division/Division.lean` (25), `Division/Halves.lean` (8),
+  `AbsoluteValue/AbsoluteValue.lean` (27), all under
+  `Aim/Algebra/Theorems/OrderedField/`, and
+  [Field.lean](Aim/Algebra/Theorems/Field.lean) (46) and
+  [Operation.lean](Aim/Algebra/Theorems/Operation.lean) (15). Evidence:
+  each proved from Mathlib's lemma of the same name in a scratch file;
+  `lake build` of the algebra, analysis and metric-space aggregators
+  succeeds (124 jobs); the three test files compile;
+  `check_conventions.py` PASS (276 files); flashcard validator PASS.
+  Names listed in
+  [WORK_ORDER.md](Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md).
+  Notes Q347.
+- **Decided 15 December 2026: `0⁻¹` keeps no value.** `Field` asks
+  `a * a⁻¹ = 1` of the nonzero elements only; Mathlib's field also has
+  `0⁻¹ = 0`, and 42 of its statements cannot be proved here as written
+  (list in Notes Q347). At the user's word ("Yes, state them") the
+  field stays as it is and the ones analysis will use are stated with
+  the inverted elements nonzero. Stated, all open: 14 lemmas, 10 in
+  [Field.lean](Aim/Algebra/Theorems/Field.lean) (`inv_inv`, `mul_inv`,
+  `div_div`, `div_mul_div_comm` and six more), 2 in
+  `OrderedField/Division/Division.lean` (`div_le_div_of_pos_right`,
+  `one_div_pos_of_pos`), 2 in
+  `OrderedField/AbsoluteValue/AbsoluteValue.lean` (`abs_inv`,
+  `abs_div`). Evidence: each proved from Mathlib's lemma in a scratch
+  file; `lake build` of the algebra, analysis and metric-space
+  aggregators succeeds (124 jobs); the three test files compile;
+  `check_conventions.py` PASS (276 files). The other 28 are not stated;
+  state one when a proof asks for it. Notes Q349, Q350.
+- **Not decided: names that differ from Mathlib's** (the two tables of
+  Notes Q347), among them `add_le_add_right` and `add_le_add_left`,
+  whose sides are the other way round in current Mathlib, and `neg_add`,
+  which Mathlib calls `neg_add_cancel`.
 - **File layout proposed (15 December 2026), not decided**, asked for by
   the user ("Let's plan this. We can have a file for TSets ...,
   Algebra/Linearity ..., existence and uniqueness, anything else"). In

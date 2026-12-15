@@ -412,6 +412,10 @@ macro "add_both_sides " c:term " at " h:ident : tactic =>
     | replace $h := fun e => $h (($(Lean.mkIdent `Aim.add_eq_add_iff_right) _ _ $c).mp e)
     try simp only [aim_ring] at $h:ident))
 
+/-- Subtract a term from both sides and cancel additive inverses. -/
+macro "subtract_both_sides " c:term " at " h:ident : tactic =>
+  `(tactic| add_both_sides (- $c) at $h)
+
 /-- Cancel a shared summand in the goal or in a hypothesis. -/
 macro "cancel_add" loc:(Lean.Parser.Tactic.location)? : tactic =>
   `(tactic| simp only [ne_eq, aim_order_cancel] $[$loc]?)
@@ -431,6 +435,25 @@ macro "multiply_both_sides " c:term " at " h:ident : tactic =>
         (show $c ≤ 0 from by aim_side_condition)
     | replace $h := fun e => $h (($(Lean.mkIdent `Aim.mul_eq_mul_right_iff)
         (show $c ≠ 0 from by aim_side_condition)).mp e)
+    try simp (disch := aim_side_condition) only [aim_fraction] at $h:ident))
+
+/-- Divide both sides by a nonzero term, using its sign for a comparison. -/
+macro "divide_both_sides " c:term " at " h:ident : tactic =>
+  `(tactic| (
+    first
+    | replace $h := (($(Lean.mkIdent `Aim.div_same_eq_iff)
+        (show $c ≠ 0 from by aim_side_condition)).mpr $h)
+    | replace $h := fun e => $h (($(Lean.mkIdent `Aim.div_same_eq_iff)
+        (show $c ≠ 0 from by aim_side_condition)).mp e)
+    | replace $h := (($(Lean.mkIdent `Aim.div_same_lt_iff_pos)
+        (show 0 < $c from by assumption)).mpr $h)
+    | replace $h := (($(Lean.mkIdent `Aim.div_same_lt_iff_neg)
+        (show $c < 0 from by assumption)).mpr $h)
+    | replace $h := (($(Lean.mkIdent `Aim.div_same_le_iff_pos)
+        (show 0 < $c from by assumption)).mpr $h)
+    | replace $h := (($(Lean.mkIdent `Aim.div_same_le_iff_neg)
+        (show $c < 0 from by assumption)).mpr $h)
+    | fail "division needs a nonzero denominator for equality or a strict sign for order"
     try simp (disch := aim_side_condition) only [aim_fraction] at $h:ident))
 
 /-- Cancel a common factor when its sign or a nonzero proof is available. -/
@@ -455,6 +478,19 @@ macro "aim_order" : tactic =>
 macro "aim_abs" loc:(Lean.Parser.Tactic.location)? : tactic =>
   `(tactic| simp (disch := aim_side_condition) only [aim_abs_rule] $[$loc]?)
 
+initialize aimExpandExt : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `aim_expand "Distribute products over sums and differences."
+
+/-- Distribute products over sums and differences in the goal or at a hypothesis. -/
+macro "expand_products" loc:(Lean.Parser.Tactic.location)? : tactic =>
+  `(tactic| simp only [aim_expand] $[$loc]?)
+
+/-- Extract a common factor from two adjacent products. -/
+macro "factor_common" loc:(Lean.Parser.Tactic.location)? : tactic =>
+  `(tactic| simp only [← $(Lean.mkIdent `Aim.IsMulAdd.mul_add),
+    ← $(Lean.mkIdent `Aim.IsAddMul.add_mul), ← $(Lean.mkIdent `Aim.mul_sub),
+    ← $(Lean.mkIdent `Aim.sub_mul)] $[$loc]?)
+
 /-- Solve elementary algebra by clearing fractions, cancelling and expanding. -/
 macro "aim_algebra" : tactic =>
   `(tactic| (
@@ -468,5 +504,112 @@ macro "aim_algebra" : tactic =>
       first | assumption | rfl | ac_rfl | exact Eq.symm (by assumption)
             | exact Ne.symm (by assumption) | aim_sub_order | aim_order
     | aim_sub_order))
+
+/-- Replace a chosen expression by an algebraically equal expression. -/
+macro "rewrite_expr " old:term " as " new:term loc:(Lean.Parser.Tactic.location)? : tactic =>
+  `(tactic| (
+    have heq : $old = $new := ?identity
+    case identity => aim_algebra <;> done
+    rw [heq] $[$loc]?
+    all_goals clear heq))
+
+open Lean Elab Tactic Meta in
+/-- Preview one move on the current goal, then restore the proof and its messages. -/
+private def previewArithmeticMove (move : TSyntax `tactic) (hyp? : Option Ident)
+    (allowPartial : Bool) : TacticM (Option String) := do
+  let saved ← Tactic.saveState
+  try
+    withoutRecover do
+      let before ← withMainContext do
+        if let some h := hyp? then (← getFVarId h).getType else getMainTarget
+      evalTactic move
+      let goals ← getUnsolvedGoals
+      if goals.isEmpty then return some "This closes the goal."
+      withMainContext do
+        let after ← if let some h := hyp? then (← getFVarId h).getType else getMainTarget
+        if ← isDefEq before after then return none
+        if !allowPartial then
+          evalTactic (← `(tactic| assumption))
+          unless (← getUnsolvedGoals).isEmpty do return none
+          return some "After this step, assumption closes the goal."
+        let label := hyp?.map (fun h => s!"{h.getId} becomes") |>.getD "Next goal:"
+        return some s!"{label} {← ppExpr after}"
+  catch ex =>
+    if ex.isInterrupt then throw ex
+    return none
+  finally saved.restore (restoreInfo := true)
+
+open Lean Elab Tactic Meta in
+private def arithmeticHelp (h? : Option Ident) : TacticM Unit := focus do
+  withMainContext do
+    let ref ← getRef
+    let suggestAt := fun (target? : Option Ident) (move : TSyntax `tactic) (why : String) (partialOK : Bool) => do
+      if let some result ← previewArithmeticMove move target? partialOK then
+        Meta.Tactic.TryThis.addSuggestion ref move (header := why) (footer := m!"\n{result}")
+        return true
+      return false
+    let suggest := suggestAt h?
+    if let some h := h? then
+      let type := (← instantiateMVars (← (← getFVarId h).getType)).consumeMData
+      for (move, why) in #[
+        (← `(tactic| cancel_add at $h:ident), "Cancel the common summand."),
+        (← `(tactic| cancel_mul at $h:ident), "Cancel the common factor using its sign or nonzero proof."),
+        (← `(tactic| cross_multiply at $h:ident), "Clear a denominator."),
+        (← `(tactic| aim_abs at $h:ident), "Simplify the absolute value."),
+        (← `(tactic| expand_products at $h:ident), "Distribute the product."),
+        (← `(tactic| factor_common at $h:ident), "Factor out the common term.")] do
+        if ← suggest move why false then return
+      if ← suggest (← `(tactic| cross_multiply at $h:ident)) "Clear a denominator." true then return
+      if [``Eq, ``Ne, ``LT.lt, ``LE.le, ``GT.gt, ``GE.ge].contains (type.getAppFn.constName?.getD .anonymous) then
+        for side in #[type.getRevArg! 1, type.getRevArg! 0] do
+          let side := side.consumeMData
+          let op := side.getAppFn.constName?
+          if ![some ``HAdd.hAdd, some ``HSub.hSub, some ``HMul.hMul].contains op then continue
+          let term ← Meta.Tactic.TryThis.delabToRefinableSyntax (side.getRevArg! 0)
+          let (move, why) ← match op with
+            | some ``HAdd.hAdd => pure (← `(tactic| subtract_both_sides $term at $h), "Undo the addition on both sides.")
+            | some ``HSub.hSub => pure (← `(tactic| add_both_sides $term at $h), "Undo the subtraction on both sides.")
+            | _ => pure (← `(tactic| divide_both_sides $term at $h), "Divide both sides by the factor.")
+          if ← suggest move why true then return
+      logInfo "No checked move found on this hypothesis. For a factor or denominator, check whether its sign or nonzero proof is available."
+    else
+      for (move, why) in #[
+        (← `(tactic| assumption), "The goal is already a hypothesis."),
+        (← `(tactic| cancel_add), "Cancel the common summand."),
+        (← `(tactic| cancel_mul), "Cancel the common factor."),
+        (← `(tactic| aim_abs), "Use the absolute-value rules."),
+        (← `(tactic| cross_multiply), "Clear the denominators."),
+        (← `(tactic| expand_products), "Distribute the products."),
+        (← `(tactic| factor_common), "Extract a common factor.")] do
+        if ← suggest move why false then return
+      let target ← instantiateMVars (← getMainTarget)
+      if target.isAppOf ``Iff then
+        if ← suggest (← `(tactic| constructor)) "Prove each direction of the equivalence." true then return
+      if let .forallE binder domain _ _ := target then
+        let base := if ← isProp domain then `h else if binder.isAnonymous then `x else binder
+        let name := mkIdent ((← getLCtx).getUnusedName base)
+        if ← suggest (← `(tactic| intro $name:ident)) "Introduce the next variable or hypothesis." true then return
+      -- Prefer an explicit move on a visible hypothesis to a general solver.
+      for decl in ← getLCtx do
+        if decl.isImplementationDetail || decl.userName.hasMacroScopes then continue
+        unless ← isProp decl.type do continue
+        let h := mkIdent decl.userName
+        for (move, why) in #[
+          (← `(tactic| cancel_add at $h:ident), "Cancel the common summand in the hypothesis."),
+          (← `(tactic| cancel_mul at $h:ident), "Cancel the common factor in the hypothesis."),
+          (← `(tactic| cross_multiply at $h:ident), "Clear the denominator in the hypothesis.")] do
+          if ← suggestAt (some h) move why false then return
+      for (move, why) in #[
+        (← `(tactic| aim_sub_order), "Shift the additive terms across the comparison."),
+        (← `(tactic| aim_order), "Join the order comparisons."),
+        (← `(tactic| aim_algebra), "Normalize the algebraic expressions.")] do
+        if ← suggest move why false then return
+      logInfo "No checked arithmetic hint found. Use help? at h to explore a move on a hypothesis."
+
+/-- Preview a checked arithmetic step for the current goal. -/
+elab "help?" : tactic => arithmeticHelp none
+
+/-- Preview a checked arithmetic step on a named hypothesis. -/
+elab "help?" " at " h:ident : tactic => arithmeticHelp (some h)
 
 end Aim
