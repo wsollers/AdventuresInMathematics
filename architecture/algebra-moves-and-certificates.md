@@ -275,7 +275,7 @@ not stated.
 | --- | --- | --- |
 | The operation | `[Add X]`, Lean's own class: one function `X → X → X`, no laws | Lean core |
 | The named element | `[Zero X]`, Lean's own class: one element, no laws | Lean core |
-| A property | a `Prop` class on the type, with the operation as a parameter: `IsAddAssoc X`, `IsAddComm X`, `IsZeroAdd X`, `IsAddZero X`, `IsAddNeg X`, `IsAddLeftCancel X`, `IsAddRightCancel X` | [Laws/Operation.lean](../Aim/Algebra/Laws/Operation.lean) |
+| A property | a `Prop` class on the type, with the operation as a parameter: `IsAddAssoc X`, `IsAddComm X`, `IsZeroAdd X`, `IsAddZero X`, `IsAddNegCancel X`, `IsAddLeftCancel X`, `IsAddRightCancel X` | [Laws/Operation.lean](../Aim/Algebra/Laws/Operation.lean) |
 | A noun | a bundle by `extends`: `AddSemigroup`, `AddMonoid`, `AddCommMonoid`, `AddCancelCommMonoid` | [Structures/Monoid.lean](../Aim/Algebra/Structures/Monoid.lean) |
 
 `Monoid.lean` says of the first row: "A magma is a type with one operation
@@ -1043,7 +1043,7 @@ incomplete".
   `AGENTS.md` already asks for group, abelian group, ring, commutative ring
   and integral domain. ALG-001 records that an ordered bundle under
   `OrderedField` can be written as `CommSemiring`, `TotalOrder`,
-  `IsAddLEAddRight` and `IsMulPos`.
+  `IsAddLEAddLeft` and `IsMulPos`.
 - **Finish finding E-01 for multiplication.** ALG-001 corrected the short
   names for addition only; `mul_one`, `add_mul` and findings E-02 to E-04 of
   [ERRATA.md](../Aim/Algebra/ERRATA.md) are open.

@@ -124,7 +124,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Laws/Ordered.lean",
-      "declaration": "IsAddLEAddRight.add_le_add_right"
+      "declaration": "IsAddLEAddLeft.add_le_add_left"
     },
     "prerequisites": [],
     "tags": [

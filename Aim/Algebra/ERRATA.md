@@ -48,6 +48,19 @@ the short names outside that file compile unchanged; and
 short names apply to a structure with the law alone, to a field, and to
 the natural numbers without negation.
 
+**Status, 15 December 2026: corrected for `mul_one`, `add_mul` and
+`neg_add_cancel` as well**, on the user's instruction (ALG-005, step 1).
+Each short name asks only for its class (`IsMulOne`, `IsAddMul`,
+`IsNegAddCancel`); the derivations are `mul_one_of_mul_comm`,
+`add_mul_of_mul_comm` and `neg_add_cancel_of_add_comm`, and each instance
+cites its derivation. The laws that are never derived have short names
+too: `add_assoc`, `add_comm`, `mul_assoc`, `mul_comm`, `one_mul`,
+`mul_add`, `add_neg_cancel`, `mul_inv_cancel₀`. Not changed:
+`inv_mul_cancel`, the group law with `*`, still assumes commutativity.
+Evidence: `lake build` passes with no use site changed, and
+[tests/Algebra.lean](../../tests/Algebra.lean) applies each short name to
+a structure with the law alone.
+
 ## E-02 — Some results are stated above their natural algebraic level
 
 | Declaration | Current assumption | Appropriate generality |

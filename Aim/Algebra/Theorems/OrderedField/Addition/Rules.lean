@@ -6,7 +6,7 @@ namespace Aim
 
 universe u
 
-attribute [aim_ring] add_zero zero_add IsAddNeg.add_neg neg_add_cancel neg_neg neg_zero
+attribute [aim_ring] add_zero zero_add IsAddNegCancel.add_neg_cancel neg_add_cancel neg_neg neg_zero
   neg_add_rev IsAddAssoc.add_assoc
 
 section
@@ -15,17 +15,17 @@ variable {F : Type u} [Add F] [IsAddAssoc F] [IsAddComm F]
 private theorem addLeftComm (a b c : F) : a + (b + c) = b + (a + c) := by
   rw [← IsAddAssoc.add_assoc, IsAddComm.add_comm a b, IsAddAssoc.add_assoc]
 
-variable [Zero F] [Neg F] [IsZeroAdd F] [IsAddNeg F]
+variable [Zero F] [Neg F] [IsZeroAdd F] [IsAddNegCancel F]
 
 omit [IsAddComm F] in
 private theorem cancelPos (a b : F) : a + (-a + b) = b := by
-  rw [← IsAddAssoc.add_assoc, IsAddNeg.add_neg, zero_add]
+  rw [← IsAddAssoc.add_assoc, IsAddNegCancel.add_neg_cancel, zero_add]
 
 private theorem cancelNeg (a b : F) : -a + (a + b) = b := by
   rw [← IsAddAssoc.add_assoc, neg_add_cancel, zero_add]
 
 private theorem cancelOuter (a b : F) : a + (b + -a) = b := by
-  rw [addLeftComm, IsAddNeg.add_neg, add_zero]
+  rw [addLeftComm, IsAddNegCancel.add_neg_cancel, add_zero]
 
 end
 

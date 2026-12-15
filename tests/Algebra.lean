@@ -1,6 +1,10 @@
 import Aim.Algebra.Structures.Semiring
 import Aim.Algebra.Structures.Group
+import Aim.Algebra.Structures.Ring
+import Aim.Algebra.Structures.Ordered
 import Aim.Algebra.Theorems.Field
+import Aim.Algebra.Theorems.Ordered
+import Aim.Algebra.Theorems.OrderedField.Satisfies.SatisfiesAggregator
 
 /-! Checks for the law classes and the bundles in `Aim/Algebra`: that the
 bundles can be inhabited, that a bundle supplies each of its laws, and that
@@ -104,8 +108,8 @@ instance : Aim.AddCommGroup Z where
   zero_add := Int.zero_add
   add_zero := Int.add_zero
   add_comm := Int.add_comm
-  add_neg := Int.add_right_neg
-  neg_add := Int.add_left_neg
+  add_neg_cancel := Int.add_right_neg
+  neg_add_cancel := Int.add_left_neg
 
 /-- The group with one element, written with `*`. -/
 def T : Type := Unit
@@ -148,10 +152,10 @@ example {X : Type u} [inst : Aim.AddCommGroup X] :
 -- ## A group bundle supplies each of its laws
 
 example {X : Type u} [Aim.AddGroup X] (a : X) : a + -a = 0 := by
-  exact Aim.IsAddNeg.add_neg a
+  exact Aim.IsAddNegCancel.add_neg_cancel a
 
 example {X : Type u} [Aim.AddGroup X] (a : X) : -a + a = 0 := by
-  exact Aim.IsNegAdd.neg_add a
+  exact Aim.IsNegAddCancel.neg_add_cancel a
 
 example {X : Type u} [Aim.Group X] (a : X) : a⁻¹ * a = 1 := by
   exact Aim.IsInvMul.inv_mul a
@@ -169,9 +173,19 @@ example {X : Type u} [Aim.AddCommGroup X] (a b c : X)
 example {X : Type u} [Aim.AddCommGroup X] : Aim.AddCancelCommMonoid X :=
   { }
 
+-- Declared in `Aim/Algebra/Theorems/Group.lean`, so it is found.
+example {X : Type u} [Aim.AddCommGroup X] : Aim.AddCancelCommMonoid X :=
+  inferInstance
+
+-- The monoid reached through the cancellative monoid is the group's own.
+example {X : Type u} [inst : Aim.AddCommGroup X] :
+    (inferInstance : Aim.AddCancelCommMonoid X).toAddCommMonoid
+      = inst.toAddCommMonoid := by
+  rfl
+
 -- ## A field is an abelian group under `+`
 
--- Declared in `Aim/Algebra/Theorems/Field.lean`, so it is found.
+-- Declared in `Aim/Algebra/Structures/Field.lean`, so it is found.
 example {F : Type u} [Aim.Field F] : Aim.AddCommGroup F :=
   inferInstance
 
@@ -195,7 +209,7 @@ example {F : Type u} [inst : Aim.Field F] :
 /-- A statement made for an abelian group, to try on a field. -/
 theorem add_neg_cancel_right_test {X : Type u} [Aim.AddCommGroup X] (a b : X) :
     a + b + -b = a := by
-  rw [Aim.IsAddAssoc.add_assoc, Aim.IsAddNeg.add_neg, Aim.add_zero]
+  rw [Aim.IsAddAssoc.add_assoc, Aim.IsAddNegCancel.add_neg_cancel, Aim.add_zero]
 
 -- It applies to a field, by `exact` and by `rw`.
 example {F : Type u} [Aim.Field F] (a b : F) : a + b + -b = a := by
@@ -225,6 +239,203 @@ example {F : Type u} [Aim.Field F] (a b c : F) (h : b + a = c + a) : b = c := by
 
 example {F : Type u} [Aim.Field F] (a : F) : a + 0 = a := by
   exact Aim.add_zero a
+
+-- Every law has a short name that asks only for its class.
+example {X : Type u} [Add X] [Aim.IsAddComm X] (a b : X) : a + b = b + a := by
+  exact Aim.add_comm a b
+
+example {X : Type u} [Add X] [Aim.IsAddAssoc X] (a b c : X) :
+    a + b + c = a + (b + c) := by
+  exact Aim.add_assoc a b c
+
+example {X : Type u} [Mul X] [Aim.IsMulComm X] (a b : X) : a * b = b * a := by
+  exact Aim.mul_comm a b
+
+example {X : Type u} [Mul X] [Aim.IsMulAssoc X] (a b c : X) :
+    a * b * c = a * (b * c) := by
+  exact Aim.mul_assoc a b c
+
+example {X : Type u} [One X] [Mul X] [Aim.IsOneMul X] (a : X) : 1 * a = a := by
+  exact Aim.one_mul a
+
+example {X : Type u} [Add X] [Mul X] [Aim.IsMulAdd X] (a b c : X) :
+    a * (b + c) = a * b + a * c := by
+  exact Aim.mul_add a b c
+
+-- `mul_one` and `add_mul` no longer ask for commutativity.
+example {X : Type u} [One X] [Mul X] [Aim.IsMulOne X] (a : X) : a * 1 = a := by
+  exact Aim.mul_one a
+
+example {X : Type u} [Add X] [Mul X] [Aim.IsAddMul X] (a b c : X) :
+    (a + b) * c = a * c + b * c := by
+  exact Aim.add_mul a b c
+
+-- `neg_add_cancel` holds in a group that is not commutative.
+example {X : Type u} [Aim.AddGroup X] (a : X) : -a + a = 0 := by
+  exact Aim.neg_add_cancel a
+
+example {X : Type u} [Aim.AddGroup X] (a : X) : a + -a = 0 := by
+  exact Aim.add_neg_cancel a
+
+-- A field has each law, as an axiom or by an instance.
+example {F : Type u} [Aim.Field F] (a b : F) : a + b = b + a := by
+  exact Aim.add_comm a b
+
+example {F : Type u} [Aim.Field F] (a : F) : a * 1 = a := by
+  exact Aim.mul_one a
+
+example {F : Type u} [Aim.Field F] (a b c : F) : (a + b) * c = a * c + b * c := by
+  exact Aim.add_mul a b c
+
+example {F : Type u} [Aim.Field F] (a : F) : -a + a = 0 := by
+  exact Aim.neg_add_cancel a
+
+example {F : Type u} [Aim.Field F] (a : F) (ha : a ≠ 0) : a * a⁻¹ = 1 := by
+  exact Aim.mul_inv_cancel₀ a ha
+
+-- The short names rewrite a goal.
+example {F : Type u} [Aim.OrderedField F] (a b c : F) :
+    a + b + c = c + (b + a) := by
+  rw [Aim.add_comm a b, Aim.add_comm (b + a) c]
+
+-- ## Subtraction is the group's
+
+-- `a - b` is `a + -b` in every group written with `+`.
+example {X : Type u} [Aim.AddGroup X] (a b : X) : a - b = a + -b := by
+  rfl
+
+-- A field has no subtraction of its own. It has the group's.
+example {F : Type u} [Aim.Field F] (a b : F) : a - b = a + -b := by
+  rfl
+
+example {F : Type u} [Aim.Field F] :
+    (inferInstance : Sub F)
+      = @Aim.instSubOfAddGroup F (inferInstance : Aim.AddCommGroup F).toAddGroup := by
+  rfl
+
+-- The lemmas about `-` apply to a group and to a field alike.
+example {X : Type u} [Aim.AddCommGroup X] (a : X) : a - a = 0 := by
+  exact Aim.sub_self a
+
+example {F : Type u} [Aim.OrderedField F] (a : F) : a - a = 0 := by
+  rw [Aim.sub_self]
+
+-- ## A field is a commutative ring
+
+example {F : Type u} [Aim.Field F] : Aim.CommRing F :=
+  inferInstance
+
+-- A commutative ring supplies the bundles under it.
+example {X : Type u} [Aim.CommRing X] : Aim.CommSemiring X :=
+  inferInstance
+
+example {X : Type u} [Aim.CommRing X] : Aim.AddCommGroup X :=
+  inferInstance
+
+example {X : Type u} [Aim.CommRing X] : Aim.AddCancelCommMonoid X :=
+  inferInstance
+
+-- A ring reaches its additive monoid through the semiring and through the
+-- group. The two are the same monoid.
+example {X : Type u} [inst : Aim.CommRing X] :
+    inst.toCommSemiring.toAddCommMonoid = inst.toAddCommGroup.toAddCommMonoid := by
+  rfl
+
+-- A ring has the group's subtraction.
+example {X : Type u} [Aim.CommRing X] (a b : X) : a - b = a + -b := by
+  rfl
+
+-- The ring of a field has the field's own `+` and `*`.
+example {F : Type u} [inst : Aim.Field F] :
+    (inferInstance : Aim.CommRing F).toCommSemiring.toCommMonoid.toMonoid.toSemigroup.toMul
+      = inst.toMul := by
+  rfl
+
+-- ## Ordered structures, with Mathlib's three binders
+
+-- An ordered field has each of the three.
+example {F : Type u} [Aim.OrderedField F] : Aim.LinearOrder F :=
+  inferInstance
+
+example {F : Type u} [Aim.OrderedField F] : Aim.IsOrderedAddMonoid F :=
+  inferInstance
+
+example {F : Type u} [Aim.OrderedField F] : Aim.IsOrderedCancelAddMonoid F :=
+  inferInstance
+
+example {F : Type u} [Aim.OrderedField F] : Aim.IsStrictOrderedRing F :=
+  inferInstance
+
+example {F : Type u} [Aim.CompleteOrderedField F] : Aim.IsStrictOrderedRing F :=
+  inferInstance
+
+-- The stronger mixin gives the weaker ones.
+example {X : Type u} [Aim.CommRing X] [Aim.LinearOrder X]
+    [Aim.IsStrictOrderedRing X] : Aim.IsOrderedCancelAddMonoid X :=
+  inferInstance
+
+example {X : Type u} [Aim.CommRing X] [Aim.LinearOrder X]
+    [Aim.IsStrictOrderedRing X] : Aim.IsOrderedAddMonoid X :=
+  inferInstance
+
+-- With cancellation and a linear order, the converse law is free.
+example {X : Type u} [Aim.AddCancelCommMonoid X] [Aim.LinearOrder X]
+    [Aim.IsOrderedAddMonoid X] : Aim.IsOrderedCancelAddMonoid X :=
+  inferInstance
+
+example {X : Type u} [Aim.AddCommGroup X] [Aim.LinearOrder X]
+    [Aim.IsOrderedAddMonoid X] : Aim.IsOrderedCancelAddMonoid X :=
+  inferInstance
+
+-- A mixin supplies its laws.
+example {X : Type u} [Aim.AddCommMonoid X] [Aim.Preorder X]
+    [Aim.IsOrderedAddMonoid X] (a b c : X) (h : a ≤ b) : a + c ≤ b + c := by
+  exact Aim.IsOrderedAddMonoid.add_le_add_left a b h c
+
+example {X : Type u} [Aim.CommSemiring X] [Aim.PartialOrder X]
+    [Aim.IsStrictOrderedRing X] : (0 : X) ≠ 1 := by
+  exact Aim.IsZeroNeOne.zero_ne_one
+
+/-- A statement made with the three binders, to try on an ordered field. -/
+theorem add_le_add_three_test {X : Type u}
+    [Aim.AddCommGroup X] [Aim.LinearOrder X] [Aim.IsOrderedAddMonoid X]
+    {a b c : X} (h : a + c ≤ b + c) : a ≤ b := by
+  have h1 := Aim.IsOrderedAddMonoid.add_le_add_left (a + c) (b + c) h (-c)
+  rw [Aim.add_assoc, Aim.add_assoc, Aim.add_neg_cancel, Aim.add_zero,
+    Aim.add_zero] at h1
+  exact h1
+
+-- It applies to an ordered field, and to an ordered ring.
+example {F : Type u} [Aim.OrderedField F] {a b c : F} (h : a + c ≤ b + c) :
+    a ≤ b := by
+  exact add_le_add_three_test h
+
+example {X : Type u} [Aim.CommRing X] [Aim.LinearOrder X]
+    [Aim.IsStrictOrderedRing X] {a b c : X} (h : a + c ≤ b + c) : a ≤ b := by
+  exact add_le_add_three_test h
+
+-- A bare list of laws is not a structure. A statement that asks for the
+-- structure is refused until the certificate is declared.
+/--
+error: failed to synthesize instance of type class
+  Aim.AddCommMonoid X
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+-/
+#guard_msgs in
+example {X : Type u} [Zero X] [Add X] [Aim.IsAddAssoc X] [Aim.IsAddComm X]
+    [Aim.IsZeroAdd X] [Aim.IsAddZero X] : Aim.AddCommMonoid X := by
+  exact inferInstance
+
+-- What is proved: the additive certificate of an ordered field and the
+-- derivation of the converse law rest on no open exercise.
+/-- info: 'Aim.OrderedField.instIsOrderedAddMonoid' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Aim.OrderedField.instIsOrderedAddMonoid
+
+/-- info: 'Aim.le_of_add_le_add_left_of_cancel' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Aim.le_of_add_le_add_left_of_cancel
 
 -- ## `push_neg` knows the order of an ordered field
 

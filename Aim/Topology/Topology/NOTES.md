@@ -18689,3 +18689,667 @@ written by the other session today (Q364), not by this rename. Before
 that file appeared the agent measured 664, 611, 1275, unchanged.
 
 **Status:** renamed, built and tested; not committed.
+
+### Q366. "Commit the rename" — the commit is on a branch, not on main (15 December 2026)
+
+**What was done.** The rename is commit `285a687`. It holds 29 files:
+the rename's own, and from this file and `TODO.md` only the parts about
+the rename (Q365 and one backlog entry).
+
+**The surprise.** Between the push of `a26ac0a` and this commit the
+other session moved the checkout from `main` to a new branch,
+`notes/librarian-instructions`, and committed `775e8cf` there (the
+Librarian instructions). Two sessions share one working folder, so this
+session was moved with it. `285a687` therefore sits on that branch, on
+top of `775e8cf`. `main` is still at `a26ac0a`. Nothing is pushed.
+
+**Not committed, the other session's.** `Aim/SetTheory/Finite.lean`,
+`Aim/SetTheory/Theorems/Finite.lean`, `SetTheoryAggregator.lean`,
+`architecture/cardinality.md`, `architecture/set-interfaces.md`, the
+entries Q363 and Q364 here, and the CARD-001 parts of `TODO.md`.
+
+**To put both commits on main** (not done; his to say):
+`git checkout main` and then
+`git merge --ff-only notes/librarian-instructions`. The uncommitted
+files above stay as they are through both commands.
+
+**Status:** committed on the branch; not on `main`; not pushed.
+
+### Q367. "individual arithmetic operations. We seem to have ordered field, and those on N, and some on Field ... It is getting quite messy. Does mathlib do it this way? Or is this just a result of the way he have refused to fully model the Algebraic Structures that hold these ops?" (15 December 2026)
+
+**The trouble.** The same arithmetic facts are stated in three places
+with three kinds of hypothesis, and it is not clear which is the right
+one or whether Mathlib has the same spread.
+
+**What is in the project, counted that day.**
+
+| Pile | Where | Hypothesis each lemma asks for |
+|---|---|---|
+| Laws | `Aim/Algebra/Theorems/Operation.lean` | a list of law classes, up to nine (`[Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]`) |
+| Top rung | `Theorems/Field.lean`, `Theorems/OrderedField/` | `[Field F]` or `[OrderedField F]`, 426 binders in 18 files |
+| Natural numbers | `NumberSystems/NaturalNumbers/Theorems/` | `[NaturalNumbers N]`, in `namespace NaturalNumbers`, each followed by a law instance |
+
+No arithmetic lemma asks for a middle bundle. `AddCommGroup`,
+`AddCancelCommMonoid` and `CommSemiring` exist in `Structures/` and are
+used as a hypothesis only by `VectorSpace` and the norm.
+
+**Does Mathlib do it this way.** One of the three piles, yes; the other
+two, no.
+
+- *The natural numbers pile is Lean's own pattern.* Lean has
+  `Nat.add_comm`, `Nat.le_refl`, `Nat.add_le_add_left`, proved by
+  induction in `namespace Nat`. Mathlib then declares `ℕ` a commutative
+  semiring with an order, and after that the general `add_comm` applies
+  to `ℕ`. The project does the same: `NaturalNumbers.add_comm`, the
+  instance `IsAddComm N`, the certificate. Somebody has to prove the law
+  for the construction; that copy is not mess.
+- *Mathlib states each general lemma once, at the weakest structure that
+  proves it*, and its files are named for structures, not operations
+  (`Algebra/Group/Basic`, `Algebra/Order/Group/…`,
+  `Algebra/Order/Field/Basic`). `sub_eq_zero` is a lemma about an
+  additive group. `sub_nonneg` asks for an additive group, `≤`, and the
+  one law that addition keeps `≤`. `mul_pos` asks for `*`, `0`, a
+  preorder and one law. Only what halves or divides (`half_pos`,
+  `add_halves`, `div_le_iff₀`) sits at a field. So `ℤ` gets `sub_nonneg`
+  and `abs_sub_comm` with no second copy.
+- *Mathlib's ordered algebra is written with `Prop` mixins* (`AddLeftMono`,
+  `IsOrderedRing`, `IsStrictOrderedRing`), which is the design of
+  `Laws/Operation.lean` and `Laws/Ordered.lean`. The law classes are not
+  the un-Mathlib part.
+
+**Is it from not modelling the structures.** Half. Two separate causes:
+
+1. *Rungs that do not exist.* Nothing joins `+` and `≤` below
+   `OrderedField` (ALG-001, gap 1), and there is no ring, commutative
+   ring or integral domain (ERRATA E-04). A lemma that mentions `+` and
+   `≤` has one place to go, the ordered field, however little it uses.
+2. *Rungs that exist and are not used.* The additive side from monoid to
+   abelian group is modelled, and no lemma is filed there. The nine
+   classes written out on each subtraction lemma are an abelian group
+   with a named subtraction; the group has no `Sub` yet
+   (`Structures/Group.lean`, "Not here"), so the bundle cannot stand in
+   for the list.
+
+The split of `OrderedField/` into Addition, Subtraction, Multiplication,
+Division and AbsoluteValue (ALG-003) is a textbook layout and is a
+third, separate thing. It is not Mathlib's, and it does no harm by
+itself; it hides cause 1, because every file in it says `OrderedField`.
+
+**Already written down.** ERRATA E-02 ("stated above their natural
+algebraic level") and E-04; ALG-001 gap 1; ALG-002 (absolute value below
+an ordered field, his remark of 6 December: "abs works on integers");
+Part 3 of `architecture/algebra-moves-and-certificates.md`, which
+recommends adding the bundles and weakening each lemma when it is proved.
+
+**What it will cost if left.** The integers and the rationals. `ℤ`
+cannot use any of the 426, so `sub_nonneg`, `neg_le_neg` and every `abs`
+lemma would be stated a third time for `ℤ`.
+
+**Claude's recommendation, not decided.** Three steps, cheapest first,
+none needed before the base arithmetic is proved:
+
+1. Add the missing rungs as bundles of the law classes that exist
+   (ordered additive group, ordered semiring, ordered ring; ring and
+   commutative ring), and declare an ordered field an instance of each.
+   No proof is involved.
+2. Give the group its derived `Sub`, so that the nine-class list becomes
+   `[AddCommGroup X]`.
+3. When a lemma is proved, change its binder to the lowest rung its
+   proof used. An ordered field is an instance of every rung, so nothing
+   that cites the lemma changes.
+
+The revisit trigger of ALG-002 already names the moment: the integers
+are declared, or ALG-001 adds a bundle that joins `+` and `≤`.
+
+**Status:** answered; no file under `Aim/` changed, no decision made,
+`TODO.md` unchanged (ALG-001 gap 1 and ALG-002 already hold it).
+
+### Q368. "Ok, We will fix this today. But do it smartly. Develop a design with an example that will allow us to have common names in Algebra as a stable interface, think add_comm where each constructed number would have to prove they satisfy them. Then the moer generaic things ... Lets plan first" (15 December 2026)
+
+**What was asked.** A design, with an example, before any change: common
+names as a stable interface that each constructed number system proves,
+and the general lemmas usable from a field, an ordered field and the
+smaller structures alike.
+
+**The design**, in
+[algebra-laws-rungs-certificates.md](../../../architecture/algebra-laws-rungs-certificates.md).
+Every arithmetic statement is one of three kinds:
+
+| Kind | It assumes | Example |
+|---|---|---|
+| Law | its own class and nothing else | `add_comm` asks `[Add X] [IsAddComm X]` |
+| Derivation of a law | the laws its proof uses, then the instance | `add_zero_of_add_comm` |
+| Derived lemma | one rung (a bundle) | `add_left_comm` asks `[AddCommMonoid X]` |
+
+The laws are the interface. A number system proves the laws of its
+highest rung in its own namespace, declares each instance, and has every
+derived lemma at or below that rung under the lemma's one name. This is
+what `OrderRelations.lean` does for `le_refl` and what E-01 did for
+`add_zero`.
+
+**The ladder.** Eleven rungs, five of them new: `CommRing`,
+`OrderedAddCancelCommMonoid`, `OrderedAddCommGroup`,
+`OrderedCommSemiring`, `OrderedCommRing`. ℕ tops out at the ordered
+commutative semiring, ℤ at the ordered commutative ring, ℚ at the ordered
+field. A lemma's rung is read off the symbols in its statement.
+
+**The example, compiled in scratch.** `add_comm` as a law reaches a bare
+law, every bundle, a field, an ordered field, any system of natural
+numbers and `LeanNat`. `add_lt_add_left`, proved once at the ordered
+cancellative monoid with cancellation in place of negation, applies to
+the natural numbers and to an ordered field. `sub_nonneg`, proved once at
+the ordered abelian group, applies to an ordered field and to an ordered
+commutative ring. No error; no `sorryAx`.
+
+**Two things the example turned up.**
+
+- `a - b` has to be defined once, at the group, and the field's own
+  instance removed. With both present the old lemmas still rewrite a goal
+  written with the new one.
+- An ordered semiring needs the law `a < b → 0 < c → c * a < c * b`.
+  `mul_pos` gives it in a ring through `b - a`; the natural numbers have
+  no `b - a`. Not compiled.
+
+**What it means for the natural numbers.** They reach
+`OrderedAddCancelCommMonoid` today with no new theorem, and are two
+theorems (`mul_pos` and the law above) from `OrderedCommSemiring`. Their
+own theorems stay; the instances cite them.
+
+**What it means for the 389 field lemmas.** Only the binder changes. The
+name, the statement and every citation stay, because an ordered field is
+an instance of every rung.
+
+**Not decided (his):** the rung names; eleven rungs or more; renaming the
+class fields to Mathlib's names (`IsAddNeg.add_neg` is Mathlib's
+`add_neg_cancel`); who changes the binders on lemmas he has proved; the
+folder name `Theorems/OrderedField/`; who states and proves the two
+theorems for the natural numbers.
+
+**Status:** design written and recorded as ALG-005, planned. Nothing
+under `Aim/` changed. The rung names and the ordered rungs were changed
+the same day: Q369.
+
+### Q369. "For these it is important that the naming match mathlibs as close as possible. So lets go with mathlibs names. Can you make a diagram of how these fit together? do we have a sagiyumi layout tool in this repo?" and "there is one in appse-review if you pull i believe it is dockerized as well" (15 December 2026)
+
+**The names.** Looked up in the pinned Mathlib (`validation/mathlib`,
+revision `520045ab`), not taken from memory.
+
+- The six algebra names exist as written: `AddCommMonoid`,
+  `AddCancelCommMonoid`, `AddCommGroup`, `CommSemiring`, `CommRing`,
+  `Field`. The project lacks only `CommRing`.
+- **Mathlib has no ordered bundle.** `OrderedAddCommGroup`,
+  `OrderedCommRing`, `LinearOrderedCommRing`, `LinearOrderedField` and
+  nine more are absent. What Q367 and Q368 said from memory was right.
+- An ordered structure in Mathlib is three binders: the algebra, the
+  order `LinearOrder`, and a mixin: `IsOrderedAddMonoid`,
+  `IsOrderedCancelAddMonoid` or `IsStrictOrderedRing`. `neg_le_neg` is
+  `[AddCommGroup α] [PartialOrder α] [IsOrderedAddMonoid α]`.
+- So the four ordered bundles of Q368 are dropped, and a lemma of an
+  ordered abelian group asks
+  `[AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]`.
+- `IsStrictOrderedRing` in Mathlib has `mul_lt_mul_of_pos_left` as an
+  axiom. That is the law Q368 found the natural numbers need.
+- The project's short name `add_le_add_left` already agrees with the
+  field of Mathlib's `IsOrderedAddMonoid`; the project's class field
+  `IsAddLEAddRight.add_le_add_right` states the same thing under the
+  other name.
+
+**The example again, in Mathlib's spelling.** Compiled. It failed first
+on `AddCancelCommMonoid F` for an ordered field: an abelian group was
+never declared a cancellative monoid (`Structures/Group.lean` says so
+under "Not here"). With that one instance it compiles. New in it: the
+converse law `a + b ≤ a + c → b ≤ c` is derived from cancellation and
+the total order, so the natural numbers have
+`IsOrderedCancelAddMonoid` with no new theorem.
+
+**The layout tool.** None in this repository (searched for Sugiyama,
+dagre, ELK, Graphviz, Mermaid). The one he named is in
+`F:\repos\appsec-review`:
+`appsec_review.threat_model.layout.layout_dfd`, a compound Sugiyama
+layout. The checkout was 176 commits behind and was fast-forwarded, at
+his word; the module came with the pull. It runs from that repository's
+`.venv`; Docker was not needed and was not tried.
+
+**One limit of it.** It does not work out the layers from the arrows. A
+node goes into one of four columns by its data-flow kind (external
+entity, process that touches one, other process, data store). The ladder
+is five deep, so `AddCommMonoid` and `AddCancelCommMonoid` share the
+first column.
+
+**The diagram.**
+[algebra-ladder.svg](../../../architecture/assets/algebra-ladder.svg),
+generated by `scripts/render_algebra_ladder.py`: six algebra rungs,
+`LinearOrder`, three mixins, eleven arrows, and ℕ ℤ ℚ ℝ marked on the
+highest box each reaches.
+
+**Still his to say:** `LinearOrder` beside `TotalOrder` or in its place;
+whether `OrderedField` stays as the contract and as the binder of the
+lemmas that divide (Mathlib has no name for it); renaming
+`IsAddLeftCancel` to Mathlib's `IsLeftCancelAdd`; who changes the
+binders on lemmas he has proved; the folder name; the two theorems for
+the natural numbers.
+
+**Status:** design revised; ALG-005 updated; nothing under `Aim/`
+changed. `appsec-review` is now at its `origin/main`.
+
+### Q370. "These let the operations be defined on the mixins where they belong and then we'd haev an Arithmetic/Addition etc.... where we would prove them all. then on Number Constructions 1) prove our method of construction supported what is required (Like how N takes succ->Addition) 2. Prove that we have proven all of these for us to satisfy the algebraic contract?" (15 December 2026)
+
+**Short answer.** Yes to all three, with one correction.
+
+**The correction.** A mixin holds a law and no operation. `+`, `*`, `-a`
+and `a⁻¹` are data and come from the algebra rung, which a construction
+fills in. `≤` and `<` come from `LinearOrder`. The derived operations
+`a - b`, `abs a` and `a / b` are each defined once, at the lowest rung
+that can state them. A mixin such as `IsOrderedAddMonoid` is a `Prop`: it
+says that the `+` and the `≤` already there agree.
+
+**`Arithmetic/Addition` and the rest.** Yes: one folder for each
+operation, holding its derived lemmas at every rung, the unordered ones
+of `Operation.lean` and `Field.lean` with the ordered ones. Each lemma is
+proved once and its binders say how low it reaches. This answers the
+open point about the folder name.
+
+**The two steps for a number system.** They are the two folders the
+natural numbers already have.
+
+1. `Theorems/`: from the construction to the laws. For ℕ, `succ` and
+   induction give the two equations of `+`, and from those the laws; each
+   law is followed by its instance.
+2. `Satisfies/`: the certificate, an instance with no field written by
+   hand.
+
+**What step 2 proves, and what it does not.** Lean accepts the
+certificate only if every law of the rung has an instance, and names the
+missing one otherwise. So it proves that every law is stated and
+registered. A `sorry` in a theorem passes through it. `#print axioms` on
+the certificate shows `sorryAx` until the last law is proved.
+
+**Recorded** in the design, section "The layout he proposed". Not
+settled: `Aim/Algebra/Arithmetic/` or `Aim/Arithmetic/`; the move before
+the binders or after.
+
+**Status:** answered; nothing under `Aim/` changed.
+
+### Q371. "Yes" — the folder is `Aim/Algebra/Arithmetic/`, and lemmas move after their binders (15 December 2026)
+
+**Asked of him:** "Put the folder at Aim/Algebra/Arithmetic/ and move
+lemmas after their binders change?" **His answer:** "Yes".
+
+**So settled:** the derived lemmas go in `Aim/Algebra/Arithmetic/`, one
+folder for each operation. A lemma moves there after its binders have
+changed, so each moves once. The move is step 6 of the order of work,
+after the natural numbers' two theorems, and takes the flashcards and
+the documents that name the old paths with it.
+
+**Not settled by this "Yes":** who writes steps 1 to 3 (law names,
+classes and certificates, `Sub` at the group). Under his rule Claude
+writes under `Aim/` only when asked in words. Asked again in the same
+turn.
+
+**Status:** recorded in the design and in ALG-005; nothing under `Aim/`
+changed.
+
+### Q372. "Yes, write them" — steps 1 to 3 written (15 December 2026)
+
+**Asked of him:** "Shall I write steps 1 to 3 (law names, classes and
+certificates, Sub at the group)?" **His answer:** "Yes, write them".
+
+**Step 1, law names** (`Aim/Algebra/Theorems/Operation.lean`).
+
+- Eight short names that ask only for their class: `add_assoc`,
+  `add_comm`, `mul_assoc`, `mul_comm`, `one_mul`, `mul_add`,
+  `add_neg_cancel`, `mul_inv_cancel₀`. A proof can now write
+  `rw [add_comm a b]` where it wrote `rw [IsAddComm.add_comm a b]`. The
+  long form still works.
+- `neg_add_cancel`, `mul_one` and `add_mul` no longer ask for
+  commutativity. Their old proofs are `neg_add_cancel_of_add_comm`,
+  `mul_one_of_mul_comm`, `add_mul_of_mul_comm`.
+- Three class fields have Mathlib's name: `IsAddNeg.add_neg_cancel`,
+  `IsNegAdd.neg_add_cancel`, `IsAddLEAddRight.add_le_add_left`. In his
+  proofs the citation changed and nothing else: `rw [IsAddNeg.add_neg]`
+  is now `rw [IsAddNeg.add_neg_cancel]`, or `rw [add_neg_cancel]`.
+
+**Step 2, classes and certificates.** New files:
+
+| File | Holds |
+|---|---|
+| `Algebra/Structures/Ring.lean` | `CommRing` |
+| `Algebra/Structures/Ordered.lean` | the three mixins |
+| `OrderTheory/Orders/LinearOrder.lean` | `LinearOrder` |
+| `Algebra/Theorems/Group.lean` | an abelian group has cancellation |
+| `Algebra/Theorems/Ordered.lean` | `a + b ≤ a + c → b ≤ c` from cancellation |
+| `Algebra/Theorems/OrderedField/Satisfies/` | what an ordered field satisfies |
+| `NaturalNumbers/Satisfies/LinearOrder.lean`, `IsOrderedAddMonoid.lean` | what the natural numbers satisfy |
+
+**Step 3, subtraction.** `a - b` is defined once, for a group, in
+`Structures/Group.lean`. A field has no `Sub` of its own.
+
+**Three things that went wrong on the way, and the remedy.**
+
+1. *Two instances with one name.* Lean names an unnamed instance from its
+   class. The certificate for an ordered field and the one for the
+   natural numbers were both `Aim.instIsOrderedAddMonoid`, and the second
+   import failed: "environment already contains
+   'Aim.instIsOrderedAddMonoid'". Remedy: name them
+   (`OrderedField.instIsOrderedAddMonoid`,
+   `NaturalNumbers.instIsOrderedAddMonoid`). Each file compiled alone;
+   the clash shows only where both are imported.
+2. *A field lost `a - b`.* With the field's `Sub` removed, a field has
+   `-` only once it is known to be a group, and that was declared in
+   `Theorems/Field.lean`. `Structures/PositiveCone.lean` and
+   `CauchySequences.lean` import only `Structures/Field.lean` and failed
+   with "failed to synthesize instance". Remedy: the declaration
+   `instance [Field F] : AddCommGroup F` moved to `Structures/Field.lean`.
+   No other file changed.
+3. *A test printed two errors.* A `#guard_msgs` test of a refused
+   statement produced a second error after the first. Remedy: a smaller
+   test.
+
+**Two changes to the design as he agreed it.**
+
+- `IsStrictOrderedRing` also asks `0 ≠ 1`. Mathlib's has `Nontrivial`,
+  and without it the rung cannot prove `0 < 1`. So the natural numbers
+  need three theorems for it, not two.
+- The mixins are in `Structures/Ordered.lean`, not `Laws/Ordered.lean`:
+  they ask for a structure, and `Laws/` imports nothing.
+
+**What is not fully proved.** `#print axioms` on the certificate "an
+ordered field is an `IsStrictOrderedRing`" shows `sorryAx`. It cites
+`mul_lt_mul_of_pos_left`, whose proof uses `sub_pos`, and `zero_le_one`,
+which rests on `mul_self_nonneg`; both are his open exercises. The
+additive certificate and the derivation rest on no axiom.
+
+**Checked.** `lake build` passes (266 jobs). The 17 files under `tests/`
+compile. `check_conventions.py`, the notation check and the flashcard
+validator pass. The validation project against Mathlib builds. No `sorry`
+was added.
+
+**Not done, and not asked for:** step 4 (the binders of his lemmas),
+step 5 (the natural numbers' three theorems), step 6 (the move into
+`Aim/Algebra/Arithmetic/`). Nothing is committed.
+
+**Still his to say:** the class names `IsAddNeg`, `IsNegAdd` and
+`IsAddLEAddRight`, which now hold a law of another name; and who writes
+step 4.
+
+**Status:** steps 1 to 3 written and building; ALG-005 active.
+
+### Q373. "Make the names match correctly. Like IsAddNegCancel etc is fine. Change the names and citations and flashcards." (15 December 2026)
+
+**Done.** A class is again `Is` and the name of its law.
+
+| Was | Is |
+|---|---|
+| `IsAddNeg.add_neg` | `IsAddNegCancel.add_neg_cancel` |
+| `IsNegAdd.neg_add` | `IsNegAddCancel.neg_add_cancel` |
+| `IsAddLEAddRight.add_le_add_right` | `IsAddLEAddLeft.add_le_add_left` |
+
+**What changed for him.** In a proof, `rw [IsAddNeg.add_neg]` is now
+`rw [IsAddNegCancel.add_neg_cancel]`, or shorter `rw [add_neg_cancel]`.
+In a list of classes, `[IsAddNeg R]` is `[IsAddNegCancel R]`.
+
+**Where.** 138 citations in 30 files: the Lean sources, the tests, the
+three flashcard files, the two TeX sources under `output/pdf/`, and the
+documents that describe the present state. The entries of these notes
+before this one, and the backlog entries dated earlier, keep the old
+names: they record what was true then.
+
+**A miss from Q372, found here.** `ordered_field_reference.tex` writes the
+underscore as `\_`, so the search of Q372 passed over two rows and they
+kept the old field names. Both are now right:
+`\lean{IsAddNegCancel.add\_neg\_cancel}` and
+`\lean{IsAddLEAddLeft.add\_le\_add\_left}`.
+
+**Not changed, by Claude's reading of "etc".** The classes whose name
+already matches their own law: `IsAddLeftCancel`, `IsAddRightCancel`, and
+the inverse for `*` (`IsMulInvCancel`, `IsMulInv`, `IsInvMul`). Mathlib's
+names for those differ, and following it would move the name
+`IsMulInvCancel` from the field's law to the group's. His to say.
+
+**Checked.** `lake build` passes (266 jobs); the 17 files under `tests/`
+compile; `check_conventions.py`, the notation check and the flashcard
+validator pass; the validation project builds. The reference PDF was not
+rebuilt.
+
+**Status:** renamed; nothing committed.
+
+### Q374. "We also need to add a handful of defs / theorems to N and algebra. Definition of natural number m divides k ie m|k -> k =mn . Defs divisor, factor, multiple , composite, prime, algebra of | op, every num gt 1 has least div > 1. The least divisor is prime. Every num>1 has at least 1 prime divisor, infinitely many primes. Every n >1 is product finite primes . Relatively prime, lowest terms, 2 Ns are relatively prime iff no common prime div. Thm archmidean property, fund theorem of euclid. Remainder quotient divisor dividend even odd. I think we dont have to go further. Just get div properly introduced. We also need finite, and infinite sequences of N, arithmetic, geometric sequences/series" (15 December 2026)
+
+Two more messages came while the work was under way: "That is exactly the
+book in my hand", after the source was named, and "We may need God lcm".
+Claude read the second as "GCD and LCM".
+
+**The source.** Olmsted, *The Real Number System*. His list is §401
+(divisors and multiples), §402 (lowest terms) and §403 (the Fundamental
+Theorem of Euclid), in the book's order and nearly in its words. The
+sequences are §313 and §314. The GCD and the LCM are §408. The pages were
+read in the Librarian before anything was written.
+
+**"Fund theorem of euclid"** is Olmsted's name for division with a
+remainder (§403, Theorem II): for `a` and `b` there are unique `n` and `r`
+with `r < a` and `b = na + r`. It is not the infinitude of the primes
+(that is §401, Theorem IV) and not unique factorization.
+
+**What was written.** Definitions in full; theorems stated, proofs left
+open for him.
+
+| File | Olmsted | Definitions | Statements |
+|---|---|---|---|
+| `Aim/Algebra/Divisibility.lean` | §401, Def. I | `∣`, `IsDivisor`, `IsFactor`, `IsMultiple`, `Even`, `Odd` | `dvd_def` (proved) |
+| `Aim/Algebra/Theorems/Divisibility.lean` | §401, Thm I | | 14: the algebra of `∣` |
+| `NaturalNumbers/Theorems/WellOrdering.lean` | §304, VII | | 1 |
+| `NaturalNumbers/Theorems/Divisibility.lean` | §401 | `Composite`, `Prime` | 14 |
+| `NaturalNumbers/Theorems/LowestTerms.lean` | §402 | `Coprime`, `RelativelyPrime`, `InLowestTerms` | 4 |
+| `NaturalNumbers/Theorems/Division.lean` | §403 | `IsQuotientRemainder`, `IsQuotient`, `IsRemainder` | 6 |
+| `NaturalNumbers/Theorems/GCD.lean` | §408 | `IsGCD`, `IsLCM` | 7 |
+| `Analysis/Sequences/FiniteSequences.lean` | §313 | `FiniteSequence`, `Sequence.firstTerms` | 0 |
+| `Analysis/Sequences/PartialSums.lean` | §314 | `Sequence.partialSum`, `Sequence.partialProd` | 4, proved |
+| `Analysis/Sequences/Progressions.lean` | §314 | `Sequence.IsArithmetic`, `Sequence.IsGeometric` | 6 |
+
+52 statements are open.
+
+**Where `∣` lives.** `a ∣ b` means `b = a * c` for some `c`, and asks only
+for a multiplication. So it is defined once in Algebra, and its laws are
+stated there on the lowest structure that has the laws each proof uses:
+`dvd_trans` on a semigroup, `dvd_refl` on a monoid, `dvd_add` on a
+commutative semiring. The natural numbers get them through their
+certificate as a commutative semiring, and a field gets the same ones.
+What needs the order (primes, least divisor, remainder) is under
+`NaturalNumbers/`. This is the layout of the design of Q368.
+
+**Typing the symbol.** `∣` is `\|` or `\mid`. The bar of the keyboard, `|`,
+is a different character and Lean will not read it as "divides".
+
+**Names.** Each was looked up in the pinned Mathlib first. Mathlib's name
+and statement were taken for: `dvd_def`, `dvd_refl`, `one_dvd`,
+`dvd_trans`, `dvd_mul_right`, `dvd_mul_left`, `dvd_mul_of_dvd_left`,
+`dvd_mul_of_dvd_right`, `dvd_add`, `dvd_zero`, `zero_dvd_iff`,
+`even_iff_exists_two_mul`, `even_iff_two_dvd`, `even_two_mul`,
+`odd_two_mul_add_one`, `dvd_add_right`, `le_of_dvd`, `dvd_antisymm`,
+`dvd_one`, `prime_def`, `Prime.one_lt`, `not_prime_one`, `prime_two`,
+`prime_dvd_prime_iff_eq`, `exists_infinite_primes`, `coprime_comm`,
+`coprime_of_dvd`, `even_or_odd`, `not_even_iff_odd`, and the definitions
+`Even`, `Odd`, `Prime`, `Coprime`.
+
+Three depart from Mathlib and say so in their files:
+`exists_prime_and_dvd` keeps Olmsted's hypothesis `1 < n` (Mathlib has
+`n ≠ 1`); `not_coprime_iff_dvd` drops Mathlib's prefix `Prime.`; `Prime`
+and `Coprime` are defined as Olmsted defines them, where Mathlib defines
+them by another route.
+
+**Where Mathlib has a function and this project has a predicate.** Mathlib
+has `b / a`, `b % a`, `Nat.gcd`, `Nat.lcm` and `Nat.minFac`. Each of those
+functions exists because of an existence theorem. Here those theorems are
+his to prove, so nothing is built on them yet: the quotient and the
+remainder are the predicate `IsQuotientRemainder b a q r`, the GCD is
+`IsGCD a b d`, and the least divisor is `IsLeast` of the set of divisors
+greater than `1`. The names of the theorems about these are the project's
+own. Whether to add the functions is his to decide.
+
+**What `0` changes.** Olmsted's numbers start at `1`.
+
+* Every number divides `0`; `0` divides only `0`.
+* "If `k ∣ m` then `k ≤ m`" needs `0 < m`.
+* The divisor of a division must be greater than `0`.
+* "If `k ∣ m`, `k ∣ n` and `m < n` then `k ∣ (n - m)`" has a subtraction.
+  It is stated as `dvd_add_right`: if `a ∣ b` then `a ∣ b + c ↔ a ∣ c`.
+* The GCD of `0` and `0` is `0`, by the definition with `∣`.
+* The first index of a sequence is `0`, so the arithmetic sequence is
+  `a n = c + n * d` and the geometric one is `a n = c * r ^ n`.
+
+**The sum formulas with no subtraction and no division.** Olmsted's
+`S_n = ½n(a_1 + a_n)` is stated doubled:
+`2 * a.partialSum (succ n) = succ n * (a 0 + a n)`. His
+`S_n = a(1 - r^n)/(1 - r)` is stated as
+`a.partialSum n * r + c = a.partialSum n + c * r ^ n`. Checked by hand on
+`1, 3, 5, 7` and on `3, 6, 12`.
+
+**Added without being asked, and why.**
+
+* The well-ordering principle (`exists_isLeast_of_nonempty`), stated. His
+  list has "every num gt 1 has least div > 1", and Olmsted's proof takes
+  the least member of a set; so does the proof of the Fundamental Theorem
+  of Euclid. Landau's Theorem 27, which the order file lists as not yet
+  stated.
+* `partialProd`, the product of the first `n` terms. "Every n >1 is
+  product finite primes" needs a finite product to be stated at all.
+* Four equations proved by Claude: `partialSum_zero`, `partialSum_succ`,
+  `partialProd_zero`, `partialProd_succ`. They are the definition of the
+  sum and the product, in the form a proof cites, like `pow_zero` and
+  `pow_succ`. No statement of his list was proved.
+
+**Limits he should know.**
+
+* Arithmetic and geometric sequences are stated for sequences of natural
+  numbers only, by Claude's reading of "sequences of N". Olmsted states
+  them for an ordered field. That needs the laws of `natCast` and a power
+  `r ^ n` with `r` in the field and `n` in `N`; neither is written.
+* "Series" here is the sum of the first `n` terms. An infinite series
+  needs a limit (Olmsted §1205) and is not here.
+* `partialSum` and `partialProd` are built with `recurse`. The recursion
+  theorem behind `recurse` is still open, so the four equations depend on
+  it (`#print axioms` shows `sorryAx`). `natCast` is in the same position.
+* "Infinitely many primes" is stated as "beyond every `n` there is a
+  prime", Mathlib's `Nat.exists_infinite_primes`. It is not stated with
+  `Set.Infinite`.
+* `NaturalNumbers/Theorems/Divisibility.lean` imports
+  `Aim/Analysis/Sequences/PartialSums.lean`, for the product of primes. A
+  number-system file importing an analysis file is new.
+* §404 (a prime that divides a product divides a factor) is not stated.
+  His words: "I think we dont have to go further." Olmsted's proof that
+  the LCM exists (§408, Theorem IV) cites it.
+
+**Checked.** `lake build` passes (276 jobs). The 18 files under `tests/`
+compile, with the new `tests/Divisibility.lean`. `check_conventions.py`
+passes (301 files) and the notation check passes. The validation project
+builds (465 jobs). Backlog: NAT-003.
+
+**Status:** written; nothing committed.
+
+### Q375. "We need to plan for proof work tonight on arithmetic. I think we should get a proved, sorry, total, pct across the operations" (15 December 2026)
+
+**The counts.** Public theorems as Lean sees them, after `lake build
+Aim.Algebra.AlgebraAggregator` (77 jobs). "Proved" means the proof has no
+`sorry` of its own. "Rests on open" is the part of "proved" whose proof
+cites, somewhere below it, a lemma that is still open.
+
+| Operation | Files | Proved | Sorry | Total | Pct | Rests on open |
+|---|---|---:|---:|---:|---:|---:|
+| Addition | `Addition`, `AdditionSigns`, `Rules` | 26 | 28 | 54 | 48.1% | 10 |
+| Negation and subtraction | `Negation`, `Subtraction`, `Rules` | 6 | 61 | 67 | 9.0% | 2 |
+| Multiplication | `Multiplication`, `Signs`, `Rules`, `NumeralRules` | 29 | 34 | 63 | 46.0% | 27 |
+| Division | `Inverse`, `Division`, `Halves`, `Rules` | 5 | 79 | 84 | 6.0% | 4 |
+| Absolute value | `AbsoluteValue`, `Rules` | 14 | 40 | 54 | 25.9% | 0 |
+| Order and certificates | `Order`, `Satisfies/` | 3 | 0 | 3 | 100% | 1 |
+| Identities of `+`, `-` (no order) | `Theorems/Operation.lean` | 65 | 32 | 97 | 67.0% | 0 |
+| Identities of `*`, `⁻¹`, `/` (no order) | `Theorems/Field.lean` | 12 | 56 | 68 | 17.6% | 0 |
+| **All** | | **160** | **330** | **490** | **32.7%** | **44** |
+
+**What the last column says.** 44 of the 160 are not finished in the
+strict sense: `#print axioms` on them shows `sorryAx`. All 44 trace back
+to seven open lemmas and no others:
+
+| Open lemma | File and line | Finished proofs resting on it |
+|---|---|---:|
+| `sub_pos` | `Subtraction/Subtraction.lean` 22 | 26 |
+| `sub_nonneg` | `Subtraction/Subtraction.lean` 17 | 17 |
+| `neg_pos` | `Subtraction/Negation.lean` 54 | 14 |
+| `lt_of_le_not_ge` | `OrderTheory/Orders/Preorder.lean` 137 | 13 |
+| `neg_le_neg` | `Subtraction/Negation.lean` 16 | 13 |
+| `neg_le_neg_iff` | `Subtraction/Negation.lean` 21 | 1 |
+| `neg_lt_zero` | `Subtraction/Negation.lean` 49 | 1 |
+
+So 116 of 490 (23.7%) are proved with nothing open below them.
+
+**The plan for tonight, as recommended.**
+
+1. `lt_of_le_not_ge` in `Preorder.lean`. One lemma, order only; all five
+   resting proofs in `Addition.lean` become clean.
+2. `Negation.lean`, lines 16 to 119: the 12 open of its first 16, in file
+   order. This has `neg_le_neg`, `neg_le_neg_iff`, `neg_lt_neg_iff`,
+   `neg_lt_zero` and `neg_pos`.
+3. `Subtraction.lean`, lines 17 to 77: the first nine, starting with
+   `sub_nonneg` and `sub_pos`.
+
+That is 22 lemmas. After them the 44 resting proofs rest on nothing open,
+if his proofs follow the "Uses" column of `WORK_ORDER.md`. If time is
+left: the other 22 of `Subtraction.lean` (numbers 89 to 110), then the 18
+added to `Negation.lean`, then the 28 added to `AdditionSigns.lean`.
+Multiplication's own 34 and all of division come after; division rests
+on `inv_pos_of_pos`, which rests on `zero_lt_one`.
+
+**Two things he should know.**
+
+* `WORK_ORDER.md` is out of date at the top: its numbers 1 to 18, 21, 28,
+  29 and 43 to 65 are proved now. The order it gives for the rest
+  still holds.
+* `proof_status.py` gives larger numbers for the `Rules` files (it counts
+  the private helper lemmas) and 69 for `Field.lean` where Lean has 68
+  public theorems. The two counts agree on every file he proves in.
+
+**How it was counted.** A Lean command in scratch that reads every
+theorem of the algebra theorem modules, tests its proof for `sorry`, and
+runs `collectAxioms` on it; a second one that follows each proof down to
+the open lemmas it reaches. Neither is in the repository.
+
+**Not counted here:** the 11 other open order lemmas in
+`OrderTheory/Orders/` (none of the 44 rests on them), divisibility (0 of
+14), and proofs outside `Aim/Algebra/Theorems/` that rest on these seven.
+
+**Status:** a plan; nothing under `Aim/` changed except these notes.
+
+### Q376. "Commit the working tree changes with a sensible message." (15 December 2026)
+
+**What he was answering.** The question put to him at the end of Q374:
+"Do you want me to commit this session's files on main, leaving the other
+session's set-theory files out?"
+
+**What the commit holds.** One commit on `main`, with everything in the
+working folder except the finite-set work of the other session:
+
+* the laws, rungs and certificates of Q368 to Q373 (backlog ALG-005,
+  steps 1 to 3), with the three renamed law classes, their citations,
+  the flashcards and the reference documents;
+* divisibility, primes, lowest terms, division with a remainder, GCD and
+  LCM, and the finite, arithmetic and geometric sequences of Q374
+  (backlog NAT-003);
+* from this file, Q366 to Q376; from `TODO.md`, the entries NAT-003 and
+  ALG-005.
+
+**Claude's reading, not his words.** "The working tree changes" was read
+with the question it answered, so the set-theory work stays out. Q366
+(the record of the rename's commit) and Q375 (the other session's count
+of proofs for tonight) are in the commit, because neither is part of the
+set-theory work and both were lying uncommitted.
+
+**Left uncommitted, the other session's.** `Aim/SetTheory/Finite.lean`,
+`Aim/SetTheory/Theorems/Finite.lean`, `SetTheoryAggregator.lean`,
+`architecture/cardinality.md`, `architecture/set-interfaces.md`, the
+entries Q363 and Q364 here, and the CARD-001 parts of `TODO.md`.
+
+**Checked before the commit.** No file in the commit imports the two
+finite-set files, so what is committed builds without them. The build,
+the 18 test files and the checks were run in Q374 on the working folder
+with those files present; the committed state alone was not built.
+
+**Status:** committed on `main`; not pushed.

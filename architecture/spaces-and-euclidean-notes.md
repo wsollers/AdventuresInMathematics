@@ -785,7 +785,7 @@ for tuples, and for the line once it has an order topology.
 
 ```lean
 /-- An abelian group written with `+`. -/
-class AddCommGroup (X : Type u) extends AddCommMonoid X, Neg X, IsAddNeg X
+class AddCommGroup (X : Type u) extends AddCommMonoid X, Neg X, IsAddNegCancel X
 
 /-- A field is an abelian group under `+`. -/
 instance {F : Type u} [Field F] : AddCommGroup F := {}
@@ -1284,7 +1284,7 @@ end MetricSpace
 -- ## Vector space, on top of an abelian group
 
 /-- An abelian group written with `+`. -/
-class AddCommGroup (X : Type u) extends AddCommMonoid X, Neg X, IsAddNeg X
+class AddCommGroup (X : Type u) extends AddCommMonoid X, Neg X, IsAddNegCancel X
 
 /-- A field is an abelian group under `+`. -/
 instance {F : Type u} [Field F] : AddCommGroup F := {}

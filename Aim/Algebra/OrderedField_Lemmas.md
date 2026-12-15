@@ -101,7 +101,7 @@ Conventions
 
 | Kind | Name | Statement | Related | Source |
 |---|---|---|---|---|
-| `corollary` | `add_le_add_right` | `x ≤ y → z + x ≤ z + y` | `IsAddLEAddRight.add_le_add_right` (ax) | — |
+| `corollary` | `add_le_add_right` | `x ≤ y → z + x ≤ z + y` | `IsAddLEAddLeft.add_le_add_left` (ax) | — |
 | `proposition` | `add_lt_add_left` | `x < y → x + z < y + z` | `add_lt_add_right` | Z e.1° |
 | `lemma` | `le_of_add_le_add_right` | `x + z ≤ y + z → x ≤ y` | `lt_of_add_lt_add_right` | — |
 | `proposition` | `add_le_add` | `x ≤ y → z ≤ w → x + z ≤ y + w` | `add_lt_add`, `add_lt_add_of_le_of_lt` | Z e.3°, e.4° |

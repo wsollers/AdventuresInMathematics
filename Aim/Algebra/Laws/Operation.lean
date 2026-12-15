@@ -51,7 +51,7 @@ The two-sided law is having both classes; it is not a third class.
 | absorbing element | `IsZeroMul`: `0 * a = 0` | `IsMulZero`: `a * 0 = 0` |
 | distributivity | `IsMulAdd`: `a * (b + c) = a * b + a * c` | `IsAddMul`: `(a + b) * c = a * c + b * c` |
 | cancellation for `+` | `IsAddLeftCancel`: `a + b = a + c → b = c` | `IsAddRightCancel`: `b + a = c + a → b = c` |
-| inverse for `+` | `IsNegAdd`: `-a + a = 0` | `IsAddNeg`: `a + -a = 0` |
+| inverse for `+` | `IsNegAddCancel`: `-a + a = 0` | `IsAddNegCancel`: `a + -a = 0` |
 | inverse for `*`, of every element | `IsInvMul`: `a⁻¹ * a = 1` | `IsMulInv`: `a * a⁻¹ = 1` |
 
 The sides are separate because a system is given some and proves others, and
@@ -62,6 +62,12 @@ proves `a + 0 = a` from commutativity. The natural numbers are given
 
 A class is named `Is` followed by the name of its law: the law `add_zero`
 is the class `IsAddZero`.
+
+For the inverse of `+` the law has Mathlib's name, so the class field, the
+short name in `Aim/Algebra/Theorems/Operation.lean` and Mathlib's lemma are
+one name: `IsAddNegCancel` holds `add_neg_cancel` and `IsNegAddCancel`
+holds `neg_add_cancel`. Until 15 December 2026 these were `IsAddNeg` with
+`add_neg` and `IsNegAdd` with `neg_add`.
 
 This file states the laws and proves nothing. Where one law follows from
 others, the theorem and the instance it gives are in
@@ -202,13 +208,15 @@ class IsMulZero (X : Type u) [Zero X] [Mul X] : Prop where
 
 -- ## Inverses
 
-/-- Negation supplies an additive inverse, on the right. -/
-class IsAddNeg (X : Type u) [Zero X] [Add X] [Neg X] : Prop where
-  add_neg : ∀ a : X, a + -a = 0
+/-- Negation supplies an additive inverse, on the right. The law is
+Mathlib's `add_neg_cancel`. -/
+class IsAddNegCancel (X : Type u) [Zero X] [Add X] [Neg X] : Prop where
+  add_neg_cancel : ∀ a : X, a + -a = 0
 
-/-- Negation supplies an additive inverse, on the left. -/
-class IsNegAdd (X : Type u) [Zero X] [Add X] [Neg X] : Prop where
-  neg_add : ∀ a : X, -a + a = 0
+/-- Negation supplies an additive inverse, on the left. The law is
+Mathlib's `neg_add_cancel`. -/
+class IsNegAddCancel (X : Type u) [Zero X] [Add X] [Neg X] : Prop where
+  neg_add_cancel : ∀ a : X, -a + a = 0
 
 /-- Every nonzero element has a multiplicative inverse. This is the inverse
 of a field, where `0` has none. -/

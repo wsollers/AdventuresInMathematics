@@ -2,6 +2,8 @@ import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
 import Aim.NumberSystems.NaturalNumbers.Satisfies.AddCancelCommMonoid
 import Aim.NumberSystems.NaturalNumbers.Satisfies.NaturalNumberAddition
 import Aim.NumberSystems.NaturalNumbers.Satisfies.TotalOrder
+import Aim.NumberSystems.NaturalNumbers.Satisfies.LinearOrder
+import Aim.NumberSystems.NaturalNumbers.Satisfies.IsOrderedAddMonoid
 import Aim.OrderTheory.MinMax
 import Aim.Algebra.Theorems.Operation
 import Aim.NumberSystems.NaturalNumbers.Constructions.LeanNat.Satisfies.NaturalNumbers
@@ -162,12 +164,54 @@ example {N : Type u} [Aim.NaturalNumbers N] (a b : N) :
   rfl
 
 -- Adding on the right keeps `≤`, as a law.
-example {N : Type u} [Aim.NaturalNumbers N] : Aim.IsAddLEAddRight N :=
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.IsAddLEAddLeft N :=
   inferInstance
 
 -- The default model has the bundle through the contract.
 example : Aim.TotalOrder Aim.LeanNat :=
   inferInstance
+
+-- ## The natural numbers are an ordered monoid, with Mathlib's three binders
+
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.LinearOrder N :=
+  inferInstance
+
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.IsOrderedAddMonoid N :=
+  inferInstance
+
+-- The converse law is free: the natural numbers have cancellation.
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.IsOrderedCancelAddMonoid N :=
+  inferInstance
+
+-- The default model has each through the contract.
+example : Aim.LinearOrder Aim.LeanNat :=
+  inferInstance
+
+example : Aim.IsOrderedCancelAddMonoid Aim.LeanNat :=
+  inferInstance
+
+/-- A statement made with the three binders and no negation, to try on the
+natural numbers. -/
+theorem le_of_add_le_add_left_test {X : Type u}
+    [Aim.AddCancelCommMonoid X] [Aim.LinearOrder X] [Aim.IsOrderedAddMonoid X]
+    {a b c : X} (h : a + b ≤ a + c) : b ≤ c := by
+  exact Aim.IsOrderedCancelAddMonoid.le_of_add_le_add_left a b c h
+
+example {N : Type u} [Aim.NaturalNumbers N] {a b c : N} (h : a + b ≤ a + c) :
+    b ≤ c := by
+  exact le_of_add_le_add_left_test h
+
+example (a b c : Aim.LeanNat) (h : a + b ≤ a + c) : b ≤ c := by
+  exact le_of_add_le_add_left_test h
+
+-- The short names of the laws of `+` reach the natural numbers. Outside
+-- `namespace NaturalNumbers` the name `add_comm` is the law.
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N) : a + b = b + a := by
+  exact Aim.add_comm a b
+
+example {N : Type u} [Aim.NaturalNumbers N] (a b c : N) :
+    a + b + c = a + (b + c) := by
+  rw [Aim.add_assoc]
 
 -- ## The short names of the laws of the order reach the natural numbers
 

@@ -357,7 +357,7 @@ proposition coneLE_add_right {F : Type u} [Field F]
         _ = (b + c) + (-c + -a)                := by rw [neg_add_rev]
         _ = ((b + c) + -c) + -a                := (IsAddAssoc.add_assoc _ _ _).symm
         _ = (b + (c + -c)) + -a                := by rw [IsAddAssoc.add_assoc b c (-c)]
-        _ = (b + 0) + -a                       := by rw [IsAddNeg.add_neg]
+        _ = (b + 0) + -a                       := by rw [IsAddNegCancel.add_neg_cancel]
         _ = b + -a                             := by rw [add_zero]
         _ = b - a                              := (sub_eq_add_neg b a).symm
     rw [heq]
@@ -414,7 +414,7 @@ theorem coneLT_positiveCone_iff {F : Type u} [OrderedField F]
     exact hlt
   · intro hab
     have hlt := add_lt_add_left hab (-a)
-    rw [IsAddNeg.add_neg, ← sub_eq_add_neg] at hlt
+    rw [IsAddNegCancel.add_neg_cancel, ← sub_eq_add_neg] at hlt
     exact hlt
 
 /-- The order defined by the positive elements of an ordered field is the

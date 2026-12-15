@@ -178,7 +178,7 @@ theorem add_le_add_left {N : Type u} [NaturalNumbers N] (a b : N) :
   rw [add_assoc, add_comm d c, ← add_assoc]
 
 /-- Adding on the right keeps `≤`, as a law. -/
-instance {N : Type u} [NaturalNumbers N] : IsAddLEAddRight N :=
+instance {N : Type u} [NaturalNumbers N] : IsAddLEAddLeft N :=
   ⟨add_le_add_left⟩
 
 end NaturalNumbers

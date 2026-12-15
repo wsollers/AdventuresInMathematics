@@ -995,7 +995,7 @@
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
         "lean": "Aim/Algebra/Laws/Operation.lean",
-        "declaration": "IsAddNeg.add_neg"
+        "declaration": "IsAddNegCancel.add_neg_cancel"
       },
       "prerequisites": []
     },
@@ -1190,7 +1190,7 @@
       "source": {
         "tex": "output/pdf/ordered_field_reference.tex",
         "lean": "Aim/Algebra/Laws/Ordered.lean",
-        "declaration": "IsAddLEAddRight.add_le_add_right"
+        "declaration": "IsAddLEAddLeft.add_le_add_left"
       },
       "prerequisites": []
     },

@@ -2059,6 +2059,73 @@ Listing an item does not authorize work on it in an unrelated task.
   The zero-based forms wait for the zero-based arithmetic, which since
   4 December 2026 is not on the Landau track.
 
+## NAT-003 — Divisibility, primes and division with a remainder, after Olmsted
+
+- **Status:** done (15 December 2026). The definitions are written and the
+  theorems are stated; the proofs are learner exercises, tracked by
+  `sorry`.
+- **Asked for:** by the user on 15 December 2026: "Just get div properly
+  introduced", with a list of definitions and theorems that is Olmsted,
+  *The Real Number System*, §401 to §403; then "We also need finite, and
+  infinite sequences of N, arithmetic, geometric sequences/series"
+  (§313 and §314); then, of the GCD and the LCM, that they may be needed
+  (§408).
+- **Completion condition:** each definition and theorem of the list is
+  written or stated under `Aim/`, `lake build` passes, and a file under
+  `tests/` uses each definition. Met.
+- **Files:**
+  - [Aim/Algebra/Divisibility.lean](Aim/Algebra/Divisibility.lean): `∣`,
+    `dvd_def`, `IsDivisor`, `IsFactor`, `IsMultiple`, `Even`, `Odd`.
+  - [Aim/Algebra/Theorems/Divisibility.lean](Aim/Algebra/Theorems/Divisibility.lean):
+    the laws of `∣`, each on the lowest structure that has its laws
+    (14 statements).
+  - [Theorems/WellOrdering.lean](Aim/NumberSystems/NaturalNumbers/Theorems/WellOrdering.lean):
+    every non-empty set of natural numbers has a least element
+    (1 statement). Not on the user's list; Olmsted's proofs cite it.
+  - [Theorems/Divisibility.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Divisibility.lean):
+    §401, `Composite`, `Prime`, the least divisor, a prime divisor,
+    infinitely many primes, a product of primes (14 statements).
+  - [Theorems/LowestTerms.lean](Aim/NumberSystems/NaturalNumbers/Theorems/LowestTerms.lean):
+    §402, `Coprime`, `RelativelyPrime`, `InLowestTerms` (4 statements).
+  - [Theorems/Division.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Division.lean):
+    §403, the Archimedean property, `IsQuotientRemainder`, `IsQuotient`,
+    `IsRemainder`, the Fundamental Theorem of Euclid, even or odd
+    (6 statements).
+  - [Theorems/GCD.lean](Aim/NumberSystems/NaturalNumbers/Theorems/GCD.lean):
+    §408, `IsGCD`, `IsLCM` (7 statements).
+  - [Sequences/FiniteSequences.lean](Aim/Analysis/Sequences/FiniteSequences.lean):
+    §313, `FiniteSequence`, `Sequence.firstTerms`.
+  - [Sequences/PartialSums.lean](Aim/Analysis/Sequences/PartialSums.lean):
+    `Sequence.partialSum`, `Sequence.partialProd` and their four equations,
+    proved.
+  - [Sequences/Progressions.lean](Aim/Analysis/Sequences/Progressions.lean):
+    §314, `Sequence.IsArithmetic`, `Sequence.IsGeometric`, the two sum
+    theorems (6 statements).
+  - [tests/Divisibility.lean](tests/Divisibility.lean).
+- **Evidence (15 December 2026):** `lake build` passes (276 jobs); the 18
+  files under `tests/` compile; `check_conventions.py` passes (301 files);
+  the validation project builds (465 jobs). 52 statements are open. Nine
+  declarations are proved: `dvd_def`, the four equations of the sum and the
+  product, and their private helpers.
+- **Not decided** (none is a commitment):
+  1. Functions in place of predicates: `/` and `%` on the natural numbers,
+     `gcd`, `lcm`, and the least divisor (`Nat.minFac` in Mathlib). Each
+     would be chosen from an existence theorem whose proof is open, or
+     computed by the construction.
+  2. Arithmetic and geometric sequences in an ordered field, as Olmsted
+     states them. They need the laws of `natCast` and a power of a field
+     element with an exponent in `N`.
+  3. "The set of primes is infinite" with `Set.Infinite` (CARD-001).
+  4. A module under `validation/mathlib` that these definitions agree with
+     Mathlib's `Nat.Prime`, `Nat.Coprime`, `Nat.gcd` and `Nat.lcm`.
+  5. Olmsted §404 (a prime that divides a product), §405 to §407 (unique
+     factorization, the Euclidean algorithm). The user: "I think we dont
+     have to go further."
+- **Depends on:** `partialSum` and `partialProd` are built with `recurse`,
+  so their equations depend on the recursion theorem of
+  [Recursion.lean](Aim/PeanoSystem/Theorems/Recursion.lean), whose proof is
+  open (IND-001).
+
 ## ALG-001 — The algebra hooked up to the number systems
 
 - **Status:** active (direction given by the user on 4 December 2026; the
@@ -2390,6 +2457,119 @@ Listing an item does not authorize work on it in an unrelated task.
 - **State today:** no isomorphism of fields is defined under `Aim/`, so
   nothing is wrong yet.
 - **Context:** working notes, [Q246](Aim/Topology/Topology/NOTES.md).
+
+## ALG-005 — Arithmetic lemmas filed by law and by rung
+
+- **Status:** active. Planned on 15 December 2026 ("Ok, We will fix this
+  today. But do it smartly. Develop a design with an example ... Lets plan
+  first"); steps 1 to 3 of the design's order of work were written the
+  same day on his word ("Yes, write them"). Steps 4 to 6 are not started
+  and not authorized.
+- **Done, steps 1 to 3 (15 December 2026):**
+  - *Law names.* In [Theorems/Operation.lean](Aim/Algebra/Theorems/Operation.lean):
+    the short names `add_assoc`, `add_comm`, `mul_assoc`, `mul_comm`,
+    `one_mul`, `mul_add`, `add_neg_cancel`, `mul_inv_cancel₀`; ERRATA E-01
+    finished for `neg_add_cancel`, `mul_one`, `add_mul`; three laws and
+    their classes renamed to Mathlib's lemma names:
+    `IsAddNegCancel.add_neg_cancel` (was `IsAddNeg.add_neg`),
+    `IsNegAddCancel.neg_add_cancel` (was `IsNegAdd.neg_add`),
+    `IsAddLEAddLeft.add_le_add_left` (was
+    `IsAddLEAddRight.add_le_add_right`). The classes were renamed on his
+    word: "Make the names match correctly. Like IsAddNegCancel etc is
+    fine. Change the names and citations and flashcards." 138 citations in
+    30 files, name only. Entries of this backlog dated before
+    15 December 2026, and the working notes, keep the old names.
+  - *Classes.* `CommRing` ([Structures/Ring.lean](Aim/Algebra/Structures/Ring.lean));
+    `LinearOrder` ([Orders/LinearOrder.lean](Aim/OrderTheory/Orders/LinearOrder.lean));
+    the three mixins ([Structures/Ordered.lean](Aim/Algebra/Structures/Ordered.lean)).
+  - *Certificates.* An abelian group has cancellation
+    ([Theorems/Group.lean](Aim/Algebra/Theorems/Group.lean)); the converse
+    law from cancellation ([Theorems/Ordered.lean](Aim/Algebra/Theorems/Ordered.lean));
+    a field is a `CommRing`; an ordered field is a `LinearOrder`, an
+    `IsOrderedAddMonoid` and an `IsStrictOrderedRing`
+    ([OrderedField/Satisfies/](Aim/Algebra/Theorems/OrderedField/Satisfies/SatisfiesAggregator.lean));
+    the natural numbers are a `LinearOrder` and an `IsOrderedAddMonoid`
+    (`NaturalNumbers/Satisfies/`).
+  - *`Sub` at the group.* Defined once in
+    [Structures/Group.lean](Aim/Algebra/Structures/Group.lean); the
+    field's own removed; the field's certificate that it is an abelian
+    group moved to [Structures/Field.lean](Aim/Algebra/Structures/Field.lean).
+  - *Evidence.* `lake build` passes (266 jobs); the 17 files under
+    `tests/` compile, with new checks in `tests/Algebra.lean` and
+    `tests/NaturalNumbers.lean`; `check_conventions.py`, the notation
+    check and the flashcard validator pass; the validation project builds.
+    No `sorry` added; no proof edited beyond the renamed citations.
+  - *Differs from the design as agreed:* `IsStrictOrderedRing` also asks
+    `0 ≠ 1` (Mathlib's `Nontrivial`), so the natural numbers need three
+    theorems, not two; the mixins are in `Structures/`, not `Laws/`.
+  - *Not fully proved:* the certificate that an ordered field is an
+    `IsStrictOrderedRing` rests on `sorryAx`, through `sub_pos` and
+    `mul_self_nonneg`, which are open exercises.
+- **The point:** an arithmetic lemma is stated for a list of law classes
+  (`Theorems/Operation.lean`), for `[Field F]` or `[OrderedField F]` (389
+  lemmas), or for the natural numbers, and no lemma is stated for a middle
+  bundle. Working notes, Q367.
+- **Design:** [laws, rungs and certificates](architecture/algebra-laws-rungs-certificates.md),
+  with [a diagram](architecture/assets/algebra-ladder.svg).
+  A law has a class and a short name that asks for that class only; a
+  derived lemma asks for its rung; a number system proves the laws of its
+  highest rung and has every derived lemma below it.
+- **Decided 15 December 2026, by the user: the names are Mathlib's** ("For
+  these it is important that the naming match mathlibs as close as
+  possible. So lets go with mathlibs names"). Looked up in the pinned
+  Mathlib that day: it has no ordered bundle (`OrderedCommRing`,
+  `LinearOrderedField` and eleven more are absent), and writes an ordered
+  structure as three binders. So the design's four ordered bundles are
+  dropped. New classes: `CommRing`, `LinearOrder`, and the mixins
+  `IsOrderedAddMonoid`, `IsOrderedCancelAddMonoid`, `IsStrictOrderedRing`.
+  A lemma of an ordered abelian group asks
+  `[AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]`. Class fields
+  take Mathlib's lemma names (`add_neg_cancel`, `neg_add_cancel`,
+  `add_le_add_left`). That the ordered rungs follow Mathlib's spelling is
+  Claude's reading of his words.
+- **Scope:** the six steps of the design's "Order of work". It takes in
+  ALG-001 gap 1 (a bundle that joins `+` and `≤`), ERRATA E-01 for
+  multiplication, E-02 and E-04, and ALG-002.
+- **Completion condition:** to be set when the design is agreed.
+  Proposed: the rungs and their certificates are in `Structures/`; every
+  lemma under `Aim/Algebra/Theorems/` is a law, a derivation or a derived
+  lemma at one rung; the natural numbers have a certificate at their
+  highest rung; `tests/` applies one derived lemma of each ordered rung to
+  the natural numbers or to a structure that is not a field; `lake build`
+  and `python scripts/check_conventions.py` pass.
+- **Evidence for the design:** two scratch files compiled against the
+  project on 15 December 2026 with no error, the second in Mathlib's
+  spelling: the five new classes, a derivation of
+  `le_of_add_le_add_left` from cancellation, seven certificates, two
+  derived lemmas with proofs, and their use on the natural numbers,
+  `LeanNat`, an ordered field and
+  `[CommRing Z] [LinearOrder Z] [IsStrictOrderedRing Z]`. The second file
+  did not compile until a group was declared a cancellative monoid, which
+  the project lacks. Not compiled: `IsStrictOrderedRing` for the natural
+  numbers; removing the field's own `Sub`; the class-field renames.
+- **Decided 15 December 2026, by the user: the folder.** He proposed
+  "an Arithmetic/Addition etc.... where we would prove them all", and to
+  the question of where and when answered "Yes": the derived lemmas go in
+  `Aim/Algebra/Arithmetic/`, one folder for each operation, and a lemma
+  moves there after its binders have changed. The arithmetic of
+  `Theorems/Operation.lean` and `Theorems/Field.lean` goes with the 323
+  of `Theorems/OrderedField/`. Working notes, Q370 and Q371.
+- **Not decided:** whether `LinearOrder` stays beside `TotalOrder` (built
+  that way, on Claude's recommendation) or replaces it; whether
+  `OrderedField` stays as the contract and as the binder of the lemmas
+  that divide (kept for now); the class names that match their own law
+  but not Mathlib's: `IsAddLeftCancel`, `IsAddRightCancel`, and the
+  inverse for `*` (`IsMulInvCancel`, `IsMulInv`, `IsInvMul`); who writes the binder
+  changes on proved lemmas (step 4); the file names inside each
+  operation's folder; the three theorems the natural numbers still need
+  (`zero_le_one`, `zero_ne_one`, `mul_lt_mul_of_pos_left`).
+- **The diagram** is generated by
+  [scripts/render_algebra_ladder.py](scripts/render_algebra_ladder.py),
+  which takes its layout from the sibling repository `appsec-review` and
+  is run with that repository's Python.
+- **Constraint:** the rule "prove before scaffolding". Steps 1 to 3 added
+  definitions and one-line proofs and no hole. Step 5 adds three
+  statements for the natural numbers.
 
 ## RAT-001 — The rational numbers as a declared contract
 

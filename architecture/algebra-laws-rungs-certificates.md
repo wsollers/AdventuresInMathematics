@@ -1,0 +1,603 @@
+# Algebra: laws, rungs and certificates
+
+Written 15 December 2026, revised the same day for Mathlib's names. Steps
+1 to 3 of its order of work were written into `Aim/` that day, on the
+user's word; the section "Done" says what was built and where it differs
+from the text above it. Backlog item:
+[ALG-005](../TODO.md#alg-005--arithmetic-lemmas-filed-by-law-and-by-rung).
+
+## Asked for
+
+The user, 15 December 2026: "Develop a design with an example that will
+allow us to have common names in Algebra as a stable interface, think
+add_comm where each constructed number would have to prove they satisfy
+them. Then the moer generaic things like add_left etc. across our
+[Field][orderedFieled] etc... as well as our [Add][..Cancelable...] etc.
+Lets plan first".
+
+And of the names, later that day: "For these it is important that the
+naming match mathlibs as close as possible. So lets go with mathlibs
+names."
+
+## What is wrong today
+
+An arithmetic lemma is stated in one of three ways, and nothing says which.
+
+| Where | Hypothesis | Lemmas |
+|---|---|---:|
+| [Operation.lean](../Aim/Algebra/Theorems/Operation.lean) | a list of law classes, up to nine | 80 |
+| [Field.lean](../Aim/Algebra/Theorems/Field.lean) | `[Field F]` | 66 |
+| `Theorems/OrderedField/` | `[OrderedField F]` | 323 |
+| `NumberSystems/NaturalNumbers/Theorems/` | the contract, in `namespace NaturalNumbers` | its own |
+
+No lemma asks for a middle bundle, though five exist. Nothing joins an
+order to `+` or `*` below the ordered field, and there is no ring. So the
+integers, when they come, can use none of the 389 lemmas stated for a
+field.
+
+## The design: three kinds of statement
+
+Every arithmetic statement is one of three kinds. Its kind fixes what it
+may assume and where it lives.
+
+| Kind | What it is | It assumes | Example |
+|---|---|---|---|
+| **Law** | one equation or inequality that a structure is asked to have | exactly its own class | `add_comm` asks `[Add X] [IsAddComm X]` |
+| **Derivation** | a proof of one law from other laws, followed by the instance | exactly what its proof uses | `add_zero_of_add_comm`, then `instance : IsAddZero X` |
+| **Derived lemma** | everything else | its rung, as Mathlib spells it | `add_left_comm` asks `[AddCommMonoid X]` |
+
+A **rung** is a bundle in `Structures/`: a class that `extends` law classes
+and lower rungs and has no field of its own.
+
+A **certificate** is an instance with no field written by hand: a number
+system at its highest rung, or one rung at the rung below.
+
+The laws are the stable interface. A number system proves each law of its
+rung once, in its own namespace, and declares the instance on the next
+line. That is the whole of its duty to the algebra. Every derived lemma at
+or below its rung then applies to it under the lemma's one name.
+
+This is the pattern [OrderRelations.lean](../Aim/OrderTheory/OrderRelations.lean)
+already follows for `le_refl`, `le_trans`, `le_antisymm` and `le_total`,
+and that finding E-01 put in place for `add_zero`, `zero_add` and the two
+cancellations. The design applies it to the rest.
+
+### Why a rung and not a list of laws
+
+A lemma stated for a list of laws is the most general, and it is what
+`Operation.lean` does. Three costs: the binder line is as long as the
+definition of an abelian group and is repeated on every lemma; it does not
+say which structure the lemma belongs to; and a lemma that cites another
+must carry the union of both lists. A rung names the structure once.
+
+What is given up: a structure that has the laws but no certificate cannot
+use a derived lemma. Checked: a bare `[Add X] [Zero X] [IsAddAssoc X]
+[IsAddComm X] [IsZeroAdd X] [IsAddZero X]` is refused by a lemma that asks
+`[AddCommMonoid X]`. The remedy is one line, the certificate. Laws and
+derivations still accept the bare list.
+
+## The ladder, with Mathlib's names
+
+![The algebra ladder](assets/algebra-ladder.svg)
+
+The names were looked up in the pinned Mathlib (`validation/mathlib`, Lean
+v4.32.1, Mathlib revision `520045ab`) on 15 December 2026.
+
+**Mathlib has no ordered bundle.** `OrderedAddCommGroup`,
+`OrderedCommRing`, `LinearOrderedCommRing`, `LinearOrderedField` and nine
+more of that family are absent from the pinned Mathlib. An ordered
+structure is written there as three binders: the algebra, the order, and a
+mixin that says the two agree. So "Mathlib's names" for the ordered rungs
+means that spelling, and the four ordered bundles of the first draft are
+dropped. (That "Mathlib's names" means this is Claude's reading of his
+words.)
+
+| Part | Mathlib's name | In the project today | Change |
+|---|---|---|---|
+| algebra | `AddCommMonoid`, `AddCancelCommMonoid`, `AddCommGroup`, `CommSemiring`, `Field` | the same names | none |
+| algebra | `CommRing` | none | **add** |
+| order | `LinearOrder` | `TotalOrder` and `LEDecidable`, two classes | **add** `LinearOrder` as the two together |
+| mixin | `IsOrderedAddMonoid`: `a ≤ b → a + c ≤ b + c` | `IsAddLEAddLeft` (then named `IsAddLEAddRight`), on bare `+` and `≤` | **add**; the bare law stays under the contracts |
+| mixin | `IsOrderedCancelAddMonoid`: and `a + b ≤ a + c → b ≤ c` | none | **add**; derived where there is cancellation |
+| mixin | `IsStrictOrderedRing`: and `0 ≤ 1`, `0 ≠ 1`, `b < c → 0 < a → a * b < a * c` | `IsMulPos` | **add** |
+
+What each number system reaches:
+
+| | algebra | order | mixin |
+|---|---|---|---|
+| ℕ | `CommSemiring`, `AddCancelCommMonoid` | `LinearOrder` | `IsStrictOrderedRing` |
+| ℤ | `CommRing` | `LinearOrder` | `IsStrictOrderedRing` |
+| ℚ | `Field` | `LinearOrder` | `IsStrictOrderedRing` |
+| ℝ | `Field` | `LinearOrder`, order complete | `IsStrictOrderedRing` |
+
+Mathlib declares `IsStrictOrderedRing` for each of `ℕ`, `ℤ`, `ℚ` and `ℝ`;
+checked by `inferInstance`.
+
+### The filing rule
+
+Read the symbols in the statement.
+
+| The statement mentions | Binders |
+|---|---|
+| `+`, `0` | `[AddCommMonoid X]`; `[AddCancelCommMonoid X]` if a summand is cancelled |
+| and `-a` or `a - b` | `[AddCommGroup X]` |
+| `+` and `*` | `[CommSemiring X]` |
+| `+`, `*` and `-a` | `[CommRing X]` |
+| `a⁻¹` or `a / b` | `[Field F]` |
+| any of the above and `≤`, `<`, `max`, `min`, `abs` | the same, then `[LinearOrder X]`, then `[IsOrderedAddMonoid X]` if only `+` meets the order, `[IsStrictOrderedRing X]` if `*` does |
+
+A proof may need more than its statement shows. Then the lemma goes up, and
+a comment says which law forced it.
+
+Mathlib files many lemmas lower than this. Its `sub_nonneg` asks
+`[AddGroup α] [LE α] [AddRightMono α]`. The project's rule is coarser on
+purpose: six algebra rungs, one order, three mixins. Where Mathlib is at
+the same height the binders agree word for word, apart from Mathlib's
+`PartialOrder` where it does not need totality:
+`neg_le_neg` is `[AddCommGroup α] [PartialOrder α] [IsOrderedAddMonoid α]`.
+
+## The worked example
+
+Compiled on 15 December 2026 against the project, in two scratch files
+that are not kept: first with four ordered bundles, then in Mathlib's
+spelling. What follows is the second.
+
+**A law and its short name.** The class exists; the short name is new.
+
+```lean
+theorem add_comm {X : Type u} [Add X] [IsAddComm X] (a b : X) :
+    a + b = b + a := by
+  exact IsAddComm.add_comm a b
+```
+
+It applies, as `add_comm a b`, to a bare `[Add X] [IsAddComm X]`, to
+`[AddCommMonoid X]`, `[AddCommGroup X]`, `[Field F]`, `[OrderedField F]`,
+`[CompleteOrderedField F]`, `[NaturalNumbers N]` and `LeanNat`.
+
+Inside `namespace NaturalNumbers` the name `add_comm` still means the
+theorem proved by induction, `NaturalNumbers.add_comm`. Outside it means
+the law. The two do not collide.
+
+**The new classes.**
+
+```lean
+class CommRing (X : Type u)
+    extends CommSemiring X, AddCommGroup X
+
+class LinearOrder (X : Type u)
+    extends TotalOrder X, LEDecidable X
+
+class IsOrderedAddMonoid (X : Type u) [AddCommMonoid X] [Preorder X] : Prop where
+  add_le_add_left : ∀ a b : X, a ≤ b → ∀ c : X, a + c ≤ b + c
+
+class IsOrderedCancelAddMonoid (X : Type u) [AddCommMonoid X] [Preorder X] : Prop
+    extends IsOrderedAddMonoid X where
+  le_of_add_le_add_left : ∀ a b c : X, a + b ≤ a + c → b ≤ c
+
+class IsStrictOrderedRing (X : Type u) [CommSemiring X] [PartialOrder X] : Prop
+    extends IsOrderedCancelAddMonoid X, IsZeroNeOne X where
+  zero_le_one : (0 : X) ≤ 1
+  mul_lt_mul_of_pos_left : ∀ a : X, 0 < a → ∀ b c : X, b < c → a * b < a * c
+```
+
+`IsZeroNeOne` was added when the class was written into `Aim/`. Mathlib's
+class has `Nontrivial`, and without `0 ≠ 1` the rung cannot prove `0 < 1`.
+
+**A derivation.** With cancellation and a total order, the converse law
+follows, so no number system has to prove it.
+
+```lean
+theorem le_of_add_le_add_left_of_cancel {X : Type u}
+    [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X]
+    (a b c : X) (h : a + b ≤ a + c) : b ≤ c := by
+  rcases le_total b c with hbc | hcb
+  · exact hbc
+  · have h1 : c + a ≤ b + a := IsOrderedAddMonoid.add_le_add_left c b hcb a
+    rw [add_comm c a, add_comm b a] at h1
+    have heq : a + b = a + c := le_antisymm h h1
+    have hbc : b = c := add_left_cancel a b c heq
+    rw [hbc]
+    exact le_refl c
+
+instance {X : Type u} [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] :
+    IsOrderedCancelAddMonoid X :=
+  { le_of_add_le_add_left := le_of_add_le_add_left_of_cancel }
+```
+
+**The certificates.**
+
+```lean
+instance {X : Type u} [AddCommGroup X] : AddCancelCommMonoid X := { }
+instance {F : Type u} [Field F] : CommRing F := { }
+instance {F : Type u} [OrderedField F] : LinearOrder F := { }
+instance {F : Type u} [OrderedField F] : IsOrderedAddMonoid F :=
+  ⟨IsAddLEAddLeft.add_le_add_left⟩
+instance {F : Type u} [OrderedField F] : IsStrictOrderedRing F :=
+  { zero_le_one := zero_le_one
+    mul_lt_mul_of_pos_left := fun _ ha _ _ hbc => mul_lt_mul_of_pos_left hbc ha }
+instance {N : Type u} [NaturalNumbers N] : LinearOrder N := { }
+instance {N : Type u} [NaturalNumbers N] : IsOrderedAddMonoid N :=
+  ⟨IsAddLEAddLeft.add_le_add_left⟩
+```
+
+The first line was missing from the project and the example did not
+compile without it: an abelian group has cancellation, and
+[Group.lean](../Aim/Algebra/Structures/Group.lean) records that the
+instance was never declared.
+
+**Two derived lemmas, with the binders Mathlib would write.**
+
+```lean
+theorem add_lt_add_left {X : Type u}
+    [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
+    (hab : a < b) (c : X) : a + c < b + c := by
+  rw [IsLTIffLENotLE.lt_iff_le_not_le] at hab ⊢
+  have hle : a + c ≤ b + c := IsOrderedAddMonoid.add_le_add_left a b hab.1 c
+  refine ⟨hle, ?_⟩
+  intro hge
+  have heq : a + c = b + c := le_antisymm hle hge
+  have hab' : a = b := add_right_cancel c a b heq
+  apply hab.2
+  rw [hab']
+  exact le_refl b
+
+theorem sub_nonneg {X : Type u}
+    [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X} :
+    0 ≤ a - b ↔ b ≤ a := by
+  constructor
+  · intro h
+    have h1 := IsOrderedAddMonoid.add_le_add_left 0 (a - b) h b
+    rw [zero_add, sub_add_cancel] at h1
+    exact h1
+  · intro h
+    have h1 := IsOrderedAddMonoid.add_le_add_left b a h (-b)
+    rw [IsAddNegCancel.add_neg_cancel] at h1
+    exact h1
+```
+
+`add_lt_add_left` uses cancellation where the ordered-field proof uses
+negation. That is what lets the natural numbers have it.
+
+**What each reaches**, each compiled as an `example`:
+
+| Lemma | ℕ (any system) | `LeanNat` | `OrderedField` | `CompleteOrderedField` | `[CommRing Z] [LinearOrder Z] [IsStrictOrderedRing Z]` |
+|---|:-:|:-:|:-:|:-:|:-:|
+| `add_lt_add_left` | yes | yes | yes | | yes |
+| `sub_nonneg` | | | yes, by `exact` | yes, by `rw` | yes |
+
+A blank is "not tried". `#print axioms` shows no `sorryAx` under the two
+lemmas or the derivation. `abs` defined at `[AddCommGroup X]
+[LinearOrder X]` as `max x (-x)` is today's `abs` on an ordered field by
+`rfl`. The certificate `IsStrictOrderedRing F` cites the project's
+`zero_le_one` and `mul_lt_mul_of_pos_left`, and is as proved as they are.
+
+## Two points the example turned up
+
+### Subtraction is defined once, at the group
+
+Today `a - b` is defined for `[Field F]` in
+[Structures/Field.lean](../Aim/Algebra/Structures/Field.lean), and a group
+has none. A lemma about `-` at the group rung needs it there.
+
+Done: one instance, `instance [AddGroup X] : Sub X := ⟨fun a b => a + -b⟩`,
+in `Structures/Group.lean`, and the field's own removed. A field has it
+through its certificate. This keeps the rule of `AGENTS.md`: a
+construction supplies `-x` and never its own `Sub`.
+
+The first attempt left the field's certificate in `Theorems/Field.lean`,
+and two files that import only `Structures/Field.lean` lost `a - b`
+(`Structures/PositiveCone.lean`, `Analysis/Sequences/CauchySequences.lean`).
+So the certificate `instance [Field F] : AddCommGroup F` moved to
+`Structures/Field.lean`, straight after the class, and that file imports
+`Theorems/Operation.lean` for the two laws a field is not given. Every
+file that has a field has `a - b`, as before. With that, the whole library
+builds and no proof was edited.
+
+Division stays at the field. No rung below it has `a⁻¹`.
+
+### The natural numbers need a law the ordered field does not state
+
+`OrderedField` has `mul_pos` as its one law joining `*` and `<`. In a ring
+that gives `b < c → 0 < a → a * b < a * c` through `c - b`. The natural
+numbers have no `c - b`, so there the second statement has to be proved
+directly. It is the law Mathlib put in `IsStrictOrderedRing`, for the same
+reason, and for ℕ it is Landau's Theorem 32 (from memory; not
+page-checked).
+
+## What a number system proves
+
+The laws of its highest rung, and nothing else. For the natural numbers:
+
+| Law | State in `NaturalNumbers/` |
+|---|---|
+| `add_assoc`, `add_comm`, `zero_add`, `add_zero` | proved, instances declared |
+| `add_left_cancel`, `add_right_cancel` | proved, instances declared |
+| `mul_assoc`, `mul_comm`, `one_mul`, `mul_one` | proved, instances declared |
+| `mul_add`, `add_mul`, `zero_mul`, `mul_zero` | proved, instances declared |
+| `le_refl`, `le_trans`, `le_antisymm`, `le_total`, `lt_iff_le_not_le` | proved, instances declared |
+| `add_le_add_left` (`a ≤ b → a + c ≤ b + c`) | proved, instance declared |
+| `le_of_add_le_add_left` | free, by the derivation above |
+| `zero_le_one` | **not stated** |
+| `zero_ne_one` | **not stated** |
+| `mul_lt_mul_of_pos_left` | **not stated** |
+
+So the natural numbers have `[AddCancelCommMonoid N] [LinearOrder N]
+[IsOrderedCancelAddMonoid N]` today with no new theorem, and are three
+theorems from `IsStrictOrderedRing`. Their own theorems stay where they
+are, in `namespace NaturalNumbers`: they are the proofs the instances cite.
+Nothing is deleted.
+
+The integers will prove these and `add_neg_cancel`. The rationals add
+`mul_inv_cancel₀` and `zero_ne_one`. The real numbers add completeness.
+
+## Where the project will still differ from Mathlib
+
+| Point | Mathlib | Project |
+|---|---|---|
+| a class for one law | none for most; `add_comm` belongs to `AddCommMagma` | `IsAddComm` and its fellows stay; the lemma names are Mathlib's |
+| cancellation classes | `IsLeftCancelAdd`, `IsRightCancelAdd` | `IsAddLeftCancel`, `IsAddRightCancel`; could be renamed |
+| `IsOrderedAddMonoid` | a second field `add_le_add_right`, with a default proof | one field; the other is a derived lemma |
+| `IsStrictOrderedRing` | over `[Semiring R]`; also `mul_lt_mul_of_pos_right`; `Nontrivial` | over `[CommSemiring X]`, the only semiring there is; the right side follows from commutativity; `0 ≠ 1` (`IsZeroNeOne`) in place of `Nontrivial` |
+| `LinearOrder` | also carries `max`, `min`, `compare`, decidable `=` and `<` | `TotalOrder` and `LEDecidable`; `max` and `min` defined from them as today |
+| `abs` | defined for `[Lattice α] [AddGroup α]` | for `[AddCommGroup X] [LinearOrder X]` |
+| an ordered field | `[Field α] [LinearOrder α] [IsStrictOrderedRing α]` | `OrderedField`, the contract (see "Not decided") |
+| the inverse of zero | `0⁻¹ = 0` | no value (decided 15 December 2026) |
+| explicit arguments | `add_left_cancel {a b c}` | `add_left_cancel (x y z)` in some lemmas |
+
+## What changes in the existing files
+
+| File | Change |
+|---|---|
+| `Laws/Operation.lean` | two classes and their fields renamed to Mathlib's lemma names: `IsAddNeg.add_neg` to `IsAddNegCancel.add_neg_cancel`, `IsNegAdd.neg_add` to `IsNegAddCancel.neg_add_cancel` |
+| `Laws/Ordered.lean` | `IsAddLEAddRight.add_le_add_right` renamed `IsAddLEAddLeft.add_le_add_left`, which is what Mathlib and the project's short name already call that statement |
+| `Structures/` | `CommRing` (`Ring.lean`); the three mixins (`Ordered.lean`: they ask for a structure, so they cannot be in `Laws/`, which imports nothing); `Sub` at the group |
+| `Theorems/Group.lean`, `Theorems/Ordered.lean` | new: a group declared a cancellative monoid; the derivation of the converse law |
+| `OrderTheory/Orders/` | `LinearOrder` |
+| `Theorems/Operation.lean` | the law short names that are missing (`add_comm`, `add_assoc`, `mul_comm`, `mul_assoc`, `one_mul`, `mul_add`, `add_neg_cancel`, `mul_inv_cancel₀`); E-01 finished for `mul_one`, `add_mul`, `neg_add_cancel`; each derived lemma's list of classes replaced by its rung |
+| `Theorems/Field.lean` | `mul_zero`, `neg_mul`, `mul_sub` and the like to `[CommRing X]`; inverse and division lemmas stay |
+| `OrderedField/Addition/` | `[AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X]` |
+| `OrderedField/Subtraction/`, `AbsoluteValue/` | `[AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]`; `abs_mul` at the ring, `abs_inv` and `abs_div` at the field |
+| `OrderedField/Multiplication/` | `[CommSemiring X]` or `[CommRing X]`, then `[LinearOrder X] [IsStrictOrderedRing X]` |
+| `OrderedField/Division/` | no change |
+
+In each lemma only the binders change. The name, the statement and every
+place that cites the lemma stay as they are, because an ordered field has
+an instance of each class. The flashcards, the reference sheet and the
+tactics name lemmas, not binders.
+
+An open proof costs nothing to move. A proved lemma must still compile
+with its new binders; if its proof cites a lemma that has not moved yet,
+it waits. So the files go in the order of their imports, lowest first.
+
+## Order of work
+
+Each step builds on its own and can be the last one done.
+
+1. **Law names.** The missing short names, E-01 finished, and the class
+   fields renamed to Mathlib's. One-line proofs; no hole.
+2. **Classes and certificates.** `CommRing`, `LinearOrder`, the three
+   mixins, the derivation of the converse law, and the certificates of the
+   example. Tests in `tests/Algebra.lean` and `tests/NaturalNumbers.lean`.
+   No hole.
+3. **`Sub` at the group.**
+4. **Binders, file by file**, in import order: `Operation.lean`,
+   `Addition/`, `Subtraction/`, `AbsoluteValue/`, `Field.lean`,
+   `Multiplication/`. `abs` moves to the group with its file (this closes
+   ALG-002).
+5. **The natural numbers at `IsStrictOrderedRing`:** three theorems.
+6. **The move** of each lemma into `Aim/Algebra/Arithmetic/`, after its
+   binders have changed.
+
+Steps 1 to 3 add definitions and one-line proofs only, and are done. Step 4
+is where a proof of the user's can stop compiling.
+
+## Evidence
+
+- Mathlib's names: two files compiled in `validation/mathlib`. One reports,
+  for each of 37 class names, whether the pinned Mathlib has it; one prints
+  the four mixin classes and `LinearOrder`, and the binders of ten lemmas.
+- The design: `lake env lean` on the scratch file in Mathlib's spelling
+  exits 0 with no error and no warning. It holds the five classes, the
+  derivation, seven certificates, two derived lemmas with proofs and ten
+  `example` lines.
+- The first draft's file, with four ordered bundles, also compiled; from it
+  come the checks on `add_comm` as a law, on the two `Sub` instances and
+  on the bare list of laws.
+
+Not compiled: `IsStrictOrderedRing` for the natural numbers; removing the
+field's `Sub`; the class-field renames; any change to a file under `Aim/`;
+a full build with a root `add_comm` present (a file that writes `add_comm`
+unqualified outside `namespace NaturalNumbers` could now mean the law).
+
+## Done: steps 1 to 3 (15 December 2026)
+
+The user: "Yes, write them".
+
+**Step 1, law names.** In `Theorems/Operation.lean`:
+
+- New short names, each asking for its class only: `add_assoc`, `add_comm`,
+  `mul_assoc`, `mul_comm`, `one_mul`, `mul_add`, `add_neg_cancel`,
+  `mul_inv_cancel₀`.
+- E-01 finished: `neg_add_cancel`, `mul_one` and `add_mul` now ask for
+  `IsNegAddCancel`, `IsMulOne` and `IsAddMul`. Their old proofs are the
+  derivations `neg_add_cancel_of_add_comm`, `mul_one_of_mul_comm` and
+  `add_mul_of_mul_comm`, and each instance cites its derivation.
+- Three laws renamed to Mathlib's lemma names, and their classes with
+  them, so that a class is still `Is` and the name of its law:
+
+  | Was | Is |
+  |---|---|
+  | `IsAddNeg.add_neg` | `IsAddNegCancel.add_neg_cancel` |
+  | `IsNegAdd.neg_add` | `IsNegAddCancel.neg_add_cancel` |
+  | `IsAddLEAddRight.add_le_add_right` | `IsAddLEAddLeft.add_le_add_left` |
+
+  The fields were renamed first and the classes later the same day, when
+  the user said: "Make the names match correctly. Like IsAddNegCancel etc
+  is fine. Change the names and citations and flashcards." 138 citations
+  in 30 files: the Lean sources, the tests, the flashcard deck, the two
+  TeX sources under `output/pdf/` and the documents that describe the
+  present state. Only the name changed in each. The working notes and the
+  backlog entries dated before that day keep the old names.
+
+Left as they were: `inv_mul_cancel` (the group law with `*`, still stated
+with commutativity) and the fields `IsMulInv.mul_inv`, `IsInvMul.inv_mul`
+and `IsMulInvCancel.mul_inv_cancel`.
+
+**Step 2, classes and certificates.**
+
+| File | Holds |
+|---|---|
+| `Structures/Ring.lean` | `CommRing` |
+| `Structures/Ordered.lean` | `IsOrderedAddMonoid`, `IsOrderedCancelAddMonoid`, `IsStrictOrderedRing` |
+| `OrderTheory/Orders/LinearOrder.lean` | `LinearOrder` |
+| `Theorems/Group.lean` | an abelian group is an `AddCancelCommMonoid` |
+| `Theorems/Ordered.lean` | `le_of_add_le_add_left_of_cancel` and its instance |
+| `Theorems/Field.lean` | a field is a `CommRing` |
+| `Structures/Field.lean` | an ordered field is a `LinearOrder` |
+| `Theorems/OrderedField/Satisfies/` | an ordered field is an `IsOrderedAddMonoid` and an `IsStrictOrderedRing` |
+| `NaturalNumbers/Satisfies/LinearOrder.lean`, `IsOrderedAddMonoid.lean` | the natural numbers are both |
+
+The three certificates of a mixin have names
+(`OrderedField.instIsOrderedAddMonoid`,
+`NaturalNumbers.instIsOrderedAddMonoid`,
+`OrderedField.instIsStrictOrderedRing`). Lean gave the first two the same
+automatic name and refused the second.
+
+**Step 3, `Sub` at the group.** As in "Subtraction is defined once" above.
+
+**How proved the certificates are** (`#print axioms`):
+
+| Certificate | Rests on |
+|---|---|
+| an ordered field is an `IsOrderedAddMonoid` | no axiom |
+| `le_of_add_le_add_left_of_cancel` | no axiom |
+| the natural numbers are an `IsOrderedAddMonoid` | `propext` only |
+| an ordered field is an `IsStrictOrderedRing` | `sorryAx`: it cites `mul_lt_mul_of_pos_left`, whose proof uses `sub_pos`, an open exercise, and `zero_le_one`, which rests on `mul_self_nonneg` |
+
+**Evidence.** `lake build` passes (266 jobs; 256 before). All 17 files
+under `tests/` compile; `tests/Algebra.lean` and
+`tests/NaturalNumbers.lean` have the new checks. `check_conventions.py`,
+`build_notation.py --check` and the flashcard validator pass. The
+validation project against Mathlib builds. No `sorry` was added and no
+proof was edited beyond the renamed citations.
+
+## The diagram
+
+[assets/algebra-ladder.svg](assets/algebra-ladder.svg) is generated by
+[scripts/render_algebra_ladder.py](../scripts/render_algebra_ladder.py).
+The positions and the routes of the arrows come from the compound Sugiyama
+layout of the sibling repository `appsec-review`
+(`appsec_review.threat_model.layout.layout_dfd`), so the script is run with
+that repository's Python:
+
+```powershell
+F:\repos\appsec-review\.venv\Scripts\python.exe scripts\render_algebra_ladder.py
+```
+
+That layout puts a node in one of four columns by its data-flow kind. It
+does not compute the layers from the arrows. The ladder is five deep, so
+`AddCommMonoid` and `AddCancelCommMonoid` share the first column.
+
+## The layout he proposed
+
+The user, 15 December 2026: "These let the operations be defined on the
+mixins where they belong and then we'd haev an Arithmetic/Addition
+etc.... where we would prove them all. then on Number Constructions
+1) prove our method of construction supported what is required (Like how N
+takes succ->Addition) 2. Prove that we have proven all of these for us to
+satisfy the algebraic contract?"
+
+Yes, with one correction: a mixin holds a law and no operation.
+
+| What | Where it comes from |
+|---|---|
+| `+`, `*`, `-a`, `a⁻¹`, `0`, `1` | the algebra rung; a construction supplies them |
+| `≤`, `<` | `LinearOrder`; a construction supplies them |
+| `a - b`, `abs a`, `a / b` | defined once, at the lowest rung that can state them: the group, the group with a linear order, the field |
+| that `+` or `*` respects `≤` or `<` | the mixin, a `Prop` with no data |
+
+```
+Aim/Algebra/
+  Laws/            one class for each law
+  Structures/      the rungs, and the mixins
+  Arithmetic/
+    Addition/        [AddCommMonoid X] ...  then  [LinearOrder X] [IsOrderedAddMonoid X]
+    Subtraction/     [AddCommGroup X] ...
+    Multiplication/  [CommSemiring X], [CommRing X] ...  then  [IsStrictOrderedRing X]
+    Division/        [Field F], [OrderedField F]
+    AbsoluteValue/   [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]
+
+Aim/NumberSystems/<System>/
+  Interface/       what a construction must supply
+  Constructions/   each construction, certified against the interface
+  Theorems/        step 1: each law proved, and its instance declared
+  Satisfies/       step 2: the certificates
+```
+
+The second half is the layout the natural numbers have today.
+
+**Step 1** is mathematics, and differs for each system: for ℕ, from `succ`
+and induction to the two equations of `+` and then its laws (Landau §2 to
+§4); for ℤ, from pairs of natural numbers. Each law is followed by its
+instance.
+
+**Step 2** is one instance with no field written by hand. Lean accepts it
+only if every law of the rung has an instance; when one is missing the
+error names it (seen in the example: "Fields missing:
+`le_of_add_le_add_left`"). So a certificate that compiles proves that
+every law is *stated and registered*. It does not prove that every law is
+*proved*: a `sorry` in a theorem passes through. `#print axioms` on the
+certificate shows `sorryAx` until the last law is proved, and a line in
+`tests/` can hold it to that.
+
+## Decided
+
+- **Names are Mathlib's** (the user, 15 December 2026). Read as: the
+  algebra rungs, the mixins, `LinearOrder`, the law names and the class
+  fields that carry them.
+- **The derived lemmas go in `Aim/Algebra/Arithmetic/`**, one folder for
+  each operation, and each lemma moves there after its binders have
+  changed (the user, 15 December 2026: "Yes"). This adds a step 6 to the
+  order of work: the move, with the flashcards and the documents that
+  name the old paths.
+
+## Not decided
+
+1. **`TotalOrder` and `LinearOrder`.** Add `LinearOrder` beside
+   `TotalOrder` as "total and decidable", as above, or rename `TotalOrder`.
+   Recommended: add it. Order theory has statements about a total order
+   that decide nothing.
+2. **`OrderedField`.** Mathlib has no name for it. Recommended: keep it as
+   the contract that a construction of ℚ or ℝ certifies against, the
+   textbook list of axioms, and let the lemmas that divide keep
+   `[OrderedField F]`. The other choice is Mathlib's three binders there
+   too.
+3. **Class names that still differ from Mathlib.** Each of these matches
+   its own law, so none is wrong by the project's rule; the law is not
+   Mathlib's name.
+   - `IsAddLeftCancel` and `IsAddRightCancel`. Mathlib's classes are
+     `IsLeftCancelAdd` and `IsRightCancelAdd`; the laws, `add_left_cancel`
+     and `add_right_cancel`, already agree.
+   - The inverse for `*`. The field's law is `IsMulInvCancel.mul_inv_cancel`
+     and Mathlib calls that statement `mul_inv_cancel₀`. The group's laws
+     are `IsMulInv.mul_inv` and `IsInvMul.inv_mul`, and Mathlib calls them
+     `mul_inv_cancel` and `inv_mul_cancel`. To follow Mathlib here the
+     name `IsMulInvCancel` would pass from the field's law to the group's,
+     so it is one decision and not three.
+4. **Who writes step 4.** The binder is not mathematics, but a proved
+   lemma that stops compiling is the user's proof.
+5. **The folder name.** `Theorems/OrderedField/` will hold lemmas of
+   several rungs. Renaming it touches the flashcards and the documents, as
+   ORD-004 did. **Proposed by the user, 15 December 2026:** "we'd haev an
+   Arithmetic/Addition etc.... where we would prove them all". Read as one
+   folder `Arithmetic/` with a subfolder for each operation, holding every
+   derived lemma of that operation at every rung: the 323 of
+   `Theorems/OrderedField/` and the arithmetic of `Theorems/Operation.lean`
+   and `Theorems/Field.lean`. See "The layout he proposed" above.
+   **Settled the same day** ("Yes"): the folder is
+   `Aim/Algebra/Arithmetic/`, and a lemma moves into it after its binders
+   have changed, so that it moves once. Still open under this point: the
+   names of the files inside each operation's folder.
+6. **The natural numbers' three theorems** in step 5 (`zero_le_one`,
+   `zero_ne_one`, `mul_lt_mul_of_pos_left`): who states them and who
+   proves them.

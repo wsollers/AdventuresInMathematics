@@ -16,7 +16,7 @@ stated there for vectors with any number of entries, and this file hands it
 to the class that asks for it:
 
 * four laws of addition give `IsAddComm`, `IsAddAssoc`, `IsZeroAdd` and
-  `IsAddNeg` on `R3 F`;
+  `IsAddNegCancel` on `R3 F`;
 * from those Lean assembles `AddCommGroup (R3 F)`;
 * four laws of scalar multiplication give `VectorSpaces.R3`.
 
@@ -41,7 +41,7 @@ instance {F : Type u} [CompleteOrderedField F] : IsAddAssoc (R3 F) := ⟨Vector.
 
 instance {F : Type u} [CompleteOrderedField F] : IsZeroAdd (R3 F) := ⟨Vector.zero_add⟩
 
-instance {F : Type u} [CompleteOrderedField F] : IsAddNeg (R3 F) := ⟨Vector.add_neg⟩
+instance {F : Type u} [CompleteOrderedField F] : IsAddNegCancel (R3 F) := ⟨Vector.add_neg⟩
 
 /-- `R3` is an abelian group under addition of vectors. -/
 instance R3.addCommGroup {F : Type u} [CompleteOrderedField F] : AddCommGroup (R3 F) :=

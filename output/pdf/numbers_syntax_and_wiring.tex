@@ -396,7 +396,7 @@ only their dependencies and propositions change.
 \code{IsMulComm X} & \code{Mul X} & multiplication commutes \\
 \code{IsZeroNeOne X} & \code{Zero X}, \code{One X} & the identities are distinct \\
 \code{IsZeroAdd X} & \code{Zero X}, \code{Add X} & zero is a left additive identity \\
-\code{IsAddNeg X} & \code{Zero X}, \code{Add X}, \code{Neg X} & each element plus its negation is zero \\
+\code{IsAddNegCancel X} & \code{Zero X}, \code{Add X}, \code{Neg X} & each element plus its negation is zero \\
 \code{IsOneMul X} & \code{One X}, \code{Mul X} & one is a left multiplicative identity \\
 \code{IsMulInvCancel X} & \code{Zero X}, \code{One X}, \code{Mul X}, \code{Inv X} & nonzero elements cancel with inverses \\
 \code{IsMulAdd X} & \code{Add X}, \code{Mul X} & left distributivity \\
@@ -405,7 +405,7 @@ only their dependencies and propositions change.
 \code{IsLEAntisymm X} & \code{LE X} & antisymmetry \\
 \code{IsLETotal X} & \code{LE X} & totality \\
 \code{IsLTIffLENotLE X} & \code{LE X}, \code{LT X} & strict order is \(\leq\) plus failure of reverse \(\leq\) \\
-\code{IsAddLEAddRight X} & \code{Add X}, \code{LE X} & right translation preserves order \\
+\code{IsAddLEAddLeft X} & \code{Add X}, \code{LE X} & right translation preserves order \\
 \code{IsMulPos X} & \code{Zero X}, \code{Mul X}, \code{LT X} & positive times positive is positive \\
 \code{IsOrderComplete F} & \code{LE F} & every inhabited, bounded-above predicate has a least upper bound \\
 \code{ArchimedeanProperty F} & \code{OrderedField F} & every value lies below a natural-number cast \\
@@ -485,7 +485,7 @@ to a reimplementation of core tactics.
 class Field (F : Type u)
     extends Zero F, One F, Add F, Mul F, Neg F, Inv F,
       IsZeroNeOne F,
-      IsAddAssoc F, IsAddComm F, IsZeroAdd F, IsAddNeg F,
+      IsAddAssoc F, IsAddComm F, IsZeroAdd F, IsAddNegCancel F,
       IsMulAssoc F, IsMulComm F, IsOneMul F, IsMulInvCancel F,
       IsMulAdd F
 \end{lstlisting}

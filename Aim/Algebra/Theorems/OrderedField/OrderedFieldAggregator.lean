@@ -4,6 +4,7 @@ import Aim.Algebra.Theorems.OrderedField.Multiplication.MultiplicationAggregator
 import Aim.Algebra.Theorems.OrderedField.Division.DivisionAggregator
 import Aim.Algebra.Theorems.OrderedField.Order.OrderAggregator
 import Aim.Algebra.Theorems.OrderedField.AbsoluteValue.AbsoluteValueAggregator
+import Aim.Algebra.Theorems.OrderedField.Satisfies.SatisfiesAggregator
 
 /-!
 # Ordered-field theorems

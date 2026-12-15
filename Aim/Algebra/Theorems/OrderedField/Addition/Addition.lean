@@ -19,14 +19,14 @@ universe u
 The name is Mathlib's: `left` says which summand changes, not the side the element is added on. -/
 corollary add_le_add_left {F : Type u} [OrderedField F] {a b : F}
     (hab : a ≤ b) (c : F) : a + c ≤ b + c := by
-  have hadd : a + c ≤ b + c := IsAddLEAddRight.add_le_add_right a b hab c
+  have hadd : a + c ≤ b + c := IsAddLEAddLeft.add_le_add_left a b hab c
   exact hadd
 
 /-- Adding the same element on the left preserves `≤`.
 The name is Mathlib's: `right` says which summand changes, not the side the element is added on. -/
 corollary add_le_add_right {F : Type u} [OrderedField F] {a b : F}
     (hab : a ≤ b) (c : F) : c + a ≤ c + b := by
-  have hadd : a + c ≤ b + c := IsAddLEAddRight.add_le_add_right a b hab c
+  have hadd : a + c ≤ b + c := IsAddLEAddLeft.add_le_add_left a b hab c
   rw [IsAddComm.add_comm a c] at hadd
   rw [IsAddComm.add_comm b c] at hadd
   exact hadd
@@ -35,10 +35,10 @@ corollary add_le_add_right {F : Type u} [OrderedField F] {a b : F}
 lemma le_of_add_le_add_right {F : Type u} [OrderedField F] {a b c : F}
     (h : a + c ≤ b + c) : a ≤ b := by
   have hadd : a + c + (-c) ≤ b + c + (-c) :=
-    IsAddLEAddRight.add_le_add_right (a + c) (b + c) h (-c)
+    IsAddLEAddLeft.add_le_add_left (a + c) (b + c) h (-c)
   rw [IsAddAssoc.add_assoc a c (-c)] at hadd
   rw [IsAddAssoc.add_assoc b c (-c)] at hadd
-  rw [IsAddNeg.add_neg] at hadd
+  rw [IsAddNegCancel.add_neg_cancel] at hadd
   rw [add_zero, add_zero]  at hadd -- do two add_zero rw on current
   exact hadd
 
@@ -82,7 +82,7 @@ proposition add_lt_add_right {F : Type u} [OrderedField F] {a b : F}
   rw [IsAddComm.add_comm c a] at hba
   rw [IsAddAssoc.add_assoc] at hba
   rw [IsAddAssoc.add_assoc] at hba
-  rw [IsAddNeg.add_neg] at hba
+  rw [IsAddNegCancel.add_neg_cancel] at hba
   rw [add_zero] at hba
   rw [add_zero] at hba
   have hne := ne_of_lt hab
@@ -93,8 +93,8 @@ proposition add_lt_add_right {F : Type u} [OrderedField F] {a b : F}
 lemma lt_of_add_lt_add_right {F : Type u} [OrderedField F] {a b c : F}
     (h : a + c < b + c) : a < b := by
   have hab := add_lt_add_left h (-c)
-  rw [IsAddAssoc.add_assoc, IsAddNeg.add_neg, add_zero] at hab
-  rw [IsAddAssoc.add_assoc, IsAddNeg.add_neg, add_zero] at hab
+  rw [IsAddAssoc.add_assoc, IsAddNegCancel.add_neg_cancel, add_zero] at hab
+  rw [IsAddAssoc.add_assoc, IsAddNegCancel.add_neg_cancel, add_zero] at hab
   exact hab
 
 /-- Adding the same element on the left reflects `<`. -/

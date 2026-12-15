@@ -92,7 +92,7 @@ simproc_decl cancelOpposites (_ + _) := fun e => do
     if k != i && k != j then rest := rest.push terms[k]!
   try
     -- `cancel : x + -x = 0`.
-    let cancel ← mkAppM `Aim.IsAddNeg.add_neg #[terms[i]!]
+    let cancel ← mkAppM `Aim.IsAddNegCancel.add_neg_cancel #[terms[i]!]
     let some (_, _, zero) := (← inferType cancel).eq? | return .continue
     if rest.isEmpty then
       let reorder ← mkFreshExprMVar (← mkEq e pairSum)

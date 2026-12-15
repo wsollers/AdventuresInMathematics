@@ -70,7 +70,7 @@ lemma add_nonpos {F : Type u} [OrderedField F] {a b : F}
 
 /-- The sum of two negative elements is negative.
 
-The axiom `a + -a = 0` is `IsAddNeg.add_neg`, a different statement. This
+The axiom `a + -a = 0` is `IsAddNegCancel.add_neg_cancel`, a different statement. This
 name is Mathlib's for the sign of a sum.
 
   ∀ a b : F,  a < 0 → b < 0 → a + b < 0 -/

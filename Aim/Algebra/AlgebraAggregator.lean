@@ -6,12 +6,18 @@ import Aim.Algebra.Laws.Ordered
 import Aim.Algebra.Structures.Monoid
 import Aim.Algebra.Structures.Group
 import Aim.Algebra.Structures.Semiring
+import Aim.Algebra.Structures.Ring
+import Aim.Algebra.Structures.Ordered
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Structures.PositiveCone
 import Aim.Algebra.Structures.VectorSpace
 import Aim.Algebra.Numerals
+import Aim.Algebra.Divisibility
 import Aim.Algebra.Theorems.Operation
 import Aim.Algebra.Theorems.BinaryOperation
+import Aim.Algebra.Theorems.Group
+import Aim.Algebra.Theorems.Divisibility
+import Aim.Algebra.Theorems.Ordered
 import Aim.Algebra.Theorems.Field
 import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
 import Aim.Algebra.Theorems.CompleteOrderedField
@@ -31,8 +37,14 @@ analysis is stated over. The layout was settled with the user on
 | Folder | Holds | Today |
 |---|---|---|
 | `Laws/` | one class per law, and one per side where a law has two; the same laws stated for any binary operation | `Operation.lean`: `BinaryOperation` and its general laws (associative, commutative, identity, absorbing element, distributivity); the classes for associativity, commutativity, identity, absorbing element, inverse, distributivity, cancellation; `addition` and `multiplication`. `Ordered.lean`: the order compatible with `+` and `*` |
-| `Structures/` | the bundles of laws | `Monoid.lean`: semigroup, monoid and commutative monoid, written with `+` and with `*`. `Group.lean`: group and abelian group, written with `+` and with `*`. `Semiring.lean`: `CommSemiring`. `Field.lean`: `Field`, `OrderedField`, `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
-| `Theorems/` | the lemmas derived from the laws | `Operation`, `BinaryOperation` (the theorems proved once for any operation, and each class as a general law of `addition` or `multiplication`), `Field`, `OrderedField/` (split by topic), `AbsoluteValue`, `CompleteOrderedField`, `PositiveCone` |
+| `Structures/` | the bundles of laws | `Monoid.lean`: semigroup, monoid and commutative monoid, written with `+` and with `*`. `Group.lean`: group and abelian group, written with `+` and with `*`, and subtraction. `Semiring.lean`: `CommSemiring`. `Ring.lean`: `CommRing`. `Ordered.lean`: `IsOrderedAddMonoid`, `IsOrderedCancelAddMonoid`, `IsStrictOrderedRing`, the classes that say an order agrees with `+` and `*`. `Field.lean`: `Field`, `OrderedField`, `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
+| `Theorems/` | the lemmas derived from the laws | `Operation`, `BinaryOperation` (the theorems proved once for any operation, and each class as a general law of `addition` or `multiplication`), `Group` (an abelian group has cancellation), `Ordered` (the law of ordered structures that follows from the others), `Field`, `OrderedField/` (split by topic, and `Satisfies/`, what an ordered field satisfies), `AbsoluteValue`, `CompleteOrderedField`, `PositiveCone` |
+
+An ordered structure is written as Mathlib writes it, with three classes:
+the structure, the order `LinearOrder`, and the class that says they
+agree, as in `[AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]`.
+The names of the structures, of these classes and of the laws are
+Mathlib's. The design is `architecture/algebra-laws-rungs-certificates.md`.
 
 A structure is a noun (`Field`) and its adjectives (ordered, complete). An
 adjective is one or more law classes, so it applies to every structure that
@@ -59,6 +71,10 @@ elements instead; `Theorems/PositiveCone.lean` states that the two agree.
 Outside the three folders:
 
 * `Numerals.lean`: what a literal such as `2` means.
+* `Divisibility.lean`: `a ∣ b`, the words divisor, factor and multiple,
+  and `Even` and `Odd`. The laws of `∣` are in
+  `Theorems/Divisibility.lean`, each stated for the lowest structure that
+  has the laws it uses.
 * `Archimedean.lean`: the cast `natCast` from the natural numbers, and the
   Archimedean property. It is the one file that imports a number system.
 * `Sums/Finite.lean`: `finSum`, the sum of the values of a function on

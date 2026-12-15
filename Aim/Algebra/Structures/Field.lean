@@ -3,7 +3,10 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Laws.Operation
 import Aim.Algebra.Laws.Ordered
+import Aim.Algebra.Structures.Group
+import Aim.Algebra.Theorems.Operation
 import Aim.OrderTheory.Orders.TotalOrder
+import Aim.OrderTheory.Orders.LinearOrder
 import Aim.OrderTheory.MinMax
 import Aim.OrderTheory.Bounds.Completeness
 
@@ -14,8 +17,11 @@ The noun `Field` and its adjectives: an ordered field and a complete ordered
 field. Each is a bundle of the law classes in `Aim/Algebra/Laws/`, so Lean
 generates the projection instances automatically.
 
-* `Field`: the field axioms, with subtraction and division as the derived
-  operations `a + -b` and `a * b⁻¹`.
+* `Field`: the field axioms, with division as the derived operation
+  `a * b⁻¹`. Subtraction, `a + -b`, is the subtraction of a group
+  (`Aim/Algebra/Structures/Group.lean`). A field has it because it is an
+  abelian group under `+`, and that is declared here, straight after the
+  class, so that every file that has a field can write `a - b`.
 * `OrderedField`: a field with a compatible total order and decidable
   comparison, with absolute value as a derived operation.
 * `CompleteOrderedField`: an ordered field that is order complete. This is
@@ -23,6 +29,11 @@ generates the projection instances automatically.
   a property of the order and is defined in `Aim/OrderTheory/Bounds/Completeness.lean`.
 
 The lemmas derived from these axioms are in `Aim/Algebra/Theorems/`.
+
+This file imports `Aim/Algebra/Theorems/Operation.lean`, the one theorem
+file a structure file imports. A field is given the identity on the left
+and the inverse on the right; a group asks for both sides, and the other
+two are the instances proved there from commutativity.
 -/
 
 namespace Aim
@@ -38,7 +49,7 @@ parents can find the instances they need. -/
 class Field (F : Type u)
     extends Zero F, One F, Add F, Mul F, Neg F, Inv F,
       IsZeroNeOne F,
-      IsAddAssoc F, IsAddComm F, IsZeroAdd F, IsAddNeg F,
+      IsAddAssoc F, IsAddComm F, IsZeroAdd F, IsAddNegCancel F,
       IsMulAssoc F, IsMulComm F, IsOneMul F, IsMulInvCancel F,
       IsMulAdd F
 
@@ -46,17 +57,25 @@ class Field (F : Type u)
 instance {F : Type u} [Field F] : Nonempty F :=
   ⟨0⟩
 
--- ## Subtraction and division, the derived operations
+-- ## A field is an abelian group under `+`
 
-/-- Subtraction, defined as addition of the negation. -/
-instance {F : Type u} [Field F] : Sub F :=
-  ⟨fun a b => a + -b⟩
+/-- A field is an abelian group under `+`. No law is written here. Four are
+axioms of `Field`: associativity, commutativity, the identity on the left
+and the inverse on the right. The identity on the right and the inverse on
+the left are instances proved from those in `Theorems/Operation.lean`. The
+`+`, the `0` and the `-a` of the group are the field's own.
+
+This instance is also what gives a field its subtraction: `a - b` is the
+subtraction of the group, `a + -b`. -/
+instance {F : Type u} [Field F] : AddCommGroup F :=
+  { }
+
+-- ## Division, the derived operation
 
 /-- Division, defined as multiplication by the inverse. -/
 instance {F : Type u} [Field F] : Div F :=
   ⟨fun a b => a * b⁻¹⟩
 
-instance {F : Type u} [Field F] : IsSubEqAddNeg F := ⟨fun _ _ => rfl⟩
 instance {F : Type u} [Field F] : IsDivEqMulInv F := ⟨fun _ _ => rfl⟩
 
 -- ## The ordered-field bundle
@@ -64,7 +83,12 @@ instance {F : Type u} [Field F] : IsDivEqMulInv F := ⟨fun _ _ => rfl⟩
 /-- A field equipped with a compatible total order and decidable comparison. -/
 class OrderedField (F : Type u)
     extends Field F, TotalOrder F, LEDecidable F,
-      IsAddLEAddRight F, IsMulPos F
+      IsAddLEAddLeft F, IsMulPos F
+
+/-- The order of an ordered field is a linear order: total, with `a ≤ b`
+decided. Both are parents of `OrderedField`, so no law is written here. -/
+instance {F : Type u} [OrderedField F] : LinearOrder F :=
+  { }
 
 /-- Positive elements: `{ x : R // 0 < x }` (e.g. ℝ⁺). -/
 def RPos (R : Type u) [Zero R] [LT R] : Type u :=

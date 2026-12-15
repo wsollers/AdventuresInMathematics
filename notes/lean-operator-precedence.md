@@ -389,7 +389,7 @@ matching `lhs`. It never looks at the printed string.
 
 ```lean
 example (x y : F) : x + y - y = x := by
-  rw [IsAddNeg.add_neg]   -- fails
+  rw [IsAddNegCancel.add_neg_cancel]   -- fails
 ```
 
 ```
@@ -520,7 +520,7 @@ In `Numbers.lean` the picture is coarser. `add_zero` and `neg_add_cancel` each c
 one `add_comm` (§1.0), so any lemma citing them carries `[IsAddComm R]` in
 its instance list even when no commutativity step appears in its own proof.
 If you want Lean to certify the "No" rows, the mixins would need right-hand
-companions (`IsAddZero`, `IsNegAdd`).
+companions (`IsAddZero`, `IsNegAddCancel`).
 
 The "key step" column is a hint, not a proof.
 

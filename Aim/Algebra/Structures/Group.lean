@@ -23,8 +23,8 @@ written with `*`, identity `1` and inverse `a⁻¹`.
 | `AddGroup` | `Group` |
 | `AddCommGroup` | `CommGroup` |
 
-A group has the inverse law on both sides as two parents: `IsAddNeg`
-(`a + -a = 0`) and `IsNegAdd` (`-a + a = 0`) for `+`, and `IsMulInv`
+A group has the inverse law on both sides as two parents: `IsAddNegCancel`
+(`a + -a = 0`) and `IsNegAddCancel` (`-a + a = 0`) for `+`, and `IsMulInv`
 (`a * a⁻¹ = 1`) and `IsInvMul` (`a⁻¹ * a = 1`) for `*`. In an abelian group
 one side follows from the other, and `Aim/Algebra/Theorems/Operation.lean`
 gives the instance, so a certificate may prove one side only.
@@ -36,19 +36,23 @@ instance of `AddCommGroup X` gives `AddGroup X`, `AddCommMonoid X`,
 The inverse of a group is asked of every element. This is not the inverse
 of a field, `IsMulInvCancel`, which is asked of the nonzero elements only.
 
+Subtraction is defined here, once, for every group written with `+`:
+`a - b` is `a + -b`. An abelian group, a ring and a field have no `Sub` of
+their own; each has this one through the group it is. A construction of a
+number system supplies `-x` and never its own `Sub`.
+
 Not here:
 
-* Subtraction and division. `a - b` is `a + -b` and is defined for a field
-  in `Aim/Algebra/Structures/Field.lean`; no `Sub` or `Div` is defined for a
-  group yet.
-* An instance that gives a group cancellation. An abelian group has every
-  law of `AddCancelCommMonoid`, and `tests/Algebra.lean` builds it with no
-  law filled in, but the instance is not declared.
+* Division. No `Div` is defined for a group written with `*`; `a / b` is
+  defined for a field in `Aim/Algebra/Structures/Field.lean`.
+* That an abelian group has cancellation. The instance needs the two
+  cancellation laws proved from negation, so it is in
+  `Aim/Algebra/Theorems/Group.lean`.
 
 A field is an abelian group under `+`. `Field` is not built from these
-classes, so this is an instance, declared in
-`Aim/Algebra/Theorems/Field.lean`, where the two laws a field is not given
-are proved.
+classes, so this is an instance, declared with the class in
+`Aim/Algebra/Structures/Field.lean`. The two laws a field is not given are
+instances proved in `Aim/Algebra/Theorems/Operation.lean`.
 
 Throughout, `X` is a type with the operations named.
 -/
@@ -62,12 +66,22 @@ universe u
 /-- A group written with `+`: a monoid with a negation that is an inverse on
 the right and on the left. -/
 class AddGroup (X : Type u)
-    extends AddMonoid X, Neg X, IsAddNeg X, IsNegAdd X
+    extends AddMonoid X, Neg X, IsAddNegCancel X, IsNegAddCancel X
 
 /-- An abelian group written with `+`: a group whose addition is
 commutative. -/
 class AddCommGroup (X : Type u)
     extends AddGroup X, AddCommMonoid X
+
+-- ## Subtraction, the derived operation
+
+/-- Subtraction in a group written with `+`, defined as addition of the
+negation. -/
+instance {X : Type u} [AddGroup X] : Sub X :=
+  ⟨fun a b => a + -b⟩
+
+/-- `a - b = a + -b` in a group, by definition. -/
+instance {X : Type u} [AddGroup X] : IsSubEqAddNeg X := ⟨fun _ _ => rfl⟩
 
 -- ## Written with `*`
 

@@ -6,6 +6,7 @@ import Aim.OrderTheory.OrderDual
 import Aim.OrderTheory.Orders.Preorder
 import Aim.OrderTheory.Orders.PartialOrder
 import Aim.OrderTheory.Orders.TotalOrder
+import Aim.OrderTheory.Orders.LinearOrder
 import Aim.OrderTheory.Comparability
 import Aim.OrderTheory.Monotone
 import Aim.OrderTheory.MinMax
@@ -22,7 +23,7 @@ import Aim.OrderTheory.ClosureSystem
 /-!
 # Order Theory Module Aggregator
 
-Exports the dual order, preorders, partial and total orders, comparable and incomparable elements,
+Exports the dual order, preorders, partial, total and linear orders, comparable and incomparable elements,
 monotone and antitone functions, maximum and minimum, bounds with maximal and minimal elements, chains and antichains, order
 completeness and density, the sets of a type ordered by inclusion, and closure systems with the
 sets they generate.

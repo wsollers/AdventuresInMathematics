@@ -3,6 +3,8 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Structures.Group
+import Aim.Algebra.Structures.Ring
+import Aim.Algebra.Theorems.Group
 import Aim.Algebra.Theorems.Operation
 
 /-!
@@ -11,8 +13,10 @@ import Aim.Algebra.Theorems.Operation
 The lemmas that assume a whole field. Those that need only some of the laws
 are in `Theorems/Operation.lean`.
 
-This file also declares that a field is an abelian group under `+`, so a
-statement made for `[AddCommGroup X]` applies to a field.
+This file also declares that a field is a commutative ring, so a statement
+made for `[CommRing X]` applies to a field. That a field is an abelian
+group under `+` is declared with the class, in
+`Aim/Algebra/Structures/Field.lean`.
 -/
 
 namespace Aim
@@ -28,16 +32,6 @@ lemma sub_eq_add_neg {F : Type u} [Field F] (a b : F) :
 lemma div_eq_mul_inv {F : Type u} [Field F] (a b : F) :
     a / b = a * b⁻¹ := by
   rfl
-
--- ## A field is an abelian group under `+`
-
-/-- A field is an abelian group under `+`. No law is written here. Four are
-axioms of `Field`: associativity, commutativity, the identity on the left
-and the inverse on the right. The identity on the right and the inverse on
-the left are instances proved from those in `Theorems/Operation.lean`. The
-`+`, the `0` and the `-a` of the group are the field's own. -/
-instance {F : Type u} [Field F] : AddCommGroup F :=
-  { }
 
 -- ## Zero, negation and distributivity
 
@@ -65,10 +59,22 @@ instance {F : Type u} [Field F] : IsMulZero F :=
 instance {F : Type u} [Field F] : IsZeroMul F :=
   ⟨zero_mul⟩
 
+-- ## A field is a commutative ring
+
+/-- A field is a commutative ring. No law is written here. The abelian
+group under `+` is the instance above. Of the laws of a commutative
+semiring, associativity and commutativity of `*`, the identity on the left
+and distributivity from the left are axioms of `Field`; the identity on the
+right and distributivity from the right are instances proved in
+`Theorems/Operation.lean`; and that zero is absorbing is the two instances
+just above. -/
+instance {F : Type u} [Field F] : CommRing F :=
+  { }
+
 /-- A negated left factor negates the product. -/
 lemma neg_mul {F : Type u} [Field F] (a b : F) : (-a) * b = -(a * b) := by
   have h : b * 0 = 0 := mul_zero b
-  nth_rewrite 1 [← IsAddNeg.add_neg a] at h
+  nth_rewrite 1 [← IsAddNegCancel.add_neg_cancel a] at h
   rw [IsMulAdd.mul_add] at h
   have heq := congrArg (fun x => -(b * a) + x) h
   rw [← IsAddAssoc.add_assoc] at heq

@@ -940,7 +940,7 @@ the bridge holds by definition.
 | `IsAddAssoc X` | `Associative` for `+` |
 | `IsAddComm X` | `Commutative` for `+` |
 | `IsZeroAdd X` | `IsLeftIdentity 0` for `+` |
-| `IsAddNeg X` | `IsRightInverseOperation 0 (-·)` for `+` |
+| `IsAddNegCancel X` | `IsRightInverseOperation 0 (-·)` for `+` |
 | `IsMulAssoc X`, `IsMulComm X` | `Associative`, `Commutative` for `*` |
 | `IsOneMul X` | `IsLeftIdentity 1` for `*` |
 | `IsMulInvCancel X` | `IsRightInverseOperationOn 1 (·⁻¹) {a | a ≠ 0}` for `*` |

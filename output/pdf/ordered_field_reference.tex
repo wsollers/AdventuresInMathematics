@@ -77,7 +77,7 @@
 \textbf{Addition is Associative} & For all $a, b, c \in F,\quad (a + b) + c = a + (b + c)$ & \lean{IsAddAssoc.add\_assoc} \\
 \textbf{Addition is Commutative} & For all $a, b \in F,\quad a + b = b + a$ & \lean{IsAddComm.add\_comm} \\
 \textbf{Left Additive Identity ($0$)} & For all $a \in F,\quad 0 + a = a$ & \lean{IsZeroAdd.zero\_add} \\
-\textbf{Right Additive Inverse ($-a$)} & For all $a \in F,\quad a + (-a) = 0$ & \lean{IsAddNeg.add\_neg} \\
+\textbf{Right Additive Inverse ($-a$)} & For all $a \in F,\quad a + (-a) = 0$ & \lean{IsAddNegCancel.add\_neg\_cancel} \\
 \textbf{Subtraction Definition} & For all $a, b \in F,\quad a - b = a + (-b)$ \quad (reverse: \lean{add\_neg\_eq\_sub}) & \lean{IsSubEqAddNeg.sub\_eq\_add\_neg} \\
 \end{tabularx}
 \end{axbox}
@@ -122,7 +122,7 @@
 \begin{axbox}[title={VI. Order \& Field Compatibility Axioms (Linking $\le, <$ to $+, \cdot$)}]{blue}
 \footnotesize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}X r@{}}
-\textbf{Addition Preserves $\le$ (Right)} & For all $a, b \in F,\quad a \le b \to \forall c \in F,\; a + c \le b + c$ & \lean{IsAddLEAddRight.add\_le\_add\_right} \\
+\textbf{Addition Preserves $\le$ (Right)} & For all $a, b \in F,\quad a \le b \to \forall c \in F,\; a + c \le b + c$ & \lean{IsAddLEAddLeft.add\_le\_add\_left} \\
 \textbf{Product of Positives is Positive} & For all $a, b \in F,\quad 0 < a \to 0 < b \to 0 < a \cdot b$ & \lean{IsMulPos.mul\_pos} \\
 \end{tabularx}
 \end{axbox}
