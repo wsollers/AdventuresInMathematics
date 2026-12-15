@@ -243,7 +243,7 @@ proposition coneLT_trans {F : Type u} [Field F]
       _ = (c + -b) + (b + -a)                 := IsAddComm.add_comm _ _
       _ = c + (-b + (b + -a))                 := IsAddAssoc.add_assoc _ _ _
       _ = c + ((-b + b) + -a)                 := by rw [← IsAddAssoc.add_assoc (-b) b (-a)]
-      _ = c + (0 + -a)                        := by rw [neg_add]
+      _ = c + (0 + -a)                        := by rw [neg_add_cancel]
       _ = c + -a                              := by rw [IsZeroAdd.zero_add]
       _ = c - a                               := (sub_eq_add_neg c a).symm
   rw [heq] at hsum
@@ -265,7 +265,7 @@ theorem coneLT_trichotomy {F : Type u} [Field F]
   · exact Or.inr (Or.inl hab)
   · have hdiff : b - a ≠ 0 := by
       intro hzero
-      exact hab ((sub_eq_zero_iff b a).mp hzero).symm
+      exact hab ((sub_eq_zero b a).mp hzero).symm
     rcases hP.mem_or_neg_mem (b - a) hdiff with hpos | hneg
     · left
       exact (coneLT_iff).mpr hpos
@@ -410,7 +410,7 @@ theorem coneLT_positiveCone_iff {F : Type u} [OrderedField F]
   constructor
   · intro hpos
     have hlt := add_lt_add_right hpos a
-    rw [IsZeroAdd.zero_add, sub_eq_add_neg, IsAddAssoc.add_assoc, neg_add, add_zero] at hlt
+    rw [IsZeroAdd.zero_add, sub_eq_add_neg, IsAddAssoc.add_assoc, neg_add_cancel, add_zero] at hlt
     exact hlt
   · intro hab
     have hlt := add_lt_add_right hab (-a)

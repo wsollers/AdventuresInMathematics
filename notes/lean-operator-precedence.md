@@ -52,7 +52,7 @@ Three consequences worth knowing before you start:
    *unprovable*. Counter-model (checked in Lean with `decide`): on `Bool`
    take `a + b := b`, `0 := false`, `−a := false`. Associativity holds,
    `0 + a = a` holds, `a + −a = 0` holds, but `true + 0 = false`. So in
-   `Numbers.lean` the use of `add_comm` inside `add_zero` and `neg_add` is
+   `Numbers.lean` the use of `add_comm` inside `add_zero` and `neg_add_cancel` is
    forced by the choice of mixins, not a weakness of the proof.
 
 ### 1.1 Left versus right operations
@@ -73,7 +73,7 @@ with a commutativity step.
 | Left-handed | Right-handed | Bridge |
 |---|---|---|
 | `zero_add : 0 + a = a` | `add_zero : a + 0 = a` | one `add_comm` |
-| `neg_add : −a + a = 0` | `add_neg : a + −a = 0` | one `add_comm` |
+| `neg_add_cancel : −a + a = 0` | `add_neg : a + −a = 0` | one `add_comm` |
 | `mul_add : a * (b + c) = a * b + a * c` | `add_mul : (a + b) * c = a * c + b * c` | three `mul_comm` |
 | `add_left_cancel : c + a = c + b → a = b` | `add_right_cancel : a + c = b + c → a = b` | none needed if both identity and inverse are two-sided |
 
@@ -149,11 +149,11 @@ next to `y`, and nothing cancels.
   = 0                       add_neg
 ```
 
-**Step 2: a right inverse is *the* inverse** (`neg_unique : x + y = 0 → y = −x`).
+**Step 2: a right inverse is *the* inverse** (`eq_neg_of_add_eq_zero_right : x + y = 0 → y = −x`).
 
 ```
 y = 0 + y                   zero_add
-  = (−x + x) + y            neg_add
+  = (−x + x) + y            neg_add_cancel
   = −x + (x + y)            add_assoc
   = −x + 0                  hypothesis
   = −x                      add_zero
@@ -162,7 +162,7 @@ y = 0 + y                   zero_add
 This is Zorich's uniqueness chain (a. 2°, p. 39, PDF 60) and Lang UA's
 `z = ez = (yx)z = y(xz) = ye = y` (p. 17, PDF 29). Apply it to step 1.
 
-`add_comm` is used nowhere. `add_zero` and `neg_add` are used, which in
+`add_comm` is used nowhere. `add_zero` and `neg_add_cancel` are used, which in
 `Numbers.lean` each cost one `add_comm` (§1.0); with two-sided axioms the
 whole proof is commutativity-free.
 
@@ -516,7 +516,7 @@ their left: `- -x` is `-(-x)` (write the space; `--` starts a comment).
 and inverse are *two-sided* (Zorich 1₊–3₊, Lang UA GR 1–3)? That is the
 honest measure of whether a law is about order of operands.
 
-In `Numbers.lean` the picture is coarser. `add_zero` and `neg_add` each cost
+In `Numbers.lean` the picture is coarser. `add_zero` and `neg_add_cancel` each cost
 one `add_comm` (§1.0), so any lemma citing them carries `[IsAddComm R]` in
 its instance list even when no commutativity step appears in its own proof.
 If you want Lean to certify the "No" rows, the mixins would need right-hand
@@ -530,22 +530,22 @@ The "key step" column is a hint, not a proof.
 |---|---|---|---|
 | `add_zero : x + 0 = x` | id | axiom if two-sided; **yes** from `zero_add` alone | Swap, then `zero_add` |
 | `zero_unique : (∀ x, z + x = x) → z = 0` | id | No | Evaluate at `0`: `0 = z + 0 = z`. Zorich a. 1°, p. 39 |
-| `neg_add : −x + x = 0` | inv | axiom if two-sided; **yes** from `add_neg` alone | Swap, then `add_neg` |
-| `neg_unique : x + y = 0 → y = −x` | assoc, id, inv | No | Insert `0 = −x + x` on the **left** of `y`, re-associate. Zorich a. 2°; Lang BM N3, p. 9 |
+| `neg_add_cancel : −x + x = 0` | inv | axiom if two-sided; **yes** from `add_neg` alone | Swap, then `add_neg` |
+| `eq_neg_of_add_eq_zero_right : x + y = 0 → y = −x` | assoc, id, inv | No | Insert `0 = −x + x` on the **left** of `y`, re-associate. Zorich a. 2°; Lang BM N3, p. 9 |
 | `add_left_cancel : x + y = x + z → y = z` | assoc, id, inv | No | Add `−x` on the **left**, where the `x` is. Adding on the right forces two commutes |
 | `add_right_cancel : y + x = z + x → y = z` | assoc, id, inv | No | Add `−x` on the right |
-| `add_eq_iff_eq_sub : x + a = b ↔ x = b − a` | assoc, id, inv | No | Add `−a` on the right; back direction uses `neg_add` |
+| `add_eq_iff_eq_sub : x + a = b ↔ x = b − a` | assoc, id, inv | No | Add `−a` on the right; back direction uses `neg_add_cancel` |
 | `a + x = b ↔ x = b − a` | + comm | **Yes** | Without it the answer is `x = −a + b`. Zorich a. 3° (p. 40) commutes in his first step |
-| `neg_neg : −(−x) = x` | `neg_unique` | No | `−x + x = 0` says `x` is the inverse of `−x`. Lang BM N4, p. 10 |
+| `neg_neg : −(−x) = x` | `eq_neg_of_add_eq_zero_right` | No | `−x + x = 0` says `x` is the inverse of `−x`. Lang BM N4, p. 10 |
 | `neg_zero : −0 = 0` | id, inv | No | `0 + −0 = 0`, then `zero_add` |
 | `neg_eq_iff_eq_neg : −x = y ↔ x = −y` | `neg_neg` | No | Negate both sides |
 | `neg_add_rev : −(x + y) = −y + −x` | assoc, id, inv | **No** | §1.2: inner pair cancels first |
 | `neg_add' : −(x + y) = −x + −y` | + comm | **Yes**, once | `neg_add_rev` then swap. Lang BM N5 |
 | `sub_self : x − x = 0` | def, inv | No | Unfold |
-| `sub_eq_zero_iff : x − y = 0 ↔ x = y` | assoc, id, inv | No | Add `y` on the right; `−y + y` cancels |
+| `sub_eq_zero : x − y = 0 ↔ x = y` | assoc, id, inv | No | Add `y` on the right; `−y + y` cancels |
 | `neg_sub : −(x − y) = y − x` | `neg_add_rev`, `neg_neg` | **No** | §1.3 (a) |
 | `add_sub_cancel_right : x + y − y = x` | assoc, id, inv | No | Unfold, `add_assoc`, cancel (§2) |
-| `sub_add_cancel : x − y + y = x` | assoc, id, inv | No | Same, with `neg_add` |
+| `sub_add_cancel : x − y + y = x` | assoc, id, inv | No | Same, with `neg_add_cancel` |
 | `add_sub_cancel_left : x + y − x = y` | + comm | **Yes** | `x` and `−x` are separated by `y` |
 | `sub_sub : x − y − z = x − (y + z)` | + comm | **Yes**, once | §1.3 (b); comm-free form has `z + y` |
 | `x − (y − z) = x − y + z` | + comm | **Yes**, once | §1.3 (c); comm-free form is `x + z − y` |
@@ -558,9 +558,9 @@ Mirror of 4.1 with `*`, `1`, `⁻¹`, plus `≠ 0` hypotheses. Zorich b. 1°–3
 | Law | Axioms | Comm? | Key step |
 |---|---|---|---|
 | `mul_one : x * 1 = x` | id | axiom if two-sided; **yes** from `one_mul` alone | Swap |
-| `inv_mul_cancel : x ≠ 0 → x⁻¹ * x = 1` | inv | axiom if two-sided; **yes** from `mul_inv_cancel` alone | Swap |
+| `inv_mul_cancel₀ : x ≠ 0 → x⁻¹ * x = 1` | inv | axiom if two-sided; **yes** from `mul_inv_cancel` alone | Swap |
 | `inv_unique : x ≠ 0 → x * y = 1 → y = x⁻¹` | assoc, id, inv | No | Multiply by `x⁻¹` on the **left**. Lang BM p. 42 |
-| `mul_left_cancel : x ≠ 0 → x * y = x * z → y = z` | assoc, id, inv | No | Multiply by `x⁻¹` on the left |
+| `mul_left_cancel₀ : x ≠ 0 → x * y = x * z → y = z` | assoc, id, inv | No | Multiply by `x⁻¹` on the left |
 | `inv_ne_zero : x ≠ 0 → x⁻¹ ≠ 0` | + `mul_zero`, `0 ≠ 1` | No | If `x⁻¹ = 0` then `1 = x * 0 = 0`. Not a pure group fact: it needs §4.3 |
 | `inv_inv : x ≠ 0 → x⁻¹⁻¹ = x` | `inv_unique`, `inv_ne_zero` | No | `x⁻¹ * x = 1` |
 | `mul_inv_rev : (x * y)⁻¹ = y⁻¹ * x⁻¹` | assoc, id, inv | **No** | §1.2; also show `x * y ≠ 0` |
@@ -581,7 +581,7 @@ Mirror of 4.1 with `*`, `1`, `⁻¹`, plus `≠ 0` hypotheses. Zorich b. 1°–3
 | `mul_zero : x * 0 = 0` | L, additive group | No | `x * 0 = x * (0 + 0) = x * 0 + x * 0`, then cancel. Zorich c. 1°, p. 40 |
 | `zero_mul : 0 * x = 0` | R, additive group | No with R; **yes** with only L | Same with `(0 + 0) * x`. Lang BM p. 15 uses R |
 | `mul_eq_zero_iff : x * y = 0 ↔ x = 0 ∨ y = 0` | inv, `mul_zero` | No | If `x ≠ 0`, multiply by `x⁻¹` on the left. Lang BM p. 42; Zorich c. 2° |
-| `neg_one_mul : −1 * x = −x` | R, `zero_mul`, `neg_unique` | No with R | `x + (−1) * x = (1 + −1) * x`. Zorich c. 3°, p. 41; Lang BM N7, p. 16 |
+| `neg_one_mul : −1 * x = −x` | R, `zero_mul`, `eq_neg_of_add_eq_zero_right` | No with R | `x + (−1) * x = (1 + −1) * x`. Zorich c. 3°, p. 41; Lang BM N7, p. 16 |
 | `mul_neg_one : x * −1 = −x` | L, `mul_zero` | No | Mirror; this is the one L gives directly |
 | `neg_mul : −x * y = −(x * y)` | R, `zero_mul` | No with R | Show `x * y + (−x) * y = 0`. Lang BM N8, p. 16 |
 | `mul_neg : x * −y = −(x * y)` | L, `mul_zero` | No | Mirror. Lang BM N9 |

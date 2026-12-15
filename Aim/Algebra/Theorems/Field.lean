@@ -48,7 +48,7 @@ proposition mul_zero {F : Type u} [Field F] (a : F) : a * 0 = 0 := by
   rw [IsZeroAdd.zero_add] at hdist
   have heq := congrArg (fun x => -(a * 0) + x) hdist
   rw [← IsAddAssoc.add_assoc] at heq
-  rw [neg_add (a * 0)] at heq
+  rw [neg_add_cancel (a * 0)] at heq
   rw [IsZeroAdd.zero_add] at heq
   exact heq
 
@@ -73,7 +73,7 @@ lemma neg_mul {F : Type u} [Field F] (a b : F) : (-a) * b = -(a * b) := by
   have heq := congrArg (fun x => -(b * a) + x) h
   rw [← IsAddAssoc.add_assoc] at heq
   rw [add_zero] at heq
-  rw [neg_add (b * a)] at heq
+  rw [neg_add_cancel (b * a)] at heq
   rw [zero_add] at heq
   rw [IsMulComm.mul_comm] at heq
   nth_rewrite 2 [IsMulComm.mul_comm] at heq

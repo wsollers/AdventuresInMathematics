@@ -139,6 +139,101 @@ example (h : x = y) : x = y := by
   exact h
 end
 
+-- A comparison is found among several, wherever it stands in the context.
+section
+variable {F : Type} [OrderedField F] (a b c d e f g : F)
+
+example (h : a + b ≤ c) (_other : d ≤ e) : a ≤ c - b := by aim_sub_order
+example (_other : d ≤ e) (h : a + b ≤ c) : a ≤ c - b := by aim_sub_order
+example (h : a + b < c) (_other : d < e) (_more : e ≤ f) : a < c - b := by aim_sub_order
+example (h : a + b + c + e ≤ d) : a + e ≤ d - b - c := by aim_sub_order
+example (_h : a ≤ b) : True := by
+  fail_if_success have : b ≤ a := by aim_sub_order
+  trivial
+end
+
+-- Chains of any length, in either direction, in any order of statement.
+section
+variable {F : Type} [OrderedField F] (a b c d e f g : F)
+
+example (h1 : a < b) (h2 : b < c) (h3 : c < d) : a < d := by aim_order
+example (h1 : a < b) (h2 : b < c) (h3 : c < d) (h4 : d < e) (h5 : e < f) : a < f := by aim_order
+example (h1 : a ≤ b) (h2 : b < c) (h3 : c ≤ d) (h4 : d ≤ e) (h5 : e ≤ f) (h6 : f ≤ g) :
+    a < g := by aim_order
+example (h1 : b ≥ a) (h2 : c > b) (h3 : d ≥ c) : d > a := by aim_order
+example (h3 : c < d) (h1 : a < b) (_loop : b ≤ b) (h4 : d < e) (h2 : b < c) : a < e := by aim_order
+example (h1 : a ≤ b) (h2 : b ≤ c) (h3 : c ≤ a) : a = c := by aim_order
+example (h1 : a ≤ b) (h2 : b < c) (h3 : c ≤ d) : d ≠ a := by aim_order
+example (h1 : ¬ b < a) (h2 : ¬ c ≤ b) (h3 : c ≤ d) : a < d := by aim_order
+example (_h1 : a ≤ b) (_h2 : b ≤ c) : True := by
+  fail_if_success have : a < c := by aim_order
+  trivial
+example (_h1 : a < b) (_h2 : b < c) : True := by
+  fail_if_success have : c < a := by aim_order
+  trivial
+end
+
+-- A term is cancelled against its negative wherever the two stand.
+section
+variable {F : Type} [OrderedField F] (a b c d e x y m : F)
+
+example (h : a - b + c = e) : a + c = e + b := by
+  add_both_sides b at h
+  exact h
+example (h : b + a = e) : a = e - b := by
+  subtract_both_sides b at h
+  exact h
+example (h : a + b + c + d ≤ e) : a + (c + d) ≤ e - b := by
+  subtract_both_sides b at h
+  exact h
+example (h : b + a ≠ c + b + d) : a ≠ c + d := by
+  subtract_both_sides b at h
+  exact h
+example (h : x * m + a + b = y) : a + b = y - x * m := by
+  subtract_both_sides (x * m) at h
+  exact h
+example : a + c + d + e - a = c + d + e := by aim_algebra
+example : a + b + c + d - c - a = b + d := by aim_algebra
+example : True := by
+  fail_if_success have : a + b = b + a + c := by aim_algebra
+  trivial
+end
+
+-- A numeral from 1 upward is positive in an ordered field, so it is nonzero.
+section
+variable {F : Type} [OrderedField F] (a b x y : F)
+
+example (h : 2 * x = 6) : x = 6 / 2 := by
+  divide_both_sides 2 at h
+  exact h
+example (h : x * 3 < y) : x < y / 3 := by
+  divide_both_sides 3 at h
+  exact h
+example (h : x ≤ y) : x * 5 ≤ y * 5 := by
+  multiply_both_sides 5 at h
+  exact h
+example (h : x < y) : x * 5 < y * 5 := by
+  multiply_both_sides 5 at h
+  exact h
+example (h : a * 2 ≤ b * 2) : a ≤ b := by
+  cancel_mul at h
+  exact h
+example (h : a / 2 < b) : a < b * 2 := by
+  cross_multiply at h
+  exact h
+example (h : a = b) : a / 1 = b / 1 := by
+  divide_both_sides 1 at h
+  exact h
+example (h : x = y) : x = y := by
+  fail_if_success divide_both_sides (0 : F) at h
+  exact h
+end
+
+-- In a field with no order a numeral may be zero, so division by it is refused.
+example {K : Type} [Field K] (x : K) (h : 2 * x = 6) : 2 * x = 6 := by
+  fail_if_success divide_both_sides 2 at h
+  exact h
+
 -- The suggestion must be replayable, and asking must leave the proof untouched.
 /--
 info: Prove each direction of the equivalence.

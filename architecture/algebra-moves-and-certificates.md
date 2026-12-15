@@ -742,14 +742,14 @@ lemma already in `Aim/` with the same content.
 | --- | --- | --- | --- |
 | add two equations | `a = b → c = d → a + c = b + d` | not stated | an operation |
 | cancel a common term | `a + c = b + c → a = b` | `add_right_cancel` | right cancellation |
-| cancel a common factor | `a * c = b * c → c ≠ 0 → a = b` | `mul_right_cancel` | as stated there |
+| cancel a common factor | `a * c = b * c → c ≠ 0 → a = b` | `mul_right_cancel₀` | as stated there |
 | move a term across | `a + c = b ↔ a = b - c` | `add_eq_iff_eq_sub` | group laws (the lemma also asks for commutativity) |
 | subtract two equations | `a = b → c = d → a - c = b - d` | not stated | an operation and negation |
 | collect like terms | `a * x + b * x = (a + b) * x` | `add_mul`, read right to left | distributivity |
 | isolate a variable | `a * x + b = c → a ≠ 0 → x = (c - b) * a⁻¹` | not stated | field |
 | add two inequalities | `a ≤ b → c < d → a + c < b + d` | `add_lt_add_of_le_of_lt` | order and `+` |
 | move a term across `≤` | `a + c ≤ b ↔ a ≤ b - c` | not stated | ordered group |
-| split an absolute value | `abs a < ε ↔ -ε < a ∧ a < ε` | `abs_lt_iff` | total order, group |
+| split an absolute value | `abs a < ε ↔ -ε < a ∧ a < ε` | `abs_lt` | total order, group |
 | scale by a positive | `0 < k → a ≤ b → k * a ≤ k * b` | `mul_le_mul_of_nonneg_left` (asks `0 ≤ k`) | ordered ring |
 | scale by a negative | `k < 0 → a ≤ b → k * b ≤ k * a` | `mul_le_mul_of_nonpos_left` (asks `k ≤ 0`; statement not compared) | ordered ring |
 | isolate a variable under `≤` | `0 < a → (a * x + b ≤ c ↔ x ≤ (c - b) * a⁻¹)` | not stated | ordered field |
@@ -780,8 +780,9 @@ files of
 
 ### Corrections to the conversations
 
-- `abs_lt` is `abs_lt_iff` here; the Cauchy example would read
-  `abs_lt_iff.mp h2`.
+- `abs_lt` was `abs_lt_iff` here until 15 December 2026, when the
+  arithmetic names were changed to Mathlib's. The Cauchy example reads
+  `abs_lt.mp h2`.
 - The macro example cites `Aim.eq_sub_iff_add_eq`, which does not exist. The
   project's lemma is `add_eq_iff_eq_sub`.
 - "Scale by a positive" and "scale by a negative" were filed at "ordered
@@ -865,11 +866,11 @@ move.
 | --- | --- | --- | --- |
 | Move a term across an equation | `add_eq_iff_eq_sub`, `add_eq_iff_eq_sub_left` | proved | own 13 |
 | Cancel a common term | `add_right_cancel`, `add_left_cancel`, `le_of_add_le_add_right` | proved | own 5 |
-| Multiply by an inverse and cancel | `mul_eq_iff_eq_div`, `mul_left_cancel` | proved | own 8 |
+| Multiply by an inverse and cancel | `mul_eq_iff_eq_div`, `mul_left_cancel₀` | proved | own 8 |
 | Take `a < b` apart | `le_of_lt`, `not_le_of_gt` | proved; later proofs unfold `<` again without citing them | own 6 |
 | Build `a < b` from its two halves | `lt_of_le_not_ge` | hole | own 8 |
 | Split on the larger element, for `max` and `min` | `max_eq_left`, `max_eq_right` | proved; the run itself is a case split | own 10 |
-| Two one-sided bounds and one bound on `abs` | `abs_sub_lt_iff`, `abs_lt_iff` | holes | books 7 |
+| Two one-sided bounds and one bound on `abs` | `abs_sub_lt_iff`, `abs_lt` | holes | books 7 |
 | The least of two radii | `lt_min_iff`, `lt_min` | holes | books 7 |
 | The larger of two indices | `max_le_iff`; `le_max_left`, `le_max_right` | hole; proved | books 5 |
 | Scale a strict bound by a positive constant | `lt_div_iff₀`, `div_lt_iff₀` | holes | books 9 |
@@ -944,7 +945,7 @@ How to read the columns:
 | Step | Form | Direction and side condition | Result | In `Aim/` |
 | --- | --- | --- | --- | --- |
 | Add to both sides | `a = b → a + c = b + c` | → always; ← needs cancellation | equation | → Lean: `congrArg (· + c) h`. ← `add_right_cancel`, proved. The "if and only if" form is not stated. |
-| Multiply both sides | `a = b → a * c = b * c` | → always; ← needs `c ≠ 0` | equation | → Lean: `congrArg (· * c) h`. ← `mul_right_cancel`, proved. |
+| Multiply both sides | `a = b → a * c = b * c` | → always; ← needs `c ≠ 0` | equation | → Lean: `congrArg (· * c) h`. ← `mul_right_cancel₀`, proved. |
 | Negate both sides | `a = b → -a = -b` | → always; ← needs negation to cancel | equation | → Lean: `congrArg`. The "if and only if" form is not stated. |
 | Add two equations | `a = b → c = d → a + c = b + d` | → | equation | Lean: `congrArg₂ (· + ·) h₁ h₂`. |
 | Subtract two equations | `a = b → c = d → a - c = b - d` | → | equation | Lean: `congrArg₂ (· - ·) h₁ h₂`. |
@@ -981,7 +982,7 @@ How to read the columns:
 
 | Step | Form | Result | In `Aim/` |
 | --- | --- | --- | --- |
-| Open `abs x < a` | `abs x < a ↔ -a < x ∧ x < a` | and | `abs_lt_iff`, hole; `abs_le_iff` for `≤`, hole. |
+| Open `abs x < a` | `abs x < a ↔ -a < x ∧ x < a` | and | `abs_lt`, hole; `abs_le` for `≤`, hole. |
 | Open `a < abs x` | `a < abs x ↔ a < x ∨ a < -x` | or | `lt_abs`, hole. |
 | Open `abs x = a` | `abs x = a ↔ x = a ∨ x = -a`, for `0 ≤ a` | or | Not stated. |
 | Split on the sign | `abs x = x` or `abs x = -x` | or | `lt_or_ge`, hole; then `abs_of_nonneg`, `abs_of_neg`, holes. |

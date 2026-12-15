@@ -42,5 +42,5 @@ For example, from `h : x * m + b ≤ y` and `hm : m < 0`,
 Then `divide_both_sides m at h` gives `(y - b) / m ≤ x`.
 
 Use `aim_algebra` to finish an elementary identity and `aim_order` to
-finish a short comparison chain.
+finish a comparison chain of any length.
 -/

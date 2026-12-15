@@ -24,35 +24,35 @@ attribute [aim_expand] IsMulAdd.mul_add IsAddMul.add_mul mul_sub sub_mul
 
 theorem mul_eq_mul_right_iff {F : Type u} [Field F] {a b c : F} (hc : c ≠ 0) :
     a * c = b * c ↔ a = b :=
-  ⟨mul_right_cancel c a b hc, congrArg (· * c)⟩
+  ⟨mul_right_cancel₀ c a b hc, congrArg (· * c)⟩
 
 section
 variable {F : Type u} [OrderedField F] {a b c : F}
 
-theorem mul_lt_mul_iff_of_neg_right (hc : c < 0) : a * c < b * c ↔ b < a := by
+theorem mul_lt_mul_right_of_neg (hc : c < 0) : a * c < b * c ↔ b < a := by
   have hn : 0 < -c := by aim_sub_order
   have rev (x y : F) : -x < -y ↔ y < x := by aim_sub_order
   simpa only [mul_neg, rev] using (mul_lt_mul_iff_of_pos_right (a := -c) (b := b) (c := a) hn)
 
-theorem mul_le_mul_iff_of_neg_right (hc : c < 0) : a * c ≤ b * c ↔ b ≤ a :=
-  le_iff_of_reverse_lt_iff (mul_lt_mul_iff_of_neg_right hc)
+theorem mul_le_mul_right_of_neg (hc : c < 0) : a * c ≤ b * c ↔ b ≤ a :=
+  le_iff_of_reverse_lt_iff (mul_lt_mul_right_of_neg hc)
 
 theorem mul_le_mul_iff_of_pos_right (hc : 0 < c) : a * c ≤ b * c ↔ a ≤ b :=
   le_iff_of_reverse_lt_iff (mul_lt_mul_iff_of_pos_right hc)
 
 private theorem mul_eq_mul_left_iff {K : Type u} [Field K] {x y z : K} (hz : z ≠ 0) :
     z * x = z * y ↔ x = y :=
-  ⟨mul_left_cancel z x y hz, congrArg (z * ·)⟩
+  ⟨mul_left_cancel₀ z x y hz, congrArg (z * ·)⟩
 
 private theorem cancel_lt_neg_left (hc : c < 0) :
     c * a < c * b ↔ b < a := by
   rw [IsMulComm.mul_comm c a, IsMulComm.mul_comm c b]
-  exact mul_lt_mul_iff_of_neg_right hc
+  exact mul_lt_mul_right_of_neg hc
 
 private theorem cancel_le_neg_left (hc : c < 0) :
     c * a ≤ c * b ↔ b ≤ a := by
   rw [IsMulComm.mul_comm c a, IsMulComm.mul_comm c b]
-  exact mul_le_mul_iff_of_neg_right hc
+  exact mul_le_mul_right_of_neg hc
 
 private theorem cancel_le_pos_left (hc : 0 < c) :
     c * a ≤ c * b ↔ a ≤ b := by
@@ -62,7 +62,7 @@ private theorem cancel_le_pos_left (hc : 0 < c) :
 end
 
 attribute [aim_factor_cancel] mul_eq_mul_right_iff mul_lt_mul_iff_of_pos_right
-  mul_lt_mul_iff_of_neg_right mul_le_mul_iff_of_pos_right mul_le_mul_iff_of_neg_right
+  mul_lt_mul_right_of_neg mul_le_mul_iff_of_pos_right mul_le_mul_right_of_neg
   mul_eq_mul_left_iff mul_lt_mul_iff_of_pos_left cancel_lt_neg_left cancel_le_neg_left cancel_le_pos_left
 
 end Aim

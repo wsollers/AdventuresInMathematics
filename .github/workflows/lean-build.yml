@@ -55,6 +55,12 @@ jobs:
       # The Mathlib validation package under validation/mathlib is a separate
       # Lake package; the job below builds it.
       - uses: leanprover/lean-action@v1
+      # The files under tests/ are not roots of the Lake library, so
+      # `lake build` does not compile them. This one holds the examples for
+      # the project's own tactics in Aim/Common/AimTactic.lean, including
+      # the goals that must fail and the messages `help?` must print.
+      - name: Compile the tactic examples in tests/PlainAlgebra.lean
+        run: lake env lean tests/PlainAlgebra.lean
 
   validation:
     name: lake build (validation against Mathlib)

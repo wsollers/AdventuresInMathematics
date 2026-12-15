@@ -47,7 +47,7 @@ lemma le_of_add_le_add_left {F : Type u} [OrderedField F] {a b c : F}
     add_le_add_left h (-c)
   rw [<-IsAddAssoc.add_assoc (-c) c a] at hadd
   rw [<-IsAddAssoc.add_assoc (-c) c b] at hadd
-  rw [neg_add c] at hadd
+  rw [neg_add_cancel c] at hadd
   rw [IsZeroAdd.zero_add, IsZeroAdd.zero_add]  at hadd -- do two add_zero rw on current
   exact hadd
 
@@ -99,7 +99,7 @@ lemma lt_of_add_lt_add_left {F : Type u} [OrderedField F] {a b c : F}
   have hab := add_lt_add_left h (-c)
   rw [<-IsAddAssoc.add_assoc] at hab
   rw [<-IsAddAssoc.add_assoc] at hab
-  rw [neg_add, zero_add] at hab
+  rw [neg_add_cancel, zero_add] at hab
   rw [zero_add] at hab
   exact hab
 

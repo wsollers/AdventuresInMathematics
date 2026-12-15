@@ -23,7 +23,7 @@ What the imports give:
 | Import | Gives |
 |---|---|
 | `Aim/Algebra/Structures/Field.lean` | `Field`, `OrderedField`, `CompleteOrderedField`, `a - b`, `a / b`, `abs` |
-| `Aim/Algebra/Theorems/Field.lean` | the lemmas of a field, with those of `Theorems/Operation.lean` (`mul_div_cancel_left`, `div_mul_cancel_left`, `add_mul`) |
+| `Aim/Algebra/Theorems/Field.lean` | the lemmas of a field, with those of `Theorems/Operation.lean` (`mul_div_cancel_left₀`, `mul_div_cancel₀`, `add_mul`) |
 | `Aim/Algebra/Numerals.lean` | the literals `2`, `3`, ... in a field |
 | `Aim/Borrowed/Power.lean` | `x ^ 2` for `x` in a field, the exponent in Lean's `Nat`; `pow_zero`, `pow_succ`, `pow_two` |
 | `Aim/Borrowed/SquareRoot.lean` | `sqrtNonneg` and `sqrtNonneg_spec` |

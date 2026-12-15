@@ -29,7 +29,7 @@ universe u
 -- These come first so that the proofs below can use them to open up `abs`.
 
 /-- `abs` is defined through `max`. -/
-theorem abs_eq_max {F : Type u} [OrderedField F] (x : F) :
+theorem abs_eq_max_neg {F : Type u} [OrderedField F] (x : F) :
     abs x = max x (-x) := by
   rfl
 
@@ -58,9 +58,9 @@ lemma le_abs_self {F : Type u} [OrderedField F] (x : F) :
 
   ∀ x : F,  -x ≤ |x|
 
-Mathlib's name for this is `neg_le_abs`; the name here is the twin of
-`le_abs_self`. -/
-lemma neg_le_abs_self {F : Type u} [OrderedField F] (x : F) :
+The name is Mathlib's. Its twin `le_abs_self` ends in `_self`; this one
+does not. -/
+lemma neg_le_abs {F : Type u} [OrderedField F] (x : F) :
     -x ≤ abs x := by
   exact le_max_right x (-x)
 
@@ -132,16 +132,16 @@ proposition abs_nonneg {F : Type u} [OrderedField F] (x : F) :
 
   ∀ x : F,  |x| = 0 ↔ x = 0
 
-Mathlib's name for this is `abs_eq_zero`, without `_iff`. -/
-proposition abs_eq_zero_iff {F : Type u} [OrderedField F] {x : F} :
+The name is Mathlib's, which has no `_iff` here. -/
+proposition abs_eq_zero {F : Type u} [OrderedField F] {x : F} :
     abs x = 0 ↔ x = 0 := by
   constructor
   . intro h
     have hx := le_abs_self x
-    have hneg := neg_le_abs_self x
+    have hneg := neg_le_abs x
     rw [h] at hx hneg
     have hnonneg := add_le_add_right hneg x
-    rw [neg_add, IsZeroAdd.zero_add] at hnonneg
+    rw [neg_add_cancel, IsZeroAdd.zero_add] at hnonneg
     exact le_antisymm hx hnonneg
   . intro h
     rw [h]
@@ -191,8 +191,8 @@ lemma abs_le_of_le_of_neg_le {F : Type u} [OrderedField F] {x a : F}
 
   ∀ x a : F,  |x| ≤ a ↔ -a ≤ x ∧ x ≤ a
 
-Mathlib's name for this is `abs_le`, without `_iff`. -/
-proposition abs_le_iff {F : Type u} [OrderedField F] {x a : F} :
+The name is Mathlib's, which has no `_iff` here. -/
+proposition abs_le {F : Type u} [OrderedField F] {x a : F} :
     abs x ≤ a ↔ -a ≤ x ∧ x ≤ a := by
   sorry
 
@@ -201,8 +201,8 @@ strictly between `-a` and `a`.
 
   ∀ x a : F,  |x| < a ↔ -a < x ∧ x < a
 
-Mathlib's name for this is `abs_lt`, without `_iff`. -/
-proposition abs_lt_iff {F : Type u} [OrderedField F] {x a : F} :
+The name is Mathlib's, which has no `_iff` here. -/
+proposition abs_lt {F : Type u} [OrderedField F] {x a : F} :
     abs x < a ↔ -a < x ∧ x < a := by
   sorry
 
@@ -237,7 +237,7 @@ theorem abs_add_le {F : Type u} [OrderedField F] (x y : F) :
   apply abs_le_of_le_of_neg_le
   . exact add_le_add (le_abs_self x) (le_abs_self y)
   . rw [neg_add_rev, IsAddComm.add_comm (-y) (-x)]
-    exact add_le_add (neg_le_abs_self x) (neg_le_abs_self y)
+    exact add_le_add (neg_le_abs x) (neg_le_abs y)
 
 -- ## Absolute value and arithmetic
 

@@ -133,7 +133,7 @@ instance MetricSpaces.RealLine {R : Type u} [OrderedField R] : MetricSpace R R w
       rw [abs_sub_comm x y, lt_min_iff] at hdist
       apply hI
       apply Set.mem_Ioo_iff.mpr
-      have hleft := (abs_lt_iff.mp hdist.1).1
+      have hleft := (abs_lt.mp hdist.1).1
       rw [neg_sub] at hleft
       have hay := lt_sub_iff_add_lt.mp hleft
       rw [sub_add_cancel] at hay

@@ -947,7 +947,7 @@ the bridge holds by definition.
 | `IsMulAdd X` | `LeftDistributiveOver` for `*` over `+` |
 
 The field axioms are one-sided: a left identity, a right inverse and left
-distributivity. `add_zero`, `neg_add` and `add_mul` supply the other side
+distributivity. `add_zero`, `neg_add_cancel` and `add_mul` supply the other side
 from commutativity. That is one general theorem about sides, proved three
 times today.
 

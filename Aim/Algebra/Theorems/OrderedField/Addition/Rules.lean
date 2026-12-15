@@ -6,7 +6,7 @@ namespace Aim
 
 universe u
 
-attribute [aim_ring] add_zero zero_add IsAddNeg.add_neg neg_add neg_neg neg_zero
+attribute [aim_ring] add_zero zero_add IsAddNeg.add_neg neg_add_cancel neg_neg neg_zero
   neg_add_rev IsAddAssoc.add_assoc
 
 section
@@ -22,7 +22,7 @@ private theorem cancelPos (a b : F) : a + (-a + b) = b := by
   rw [← IsAddAssoc.add_assoc, IsAddNeg.add_neg, zero_add]
 
 private theorem cancelNeg (a b : F) : -a + (a + b) = b := by
-  rw [← IsAddAssoc.add_assoc, neg_add, zero_add]
+  rw [← IsAddAssoc.add_assoc, neg_add_cancel, zero_add]
 
 private theorem cancelOuter (a b : F) : a + (b + -a) = b := by
   rw [addLeftComm, IsAddNeg.add_neg, add_zero]

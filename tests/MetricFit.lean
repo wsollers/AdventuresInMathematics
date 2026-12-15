@@ -189,7 +189,7 @@ theorem exists_mem_openBall_dist_lt {R : Type u} [OrderedField R] {y b : R}
   rw [closedBall, Set.mem_setOf_iff, dist_zero_eq_abs] at hy
   -- `y` lies between `-1` and `1`
   have hyle : y ≤ 1 := le_trans (le_abs_self y) hy
-  have hnegle : -y ≤ 1 := le_trans (neg_le_abs_self y) hy
+  have hnegle : -y ≤ 1 := le_trans (neg_le_abs y) hy
   have hley : -1 ≤ y := by
     have h := neg_le_neg hnegle
     rw [neg_neg] at h
@@ -215,7 +215,7 @@ theorem exists_mem_openBall_dist_lt {R : Type u} [OrderedField R] {y b : R}
   · -- `z` is in the open ball
     apply mem_openBall'.mpr
     rw [dist_zero_eq_abs]
-    exact abs_lt_iff.mpr ⟨hz1, hz3⟩
+    exact abs_lt.mpr ⟨hz1, hz3⟩
   · -- `z` is within `b` of `y`
     rw [dist_eq_abs_sub]
     exact abs_sub_lt_iff.mpr ⟨sub_lt_iff_lt_add.mpr hz4, sub_lt_iff_lt_add.mp hz2⟩

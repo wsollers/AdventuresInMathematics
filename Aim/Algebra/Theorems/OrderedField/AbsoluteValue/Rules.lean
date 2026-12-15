@@ -17,7 +17,7 @@ private theorem abs_abs {F : Type u} [OrderedField F] (x : F) : abs (abs x) = ab
   abs_of_nonneg (abs_nonneg x)
 
 attribute [aim_abs_rule] abs_zero abs_neg abs_abs abs_of_nonneg abs_of_nonpos
-  abs_eq_zero_iff abs_nonneg le_abs_self neg_le_abs_self abs_add_le
+  abs_eq_zero abs_nonneg le_abs_self neg_le_abs abs_add_le
 attribute [aim_order_step] abs_le_of_le_of_neg_le
 
 end Aim

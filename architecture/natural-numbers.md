@@ -1543,7 +1543,7 @@ says of `Field`.
   contract (step 2 of the chain). A field is the opposite: its adjectives
   are its axioms.
 - "A left law and commutativity give the right law" is one general
-  theorem. Today it is proved separately for `add_zero`, `neg_add` and
+  theorem. Today it is proved separately for `add_zero`, `neg_add_cancel` and
   `add_mul`.
 
 Splitting by side records which laws a system is given and which it

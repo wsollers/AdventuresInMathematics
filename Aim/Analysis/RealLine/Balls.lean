@@ -87,11 +87,11 @@ theorem mem_epsilonNeighborhood_iff_sub {R : Type u} [OrderedField R]
   constructor
   . --
     intro hneigh
-    rw [← abs_lt_iff]
+    rw [← abs_lt]
     exact hneigh
   . --
     intro hball
-    rw [← abs_lt_iff] at hball
+    rw [← abs_lt] at hball
     exact hball
 
 /-- `x` belongs to the ε-neighborhood of `a` if and only if `x` lies strictly

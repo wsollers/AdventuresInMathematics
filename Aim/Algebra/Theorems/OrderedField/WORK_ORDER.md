@@ -67,28 +67,28 @@ to 110. They are listed in their own section near the end.
 | 32 | [`lt_neg`](Subtraction/Negation.lean#L87) | [22](Subtraction/Negation.lean#L32 "neg_lt_neg_iff"), [`neg_neg`](../Operation.lean#L249) |
 | 33 | [`neg_lt_self`](Subtraction/Negation.lean#L94) | [27](Subtraction/Negation.lean#L57 "neg_neg_of_pos"), [`lt_trans`](../../../OrderTheory/Preorder.lean#L63) |
 
-## [Subtraction.lean](Subtraction/Subtraction.lean) — proved
+## [Subtraction.lean](Subtraction/Subtraction.lean)
 
 | # | Lemma | Uses |
 | --- | --- | --- |
-| 34 | [`sub_nonneg`](Subtraction/Subtraction.lean#L17) | [`add_le_add_right`](Addition/Addition.lean#L19), [`le_of_add_le_add_right`](Addition/Addition.lean#L33) |
-| 35 | [`sub_pos`](Subtraction/Subtraction.lean#L22) | [2](Addition/Addition.lean#L88 "lt_of_add_lt_add_right"), [`add_lt_add_right`](Addition/Addition.lean#L63) |
-| 36 | [`sub_nonpos`](Subtraction/Subtraction.lean#L30) | [`add_le_add_right`](Addition/Addition.lean#L19), [`le_of_add_le_add_right`](Addition/Addition.lean#L33) |
-| 37 | [`sub_neg`](Subtraction/Subtraction.lean#L38) | [2](Addition/Addition.lean#L88 "lt_of_add_lt_add_right"), [`add_lt_add_right`](Addition/Addition.lean#L63) |
-| 38 | [`sub_lt_sub_right`](Subtraction/Subtraction.lean#L50) | [`add_lt_add_right`](Addition/Addition.lean#L63), subtraction is adding the negation |
-| 39 | [`sub_lt_sub_left`](Subtraction/Subtraction.lean#L57) | [21](Subtraction/Negation.lean#L27 "neg_lt_neg"), [1](Addition/Addition.lean#L83 "add_lt_add_left") |
-| 40 | [`sub_lt_sub`](Subtraction/Subtraction.lean#L65) | [38](Subtraction/Subtraction.lean#L50 "sub_lt_sub_right"), [39](Subtraction/Subtraction.lean#L57 "sub_lt_sub_left"), [`lt_trans`](../../../OrderTheory/Preorder.lean#L63) |
-| 41 | [`lt_sub_iff_add_lt`](Subtraction/Subtraction.lean#L72) | [10](Addition/Addition.lean#L145 "add_lt_add_iff_right"), [`sub_add_cancel`](../Operation.lean#L360) |
-| 42 | [`sub_lt_iff_lt_add`](Subtraction/Subtraction.lean#L79) | [10](Addition/Addition.lean#L145 "add_lt_add_iff_right"), [`sub_add_cancel`](../Operation.lean#L360) |
+| 34 | [`sub_nonneg`](Subtraction/Subtraction.lean#L18) | [`add_le_add_right`](Addition/Addition.lean#L19), [`le_of_add_le_add_right`](Addition/Addition.lean#L33) |
+| 35 | [`sub_pos`](Subtraction/Subtraction.lean#L23) | [2](Addition/Addition.lean#L88 "lt_of_add_lt_add_right"), [`add_lt_add_right`](Addition/Addition.lean#L63) |
+| 36 | [`sub_nonpos`](Subtraction/Subtraction.lean#L31) | [`add_le_add_right`](Addition/Addition.lean#L19), [`le_of_add_le_add_right`](Addition/Addition.lean#L33) |
+| 37 | [`sub_neg`](Subtraction/Subtraction.lean#L39) | [2](Addition/Addition.lean#L88 "lt_of_add_lt_add_right"), [`add_lt_add_right`](Addition/Addition.lean#L63) |
+| 38 | [`sub_lt_sub_right`](Subtraction/Subtraction.lean#L51) | [`add_lt_add_right`](Addition/Addition.lean#L63), subtraction is adding the negation |
+| 39 | [`sub_lt_sub_left`](Subtraction/Subtraction.lean#L58) | [21](Subtraction/Negation.lean#L27 "neg_lt_neg"), [1](Addition/Addition.lean#L83 "add_lt_add_left") |
+| 40 | [`sub_lt_sub`](Subtraction/Subtraction.lean#L66) | [38](Subtraction/Subtraction.lean#L51 "sub_lt_sub_right"), [39](Subtraction/Subtraction.lean#L58 "sub_lt_sub_left"), [`lt_trans`](../../../OrderTheory/Preorder.lean#L63) |
+| 41 | [`lt_sub_iff_add_lt`](Subtraction/Subtraction.lean#L73) | [10](Addition/Addition.lean#L145 "add_lt_add_iff_right"), [`sub_add_cancel`](../Operation.lean#L360) |
+| 42 | [`sub_lt_iff_lt_add`](Subtraction/Subtraction.lean#L80) | [10](Addition/Addition.lean#L145 "add_lt_add_iff_right"), [`sub_add_cancel`](../Operation.lean#L360) |
 
 ## [Multiplication.lean](Multiplication/Multiplication.lean)
 
 | # | Lemma | Uses |
 | --- | --- | --- |
 | 43 | [`mul_nonneg`](Multiplication/Multiplication.lean#L19) | [`mul_pos`](../../Laws/Ordered.lean#L27), [`lt_or_eq_of_le`](../../../OrderTheory/PartialOrder.lean#L72), [`zero_mul`](../Field.lean#L42), [`mul_zero`](../Field.lean#L31) |
-| 44 | [`mul_lt_mul_of_pos_right`](Multiplication/Multiplication.lean#L24) | [35](Subtraction/Subtraction.lean#L22 "sub_pos"), [`mul_pos`](../../Laws/Ordered.lean#L27), [`sub_mul`](../Field.lean#L83) |
+| 44 | [`mul_lt_mul_of_pos_right`](Multiplication/Multiplication.lean#L24) | [35](Subtraction/Subtraction.lean#L23 "sub_pos"), [`mul_pos`](../../Laws/Ordered.lean#L27), [`sub_mul`](../Field.lean#L83) |
 | 45 | [`mul_lt_mul_of_pos_left`](Multiplication/Multiplication.lean#L29) | [44](Multiplication/Multiplication.lean#L24 "mul_lt_mul_of_pos_right"), commutativity of `*` |
-| 46 | [`mul_le_mul_of_nonneg_right`](Multiplication/Multiplication.lean#L34) | [34](Subtraction/Subtraction.lean#L17 "sub_nonneg"), [43](Multiplication/Multiplication.lean#L19 "mul_nonneg"), [`sub_mul`](../Field.lean#L83) |
+| 46 | [`mul_le_mul_of_nonneg_right`](Multiplication/Multiplication.lean#L34) | [34](Subtraction/Subtraction.lean#L18 "sub_nonneg"), [43](Multiplication/Multiplication.lean#L19 "mul_nonneg"), [`sub_mul`](../Field.lean#L83) |
 | 47 | [`mul_le_mul_of_nonneg_left`](Multiplication/Multiplication.lean#L39) | [46](Multiplication/Multiplication.lean#L34 "mul_le_mul_of_nonneg_right"), commutativity of `*` |
 | 48 | [`mul_lt_mul_of_neg_right`](Multiplication/Multiplication.lean#L44) | [22](Subtraction/Negation.lean#L32 "neg_lt_neg_iff"), [28](Subtraction/Negation.lean#L62 "neg_pos_of_neg"), [44](Multiplication/Multiplication.lean#L24 "mul_lt_mul_of_pos_right"), [`mul_neg`](../Field.lean#L69) |
 | 49 | [`mul_lt_mul_of_neg_left`](Multiplication/Multiplication.lean#L49) | [48](Multiplication/Multiplication.lean#L44 "mul_lt_mul_of_neg_right"), commutativity of `*` |
@@ -150,9 +150,9 @@ to 110. They are listed in their own section near the end.
 | 85 | [`add_halves`](Division/Halves.lean#L47) | [82](Division/Halves.lean#L26 "two_pos"), for `2 ≠ 0`; the field axioms |
 | 86 | [`half_lt_self`](Division/Halves.lean#L54) | [84](Division/Halves.lean#L40 "half_pos"), [85](Division/Halves.lean#L47 "add_halves"), [17](Addition/AdditionSigns.lean#L75 "lt_add_of_pos_right") |
 | 87 | [`midpoint_between`](Division/Halves.lean#L62) | [1](Addition/Addition.lean#L83 "add_lt_add_left"), [78](Division/Division.lean#L54 "div_lt_iff₀"), [80](Division/Division.lean#L64 "lt_div_iff₀"), [82](Division/Halves.lean#L26 "two_pos"), [`add_lt_add_right`](Addition/Addition.lean#L63) |
-| 88 | [`le_of_forall_pos_le_add`](Division/Halves.lean#L76) | [1](Addition/Addition.lean#L83 "add_lt_add_left"), [35](Subtraction/Subtraction.lean#L22 "sub_pos"), [84](Division/Halves.lean#L40 "half_pos"), [85](Division/Halves.lean#L47 "add_halves"), [`not_le`](../../../OrderTheory/TotalOrder.lean#L62) |
+| 88 | [`le_of_forall_pos_le_add`](Division/Halves.lean#L76) | [1](Addition/Addition.lean#L83 "add_lt_add_left"), [35](Subtraction/Subtraction.lean#L23 "sub_pos"), [84](Division/Halves.lean#L40 "half_pos"), [85](Division/Halves.lean#L47 "add_halves"), [`not_le`](../../../OrderTheory/TotalOrder.lean#L62) |
 
-## [Subtraction.lean](Subtraction/Subtraction.lean) — proved, added 15 December 2026
+## [Subtraction.lean](Subtraction/Subtraction.lean), added 15 December 2026
 
 The `≤` forms and the rest of Mathlib's order lemmas for subtraction.
 They are numbered after the others so that no earlier number moves.
@@ -160,28 +160,28 @@ Work them after number 42.
 
 | # | Lemma | Uses |
 | --- | --- | --- |
-| 89 | [`sub_le_sub_right`](Subtraction/Subtraction.lean#L97) | [`add_le_add_right`](Addition/Addition.lean), subtraction is adding the negation |
-| 90 | [`sub_le_sub_left`](Subtraction/Subtraction.lean#L104) | [19](Subtraction/Negation.lean "neg_le_neg"), [`add_le_add_left`](Addition/Addition.lean) |
-| 91 | [`sub_le_sub`](Subtraction/Subtraction.lean#L112) | [89](Subtraction/Subtraction.lean "sub_le_sub_right"), [90](Subtraction/Subtraction.lean "sub_le_sub_left"), `le_trans` |
-| 92 | [`le_sub_iff_add_le`](Subtraction/Subtraction.lean#L119) | [`add_le_add_iff_right`](Addition/Addition.lean), [`sub_add_cancel`](../Operation.lean) |
-| 93 | [`sub_le_iff_le_add`](Subtraction/Subtraction.lean#L126) | [`add_le_add_iff_right`](Addition/Addition.lean), [`sub_add_cancel`](../Operation.lean) |
-| 94 | [`le_sub_iff_add_le_left`](Subtraction/Subtraction.lean#L140) | [92](Subtraction/Subtraction.lean "le_sub_iff_add_le"), commutativity of `+` |
-| 95 | [`sub_le_iff_le_add_left`](Subtraction/Subtraction.lean#L148) | [93](Subtraction/Subtraction.lean "sub_le_iff_le_add"), commutativity of `+` |
-| 96 | [`lt_sub_iff_add_lt_left`](Subtraction/Subtraction.lean#L156) | [41](Subtraction/Subtraction.lean "lt_sub_iff_add_lt"), commutativity of `+` |
-| 97 | [`sub_lt_iff_lt_add_left`](Subtraction/Subtraction.lean#L164) | [42](Subtraction/Subtraction.lean "sub_lt_iff_lt_add"), commutativity of `+` |
-| 98 | [`sub_le_sub_iff_right`](Subtraction/Subtraction.lean#L174) | [`add_le_add_iff_right`](Addition/Addition.lean), subtraction is adding the negation |
-| 99 | [`sub_le_sub_iff_left`](Subtraction/Subtraction.lean#L182) | [20](Subtraction/Negation.lean "neg_le_neg_iff"), [`add_le_add_iff_left`](Addition/Addition.lean) |
-| 100 | [`sub_lt_sub_iff_right`](Subtraction/Subtraction.lean#L190) | [10](Addition/Addition.lean "add_lt_add_iff_right"), subtraction is adding the negation |
-| 101 | [`sub_lt_sub_iff_left`](Subtraction/Subtraction.lean#L198) | [22](Subtraction/Negation.lean "neg_lt_neg_iff"), [9](Addition/Addition.lean "add_lt_add_iff_left") |
-| 102 | [`sub_le_sub_iff`](Subtraction/Subtraction.lean#L206) | [93](Subtraction/Subtraction.lean "sub_le_iff_le_add"), [92](Subtraction/Subtraction.lean "le_sub_iff_add_le"), [`sub_add_eq_add_sub`](../Operation.lean) |
-| 103 | [`sub_le_self`](Subtraction/Subtraction.lean#L215) | [93](Subtraction/Subtraction.lean "sub_le_iff_le_add"), [`add_le_add_left`](Addition/Addition.lean), `add_zero` |
-| 104 | [`sub_lt_self`](Subtraction/Subtraction.lean#L222) | [42](Subtraction/Subtraction.lean "sub_lt_iff_lt_add"), [17](Addition/AdditionSigns.lean "lt_add_of_pos_right") |
-| 105 | [`sub_le_self_iff`](Subtraction/Subtraction.lean#L230) | [93](Subtraction/Subtraction.lean "sub_le_iff_le_add"), [`add_le_add_iff_left`](Addition/Addition.lean), `add_zero` |
-| 106 | [`sub_lt_self_iff`](Subtraction/Subtraction.lean#L238) | [42](Subtraction/Subtraction.lean "sub_lt_iff_lt_add"), [9](Addition/Addition.lean "add_lt_add_iff_left"), `add_zero` |
-| 107 | [`sub_le_comm`](Subtraction/Subtraction.lean#L247) | [93](Subtraction/Subtraction.lean "sub_le_iff_le_add"), [95](Subtraction/Subtraction.lean "sub_le_iff_le_add_left") |
-| 108 | [`le_sub_comm`](Subtraction/Subtraction.lean#L254) | [92](Subtraction/Subtraction.lean "le_sub_iff_add_le"), [94](Subtraction/Subtraction.lean "le_sub_iff_add_le_left") |
-| 109 | [`sub_lt_comm`](Subtraction/Subtraction.lean#L261) | [42](Subtraction/Subtraction.lean "sub_lt_iff_lt_add"), [97](Subtraction/Subtraction.lean "sub_lt_iff_lt_add_left") |
-| 110 | [`lt_sub_comm`](Subtraction/Subtraction.lean#L268) | [41](Subtraction/Subtraction.lean "lt_sub_iff_add_lt"), [96](Subtraction/Subtraction.lean "lt_sub_iff_add_lt_left") |
+| 89 | [`sub_le_sub_right`](Subtraction/Subtraction.lean#L91) | [`add_le_add_right`](Addition/Addition.lean), subtraction is adding the negation |
+| 90 | [`sub_le_sub_left`](Subtraction/Subtraction.lean#L98) | [19](Subtraction/Negation.lean "neg_le_neg"), [`add_le_add_left`](Addition/Addition.lean) |
+| 91 | [`sub_le_sub`](Subtraction/Subtraction.lean#L106) | [89](Subtraction/Subtraction.lean "sub_le_sub_right"), [90](Subtraction/Subtraction.lean "sub_le_sub_left"), `le_trans` |
+| 92 | [`le_sub_iff_add_le`](Subtraction/Subtraction.lean#L113) | [`add_le_add_iff_right`](Addition/Addition.lean), [`sub_add_cancel`](../Operation.lean) |
+| 93 | [`sub_le_iff_le_add`](Subtraction/Subtraction.lean#L120) | [`add_le_add_iff_right`](Addition/Addition.lean), [`sub_add_cancel`](../Operation.lean) |
+| 94 | [`le_sub_iff_add_le_left`](Subtraction/Subtraction.lean#L134) | [92](Subtraction/Subtraction.lean "le_sub_iff_add_le"), commutativity of `+` |
+| 95 | [`sub_le_iff_le_add_left`](Subtraction/Subtraction.lean#L142) | [93](Subtraction/Subtraction.lean "sub_le_iff_le_add"), commutativity of `+` |
+| 96 | [`lt_sub_iff_add_lt_left`](Subtraction/Subtraction.lean#L150) | [41](Subtraction/Subtraction.lean "lt_sub_iff_add_lt"), commutativity of `+` |
+| 97 | [`sub_lt_iff_lt_add_left`](Subtraction/Subtraction.lean#L158) | [42](Subtraction/Subtraction.lean "sub_lt_iff_lt_add"), commutativity of `+` |
+| 98 | [`sub_le_sub_iff_right`](Subtraction/Subtraction.lean#L168) | [`add_le_add_iff_right`](Addition/Addition.lean), subtraction is adding the negation |
+| 99 | [`sub_le_sub_iff_left`](Subtraction/Subtraction.lean#L176) | [20](Subtraction/Negation.lean "neg_le_neg_iff"), [`add_le_add_iff_left`](Addition/Addition.lean) |
+| 100 | [`sub_lt_sub_iff_right`](Subtraction/Subtraction.lean#L184) | [10](Addition/Addition.lean "add_lt_add_iff_right"), subtraction is adding the negation |
+| 101 | [`sub_lt_sub_iff_left`](Subtraction/Subtraction.lean#L192) | [22](Subtraction/Negation.lean "neg_lt_neg_iff"), [9](Addition/Addition.lean "add_lt_add_iff_left") |
+| 102 | [`sub_le_sub_iff`](Subtraction/Subtraction.lean#L200) | [93](Subtraction/Subtraction.lean "sub_le_iff_le_add"), [92](Subtraction/Subtraction.lean "le_sub_iff_add_le"), [`sub_add_eq_add_sub`](../Operation.lean) |
+| 103 | [`sub_le_self`](Subtraction/Subtraction.lean#L209) | [93](Subtraction/Subtraction.lean "sub_le_iff_le_add"), [`add_le_add_left`](Addition/Addition.lean), `add_zero` |
+| 104 | [`sub_lt_self`](Subtraction/Subtraction.lean#L216) | [42](Subtraction/Subtraction.lean "sub_lt_iff_lt_add"), [17](Addition/AdditionSigns.lean "lt_add_of_pos_right") |
+| 105 | [`sub_le_self_iff`](Subtraction/Subtraction.lean#L224) | [93](Subtraction/Subtraction.lean "sub_le_iff_le_add"), [`add_le_add_iff_left`](Addition/Addition.lean), `add_zero` |
+| 106 | [`sub_lt_self_iff`](Subtraction/Subtraction.lean#L232) | [42](Subtraction/Subtraction.lean "sub_lt_iff_lt_add"), [9](Addition/Addition.lean "add_lt_add_iff_left"), `add_zero` |
+| 107 | [`sub_le_comm`](Subtraction/Subtraction.lean#L241) | [93](Subtraction/Subtraction.lean "sub_le_iff_le_add"), [95](Subtraction/Subtraction.lean "sub_le_iff_le_add_left") |
+| 108 | [`le_sub_comm`](Subtraction/Subtraction.lean#L248) | [92](Subtraction/Subtraction.lean "le_sub_iff_add_le"), [94](Subtraction/Subtraction.lean "le_sub_iff_add_le_left") |
+| 109 | [`sub_lt_comm`](Subtraction/Subtraction.lean#L255) | [42](Subtraction/Subtraction.lean "sub_lt_iff_lt_add"), [97](Subtraction/Subtraction.lean "sub_lt_iff_lt_add_left") |
+| 110 | [`lt_sub_comm`](Subtraction/Subtraction.lean#L262) | [41](Subtraction/Subtraction.lean "lt_sub_iff_add_lt"), [96](Subtraction/Subtraction.lean "lt_sub_iff_add_lt_left") |
 
 The 17 identities added the same day are in
 [`Operation.lean`](../Operation.lean), under "Subtraction: the remaining

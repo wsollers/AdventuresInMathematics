@@ -17822,3 +17822,754 @@ the ones seldom met (Q349). State one when a proof asks for it.
 `AbsoluteValue.lean` 13 of 53. Project: 693 proved, 580 open, 1273.
 
 **Status:** done.
+
+### Q351. "Commit and push the project" (15 December 2026)
+
+Done: commit `4ac71b3` on `main`, pushed. All 18 changed files went in,
+the tactic work in progress included. Before it: full `lake build`
+success (252 jobs), the three test files, the convention, notation and
+flashcard checks. Committed on `main` and not on a branch, as his own
+commits are.
+
+**A correction to what I told him then.** I said a `sorry` had been
+removed from `Negation.lean` at 02:31 by "the other tool". It was his
+own: he had begun `neg_le_neg_iff` (`constructor`, two cases, a `sorry`
+in each).
+
+**Status:** done.
+
+### Q352. "In subtraction, when I had the tactic created it got accidently completed. Could you sorry those inadvertent compl3tions." (15 December 2026)
+
+**Which ones.** Compared `Subtraction/Subtraction.lean` with commit
+`0c27f4b`, the last one before the tactic:
+
+| | Before the tactic | After it |
+|---|---|---|
+| His nine (`sub_nonneg` to `sub_lt_iff_lt_add`) | `sorry` | 8 by `aim_sub_order`, `sub_lt_sub` by `calc` |
+| The 22 of Q346 | not yet stated | 21 by `aim_sub_order`, `sub_le_sub` by `calc` |
+
+So all 31 were filled in by the tactic work and none by him.
+
+**Done.** Each of the 31 proofs is `sorry` again. Nothing else in the
+file changed: the diff is 31 lines `sorry` in, 29 lines `aim_sub_order`
+and two `calc` blocks out. The statements, the docstrings and the
+imports are as they were.
+
+**Not touched.**
+
+- `Subtraction/Negation.lean`. Its four proofs (`neg_lt_neg`,
+  `neg_pos_of_neg`, `neg_nonpos_of_nonneg`, `neg_le_self`) were his
+  before the tactic, and `neg_le_neg_iff` is his proof in progress.
+- `Subtraction/Rules.lean` and the tactic `aim_sub_order`. The tactic
+  still works; `tests/PlainAlgebra.lean` compiles.
+- The other operations. Checked, lemma by lemma, against `0c27f4b`: in
+  the other nine lemma files under `OrderedField/` no proof that was
+  `sorry` before the tactic is filled in now. `Subtraction.lean` was
+  the only one.
+
+**His own start on `sub_nonneg` is not back.** It was never committed
+(`constructor`, `intro h`, `rw [sub_pos] at h`, `sorry`), and the
+rewrite of 01:31 replaced it. The route is in Q344; the cancel lemma is
+now named `sub_add_cancel`.
+
+**The tactic proofs are not lost.** They are in commit `4ac71b3`:
+`git show 4ac71b3:Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean`.
+
+**`WORK_ORDER.md`.** The two headings for `Subtraction.lean` no longer
+say "proved", and the line links into the file are corrected.
+
+**Checked.** Full `lake build`: success, 252 jobs. The three test files
+compile. `check_conventions.py` PASS, 276 files.
+
+**Counts.** `Subtraction.lean` 0 of 31. Project: 662 proved, 611 open,
+1273.
+
+**Status:** done. Not committed.
+
+### Q353. "So we had agreed that new tactics by us would be in a different file. Lets put the new tactic in a new file. Then review that tactic and the help? Macro. We can call the new file AimTactic" (15 December 2026)
+
+**1. The move.**
+
+| File | Holds now |
+|---|---|
+| `Aim/Common/AimTactic.lean` (new, 295 lines) | the nine simp sets (`aim_ring` and the rest), `aim_sub_order`, `aim_side_condition`, the single steps (`add_both_sides`, `subtract_both_sides`, `cancel_add`, `multiply_both_sides`, `divide_both_sides`, `cancel_mul`, `cross_multiply`, `expand_products`, `factor_common`, `rewrite_expr`), `aim_order`, `aim_abs`, `aim_algebra`, `help?` |
+| `Aim/Common/Tactics.lean` (341 lines) | the copies from Mathlib (`nth_rewrite`, `nth_rw`, `push_neg`, `@[push]`) and `contrapositive` |
+
+The text moved unchanged. `Common.lean` imports both. Full
+`lake build`: success, 253 jobs. The three test files compile.
+`check_conventions.py` PASS, 277 files. README has a line for the new
+file.
+
+**`contrapositive` is not moved.** It is the project's own, so by the
+rule it belongs in the new file. It stays because the formalization
+flashcards tell the learner to import `Aim.Common.Tactics` for it
+(`flashcards/content/formalization/`, four places). His word needed to
+move it and change those.
+
+**2. The review.** Every finding below was reproduced in a scratch
+file. None is a soundness matter: a tactic can only fail to find a
+proof, the kernel checks what it finds.
+
+**Defects.**
+
+- **`aim_sub_order` picks the wrong hypothesis.** It applies
+  `le_of_le_of_diff_eq (by assumption)`, and `assumption` takes the
+  **last** comparison in the context, with no second try.
+  `(h : a + b ≤ c) (junk : d ≤ e) : a ≤ c - b` fails; with `junk`
+  stated before `h` it succeeds. In a real proof there is nearly always
+  another comparison in the context. The same cause is why
+  `sub_le_sub` and `sub_lt_sub` needed `calc`: two hypotheses, and it
+  can use one.
+- **`aim_order` proves chains of two comparisons only.**
+  `a < b`, `b < c`, `c < d ⊢ a < d` fails ("failed"). The search depth
+  is 4. Depth 6 proves three; a chain of four fails at depth 6 and
+  **times out at depth 8** (200000 heartbeats). So the depth cannot
+  simply be raised: with `le_antisymm`, `lt_of_le_of_ne` and the three
+  mixed transitivity lemmas in the set, the search grows too fast.
+- **`add_both_sides` and `subtract_both_sides` cancel only a term that
+  stands last.** `aim_ring` has associativity and no commutativity.
+  `h : a - b + c = e`, add `b`: `a + (-b + (c + b)) = e + b`.
+  `h : b + a = e`, subtract `b`: `b + (a + -b) = e + -b`.
+- **No numeral is known to be nonzero or positive.**
+  `divide_both_sides 2 at h` on `2 * x = 6` fails: nothing gives
+  `2 ≠ 0` (`two_pos` is a `sorry` and is not a rule). So no equation
+  with a numeric coefficient can be solved.
+
+**Rough edges.**
+
+- **Subtraction is shown as `+ -`.** After `subtract_both_sides b at h`
+  the hypothesis reads `x * m ≤ y + -b`, and every other subtraction in
+  it is rewritten too (`a - b = c - d`, add `b`: `a = c + (-d + b)`).
+  `help?` prints the same form.
+- **Failure messages show the insides.** `aim_sub_order` on a goal it
+  cannot do: "unsolved goals ⊢ e + -d = c + (-a + -b)", or "`simp` made
+  no progress". `aim_algebra` on `a * b = b * a + 1`: "could not unify
+  the conclusion of `lt_of_lt_of_diff_eq`". `multiply_both_sides c`
+  with no sign known: "Function expected at h". `divide_both_sides` has
+  a written message; the others do not.
+- **`aim_side_condition` does not turn `0 ≠ c` round.** It accepts
+  `c ≠ 0`, `0 < c`, `c < 0`.
+- **Without the `Rules.lean` files the tactics fail silently.** A file
+  that imports a lemma file and not its rules gets: `cancel_add`,
+  "`simp` made no progress"; `help?`, "No checked arithmetic hint
+  found"; `aim_sub_order`, "Unknown identifier
+  `Aim.lt_of_lt_of_diff_eq`". The simp sets are empty there and nothing
+  says so. The header of the new file now says it.
+- **`tests/PlainAlgebra.lean` is not compiled by `lake build` or by
+  CI.** The lakefile's roots are `Aim` and `AdventuresInMathematics`.
+  Its `#guard_msgs` checks run only when someone compiles the file.
+
+**`help?`.**
+
+- It works as written. It leaves the proof untouched, the failed
+  trials leave no message, the suggestion replaces `help?` when
+  clicked, and a call costs under a tenth of a second.
+- **On a product or a sum it looks at the right operand only.**
+  `x * 2 = 6` and `2 * x = 6` both get "No checked move found" (the
+  second would also need `2 ≠ 0`). On `b + a = e` it offers to subtract
+  `a`, never `b`.
+- **A step that helps and does not finish is not offered**, apart from
+  undoing an operation and `cross_multiply`. `h : x * (a - b) = c` with
+  the goal `x * a - x * b ≤ d`: no hint, though `expand_products at h`
+  is the step.
+- **At the goal it ends by offering the solver.** Often the first hint
+  is `aim_algebra` or `aim_sub_order`, "This closes the goal." For
+  learning the steps that is the whole proof given away. A matter of
+  what he wants from it, not a fault.
+- It does not offer `constructor` for `∧`, only for `↔`.
+- Nothing for `abs (x - a) < e`: `abs_lt_iff` is not proved or tagged.
+
+**Names.** The solvers begin with `aim_`; the steps and `help?` do not.
+`help?` becomes a keyword in every file that imports `Common`.
+
+**Not fixed.** He asked for a review. Nothing in the tactics was
+changed.
+
+**Status:** move done; review delivered. Not committed.
+
+### Q354. "Yes, fix them" (15 December 2026)
+
+The four defects of Q353, fixed in `Aim/Common/AimTactic.lean`.
+
+| Defect | Fix | Now proves |
+|---|---|---|
+| `aim_sub_order` took the last comparison only | it tries every comparison in the context, newest first | `(h : a + b ≤ c) (other : d ≤ e) : a ≤ c - b`, in either order of statement |
+| `aim_order` proved chains of two | a search outward from the left end, one comparison at a time; each term is visited at most twice | a chain of six; `≤`, `<`, `=`, `≠`; `≥` and `>`; hypotheses in any order |
+| `add_both_sides` cancelled only a last term | a term and its negative are removed from a sum wherever they stand; the other terms keep their order | `h : b + a = e`, subtract `b`: `a = e + -b` |
+| no numeral known nonzero | `aim_side_condition` knows `1` and every numeral from `2` up is positive | `divide_both_sides 2 at h` on `2 * x = 6`: `x = 6 / 2` |
+
+**What was added.**
+
+- `cancelOpposites`, a simp procedure: finds a term and its negative in
+  a sum, proves the sum equal to the rest by associativity and
+  commutativity (`ac_rfl`'s own procedure), `add_neg` and `zero_add`.
+- `aim_shift_from_hypothesis`, `aim_order_chain`: the two searches.
+- `side_type_of% h c`: reads `c` in the type of the sides of `h`.
+  Without it the `2` in the side condition `2 ≠ 0` was read as a
+  natural number ("failed to synthesize `Field Nat`").
+- A new file `Multiplication/NumeralRules.lean`: `numeral_pos` and
+  `ofNat_pos`, with proofs (tactic support, like the `Rules.lean`
+  files).
+
+**The numeral facts rest on two open exercises.** `ofNat_pos` is proved
+from `zero_lt_one` and `add_pos`, which are still `sorry`. So is every
+proof that divides by a numeral, until those two are proved. This is
+how the multiplication rules already stand: `mul_lt_mul_iff_of_pos_right`
+depends on `sorry` too (`#print axioms`). The alternative was to prove
+`0 < 1` privately in a rules file, which is his exercise.
+
+**In a field with no order a numeral is still refused.** `2 = 0` in the
+field with two elements. Tested.
+
+**Also changed, beyond the four.**
+
+- `aim_algebra` failed on `a + c + d - a = c + d`: the two opposite
+  terms were not neighbours. Found while fixing the third defect; the
+  same procedure fixes it.
+- The three solvers now fail with a written message, for example
+  "aim_order: the hypotheses do not give this comparison".
+
+**Correction to Q353.** I wrote that `sub_le_sub` and `sub_lt_sub`
+needed `calc` for the same cause as the first defect. Wrong: they need
+two hypotheses added together, and `aim_sub_order` uses one. That is
+unchanged: `(hab : a ≤ b) (hcd : c ≤ d) : a - d ≤ b - c` still fails.
+
+**Not changed** (the rough edges of Q353): subtraction is still shown
+as `+ -`; `0 ≠ c` is still not turned round; `help?` still looks at the
+right operand only; `tests/PlainAlgebra.lean` is still not compiled by
+CI.
+
+**Checks.** Full `lake build`: success, 254 jobs. `tests/PlainAlgebra.lean`
+with 32 new examples (6 of them things that must fail): 0 errors, 5
+seconds; its `help?` messages are unchanged. The other two test files:
+0 errors. `check_conventions.py` PASS, 278 files. Counts: 664 proved,
+611 open, 1275.
+
+**Status:** done. Not committed.
+
+### Q355. "What is your opinion of the tactic, we will use it after we have proven the ones we have committed to. Ie the base arithmetic." (15 December 2026)
+
+**Short answer.** The order is right, and the tactics are worth keeping.
+They are good at identities and at moving terms. They are weak at the
+comparisons an epsilon argument makes. Expect them to remove the
+bookkeeping, and to leave the steps that carry the argument to you.
+
+**Why the order is right.** Every tactic works by citing the rule
+lemmas. Those are the exercises. A proof that uses a tactic before the
+rules are proved depends on `sorry`, and the tactic can also close an
+exercise by accident, as it did in `Subtraction.lean` (Q352).
+
+**Measured on 24 goals of the kind analysis will bring.** 15 passed, 9
+failed.
+
+- Passed: `a + a = 2 * a`, the square of a sum, the difference of two
+  squares, `6 / 2 = 3`, `2 * 3 = 6`, `a / b * b = a` given `b ≠ 0`,
+  `x - y = (x - a) + (a - y)`, a chain of three comparisons, adding or
+  cancelling a term on both sides of a comparison, and
+  `x - a < e` to `x < a + e`.
+- Failed, identities: `e / 2 + e / 2 = e`, and adding two fractions
+  with different denominators.
+- Failed, comparisons: `a + c < b + d` from `a < b` and `c < d`;
+  `a + b < e` from two halves; `0 < a * a` from `0 < a`; `0 < e / 2`
+  and `0 < e / 3` from `0 < e`; `e / 2 < e`; `a * c < b * c` from
+  `a < b` and `0 < c`.
+
+**Opinion, by part.**
+
+- The single steps (`add_both_sides`, `divide_both_sides` and the rest)
+  are the best part. Each is one move a person writes by hand, and the
+  goal stays readable after it.
+- `aim_algebra` is good enough for the identities met so far. It is not
+  a decision procedure: it can fail on a true identity.
+- `aim_order` and `aim_sub_order` do one thing each (follow a chain;
+  move terms across one comparison). Neither adds two comparisons,
+  multiplies one by a positive number, or proves a product or quotient
+  positive. Those are the commonest steps in an epsilon proof. They are
+  done with the named lemmas (`add_lt_add`, `mul_pos`, `add_halves`)
+  in a `calc`.
+- `help?` is a prompt, and a limited one.
+
+**Risks.** About 500 lines of metaprogramming that only the tools that
+wrote it can maintain; a Lean upgrade can break it. The test file is
+the safeguard, and CI does not compile it. The names are the project's
+own, so the habit does not carry to Mathlib, where the same work is
+`ring`, `field_simp`, `linarith` and `positivity`.
+
+**Status:** opinion given. No change to the code. Probe file:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\926487359148\scratchpad\Opinion1.lean`.
+
+### Q356. "Yes, add it. Afterwards lets talk naming" (15 December 2026)
+
+**Added to CI.** `.github/workflows/lean-build.yml`, job `build`, has a
+new step after `lake build`:
+
+```
+lake env lean tests/PlainAlgebra.lean
+```
+
+`lake build` does not compile the files under `tests/`, because they are
+not roots of the Lake library. `lean` exits with an error code when a
+file has an error, so a tactic that stops proving an example, an example
+that must fail and now succeeds, or a `help?` message that changes, each
+fails the job. Only this one test file was added; the other 16 under
+`tests/` are still compiled by hand.
+
+**Checked here.** `lake build` succeeds (254 jobs); the new command
+exits 0 with no errors and no warnings. **Not checked:** the step has
+not run on GitHub, because nothing is pushed. It has to be pushed
+together with `AimTactic.lean`, `NumeralRules.lean` and the test file,
+since the test file in the working tree needs the fixed tactics.
+
+**Naming, opened.** The tactic names have three shapes today.
+
+| Shape | Names |
+|---|---|
+| `aim_` and a noun | `aim_algebra`, `aim_order`, `aim_sub_order`, `aim_abs` |
+| verb and object | `add_both_sides`, `subtract_both_sides`, `multiply_both_sides`, `divide_both_sides`, `cross_multiply`, `expand_products`, `factor_common`, `rewrite_expr … as …` |
+| operation and noun, like a lemma | `cancel_add`, `cancel_mul` |
+
+Points put to him:
+
+- A rule that fits most of them already: a tactic that finishes the goal
+  is `aim_` and what it proves; a tactic that changes the goal by one
+  move is a verb and its object.
+- Three names break it. `aim_abs` changes the goal and does not finish
+  it. `cancel_add` and `cancel_mul` read as lemma names. `aim_sub_order`
+  cannot be worked out from what it does (it moves terms across one
+  comparison).
+- Do not take Mathlib's names (`ring`, `linarith`). The tactics are
+  weaker, so the name would promise more than they do. Say in each
+  docstring which Mathlib tactic does the same work.
+- Also open from Q347: the 72 lemma names that are not in Mathlib.
+
+**Status:** CI step added, not pushed. Naming: no decision yet; nothing
+renamed.
+
+### Q357. "If we have arithmetic names that differ from mathlib we should change them" (15 December 2026)
+
+**Done for 20 lemmas.** Each has Mathlib's statement, and Mathlib's
+name for it has no prime.
+
+| Was | Now (Mathlib's name) | Statement |
+|---|---|---|
+| `neg_add` | `neg_add_cancel` | `-x + x = 0` |
+| `neg_unique` | `eq_neg_of_add_eq_zero_right` | `x + y = 0 → y = -x` |
+| `neg_unique_left` | `eq_neg_of_add_eq_zero_left` | `y + x = 0 → y = -x` |
+| `inv_mul` | `inv_mul_cancel` | `x⁻¹ * x = 1`, in a group |
+| `inv_mul_cancel` | `inv_mul_cancel₀` | `x ≠ 0 → x⁻¹ * x = 1` |
+| `mul_left_cancel` | `mul_left_cancel₀` | `x ≠ 0 → x * y = x * z → y = z` |
+| `mul_right_cancel` | `mul_right_cancel₀` | `x ≠ 0 → y * x = z * x → y = z` |
+| `mul_div_cancel_right` | `mul_div_cancel_right₀` | `y ≠ 0 → x * y / y = x` |
+| `mul_div_cancel_left` | `mul_div_cancel_left₀` | `y ≠ 0 → y * x / y = x` |
+| `div_mul_cancel_right` | `div_mul_cancel₀` | `y ≠ 0 → x / y * y = x` |
+| `div_mul_cancel_left` | `mul_div_cancel₀` | `y ≠ 0 → y * (x / y) = x` |
+| `sub_eq_zero_iff` | `sub_eq_zero` | `x - y = 0 ↔ x = y` |
+| `sub_ne_zero_iff` | `sub_ne_zero` | `x - y ≠ 0 ↔ x ≠ y` |
+| `abs_eq_max` | `abs_eq_max_neg` | `|x| = max x (-x)` |
+| `neg_le_abs_self` | `neg_le_abs` | `-x ≤ |x|` |
+| `abs_eq_zero_iff` | `abs_eq_zero` | `|x| = 0 ↔ x = 0` |
+| `abs_le_iff` | `abs_le` | `|x| ≤ a ↔ -a ≤ x ∧ x ≤ a` |
+| `abs_lt_iff` | `abs_lt` | `|x| < a ↔ -a < x ∧ x < a` |
+| `mul_lt_mul_iff_of_neg_right` | `mul_lt_mul_right_of_neg` | `c < 0 → (a * c < b * c ↔ b < a)` |
+| `mul_le_mul_iff_of_neg_right` | `mul_le_mul_right_of_neg` | `c < 0 → (a * c ≤ b * c ↔ b ≤ a)` |
+
+**Three things to know about the new names.**
+
+- The small `₀` means "with a hypothesis that something is not zero".
+  It is typed `\0`. `inv_mul_cancel` is now the group law, with no
+  hypothesis; the field law is `inv_mul_cancel₀`. **The old name
+  `inv_mul_cancel` still exists and now means the other lemma.**
+- Seven of them are `↔` and do not end in `_iff` (`abs_le`, `abs_lt`,
+  `abs_eq_zero`, `sub_eq_zero`, `sub_ne_zero`, and the two
+  `_of_neg`). This gives up the rule "every `↔` ends in `_iff`" for
+  arithmetic, as his words ask.
+- The binders are as before. Mathlib's `mul_left_cancel₀` takes
+  `a b c` implicitly; here `x y z` are still written out. So a call
+  copied from Mathlib may need its arguments changed.
+
+**How it was checked.** Each new name proves the project's statement in
+a scratch file over Mathlib (`Twins.lean`), with no deprecation
+warning. The rename was done by a script on whole identifiers, written
+bare or as `Aim.name`; `Other.name` was left. 98 lines in 14 Lean
+files, 36 lines in 6 documents (`OrderedField_Lemmas.md`, four files
+under `architecture/`, `notes/lean-operator-precedence.md`). Four
+docstrings that said "Mathlib's name for this is …" were rewritten.
+`lake build`: success, 254 jobs. All 17 files under `tests/`: 0
+errors. `check_conventions.py` PASS, 278 files. Flashcard validator
+PASS. Counts unchanged: 664 proved, 611 open, 1275.
+
+**Not renamed, and why.** Each is his to decide.
+
+| Group | Count | Names | Why held |
+|---|---|---|---|
+| Mathlib's name has a prime | 10 | `mul_eq_mul_right_iff` (`mul_left_inj'`), `div_same_eq_iff` (`div_left_inj'`), `le_sub_iff_add_le_left`, `sub_le_iff_le_add_left`, `lt_sub_iff_add_lt_left`, `sub_lt_iff_lt_add_left` (each Mathlib's name with `'` for `_left`), `le_div_iff_left₀`, `div_le_iff_left₀`, `lt_div_iff_left₀`, `div_lt_iff_left₀` (`le_div_iff₀'` and the like) | The project has no primes in names. The `_left` names were chosen in Q346. |
+| Fields of a class | 5 | `IsAddNeg.add_neg` (`add_neg_cancel`), `IsNegAdd.neg_add` (`neg_add_cancel`), `IsMulInv.mul_inv` (`mul_inv_cancel`), `IsInvMul.inv_mul` (`inv_mul_cancel`), `IsMulInvCancel.mul_inv_cancel` (`mul_inv_cancel₀`) | Each class is named after its field. Renaming the field unhooks that. |
+| Same name, other statement | 4 | `add_le_add_right`, `add_le_add_left`, `add_lt_add_right`, `add_lt_add_left` | In current Mathlib `right` and `left` are the other way round. `add_le_add_right` is an axiom of `OrderedField`. Matching Mathlib means swapping two names that both exist. |
+| Same name, weaker or other statement | 4 | `mul_self_pos`, `div_nonneg`, `abs_sub_lt_iff`, `inv_unique` | The name already is Mathlib's; the statement differs (Q347, Q350). |
+| A proved copy in a `Rules.lean` | 6 | `add_eq_add_iff_right`, `add_eq_add_iff_left`, `div_same_lt_iff_pos`, `div_same_le_iff_pos`, `div_same_lt_iff_neg`, `div_same_le_iff_neg` | The lemma is also stated under Mathlib's name as an open exercise (`add_left_inj`, `div_lt_div_iff_of_pos_right` and the like). The copy is what the tactics cite. |
+| Mathlib has it the other way round | 4 | `add_eq_iff_eq_sub`, `add_neg_eq_sub`, `mul_inv_eq_div`, `mul_eq_iff_eq_div` | Mathlib's lemma is the same `↔` or `=` read from the other side (`eq_sub_iff_add_eq`, `sub_eq_add_neg`). |
+| No twin in Mathlib | the rest | `zero_unique`, `midpoint_between`, `le_of_le_of_diff_eq` and the like | Nothing to match. |
+
+**Also not changed.** The ordered-fields flashcard deck: its card
+identifiers carry the old names (`…lean-neg_add`), and the identifiers
+are what his review history is stored under. The validator does not
+compare them with the Lean names, so it still passes.
+`output/pdf/ordered_field_reference.tex`: a push that changes it starts
+the workflow that rebuilds the PDF and commits it. This file and
+`TODO.md` keep the old names in their dated entries.
+
+**Found on the way: the Mathlib validation build is broken.** `lake
+build` in `validation/mathlib` stops at once with "Invalid builtin
+attribute declaration: `pushAttr` has already been used". The copy of
+`push_neg` in `Aim/Common/Tactics.lean` declares the attribute that
+Mathlib also declares, and the validation package imports both. The CI
+job "lake build (validation against Mathlib)" has failed on the last
+three pushes to `main` (the commits "chaznges", "tactic" and
+`4ac71b3`) with this message. It is not caused by the renames. So I
+could not use that build to check the new names against Mathlib; no
+file in `validation/` mentions any of the 20, which I checked by
+search.
+
+**Status:** 20 renamed, built and tested; not committed. Open: the
+held groups above. The flashcard deck and the validation build were
+done next (Q358).
+
+### Q358. "Yes fix this and cards" (15 December 2026)
+
+**The validation build: fixed.**
+
+- **Cause.** Lean finds an attribute by the last part of the name of
+  its syntax. Mathlib's `@[push]` is named `pushAttr`. The copy in
+  `Aim/Common/Tactics.lean` used the same name, and an attribute name
+  can be registered once. So any file that imported both stopped at its
+  first line. The validation package imports both.
+- **Change.** In `Tactics.lean` the copy's attribute is now
+  `aimPushAttr` (two lines, and a paragraph in the docstring saying
+  why). It is still written `@[push]`, so no other file changed.
+- **Checked.** `lake build`: success, 254 jobs. `lake build` in
+  `validation/mathlib`: success, 445 jobs; before the change it failed
+  with the message above. All 17 files under `tests/`: 0 errors,
+  `tests/Tactics.lean` and `tests/Algebra.lean` among them, which use
+  `@[push]`.
+- **Not checked.** The CI job has not run, because nothing is pushed.
+  And a file that imports both Mathlib and `Tactics.lean` and itself
+  writes `@[push]` has two attributes of that spelling to choose from;
+  no file does this today.
+- **Because validation now builds, the 20 new names are checked
+  against Mathlib** in the way Q357 could not: the package compiles
+  with them.
+
+**The cards: brought to the new names.**
+
+- **What changed.** In the ordered-fields deck, 152 lines in four
+  files: the `declaration` of each card (`stage-06.json`,
+  `stage-08.json`, `manifest.json`, `coverage.json`), the name written
+  on the front, and the tags. A front now reads "Recall the statement
+  of neg add cancel." or "What necessary hypothesis appears in inv mul
+  cancel₀?".
+- **What did not change: the card identifiers.** The review history in
+  the browser is stored under them, so a renamed identifier would turn
+  a studied card into a new one. `aim.orderedfields.06.lean-neg_add` is
+  now the card for `neg_add_cancel`. The identifier is not shown while
+  studying. The validator also allows only `a-z`, digits, `_` and `-`
+  in an identifier, so `₀` could not go in one.
+- **Covered.** 11 of the 20 renamed lemmas have cards. The other 9
+  (the five absolute-value ones, `inv_mul`, `sub_ne_zero_iff`, the two
+  `_of_neg`) have no card that names them; `abs_eq_max` is only in the
+  coverage file's list of declarations left out.
+- **Checked.** `validate.py` PASS, 385 cards. The node tests: 25 of 25
+  pass (scheduler, grader, DOM, response, KaTeX, curriculum, calculus,
+  access). `test_static.py` PASS. `build_curriculum.py` leaves
+  `curriculum.json` as it was.
+- **Not done.** The deck is not deployed to the site.
+  `output/pdf/ordered_field_reference.tex`, which the cards cite, still
+  has the old names; a push that changes it rebuilds the PDF and
+  commits it.
+
+**Status:** both done; not committed, not deployed.
+
+### Q357. "Don't do anything this is for discussion" — the three completeness lemmas (15 December 2026)
+
+He pasted section 2.3 of an analysis text: the nested interval lemma
+(Cauchy–Cantor), the finite covering lemma (Borel–Lebesgue, Heine–Borel)
+and the limit point lemma (Bolzano–Weierstrass). The text was taken to be
+Zorich, *Mathematical Analysis I*; it was pasted, not read in the
+library, so no page is cited.
+
+**The chain.** Completeness axiom → nested intervals → finite covering →
+limit point. Each uses only the one before it, and two things from
+outside:
+
+- The Archimedean property. Existence of the common point needs only
+  completeness. The covering proof needs the lengths `|I₁| · 2⁻ⁿ` to get
+  below `ε`, and that is Archimedean. Nested intervals alone do not give
+  completeness; nested intervals and Archimedean together do.
+- Finite sets. The covering lemma needs "the union of two finite
+  subsystems is finite". The limit point lemma needs "a finite union of
+  finite sets is finite" and "infinite means not finite".
+
+**Points in the proofs.**
+
+- The book's completeness axiom is the separation form (`A ≤ B` gives a
+  `c` between), not the least-upper-bound form the project has. From the
+  supremum form: take `c = sup A` and check `c ≤ bₙ`.
+- The step `aₘ ≤ bₙ` uses `aₙ ≤ bₙ` without saying so. A formal statement
+  is cleaner with endpoint sequences (`aₙ ≤ aₙ₊₁`, `bₙ₊₁ ≤ bₙ`,
+  `aₙ ≤ bₙ`) than with sets `Iₙ ⊃ Iₙ₊₁`. The direct proof compares both
+  at the index `max m n`.
+- A slip in the uniqueness part: from `aₙ ≤ c₁ < c₂ ≤ bₙ` one gets
+  `c₂ − c₁ ≤ bₙ − aₙ`, not the strict `<` printed. The conclusion stands.
+- "Pick a half with no finite subcover, and so on" defines a sequence by
+  recursion. It needs no choice if the rule is fixed: the left half if it
+  has no finite subcover, otherwise the right.
+- Another covering proof: `c` is the supremum of the `x` in `[a, b]` for
+  which `[a, x]` has a finite subcover; show `c = b`. No sequences, no
+  recursion. Mathlib's proof that an interval is compact is close to it.
+- Limit point: the definition says "infinitely many points of `X`"; the
+  equivalent form says "a point of `X` other than `p`". The second needs
+  no finite sets and is the form Mathlib uses for accumulation points.
+  The first is then a theorem, by the minimum of finitely many distances.
+
+**Status:** discussed; nothing written to the project and nothing
+decided.
+
+### Q358. The exercises of 2.3 and section 2.4, countable sets — pasted, same discussion (15 December 2026)
+
+**Exercises 2.3.4.**
+
+- 1a is the sharp nested interval statement: for any family of nested
+  closed intervals (not only a sequence) the common points are exactly
+  `[α, β]`, with `α` the supremum of the left endpoints and `β` the
+  infimum of the right ones. The sequence lemma is a special case.
+- 2, covers with no finite subcover: `]0, 1[` by the `]1/n, 1[`, or by
+  the `[1/n, 1 − 1/n]`; `[−1, 1]` by `[−1, 0]` and the `[1/n, 1]`.
+- 3, in `Q` all three lemmas fail, each time around `√2`.
+- 4, the equivalences. Bolzano–Weierstrass and Heine–Borel each give the
+  Archimedean property themselves; nested intervals do not, which is why
+  4c adds it.
+
+**Countable sets.**
+
+- The book's "countable" means countably infinite. Mathlib's `Countable`
+  means at most countable; its word for the book's notion is
+  `Denumerable`. One meaning has to be picked.
+- Proposition a, surjectivity: the book counts the elements of
+  `{n ∈ E | n ≤ e}` and says "by construction". Without counting: `f` is
+  strictly increasing, so `f n ≥ n`; an `e` that is missed stays in every
+  `Eₙ`, so `f n < e` for all `n`, against `f e ≥ e`.
+- Proposition b uses countable choice without saying so: writing each
+  `Xₘ` as `{xₘ¹, xₘ², …}` picks an enumeration for every `m` at once. In
+  Lean it shows in the statement: "each `Xₘ` has some enumeration" needs
+  choice; a given family of enumerations does not.
+- The map `(m, n) ↦ xₘⁿ` is only onto, because the `Xₘ` may overlap. The
+  book finishes with part a, not with Schröder–Bernstein.
+- The pairing formula assumes the first natural number is `1`. From `0`
+  it is `(m + n)(m + n + 1)/2 + m`. Mathlib's `Nat.pair` is a different
+  function.
+- Corollary 4 (algebraic numbers) needs "a polynomial of degree `k` has
+  at most `k` roots".
+
+**Cantor's theorem.**
+
+- The proof is by nested intervals, not the diagonal. It uses only the
+  existence of the common point, so no Archimedean step.
+- A statement with no cardinals in it: for every sequence `x : N → R`
+  there is a `c` in `[0, 1]` with `c ≠ xₙ` for all `n`.
+- The interval `Iₙ₊₁` can be picked by rule: cut `Iₙ` into closed
+  thirds; `xₙ₊₁` is not in both outer thirds; take the left one if it
+  misses `xₙ₊₁`, otherwise the right.
+- The continuum hypothesis: the consistency half is Gödel's (1940);
+  Cohen proved the other half.
+
+**Later exercises.** 3a (every infinite set has a countable subset)
+needs choice and depends on what "infinite" means. 4b and 5c
+(`card P(N) = card R`) need binary expansions and in practice
+Schröder–Bernstein.
+
+All of 2.4 rests on bijections, so it comes after the relations and
+functions reading, as the definition of a sequence does.
+
+**Status:** discussed; nothing written and nothing decided.
+
+### Q359. "I also wonder if we have the theorems to bisect an interval ... at least one side must contain infinite points. Do I choose, use set comprehension?" (15 December 2026)
+
+His words in full: "In algebra we just have completeness. In analysis, id
+like to explore completeness through multiple means, dedkin, cauchy,
+interval arithmatic, nested intervals. However I also wonder it we have
+the theorems to bisect an interval, or do a predicate over set intervals,
+or even address sub intervals. Ie consider an interval and a sequence
+contained in it., at least one side must contain infinite points. Do I
+choose, use set comprehension ?"
+
+**Short answer.** Neither. A predicate on the two endpoints, one
+splitting lemma, and a fixed rule for the half ("left if the left half
+has the property, otherwise right").
+
+**What the project has (read that day, nothing built).**
+
+| Need | State |
+|---|---|
+| Midpoint facts (`midpoint_between`, `add_halves`, `sub_half`, …) | stated in `Aim/Algebra/Theorems/OrderedField/Division/Halves.lean`, all open |
+| Intervals, membership, `nonempty_Icc_iff`, `Icc_subset_Icc_iff` | in `Aim/OrderTheory/Intervals.lean`, these proved |
+| Definition by recursion (`recurse`, `recurse_base`, `recurse_succ`) | in `Aim/PeanoSystem/Theorems/Recursion.lean`; the existence theorem `recursion` is open |
+| `Monotone`, `Antitone`, for "nested" | defined in `Aim/OrderTheory/Monotone.lean` |
+| `[a, b] = [a, m] ∪ [m, b]` | not stated |
+| A bisection lemma | not stated |
+| Nested interval theorem | compiled in scratch only (Q301) |
+| Finite and infinite sets | not there (CARD-001, planned) |
+| Convergence, subsequences | not stated |
+
+**How bisection goes without choosing.**
+
+- Address an interval by its endpoints, not as a set. From a pair
+  `(a, b)` the midpoint can be computed. From a `Set F` the endpoints
+  cannot be recovered without a supremum. So the predicate is
+  `P : F → F → Prop`, and `Icc a b` is what the pair denotes. A
+  subinterval is a pair `(c, d)` with `a ≤ c` and `d ≤ b`;
+  `Icc_subset_Icc_iff` joins the two readings.
+- "Infinitely many" without finite sets. For a sequence `x`: for every
+  `n` there is an `m ≥ n` with `x m ∈ Icc a b`. It counts indices, which
+  is what is wanted: a constant sequence has one point and infinitely
+  many indices.
+- The splitting lemma is an "or" in `Prop`: `P a b → P a m ∨ P m b`. By
+  contradiction: past some index nothing is in the left half, past
+  another nothing is in the right, so past the larger one nothing is in
+  `[a, b]`.
+- The rule makes the "or" a function: `(a, b)` goes to `(a, m)` if
+  `P a m` holds, otherwise to `(m, b)`. In Lean that is an `if` on a
+  proposition, so it needs `open Classical` and is `noncomputable`. It is
+  excluded middle with a tie-break, not the axiom of choice.
+- `recurse (a, b) step` is the sequence of intervals. `recurse` takes a
+  start and a step `X → X`; `X` is the pair of endpoints. By induction:
+  `P` at every stage, nested, length `(b − a) / 2ⁿ`.
+
+With `P` left abstract the same lemma serves Bolzano–Weierstrass,
+Heine–Borel (`P` is "no finite subcover", which does need finite sets)
+and the intermediate value theorem. That is the "predicate over
+intervals" he asked about.
+
+**The other route.** The supremum proof needs none of this: only
+`IsOrderComplete`. Bisection is the nested-interval way to see
+completeness; the supremum proof is the least-upper-bound way.
+
+**Not answered:** what "interval arithmetic" is to mean among his four
+ways to completeness (Dedekind, Cauchy, interval arithmetic, nested
+intervals).
+
+**Status:** discussed. No Lean written, nothing stated in the project,
+nothing decided. No sketch was compiled. The point not answered is
+answered in Q360.
+
+### Q360. "I want to study analysis also with interval arithmetic. Check library for real analysis by bridger" (15 December 2026)
+
+**The book is in the library.** Mark Bridger, *Real Analysis: A
+Constructive Approach Through Interval Arithmetic*, folder
+`Analysis/Real Analysis`, 321 PDF pages. Read that day: the preface
+(pp. vii–viii) and, in chapter 1, pp. 12–14, 22, 32–33, 39–40 and 58–62.
+
+**What "interval arithmetic" means in it.** The approach is Gabriel
+Stolzenberg's (preface, p. vii).
+
+| Step | In the book |
+|---|---|
+| A rational interval is the symbol `[r, s]` with `r ≤ s`; membership is defined by the endpoints, not by a set | Definitions 1.1.1, 1.1.2, p. 12 |
+| Inclusion by endpoints | Definition 1.1.4, p. 13 |
+| `I + J = [r + u, s + v]`; `−I = [−s, −r]`; `J − I` is `J + (−I)` | Definitions 1.1.8 to 1.1.10, p. 14 |
+| `IJ` is `[min, max]` of the four endpoint products | Definition 1.1.13, p. 14 |
+| `I − I` is not `0` in general, but `0 ∈ I − I` | Proposition 1.1.12, p. 14 |
+| Only `I(J + K) ⊆ IJ + IK` | exercise, p. 22 |
+| Two intervals meet exactly when `r ≤ v` and `u ≤ s` | Proposition 1.2.2, p. 22 |
+| A family is fine: for each positive rational `ε` it has an interval shorter than `ε` | Definition 1.3.1, p. 32 |
+| A family is consistent: any two of its intervals meet | p. 12; for real intervals Definition 1.7.5, p. 60 |
+| A real number is a fine and consistent family of rational intervals | Definition 1.4.1, p. 39 |
+| Equality of reals is a defined relation on families, not identity | Definition 1.4.2, p. 40 |
+| Completeness: a consistent and fine family of real intervals has exactly one real number in all its intervals | Theorem 1.7.10, p. 62 |
+
+**How it differs from the books he has used.**
+
+- It is constructive. Trichotomy is replaced by ε-trichotomy: for a
+  tolerance `ε > 0`, `x < y`, `y < x`, or the two are within `ε`
+  (preface, p. viii; Proposition 1.6.9, cited on p. 58).
+- Continuity and differentiability are only the uniform kinds (p. viii).
+- Roots, `exp` and `log` come from an inverse function theorem found by
+  a bisection-like algorithm (p. viii; chapter 2).
+- Completeness is Theorem 1.7.10, not the least-upper-bound property. A
+  search of the book for "least upper bound" found no such theorem; the
+  whole book was not read, so that it has none is not established.
+
+**How it meets the project.**
+
+- Bridger's interval is the pair of endpoints, as in Q359. `Icc a b` is
+  a set; his `[r, s]` is not.
+- His subtraction is `J + (−I)`, the project's convention.
+- The family in Theorem 1.7.10 need not be a sequence and need not be
+  nested: "any two meet" stands in for "nested". It is a third form
+  beside the sequence lemma of Q357 and the family of nested intervals
+  of Q358 (exercise 1a).
+- The project is classical. Two ways to use the book: (1) as one more
+  form of completeness, a theorem over `[CompleteOrderedField R]` from
+  the supremum of the left endpoints; (2) as a construction of the reals
+  from the rationals, with equality as a quotient.
+- For (2) the project has no rational numbers: `Aim/NumberSystems` holds
+  natural numbers, counting numbers and the `RealNumbers` interface, and
+  RAT-001 (a contract for the rationals) is deferred. `max` and `min`,
+  which his product of intervals needs, are in
+  `Aim/OrderTheory/MinMax.lean`; ORD-003 is open on them. (The first
+  answer in chat said no `max` or `min` was found. That was wrong: the
+  search missed the two instances.)
+
+**Status:** book found and read in part. Nothing written to the project.
+Decided in Q361.
+
+### Q361. "Both. But complteness for right now" (15 December 2026)
+
+Asked which way to use Bridger: as a form of completeness, or as a
+construction of the reals. **Decided by him: both, the form of
+completeness first.** Backlog item ANA-002.
+
+**The completeness form, checked in scratch.** Bridger section 1.7,
+pp. 59–62, over the project's classes. An interval is the pair of its
+endpoints, `I : X × X`, with `I.1` the left one and `I.2` the right
+one; a family is `F : Set (X × X)`. The names are Claude's and
+provisional.
+
+| Bridger | Statement that compiled | Asks for |
+|---|---|---|
+| 1.7.5 (1) with 1.7.2, consistent | `IsConsistentFamily F :⟺ ∀ I ∈ F, ∀ J ∈ F, I.1 ≤ J.2` | `[LE X]` |
+| 1.7.5 (2), fine | `IsFineFamily F :⟺ ∀ ε, 0 < ε → ∃ I ∈ F, I.2 - I.1 < ε` | `[OrderedField R]` |
+| 1.7.10, existence | `F.Nonempty → IsConsistentFamily F → ∃ c, ∀ I ∈ F, I.1 ≤ c ∧ c ≤ I.2` | `[LE X] [IsOrderComplete X]` |
+| 1.7.7, uniqueness | `IsFineFamily F → (∀ I ∈ F, I.1 ≤ c ∧ c ≤ I.2) → (∀ I ∈ F, I.1 ≤ d ∧ d ≤ I.2) → c = d` | `[OrderedField R]` |
+
+Points that came out of the check:
+
+- "Any two meet" is one inequality. By Proposition 1.7.2 two intervals
+  meet exactly when each left endpoint is at most the other's right
+  endpoint. Said for every ordered pair `I`, `J` of the family, that is
+  `I.1 ≤ J.2`; with `I = J` it also says `I.1 ≤ I.2`, so the pair is an
+  interval.
+- Existence is order theory only: no field, not even transitivity. The
+  proof in words: the left endpoints are a nonempty set; every right
+  endpoint is an upper bound of it; its least upper bound `c` is above
+  every left endpoint and, being least, below every right endpoint.
+  About 20 lines; `#print axioms` gives `propext` only.
+- Uniqueness needs no completeness. In words: `c - d ≤ I.2 - I.1 < ε`
+  for every `ε`, so `c ≤ d`; the same the other way. It rests on
+  `le_of_forall_pos_lt_add`, `sub_le_sub` and `sub_lt_iff_lt_add_left`,
+  which are open, so `#print axioms` shows `sorryAx` for it. Bridger's
+  proof is the same with his Wiggle Lemma (Lemma 1.6.8, p. 58).
+- The existence statement needs `F.Nonempty` said. A fine family is
+  nonempty, so with both hypotheses it need not be.
+- This is the same proof as the nested-interval theorem of Q301 and as
+  exercise 1a of Q358. The family need not be a sequence or nested.
+- Bridger proves 1.7.10 the other way round: the reals are built first
+  and the common point is constructed (`lim(S)`, Definition 1.7.9).
+  Here completeness is assumed in the least-upper-bound form and 1.7.10
+  is deduced. The converse, 1.7.10 gives least upper bounds, was not
+  looked at.
+
+**Not decided:** the file; whether an interval is a pair `X × X` or a
+structure with the proof `left ≤ right`; the names; who writes it.
+
+**Status:** decision recorded as ANA-002. Nothing written under `Aim/`.
+Scratch file, not in the repository:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\048019794882\scratchpad\BridgerCompleteness.lean`.

@@ -47,12 +47,12 @@
     "stage": 8,
     "topic": "Proof reconstruction",
     "difficulty": "intermediate",
-    "front": "Which earlier results support neg_add?",
+    "front": "Which earlier results support neg_add_cancel?",
     "back": "Additive commutativity and the right additive inverse axiom: $-x+x=x+(-x)=0$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_add"
+      "declaration": "neg_add_cancel"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-neg_add"
@@ -68,12 +68,12 @@
     "stage": 8,
     "topic": "Proof reconstruction",
     "difficulty": "intermediate",
-    "front": "Prove neg add.",
+    "front": "Prove neg add cancel.",
     "back": "$-x+x=x+(-x)=0$; use commutativity and right inverse.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_add"
+      "declaration": "neg_add_cancel"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-neg_add"
@@ -383,12 +383,12 @@
     "stage": 8,
     "topic": "Proof reconstruction",
     "difficulty": "intermediate",
-    "front": "Which earlier results support inv_mul_cancel?",
+    "front": "Which earlier results support inv_mul_cancel₀?",
     "back": "Identify the applicable identity, inverse, associativity, or order laws.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "inv_mul_cancel"
+      "declaration": "inv_mul_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-inv_mul_cancel"
@@ -404,12 +404,12 @@
     "stage": 8,
     "topic": "Proof reconstruction",
     "difficulty": "intermediate",
-    "front": "Prove inv mul cancel.",
+    "front": "Prove inv mul cancel₀.",
     "back": "For $x\\ne0$, $x^{-1}x=xx^{-1}=1$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "inv_mul_cancel"
+      "declaration": "inv_mul_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-inv_mul_cancel"
@@ -603,7 +603,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_unique"
+      "declaration": "eq_neg_of_add_eq_zero_right"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-neg_unique"
@@ -611,11 +611,11 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "neg_unique"
+      "eq_neg_of_add_eq_zero_right"
     ],
     "id": "aim.orderedfields.08.dependency-neg_unique",
     "type": "dependency",
-    "front": "Which results are needed to prove neg unique?",
+    "front": "Which results are needed to prove eq neg of add eq zero right?",
     "back": "Associativity, identity, additive inverse"
   },
   {
@@ -625,7 +625,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_unique"
+      "declaration": "eq_neg_of_add_eq_zero_right"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-neg_unique"
@@ -633,7 +633,7 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "neg_unique"
+      "eq_neg_of_add_eq_zero_right"
     ],
     "id": "aim.orderedfields.08.proof-neg_unique",
     "type": "proof",
@@ -648,7 +648,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_unique_left"
+      "declaration": "eq_neg_of_add_eq_zero_left"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-neg_unique_left"
@@ -656,11 +656,11 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "neg_unique_left"
+      "eq_neg_of_add_eq_zero_left"
     ],
     "id": "aim.orderedfields.08.dependency-neg_unique_left",
     "type": "dependency",
-    "front": "Which results are needed to prove neg unique left?",
+    "front": "Which results are needed to prove eq neg of add eq zero left?",
     "back": "Associativity, identity, additive inverse"
   },
   {
@@ -670,7 +670,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_unique_left"
+      "declaration": "eq_neg_of_add_eq_zero_left"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-neg_unique_left"
@@ -678,7 +678,7 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "neg_unique_left"
+      "eq_neg_of_add_eq_zero_left"
     ],
     "id": "aim.orderedfields.08.proof-neg_unique_left",
     "type": "proof",
@@ -918,7 +918,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "sub_eq_zero_iff"
+      "declaration": "sub_eq_zero"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-sub_eq_zero_iff"
@@ -926,11 +926,11 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "sub_eq_zero_iff"
+      "sub_eq_zero"
     ],
     "id": "aim.orderedfields.08.dependency-sub_eq_zero_iff",
     "type": "dependency",
-    "front": "Which results are needed to prove sub eq zero iff?",
+    "front": "Which results are needed to prove sub eq zero?",
     "back": "Subtraction definition, additive inverse, cancellation"
   },
   {
@@ -940,7 +940,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "sub_eq_zero_iff"
+      "declaration": "sub_eq_zero"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-sub_eq_zero_iff"
@@ -948,7 +948,7 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "sub_eq_zero_iff"
+      "sub_eq_zero"
     ],
     "id": "aim.orderedfields.08.proof-sub_eq_zero_iff",
     "type": "proof",
@@ -1458,7 +1458,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_left_cancel"
+      "declaration": "mul_left_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_left_cancel"
@@ -1466,11 +1466,11 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "mul_left_cancel"
+      "mul_left_cancel₀"
     ],
     "id": "aim.orderedfields.08.dependency-mul_left_cancel",
     "type": "dependency",
-    "front": "Which results are needed to prove mul left cancel?",
+    "front": "Which results are needed to prove mul left cancel₀?",
     "back": "Nonzero inverse, associativity and multiplicative identity"
   },
   {
@@ -1480,7 +1480,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_left_cancel"
+      "declaration": "mul_left_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_left_cancel"
@@ -1488,7 +1488,7 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "mul_left_cancel"
+      "mul_left_cancel₀"
     ],
     "id": "aim.orderedfields.08.proof-mul_left_cancel",
     "type": "proof",
@@ -1503,7 +1503,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_right_cancel"
+      "declaration": "mul_right_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_right_cancel"
@@ -1511,11 +1511,11 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "mul_right_cancel"
+      "mul_right_cancel₀"
     ],
     "id": "aim.orderedfields.08.dependency-mul_right_cancel",
     "type": "dependency",
-    "front": "Which results are needed to prove mul right cancel?",
+    "front": "Which results are needed to prove mul right cancel₀?",
     "back": "Multiplicative commutativity and left cancellation"
   },
   {
@@ -1525,7 +1525,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_right_cancel"
+      "declaration": "mul_right_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_right_cancel"
@@ -1533,7 +1533,7 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "mul_right_cancel"
+      "mul_right_cancel₀"
     ],
     "id": "aim.orderedfields.08.proof-mul_right_cancel",
     "type": "proof",
@@ -1548,7 +1548,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_div_cancel_right"
+      "declaration": "mul_div_cancel_right₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_div_cancel_right"
@@ -1556,11 +1556,11 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "mul_div_cancel_right"
+      "mul_div_cancel_right₀"
     ],
     "id": "aim.orderedfields.08.dependency-mul_div_cancel_right",
     "type": "dependency",
-    "front": "Which results are needed to prove mul div cancel right?",
+    "front": "Which results are needed to prove mul div cancel right₀?",
     "back": "Division definition, associativity and inverse law"
   },
   {
@@ -1570,7 +1570,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_div_cancel_right"
+      "declaration": "mul_div_cancel_right₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_div_cancel_right"
@@ -1578,7 +1578,7 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "mul_div_cancel_right"
+      "mul_div_cancel_right₀"
     ],
     "id": "aim.orderedfields.08.proof-mul_div_cancel_right",
     "type": "proof",
@@ -1593,7 +1593,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_div_cancel_left"
+      "declaration": "mul_div_cancel_left₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_div_cancel_left"
@@ -1601,11 +1601,11 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "mul_div_cancel_left"
+      "mul_div_cancel_left₀"
     ],
     "id": "aim.orderedfields.08.dependency-mul_div_cancel_left",
     "type": "dependency",
-    "front": "Which results are needed to prove mul div cancel left?",
+    "front": "Which results are needed to prove mul div cancel left₀?",
     "back": "Commutativity and right mul-div cancellation"
   },
   {
@@ -1615,7 +1615,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_div_cancel_left"
+      "declaration": "mul_div_cancel_left₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_div_cancel_left"
@@ -1623,7 +1623,7 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "mul_div_cancel_left"
+      "mul_div_cancel_left₀"
     ],
     "id": "aim.orderedfields.08.proof-mul_div_cancel_left",
     "type": "proof",
@@ -1638,7 +1638,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "div_mul_cancel_right"
+      "declaration": "div_mul_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-div_mul_cancel_right"
@@ -1646,11 +1646,11 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "div_mul_cancel_right"
+      "div_mul_cancel₀"
     ],
     "id": "aim.orderedfields.08.dependency-div_mul_cancel_right",
     "type": "dependency",
-    "front": "Which results are needed to prove div mul cancel right?",
+    "front": "Which results are needed to prove div mul cancel₀?",
     "back": "Division definition, associativity, inverse law"
   },
   {
@@ -1660,7 +1660,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "div_mul_cancel_right"
+      "declaration": "div_mul_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-div_mul_cancel_right"
@@ -1668,7 +1668,7 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "div_mul_cancel_right"
+      "div_mul_cancel₀"
     ],
     "id": "aim.orderedfields.08.proof-div_mul_cancel_right",
     "type": "proof",
@@ -1683,7 +1683,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "div_mul_cancel_left"
+      "declaration": "mul_div_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-div_mul_cancel_left"
@@ -1691,11 +1691,11 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "div_mul_cancel_left"
+      "mul_div_cancel₀"
     ],
     "id": "aim.orderedfields.08.dependency-div_mul_cancel_left",
     "type": "dependency",
-    "front": "Which results are needed to prove div mul cancel left?",
+    "front": "Which results are needed to prove mul div cancel₀?",
     "back": "Commutativity and right div-mul cancellation"
   },
   {
@@ -1705,7 +1705,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "div_mul_cancel_left"
+      "declaration": "mul_div_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-div_mul_cancel_left"
@@ -1713,7 +1713,7 @@
     "tags": [
       "ordered-fields",
       "proof-reconstruction",
-      "div_mul_cancel_left"
+      "mul_div_cancel₀"
     ],
     "id": "aim.orderedfields.08.proof-div_mul_cancel_left",
     "type": "proof",

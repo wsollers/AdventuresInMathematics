@@ -35,8 +35,8 @@ Conventions
 |---|---|---|---|---|
 | `corollary` | `add_zero` | `x + 0 = x` | `zero_add` (ax) | Z a |
 | `proposition` | `zero_unique` | `(∀ x, x + z = x) → z = 0` | `(∀ x, z + x = x) → z = 0` | Z a.1° |
-| `corollary` | `neg_add` | `-x + x = 0` | `add_neg` (ax) | — |
-| `proposition` | `neg_unique` | `x + y = 0 → y = -x` | `y + x = 0 → y = -x` | Z a.2° |
+| `corollary` | `neg_add_cancel` | `-x + x = 0` | `add_neg` (ax) | — |
+| `proposition` | `eq_neg_of_add_eq_zero_right` | `x + y = 0 → y = -x` | `y + x = 0 → y = -x` | Z a.2° |
 | `proposition` | `add_left_cancel` | `x + y = x + z → y = z` | `add_right_cancel` | Z a.3° |
 | `proposition` | `add_eq_iff_eq_sub` | `x + a = b ↔ x = b - a` | `a + x = b ↔ x = b - a` | Z a.3° |
 | `corollary` | `neg_neg` | `-(-x) = x` | — | — |
@@ -45,7 +45,7 @@ Conventions
 | `lemma` | `neg_add_rev` | `-(x + y) = -y + -x` | `neg_add' : -(x + y) = -x + -y` | — |
 | `corollary` | `sub_self` | `x - x = 0` | — | — |
 | `corollary` | `sub_zero` | `x - 0 = x` | — | — |
-| `lemma` | `sub_eq_zero_iff` | `x - y = 0 ↔ x = y` | `sub_ne_zero_iff` | — |
+| `lemma` | `sub_eq_zero` | `x - y = 0 ↔ x = y` | `sub_ne_zero` | — |
 | `lemma` | `neg_sub` | `-(x - y) = y - x` | — | — |
 | `lemma` | `add_sub_cancel_right` | `x + y - y = x` | `sub_add_cancel : x - y + y = x` | — |
 | `lemma` | `sub_sub` | `x - y - z = x - (y + z)` | `sub_add : x - y + z = x - (y - z)` | — |
@@ -56,9 +56,9 @@ Conventions
 |---|---|---|---|---|
 | `corollary` | `mul_one` | `x * 1 = x` | `one_mul` (ax) | Z b |
 | `proposition` | `one_unique` | `(∀ x, x * e = x) → e = 1` | left version | Z b.1° |
-| `corollary` | `inv_mul_cancel` | `x ≠ 0 → x⁻¹ * x = 1` | `mul_inv_cancel` (ax) | — |
+| `corollary` | `inv_mul_cancel₀` | `x ≠ 0 → x⁻¹ * x = 1` | `mul_inv_cancel` (ax) | — |
 | `proposition` | `inv_unique` | `x ≠ 0 → x * y = 1 → y = x⁻¹` | `y * x = 1 → y = x⁻¹` | Z b.2° |
-| `proposition` | `mul_left_cancel` | `x ≠ 0 → x * y = x * z → y = z` | `mul_right_cancel` | Z b.3° |
+| `proposition` | `mul_left_cancel₀` | `x ≠ 0 → x * y = x * z → y = z` | `mul_right_cancel₀` | Z b.3° |
 | `proposition` | `mul_eq_iff_eq_div` | `a ≠ 0 → (a * x = b ↔ x = b / a)` | `x * a = b ↔ x = b / a` | Z b.3° |
 | `lemma` | `inv_ne_zero` | `x ≠ 0 → x⁻¹ ≠ 0` | — | — |
 | `corollary` | `inv_inv` | `x ≠ 0 → x⁻¹⁻¹ = x` | — | — |
@@ -158,16 +158,16 @@ Conventions
 | `lemma` | `max_comm` | `max x y = max y x` | `min_comm`; `max_self` | — |
 | `lemma` | `max_eq_left` | `y ≤ x → max x y = x` | `max_eq_right`; `min_eq_left` | — |
 | `proposition` | `abs_nonneg` | `0 ≤ \|x\|` | `abs_pos : x ≠ 0 → 0 < \|x\|` | LS |
-| `proposition` | `abs_eq_zero_iff` | `\|x\| = 0 ↔ x = 0` | `abs_zero` | — |
+| `proposition` | `abs_eq_zero` | `\|x\| = 0 ↔ x = 0` | `abs_zero` | — |
 | `lemma` | `abs_of_nonneg` | `0 ≤ x → \|x\| = x` | `abs_of_neg : x < 0 → \|x\| = -x` | LS |
 | `lemma` | `abs_neg` | `\|-x\| = \|x\|` | `abs_sub_comm : \|x - y\| = \|y - x\|` | — |
-| `lemma` | `le_abs_self` | `x ≤ \|x\|` | `neg_le_abs_self : -x ≤ \|x\|` | — |
-| `proposition` | `abs_le_iff` | `\|x\| ≤ a ↔ -a ≤ x ∧ x ≤ a` | `abs_lt_iff` | LS |
+| `lemma` | `le_abs_self` | `x ≤ \|x\|` | `neg_le_abs : -x ≤ \|x\|` | — |
+| `proposition` | `abs_le` | `\|x\| ≤ a ↔ -a ≤ x ∧ x ≤ a` | `abs_lt` | LS |
 | `corollary` | `abs_sub_lt_iff` | `\|x - y\| < ε ↔ y - ε < x ∧ x < y + ε` | `abs_sub_le_iff` | — |
 | `proposition` | `abs_mul` | `\|x * y\| = \|x\| * \|y\|` | `abs_inv`, `abs_div` | LS |
 | `theorem` | `abs_add` (triangle) | `\|x + y\| ≤ \|x\| + \|y\|` | `abs_sub : \|x - y\| ≤ \|x\| + \|y\|` | LS |
 | `corollary` | `abs_abs_sub_abs_le_abs_sub` (reverse triangle) | `\|\|x\| - \|y\|\| ≤ \|x - y\|` | `abs_abs_sub_abs_le` | LS |
-| `lemma` | `abs_le_of_le_of_neg_le` | `x ≤ a → -x ≤ a → \|x\| ≤ a` | converse direction of `abs_le_iff` | — |
+| `lemma` | `abs_le_of_le_of_neg_le` | `x ≤ a → -x ≤ a → \|x\| ≤ a` | converse direction of `abs_le` | — |
 | `lemma` | `abs_eq_iff` | `\|x\| = a ↔ x = a ∨ x = -a` (with `0 ≤ a`) | `abs_eq_abs_iff` | — |
 
 ## Notes

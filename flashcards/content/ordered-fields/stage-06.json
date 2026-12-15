@@ -52,7 +52,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_add"
+      "declaration": "neg_add_cancel"
     },
     "prerequisites": [],
     "tags": [
@@ -71,7 +71,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_unique"
+      "declaration": "eq_neg_of_add_eq_zero_right"
     },
     "prerequisites": [],
     "tags": [
@@ -286,7 +286,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "inv_mul_cancel"
+      "declaration": "inv_mul_cancel₀"
     },
     "prerequisites": [],
     "tags": [
@@ -324,7 +324,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_left_cancel"
+      "declaration": "mul_left_cancel₀"
     },
     "prerequisites": [],
     "tags": [
@@ -608,12 +608,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of neg add.",
+    "front": "Recall the statement of neg add cancel.",
     "back": "$-x+x=0$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_add"
+      "declaration": "neg_add_cancel"
     },
     "prerequisites": [],
     "tags": [
@@ -627,12 +627,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of neg unique.",
+    "front": "Recall the statement of eq neg of add eq zero right.",
     "back": "$x + y = 0 \\Rightarrow  y = -x$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_unique"
+      "declaration": "eq_neg_of_add_eq_zero_right"
     },
     "prerequisites": [],
     "tags": [
@@ -646,12 +646,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of neg unique left.",
+    "front": "Recall the statement of eq neg of add eq zero left.",
     "back": "$y + x = 0 \\Rightarrow  y = -x$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_unique_left"
+      "declaration": "eq_neg_of_add_eq_zero_left"
     },
     "prerequisites": [],
     "tags": [
@@ -861,12 +861,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of sub eq zero iff.",
+    "front": "Recall the statement of sub eq zero.",
     "back": "$x - y = 0 \\Leftrightarrow  x = y$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "sub_eq_zero_iff"
+      "declaration": "sub_eq_zero"
     },
     "prerequisites": [],
     "tags": [
@@ -1158,12 +1158,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of inv mul cancel.",
+    "front": "Recall the statement of inv mul cancel₀.",
     "back": "$x \\ne  0 \\Rightarrow  x^{-1} * x = 1$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "inv_mul_cancel"
+      "declaration": "inv_mul_cancel₀"
     },
     "prerequisites": [],
     "tags": [
@@ -1177,12 +1177,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "What necessary hypothesis appears in inv mul cancel?",
+    "front": "What necessary hypothesis appears in inv mul cancel₀?",
     "back": "The canceled or inverted factor must be nonzero.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "inv_mul_cancel"
+      "declaration": "inv_mul_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-inv_mul_cancel"
@@ -1278,12 +1278,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of mul left cancel.",
+    "front": "Recall the statement of mul left cancel₀.",
     "back": "$x \\ne  0 \\Rightarrow  x * y = x * z \\Rightarrow  y = z$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_left_cancel"
+      "declaration": "mul_left_cancel₀"
     },
     "prerequisites": [],
     "tags": [
@@ -1297,12 +1297,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "What necessary hypothesis appears in mul left cancel?",
+    "front": "What necessary hypothesis appears in mul left cancel₀?",
     "back": "The canceled or inverted factor must be nonzero.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_left_cancel"
+      "declaration": "mul_left_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_left_cancel"
@@ -1318,12 +1318,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of mul right cancel.",
+    "front": "Recall the statement of mul right cancel₀.",
     "back": "$x \\ne  0 \\Rightarrow  y * x = z * x \\Rightarrow  y = z$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_right_cancel"
+      "declaration": "mul_right_cancel₀"
     },
     "prerequisites": [],
     "tags": [
@@ -1337,12 +1337,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "What necessary hypothesis appears in mul right cancel?",
+    "front": "What necessary hypothesis appears in mul right cancel₀?",
     "back": "The canceled or inverted factor must be nonzero.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_right_cancel"
+      "declaration": "mul_right_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_right_cancel"
@@ -1358,12 +1358,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of mul div cancel right.",
+    "front": "Recall the statement of mul div cancel right₀.",
     "back": "$y\\ne0\\Rightarrow (xy)/y=x$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_div_cancel_right"
+      "declaration": "mul_div_cancel_right₀"
     },
     "prerequisites": [],
     "tags": [
@@ -1377,12 +1377,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "What necessary hypothesis appears in mul div cancel right?",
+    "front": "What necessary hypothesis appears in mul div cancel right₀?",
     "back": "The canceled or inverted factor must be nonzero.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_div_cancel_right"
+      "declaration": "mul_div_cancel_right₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_div_cancel_right"
@@ -1398,12 +1398,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of mul div cancel left.",
+    "front": "Recall the statement of mul div cancel left₀.",
     "back": "$y\\ne0\\Rightarrow (yx)/y=x$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_div_cancel_left"
+      "declaration": "mul_div_cancel_left₀"
     },
     "prerequisites": [],
     "tags": [
@@ -1417,12 +1417,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "What necessary hypothesis appears in mul div cancel left?",
+    "front": "What necessary hypothesis appears in mul div cancel left₀?",
     "back": "The canceled or inverted factor must be nonzero.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "mul_div_cancel_left"
+      "declaration": "mul_div_cancel_left₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-mul_div_cancel_left"
@@ -1438,12 +1438,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of div mul cancel right.",
+    "front": "Recall the statement of div mul cancel₀.",
     "back": "$y\\ne0\\Rightarrow (x/y)y=x$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "div_mul_cancel_right"
+      "declaration": "div_mul_cancel₀"
     },
     "prerequisites": [],
     "tags": [
@@ -1457,12 +1457,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "What necessary hypothesis appears in div mul cancel right?",
+    "front": "What necessary hypothesis appears in div mul cancel₀?",
     "back": "The canceled or inverted factor must be nonzero.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "div_mul_cancel_right"
+      "declaration": "div_mul_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-div_mul_cancel_right"
@@ -1478,12 +1478,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of div mul cancel left.",
+    "front": "Recall the statement of mul div cancel₀.",
     "back": "$y\\ne0\\Rightarrow y(x/y)=x$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "div_mul_cancel_left"
+      "declaration": "mul_div_cancel₀"
     },
     "prerequisites": [],
     "tags": [
@@ -1497,12 +1497,12 @@
     "stage": 6,
     "topic": "Derived algebraic theorems",
     "difficulty": "intermediate",
-    "front": "What necessary hypothesis appears in div mul cancel left?",
+    "front": "What necessary hypothesis appears in mul div cancel₀?",
     "back": "The canceled or inverted factor must be nonzero.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "div_mul_cancel_left"
+      "declaration": "mul_div_cancel₀"
     },
     "prerequisites": [
       "aim.orderedfields.06.lean-div_mul_cancel_left"
@@ -1757,7 +1757,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/Operation.lean",
-      "declaration": "neg_unique_left"
+      "declaration": "eq_neg_of_add_eq_zero_left"
     },
     "prerequisites": [],
     "tags": [

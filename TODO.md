@@ -952,6 +952,39 @@ Listing an item does not authorize work on it in an unrelated task.
   succeeds. Lean reports only `propext` for each of the 31 subtraction lemmas,
   including the strict inequalities. See [the proofs](Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean).
 - **Elementary algebra moves (15 December 2026).** The [ordered-field modules](Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean) group theorems and rules by operation. [Lean examples](tests/PlainAlgebra.lean) cover expansion and factoring, collecting terms, isolating a variable, absolute values, signed comparisons and clearing denominators.
+- **The project's own tactics moved to their own file (15 December
+  2026), at the user's word.** The arithmetic tactics and `help?` are
+  in [AimTactic.lean](Aim/Common/AimTactic.lean);
+  [Tactics.lean](Aim/Common/Tactics.lean) keeps the copies from Mathlib
+  and `contrapositive`, which the formalization flashcards import from
+  there. Text moved unchanged. Evidence: `lake build` succeeds (253
+  jobs), the three test files compile, `check_conventions.py` PASS (277
+  files). **Reviewed (Notes Q353) and four defects fixed (Notes Q354),
+  at the user's word:** `aim_sub_order` tries every comparison in the
+  context; `aim_order` proves chains of any length; `add_both_sides`
+  cancels a term wherever it stands; numerals are known positive in an
+  ordered field
+  ([NumeralRules.lean](Aim/Algebra/Theorems/OrderedField/Multiplication/NumeralRules.lean),
+  resting on the open `zero_lt_one` and `add_pos`). Evidence: `lake
+  build` succeeds (254 jobs), [PlainAlgebra.lean](tests/PlainAlgebra.lean)
+  compiles with 32 new examples. **Left as they are:** subtraction is
+  shown as `+ -`; `help?` looks at the right operand only; a goal that
+  needs two hypotheses added together is beyond `aim_sub_order`.
+  **CI (Notes Q356):** the `build` job of
+  [lean-build.yml](.github/workflows/lean-build.yml) now runs `lake env
+  lean tests/PlainAlgebra.lean` after `lake build`. The command exits 0
+  here; it has not run on GitHub, because nothing is pushed.
+- **Subtraction proofs given back (15 December 2026), at the user's
+  word** ("when I had the tactic created it got accidently completed.
+  Could you sorry those inadvertent compl3tions"). The tactic work had
+  filled in all 31 proofs of
+  [Subtraction.lean](Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean)
+  (29 by `aim_sub_order`, 2 by `calc`); none was the user's. Each is
+  `sorry` again, his to prove; the statements, the tactic and
+  `Subtraction/Rules.lean` are unchanged. The tactic proofs remain in
+  commit `4ac71b3`. Evidence: `lake build` succeeds (252 jobs), the
+  three test files compile, `check_conventions.py` PASS;
+  `proof_status.py` gives the file 0 of 31. Notes Q352.
 - **The other operations filled in (15 December 2026), at the user's
   word** ("we should check the other operations as well. Just pull the
   bandaid off in one shot"). All 255 public lemmas under
@@ -989,10 +1022,47 @@ Listing an item does not authorize work on it in an unrelated task.
   aggregators succeeds (124 jobs); the three test files compile;
   `check_conventions.py` PASS (276 files). The other 28 are not stated;
   state one when a proof asks for it. Notes Q349, Q350.
-- **Not decided: names that differ from Mathlib's** (the two tables of
-  Notes Q347), among them `add_le_add_right` and `add_le_add_left`,
-  whose sides are the other way round in current Mathlib, and `neg_add`,
-  which Mathlib calls `neg_add_cancel`.
+- **Decided 15 December 2026: an arithmetic name that differs from
+  Mathlib's is changed**, at the user's word ("If we have arithmetic
+  names that differ from mathlib we should change them"). Renamed: 20
+  lemmas whose statement is Mathlib's and whose Mathlib name has no
+  prime, among them `neg_add` to `neg_add_cancel`, `abs_le_iff` to
+  `abs_le`, `inv_mul_cancel` to `inv_mul_cancel₀` (table in Notes
+  Q357). Evidence: each new name proves the project's statement in a
+  scratch file over Mathlib; `lake build` succeeds (254 jobs); all 17
+  files under `tests/` compile; `check_conventions.py` PASS (278
+  files); flashcard validator PASS. Counts unchanged: 664 proved, 611
+  open, 1275.
+- **Not decided: the names the rename left** (Notes Q357): 10 whose
+  Mathlib name has a prime (`mul_left_inj'`, `le_sub_iff_add_le'`,
+  `le_div_iff₀'` and the like); 5 class fields (`IsAddNeg.add_neg`,
+  which Mathlib calls `add_neg_cancel`); `add_le_add_right` and
+  `add_le_add_left`, whose sides are the other way round in current
+  Mathlib; 6 proved copies in the `Rules.lean` files of lemmas that are
+  also stated under Mathlib's name. Also not changed:
+  `output/pdf/ordered_field_reference.tex`, which still carries the old
+  names.
+- **Flashcard deck brought to the new names (15 December 2026), at the
+  user's word** ("fix this and cards"). In
+  [the ordered-fields deck](flashcards/content/ordered-fields/manifest.json)
+  the `declaration` of each card, the name on its front and its tags
+  now carry Mathlib's names: 152 lines in `stage-06.json`,
+  `stage-08.json`, `manifest.json` and `coverage.json`. **The card
+  identifiers were not changed**, because the review history in the
+  browser is stored under them; `aim.orderedfields.06.lean-neg_add` is
+  now the card for `neg_add_cancel`. Evidence: `validate.py` PASS (385
+  cards); the 25 node tests and `test_static.py` pass;
+  `build_curriculum.py` leaves `curriculum.json` unchanged. Not
+  deployed to the site. Notes Q358.
+- **Fixed 15 December 2026: the Mathlib validation build.** `lake
+  build` in `validation/mathlib` had stopped with "`pushAttr` has
+  already been used" on the last three pushes to `main`: the copy of
+  `push_neg` in [Tactics.lean](Aim/Common/Tactics.lean) registered its
+  attribute under Mathlib's own name. The copy's attribute is now
+  `aimPushAttr`; it is still written `@[push]`. Evidence: `lake build`
+  succeeds (254 jobs); `lake build` in `validation/mathlib` succeeds
+  (445 jobs); all 17 files under `tests/` compile. Not yet run on
+  GitHub, because nothing is pushed. Notes Q358.
 - **File layout proposed (15 December 2026), not decided**, asked for by
   the user ("Let's plan this. We can have a file for TSets ...,
   Algebra/Linearity ..., existence and uniqueness, anything else"). In
@@ -3044,6 +3114,45 @@ Listing an item does not authorize work on it in an unrelated task.
   Temporary Mathlib worked examples were discussed, but are not authorized
   by this roadmap update. No Lean declarations or LaTeX examples are added
   by this planning task.
+
+## ANA-002 — Analysis by interval arithmetic, after Bridger
+
+- **Status:** planned (15 December 2026, the user: "I want to study
+  analysis also with interval arithmetic", and, asked whether as a form
+  of completeness or as a construction of the reals, "Both. But
+  complteness for right now").
+- **Source:** Mark Bridger, *Real Analysis: A Constructive Approach
+  Through Interval Arithmetic*, in the library. Read so far: the preface
+  and parts of chapter 1.
+- **Scope, in his order:**
+  1. The form of completeness: a consistent and fine family of intervals
+     has exactly one common point (Definition 1.7.5, Proposition 1.7.7,
+     Theorem 1.7.10, pp. 60–62), stated over the project's classes.
+  2. Later, the construction: a real number as a fine and consistent
+     family of rational intervals (Definition 1.4.1, p. 39), with the
+     interval arithmetic of section 1.1.
+- **Completion condition, part 1:** the two definitions and the two
+  statements are in the project and compile, and the proofs asked of
+  whoever is to write them are closed; `lake build` and
+  `python scripts/check_conventions.py` pass. Part 2: to be set when it
+  is taken up.
+- **Evidence so far:** the four declarations compiled in a scratch file
+  on 15 December 2026, with an interval as a pair of endpoints. Existence
+  needs `[LE X] [IsOrderComplete X]` and no `sorry`; uniqueness needs
+  `[OrderedField R]` and rests on three open lemmas. Nothing is in the
+  project. Working notes, [Q360 and Q361](Aim/Topology/Topology/NOTES.md).
+- **Not decided:** the file; whether an interval is a pair or a
+  structure carrying `left ≤ right`; the names; who writes the Lean; how
+  the book's constructive reading (ε-trichotomy, uniform continuity
+  only) is to sit in a classical project.
+- **Dependencies:** part 1, none beyond
+  [Completeness.lean](Aim/OrderTheory/Bounds/Completeness.lean) and the
+  ordered-field lemmas. Part 2 needs the rational numbers (RAT-001,
+  deferred) and `max` and `min` (ORD-003).
+- **Relation to other items:** the form of completeness is a candidate
+  entry for the list under TFAE-001; the construction is one of those
+  named in the mathematical scope of `AGENTS.md` beside Dedekind cuts and
+  Cauchy sequences.
 
 ## NORM-001 — Normed spaces: the norm, the induced metric, and `R2`
 

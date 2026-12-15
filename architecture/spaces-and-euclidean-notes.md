@@ -1813,13 +1813,13 @@ lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).
 | 18 | Metric | Proposition 5.39: finite intersections, for a family indexed by `Fin m` or for two sets | 5, 9 | yes |
 | 19 | Vectors | Linear combination (Definition 1.1.3), basis expansion | 2, 12 | yes |
 | 20 | Matrices | Product, Theorems 1.3.2 to 1.3.4, identity, powers | 12, 16 | yes |
-| 21 | Order | Absolute value basics: `abs_nonneg`, `abs_of_nonneg`, `abs_of_neg`, `abs_neg`, `le_abs_self`, `neg_le_abs_self`, `abs_eq_zero_iff`, `abs_sub_comm`; `abs_zero` (added 6 December: step 33 uses it for `dist_self`, and it needs no earlier step) (holes) | 14 | yes |
+| 21 | Order | Absolute value basics: `abs_nonneg`, `abs_of_nonneg`, `abs_of_neg`, `abs_neg`, `le_abs_self`, `neg_le_abs`, `abs_eq_zero`, `abs_sub_comm`; `abs_zero` (added 6 December: step 33 uses it for `dist_self`, and it needs no earlier step) (holes) | 14 | yes |
 | 22 | Order | `mul_nonneg`, `mul_lt_mul_of_pos_right`, `mul_lt_mul_of_pos_left`, `mul_le_mul_of_nonneg_right`, `mul_le_mul_of_nonneg_left` (holes) | 13 | yes |
 | 23 | Metric | Closed set, Propositions 6.3 to 6.5 | 6, 9, 18 | yes |
 | 24 | Metric | Interior, Proposition 6.21 | 17 | yes |
 | 25 | Matrices | Theorems 1.3.5, 1.3.6 by columns | 19, 20 | yes |
 | 26 | Order | `abs_add_le` (hole) | 4, 21 | yes |
-| 27 | Order | `abs_le_iff`, `abs_lt_iff`, `abs_sub_lt_iff`, `abs_le_of_le_of_neg_le` (holes) | 5, 13, 21 | |
+| 27 | Order | `abs_le`, `abs_lt`, `abs_sub_lt_iff`, `abs_le_of_le_of_neg_le` (holes) | 5, 13, 21 | |
 | 28 | Order | Multiplying by a negative or nonpositive element (holes) | 14, 22 | |
 | 29 | Order | `mul_self_nonneg`, `mul_self_pos`, `zero_lt_one`, `zero_le_one` (holes) | 14, 22 | yes |
 | 30 | Metric | Closure, dense, Proposition 6.11 | 17, 23 | yes |

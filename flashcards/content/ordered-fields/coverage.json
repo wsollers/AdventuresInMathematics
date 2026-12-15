@@ -500,7 +500,7 @@
       ]
     },
     {
-      "declaration": "neg_add",
+      "declaration": "neg_add_cancel",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.tex-029",
@@ -510,7 +510,7 @@
       ]
     },
     {
-      "declaration": "neg_unique",
+      "declaration": "eq_neg_of_add_eq_zero_right",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.tex-030",
@@ -520,7 +520,7 @@
       ]
     },
     {
-      "declaration": "neg_unique_left",
+      "declaration": "eq_neg_of_add_eq_zero_left",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.lean-neg_unique_left",
@@ -611,7 +611,7 @@
       ]
     },
     {
-      "declaration": "sub_eq_zero_iff",
+      "declaration": "sub_eq_zero",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.lean-sub_eq_zero_iff",
@@ -718,7 +718,7 @@
       ]
     },
     {
-      "declaration": "inv_mul_cancel",
+      "declaration": "inv_mul_cancel₀",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.tex-041",
@@ -750,7 +750,7 @@
       ]
     },
     {
-      "declaration": "mul_left_cancel",
+      "declaration": "mul_left_cancel₀",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.tex-043",
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "declaration": "mul_right_cancel",
+      "declaration": "mul_right_cancel₀",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.lean-mul_right_cancel",
@@ -771,7 +771,7 @@
       ]
     },
     {
-      "declaration": "mul_div_cancel_right",
+      "declaration": "mul_div_cancel_right₀",
       "proof_status": "contains_sorry",
       "card_ids": [
         "aim.orderedfields.06.lean-mul_div_cancel_right",
@@ -781,7 +781,7 @@
       ]
     },
     {
-      "declaration": "mul_div_cancel_left",
+      "declaration": "mul_div_cancel_left₀",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.lean-mul_div_cancel_left",
@@ -791,7 +791,7 @@
       ]
     },
     {
-      "declaration": "div_mul_cancel_right",
+      "declaration": "div_mul_cancel₀",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.lean-div_mul_cancel_right",
@@ -801,7 +801,7 @@
       ]
     },
     {
-      "declaration": "div_mul_cancel_left",
+      "declaration": "mul_div_cancel₀",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": [
         "aim.orderedfields.06.lean-div_mul_cancel_left",
@@ -1252,7 +1252,7 @@
       "card_ids": []
     },
     {
-      "declaration": "abs_eq_max",
+      "declaration": "abs_eq_max_neg",
       "proof_status": "no_sorry_in_declaration",
       "card_ids": []
     },
@@ -1299,7 +1299,7 @@
       "reason": "Definitional evaluation rule for max."
     },
     {
-      "declaration": "abs_eq_max",
+      "declaration": "abs_eq_max_neg",
       "reason": "Definitional equality for absolute value."
     },
     {
