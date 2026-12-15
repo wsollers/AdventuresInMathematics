@@ -1796,7 +1796,7 @@ lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).
 | 1 | Metric | `MetricSpace` as a class carrying its topology (design of 7 December 2026), and with it the set coercion, `IsTopology`, `TopologicalSpace` and `TopologicalSpace.IsOpen`; replaces the structure `Metric` | none | yes |
 | 2 | Vectors | `Tuple F n`, zero, `+`, `-x`, `•`, `ext`, apply lemmas, standard basis | none | yes |
 | 3 | Sums | Finite sum over `Fin n`; sum of a sum; constant factor | none | yes |
-| 4 | Order | `add_le_add`, `add_lt_add_right`, `add_lt_add_left`, `lt_of_add_lt_add_right`, `lt_of_add_lt_add_left`, `add_lt_add` (holes) | none | yes |
+| 4 | Order | `add_le_add`, `add_lt_add_left`, `add_lt_add_right`, `lt_of_add_lt_add_right`, `lt_of_add_lt_add_left`, `add_lt_add` (holes) | none | yes |
 | 5 | Order | `lt_min`, `max_lt` (not stated) | none | yes |
 | 6 | Sets | `compl_iUnion`, `compl_iInter` (holes) | none | yes |
 | 7 | Functions | Preimage of a set, membership lemma (not written) | none | |

@@ -123,15 +123,14 @@ lemma sub_le_iff_le_add {F : Type u} [OrderedField F] {a b c : F} :
 
 -- ## Moving a term, with the term written on the left of `+`
 --
--- Mathlib tells these four apart from the four above with a prime
--- (`sub_lt_iff_lt_add'`). Here the describing word is `left`, as in
--- `add_eq_iff_eq_sub_left`.
+-- A prime tells these four apart from the four above, as in Mathlib
+-- (`sub_lt_iff_lt_add'`).
 
 /-- A subtracted term on the right of `≤` moves to the left, where it is
 added in front.
 
   ∀ a b c : F,  b ≤ c - a ↔ a + b ≤ c -/
-lemma le_sub_iff_add_le_left {F : Type u} [OrderedField F] {a b c : F} :
+lemma le_sub_iff_add_le' {F : Type u} [OrderedField F] {a b c : F} :
     b ≤ c - a ↔ a + b ≤ c := by
   sorry
 
@@ -139,7 +138,7 @@ lemma le_sub_iff_add_le_left {F : Type u} [OrderedField F] {a b c : F} :
 added in front.
 
   ∀ a b c : F,  a - b ≤ c ↔ a ≤ b + c -/
-lemma sub_le_iff_le_add_left {F : Type u} [OrderedField F] {a b c : F} :
+lemma sub_le_iff_le_add' {F : Type u} [OrderedField F] {a b c : F} :
     a - b ≤ c ↔ a ≤ b + c := by
   sorry
 
@@ -147,7 +146,7 @@ lemma sub_le_iff_le_add_left {F : Type u} [OrderedField F] {a b c : F} :
 added in front.
 
   ∀ a b c : F,  b < c - a ↔ a + b < c -/
-lemma lt_sub_iff_add_lt_left {F : Type u} [OrderedField F] {a b c : F} :
+lemma lt_sub_iff_add_lt' {F : Type u} [OrderedField F] {a b c : F} :
     b < c - a ↔ a + b < c := by
   sorry
 
@@ -155,7 +154,7 @@ lemma lt_sub_iff_add_lt_left {F : Type u} [OrderedField F] {a b c : F} :
 added in front.
 
   ∀ a b c : F,  a - b < c ↔ a < b + c -/
-lemma sub_lt_iff_lt_add_left {F : Type u} [OrderedField F] {a b c : F} :
+lemma sub_lt_iff_lt_add' {F : Type u} [OrderedField F] {a b c : F} :
     a - b < c ↔ a < b + c := by
   sorry
 

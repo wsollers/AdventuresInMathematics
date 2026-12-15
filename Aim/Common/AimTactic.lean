@@ -175,8 +175,8 @@ macro "aim_side_condition" : tactic =>
 macro "add_both_sides " c:term " at " h:ident : tactic =>
   `(tactic| (
     first
-    | replace $h := $(Lean.mkIdent `Aim.add_le_add_right) $h $c
-    | replace $h := $(Lean.mkIdent `Aim.add_lt_add_right) $h $c
+    | replace $h := $(Lean.mkIdent `Aim.add_le_add_left) $h $c
+    | replace $h := $(Lean.mkIdent `Aim.add_lt_add_left) $h $c
     | replace $h := congrArg (· + $c) $h
     | replace $h := fun e => $h (($(Lean.mkIdent `Aim.add_eq_add_iff_right) _ _ $c).mp e)
     try simp only [aim_ring, cancelOpposites] at $h:ident))
@@ -216,7 +216,7 @@ macro "multiply_both_sides " c:term " at " h:ident : tactic => do
         (show 0 ≤ $c from by aim_side_condition)
     | replace $h := $(Lean.mkIdent `Aim.mul_le_mul_of_nonpos_right) $h
         (show $c ≤ 0 from by aim_side_condition)
-    | replace $h := fun e => $h (($(Lean.mkIdent `Aim.mul_eq_mul_right_iff)
+    | replace $h := fun e => $h (($(Lean.mkIdent `Aim.mul_left_inj')
         (show $c ≠ 0 from by aim_side_condition)).mp e)
     try simp (disch := aim_side_condition) only [aim_fraction] at $h:ident))
 
@@ -225,9 +225,9 @@ macro "divide_both_sides " c:term " at " h:ident : tactic => do
   let c ← `((side_type_of% $h ($c)))
   `(tactic| (
     first
-    | replace $h := (($(Lean.mkIdent `Aim.div_same_eq_iff)
+    | replace $h := (($(Lean.mkIdent `Aim.div_left_inj')
         (show $c ≠ 0 from by aim_side_condition)).mpr $h)
-    | replace $h := fun e => $h (($(Lean.mkIdent `Aim.div_same_eq_iff)
+    | replace $h := fun e => $h (($(Lean.mkIdent `Aim.div_left_inj')
         (show $c ≠ 0 from by aim_side_condition)).mp e)
     | replace $h := (($(Lean.mkIdent `Aim.div_same_lt_iff_pos)
         (show 0 < $c from by aim_side_condition)).mpr $h)

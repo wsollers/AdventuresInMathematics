@@ -87,7 +87,7 @@ lemma add_neg {F : Type u} [OrderedField F] {a b : F}
   ∀ a b : F,  0 < b → a < a + b -/
 lemma lt_add_of_pos_right {F : Type u} [OrderedField F] (a : F) {b : F}
     (h : 0 < b) : a < a + b := by
-  have hadd := add_lt_add_left h a
+  have hadd := add_lt_add_right h a
   rw [IsAddZero.add_zero] at hadd
   exact hadd
 
@@ -96,7 +96,7 @@ lemma lt_add_of_pos_right {F : Type u} [OrderedField F] (a : F) {b : F}
   ∀ a b : F,  0 < b → a < b + a -/
 lemma lt_add_of_pos_left {F : Type u} [OrderedField F] (a : F) {b : F}
     (h : 0 < b) : a < b + a := by
-  have hadd := add_lt_add_right h a
+  have hadd := add_lt_add_left h a
   rw [IsZeroAdd.zero_add] at hadd
   exact hadd
 

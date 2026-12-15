@@ -213,7 +213,7 @@ contract carries `≤`, `<` and the decision of `a ≤ b`, with two
 statements that pin the order; the `LeanNat` certificate supplies Lean's
 own and has the two statements as learner stubs. `Theorems/Ordering.lean`
 states five theorems as learner stubs (`le_refl`, `le_trans`,
-`le_antisymm`, `le_total`, `add_le_add_right`), each is a law by an
+`le_antisymm`, `le_total`, `add_le_add_left`), each is a law by an
 instance beside it, and `Satisfies/TotalOrder.lean` declares the bundle
 with no field written by hand. The theorems about `<`, Theorem 10 as
 "exactly one of three" and Theorem 27 are not stated. The details are in
@@ -535,7 +535,7 @@ What was written with it:
   finished, has two open fields again.
 - `Theorems/Ordering.lean`: five learner stubs, `le_refl`, `le_trans`
   (Theorem 17), `le_antisymm` and `le_total` (the two halves of
-  Theorem 10 for `≤`) and `add_le_add_right` (Theorem 19 for `≤`), each
+  Theorem 10 for `≤`) and `add_le_add_left` (Theorem 19 for `≤`), each
   followed by its law instance.
 - `Satisfies/TotalOrder.lean`: any system of natural numbers is a
   `TotalOrder`, with no field written by hand. `PartialOrder` and

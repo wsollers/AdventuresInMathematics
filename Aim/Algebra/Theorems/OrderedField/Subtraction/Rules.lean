@@ -22,9 +22,9 @@ variable {F : Type u} [OrderedField F]
 private theorem leDiff (a b : F) : a ≤ b ↔ 0 ≤ b + -a := by
   constructor
   · intro h
-    simpa only [aim_ring] using add_le_add_right h (-a)
+    simpa only [aim_ring] using add_le_add_left h (-a)
   · intro h
-    simpa only [aim_ring] using add_le_add_right h a
+    simpa only [aim_ring] using add_le_add_left h a
 
 private theorem ltDiff (a b : F) : a < b ↔ 0 < b + -a := by
   have shift : a + -a < b + -a ↔ a < b := by cancel_add

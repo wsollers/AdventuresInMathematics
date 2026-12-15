@@ -1033,15 +1033,27 @@ Listing an item does not authorize work on it in an unrelated task.
   files under `tests/` compile; `check_conventions.py` PASS (278
   files); flashcard validator PASS. Counts unchanged: 664 proved, 611
   open, 1275.
-- **Not decided: the names the rename left** (Notes Q357): 10 whose
-  Mathlib name has a prime (`mul_left_inj'`, `le_sub_iff_add_le'`,
-  `le_div_iff₀'` and the like); 5 class fields (`IsAddNeg.add_neg`,
-  which Mathlib calls `add_neg_cancel`); `add_le_add_right` and
-  `add_le_add_left`, whose sides are the other way round in current
-  Mathlib; 6 proved copies in the `Rules.lean` files of lemmas that are
-  also stated under Mathlib's name. Also not changed:
-  `output/pdf/ordered_field_reference.tex`, which still carries the old
-  names.
+- **Renamed 15 December 2026, at the user's word** ("Proceed and get
+  get the rename done"): 14 more lemmas (Notes Q365). Ten take
+  Mathlib's primed name (`mul_left_inj'`, `div_left_inj'`,
+  `le_sub_iff_add_le'` and its three fellows, `le_div_iff₀'` and its
+  three fellows). `add_le_add_right` and `add_le_add_left` swap, and so
+  do `add_lt_add_right` and `add_lt_add_left`, as in the pinned Mathlib,
+  for the ordered field and for the natural numbers. The rule "no
+  primes" in `conventions.json` has an exception for these. The cards,
+  six documents, the validation file and
+  `output/pdf/ordered_field_reference.tex` (both batches) follow.
+  Evidence: `lake build` succeeds (256 jobs); all 17 files under
+  `tests/` compile; `lake build` in `validation/mathlib` succeeds (445
+  jobs); `check_conventions.py` PASS (280 files); flashcard validator
+  PASS. Not committed.
+- **Left as they are, by Claude's choice, open to the user** (Notes
+  Q365): the 5 inverse-law class fields (`IsAddNeg.add_neg` and the
+  like) and `IsAddLEAddRight.add_le_add_right`, which are fields of
+  project classes; `mul_self_pos`, `div_nonneg`, `abs_sub_lt_iff`,
+  `inv_unique`, whose statements differ from Mathlib's; the 4 that
+  Mathlib states from the other side; the 6 proved copies in the
+  `Rules.lean` files.
 - **Flashcard deck brought to the new names (15 December 2026), at the
   user's word** ("fix this and cards"). In
   [the ordered-fields deck](flashcards/content/ordered-fields/manifest.json)

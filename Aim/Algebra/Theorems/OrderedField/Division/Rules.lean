@@ -18,13 +18,13 @@ private theorem div_mul_swap {F : Type u} [Field F] (a b c : F) :
 private theorem clear_div_eq_left_nonzero {F : Type u} [Field F] {a b c : F} (hb : b ≠ 0) :
     a / b = c ↔ a = c * b := by
   calc
-    _ ↔ a / b * b = c * b := (mul_eq_mul_right_iff hb).symm
+    _ ↔ a / b * b = c * b := (mul_left_inj' hb).symm
     _ ↔ _ := by rw [div_mul_cancel₀ a b hb]
 
 private theorem clear_div_eq_right_nonzero {F : Type u} [Field F] {a b c : F} (hb : b ≠ 0) :
     c = a / b ↔ c * b = a := by
   calc
-    _ ↔ c * b = a / b * b := (mul_eq_mul_right_iff hb).symm
+    _ ↔ c * b = a / b * b := (mul_left_inj' hb).symm
     _ ↔ _ := by rw [div_mul_cancel₀ a b hb]
 
 private theorem clear_div_lt_left_pos {F : Type u} [OrderedField F] {a b c : F} (hb : 0 < b) :
@@ -82,7 +82,7 @@ attribute [aim_cross] div_mul_swap
   clear_div_le_left_pos clear_div_le_left_neg
   clear_div_le_right_pos clear_div_le_right_neg
 
-theorem div_same_eq_iff {F : Type u} [Field F] {a b c : F} (hc : c ≠ 0) :
+theorem div_left_inj' {F : Type u} [Field F] {a b c : F} (hc : c ≠ 0) :
     a / c = b / c ↔ a = b := by
   rw [clear_div_eq_left_nonzero hc, div_mul_cancel₀ b c hc]
 

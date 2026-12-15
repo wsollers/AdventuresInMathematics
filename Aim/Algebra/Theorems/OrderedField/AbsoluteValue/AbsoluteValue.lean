@@ -140,7 +140,7 @@ proposition abs_eq_zero {F : Type u} [OrderedField F] {x : F} :
     have hx := le_abs_self x
     have hneg := neg_le_abs x
     rw [h] at hx hneg
-    have hnonneg := add_le_add_right hneg x
+    have hnonneg := add_le_add_left hneg x
     rw [neg_add_cancel, IsZeroAdd.zero_add] at hnonneg
     exact le_antisymm hx hnonneg
   . intro h

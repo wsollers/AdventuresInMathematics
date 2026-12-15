@@ -851,7 +851,7 @@ the count in the book proofs.
 | 15 | Zero sits between an element and its negation | `0 ≤ a → -a ≤ a`; `0 < a → -a < a` | the negation of a nonnegative element is nonpositive, chain through `0` | own 2 on 8 December 2026 (`abs_of_nonneg`, `abs_nonneg`); named by the user as a move: "zero between -a a" | `neg_le_self`, added to `Negation.lean` on 8 December 2026 with its proof; `neg_lt_self`, stated there with a hole |
 
 One more is a route and not a lemma. The strict form of a `≤` lemma took
-15 steps in `add_lt_add_right`, and nine open strict lemmas in
+15 steps in `add_lt_add_left`, and nine open strict lemmas in
 [Addition.lean](../Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean) need
 the same. With `lt_of_le_of_ne`, which is proved in
 [PartialOrder.lean](../Aim/OrderTheory/Orders/PartialOrder.lean), each is three
@@ -961,7 +961,7 @@ How to read the columns:
 
 | Step | Form | Direction and side condition | Result | In `Aim/` |
 | --- | --- | --- | --- | --- |
-| Add to both sides | `a < b → a + c < b + c` | both ways | inequality | `add_lt_add_right`, proved; `add_lt_add_iff_right`, hole. For `≤`: `add_le_add_right`, proved; `add_le_add_iff_right`, hole. |
+| Add to both sides | `a < b → a + c < b + c` | both ways | inequality | `add_lt_add_left`, proved; `add_lt_add_iff_right`, hole. For `≤`: `add_le_add_left`, proved; `add_le_add_iff_right`, hole. |
 | Subtract from both sides | `a < b → a - c < b - c` | both ways | inequality | `sub_lt_sub_right`, hole. |
 | Scale by a positive | `a < b → a * c < b * c` | both ways; `0 < c` | inequality | `mul_lt_mul_of_pos_right`, hole; `mul_lt_mul_iff_of_pos_right`, hole. |
 | Scale by a negative | `a < b → b * c < a * c` | both ways; `c < 0`; the order flips | inequality | `mul_lt_mul_of_neg_right`, hole. |

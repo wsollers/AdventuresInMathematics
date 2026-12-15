@@ -29,7 +29,7 @@ construction.
 | `le_trans` | if `a ≤ b` and `b ≤ c` then `a ≤ c` | Theorem 17 |
 | `le_antisymm` | if `a ≤ b` and `b ≤ a` then `a = b` | Theorem 10, the part "at most one" |
 | `le_total` | `a ≤ b` or `b ≤ a` | Theorem 10, the part "at least one" |
-| `add_le_add_right` | if `a ≤ b` then `a + c ≤ b + c` | Theorem 19 |
+| `add_le_add_left` | if `a ≤ b` then `a + c ≤ b + c` | Theorem 19 |
 
 The first four are the laws of `Aim/OrderTheory/OrderRelations.lean`, and
 the fifth is a law of `Aim/Algebra/Laws/Ordered.lean`. The instance that
@@ -167,7 +167,7 @@ instance {N : Type u} [NaturalNumbers N] : IsLETotal N :=
 
 /-- **Theorem 19**, for `≤`. Adding the same number on the right keeps
 `≤`. -/
-theorem add_le_add_right {N : Type u} [NaturalNumbers N] (a b : N) :
+theorem add_le_add_left {N : Type u} [NaturalNumbers N] (a b : N) :
     a ≤ b → ∀ c : N, a + c ≤ b + c := by
   intro hab c
   rw [le_iff_exists_add] at hab
@@ -179,7 +179,7 @@ theorem add_le_add_right {N : Type u} [NaturalNumbers N] (a b : N) :
 
 /-- Adding on the right keeps `≤`, as a law. -/
 instance {N : Type u} [NaturalNumbers N] : IsAddLEAddRight N :=
-  ⟨add_le_add_right⟩
+  ⟨add_le_add_left⟩
 
 end NaturalNumbers
 end Aim

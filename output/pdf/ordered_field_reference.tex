@@ -164,13 +164,13 @@
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X r@{}}
 \textbf{Right \& Left Additive Identity} & For all $x \in F,\quad x + 0 = x$ \quad and \quad $0 + x = x$ & \lean{add\_zero} / \lean{zero\_add} \kind{cor} \\
 \textbf{Uniqueness of Zero} & For all $z \in F,\quad (\forall x, z + x = x) \to z = 0$ \quad and \quad $(\forall x, x + z = x) \to z = 0$ & \lean{zero\_unique} / \lean{\_right} \kind{prop} \\
-\textbf{Left Additive Inverse} & For all $x \in F,\quad -x + x = 0$ & \lean{neg\_add} \kind{cor} \\
-\textbf{Uniqueness of Additive Inverse} & For all $x, y \in F,\quad x + y = 0 \to y = -x$ \quad and \quad $y + x = 0 \to y = -x$ & \lean{neg\_unique} / \lean{\_left} \kind{prop} \\
+\textbf{Left Additive Inverse} & For all $x \in F,\quad -x + x = 0$ & \lean{neg\_add\_cancel} \kind{cor} \\
+\textbf{Uniqueness of Additive Inverse} & For all $x, y \in F,\quad x + y = 0 \to y = -x$ \quad and \quad $y + x = 0 \to y = -x$ & \lean{eq\_neg\_of\_add\_eq\_zero\_right} / \lean{eq\_neg\_of\_add\_eq\_zero\_left} \kind{prop} \\
 \textbf{Additive Cancellation} & For all $x, y, z \in F,\quad x + y = x + z \to y = z$ \quad and \quad $y + x = z + x \to y = z$ & \lean{add\_left\_cancel} / \lean{\_right\_} \kind{prop} \\
 \textbf{Solve Addition via Subtraction} & For all $x, a, b \in F,\quad x + a = b \leftrightarrow x = b - a$ \quad and \quad $a + x = b \leftrightarrow x = b - a$ & \lean{add\_eq\_iff\_eq\_sub} / \lean{\_left} \kind{prop} \\
 \textbf{Double Negation \& Neg Zero} & For all $x \in F,\quad -(-x) = x$ \quad and \quad $-(0 : F) = 0$ & \lean{neg\_neg} / \lean{neg\_zero} \kind{cor} \\
 \textbf{Flip Negation Across $=$} & For all $x, y \in F,\quad -x = y \leftrightarrow x = -y$ & \lean{neg\_eq\_iff\_eq\_neg} \kind{lem} \\
-\textbf{Self-Subtraction \& Zero Test} & For all $x, y \in F,\quad x - x = 0$ \quad and \quad $x - y = 0 \leftrightarrow x = y$ & \lean{sub\_self} / \lean{sub\_eq\_zero\_iff} \kind{lem} \\
+\textbf{Self-Subtraction \& Zero Test} & For all $x, y \in F,\quad x - x = 0$ \quad and \quad $x - y = 0 \leftrightarrow x = y$ & \lean{sub\_self} / \lean{sub\_eq\_zero} \kind{lem} \\
 \textbf{Negation of Sum \& Difference} & For all $x, y \in F,\quad -(x + y) = -y + -x$ \quad and \quad $-(x - y) = y - x$ & \lean{neg\_add\_rev} / \lean{neg\_sub} \kind{lem} \\
 \textbf{Add-Sub \& Sub-Add Cancel} & For all $x, y \in F,\quad (x + y) - y = x,\;\; (y + x) - y = x,\;\; (x - y) + y = x,\;\; y + (x - y) = x$ & \lean{add\_sub\_cancel\_*} / \lean{sub\_add\_*} \kind{lem} \\
 \textbf{Iterated Subtraction} & For all $x, y, z \in F,\quad (x - y) - z = x - (y + z)$ & \lean{sub\_sub} \kind{lem} \\
@@ -182,10 +182,10 @@
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X r@{}}
 \textbf{Right Multiplicative Identity} & For all $x \in F,\quad x \cdot 1 = x$ & \lean{mul\_one} \kind{cor} \\
 \textbf{Uniqueness of One} & For all $e \in F,\quad (\forall x, x \cdot e = x) \to e = 1$ \quad and \quad $(\forall x, e \cdot x = x) \to e = 1$ & \lean{one\_unique} / \lean{\_left} \kind{prop} \\
-\textbf{Left Multiplicative Inverse} & For all $x \in F,\quad x \neq 0 \to x^{-1} \cdot x = 1$ & \lean{inv\_mul\_cancel} \kind{cor} \\
+\textbf{Left Multiplicative Inverse} & For all $x \in F,\quad x \neq 0 \to x^{-1} \cdot x = 1$ & \lean{inv\_mul\_cancel₀} \kind{cor} \\
 \textbf{Uniqueness of Inverse} & For all $x, y \in F,\quad x \neq 0 \to x \cdot y = 1 \to y = x^{-1}$ \quad and \quad $y \cdot x = 1 \to y = x^{-1}$ & \lean{inv\_unique} / \lean{\_left} \kind{prop} \\
-\textbf{Multiplicative Cancellation} & For all $x, y, z \in F,\quad x \neq 0 \to x \cdot y = x \cdot z \to y = z$ \quad and \quad $y \cdot x = z \cdot x \to y = z$ & \lean{mul\_left\_cancel} / \lean{\_right\_} \kind{prop} \\
-\textbf{Mul-Div \& Div-Mul Cancel} & For all $x, y \in F,\; y \neq 0 \to (x \cdot y)/y = x,\;\; (y \cdot x)/y = x,\;\; (x/y)\cdot y = x,\;\; y \cdot (x/y) = x$ & \lean{mul\_div\_cancel\_*} / \lean{div\_mul\_*} \kind{lem} \\
+\textbf{Multiplicative Cancellation} & For all $x, y, z \in F,\quad x \neq 0 \to x \cdot y = x \cdot z \to y = z$ \quad and \quad $y \cdot x = z \cdot x \to y = z$ & \lean{mul\_left\_cancel₀} / \lean{mul\_right\_cancel₀} \kind{prop} \\
+\textbf{Mul-Div \& Div-Mul Cancel} & For all $x, y \in F,\; y \neq 0 \to (x \cdot y)/y = x,\;\; (y \cdot x)/y = x,\;\; (x/y)\cdot y = x,\;\; y \cdot (x/y) = x$ & \lean{mul\_div\_cancel\_*₀} / \lean{div\_mul\_cancel₀} / \lean{mul\_div\_cancel₀} \kind{lem} \\
 \textbf{Solve Multiplication via Division} & For all $a, x, b \in F,\; a \neq 0 \to (a \cdot x = b \leftrightarrow x = b / a)$ \quad and \quad $(x \cdot a = b \leftrightarrow x = b / a)$ & \lean{mul\_eq\_iff\_eq\_div} / \lean{\_right} \kind{prop} \\
 \end{tabularx}
 \end{axbox}
@@ -217,10 +217,10 @@
 \begin{axbox}[title={Group 5: Order \& Addition (Translation Invariance, Cancellation \& Sign Flip)}]{navy}
 \scriptsize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X r@{}}
-\textbf{Addition Preserves $\le$} & For all $a, b, c \in F,\quad a \le b \to a + c \le b + c$ \quad and \quad $a \le b \to c + a \le c + b$ & \lean{add\_le\_add\_right} / \lean{\_left} \kind{cor} \\
+\textbf{Addition Preserves $\le$} & For all $a, b, c \in F,\quad a \le b \to a + c \le b + c$ \quad and \quad $a \le b \to c + a \le c + b$ & \lean{add\_le\_add\_left} / \lean{\_right} \kind{cor} \\
 \textbf{Addition Reflects $\le$ (Cancel)} & For all $a, b, c \in F,\quad a + c \le b + c \to a \le b$ \quad and \quad $c + a \le c + b \to a \le b$ & \lean{le\_of\_add\_le\_add\_right} / \lean{\_left} \kind{lem} \\
 \textbf{Adding Two $\le$ Inequalities} & For all $a, b, c, d \in F,\quad a \le b \to c \le d \to a + c \le b + d$ & \lean{add\_le\_add} \kind{prop} \\
-\textbf{Addition Preserves $<$} & For all $a, b, c \in F,\quad a < b \to a + c < b + c$ \quad and \quad $a < b \to c + a < c + b$ & \lean{add\_lt\_add\_right} / \lean{\_left} \kind{prop} \\
+\textbf{Addition Preserves $<$} & For all $a, b, c \in F,\quad a < b \to a + c < b + c$ \quad and \quad $a < b \to c + a < c + b$ & \lean{add\_lt\_add\_left} / \lean{\_right} \kind{prop} \\
 \textbf{Addition Reflects $<$ (Cancel)} & For all $a, b, c \in F,\quad a + c < b + c \to a < b$ \quad and \quad $c + a < c + b \to a < b$ & \lean{lt\_of\_add\_lt\_add\_right} / \lean{\_left} \kind{lem} \\
 \textbf{Adding Two $<$ Inequalities} & For all $a, b, c, d \in F,\quad a < b \to c < d \to a + c < b + d$ & \lean{add\_lt\_add} \kind{prop} \\
 \textbf{Subtraction Detects Order} & For all $a, b \in F,\quad (0 \le a - b \leftrightarrow b \le a)$ \quad and \quad $(0 < a - b \leftrightarrow b < a)$ & \lean{sub\_nonneg} / \lean{sub\_pos} \kind{lem} \\
@@ -276,15 +276,15 @@
 \scriptsize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X r@{}}
 \textbf{Max is Commutative} & For all $x, y \in F,\quad \max(x, y) = \max(y, x)$ & \lean{max\_comm} \kind{lem} \\
-\textbf{The Definition} & For all $x \in F,\quad |x| = \max(x, -x)$ & \lean{abs\_eq\_max} \kind{thm} \\
+\textbf{The Definition} & For all $x \in F,\quad |x| = \max(x, -x)$ & \lean{abs\_eq\_max\_neg} \kind{thm} \\
 \textbf{The Two Branches of the Definition} & For all $x \in F,\quad x \le -x \to |x| = -x$ \quad and \quad $\lnot(x \le -x) \to |x| = x$ & \lean{abs\_eq\_neg\_of\_le\_neg} / \lean{abs\_eq\_self\_of\_not\_le\_neg} \kind{thm} \\
-\textbf{An Element is at most its Absolute Value} & For all $x \in F,\quad x \le |x|$ \quad and \quad $-x \le |x|$ & \lean{le\_abs\_self} / \lean{neg\_le\_abs\_self} \kind{lem} \\
+\textbf{An Element is at most its Absolute Value} & For all $x \in F,\quad x \le |x|$ \quad and \quad $-x \le |x|$ & \lean{le\_abs\_self} / \lean{neg\_le\_abs} \kind{lem} \\
 \textbf{Value by Sign} & For all $x \in F,\quad 0 \le x \to |x| = x$ \quad and \quad $x < 0 \to |x| = -x$ & \lean{abs\_of\_nonneg} / \lean{abs\_of\_neg} \kind{lem} \\
 \textbf{Zero \& Nonnegativity} & $|0| = 0$ \quad and, for all $x \in F,\quad 0 \le |x|$ & \lean{abs\_zero} \kind{thm} / \lean{abs\_nonneg} \kind{prop} \\
-\textbf{Zero Test} & For all $x \in F,\quad |x| = 0 \leftrightarrow x = 0$ & \lean{abs\_eq\_zero\_iff} \kind{prop} \\
+\textbf{Zero Test} & For all $x \in F,\quad |x| = 0 \leftrightarrow x = 0$ & \lean{abs\_eq\_zero} \kind{prop} \\
 \textbf{Symmetry} & For all $x, y \in F,\quad |-x| = |x|$ \quad and \quad $|x - y| = |y - x|$ & \lean{abs\_neg} / \lean{abs\_sub\_comm} \kind{lem} \\
 \textbf{Bound from Both Sides} & For all $x, a \in F,\quad x \le a \to -x \le a \to |x| \le a$ & \lean{abs\_le\_of\_le\_of\_neg\_le} \kind{lem} \\
-\textbf{Bounds as Intervals} & For all $x, a \in F,\quad (|x| \le a \leftrightarrow -a \le x \land x \le a)$ \quad and \quad $(|x| < a \leftrightarrow -a < x \land x < a)$ & \lean{abs\_le\_iff} / \lean{abs\_lt\_iff} \kind{prop} \\
+\textbf{Bounds as Intervals} & For all $x, a \in F,\quad (|x| \le a \leftrightarrow -a \le x \land x \le a)$ \quad and \quad $(|x| < a \leftrightarrow -a < x \land x < a)$ & \lean{abs\_le} / \lean{abs\_lt} \kind{prop} \\
 \textbf{$\varepsilon$-Neighbourhood} & For all $x, y, \varepsilon \in F,\quad |x - y| < \varepsilon \leftrightarrow y - \varepsilon < x \land x < y + \varepsilon$ & \lean{abs\_sub\_lt\_iff} \kind{cor} \\
 \textbf{Triangle Inequality} & For all $x, y \in F,\quad |x + y| \le |x| + |y|$ & \lean{abs\_add\_le} \kind{thm} \\
 \textbf{Absolute Value of a Product} & For all $x, y \in F,\quad |x \cdot y| = |x| \cdot |y|$ & \lean{abs\_mul} \kind{prop} \\

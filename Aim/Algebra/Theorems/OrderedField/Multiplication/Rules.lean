@@ -22,7 +22,7 @@ attribute [aim_product] IsMulAssoc.mul_assoc mul_left_comm IsMulComm.mul_comm
 
 attribute [aim_expand] IsMulAdd.mul_add IsAddMul.add_mul mul_sub sub_mul
 
-theorem mul_eq_mul_right_iff {F : Type u} [Field F] {a b c : F} (hc : c ≠ 0) :
+theorem mul_left_inj' {F : Type u} [Field F] {a b c : F} (hc : c ≠ 0) :
     a * c = b * c ↔ a = b :=
   ⟨mul_right_cancel₀ c a b hc, congrArg (· * c)⟩
 
@@ -61,7 +61,7 @@ private theorem cancel_le_pos_left (hc : 0 < c) :
 
 end
 
-attribute [aim_factor_cancel] mul_eq_mul_right_iff mul_lt_mul_iff_of_pos_right
+attribute [aim_factor_cancel] mul_left_inj' mul_lt_mul_iff_of_pos_right
   mul_lt_mul_right_of_neg mul_le_mul_iff_of_pos_right mul_le_mul_right_of_neg
   mul_eq_mul_left_iff mul_lt_mul_iff_of_pos_left cancel_lt_neg_left cancel_le_neg_left cancel_le_pos_left
 

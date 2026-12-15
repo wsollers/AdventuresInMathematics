@@ -446,8 +446,8 @@
       },
       {
         "pattern": "no primes",
-        "meaning": "Two versions of a theorem are told apart by a describing word, not by a trailing `'`.",
-        "example": ""
+        "meaning": "Two versions of a theorem are told apart by a describing word, not by a trailing `'`. The exception is an arithmetic lemma that carries Mathlib's name: it keeps Mathlib's prime.",
+        "example": "`sub_le_iff_le_add'`"
       },
       {
         "pattern": "spelling",

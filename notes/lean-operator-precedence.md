@@ -606,10 +606,10 @@ Two differences from Zorich (p. 37–38, PDF 58–59, and p. 41, PDF 62):
 | `lt_irrefl : ¬ x < x` | `lt` def | No | Unfold: `x ≤ x ∧ ¬ x ≤ x` |
 | `lt_trichotomy` | total, antisymm, `lt` def | No | Case on `le_total`. Zorich d. 1°, p. 41 |
 | `lt_of_lt_of_le`, `lt_of_le_of_lt`, `lt_trans` | trans, `lt` def | No | `≤` by transitivity; the `¬ ≤` half by transitivity again. Zorich d. 2°, p. 41–42 |
-| `add_le_add_left : x ≤ y → z + x ≤ z + y` | `add_le_add_right` | **Yes** (add) | The axiom adds on the right only. Left/right again |
-| `add_lt_add_right : x < y → x + z < y + z` | axiom, cancellation | No | `≤` from the axiom; if `y + z ≤ x + z`, add `−z` on the right. Zorich e. 1°, p. 42 |
+| `add_le_add_right : x ≤ y → z + x ≤ z + y` | `add_le_add_right` (the axiom) | **Yes** (add) | The axiom adds on the right only. Left/right again |
+| `add_lt_add_left : x < y → x + z < y + z` | axiom, cancellation | No | `≤` from the axiom; if `y + z ≤ x + z`, add `−z` on the right. Zorich e. 1°, p. 42 |
 | `neg_le_neg : x ≤ y → −y ≤ −x` | axiom | **Yes** (add) | Add `−x` on the right, then `−y` must go on the **left** |
-| `0 < x → −x < 0` | `add_lt_add_right` | No | Add `−x` on the right of `0 < x`. Zorich e. 1° |
+| `0 < x → −x < 0` | `add_lt_add_left` | No | Add `−x` on the right of `0 < x`. Zorich e. 1° |
 | `add_le_add : x ≤ y → z ≤ w → x + z ≤ y + w` | axiom, trans | **Yes** (add) | One right addition, one left addition, chain |
 | `sub_nonneg_iff : 0 ≤ y − x ↔ x ≤ y` | axiom | No | Add `−x`, respectively `x`, on the right |
 | `mul_pos_of_neg_of_neg : x < 0 → y < 0 → 0 < x * y` | `mul_pos`, `neg_mul_neg` | No | Apply `mul_pos` to `−x`, `−y`. Zorich e. 2°, p. 42–43 |

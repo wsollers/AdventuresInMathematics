@@ -80,7 +80,7 @@ lemma neg_pos_of_neg {F : Type u} [OrderedField F] {a : F}
 /-- A nonnegative element has a nonpositive negation. -/
 lemma neg_nonpos_of_nonneg {F : Type u} [OrderedField F] {a : F}
     (h : 0 ≤ a) : -a ≤ 0 := by
-  have hadd := add_le_add_right h (-a)
+  have hadd := add_le_add_left h (-a)
   rw [IsZeroAdd.zero_add, IsAddNeg.add_neg] at hadd
   exact hadd
 

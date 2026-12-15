@@ -244,12 +244,12 @@ theorem le_total (m n : ℕ) :
   rw [fromMathlib_le, fromMathlib_le] at h
   exact h
 
-/-- `Aim.NaturalNumbers.add_le_add_right` (Landau, Theorem 19) on `ℕ`. -/
-theorem add_le_add_right (m n : ℕ) :
+/-- `Aim.NaturalNumbers.add_le_add_left` (Landau, Theorem 19) on `ℕ`. -/
+theorem add_le_add_left (m n : ℕ) :
     m ≤ n → ∀ k : ℕ, m + k ≤ n + k := by
   intro hmn k
   have hmn' := (fromMathlib_le m n).mpr hmn
-  have h := Aim.NaturalNumbers.add_le_add_right
+  have h := Aim.NaturalNumbers.add_le_add_left
     (fromMathlib m) (fromMathlib n) hmn' (fromMathlib k)
   rw [← fromMathlib_add, ← fromMathlib_add, fromMathlib_le] at h
   exact h
@@ -308,7 +308,7 @@ example : @FromContract.le_refl = @Nat.le_refl := by rfl
 example : @FromContract.le_trans = @Nat.le_trans := by rfl
 example : @FromContract.le_antisymm = @Nat.le_antisymm := by rfl
 example : @FromContract.le_total = @Nat.le_total := by rfl
-example : @FromContract.add_le_add_right = @Nat.add_le_add_right := by rfl
+example : @FromContract.add_le_add_left = @Nat.add_le_add_right := by rfl
 example : @FromContract.add_zero = @Nat.add_zero := by rfl
 example : @FromContract.add_succ = @Nat.add_succ := by rfl
 example : @FromContract.mul_zero = @Nat.mul_zero := by rfl
@@ -343,15 +343,13 @@ example (m n : ℕ) (h₁ : m ≤ n) (h₂ : n ≤ m) :
 example (m n : ℕ) :
     FromContract.le_total m n = le_total m n := by rfl
 
--- A difference in naming. The project's `add_le_add_right` adds the same
--- number on the right of both sides: from `m ≤ n` it gives `m + k ≤ n + k`.
--- Lean's core library uses the name the same way (`Nat.add_le_add_right`,
--- compared above). In Mathlib at this version that statement is called
--- `add_le_add_left`, and Mathlib's `add_le_add_right` is the statement
--- with the same number added on the left: from `m ≤ n` it gives
--- `k + m ≤ k + n`.
+-- A difference in naming, ended on 15 December 2026. The project's
+-- `add_le_add_left` adds the same number on the right of both sides: from
+-- `m ≤ n` it gives `m + k ≤ n + k`. Since that date the project uses
+-- Mathlib's name for it. Lean's core library uses the name the other way
+-- (`Nat.add_le_add_right`, compared above).
 
 example (m n : ℕ) (h : m ≤ n) (k : ℕ) :
-    FromContract.add_le_add_right m n h k = add_le_add_left h k := by rfl
+    FromContract.add_le_add_left m n h k = add_le_add_left h k := by rfl
 
 end AimMathlibValidation.NaturalNumbers

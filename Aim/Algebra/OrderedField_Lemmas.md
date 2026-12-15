@@ -101,8 +101,8 @@ Conventions
 
 | Kind | Name | Statement | Related | Source |
 |---|---|---|---|---|
-| `corollary` | `add_le_add_left` | `x ≤ y → z + x ≤ z + y` | `add_le_add_right` (ax) | — |
-| `proposition` | `add_lt_add_right` | `x < y → x + z < y + z` | `add_lt_add_left` | Z e.1° |
+| `corollary` | `add_le_add_right` | `x ≤ y → z + x ≤ z + y` | `IsAddLEAddRight.add_le_add_right` (ax) | — |
+| `proposition` | `add_lt_add_left` | `x < y → x + z < y + z` | `add_lt_add_right` | Z e.1° |
 | `lemma` | `le_of_add_le_add_right` | `x + z ≤ y + z → x ≤ y` | `lt_of_add_lt_add_right` | — |
 | `proposition` | `add_le_add` | `x ≤ y → z ≤ w → x + z ≤ y + w` | `add_lt_add`, `add_lt_add_of_le_of_lt` | Z e.3°, e.4° |
 | `proposition` | `neg_neg_of_pos` | `0 < x → -x < 0` | `neg_pos_of_neg : x < 0 → 0 < -x` | Z e.2° |

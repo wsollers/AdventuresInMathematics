@@ -409,11 +409,11 @@ theorem coneLT_positiveCone_iff {F : Type u} [OrderedField F]
   rw [coneLT_iff, mem_positiveCone_iff]
   constructor
   · intro hpos
-    have hlt := add_lt_add_right hpos a
+    have hlt := add_lt_add_left hpos a
     rw [IsZeroAdd.zero_add, sub_eq_add_neg, IsAddAssoc.add_assoc, neg_add_cancel, add_zero] at hlt
     exact hlt
   · intro hab
-    have hlt := add_lt_add_right hab (-a)
+    have hlt := add_lt_add_left hab (-a)
     rw [IsAddNeg.add_neg, ← sub_eq_add_neg] at hlt
     exact hlt
 

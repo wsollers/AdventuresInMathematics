@@ -18605,3 +18605,87 @@ the second pair is about completeness and countable sets.
 
 **Status:** fixed in this file. The result of the site build after the
 push is in the reply, not here.
+
+### Q365. "Proceed and get get the rename done. Do it in an agent with a loer model. Then we can continue" (15 December 2026)
+
+**Done for 14 more lemmas.** The table and the limits were set by
+Claude; the edits were made by an agent on the Sonnet model; Claude then
+reran the builds.
+
+Ten whose Mathlib name has a prime. The statements were Mathlib's
+already.
+
+| Was | Now |
+|---|---|
+| `mul_eq_mul_right_iff` | `mul_left_inj'` |
+| `div_same_eq_iff` | `div_left_inj'` |
+| `le_sub_iff_add_le_left` | `le_sub_iff_add_le'` |
+| `sub_le_iff_le_add_left` | `sub_le_iff_le_add'` |
+| `lt_sub_iff_add_lt_left` | `lt_sub_iff_add_lt'` |
+| `sub_lt_iff_lt_add_left` | `sub_lt_iff_lt_add'` |
+| `le_div_iff_left₀` | `le_div_iff₀'` |
+| `div_le_iff_left₀` | `div_le_iff₀'` |
+| `lt_div_iff_left₀` | `lt_div_iff₀'` |
+| `div_lt_iff_left₀` | `div_lt_iff₀'` |
+
+Four that swap, because the pinned Mathlib has `left` and `right` the
+other way round.
+
+| Statement | Was | Now |
+|---|---|---|
+| `a ≤ b → a + c ≤ b + c` | `add_le_add_right` | `add_le_add_left` |
+| `a ≤ b → c + a ≤ c + b` | `add_le_add_left` | `add_le_add_right` |
+| `a < b → a + c < b + c` | `add_lt_add_right` | `add_lt_add_left` |
+| `a < b → c + a < c + b` | `add_lt_add_left` | `add_lt_add_right` |
+
+**What to know.**
+
+- In these four, `left` names the summand that changes, not the side
+  the element is added on. Each docstring says so. **A proof written
+  before today with `add_le_add_right h c` now means the other
+  statement.**
+- Only these four swap. `le_of_add_le_add_right`, `add_le_add_iff_left`
+  and the like keep their names; in Mathlib they did not swap either.
+- The natural-number `add_le_add_right` (Landau, Theorem 19) is now
+  `add_le_add_left` too.
+- The prime is typed as an apostrophe. The rule "no primes" in
+  `conventions.json` now has an exception: an arithmetic lemma that
+  carries Mathlib's name keeps Mathlib's prime. This reverses the
+  choice of `_left` made in Q346.
+- The class field `IsAddLEAddRight.add_le_add_right` keeps its name, so
+  the axiom and the lemma proved from it now end differently. Mathlib
+  is the same: its class is `AddRightMono` and its lemma is
+  `add_le_add_left`.
+
+**Also brought into step.** Six documents; the ordered-fields cards (48
+lines in `stage-07.json`, `stage-08.json`, `manifest.json`,
+`coverage.json`; no card identifier changed, so a card whose identifier
+ends in `add_le_add_right` now shows `add_le_add_left`);
+`output/pdf/ordered_field_reference.tex` for both batches (12 lines);
+the validation file `NaturalNumbers.lean`, whose comment on the naming
+difference now says it ended today.
+
+**Left alone, by Claude's choice.** The five inverse-law class fields
+(`IsAddNeg.add_neg` and the like): fields of the project's own classes,
+each class named after its field; Mathlib has no such class.
+`mul_self_pos`, `div_nonneg`, `abs_sub_lt_iff`, `inv_unique`: the name
+is Mathlib's and the statement differs, so matching is a change of
+statement. `add_eq_iff_eq_sub`, `add_neg_eq_sub`, `mul_inv_eq_div`,
+`mul_eq_iff_eq_div`: Mathlib states them from the other side. The six
+proved copies in the `Rules.lean` files. The tactic names (Q356, not
+decided).
+
+**How it was checked (Claude's own run after the agent).** `lake build`
+succeeds, 256 jobs. All 17 files under `tests/` compile. `lake build`
+in `validation/mathlib` succeeds, 445 jobs. `check_conventions.py`
+PASS, 280 files. `Notation.tex` regenerated and up to date. No card
+identifier in the diff. From the agent's run, not repeated: flashcard
+validator PASS (385 cards), 16 node tests pass, the reference TeX
+compiles to 4 pages.
+
+**The proof count.** `proof_status.py` now gives 664 proved, 629 open,
+1293. The 18 new open ones are in `Aim/SetTheory/Theorems/Finite.lean`,
+written by the other session today (Q364), not by this rename. Before
+that file appeared the agent measured 664, 611, 1275, unchanged.
+
+**Status:** renamed, built and tested; not committed.

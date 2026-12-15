@@ -931,7 +931,7 @@
       ]
     },
     {
-      "declaration": "add_le_add_right",
+      "declaration": "add_le_add_left",
       "proof_status": "contains_sorry",
       "card_ids": [
         "aim.orderedfields.07.tex-058",
@@ -941,7 +941,7 @@
       ]
     },
     {
-      "declaration": "add_le_add_left",
+      "declaration": "add_le_add_right",
       "proof_status": "contains_sorry",
       "card_ids": [
         "aim.orderedfields.07.lean-add_le_add_left",
@@ -979,7 +979,7 @@
       ]
     },
     {
-      "declaration": "add_lt_add_right",
+      "declaration": "add_lt_add_left",
       "proof_status": "contains_sorry",
       "card_ids": [
         "aim.orderedfields.07.tex-061",
@@ -989,7 +989,7 @@
       ]
     },
     {
-      "declaration": "add_lt_add_left",
+      "declaration": "add_lt_add_right",
       "proof_status": "contains_sorry",
       "card_ids": [
         "aim.orderedfields.07.lean-add_lt_add_left",

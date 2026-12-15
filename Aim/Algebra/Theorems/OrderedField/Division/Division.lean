@@ -144,35 +144,34 @@ lemma div_lt_div_iff_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
 
 -- ## Moving a positive denominator across, as a factor in front
 --
--- Mathlib marks these four with a prime (`le_div_iff₀'`). The project has
--- no primes in names, so they end in `_left₀`: the factor lands on the
--- left of `*`. `sub_le_iff_le_add_left` is the same choice for `+`.
+-- These four carry Mathlib's prime (`le_div_iff₀'`): the factor lands on the
+-- left of `*`. `sub_le_iff_le_add'` is the same choice for `+`.
 
 /-- A positive denominator on the right of `≤` moves across as a factor in front.
 
   ∀ a b c : F,  0 < c → (a ≤ b / c ↔ c * a ≤ b) -/
-lemma le_div_iff_left₀ {F : Type u} [OrderedField F] {a b c : F}
+lemma le_div_iff₀' {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a ≤ b / c ↔ c * a ≤ b := by
   sorry
 
 /-- A positive denominator on the left of `≤` moves across as a factor in front.
 
   ∀ a b c : F,  0 < c → (b / c ≤ a ↔ b ≤ c * a) -/
-lemma div_le_iff_left₀ {F : Type u} [OrderedField F] {a b c : F}
+lemma div_le_iff₀' {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : b / c ≤ a ↔ b ≤ c * a := by
   sorry
 
 /-- A positive denominator on the right of `<` moves across as a factor in front.
 
   ∀ a b c : F,  0 < c → (a < b / c ↔ c * a < b) -/
-lemma lt_div_iff_left₀ {F : Type u} [OrderedField F] {a b c : F}
+lemma lt_div_iff₀' {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a < b / c ↔ c * a < b := by
   sorry
 
 /-- A positive denominator on the left of `<` moves across as a factor in front.
 
   ∀ a b c : F,  0 < c → (b / c < a ↔ b < c * a) -/
-lemma div_lt_iff_left₀ {F : Type u} [OrderedField F] {a b c : F}
+lemma div_lt_iff₀' {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : b / c < a ↔ b < c * a := by
   sorry
 

@@ -162,7 +162,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
-      "declaration": "add_le_add_right"
+      "declaration": "add_le_add_left"
     },
     "prerequisites": [],
     "tags": [
@@ -219,7 +219,7 @@
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
-      "declaration": "add_lt_add_right"
+      "declaration": "add_lt_add_left"
     },
     "prerequisites": [],
     "tags": [
@@ -556,12 +556,12 @@
     "stage": 7,
     "topic": "Derived order theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of add le add right.",
+    "front": "Recall the statement of add le add left.",
     "back": "$a\\le b\\Rightarrow a+c\\le b+c$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
-      "declaration": "add_le_add_right"
+      "declaration": "add_le_add_left"
     },
     "prerequisites": [],
     "tags": [
@@ -575,12 +575,12 @@
     "stage": 7,
     "topic": "Derived order theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of add le add left.",
+    "front": "Recall the statement of add le add right.",
     "back": "$a\\le b\\Rightarrow c+a\\le c+b$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
-      "declaration": "add_le_add_left"
+      "declaration": "add_le_add_right"
     },
     "prerequisites": [],
     "tags": [
@@ -651,12 +651,12 @@
     "stage": 7,
     "topic": "Derived order theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of add lt add right.",
+    "front": "Recall the statement of add lt add left.",
     "back": "$a<b\\Rightarrow a+c<b+c$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
-      "declaration": "add_lt_add_right"
+      "declaration": "add_lt_add_left"
     },
     "prerequisites": [],
     "tags": [
@@ -670,12 +670,12 @@
     "stage": 7,
     "topic": "Derived order theorems",
     "difficulty": "intermediate",
-    "front": "Recall the statement of add lt add left.",
+    "front": "Recall the statement of add lt add right.",
     "back": "$a<b\\Rightarrow c+a<c+b$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
       "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
-      "declaration": "add_lt_add_left"
+      "declaration": "add_lt_add_right"
     },
     "prerequisites": [],
     "tags": [
