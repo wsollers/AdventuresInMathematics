@@ -3285,7 +3285,7 @@ proves any goal from the two. The same line closed Q65.
 simple dom U rANGE".
 
 **Why Suppes needs it.** With the Kuratowski pair, `⟨x, y⟩` is
-`{{x}, {x, y}}`. If the pair is in `A`, then `{x, y}` is in `⋃A`, and `x`
+`{ {x}, {x, y} }`. If the pair is in `A`, then `{x, y}` is in `⋃A`, and `x`
 and `y` are in `⋃⋃A`. That gives the book a set to separate the domain and
 the range out of. (Claude's account of the usual reason; the page was not
 read.)
@@ -18573,3 +18573,35 @@ structure with the proof `left ≤ right`; the names; who writes it.
 **Status:** decision recorded as ANA-002. Nothing written under `Aim/`.
 Scratch file, not in the repository:
 `C:\Users\wsoll\AppData\Local\Temp\claude\s\048019794882\scratchpad\BridgerCompleteness.lean`.
+
+### Q362. "Commit the working tree changes", "Push it", "Yes, fix and push" — the site build (15 December 2026)
+
+**What was done.** The working tree was committed as `1a3276d` and pushed
+to `main`. On GitHub the Lean build passed, the Mathlib validation build
+passed (it had failed on the three pushes before), and the flashcard
+checks passed.
+
+**The error found.** The run `pages-build-deployment` failed, and so had
+the 39 runs before it that were not cancelled. GitHub Pages builds the
+whole repository with Jekyll. Jekyll reads two opening braces together as
+the start of a template variable. This file wrote the Kuratowski pair
+with two opening braces together, in the note on Suppes and the union
+axiom (the entry dated 9 December 2026), and Jekyll stopped there with
+"Liquid syntax error (line 3288)".
+
+**The fix.** The pair is now written `{ {x}, {x, y} }`, with a space
+after the first brace and before the last. It was the only place in a
+tracked markdown file with two opening braces together, or with a brace
+followed by a percent sign, which Jekyll also reads.
+
+**Rule for these notes.** Do not write two opening braces together in a
+markdown file of this repository. Put a space between them.
+
+**Two entries share a number.** There are two entries numbered Q357 and
+two numbered Q358 above. Two sessions wrote to this file on the same day.
+Neither pair was renumbered, since other entries and `TODO.md` cite them.
+The first Q357 and Q358 are about the arithmetic names and the cards;
+the second pair is about completeness and countable sets.
+
+**Status:** fixed in this file. The result of the site build after the
+push is in the reply, not here.
