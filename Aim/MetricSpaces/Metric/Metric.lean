@@ -28,6 +28,19 @@ namespace Aim
 
 universe u v
 
+structure SemiMetric (X : Type u) (R : Type v) [OrderedField R] where
+  dist : X → X → R
+  dist_self : ∀ x : X, dist x x = 0
+  dist_nonneg : ∀ x y : X, dist x y ≥ 0
+  eq_of_dist_eq_zero : ∀ x y : X, dist x y = 0 → x = y
+  dist_comm : ∀ x y : X, dist x y = dist y x
+
+structure PseudoMetric (X : Type u) (R : Type v) [OrderedField R] where
+  dist : X → X → R
+  dist_self : ∀ x : X, dist x x = 0
+  dist_comm : ∀ x y : X, dist x y = dist y x
+  dist_triangle : ∀ x y z : X, dist x z ≤ dist x y + dist y z
+
 /-- A metric on `X` with values in `R`: a distance function `dist` on pairs of
 elements of `X`, together with the axioms a metric has to satisfy.
 

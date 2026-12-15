@@ -48,46 +48,46 @@ lemma not_le_of_gt {F : Type u} [Preorder F] {a b : F} (h : a < b) : ¬ b ≤ a 
 lemma not_lt_of_ge {F : Type u} [Preorder F] {a b : F} (h : a ≤ b) : ¬ b < a := by
   rw [IsLTIffLENotLE.lt_iff_le_not_le]
   intro hneg
-  have h1 := hneg.1
-  have h2 : ¬(a <= b) := hneg.2
-  exact h2 h
+  have hba := hneg.1
+  have hnab : ¬(a <= b) := hneg.2
+  exact hnab h
 
 /-- Strict order is asymmetric. -/
 lemma lt_asymm {F : Type u} [Preorder F] {a b : F} (h : a < b) : ¬ b < a := by
   intro hba
-  have h1 : ¬ b ≤ a := not_le_of_gt h
-  have h2 : b ≤ a   := le_of_lt hba
-  exact h1 h2
+  have hnle : ¬ b ≤ a := not_le_of_gt h
+  have hle : b ≤ a   := le_of_lt hba
+  exact hnle hle
 
 /-- Strict order is transitive. -/
 proposition lt_trans {F : Type u} [Preorder F] {a b c : F}
   (hab : a < b) (hbc : b < c) : a < c := by
-  have h1 := le_of_lt hab
-  have h2 := le_of_lt hbc
-  have h3 : a ≤ c := IsLETrans.le_trans a b c h1 h2
+  have hab_le := le_of_lt hab
+  have hbc_le := le_of_lt hbc
+  have hac : a ≤ c := IsLETrans.le_trans a b c hab_le hbc_le
   rw [IsLTIffLENotLE.lt_iff_le_not_le]
   constructor
-  . -- ->
-    exact h3
-  . -- <-
+  . -- a ≤ c, by transitivity
+    exact hac
+  . -- ¬ c ≤ a: otherwise b ≤ a
     rw [IsLTIffLENotLE.lt_iff_le_not_le] at hab
     rw [IsLTIffLENotLE.lt_iff_le_not_le] at hbc
     intro hca
-    have hba : b ≤ a := IsLETrans.le_trans b c a h2 hca
+    have hba : b ≤ a := IsLETrans.le_trans b c a hbc_le hca
     exact hab.2 hba
 
 /-- A strict inequality followed by a non-strict one remains strict. -/
 lemma lt_of_lt_of_le {F : Type u} [Preorder F] {a b c : F}
     (hab : a < b) (hbc : b ≤ c) : a < c := by
-  have h1 := le_of_lt hab
-  have h3 : a ≤ c := IsLETrans.le_trans a b c h1 hbc
+  have hab_le := le_of_lt hab
+  have hac : a ≤ c := IsLETrans.le_trans a b c hab_le hbc
   rw [IsLTIffLENotLE.lt_iff_le_not_le]
   constructor
-  . -- ->
-    exact h3
-  . -- <-
-    intro h
-    have hba : b ≤ a := IsLETrans.le_trans b c a hbc h
+  . -- a ≤ c, by transitivity
+    exact hac
+  . -- ¬ c ≤ a: otherwise b ≤ a
+    intro hca
+    have hba : b ≤ a := IsLETrans.le_trans b c a hbc hca
     rw [IsLTIffLENotLE.lt_iff_le_not_le] at hab
     exact hab.2 hba
 
@@ -96,13 +96,13 @@ lemma lt_of_le_of_lt {F : Type u} [Preorder F] {a b c : F}
     (hab : a ≤ b) (hbc : b < c) : a < c := by
   rw [IsLTIffLENotLE.lt_iff_le_not_le]
   constructor
-  . -- ->
-    have hx := le_of_lt hbc
-    have hac : a ≤ c := IsLETrans.le_trans a b c hab hx
+  . -- a ≤ c, by transitivity
+    have hbc_le := le_of_lt hbc
+    have hac : a ≤ c := IsLETrans.le_trans a b c hab hbc_le
     exact hac
-  . -- <-
-    intro h
-    have hcb : c ≤ b := IsLETrans.le_trans c a b h hab
+  . -- ¬ c ≤ a: otherwise c ≤ b
+    intro hca
+    have hcb : c ≤ b := IsLETrans.le_trans c a b hca hab
     rw [IsLTIffLENotLE.lt_iff_le_not_le] at hbc
     exact hbc.2 hcb
 

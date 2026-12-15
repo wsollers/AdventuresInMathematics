@@ -65,15 +65,15 @@ ordinary `def`. -/
       rw [Set.mem_setOf_iff]
       intro x hx
       refine ⟨x - 1, x + 1, ?_, ?_ ⟩
-      . -- between
+      . -- x lies strictly between x - 1 and x + 1
           unfold StrictlyBetween
           constructor
-          . -- lhs
+          . -- x - 1 < x
             rw [sub_lt_iff_lt_add]
             exact lt_add_one x
-          . -- rhs
+          . -- x < x + 1
             exact lt_add_one x
-      . -- sorry
+      . -- the interval is inside univ
         intro r hr
         rw [Set.univ]
         trivial

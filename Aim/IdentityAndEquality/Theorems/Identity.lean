@@ -19,42 +19,42 @@ universe u v
 theorem iff_forall_iff {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   (x y : X) : I x y ↔ ∀ P : X → Prop, (P x ↔ P y) := by
   constructor
-  . --
-    intro hi
-    intro g
-    have hl := hI.leibniz x y
-    obtain ⟨hyx, hxy⟩ := hl.mp hi
+  . -- (⇒) identical elements have the same properties
+    intro hIxy
+    intro P
+    have hleib := hI.leibniz x y
+    obtain ⟨hyx, hxy⟩ := hleib.mp hIxy
     constructor
-    . --
-      intro gx
-      exact hxy g gx
-    . --
-      intro gy
-      exact hyx g gy
-  . --
-    intro h
-    have hl := hI.leibniz x y
-    apply hl.mpr
+    . -- P x gives P y
+      intro hPx
+      exact hxy P hPx
+    . -- P y gives P x
+      intro hPy
+      exact hyx P hPy
+  . -- (⇐) the same properties give identity, by Leibniz's law
+    intro hsame
+    have hleib := hI.leibniz x y
+    apply hleib.mpr
     constructor
-    . --
-      intro g gy
-      exact (h g).mpr gy
-    . --
-      intro g gx
-      exact (h g).mp gx
+    . -- P y gives P x
+      intro P hPy
+      exact (hsame P).mpr hPy
+    . -- P x gives P y
+      intro P hPx
+      exact (hsame P).mp hPx
 
 /-- Identical objects may replace one another in any property. -/
 theorem replace {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y : X} (hxy : I x y) (P : X → Prop) : P x ↔ P y := by
-  have hl := hI.leibniz x y
-  obtain ⟨hp1, hp2⟩ := hl.mp hxy
+  have hleib := hI.leibniz x y
+  obtain ⟨hback, hfwd⟩ := hleib.mp hxy
   constructor
-  . --
-    have hpx := (hp2 P)
-    exact hpx
-  . --
-    have hpy := (hp1 P)
-    exact hpy
+  . -- P x gives P y
+    have himp := (hfwd P)
+    exact himp
+  . -- P y gives P x
+    have himp := (hback P)
+    exact himp
 
 /-- Transport a proof of a property from the first object to the second. -/
 theorem subst {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
@@ -69,25 +69,25 @@ theorem subst_rev {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
 /-- Every object is identical to itself. -/
 theorem refl {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   (x : X) : I x x := by
-  have hixx := (hI.leibniz x x)
-  have ⟨hii, hr⟩ := hixx
-  apply hr
+  have hleib := (hI.leibniz x x)
+  have ⟨hmp, hmpr⟩ := hleib
+  apply hmpr
   constructor
-  . --
-    intro f fx
-    exact fx
-  . --
-    intro g gx
-    exact gx
+  . -- P x gives P x
+    intro P hPx
+    exact hPx
+  . -- and the same in the other direction
+    intro P hPx
+    exact hPx
 
 /-- Identity is symmetric. -/
 theorem symm {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   {x y : X} (hxy : I x y) : I y x := by
-  have hixy := (hI.leibniz x y)
-  obtain ⟨hi, hp⟩ := hixy
-  have r := hi hxy
-  obtain ⟨h1, h2⟩ := r
-  have hiyx := h1 (I y)
+  have hleib := (hI.leibniz x y)
+  obtain ⟨hmp, hmpr⟩ := hleib
+  have hboth := hmp hxy
+  obtain ⟨hback, hfwd⟩ := hboth
+  have hiyx := hback (I y)
   have hyy := hI.refl y
   exact hiyx hyy
 
@@ -97,8 +97,8 @@ theorem trans {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   have hyx := symm hxy
   --let ha := (fun a => I a z)
   have hreplace := replace hyx (fun a => I a z) -- can use the ha above but info view is not as clean
-  have hh := hreplace.mp hyz
-  exact hh
+  have hxz := hreplace.mp hyz
+  exact hxz
 
 /-- Objects identical to the same object are identical to each other. -/
 theorem euclid {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
@@ -106,8 +106,8 @@ theorem euclid {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   have hzx := symm hxz
   have hzy := symm hyz
   have hreplace := replace hzy (fun a => I x a) -- can use the ha above but info view is not as clean
-  have hh := hreplace.mp hxz
-  exact hh
+  have hxy := hreplace.mp hxz
+  exact hxy
 
 /-- Difference is symmetric. -/
 theorem different_symm {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
@@ -160,16 +160,16 @@ theorem different_iff_ne {X : Type u} {I : X → X → Prop} [hI : Aim.Identity 
 theorem iff_eq {X : Type u} {I : X → X → Prop} [hI : Aim.Identity I]
   (x y : X) : I x y ↔ x = y := by
   constructor
-  . --
+  . -- (⇒) identity carries the property x = a from x to y
     intro hxy
     have hreplace := replace hxy (fun a => x = a)
     have hxx : x = x := by rfl
     exact hreplace.mp hxx
-  . --
+  . -- (⇐) equal elements are identical
     intro hxy
     --have hreplace := replace hxy (fun a => a = x)
-    have hi := (hI.identity_of_eq hxy)
-    exact hi
+    have hIxy := (hI.identity_of_eq hxy)
+    exact hIxy
 
 /-- Functions preserve identity between types carrying identity relations. -/
 theorem congrArg {X : Type u} {I : X → X → Prop} [hIx : Aim.Identity I]

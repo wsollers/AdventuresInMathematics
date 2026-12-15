@@ -799,9 +799,22 @@ Listing an item does not authorize work on it in an unrelated task.
   repository.
 - **Not in scope, and not agreed:** Borel sets and the generated topology
   (each is one `generate`; they wait for their subjects); a monotone
-  function between two orders, which nested intervals and nested balls need;
+  function between two orders, which nested intervals and nested balls need
+  (added since: see the next point);
   finite subcovers, which need finite sets (CARD-001); the mirror half of a
   closure system (largest member inside a set, for the interior).
+- **Monotone and antitone functions (14 December 2026), added at the user's
+  request ("add monotone and antitone to order theory"):**
+  [Monotone.lean](Aim/OrderTheory/Monotone.lean) defines `Monotone f` and
+  `Antitone f` for `f : X → Y` over `[LE X] [LE Y]`, with the two
+  definitions by name (`monotone_iff`, `antitone_iff`) as open proofs. It is
+  in [OrderTheoryAggregator.lean](Aim/OrderTheory/OrderTheoryAggregator.lean).
+  `lake build Aim.OrderTheory.OrderTheoryAggregator` succeeds and
+  `python scripts/check_conventions.py` passes. Not added, and not agreed:
+  the strict forms, composition, the link to `IsMonotoneOperator`, and any
+  statement on nested intervals. A nested-interval theorem over an
+  order-complete preorder was compiled in scratch that day (working notes,
+  Q301); it is not in the project.
 - **Relation to other items:** LAT-001 stays deferred; this is the "on sets
   first" case it describes. Section 9 of `ClosureSystem.lean` states that
   `generatedSet` of IND-001 is one case of `generate`.
@@ -1014,28 +1027,54 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## INT-001 — Intervals that work: membership, bounds, extrema, set operations
 
-- **Status:** planned (the user, 12 December 2026: "Intervals need to
+- **Status:** active: the user began step 1 by 13 December 2026 (see
+  "Where it stands"). Planned on 12 December 2026 (the user: "Intervals need to
   work", and, of the first four steps below, "add the general equivalence
   and the six preorder rows now, prove the upper side directly, and add
   the dual bridging lemmas at the same time since every later lower-side
   theorem will use them"; asked for as "a backlog item for tomorrow").
-  Nothing is written. No statement below was compiled: the session that
-  listed them had no Lean toolchain.
+  Nothing of steps 2 to 6 is written. No statement of those steps was
+  compiled: the session that listed them had no Lean toolchain.
 - **Relation to BND-001:** this item carries the line "bounds and extrema
   of each kind of interval and ray" of BND-001, and adds the set
   operations on intervals, which BND-001 does not list. Balls on the real
   line, the carry lemmas other than the one in step 2, and the arithmetic
   stay in BND-001. The decisions of BND-001 apply here: "old school"
   proofs, "Bare order", no metaprogramming for duality.
-- **Where it stands (text scan of `origin/main` at `c37c35c`, 12 December
-  2026; not a build):**
-  - [Intervals.lean](Aim/OrderTheory/Intervals.lean): 2 proved
-    (`mem_Icc_iff`, `mem_Ici_iff`), 11 open (`mem_Ico_iff`, `mem_Ioc_iff`,
-    `mem_Ioo_iff`, `mem_Ioi_iff`, `mem_Iic_iff`, `mem_Iio_iff`,
-    `nonempty_Icc_iff`, `Icc_subset_Icc_iff`, `setBelow_Icc_iff`,
-    `setStrictlyBelow_Icc_iff`, `egliMilner_Icc_iff`).
-  - [Between.lean](Aim/OrderTheory/Between.lean): 0 proved, 3 open
-    (`StrictlyBetween.between`, `Between.le`, `StrictlyBetween.lt`).
+- **Where it stands (13 December 2026, the working tree, not committed):**
+  counted with `python scripts/proof_status.py --folder OrderTheory --files`;
+  `lake build Aim.OrderTheory.OrderTheoryAggregator` succeeds. The text scan
+  of `origin/main` at `c37c35c` on 12 December 2026 had 2 proved and 11 open
+  in `Intervals.lean`, and 0 proved and 3 open in `Between.lean`.
+  - [Intervals.lean](Aim/OrderTheory/Intervals.lean): 9 proved (the eight
+    membership lemmas `mem_Icc_iff`, `mem_Ico_iff`, `mem_Ioc_iff`,
+    `mem_Ioo_iff`, `mem_Ici_iff`, `mem_Ioi_iff`, `mem_Iic_iff`,
+    `mem_Iio_iff`, and `nonempty_Icc_iff`), 4 open (`Icc_subset_Icc_iff`,
+    begun, with both directions ending in `sorry`; `setBelow_Icc_iff`;
+    `setStrictlyBelow_Icc_iff`; `egliMilner_Icc_iff`).
+    **Added 14 December 2026, at the user's request:** `left_mem_Icc`
+    (`a ≤ b → a ∈ Icc a b`) and `right_mem_Icc` (`a ≤ b → b ∈ Icc a b`),
+    over `[LE X] [IsLERefl X]`, both open. The file is then 9 proved and
+    6 open of 15. On that day `Icc_subset_Icc_iff` has an unsolved goal
+    (its right-to-left bullet is not written), so the file does not build.
+  - **`DenselyOrdered` moved (14 December 2026), by the user's "Yes":**
+    from `Bounds/Completeness.lean` to
+    [Between.lean](Aim/OrderTheory/Between.lean), so that an interval
+    lemma can assume density without importing completeness. The name and
+    namespace are unchanged. Mathlib has the class in its base order file
+    (`Mathlib/Order/Basic.lean`). Evidence:
+    `lake build Aim.OrderTheory.Between Aim.OrderTheory.Bounds.Completeness`
+    and `lake build Aim.Algebra.AlgebraAggregator` succeed; the conventions
+    check passes. Not verified: the files that import `Intervals.lean`
+    (metric spaces, topology), because `Intervals.lean` does not build.
+    **Added the same day, at the user's request:** `nonempty_Ioo_iff`
+    (`Nonempty (Ioo a b) ↔ a < b`, over `[Preorder X] [DenselyOrdered X]`)
+    in `Intervals.lean`, open, with `import Aim.OrderTheory.Between`. The
+    user proved `left_mem_Icc` and `right_mem_Icc`; the file is then
+    11 proved and 5 open of 16.
+  - [Between.lean](Aim/OrderTheory/Between.lean): 3 proved
+    (`StrictlyBetween.between`, `Between.le`, `StrictlyBetween.lt`), 0 open.
+  - The whole folder: 115 proved and 103 open of 218.
   - Nothing in the project gives the set of bounds of any particular set.
     There is no theorem joining an interval to `upperBounds`,
     `lowerBounds`, `IsGreatest`, `IsLeast`, `IsLUB` or `IsGLB`, none
@@ -1157,7 +1196,8 @@ Listing an item does not authorize work on it in an unrelated task.
   - the name of the "no greatest element" class.
 - **Completion condition:** the part 1 statements are in the project and
   proved, the fourteen statements already open in `Intervals.lean` and
-  `Between.lean` are proved, `lake build` succeeds, and
+  `Between.lean` are proved (four remain on 13 December 2026, all in
+  `Intervals.lean`), `lake build` succeeds, and
   `python scripts/check_conventions.py` passes. Part 2 is closed
   separately, or moved to its own item.
 - **Not in scope:** balls and the arithmetic of bounds (BND-001); finite
@@ -2413,6 +2453,65 @@ Listing an item does not authorize work on it in an unrelated task.
   [Recursion.lean](Aim/PeanoSystem/Theorems/Recursion.lean); the cast
   through Lean's `Nat`, `↑(toLeanNat n)`, rests on no open proof. Nothing
   is written under `Aim/`; the test file still uses Lean's `Nat`.
+- **A sequence and a Cauchy sequence, twice (14 December 2026), at the
+  user's word** ("Define a sequence and a cauchy sequence in
+  Aim/Analysis/Sequences/ Sequences.lean and CauchySequences.lean ... These
+  sequences are absolute value sequences. In MetricSpaces create a Sequence
+  folder and inside it a CauchySequence.lean file. We will study sequenes
+  in and out of metric spaces. Hence the seperation/duplication"). Written
+  by Claude; three definitions, no statement and no open proof:
+  - `Sequence N X`, an `abbrev` for `N → X` with `[NaturalNumbers N]`, in
+    [Sequences.lean](Aim/Analysis/Sequences/Sequences.lean), which was
+    moved there from `Aim/Analysis/Sequences.lean`;
+  - `Sequence.IsCauchy`, for a sequence in an ordered field, with
+    `abs (a m - a n) < ε`, in
+    [CauchySequences.lean](Aim/Analysis/Sequences/CauchySequences.lean);
+  - `MetricSpace.IsCauchy`, for a sequence `a : N → X` in a metric space,
+    with `dist (a m) (a n) < ε`, in
+    [CauchySequence.lean](Aim/MetricSpaces/Sequence/CauchySequence.lean).
+    It does not import `Aim/Analysis`.
+
+  Each folder has its aggregator, imported by
+  [AnalysisAggregator](Aim/Analysis/AnalysisAggregator.lean) and
+  [MetricSpacesAggregator](Aim/MetricSpaces/MetricSpacesAggregator.lean).
+  The index is the project's natural numbers, as decided above. Sources
+  read in the library: Abbott, *Understanding Analysis*, Definitions 2.2.1
+  (p. 42) and 2.6.1 (p. 66); Sutherland, Definition 6.27 (p. 68);
+  Ó Searcóid, Definition 6.8.1 (p. 94), whose form with balls and tails is
+  not written. Claude's choices, not decided by the user: `abbrev` and not
+  `def`; the class on `Sequence`; `Sequence N X` for any `X`; the two
+  names; that the metric file holds the definition and not only a header.
+  They are listed in the working notes, Q305. Not written and not agreed:
+  convergence, completeness, a theorem joining the two notions (on the
+  real line it closes by `Iff.rfl` in scratch), and "a convergent sequence
+  is a Cauchy sequence". This is not a step in the order of work and does
+  not lift the parking of metric spaces. Evidence: `lake build` (233
+  jobs), `check_conventions.py` PASS (255 files),
+  `build_notation.py --check`; `proof_status.py` unchanged at 608 of 941
+  proved.
+- **A sequence in the metric folder too (14 December 2026, later), at the
+  user's word** ("There will be a cauchy and sequence definition in bothe
+  Analysis/Sequences and in MetricSpace / sequences. Analysis books do them
+  first in Analysis and only later cover them in metric. So duplication is
+  ok."). This settles two of the choices above: the metric file holds its
+  definition, and the duplication is his decision. Written by Claude:
+  `MetricSpace.Sequence N X`, an `abbrev` for `N → X` with
+  `[NaturalNumbers N]`, in
+  [Sequence.lean](Aim/MetricSpaces/Sequence/Sequence.lean);
+  `MetricSpace.IsCauchy` now takes `a : Sequence N X`, which there is this
+  one. The metric folder still does not import `Aim/Analysis`. Source read:
+  Ó Searcóid, Definition B.18.1 (p. 268). Claude's reading, not his words:
+  that "there will be" asked for the definition now; the name
+  `MetricSpace.Sequence`; the file name `Sequence.lean`. A cost: where both
+  `Aim` and `Aim.MetricSpace` are opened, the bare name `Sequence` is
+  ambiguous and Lean refuses it. Evidence: `check_conventions.py` PASS (256
+  files) and `build_notation.py --check`. **The project's `lake build`
+  fails**, at `Aim/OrderTheory/Intervals.lean:222`
+  (`Unknown constant Aim.Set.le_iff_subset`), a line of the proof of
+  `Icc_subset_Icc_iff` that the user is writing; `Aim/MetricSpaces` imports
+  that file, so the new files were not built in the project. They were
+  built in a scratch copy of the project with that one line removed
+  (234 jobs, success), where a fit check also compiles. Notes Q306.
 - **Still not decided from the review of 10 December (notes Q79):** whether
   `RealNumbers` is used or deleted; how the metric-space statements go on
   the pair (notes Q100). Evidence for the entries above: `lake build` (206 jobs),
@@ -2937,6 +3036,42 @@ Listing an item does not authorize work on it in an unrelated task.
   reads [the arithmetic structure ladder](architecture/arithmetic-structure-ladder.md),
   pushed from a web session the same day, against the repository.
 - [Project map and deferred real-number constructions](README.md).
+
+## STYLE-001 — Bullet comments and hypothesis names in the proofs under `Aim/`
+
+- **Status:** done (13 December 2026).
+- **Requested by the user (13 December 2026):** "go through the code in Aim/
+  and fix the comments on the `. -- ` and put a succinct english comment
+  there. I also want you to tidy up the variable names. I use a lot of gg qq".
+- **Scope:** in the proofs under `Aim/`, every case bullet that had an empty
+  comment, or a one-word one (`->`, `<-`, `mp`, `mpr`, `pos`, `neg`, `lhs`,
+  `rhs`), now carries a short English comment; placeholder hypothesis names
+  (`gg`, `qq`, `hh`, `kk`, `ff`, `jjj`, `mm`, `ss`, `tt`, `xx`, `h1`, `h2`,
+  `h'` and the like) are renamed for what they say. Nothing else changed.
+- **Conventions used.** `(⇒)` and `(⇐)` for the two directions of an "if and
+  only if"; `case …` for a case split; `base:` and `step:` in an induction;
+  otherwise the statement the bullet proves. Names: `hxS` for `x ∈ S`, `hxnS`
+  for `x ∉ S`, `hab` for `a ≤ b`, `hlt`, `heq`, `hgt` for the three
+  comparisons, `hboth` for an "and", `himp` for an implication, `heq` for an
+  equation being rewritten step by step. A set is an uppercase letter and an
+  element lowercase, so a set that had been introduced as `x`, `sX` or `hS`
+  is now `A` or `S`.
+- **Completion condition:** no empty or one-word bullet comment and no
+  placeholder name is left under `Aim/`; no statement, proof step or line
+  count has changed; the project builds.
+- **Evidence:** 42 files, 1242 lines changed, the same number added as
+  removed in every file (so line numbers recorded elsewhere, for example in
+  SET-005, still hold); no changed line is a declaration; a scan finds no
+  remaining empty bullet or placeholder name; `lake build` completes
+  (228 jobs); every file under `tests/` compiles with no error;
+  `python scripts/check_conventions.py` passes; `python scripts/proof_status.py`
+  gives the same 587 of 939 as before.
+- **Not done:** a lone `h` was left where it is the only hypothesis in the
+  proof; names that already said something (`hadd1`, `hreplace`, `hContra`)
+  were kept; proof steps were not shortened or restructured. Two bullets
+  inside proofs that are still holes got a comment from the statement only:
+  [Predicates.lean](Aim/SetTheory/Theorems/Predicates.lean) and
+  [MetricSpaces.lean](Aim/MetricSpaces/Spaces/MetricSpaces.lean).
 
 ## TRACK-001 — Lightweight TODO policy and proof reporting
 

@@ -39,12 +39,12 @@ lemma le_of_not_gt {F : Type u} [TotalOrder F] {a b : F} (h : ¬ b < a) : a ≤ 
 lemma lt_of_not_ge {F : Type u} [TotalOrder F] {a b : F} (h : ¬ b ≤ a) : a < b := by
   rw [IsLTIffLENotLE.lt_iff_le_not_le]
   constructor
-  . --
+  . -- a ≤ b, by totality
     rcases IsLETotal.le_total a b with hab | hba
     . exact hab
     · have hContra : False := h hba
       cases hContra
-  . --
+  . -- ¬ b ≤ a is the hypothesis
     exact h
 
 /-- Exactly one of `a < b`, `a = b`, and `b < a` can hold. -/
@@ -61,24 +61,24 @@ theorem lt_trichotomy {F : Type u} [TotalOrder F] (a b : F) :
 /-- Failure of a non-strict comparison is the reverse strict comparison. -/
 lemma not_le {F : Type u} [TotalOrder F] (a b : F) : ¬ a ≤ b ↔ b < a := by
   constructor
-  . --
+  . -- (⇒) from ¬ a ≤ b to b < a
     intro h
     exact lt_of_not_ge h
-  . --
+  . -- (⇐) from b < a to ¬ a ≤ b
     intro h
-    have hlt := le_of_lt h
+    have hba := le_of_lt h
     exact  not_le_of_gt h
 
 /-- Failure of a strict comparison is the reverse non-strict comparison. -/
 lemma not_lt {F : Type u} [TotalOrder F] (a b : F) : ¬ a < b ↔ b ≤ a := by
   constructor
-  . --
+  . -- (⇒) from ¬ a < b to b ≤ a
     intro h
     exact le_of_not_gt h
-  . --
+  . -- (⇐) from b ≤ a to ¬ a < b
     intro h
-    have hle := not_lt_of_ge h
-    exact hle
+    have hnlt := not_lt_of_ge h
+    exact hnlt
 
 -- `push_neg` uses these two: it turns `¬ a ≤ b` into `b < a` and `¬ a < b`
 -- into `b ≤ a`.

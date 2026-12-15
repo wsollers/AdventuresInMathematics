@@ -26,13 +26,13 @@ theorem sdiff_self {X : Type u} (S : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hxdiff
-    rw [mem_sdiff_iff] at hxdiff
-    rw [and_not_self_iff] at hxdiff
+  . -- (⇒) x ∈ S and x ∉ S cannot both hold
+    intro hx
+    rw [mem_sdiff_iff] at hx
+    rw [and_not_self_iff] at hx
     contradiction
-  . --
-    intro h0
+  . -- (⇐) nothing is in ∅
+    intro hxEmpty
     rw [mem_sdiff_iff]
     rw [and_not_self_iff]
     contradiction
@@ -44,17 +44,17 @@ theorem sdiff_empty {X : Type u} (S : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hxdiff0
-    rw [mem_sdiff_iff] at hxdiff0
-    exact hxdiff0.1
-  . --
+  . -- (⇒) take the membership in S
+    intro hx
+    rw [mem_sdiff_iff] at hx
+    exact hx.1
+  . -- (⇐) add that x ∉ ∅
     intro hxS
     rw [mem_sdiff_iff]
     constructor
-    . --
+    . -- x ∈ S
       exact hxS
-    . --
+    . -- x ∉ ∅
       apply notMem_empty
 
 /-- Removing a set from empty leaves empty. -/
@@ -64,15 +64,15 @@ theorem empty_sdiff {X : Type u} (S : Set X) :
   intro x
   rw [mem_sdiff_iff]
   constructor
-  . --
-    intro lhs
-    exact lhs.1
-  . --
-    intro lhs
+  . -- (⇒) take the membership in ∅
+    intro hx
+    exact hx.1
+  . -- (⇐) nothing is in ∅
+    intro hxEmpty
     constructor
-    . --
+    . -- x ∈ ∅
       trivial
-    . --
+    . -- x ∉ S: nothing is in ∅
       contradiction
 
 /-- Removing universal leaves empty. -/
@@ -82,18 +82,18 @@ theorem sdiff_univ {X : Type u} (S : Set X) :
   intro x
   rw [mem_sdiff_iff]
   constructor
-  . --
-    intro lhs
-    have hxns := lhs.1
-    have hnu := lhs.2
-    exact hnu mem_univ
-  . --
-    intro hx0
+  . -- (⇒) x ∉ univ is impossible
+    intro hx
+    have hxS := hx.1
+    have hxnUniv := hx.2
+    exact hxnUniv mem_univ
+  . -- (⇐) nothing is in ∅
+    intro hxEmpty
     constructor
-    . --
+    . -- x ∈ S
       contradiction
-    . --
-      intro hnu
+    . -- x ∉ univ
+      intro hxUniv
       contradiction
 
 /-- Removing a set from universal gives its complement. -/
@@ -104,12 +104,12 @@ theorem univ_sdiff {X : Type u} (S : Set X) :
   rw [mem_sdiff_iff]
   rw [mem_compl_iff]
   constructor
-  . --
-    intro lhs
-    exact lhs.2
-  . --
-    intro lhs
-    exact And.intro mem_univ lhs
+  . -- (⇒) take x ∉ S
+    intro hx
+    exact hx.2
+  . -- (⇐) every element is in univ
+    intro hxnS
+    exact And.intro mem_univ hxnS
 
 /-- Difference lies in its first set. -/
 theorem sdiff_subset {X : Type u} (S T : Set X) :
@@ -127,13 +127,13 @@ theorem sdiff_mono {X : Type u} {S T U V : Set X} (hSU : S ⊆ U) (hVT : V ⊆ T
   intro x
   rw [mem_sdiff_iff]
   rw [mem_sdiff_iff]
-  intro lhs
-  have hxU := hSU lhs.1
+  intro hx
+  have hxU := hSU hx.1
   rw [subset_def] at hVT
-  have gg := hVT x
+  have himp := hVT x
   have hContra : ¬x ∈ T → ¬ x ∈ V := mt (hVT x)
-  have hxnv := hContra lhs.2
-  exact And.intro hxU hxnv
+  have hxnV := hContra hx.2
+  exact And.intro hxU hxnV
 
 end Set
 end Aim

@@ -46,11 +46,11 @@ proposition mul_zero {F : Type u} [Field F] (a : F) : a * 0 = 0 := by
   have hdist := IsMulAdd.mul_add a (0 : F) 0
   have hdist := hdist.symm
   rw [IsZeroAdd.zero_add] at hdist
-  have h2 := congrArg (fun x => -(a * 0) + x) hdist
-  rw [← IsAddAssoc.add_assoc] at h2
-  rw [neg_add (a * 0)] at h2
-  rw [IsZeroAdd.zero_add] at h2
-  exact h2
+  have heq := congrArg (fun x => -(a * 0) + x) hdist
+  rw [← IsAddAssoc.add_assoc] at heq
+  rw [neg_add (a * 0)] at heq
+  rw [IsZeroAdd.zero_add] at heq
+  exact heq
 
 /-- Zero multiplied by any element is zero. -/
 proposition zero_mul {F : Type u} [Field F] (a : F) : 0 * a = 0 := by
@@ -70,14 +70,14 @@ lemma neg_mul {F : Type u} [Field F] (a b : F) : (-a) * b = -(a * b) := by
   have h : b * 0 = 0 := mul_zero b
   nth_rewrite 1 [← IsAddNeg.add_neg a] at h
   rw [IsMulAdd.mul_add] at h
-  have h2 := congrArg (fun x => -(b * a) + x) h
-  rw [← IsAddAssoc.add_assoc] at h2
-  rw [add_zero] at h2
-  rw [neg_add (b * a)] at h2
-  rw [zero_add] at h2
-  rw [IsMulComm.mul_comm] at h2
-  nth_rewrite 2 [IsMulComm.mul_comm] at h2
-  exact h2
+  have heq := congrArg (fun x => -(b * a) + x) h
+  rw [← IsAddAssoc.add_assoc] at heq
+  rw [add_zero] at heq
+  rw [neg_add (b * a)] at heq
+  rw [zero_add] at heq
+  rw [IsMulComm.mul_comm] at heq
+  nth_rewrite 2 [IsMulComm.mul_comm] at heq
+  exact heq
 
 /-- A negated right factor negates the product. -/
 lemma mul_neg {F : Type u} [Field F] (a b : F) : a * (-b) = -(a * b) := by
@@ -112,13 +112,13 @@ lemma sub_mul {F : Type u} [Field F] (a b c : F) :
 lemma inv_ne_zero {F : Type u} [Field F] {a : F}
     (ha : a ≠ 0) : a⁻¹ ≠ 0 := by
   intro h
-  have h2 : a * a⁻¹ = a * 0 :=
+  have heq : a * a⁻¹ = a * 0 :=
     congrArg (fun x => a * x) h
-  rw [mul_zero] at h2
-  rw [IsMulInvCancel.mul_inv_cancel a ha] at h2
-  have h3 : (0 : F) = 1 := h2.symm
-  have c := IsZeroNeOne.zero_ne_one h3
-  exact c
+  rw [mul_zero] at heq
+  rw [IsMulInvCancel.mul_inv_cancel a ha] at heq
+  have hzero_one : (0 : F) = 1 := heq.symm
+  have hfalse := IsZeroNeOne.zero_ne_one hzero_one
+  exact hfalse
 
 -- ## Further field statements to translate and prove
 --

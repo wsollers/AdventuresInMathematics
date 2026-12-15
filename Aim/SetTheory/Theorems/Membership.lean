@@ -37,14 +37,14 @@ of `T`.
 theorem subset_def {X : Type u}
   {S T : Set X}: S ⊆ T ↔ ∀ x : X, x ∈ S → x ∈ T := by
   constructor
-  . --
+  . -- (⇒) a subset carries each of its elements across
     intro hST
     intro x hxS
     show x ∈ T
     exact hST hxS
-  . --
-    intro hxins
-    exact hxins
+  . -- (⇐) carrying each element across is the definition of subset
+    intro hall
+    exact hall
 
 -- ## The empty set and the universal set
 
@@ -85,12 +85,12 @@ An element `x` belongs to the singleton `{a}` if and only if `x` equals `a`.
 theorem mem_singleton_iff {X : Type u}
   {a x : X} : x ∈ ({a} : Set X) ↔ x = a := by
   constructor
-  . --
+  . -- (⇒) unfold membership in {a}
     intro hxa
     conv at hxa => whnf -- unfolds everything till it reaches a plain logical statement
     change x = a at hxa
     exact hxa
-  . --
+  . -- (⇐) x = a is membership in {a}
     intro hxa
     exact hxa
 
@@ -105,11 +105,11 @@ only if `x` equals `a` or `x` belongs to `S`.
 theorem mem_insert_iff {X : Type u}
   {a x : X} {S : Set X} : x ∈ insert a S ↔ x = a ∨ x ∈ S := by
   constructor
-  . --
+  . -- (⇒) unfold membership in insert a S
     intro hins
     conv at hins => whnf
     exact hins
-  . --
+  . -- (⇐) the condition is membership in insert a S
     intro hins
     exact hins
 
@@ -126,12 +126,12 @@ An element belongs to the union of `S` and `T` if and only if it belongs to
 theorem mem_union_iff {X : Type u}
   {S T : Set X} {x : X} : x ∈ S ∪ T ↔ x ∈ S ∨ x ∈ T := by
   constructor
-  . --
+  . -- (⇒) unfold membership in the union
     intro hinu
     rw [Union.union] at hinu
     conv at hinu => whnf
     exact hinu
-  . --
+  . -- (⇐) the condition is membership in the union
     intro hxin
     exact hxin
 
@@ -146,11 +146,11 @@ belongs to `S` and it belongs to `T`.
 theorem mem_inter_iff {X : Type u}
   {S T : Set X} {x : X} : x ∈ S ∩ T ↔ x ∈ S ∧ x ∈ T := by
   constructor
-  . --
-    intro hxinintr
-    conv at hxinintr => whnf
-    exact hxinintr
-  . --
+  . -- (⇒) unfold membership in the intersection
+    intro hx
+    conv at hx => whnf
+    exact hx
+  . -- (⇐) the condition is membership in the intersection
     intro hxin
     exact hxin
 
@@ -165,11 +165,11 @@ An element belongs to the difference `S \ T` if and only if it belongs to
 theorem mem_sdiff_iff {X : Type u}
   {S T : Set X} {x : X} : x ∈ S \ T ↔ x ∈ S ∧ x ∉ T := by
   constructor
-  . --
+  . -- (⇒) unfold membership in the difference
     intro h
     conv at h => whnf
     exact h
-  . --
+  . -- (⇐) the condition is membership in the difference
     intro h
     exact h
 
@@ -188,12 +188,12 @@ theorem mem_symmDiff_iff {X : Type u}
   {S T : Set X} {x : X} : x ∈ S ∆ T ↔ (x ∈ S ∧ x ∉ T) ∨ (x ∈ T ∧ x ∉ S) := by
   unfold Set.symmDiff
   constructor
-  . --
-    intro x
-    exact x
-  . --
-    intro lhs
-    exact lhs
+  . -- (⇒) membership in the symmetric difference is the condition
+    intro hx
+    exact hx
+  . -- (⇐) the condition is membership in the symmetric difference
+    intro hx
+    exact hx
 
 /-
 `mem_compl_iff`
@@ -272,10 +272,10 @@ theorem mem_biUnion_iff {X : Type u} {I : Type v}
   {J : Set I} {S : I → Set X} {x : X} :
   x ∈ Set.biUnion J S ↔ ∃ i : I, i ∈ J ∧ x ∈ S i := by
   constructor
-  . --
+  . -- (⇒) membership in the union over J is the condition
     intro hx
     exact hx
-  . --
+  . -- (⇐) the condition is membership in the union over J
     intro h
     exact h
 
@@ -295,15 +295,15 @@ theorem mem_biInter_iff {X : Type u} {I : Type v}
   {J : Set I} {S : I → Set X} {x : X} :
   x ∈ Set.biInter J S ↔ ∀ i : I, i ∈ J → x ∈ S i := by
   constructor
-  . --
+  . -- (⇒) an element of the intersection over J is in each S i
     intro hx
     intro i hi
-    have gg := hx i  hi
-    exact gg
-  . --
-    intro hi hI hj
-    have hInJ := hi hI hj
-    exact hInJ
+    have hxSi := hx i  hi
+    exact hxSi
+  . -- (⇐) an element of each S i is in the intersection over J
+    intro hall i hiJ
+    have hxSi := hall i hiJ
+    exact hxSi
 
 /-
 `mem_sUnion_iff`
@@ -337,15 +337,15 @@ The notation `⋂₀ C` denotes `Set.sInter C`.
 theorem mem_sInter_iff {X : Type u}
   {C : Set (Set X)} {x : X} : x ∈ ⋂₀ C ↔ ∀ S : Set X, S ∈ C → x ∈ S := by
   constructor
-  . --
+  . -- (⇒) an element of ⋂₀ C is in each member of C
     intro hx
-    intro hSX hSXC
-    have gg := hx hSX hSXC
-    exact gg
-  . --
-    intro hSX hS hC
-    have gg := hSX hS hC
-    exact gg
+    intro S hSC
+    have hxS := hx S hSC
+    exact hxS
+  . -- (⇐) an element of each member of C is in ⋂₀ C
+    intro hall S hSC
+    have hxS := hall S hSC
+    exact hxS
 
 end Set
 

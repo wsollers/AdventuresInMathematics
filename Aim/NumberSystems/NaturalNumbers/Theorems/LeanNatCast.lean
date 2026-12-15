@@ -201,9 +201,9 @@ theorem toLeanNat_leanNatCast {N : Type u} [NaturalNumbers N] (n : Nat) :
 theorem toLeanNat_injective {N : Type u} [NaturalNumbers N] (a b : N) :
     toLeanNat a = toLeanNat b → a = b := by
   intro h
-  have h' := congrArg (fun n : Nat => (n : N)) h
-  simp only [leanNatCast_toLeanNat] at h'
-  exact h'
+  have hcast := congrArg (fun n : Nat => (n : N)) h
+  simp only [leanNatCast_toLeanNat] at hcast
+  exact hcast
 
 /-- `toLeanNat 0 = 0`. -/
 theorem toLeanNat_zero {N : Type u} [NaturalNumbers N] :

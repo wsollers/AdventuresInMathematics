@@ -63,10 +63,10 @@ lemma comparable_iff {X : Type u} [LE X]
 lemma incomparable_iff {X : Type u} [LE X]
   {a b : X} : a ∥ b ↔ ¬ a ≤ b ∧ ¬ b ≤ a := by
   constructor
-  . --
+  . -- (⇒) incomparable means neither is at most the other
     intro hinc
     exact hinc
-  . --
+  . -- (⇐) neither is at most the other, so they are incomparable
     intro hinc
     exact hinc
 
@@ -117,8 +117,8 @@ lemma comparable_symm {X : Type u} [LE X]
   {a b : X} (h : Comparable a b) : Comparable b a := by
   rw [Comparable]
   rw [Comparable] at h
-  have h2 := Or.symm h
-  exact h2
+  have hsymm := Or.symm h
+  exact hsymm
 
 /-- The two orders of writing a comparability are equivalent.
 
@@ -136,46 +136,46 @@ proposition comparable_iff_lt_or_eq_or_gt {X : Type u} [PartialOrder X]
   {a b : X} : Comparable a b ↔ a < b ∨ a = b ∨ b < a := by
   --rw [le_of_lt_or_eq]
   constructor
-  . --
+  . -- (⇒) suppose a and b are comparable
     intro h
     rw [Comparable] at h
-    rcases h with hl | hr
-    . --
-      have h2 := lt_or_eq_of_le hl
+    rcases h with hab | hba
+    . -- case a ≤ b: then a < b or a = b
+      have hcases := lt_or_eq_of_le hab
       rw [← or_assoc]
       left
-      exact h2
-    . --
-      have h2 := lt_or_eq_of_le hr
-      rcases h2 with hl | hr
-      . --
+      exact hcases
+    . -- case b ≤ a: then b < a or b = a
+      have hcases := lt_or_eq_of_le hba
+      rcases hcases with hgt | heq
+      . -- case b < a: the third alternative
         rw [Or.comm]
         rw [or_assoc]
         right
         left
-        exact hl
-      . --
+        exact hgt
+      . -- case b = a: the second alternative, turned round
         right
         left
-        exact (hr.symm)
-  . --
+        exact (heq.symm)
+  . -- (⇐) suppose a < b or a = b or b < a
     intro h
-    rcases h with hA | hB
-    . --
-      have h2 := le_of_lt hA
+    rcases h with hlt | hrest
+    . -- case a < b: then a ≤ b
+      have hab := le_of_lt hlt
       left -- Do a rw [Comparable]
-      exact h2
-    . --
+      exact hab
+    . -- case a = b or b < a
       rw [Comparable]
-      rcases hB with hl | hr
-      . --
-        have h2 := le_of_eq hl
+      rcases hrest with heq | hgt
+      . -- case a = b: then a ≤ b
+        have hab := le_of_eq heq
         left
-        exact h2
-      . --
-        have h2 := le_of_lt hr
+        exact hab
+      . -- case b < a: then b ≤ a
+        have hba := le_of_lt hgt
         right
-        exact h2
+        exact hba
 
 -- ## 3. Incomparable elements
 
@@ -185,12 +185,12 @@ proposition comparable_iff_lt_or_eq_or_gt {X : Type u} [PartialOrder X]
 lemma incomparable_iff_not_comparable {X : Type u} [LE X]
   {a b : X} : a ∥ b ↔ ¬ Comparable a b := by
   constructor
-  . --
+  . -- (⇒) incomparable elements are not comparable
     intro h
     rw [Comparable]
     push_neg
     exact h
-  . --
+  . -- (⇐) elements that are not comparable are incomparable
     rw [Comparable]
     intro h
     push_neg at h
@@ -204,12 +204,12 @@ lemma comparable_iff_not_incomparable {X : Type u} [LE X]
   {a b : X} : Comparable a b ↔ ¬ a ∥ b := by
 
   constructor
-  . --
+  . -- (⇒) a comparable pair is not incomparable
     intro h
-    intro h2
-    rw [incomparable_iff_not_comparable] at h2
+    intro hinc
+    rw [incomparable_iff_not_comparable] at hinc
     contradiction
-  . --
+  . -- (⇐) by double negation
     rw [incomparable_iff_not_comparable]
     intro h
     exact Classical.not_not.mp h
@@ -247,10 +247,10 @@ lemma Incomparable.ne {X : Type u} [LE X] [IsLERefl X]
   {a b : X} (h : a ∥ b) : a ≠ b := by
   rw [Incomparable] at h
   intro hab
-  have h1 := h.1
-  have h2 := h.2
-  rw [hab] at h1
-  have hr := le_refl b
+  have hnab := h.1
+  have hnba := h.2
+  rw [hab] at hnab
+  have hbb := le_refl b
   contradiction
 
 -- ## 4. Total orders
@@ -263,12 +263,12 @@ lemma Incomparable.ne {X : Type u} [LE X] [IsLERefl X]
 theorem isLETotal_iff_forall_comparable {X : Type u} [LE X] :
   IsLETotal X ↔ ∀ a b : X, Comparable a b := by
   constructor
-  . --
+  . -- (⇒) totality gives one of the two comparisons
     intro htot
     intro a b
     rw [Comparable]
     exact htot.le_total a b
-  . --
+  . -- (⇐) comparability of every pair is totality
     intro h
     exact { le_total := h }
 

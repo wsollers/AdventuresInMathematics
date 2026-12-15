@@ -30,9 +30,9 @@ lemma neg_lt_neg {F : Type u} [OrderedField F] {a b : F}
   have hneg := neg_le_neg hlte
   apply lt_of_le_of_ne (-b) (-a) hneg
   intro heq
-  have hh := congrArg (fun t : F => -t) heq
-  rw [neg_neg, neg_neg] at hh
-  exact (ne_of_lt h) hh.symm
+  have hnegeq := congrArg (fun t : F => -t) heq
+  rw [neg_neg, neg_neg] at hnegeq
+  exact (ne_of_lt h) hnegeq.symm
 
 /-- Negation reverses strict order. -/
 lemma neg_lt_neg_iff {F : Type u} [OrderedField F] (a b : F) :
@@ -67,8 +67,8 @@ corollary neg_neg_of_pos {F : Type u} [OrderedField F] {a : F}
 /-- A negative element has a positive negation. -/
 lemma neg_pos_of_neg {F : Type u} [OrderedField F] {a : F}
   (h : a < 0) : 0 < -a := by
-  have gg := neg_pos.mpr h
-  exact gg
+  have hpos := neg_pos.mpr h
+  exact hpos
 
 /-- A nonnegative element has a nonpositive negation. -/
 lemma neg_nonpos_of_nonneg {F : Type u} [OrderedField F] {a : F}

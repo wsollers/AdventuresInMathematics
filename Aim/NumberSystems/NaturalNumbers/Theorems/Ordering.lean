@@ -96,23 +96,23 @@ theorem le_antisymm {N : Type u} [NaturalNumbers N] (a b : N) :
   rw [le_iff_exists_add] at hba
   obtain⟨c, hc⟩ := hab
   obtain⟨d, hd⟩ := hba
-  have h1 := hc
-  have h2 := hd
-  rw [h1] at hd
+  have hb := hc
+  have ha := hd
+  rw [hb] at hd
   rw [add_assoc] at hd
   nth_rw 1 [← IsAddZero.add_zero a] at hd
   have hcd := add_left_cancel a 0 (c + d) hd   -- hcd : 0 = c + d
   have hd_zero : d = 0 := by
     refine zero_induction (fun x => c + x = 0 → x = 0) ?_ ?_ d hcd.symm
-    ·
+    · -- base: c + 0 = 0 gives 0 = 0
       intro _
       rfl
-    ·
+    · -- step: c + succ k = 0 is impossible
       intro k _ hk
       rw [add_succ] at hk
       exact False.elim (zero_not_succ (c + k) hk.symm)
-  rw [hd_zero, IsAddZero.add_zero] at h2
-  exact h2
+  rw [hd_zero, IsAddZero.add_zero] at ha
+  exact ha
 
 /-- `≤` is antisymmetric, as a law. -/
 instance {N : Type u} [NaturalNumbers N] : IsLEAntisymm N :=
@@ -123,33 +123,33 @@ at least one of `x = y`, `x > y` and `x < y` holds. -/
 theorem le_total {N : Type u} [NaturalNumbers N] (a b : N) :
     a ≤ b ∨ b ≤ a := by
   refine zero_induction (fun x => ∀ y : N, x ≤ y ∨ y ≤ x) ?_ ?_ a b
-  ·
+  · -- base: 0 ≤ y
     intro y
     left   -- 0 ≤ y always holds
     rw [le_iff_exists_add]
     exact ⟨y, (zero_add y).symm⟩
-  ·
+  · -- step: from k to succ k
     intro k ih y
     rcases ih y with hk | hy
-    ·
+    · -- case k ≤ y
       rw [le_iff_exists_add] at hk
       obtain ⟨d, hd⟩ := hk
       refine zero_induction (fun z => y = k + z → succ k ≤ y ∨ y ≤ succ k) ?_ ?_ d hd
-      ·
+      · -- base: y = k, so y ≤ succ k
         intro hy
         right
         rw [le_iff_exists_add]
         refine ⟨succ 0, ?_⟩
         rw [IsAddZero.add_zero] at hy
         rw [hy, add_succ, IsAddZero.add_zero]
-      ·
+      · -- step: y = k + succ j, so succ k ≤ y
         intro j _ hy
         left
         rw [le_iff_exists_add]
         refine ⟨j, ?_⟩
         rw [add_succ, ← succ_add] at hy
         exact hy
-    ·
+    · -- case y ≤ k: then y ≤ succ k
       right
       rw [le_iff_exists_add] at hy
       rw [le_iff_exists_add]

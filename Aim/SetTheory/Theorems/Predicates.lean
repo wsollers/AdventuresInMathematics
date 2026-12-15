@@ -33,10 +33,10 @@ theorem PartiallyOverlaps.symm {X : Type u} {S T : Set X}
     (h : PartiallyOverlaps S T) : PartiallyOverlaps T S := by
   obtain ⟨hov, hS, hT⟩ := h
   constructor
-  . --
+  . -- T and S overlap
 
     sorry
-  . --
+  . -- each of T and S has an element outside the other
     sorry
 
 /-- Disjointness is the absence of overlap. -/

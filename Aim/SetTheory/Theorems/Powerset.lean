@@ -25,16 +25,16 @@ theorem mem_powerset_iff {X : Type u} {S T : Set X} :
     S ∈ 𝒫 T ↔ S ⊆ T := by
   rw [subset_def]
   constructor
-  . --
-    intro lhs
+  . -- (⇒) a member of 𝒫 T has its elements in T
+    intro hST
     intro x
-    intro hS
-    rw [powerset] at lhs
-    have hxT : x ∈ T := lhs hS
+    intro hxS
+    rw [powerset] at hST
+    have hxT : x ∈ T := hST hxS
     exact hxT
-  . --
-    intro lhs x hxS
-    exact lhs x hxS
+  . -- (⇐) a set with its elements in T is a member of 𝒫 T
+    intro hall x hxS
+    exact hall x hxS
 
 /-- The empty set belongs to every power set. -/
 theorem empty_mem_powerset {X : Type u} (S : Set X) :
@@ -52,10 +52,10 @@ theorem powerset_subset_powerset_iff {X : Type u} {S T : Set X} :
   rw [subset_def]
   rw [subset_def]
   constructor
-  . -- Forward direction (→): 𝒫 S ⊆ 𝒫 T → S ⊆ T
-    intro lhs
+  . -- (⇒) apply the hypothesis to S itself
+    intro hsub
     -- Step 1: Instantiate `lhs` at the subset `S` itself
-    have hImp : S ∈ 𝒫 S → S ∈ 𝒫 T := lhs S
+    have hImp : S ∈ 𝒫 S → S ∈ 𝒫 T := hsub S
     -- Step 2: Prove `S ∈ 𝒫 S` (since `S ⊆ S`)
     have hS_in_PS : S ∈ 𝒫 S := by
       rw [mem_powerset_iff, subset_def]
@@ -65,55 +65,55 @@ theorem powerset_subset_powerset_iff {X : Type u} {S T : Set X} :
     have hS_in_PT : S ∈ 𝒫 T := hImp hS_in_PS
     rw [mem_powerset_iff, subset_def] at hS_in_PT
     exact hS_in_PT
-  . --
-    intro lhs sX
+  . -- (⇐) a subset of S is a subset of T
+    intro hST A
     rw [mem_powerset_iff, subset_def]
     rw [mem_powerset_iff, subset_def]
-    intro llhs
+    intro hAS
     intro x
-    have gg := lhs x
-    have jj := llhs x
-    intro hx
-    have hxS := jj hx
-    exact gg hxS
+    have hSTx := hST x
+    have hASx := hAS x
+    intro hxA
+    have hxS := hASx hxA
+    exact hSTx hxS
 
 /-- The power set of an intersection is the intersection of the power sets. -/
 theorem powerset_inter {X : Type u} (S T : Set X) :
     𝒫 (S ∩ T) = 𝒫 S ∩ 𝒫 T := by
   apply Set.ext
-  intro x
+  intro A
   rw [mem_powerset_iff]
   rw [mem_inter_iff]
   rw [mem_powerset_iff]
   constructor
-  . --
-    intro lhs
+  . -- (⇒) a subset of S ∩ T is a subset of each
+    intro hAST
     constructor
-    . --
-      rw [subset_def] at lhs
+    . -- A ⊆ S
+      rw [subset_def] at hAST
       rw [subset_def]
-      intro xx hxx
-      have hxinter := lhs xx hxx
-      rw [mem_inter_iff] at hxinter
-      exact hxinter.1
-    . --
+      intro x hxA
+      have hxST := hAST x hxA
+      rw [mem_inter_iff] at hxST
+      exact hxST.1
+    . -- A ⊆ T
       rw [mem_powerset_iff]
-      intro xx hxx
-      rw [subset_def] at lhs
-      have hinter := lhs xx hxx
-      rw [mem_inter_iff] at hinter
-      exact hinter.2
-  . --
+      intro x hxA
+      rw [subset_def] at hAST
+      have hxST := hAST x hxA
+      rw [mem_inter_iff] at hxST
+      exact hxST.2
+  . -- (⇐) a subset of both is a subset of S ∩ T
     rw [subset_def]
     rw [mem_powerset_iff]
     rw [subset_def]
     rw [subset_def]
-    intro xx hxx gxx
+    intro hboth x hxA
     rw [mem_inter_iff]
-    have hh := xx.1 hxx gxx
-    have gg := xx.2 hxx gxx
-    have hans := And.intro hh gg
-    exact hans
+    have hxS := hboth.1 x hxA
+    have hxT := hboth.2 x hxA
+    have hgoal := And.intro hxS hxT
+    exact hgoal
 
 /-- The union of two power sets lies in the power set of the union. -/
 theorem union_powerset_subset {X : Type u} (S T : Set X) :
@@ -131,45 +131,45 @@ theorem powerset_sdiff_ne {X : Type u} (S T : Set X) :
 theorem powerset_empty {X : Type u} :
     𝒫 (∅ : Set X) = {∅} := by
   apply Set.ext
-  intro x
+  intro A
   constructor
-  . -- Forward direction (→)
-    intro hxP0
-    rw [mem_powerset_iff] at hxP0
-    rw [subset_def] at hxP0
+  . -- (⇒) a subset of ∅ is ∅
+    intro hA
+    rw [mem_powerset_iff] at hA
+    rw [subset_def] at hA
     rw [mem_singleton_iff]
     apply Set.ext
-    intro xx
+    intro x
     constructor
-    . -- xx ∈ x → xx ∈ ∅
-      have qq := hxP0 xx
-      exact qq
-    . -- xx ∈ ∅ → xx ∈ x
-      intro jj
+    . -- an element of A is in ∅
+      have himp := hA x
+      exact himp
+    . -- nothing is in ∅
+      intro hxEmpty
       contradiction
-  . -- Reverse direction (←)
+  . -- (⇐) ∅ is a subset of ∅
     rw [mem_powerset_iff]
     rw [subset_def]
-    intro hx0 xx hxx
-    rw [mem_singleton_iff] at hx0
-    rw [hx0] at hxx
-    exact hxx
+    intro hA x hxA
+    rw [mem_singleton_iff] at hA
+    rw [hA] at hxA
+    exact hxA
 
 /-- Every set is a subset of the universal set. -/
 theorem powerset_univ {X : Type u} :
     𝒫 (Set.univ : Set X) = univ := by
   apply Set.ext
   rw [powerset]
-  intro hX
+  intro A
   constructor
-  . --
-    intro hXT
+  . -- (⇒) every set is in univ
+    intro hA
     apply mem_univ
-  . --
-    intro hXU
+  . -- (⇐) every set is a subset of univ
+    intro hA
     rw [mem_setOf_iff]
     rw [subset_def]
-    intro x xhX
+    intro x hxA
     apply mem_univ
 
 /-- A singleton has two subsets (classical). -/

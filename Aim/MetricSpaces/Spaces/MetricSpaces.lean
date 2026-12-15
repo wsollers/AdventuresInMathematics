@@ -120,7 +120,7 @@ instance MetricSpaces.RealLine {R : Type u} [OrderedField R] : MetricSpace R R w
   isOpen_iff_ballOpen := by
     intro U
     constructor
-    . -- top is open
+    . -- (⇒) an open set is ball-open
       intro htso
       unfold TopologicalSpace.BallOpen
       intro x hxInU
@@ -141,7 +141,7 @@ instance MetricSpaces.RealLine {R : Type u} [OrderedField R] : MetricSpace R R w
       . -- the ball is a subset of U
 
         sorry
-    . --
+    . -- (⇐) a ball-open set is open
       intro ho
 
       sorry

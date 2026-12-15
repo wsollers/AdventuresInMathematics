@@ -43,13 +43,13 @@ lemma mem_openBall {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X
     {x y : X} {ε : R} :
     y ∈ openBall x ε ↔ dist y x < ε := by
   constructor
-  . --
-    intro hyopen
-    rw [openBall] at hyopen
-    rw [Set.mem_setOf_iff] at hyopen
+  . -- (⇒) unfold the ball and swap the two points
+    intro hy
+    rw [openBall] at hy
+    rw [Set.mem_setOf_iff] at hy
     rw [M.dist_comm]
-    exact hyopen
-  . --
+    exact hy
+  . -- (⇐) swap the two points and fold the ball
     intro hdist
     rw [openBall]
     rw [M.dist_comm] at hdist
@@ -59,11 +59,11 @@ lemma mem_openBall' {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace 
     {x y : X} {ε : R} :
     y ∈ openBall x ε ↔ dist x y < ε := by
   constructor
-  . --
+  . -- (⇒) unfold the ball
     intro hy
     rw [openBall] at hy
     exact hy
-  . --
+  . -- (⇐) fold the ball
     intro hdist
     rw [openBall]
     exact hdist
@@ -72,12 +72,12 @@ lemma center_mem_openBall {X : Type u} {R : Type v} [OrderedField R] [M : Metric
     {x : X} {ε : R} :
     x ∈ openBall x ε ↔ 0 < ε := by
   constructor
-  . --
+  . -- (⇒) the distance from x to itself is 0
     intro hx
     rw [mem_openBall] at hx
     rw [M.dist_self] at hx
     exact hx
-  . --
+  . -- (⇐) the distance from x to itself is 0
     intro heps
     rw [mem_openBall]
     rw [M.dist_self]
@@ -87,7 +87,7 @@ lemma openBall_eq_empty {X : Type u} {R : Type v} [OrderedField R] [M : MetricSp
     {x : X} {ε : R} :
     openBall x ε = ∅ ↔ ε ≤ 0 := by
   constructor
-  . --
+  . -- (⇒) if 0 < ε the centre would be in the ball
     intro hopen
     apply le_of_not_gt  -- gets contradiction
     intro hpos
@@ -96,7 +96,7 @@ lemma openBall_eq_empty {X : Type u} {R : Type v} [OrderedField R] [M : MetricSp
     -- it subst the openBall = 0, for the regular open ball
     rw [hopen] at hx
     exact hx
-  . --
+  . -- (⇐) no distance is below ε when ε ≤ 0
     intro heps
     --have hx : x ≠ ∅ :=
     have hsplit := lt_or_eq_of_le heps
@@ -126,10 +126,10 @@ lemma nonempty_openBall {X : Type u} {R : Type v} [OrderedField R] [M : MetricSp
     {x : X} {ε : R} :
     (openBall x ε).Nonempty ↔ 0 < ε := by
   constructor
-  . --
-    intro hop
-    rw [Set.Nonempty] at hop
-    obtain ⟨y, hy⟩ := hop
+  . -- (⇒) a point of the ball has distance below ε
+    intro hne
+    rw [Set.Nonempty] at hne
+    obtain ⟨y, hy⟩ := hne
     have hdist : dist x y < ε := mem_openBall'.mp hy
     exact lt_of_le_of_lt (M.dist_nonneg x y) hdist
   · intro heppos

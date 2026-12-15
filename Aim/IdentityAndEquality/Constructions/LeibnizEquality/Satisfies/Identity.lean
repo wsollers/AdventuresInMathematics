@@ -15,31 +15,31 @@ instance {X : Type u} : Identity (@LeibnizEq X) where
    unfold LeibnizLaw
    intro x y
    constructor
-   . --
+   . -- (⇒) Leibniz equality gives both directions of the law
     intro hleib
     constructor
-    . --
+    . -- P y gives P x
       intro P
-      have hhh := hleib P
-      intro hpy
+      have himp := hleib P
+      intro hPy
       have hImp : P y → P x :=
         hleib (fun z => P z → P x) (fun hPx => hPx)
-      have hpx := hImp hpy
-      exact hpx
-    . --
-      intro P px
-      have hpp := hleib P
+      have hPx := hImp hPy
+      exact hPx
+    . -- P x gives P y
+      intro P hPx
+      have himp := hleib P
       have hImp : P y → P x :=
         hleib (fun z => P z → P x) (fun hPx => hPx)
-      have hpx := hpp px
-      exact hpx
-   . --
-    intro hm
+      have hPy := himp hPx
+      exact hPy
+   . -- (⇐) the second direction is Leibniz equality
+    intro hboth
     intro P
-    intro px
-    obtain ⟨j,k⟩ := hm
-    have hpy := k P
-    have py := hpy px
-    exact py
+    intro hPx
+    obtain ⟨hback,hfwd⟩ := hboth
+    have himp := hfwd P
+    have hPy := himp hPx
+    exact hPy
 
 end Aim

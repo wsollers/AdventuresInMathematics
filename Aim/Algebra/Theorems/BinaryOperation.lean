@@ -78,10 +78,10 @@ is a right identity. -/
 theorem IsLeftIdentity.eq_of_isRightIdentity {X : Type u}
     {op : BinaryOperation X} {e f : X}
     (he : op.IsLeftIdentity e) (hf : op.IsRightIdentity f) : e = f := by
-  have h1 : op e f = f := he f
-  have h2 : op e f = e := hf e
-  rw [h2] at h1
-  exact h1
+  have hleft : op e f = f := he f
+  have hright : op e f = e := hf e
+  rw [hright] at hleft
+  exact hleft
 
 /-- An operation has at most one identity. -/
 theorem IsIdentity.unique {X : Type u} {op : BinaryOperation X} {e f : X}
@@ -108,10 +108,10 @@ right absorbing. -/
 theorem IsLeftAbsorbing.eq_of_isRightAbsorbing {X : Type u}
     {op : BinaryOperation X} {z w : X}
     (hz : op.IsLeftAbsorbing z) (hw : op.IsRightAbsorbing w) : z = w := by
-  have h1 : op z w = z := hz w
-  have h2 : op z w = w := hw z
-  rw [h1] at h2
-  exact h2
+  have hleft : op z w = z := hz w
+  have hright : op z w = w := hw z
+  rw [hleft] at hright
+  exact hright
 
 /-- An operation has at most one absorbing element. -/
 theorem IsAbsorbing.unique {X : Type u} {op : BinaryOperation X} {z w : X}
@@ -185,9 +185,9 @@ theorem isIdentity_zero_iff {X : Type u} [Zero X] [Add X] :
 theorem eq_zero_of_isIdentity {X : Type u} [Zero X] [Add X]
     [IsZeroAdd X] [IsAddZero X] {e : X}
     (he : (addition X).IsIdentity e) : e = 0 := by
-  have h0 : (addition X).IsIdentity 0 :=
+  have hzero : (addition X).IsIdentity 0 :=
     isIdentity_zero_iff.mpr ⟨inferInstance, inferInstance⟩
-  exact he.unique h0
+  exact he.unique hzero
 
 -- ## Multiplication
 
@@ -244,9 +244,9 @@ is `1`. -/
 theorem eq_one_of_isIdentity {X : Type u} [One X] [Mul X]
     [IsOneMul X] [IsMulOne X] {e : X}
     (he : (multiplication X).IsIdentity e) : e = 1 := by
-  have h1 : (multiplication X).IsIdentity 1 :=
+  have hone : (multiplication X).IsIdentity 1 :=
     isIdentity_one_iff.mpr ⟨inferInstance, inferInstance⟩
-  exact he.unique h1
+  exact he.unique hone
 
 /-- The class `IsZeroMul` says that `0` is a left absorbing element of
 multiplication. -/
@@ -283,9 +283,9 @@ element of multiplication is `0`. -/
 theorem eq_zero_of_isAbsorbing {X : Type u} [Zero X] [Mul X]
     [IsZeroMul X] [IsMulZero X] {z : X}
     (hz : (multiplication X).IsAbsorbing z) : z = 0 := by
-  have h0 : (multiplication X).IsAbsorbing 0 :=
+  have hzero : (multiplication X).IsAbsorbing 0 :=
     isAbsorbing_zero_iff.mpr ⟨inferInstance, inferInstance⟩
-  exact hz.unique h0
+  exact hz.unique hzero
 
 /-- Where `0` and `1` are different, the identity of multiplication is not
 its absorbing element. -/
@@ -293,8 +293,8 @@ theorem not_isAbsorbing_one {X : Type u} [Zero X] [One X] [Mul X]
     [IsZeroMul X] [IsMulZero X] [IsZeroNeOne X] :
     ¬ (multiplication X).IsAbsorbing 1 := by
   intro h
-  have h1 : (1 : X) = 0 := eq_zero_of_isAbsorbing h
-  exact IsZeroNeOne.zero_ne_one h1.symm
+  have heq : (1 : X) = 0 := eq_zero_of_isAbsorbing h
+  exact IsZeroNeOne.zero_ne_one heq.symm
 
 -- ## Addition and multiplication together
 

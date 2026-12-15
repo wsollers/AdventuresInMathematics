@@ -27,6 +27,7 @@ Davey and Priestley, *Introduction to Lattices and Order*, chapter 1:
 | 1.2 | 2 | non-comparability, written `x ∥ y` | `Comparability.lean` |
 | 1.3 | 3 | chains and antichains; a subset of either is one | `Chains.lean` |
 | 1.23 | 16 | maximal and minimal elements, and how they differ from greatest and least | `Bounds.lean`, `Chains.lean` |
+| 1.34 (i) | not recorded (PDF page 18 of the library copy) | order-preserving (monotone) maps; the book does not name antitone maps | `Monotone.lean` |
 
 ## Proof sequence for chains
 

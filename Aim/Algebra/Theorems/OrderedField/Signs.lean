@@ -26,18 +26,18 @@ universe u
   ∀ a b : F,  a < 0 → b < 0 → 0 < a * b -/
 lemma mul_pos_of_neg_of_neg {F : Type u} [OrderedField F] {a b : F}
     (ha : a < 0) (hb : b < 0) : 0 < a * b := by
-  have qq := mul_lt_mul_of_neg_right  ha hb
-  rw [zero_mul] at qq
-  exact qq
+  have hlt := mul_lt_mul_of_neg_right  ha hb
+  rw [zero_mul] at hlt
+  exact hlt
 
 /-- A positive element times a negative one is negative.
 
   ∀ a b : F,  0 < a → b < 0 → a * b < 0 -/
 lemma mul_neg_of_pos_of_neg {F : Type u} [OrderedField F] {a b : F}
     (ha : 0 < a) (hb : b < 0) : a * b < 0 := by
-  have qq := mul_lt_mul_of_neg_right ha hb
-  rw [zero_mul] at qq
-  exact qq
+  have hlt := mul_lt_mul_of_neg_right ha hb
+  rw [zero_mul] at hlt
+  exact hlt
 
 /-- A negative element times a positive one is negative.
 
@@ -83,9 +83,9 @@ lemma zero_lt_one {F : Type u} [OrderedField F] : (0 : F) < 1 := by
   have h1sq := mul_self_nonneg (1 : F)
   rw [IsOneMul.one_mul] at h1sq
   have hq := le_antisymm hcontra h1sq
-  have jjj : (0 : F) ≠ 1 := by
+  have hne : (0 : F) ≠ 1 := by
     exact IsZeroNeOne.zero_ne_one
-  exact jjj hq.symm
+  exact hne hq.symm
 
 
 /-- One is nonnegative. -/
@@ -97,9 +97,9 @@ lemma zero_le_one {F : Type u} [OrderedField F] : (0 : F) ≤ 1 := by
   rw [IsOneMul.one_mul] at h1sq
   have hcontra := le_of_lt hcontra
   have hq := le_antisymm hcontra h1sq
-  have jjj : (0 : F) ≠ 1 := by
+  have hne : (0 : F) ≠ 1 := by
     exact IsZeroNeOne.zero_ne_one
-  exact jjj hq.symm
+  exact hne hq.symm
 
 /-- One is strictly positive. The same statement as `zero_lt_one`, under
 the second name Mathlib gives it.
@@ -111,11 +111,11 @@ corollary one_pos {F : Type u} [OrderedField F] : (0 : F) < 1 := by
   push_neg at hcontra
   have h1sq := mul_self_nonneg (1 : F)
   rw [IsOneMul.one_mul] at h1sq
-  have qq := lt_or_eq_of_le hcontra
+  have hcases := lt_or_eq_of_le hcontra
   have hq := le_antisymm hcontra h1sq
-  have jjj : (0 : F) ≠ 1 := by
+  have hne : (0 : F) ≠ 1 := by
     exact IsZeroNeOne.zero_ne_one
-  exact jjj hq.symm
+  exact hne hq.symm
 
 /-- Every element is strictly below its successor.
 

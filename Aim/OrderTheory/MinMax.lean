@@ -31,7 +31,7 @@ lemma max_comm {X : Type u} [TotalOrder X] [LEDecidable X] (a b : X) : max a b =
   change (if a ≤ b then b else a) =
        (if b ≤ a then a else b)
   by_cases hab : a ≤ b
-  . -- pos
+  . -- case a ≤ b
     rw [if_pos hab]
     by_cases hba : b ≤ a
     . -- both comparisons hold
@@ -41,12 +41,12 @@ lemma max_comm {X : Type u} [TotalOrder X] [LEDecidable X] (a b : X) : max a b =
     . -- the reverse comparison fails
       rw [if_neg hba]
       -- both sides are now b
-  . -- neg
+  . -- case ¬ a ≤ b
     rw [if_neg hab]
     by_cases hba : b <= a
-    . --
+    . -- case b ≤ a: both sides are a
       rw [if_pos hba]
-    . --
+    . -- case ¬ b ≤ a: impossible in a total order
       have htot := Aim.IsLETotal.le_total a b
       rcases htot with hab' | hba'
       . exact False.elim (hab hab')
@@ -59,15 +59,15 @@ lemma le_max_left {X : Type u} [TotalOrder X] [LEDecidable X]
     (a b : X) : a ≤ max a b := by
   change a ≤ (if a ≤ b then b else a)
   by_cases hab : a ≤ b
-  . -- pos
+  . -- case a ≤ b: the maximum is b
     rw [if_pos hab]
     exact hab
-  . -- neg
+  . -- case ¬ a ≤ b: the maximum is a
     rw [if_neg hab]
     by_cases hba : b <= a
-    . --
+    . -- case b ≤ a
       exact le_refl a
-    . --
+    . -- case ¬ b ≤ a
       exact le_refl a
 
 /-- Each element is at most the maximum: the second. -/
@@ -75,15 +75,15 @@ lemma le_max_right {X : Type u} [TotalOrder X] [LEDecidable X]
     (a b : X) : b ≤ max a b := by
   change b ≤ (if a ≤ b then b else a)
   by_cases hab : a ≤ b
-  . -- pos
+  . -- case a ≤ b: the maximum is b
     rw [if_pos hab]
     exact le_refl b
-  . -- neg
+  . -- case ¬ a ≤ b: the maximum is a
     rw [if_neg hab]
     by_cases hba : b <= a
-    . --
+    . -- case b ≤ a
       exact hba
-    . --
+    . -- case ¬ b ≤ a: impossible in a total order
       have htot := Aim.IsLETotal.le_total a b
       rcases htot with hab' | hba'
       . exact False.elim (hab hab')
@@ -95,15 +95,15 @@ lemma max_le {X : Type u} [TotalOrder X] [LEDecidable X]
     (ha : a ≤ c) (hb : b ≤ c) : max a b ≤ c := by
   change (if a ≤ b then b else a) <= c
   by_cases hab : a ≤ b
-  . -- pos
+  . -- case a ≤ b: the maximum is b
     rw [if_pos hab]
     exact hb
-  . -- neg
+  . -- case ¬ a ≤ b: the maximum is a
     rw [if_neg hab]
     by_cases hba : b <= a
-    . --
+    . -- case b ≤ a
       exact ha
-    . --
+    . -- case ¬ b ≤ a: impossible in a total order
       have htot := Aim.IsLETotal.le_total a b
       rcases htot with hab' | hba'
       . exact False.elim (hab hab')
@@ -114,13 +114,13 @@ lemma max_eq_left {X : Type u} [TotalOrder X] [LEDecidable X]
     {a b : X} (h : b ≤ a) : max a b = a := by
   change (if a ≤ b then b else a) = a
   by_cases hab : a ≤ b
-  . -- pos
+  . -- case a ≤ b: antisymmetry gives b = a
     rw [if_pos hab]
-    have halt := le_antisymm_iff a b
-    obtain ⟨heq, hand⟩ := halt
-    have hans := (hand ⟨hab, h⟩).symm
-    exact hans
-  . -- neg
+    have hiff := le_antisymm_iff a b
+    obtain ⟨hmp, hmpr⟩ := hiff
+    have heq := (hmpr ⟨hab, h⟩).symm
+    exact heq
+  . -- case ¬ a ≤ b: the maximum is a
     rw [if_neg hab]
 
 /-- If the first element is at most the second, their maximum is the second. -/
@@ -128,9 +128,9 @@ lemma max_eq_right {X : Type u} [TotalOrder X] [LEDecidable X]
     {a b : X} (h : a ≤ b) : max a b = b := by
   change (if a ≤ b then b else a) = b
   by_cases hab : a ≤ b
-  . -- pos
+  . -- case a ≤ b: the maximum is b
     rw [if_pos hab]
-  . -- neg
+  . -- case ¬ a ≤ b: contradicts the hypothesis
     rw [if_neg hab]
     exact False.elim (hab h)
 
@@ -139,10 +139,10 @@ lemma min_le_left {X : Type u} [TotalOrder X] [LEDecidable X]
     (a b : X) : min a b ≤ a := by
   change (if a ≤ b then a else b) ≤ a
   by_cases hab : a ≤ b
-  . -- pos
+  . -- case a ≤ b: the minimum is a
     rw [if_pos hab]
     exact le_refl a
-  . -- neg
+  . -- case ¬ a ≤ b: the minimum is b, and b ≤ a by totality
     rw [if_neg hab]
     rcases le_total a b with hab' | hba
     . exact False.elim (hab hab')
@@ -153,10 +153,10 @@ lemma min_le_right {X : Type u} [TotalOrder X] [LEDecidable X]
     (a b : X) : min a b ≤ b := by
   change (if a ≤ b then a else b) ≤ b
   by_cases hab : a ≤ b
-  . -- pos
+  . -- case a ≤ b: the minimum is a
     rw [if_pos hab]
     exact hab
-  . -- neg
+  . -- case ¬ a ≤ b: the minimum is b
     rw [if_neg hab]
     exact le_refl b
 
@@ -166,10 +166,10 @@ lemma le_min {X : Type u} [TotalOrder X] [LEDecidable X]
     (ha : c ≤ a) (hb : c ≤ b) : c ≤ min a b := by
   change c ≤ (if a ≤ b then a else b)
   by_cases hab : a ≤ b
-  . -- pos
+  . -- case a ≤ b: the minimum is a
     rw [if_pos hab]
     exact ha
-  . -- neg
+  . -- case ¬ a ≤ b: the minimum is b
     rw [if_neg hab]
     exact hb
 
@@ -180,7 +180,7 @@ lemma min_comm {X : Type u} [TotalOrder X] [LEDecidable X]
   change (if a ≤ b then a else b) =
        (if b ≤ a then b else a)
   by_cases hab : a ≤ b
-  . -- pos
+  . -- case a ≤ b
     rw [if_pos hab]
     by_cases hba : b ≤ a
     . -- both comparisons hold
@@ -190,12 +190,12 @@ lemma min_comm {X : Type u} [TotalOrder X] [LEDecidable X]
     . -- the reverse comparison fails
       rw [if_neg hba]
       -- both sides are now b
-  . -- neg
+  . -- case ¬ a ≤ b
     rw [if_neg hab]
     by_cases hba : b <= a
-    . --
+    . -- case b ≤ a: both sides are b
       rw [if_pos hba]
-    . --
+    . -- case ¬ b ≤ a: impossible in a total order
       have htot := Aim.IsLETotal.le_total a b
       rcases htot with hab' | hba'
       . exact False.elim (hab hab')

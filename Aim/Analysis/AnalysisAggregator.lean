@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Analysis.Sequences
+import Aim.Analysis.Sequences.SequencesAggregator
 import Aim.Analysis.Series
 import Aim.Analysis.Limits
 import Aim.Analysis.Derivative

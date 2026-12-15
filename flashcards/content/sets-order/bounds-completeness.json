@@ -116,7 +116,7 @@
     "explanation": "Lean name: DenselyOrdered.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/OrderTheory/Bounds/Completeness.lean",
+      "lean": "Aim/OrderTheory/Between.lean",
       "declaration": "DenselyOrdered"
     },
     "prerequisites": [],

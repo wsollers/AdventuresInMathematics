@@ -73,8 +73,8 @@ lemma abs_of_nonneg {F : Type u} [OrderedField F] {x : F}
     (h : 0 ≤ x) : abs x = x := by
   rw [abs]
   apply max_eq_left
-  have gg := neg_nonpos_of_nonneg h
-  have htrans := le_trans gg h
+  have hneg := neg_nonpos_of_nonneg h
+  have htrans := le_trans hneg h
   exact htrans
 
 /-- The absolute value of a negative element is its negation.

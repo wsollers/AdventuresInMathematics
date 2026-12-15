@@ -36,11 +36,11 @@ of `f`. -/
 theorem mem_range_iff {X : Type u} {Y : Type v} {f : X → Y} {y : Y} :
     y ∈ range f ↔ ∃ x : X, f x = y := by
   constructor
-  . --
-    intro hR
+  . -- (⇒) an element of the range is a value of f
+    intro hy
     sorry
-  . --
-    intro hF
+  . -- (⇐) a value of f is in the range
+    intro hex
 
     sorry
 

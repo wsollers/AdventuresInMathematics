@@ -24,10 +24,14 @@ Banach space can be defined here:
 * a normed space as a metric space. The metric determined by a norm exists
   as a value (`Norm.inducedMetric`), and a normed space is not yet declared
   to be a metric space;
-* Cauchy sequences, convergence and completeness of a metric space.
-  `Aim/MetricSpaces` states nothing about sequences. `ConvergesTo`,
-  `IsCauchy` and `IsComplete` are in `CantorBaire.lean` at the root of the
-  repository, which the project does not import.
+* convergence and completeness of a metric space. A Cauchy sequence in a
+  metric space is defined (`MetricSpace.IsCauchy`, in
+  `Aim/MetricSpaces/Sequence/CauchySequence.lean`, 14 December 2026).
+  `Aim/MetricSpaces` does not yet say when a sequence converges or when a
+  space is complete. A `ConvergesTo`, an `IsCauchy` and an `IsComplete` on
+  the pair of a set and a metric, indexed by Lean's `Nat`, are in
+  `CantorBaire.lean` at the root of the repository, which the project does
+  not import.
 
 No source for the definition of a Banach space has been chosen. A search of
 the library's copy of Ó Searcóid finds the definition of complete and no

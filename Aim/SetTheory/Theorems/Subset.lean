@@ -44,35 +44,35 @@ theorem subset_antisymm {X : Type u} {S T : Set X} (hST : S ⊆ T) (hTS : T ⊆ 
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hxs
-    exact hST hxs
-  . --
-    intro hxt
-    exact hTS hxt
+  . -- an element of S is in T, by S ⊆ T
+    intro hxS
+    exact hST hxS
+  . -- an element of T is in S, by T ⊆ S
+    intro hxT
+    exact hTS hxT
 
 /-- Equality is equivalent to mutual inclusion. -/
 theorem eq_iff_subset_and_subset {X : Type u} {S T : Set X} :
     S = T ↔ S ⊆ T ∧ T ⊆ S := by
   constructor
-  . --
+  . -- (⇒) equal sets are subsets of each other
     intro hset
     constructor
-    . --
+    . -- S ⊆ T
       rw [subset_def]
-      intro x hxinS
+      intro x hxS
       rw [← hset]
-      exact hxinS
-    . --
+      exact hxS
+    . -- T ⊆ S
       rw [subset_def]
-      intro x hxinT
+      intro x hxT
       rw [← hset.symm]
-      exact hxinT
-  . --
+      exact hxT
+  . -- (⇐) antisymmetry of inclusion
     --rw [subset_def]
-    intro he
-    obtain ⟨hxx, hx⟩ := he
-    have heq := subset_antisymm hxx hx
+    intro hboth
+    obtain ⟨hST, hTS⟩ := hboth
+    have heq := subset_antisymm hST hTS
     exact heq
 
 /-- The empty set is a subset of every set. -/
@@ -114,43 +114,43 @@ theorem union_subset_iff {X : Type u} {S T U : Set X} :
     S ∪ T ⊆ U ↔ S ⊆ U ∧ T ⊆ U := by
   rw [subset_def]
   constructor
-  . --
-    intro hxinunion
+  . -- (⇒) if the union is inside U, so is each part
+    intro hsub
     constructor
-    . --
+    . -- S ⊆ U
       rw [subset_def]
-      intro x hx
-      have hans := hxinunion x
-      apply hans
+      intro x hxS
+      have himp := hsub x
+      apply himp
       rw [mem_union_iff]
       left
-      exact hx
-    . --
+      exact hxS
+    . -- T ⊆ U
       rw [subset_def]
-      intro x hx
-      have hans := hxinunion x
-      apply hans
+      intro x hxT
+      have himp := hsub x
+      apply himp
       rw [mem_union_iff]
       right
-      exact hx
-  . --
+      exact hxT
+  . -- (⇐) if each part is inside U, so is the union
     rw [subset_def]
     rw [subset_def]
-    intro hinU
+    intro hboth
     intro x
-    intro hinS
-    obtain ⟨hh, hx⟩ := hinU
-    have gg := hh x
-    have ht := hx x
-    rw [mem_union_iff] at hinS
-    rcases hinS with hxS | hxT
-    ·
-      have dd := gg hxS
-      exact dd
-    · -- Here you have hxT : x ∈ T.
-      -- Goal: x ∈ U. Which implication accepts hxT?
-      have dd := ht hxT
-      exact dd
+    intro hxST
+    obtain ⟨hSU, hTU⟩ := hboth
+    have hSUx := hSU x
+    have hTUx := hTU x
+    rw [mem_union_iff] at hxST
+    rcases hxST with hxS | hxT
+    · -- case x ∈ S
+      have hxU := hSUx hxS
+      exact hxU
+    · -- case x ∈ T
+      -- T ⊆ U takes x into U
+      have hxU := hTUx hxT
+      exact hxU
 
 /-- An intersection lies in its first set. -/
 theorem inter_subset_left {X : Type u} (S T : Set X) :
@@ -189,23 +189,23 @@ theorem subset_inter_iff {X : Type u} {S T U : Set X} :
 theorem union_mono {X : Type u} {S T U V : Set X} (hSU : S ⊆ U) (hTV : T ⊆ V) :
     S ∪ T ⊆ U ∪ V := by
   rw [subset_def]
-  intro x hxinST
-  rw [mem_union_iff] at hxinST
+  intro x hxST
+  rw [mem_union_iff] at hxST
   rw [subset_def] at hSU
   rw [subset_def] at hTV
-  have hxSU := hSU x
-  have hxTU := hTV x
-  rcases hxinST with xs | xt
-  . --
-    have xU := hxSU xs
+  have hSUx := hSU x
+  have hTVx := hTV x
+  rcases hxST with hxS | hxT
+  . -- case x ∈ S: then x ∈ U
+    have hxU := hSUx hxS
     rw [mem_union_iff]
     left
-    exact xU
-  . --
-    have xU := hxTU xt
+    exact hxU
+  . -- case x ∈ T: then x ∈ V
+    have hxV := hTVx hxT
     rw [mem_union_iff]
     right
-    exact xU
+    exact hxV
 
 /-- Intersection preserves inclusion in both arguments. -/
 theorem inter_mono {X : Type u} {S T U V : Set X} (hSU : S ⊆ U) (hTV : T ⊆ V) :

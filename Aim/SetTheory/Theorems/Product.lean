@@ -26,26 +26,26 @@ theorem mem_prod_iff {X : Type u} {Y : Type v} {A : Set X} {B : Set Y}
     {x : X} {y : Y} :
     (x, y) ∈ A ×ˢ B ↔ x ∈ A ∧ y ∈ B := by
   constructor
-  . --
-    intro hProdSub
+  . -- (⇒) unfold membership in the product
+    intro hxy
     constructor
-    . --
-      rw [prod] at hProdSub
-      rw [mem_setOf_iff] at hProdSub
-      exact hProdSub.1
-    . --
-      rw [prod] at hProdSub
-      rw [mem_setOf_iff] at hProdSub
-      exact hProdSub.2
-  . --
-    intro hxInSets
+    . -- x ∈ A
+      rw [prod] at hxy
+      rw [mem_setOf_iff] at hxy
+      exact hxy.1
+    . -- y ∈ B
+      rw [prod] at hxy
+      rw [mem_setOf_iff] at hxy
+      exact hxy.2
+  . -- (⇐) both memberships give membership in the product
+    intro hboth
     rw [prod]
     rw [mem_setOf_iff]
     constructor
-    . --
-      exact hxInSets.1
-    . --
-      exact hxInSets.2
+    . -- x ∈ A
+      exact hboth.1
+    . -- y ∈ B
+      exact hboth.2
 
 /-- The product is monotone in both sets: if `A ⊆ A'` and `B ⊆ B'` then
 `A ×ˢ B ⊆ A' ×ˢ B'`. Feferman (2:3-14). -/

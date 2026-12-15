@@ -5,15 +5,17 @@ import Aim.OrderTheory.Bounds.Bounds
 import Aim.OrderTheory.Between
 
 /-!
-# Order Completeness and Density
+# Order Completeness
 
-Two properties an ordered type may have, both stated with the order alone.
+A property an ordered type may have, stated with the order alone.
 
 * **Order completeness**, the least-upper-bound property: every nonempty set
   that is bounded above has a least upper bound.
-* **Density**: between any two elements there is a third.
 
 The vocabulary of bounds is in `Aim/OrderTheory/Bounds/Bounds.lean`.
+
+Density (`DenselyOrdered`) is not here. It needs no bounds, so it is in
+`Aim/OrderTheory/Between.lean`, which this file imports.
 
 The Archimedean property is not here. It speaks of the natural numbers inside
 a field, so it needs addition and `1` as well as the order. It is in
@@ -125,14 +127,5 @@ proposition exists_mem_gt_of_lt_isLUB {X : Type u} [TotalOrder X]
   have hab : a ≤ b := IsLUB.le_of_mem_upperBounds h hb_ub
   rw [IsLTIffLENotLE.lt_iff_le_not_le] at hb
   exact hb.2 hab
-
--- ## 4. Density
-
-/-- A densely ordered type: strictly between any two elements there is a
-third.
-
-  ∀ a b : X,  a < b → ∃ c : X, StrictlyBetween a c b -/
-class DenselyOrdered (X : Type u) [LT X] : Prop where
-  dense : ∀ a b : X, a < b → ∃ c : X, StrictlyBetween a c b
 
 end Aim

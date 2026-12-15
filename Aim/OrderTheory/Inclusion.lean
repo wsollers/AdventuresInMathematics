@@ -71,13 +71,13 @@ instance {X : Type u} : PartialOrder (Set X) where
 theorem le_iff_subset {X : Type u} {S T : Set X} :
     S ≤ T ↔ S ⊆ T := by
   constructor
-  . --
-    intro hlt
+  . -- (⇒) the order on sets is inclusion
+    intro hle
     rw [Set.subset_def]
-    intro x xs
-    have ht := hlt xs
-    exact ht
-  . --
+    intro x hxS
+    have hxT := hle hxS
+    exact hxT
+  . -- (⇐) inclusion is the order on sets
     intro hsub
     exact hsub
 
@@ -86,7 +86,7 @@ theorem le_iff_subset {X : Type u} {S T : Set X} :
   ∀ S T : Set X,  S < T ↔ S ⊆ T ∧ ¬T ⊆ S -/
 theorem lt_iff_subset_and_not_subset {X : Type u} {S T : Set X} :
     S < T ↔ S ⊆ T ∧ ¬T ⊆ S := by
-  sorry
+  exact Iff.rfl
 
 -- ## 2. Bounds of a collection, stated with inclusion
 
@@ -96,7 +96,18 @@ member.
   ∀ C : Collection X, ∀ T : Set X,  IsUpperBound C T ↔ ∀ S, S ∈ C → S ⊆ T -/
 theorem isUpperBound_iff_forall_subset {X : Type u} {C : Collection X} {T : Set X} :
     IsUpperBound C T ↔ ∀ S, S ∈ C → S ⊆ T := by
-  sorry
+  constructor
+  . --
+    intro hub S
+    rw [IsUpperBound] at hub
+    intro hinclus
+    exact le_iff_subset.mp (hub S hinclus)
+  . --
+    intro hmem
+    rw [IsUpperBound]
+    intro S
+    intro hsc
+    exact le_iff_subset.mpr (hmem S hsc)
 
 /-- A set is a lower bound of a collection exactly when it is contained in
 every member.
@@ -104,54 +115,86 @@ every member.
   ∀ C : Collection X, ∀ T : Set X,  IsLowerBound C T ↔ ∀ S, S ∈ C → T ⊆ S -/
 theorem isLowerBound_iff_forall_subset {X : Type u} {C : Collection X} {T : Set X} :
     IsLowerBound C T ↔ ∀ S, S ∈ C → T ⊆ S := by
-  sorry
+  constructor
+  . --
+    intro hub S
+    rw [IsLowerBound] at hub
+    intro hinclus
+    exact le_iff_subset.mp (hub S hinclus)
+  . --
+    intro hmem
+    rw [IsLowerBound]
+    intro S
+    intro hsc
+    exact le_iff_subset.mpr (hmem S hsc)
 
 /-- The smallest set in a collection: a member contained in every member.
 
   ∀ C : Collection X, ∀ S : Set X,  IsLeast C S ↔ S ∈ C ∧ ∀ T, T ∈ C → S ⊆ T -/
 theorem isLeast_iff_forall_subset {X : Type u} {C : Collection X} {S : Set X} :
     IsLeast C S ↔ S ∈ C ∧ ∀ T, T ∈ C → S ⊆ T := by
-  sorry
+  exact Iff.rfl -- isLeast -> isLowerBound
 
 /-- The largest set in a collection: a member containing every member.
 
   ∀ C : Collection X, ∀ S : Set X,  IsGreatest C S ↔ S ∈ C ∧ ∀ T, T ∈ C → T ⊆ S -/
 theorem isGreatest_iff_forall_subset {X : Type u} {C : Collection X} {S : Set X} :
     IsGreatest C S ↔ S ∈ C ∧ ∀ T, T ∈ C → T ⊆ S := by
-  sorry
+  exact Iff.rfl -- like above greatest -> upperbound
 
 -- ## 3. Every collection is bounded
 
 /-- The universal set contains every member of every collection. -/
 theorem isUpperBound_univ {X : Type u} (C : Collection X) :
     IsUpperBound C univ := by
-  sorry
+  rw [IsUpperBound]
+  intro S hSC
+  rw [le_iff_subset]
+  exact Set.subset_univ S
+
 
 /-- The empty set is contained in every member of every collection. -/
 theorem isLowerBound_empty {X : Type u} (C : Collection X) :
     IsLowerBound C ∅ := by
-  sorry
+  rw [IsLowerBound]
+  intro X hXinC
+  rw [le_iff_subset]
+  exact Set.empty_subset X
 
 /-- Every collection is bounded above. -/
 corollary bddAbove_collection {X : Type u} (C : Collection X) :
     BddAbove C := by
-  sorry
+  have gg := isUpperBound_univ C
+  have gg2 := bddAbove_of_mem_upperBounds gg
+  exact gg2
 
 /-- Every collection is bounded below. -/
 corollary bddBelow_collection {X : Type u} (C : Collection X) :
     BddBelow C := by
-  sorry
+  have gg := isLowerBound_empty C
+  have gg2 := bddBelow_of_mem_lowerBounds gg
+  exact gg2
 
 /-- The empty set is the smallest of all sets. The collection of all sets of
 elements of `X` is `univ` at the type `Set X`. -/
 theorem isLeast_empty {X : Type u} :
     IsLeast (univ (X := Set X)) ∅ := by
-  sorry
+  rw [IsLeast]
+  constructor
+  . --
+    trivial
+  . --
+    exact isLowerBound_empty univ
 
 /-- The universal set is the largest of all sets. -/
 theorem isGreatest_univ {X : Type u} :
     IsGreatest (univ (X := Set X)) univ := by
-  sorry
+  rw [IsGreatest]
+  constructor
+  . --
+    trivial
+  . --
+    exact isUpperBound_univ univ
 
 -- ## 4. Unions are least upper bounds, intersections greatest lower bounds
 --
@@ -238,7 +281,23 @@ theorem exists_isGreatest_iff_sUnion_mem {X : Type u} {C : Collection X} :
 /-- A collection has at most one smallest member. -/
 example {X : Type u} {C : Collection X} {S T : Set X}
     (hS : IsLeast C S) (hT : IsLeast C T) : S = T := by
-  sorry
+    --rw [IsLeast] at hS
+    --rw [IsLeast] at hT
+    apply Set.ext
+    intro x
+    constructor
+    . --
+      intro hxS
+      rw [IsLeast] at hS
+      rw [IsLeast] at hT
+      --have gg := hs hxS
+      --have gg := isLowerBound_iff_forall_subset hS
+      rw [lowerBounds] at hT
+      rw [lowerBounds] at hS
+      sorry
+    . --
+
+      sorry
 
 /-- A collection has at most one largest member. -/
 example {X : Type u} {C : Collection X} {S T : Set X}

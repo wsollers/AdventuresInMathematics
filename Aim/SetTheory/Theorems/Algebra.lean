@@ -17,28 +17,28 @@ theorem union_comm {X : Type u} (S T : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hxsut
+  . -- (⇒) an element of S ∪ T is in T ∪ S
+    intro hxST
     rw [mem_union_iff]
-    rw [mem_union_iff] at hxsut
-    rcases hxsut with xS | xT
-    . --
+    rw [mem_union_iff] at hxST
+    rcases hxST with hxS | hxT
+    . -- case x ∈ S
       right
-      exact xS
-    . --
+      exact hxS
+    . -- case x ∈ T
       left
-      exact xT
-  . --
-    intro hxtus
+      exact hxT
+  . -- (⇐) an element of T ∪ S is in S ∪ T
+    intro hxTS
     rw [mem_union_iff]
-    rw [mem_union_iff] at hxtus
-    rcases hxtus with xT | xS
-    . --
+    rw [mem_union_iff] at hxTS
+    rcases hxTS with hxT | hxS
+    . -- case x ∈ T
       right
-      exact xT
-    . --
+      exact hxT
+    . -- case x ∈ S
       left
-      exact xS
+      exact hxS
 
 /-- Union is associative. -/
 theorem union_assoc {X : Type u} (S T U : Set X) :
@@ -46,29 +46,29 @@ theorem union_assoc {X : Type u} (S T U : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro lhs
+  . -- (⇒) regroup to the right
+    intro hx
     rw [mem_union_iff]
     rw [mem_union_iff]
-    rw [mem_union_iff] at lhs
-    rw [mem_union_iff] at lhs
-    rcases lhs with llhs | lrhs
-    .
-      rcases llhs with hxs | hxt
-      . exact Or.inl hxs
-      . exact Or.inr (Or.inl hxt)
-    .
-      exact Or.inr (Or.inr lrhs)
-  . --
-    intro rhs
+    rw [mem_union_iff] at hx
+    rw [mem_union_iff] at hx
+    rcases hx with hxST | hxU
+    . -- case x ∈ S ∪ T
+      rcases hxST with hxS | hxT
+      . exact Or.inl hxS
+      . exact Or.inr (Or.inl hxT)
+    . -- case x ∈ U
+      exact Or.inr (Or.inr hxU)
+  . -- (⇐) regroup to the left
+    intro hx
     rw [mem_union_iff]
     rw [mem_union_iff]
-    rw [mem_union_iff] at rhs
-    rw [mem_union_iff] at rhs
-    rcases rhs with hxs|hxt|hxu
-    . exact Or.inl (Or.inl hxs)
-    . exact Or.inl (Or.inr hxt)
-    . exact Or.inr hxu
+    rw [mem_union_iff] at hx
+    rw [mem_union_iff] at hx
+    rcases hx with hxS|hxT|hxU
+    . exact Or.inl (Or.inl hxS)
+    . exact Or.inl (Or.inr hxT)
+    . exact Or.inr hxU
 
 /-- Union is idempotent. -/
 theorem union_self {X : Type u} (S : Set X) :
@@ -76,19 +76,19 @@ theorem union_self {X : Type u} (S : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hxUnion
-    rw [mem_union_iff] at hxUnion
-    rcases hxUnion with hl | hr
-    . --
-      exact hl
-    . --
-      exact hr
-  . --
-    intro hxins
+  . -- (⇒) both cases give x ∈ S
+    intro hx
+    rw [mem_union_iff] at hx
+    rcases hx with hxS | hxS
+    . -- case x ∈ S, from the left
+      exact hxS
+    . -- case x ∈ S, from the right
+      exact hxS
+  . -- (⇐) an element of S is in S ∪ S
+    intro hxS
     rw [mem_union_iff]
     left
-    exact hxins
+    exact hxS
 
 /-- Inter is commutative. -/
 theorem inter_comm {X : Type u} (S T : Set X) :
@@ -96,20 +96,20 @@ theorem inter_comm {X : Type u} (S T : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hxst
+  . -- (⇒) swap the two memberships
+    intro hxST
     rw [mem_inter_iff]
-    rw [mem_inter_iff] at hxst
-    obtain ⟨hxS, hxT⟩ := hxst
-    have hans := And.intro hxT hxS
-    exact hans
-  . --
-    intro hxst
+    rw [mem_inter_iff] at hxST
+    obtain ⟨hxS, hxT⟩ := hxST
+    have hxTS := And.intro hxT hxS
+    exact hxTS
+  . -- (⇐) swap them back
+    intro hxTS
     rw [mem_inter_iff]
-    rw [mem_inter_iff] at hxst
-    obtain ⟨hxT, hxS⟩ := hxst
-    have hans := And.intro hxS hxT
-    exact hans
+    rw [mem_inter_iff] at hxTS
+    obtain ⟨hxT, hxS⟩ := hxTS
+    have hxST := And.intro hxS hxT
+    exact hxST
 
 /-- Inter is associative. -/
 theorem inter_assoc {X : Type u} (S T U : Set X) :
@@ -121,18 +121,18 @@ theorem inter_assoc {X : Type u} (S T U : Set X) :
   rw [mem_inter_iff]
   rw [mem_inter_iff]
   constructor
-  . --
-    intro lhs
-    obtain ⟨llhs, lrhs⟩ := lhs
-    obtain ⟨hxS, hxT⟩ := llhs
-    have hans := And.intro hxS ( And.intro hxT lrhs )
-    exact hans
-  . --
-    intro rhs
-    obtain ⟨lrhs, rrhs⟩ := rhs
-    obtain ⟨hxT, hxU⟩ := rrhs
-    have hans := And.intro ( And.intro lrhs hxT ) hxU
-    exact hans
+  . -- (⇒) regroup to the right
+    intro hx
+    obtain ⟨hxST, hxU⟩ := hx
+    obtain ⟨hxS, hxT⟩ := hxST
+    have hgoal := And.intro hxS ( And.intro hxT hxU )
+    exact hgoal
+  . -- (⇐) regroup to the left
+    intro hx
+    obtain ⟨hxS, hxTU⟩ := hx
+    obtain ⟨hxT, hxU⟩ := hxTU
+    have hgoal := And.intro ( And.intro hxS hxT ) hxU
+    exact hgoal
 
 /-- Inter is idempotent. -/
 theorem inter_self {X : Type u} (S : Set X) :
@@ -140,19 +140,19 @@ theorem inter_self {X : Type u} (S : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hinter
-    rw [mem_inter_iff] at hinter
-    have hxs := hinter.1
-    exact hxs
-  . --
-    intro hxins
+  . -- (⇒) take the first membership
+    intro hx
+    rw [mem_inter_iff] at hx
+    have hxS := hx.1
+    exact hxS
+  . -- (⇐) use x ∈ S twice
+    intro hxS
     rw [mem_inter_iff]
     constructor
-    . --
-      exact hxins
-    . --
-      exact hxins
+    . -- x ∈ S
+      exact hxS
+    . -- x ∈ S again
+      exact hxS
 
 /-- Empty is a right identity for union. -/
 theorem union_empty {X : Type u} (S : Set X) :
@@ -160,15 +160,15 @@ theorem union_empty {X : Type u} (S : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hU
-    rw [mem_union_iff] at hU
-    rcases hU with hxs | hx0
-    . --
-      exact hxs
-    . --
+  . -- (⇒) x is in S, since nothing is in ∅
+    intro hx
+    rw [mem_union_iff] at hx
+    rcases hx with hxS | hxEmpty
+    . -- case x ∈ S
+      exact hxS
+    . -- case x ∈ ∅: impossible
       contradiction
-  . --
+  . -- (⇐) an element of S is in S ∪ ∅
     intro hxS
     rewrite [mem_union_iff]
     left
@@ -180,15 +180,15 @@ theorem empty_union {X : Type u} (S : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hU
-    rw [mem_union_iff] at hU
-    rcases hU with hx0 | hxS
-    . --
+  . -- (⇒) x is in S, since nothing is in ∅
+    intro hx
+    rw [mem_union_iff] at hx
+    rcases hx with hxEmpty | hxS
+    . -- case x ∈ ∅: impossible
       contradiction
-    . --
+    . -- case x ∈ S
       exact hxS
-  . --
+  . -- (⇐) an element of S is in ∅ ∪ S
     intro hxS
     rewrite [mem_union_iff]
     right
@@ -200,18 +200,18 @@ theorem inter_univ {X : Type u} (S : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hinter
-    obtain ⟨hxs, hxu⟩ := hinter
-    exact hxs
-  . --
-    intro hxs
-    have hxu := subset_univ S
+  . -- (⇒) take the first membership
+    intro hx
+    obtain ⟨hxS, hxUniv⟩ := hx
+    exact hxS
+  . -- (⇐) every element is in univ
+    intro hxS
+    have hSuniv := subset_univ S
     rw [mem_inter_iff]
     constructor
-    . --
-      exact hxs
-    . --
+    . -- x ∈ S
+      exact hxS
+    . -- x ∈ univ
       apply mem_univ
 
 /-- Universal is a left identity for intersection. -/
@@ -220,17 +220,17 @@ theorem univ_inter {X : Type u} (S : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hxuinters
-    rw [mem_inter_iff] at hxuinters
-    obtain ⟨hxu, hxs⟩ := hxuinters
-    exact hxs
-  . --
-    intro hxs
+  . -- (⇒) take the second membership
+    intro hx
+    rw [mem_inter_iff] at hx
+    obtain ⟨hxUniv, hxS⟩ := hx
+    exact hxS
+  . -- (⇐) every element is in univ
+    intro hxS
     rw [mem_inter_iff]
-    have hxu : x ∈ univ := trivial
-    have hans := And.intro hxu hxs
-    exact hans
+    have hxUniv : x ∈ univ := trivial
+    have hgoal := And.intro hxUniv hxS
+    exact hgoal
 
 /-- Union with universal is universal. -/
 theorem union_univ {X : Type u} (S : Set X) :
@@ -238,14 +238,14 @@ theorem union_univ {X : Type u} (S : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hxinsu
+  . -- (⇒) every element is in univ
+    intro hx
     trivial
-  . --
-    intro hxu
+  . -- (⇐) x ∈ univ is the right-hand part
+    intro hxUniv
     rw [mem_union_iff]
     right
-    exact hxu
+    exact hxUniv
 
 /-- Universal union a set is universal. -/
 theorem univ_union {X : Type u} (S : Set X) :
@@ -254,14 +254,14 @@ theorem univ_union {X : Type u} (S : Set X) :
   intro x
   rw [mem_union_iff]
   constructor
-  . --
-    intro hor
-    have hxu : x ∈ univ := trivial
-    exact hxu
-  . --
-    intro hxu
+  . -- (⇒) every element is in univ
+    intro hx
+    have hxUniv : x ∈ univ := trivial
+    exact hxUniv
+  . -- (⇐) x ∈ univ is the left-hand part
+    intro hxUniv
     left
-    exact hxu
+    exact hxUniv
 
 /-- Intersection with empty is empty. -/
 theorem inter_empty {X : Type u} (S : Set X) :
@@ -269,13 +269,13 @@ theorem inter_empty {X : Type u} (S : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hxinter
-    rw [mem_inter_iff] at hxinter
-    obtain ⟨hx, h0⟩ := hxinter
-    exact h0
-  . --
-    intro h0
+  . -- (⇒) take the membership in ∅
+    intro hx
+    rw [mem_inter_iff] at hx
+    obtain ⟨hxS, hxEmpty⟩ := hx
+    exact hxEmpty
+  . -- (⇐) nothing is in ∅
+    intro hxEmpty
     rw [mem_inter_iff]
     contradiction
 
@@ -285,18 +285,18 @@ theorem empty_inter {X : Type u} (S : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hxinter
-    obtain ⟨h0, hs⟩ := hxinter
+  . -- (⇒) take the membership in ∅
+    intro hx
+    obtain ⟨hxEmpty, hxS⟩ := hx
 
-    exact h0
-  . --
-    intro h0
+    exact hxEmpty
+  . -- (⇐) nothing is in ∅
+    intro hxEmpty
     rw [mem_inter_iff]
     constructor
-    . --
-      exact h0
-    . --
+    . -- x ∈ ∅
+      exact hxEmpty
+    . -- x ∈ S: nothing is in ∅
       contradiction
 
 /-- Union absorbs intersection. -/
@@ -307,19 +307,19 @@ theorem union_inter_self {X : Type u} (S T : Set X) :
     rw [mem_union_iff]
     rw [mem_inter_iff]
     constructor
-    . --
-      intro hall
-      rcases hall with lhs | rhs
-      . --
-        exact lhs
-      . --
-        have hexs := rhs.1
-        exact hexs
-    . --
-      intro hxs
+    . -- (⇒) both cases give x ∈ S
+      intro hx
+      rcases hx with hxS | hxST
+      . -- case x ∈ S
+        exact hxS
+      . -- case x ∈ S ∩ T
+        have hxS := hxST.1
+        exact hxS
+    . -- (⇐) x ∈ S is the left-hand part
+      intro hxS
       constructor
-      . --
-        exact hxs
+      . -- x ∈ S
+        exact hxS
 
 /-- Intersection absorbs union. -/
 theorem inter_union_self {X : Type u} (S T : Set X) :
@@ -329,18 +329,18 @@ theorem inter_union_self {X : Type u} (S T : Set X) :
   rw [mem_inter_iff]
   rw [mem_union_iff]
   constructor
-  . --
-    intro hall
-    have hxs := hall.1
-    exact hxs
-  . --
-    intro hxs
+  . -- (⇒) take the first membership
+    intro hx
+    have hxS := hx.1
+    exact hxS
+  . -- (⇐) x ∈ S gives both parts
+    intro hxS
     constructor
-    . --
-      exact hxs
-    . --
+    . -- x ∈ S
+      exact hxS
+    . -- x ∈ S ∪ T
       left
-      exact hxs
+      exact hxS
 
 /-- Intersection distributes over union on the left. -/
 theorem inter_union_distrib_left {X : Type u} (S T U : Set X) :
@@ -353,26 +353,26 @@ theorem inter_union_distrib_left {X : Type u} (S T U : Set X) :
   rw [mem_inter_iff]
   rw [mem_inter_iff]
   constructor
-  . --
-    intro hall
-    have hxs := hall.1
-    have hdis := hall.2
-    rcases hdis with hxt | hxu
-    . --
-      exact Or.inl (And.intro hxs hxt)
-    . --
-      exact Or.inr (And.intro hxs hxu)
-  . --
-    intro hall
-    rcases hall with lhs | rhs
-    .
-      have hxs := lhs.1
-      have hxt := lhs.2
-      exact And.intro hxs (Or.inl hxt)
-    .
-      have hxs := rhs.1
-      have hxu := rhs.2
-      exact And.intro hxs (Or.inr hxu)
+  . -- (⇒) split on x ∈ T or x ∈ U
+    intro hx
+    have hxS := hx.1
+    have hxTU := hx.2
+    rcases hxTU with hxT | hxU
+    . -- case x ∈ T
+      exact Or.inl (And.intro hxS hxT)
+    . -- case x ∈ U
+      exact Or.inr (And.intro hxS hxU)
+  . -- (⇐) each case gives x ∈ S and one of T, U
+    intro hx
+    rcases hx with hxST | hxSU
+    . -- case x ∈ S ∩ T
+      have hxS := hxST.1
+      have hxT := hxST.2
+      exact And.intro hxS (Or.inl hxT)
+    . -- case x ∈ S ∩ U
+      have hxS := hxSU.1
+      have hxU := hxSU.2
+      exact And.intro hxS (Or.inr hxU)
 
 /-- Intersection distributes over union on the right. -/
 theorem inter_union_distrib_right {X : Type u} (S T U : Set X) :
@@ -385,26 +385,26 @@ theorem inter_union_distrib_right {X : Type u} (S T U : Set X) :
   rw [mem_inter_iff]
   rw [mem_inter_iff]
   constructor
-  . --
-    intro hall
-    have hxu := hall.2
-    have hor := hall.1
-    rcases hor with hxs | hxt
-    .
-      exact Or.inl (And.intro hxs hxu)
-    .
-      exact Or.inr ( And.intro hxt hxu)
-  . --
-    intro hall
-    rcases hall with lhs | rhs
-    .
-      have hxs := lhs.1
-      have hxu := lhs.2
-      exact And.intro (Or.inl hxs) hxu
-    .
-      have hxt := rhs.1
-      have hxu := rhs.2
-      exact And.intro (Or.inr hxt) hxu
+  . -- (⇒) split on x ∈ S or x ∈ T
+    intro hx
+    have hxU := hx.2
+    have hxST := hx.1
+    rcases hxST with hxS | hxT
+    . -- case x ∈ S
+      exact Or.inl (And.intro hxS hxU)
+    . -- case x ∈ T
+      exact Or.inr ( And.intro hxT hxU)
+  . -- (⇐) each case gives one of S, T and x ∈ U
+    intro hx
+    rcases hx with hxSU | hxTU
+    . -- case x ∈ S ∩ U
+      have hxS := hxSU.1
+      have hxU := hxSU.2
+      exact And.intro (Or.inl hxS) hxU
+    . -- case x ∈ T ∩ U
+      have hxT := hxTU.1
+      have hxU := hxTU.2
+      exact And.intro (Or.inr hxT) hxU
 
 /-- Union distributes over intersection on the left. -/
 theorem union_inter_distrib_left {X : Type u} (S T U : Set X) :

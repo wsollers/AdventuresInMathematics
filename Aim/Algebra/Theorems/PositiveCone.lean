@@ -42,10 +42,10 @@ lemma coneLT_iff {F : Type u} [Field F]
     {P : Set F} {a b : F} :
     ConeLT P a b ↔ b - a ∈ P := by
   constructor
-  . --
+  . -- (⇒) unfold ConeLT
     intro hcone
     exact hcone
-  . --
+  . -- (⇐) b - a ∈ P is the definition of ConeLT
     intro hposDef
     exact hposDef
 
@@ -55,10 +55,10 @@ lemma coneLE_iff {F : Type u} [Field F]
     {P : Set F} {a b : F} :
     ConeLE P a b ↔ ConeLT P a b ∨ a = b := by
   constructor
-  . --
+  . -- (⇒) unfold ConeLE
     intro hCone
     exact hCone
-  . --
+  . -- (⇐) the condition is the definition of ConeLE
     intro hDef
     exact hDef
 
@@ -134,17 +134,17 @@ proposition mul_self_mem {F : Type u} [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a : F} (ha : a ≠ 0) :
     a * a ∈ P := by
   have hmem_or_neg_mem := hP.mem_or_neg_mem a
-  have hpn := hmem_or_neg_mem ha
-  rcases hpn with hpos | hneg
-  .
-    have kk := hP.mul_mem a a
-    have qq := (kk hpos) hpos
-    exact qq
-  .
-    have kk := hP.mul_mem (-a) (-a)
-    have qq := (kk hneg) hneg
-    rw [neg_mul_neg] at qq    -- qq : a * a ∈ P
-    exact qq
+  have hcases := hmem_or_neg_mem ha
+  rcases hcases with hpos | hneg
+  . -- case a ∈ P: P is closed under products
+    have hmul := hP.mul_mem a a
+    have hmem := (hmul hpos) hpos
+    exact hmem
+  . -- case -a ∈ P: (-a) * (-a) = a * a
+    have hmul := hP.mul_mem (-a) (-a)
+    have hmem := (hmul hneg) hneg
+    rw [neg_mul_neg] at hmem    -- hmem : a * a ∈ P
+    exact hmem
 
 /-- One is positive. -/
 corollary one_mem {F : Type u} [Field F]
@@ -198,14 +198,14 @@ lemma coneLT_zero_iff {F : Type u} [Field F]
     {P : Set F} {a : F} :
     ConeLT P 0 a ↔ a ∈ P := by
   constructor
-  . --
+  . -- (⇒) simplify a - 0 to a
     intro hltCone
     rw [ConeLT] at hltCone
     rw [sub_eq_add_neg] at hltCone
     rw [neg_zero] at hltCone
     rw [add_zero] at hltCone
     exact hltCone
-  . --
+  . -- (⇐) simplify a - 0 to a
     intro ha
     rw [ConeLT]
     rw [sub_eq_add_neg]
@@ -264,8 +264,8 @@ theorem coneLT_trichotomy {F : Type u} [Field F]
   by_cases hab : a = b
   · exact Or.inr (Or.inl hab)
   · have hdiff : b - a ≠ 0 := by
-      intro h0
-      exact hab ((sub_eq_zero_iff b a).mp h0).symm
+      intro hzero
+      exact hab ((sub_eq_zero_iff b a).mp hzero).symm
     rcases hP.mem_or_neg_mem (b - a) hdiff with hpos | hneg
     · left
       exact (coneLT_iff).mpr hpos
@@ -409,13 +409,13 @@ theorem coneLT_positiveCone_iff {F : Type u} [OrderedField F]
   rw [coneLT_iff, mem_positiveCone_iff]
   constructor
   · intro hpos
-    have h1 := add_lt_add_right hpos a
-    rw [IsZeroAdd.zero_add, sub_eq_add_neg, IsAddAssoc.add_assoc, neg_add, add_zero] at h1
-    exact h1
+    have hlt := add_lt_add_right hpos a
+    rw [IsZeroAdd.zero_add, sub_eq_add_neg, IsAddAssoc.add_assoc, neg_add, add_zero] at hlt
+    exact hlt
   · intro hab
-    have h1 := add_lt_add_right hab (-a)
-    rw [IsAddNeg.add_neg, ← sub_eq_add_neg] at h1
-    exact h1
+    have hlt := add_lt_add_right hab (-a)
+    rw [IsAddNeg.add_neg, ← sub_eq_add_neg] at hlt
+    exact hlt
 
 /-- The order defined by the positive elements of an ordered field is the
 order of the field. -/

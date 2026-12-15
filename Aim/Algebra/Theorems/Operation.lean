@@ -123,24 +123,24 @@ proposition neg_unique {R : Type u}
   (x y : R) : x + y = 0 → y = -x := by
   intro h
   rw [IsAddComm.add_comm] at h
-  have h2 : y + x + -x = 0 + -x := congrArg (· + -x) h
-  rw [IsAddAssoc.add_assoc] at h2
-  rw [IsAddNeg.add_neg] at h2
-  rw [IsZeroAdd.zero_add] at h2
-  rw [add_zero] at h2
-  exact h2
+  have heq : y + x + -x = 0 + -x := congrArg (· + -x) h
+  rw [IsAddAssoc.add_assoc] at heq
+  rw [IsAddNeg.add_neg] at heq
+  rw [IsZeroAdd.zero_add] at heq
+  rw [add_zero] at heq
+  exact heq
 
 -- | `neg_unique_left` | `y + x = 0 → y = -x` | `neg_unique` | — |
 proposition neg_unique_left {R : Type u}
   [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R]
   (x y : R) : y + x = 0 → y = -x := by
   intro h
-  have h2 : y + x + -x = 0 + -x := congrArg (· + -x) h
-  rw [IsAddAssoc.add_assoc] at h2
-  rw [IsAddNeg.add_neg] at h2
-  rw [IsZeroAdd.zero_add] at h2
-  rw [add_zero] at h2
-  exact h2
+  have heq : y + x + -x = 0 + -x := congrArg (· + -x) h
+  rw [IsAddAssoc.add_assoc] at heq
+  rw [IsAddNeg.add_neg] at heq
+  rw [IsZeroAdd.zero_add] at heq
+  rw [add_zero] at heq
+  exact heq
 
 /-- With negation, a summand on the left can be cancelled. This derives
 the law; to use the law, cite `add_left_cancel`. -/
@@ -148,16 +148,16 @@ proposition add_left_cancel_of_add_neg {R : Type u}
   [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R]
   (x y z : R) : x + y = x + z → y = z := by
   intro h
-  have h2 : x + y + -x = x + z + -x := congrArg (· + -x) h
-  rw [IsAddComm.add_comm x y] at h2
-  rw [IsAddComm.add_comm x z] at h2
-  rw [IsAddAssoc.add_assoc] at h2
-  rw [IsAddNeg.add_neg] at h2
-  rw [IsAddAssoc.add_assoc] at h2
-  rw [IsAddNeg.add_neg] at h2
-  rw [add_zero] at h2
-  rw [add_zero] at h2
-  exact h2
+  have heq : x + y + -x = x + z + -x := congrArg (· + -x) h
+  rw [IsAddComm.add_comm x y] at heq
+  rw [IsAddComm.add_comm x z] at heq
+  rw [IsAddAssoc.add_assoc] at heq
+  rw [IsAddNeg.add_neg] at heq
+  rw [IsAddAssoc.add_assoc] at heq
+  rw [IsAddNeg.add_neg] at heq
+  rw [add_zero] at heq
+  rw [add_zero] at heq
+  exact heq
 
 /-- A structure with negation has cancellation on the left.
 `add_left_cancel_of_add_neg` is the proof. -/
@@ -179,14 +179,14 @@ proposition add_right_cancel_of_add_neg {R : Type u}
   [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R]
   (x y z : R) : y + x = z + x → y = z := by
   intro h
-  have h2 : y + x + -x = z + x + -x := congrArg (· + -x) h
-  rw [IsAddAssoc.add_assoc] at h2
-  rw [IsAddNeg.add_neg] at h2
-  rw [IsAddAssoc.add_assoc] at h2
-  rw [IsAddNeg.add_neg] at h2
-  rw [add_zero] at h2
-  rw [add_zero] at h2
-  exact h2
+  have heq : y + x + -x = z + x + -x := congrArg (· + -x) h
+  rw [IsAddAssoc.add_assoc] at heq
+  rw [IsAddNeg.add_neg] at heq
+  rw [IsAddAssoc.add_assoc] at heq
+  rw [IsAddNeg.add_neg] at heq
+  rw [add_zero] at heq
+  rw [add_zero] at heq
+  exact heq
 
 /-- A structure with negation has cancellation on the right.
 `add_right_cancel_of_add_neg` is the proof. -/
@@ -207,57 +207,57 @@ proposition add_eq_iff_eq_sub {R : Type u}
   [Add R] [Sub R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R] [IsSubEqAddNeg R]
   (x a b : R) : x + a = b ↔ x = b - a := by
   constructor
-  . -- ->
+  . -- (⇒) add -a to both sides
     intro h
-    have h2 : x + a + -a = b + -a := congrArg (· + -a) h
-    rw [IsAddAssoc.add_assoc] at h2
-    rw [IsAddNeg.add_neg] at h2
-    rw [add_zero] at h2
-    rw [← IsSubEqAddNeg.sub_eq_add_neg] at h2
-    exact h2
-  . -- <-
+    have heq : x + a + -a = b + -a := congrArg (· + -a) h
+    rw [IsAddAssoc.add_assoc] at heq
+    rw [IsAddNeg.add_neg] at heq
+    rw [add_zero] at heq
+    rw [← IsSubEqAddNeg.sub_eq_add_neg] at heq
+    exact heq
+  . -- (⇐) add a to both sides
     intro h
-    have h2 : x + a = b - a + a := congrArg (· + a) h
-    rw [IsSubEqAddNeg.sub_eq_add_neg] at h2
-    rw [IsAddAssoc.add_assoc] at h2
-    rw [IsAddComm.add_comm (-a) a] at h2
-    rw [IsAddNeg.add_neg] at h2
-    rw [add_zero] at h2
-    exact h2
+    have heq : x + a = b - a + a := congrArg (· + a) h
+    rw [IsSubEqAddNeg.sub_eq_add_neg] at heq
+    rw [IsAddAssoc.add_assoc] at heq
+    rw [IsAddComm.add_comm (-a) a] at heq
+    rw [IsAddNeg.add_neg] at heq
+    rw [add_zero] at heq
+    exact heq
 
 -- | `proposition` | `add_eq_iff_eq_sub_left` | `a + x = b ↔ x = b - a` | `add_eq_iff_eq_sub` | Z a.3° |
 proposition add_eq_iff_eq_sub_left {R : Type u}
   [Add R] [Sub R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R] [IsSubEqAddNeg R]
   (a x b : R) : a + x = b ↔ x = b - a := by
   constructor
-  . -- ->
+  . -- (⇒) add -a to both sides
     intro h
     rw [IsAddComm.add_comm a x] at h
-    have h2 : x + a + -a = b + -a := congrArg (· + -a) h
-    rw [IsAddAssoc.add_assoc] at h2
-    rw [IsAddNeg.add_neg] at h2
-    rw [add_zero] at h2
-    rw [add_neg_eq_sub] at h2
-    exact h2
-  . -- <-
+    have heq : x + a + -a = b + -a := congrArg (· + -a) h
+    rw [IsAddAssoc.add_assoc] at heq
+    rw [IsAddNeg.add_neg] at heq
+    rw [add_zero] at heq
+    rw [add_neg_eq_sub] at heq
+    exact heq
+  . -- (⇐) add a to both sides
     intro h
     rw [IsSubEqAddNeg.sub_eq_add_neg] at h
-    have h2 : x + a = b + -a + a := congrArg (· + a) h
-    rw [IsAddAssoc.add_assoc] at h2
+    have heq : x + a = b + -a + a := congrArg (· + a) h
+    rw [IsAddAssoc.add_assoc] at heq
 
-    rw [IsAddComm.add_comm (-a) a] at h2
-    rw [IsAddNeg.add_neg] at h2
-    rw [add_zero] at h2
-    rw [IsAddComm.add_comm x a] at h2
-    exact h2
+    rw [IsAddComm.add_comm (-a) a] at heq
+    rw [IsAddNeg.add_neg] at heq
+    rw [add_zero] at heq
+    rw [IsAddComm.add_comm x a] at heq
+    exact heq
 
 -- | `corollary` | `neg_neg` | `-(-x) = x` | — | — |
 corollary neg_neg {R : Type u}
   [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R]
   (x : R) : -(-x) = x := by
   have h : -x + x = 0 := neg_add x
-  have h2 : x = -(-x) := neg_unique (-x) x h
-  exact h2.symm
+  have heq : x = -(-x) := neg_unique (-x) x h
+  exact heq.symm
 
 -- | `corollary` | `neg_zero` | `-0 = 0` | — | — |
 corollary neg_zero {R : Type u}
@@ -272,23 +272,23 @@ lemma neg_eq_iff_eq_neg {R : Type u}
   [Add R] [Zero R] [IsZeroAdd R] [IsAddAssoc R] [IsAddComm R] [Neg R] [IsAddNeg R]
   (x y : R) : -x = y ↔ x = -y := by
   constructor
-  . -- ->
+  . -- (⇒) add x, then -y, to both sides
     intro h
-    have h2 : -x + x = y + x := congrArg (· + x) h
-    rw [IsAddComm.add_comm (-x) x] at h2
-    rw [IsAddNeg.add_neg] at h2
-    have h2 : 0 + -y = y + x + -y := congrArg (· + -y) h2
-    rw [IsZeroAdd.zero_add] at h2
-    rw [<-IsAddComm.add_comm x y] at h2
-    rw [IsAddAssoc.add_assoc] at h2
-    rw [IsAddNeg.add_neg] at h2
-    rw [add_zero] at h2
-    exact h2.symm
-  . -- <-
+    have heq : -x + x = y + x := congrArg (· + x) h
+    rw [IsAddComm.add_comm (-x) x] at heq
+    rw [IsAddNeg.add_neg] at heq
+    have heq : 0 + -y = y + x + -y := congrArg (· + -y) heq
+    rw [IsZeroAdd.zero_add] at heq
+    rw [<-IsAddComm.add_comm x y] at heq
+    rw [IsAddAssoc.add_assoc] at heq
+    rw [IsAddNeg.add_neg] at heq
+    rw [add_zero] at heq
+    exact heq.symm
+  . -- (⇐) negate both sides
     intro h
-    have h2 : -x = -(-y) := congrArg (- ·) h
-    rw [neg_neg] at h2
-    exact h2
+    have heq : -x = -(-y) := congrArg (- ·) h
+    rw [neg_neg] at heq
+    exact heq
 
 -- | `corollary` | `sub_self` | `x - x = 0` | — | — |
 corollary sub_self {R : Type u}
@@ -311,37 +311,37 @@ lemma sub_eq_zero_iff {R : Type u}
   [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
   (x y : R) : x - y = 0 ↔ x = y := by
   constructor
-  . -- ->
+  . -- (⇒) add y to both sides
     intro h
     rw [IsSubEqAddNeg.sub_eq_add_neg] at h
-    have h2 : x + -y + y = 0 + y := congrArg (· + y) h
-    rw [IsAddAssoc.add_assoc] at h2
-    rw [neg_add y] at h2
-    rw [IsZeroAdd.zero_add] at h2
-    rw [add_zero] at h2
-    exact h2
-  . -- ->
+    have heq : x + -y + y = 0 + y := congrArg (· + y) h
+    rw [IsAddAssoc.add_assoc] at heq
+    rw [neg_add y] at heq
+    rw [IsZeroAdd.zero_add] at heq
+    rw [add_zero] at heq
+    exact heq
+  . -- (⇐) add -y to both sides
     intro h
-    have h2 : x + -y = y + -y := congrArg (· + -y) h
-    rw [IsAddNeg.add_neg] at h2
+    have heq : x + -y = y + -y := congrArg (· + -y) h
+    rw [IsAddNeg.add_neg] at heq
     rw [IsSubEqAddNeg.sub_eq_add_neg]
-    exact h2
+    exact heq
 
 -- | `lemma` | `neg_add_rev` | `-(x + y) = -y + -x` | `neg_add' : -(x + y) = -x + -y` | — |
 lemma neg_add_rev {R : Type u}
   [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Zero R] [IsZeroAdd R] [IsAddNeg R]
   (x y : R) : -(x + y) = -y + -x := by
   have h : (x + y) + -(x + y) = 0 := IsAddNeg.add_neg (x + y)
-  have h2 := congrArg ((-y + -x) + ·) h
-  rw [<- IsAddAssoc.add_assoc] at h2
-  rw [<- IsAddAssoc.add_assoc (-y + -x) x y] at h2
-  rw [IsAddAssoc.add_assoc (-y) (-x) x] at h2
-  rw [neg_add x] at h2
-  rw [add_zero] at h2
-  rw [neg_add y] at h2
-  rw [IsZeroAdd.zero_add] at h2
-  rw [add_zero] at h2
-  exact h2
+  have heq := congrArg ((-y + -x) + ·) h
+  rw [<- IsAddAssoc.add_assoc] at heq
+  rw [<- IsAddAssoc.add_assoc (-y + -x) x y] at heq
+  rw [IsAddAssoc.add_assoc (-y) (-x) x] at heq
+  rw [neg_add x] at heq
+  rw [add_zero] at heq
+  rw [neg_add y] at heq
+  rw [IsZeroAdd.zero_add] at heq
+  rw [add_zero] at heq
+  exact heq
 
 -- | `lemma` | `neg_sub` | `-(x - y) = y - x` | — | — |
 lemma neg_sub {R : Type u}
@@ -397,14 +397,14 @@ lemma sub_sub {R : Type u}
   [Add R] [IsAddComm R] [IsAddAssoc R] [Neg R] [Sub R] [Zero R] [IsZeroAdd R] [IsSubEqAddNeg R] [IsAddNeg R]
   (x y z : R) : x - y - z = x - (y + z) := by
   have h : x = x := rfl
-  have h2 : x + -y = x + -y := congrArg (· + -y) h
-  have h3 : x + -y + -z = x + (-y + -z) := IsAddAssoc.add_assoc x (-y) (-z)
-  rw [add_neg_eq_sub x y] at h3
-  rw [add_neg_eq_sub (x - y) z] at h3
-  rw [IsAddComm.add_comm (-y) (-z)] at h3
-  rw [<- neg_add_rev y z] at h3
-  rw [add_neg_eq_sub x (y + z)] at h3
-  exact h3
+  have hsame : x + -y = x + -y := congrArg (· + -y) h
+  have heq : x + -y + -z = x + (-y + -z) := IsAddAssoc.add_assoc x (-y) (-z)
+  rw [add_neg_eq_sub x y] at heq
+  rw [add_neg_eq_sub (x - y) z] at heq
+  rw [IsAddComm.add_comm (-y) (-z)] at heq
+  rw [<- neg_add_rev y z] at heq
+  rw [add_neg_eq_sub x (y + z)] at heq
+  exact heq
 
 -- ## Multiplication and division: identities, inverses, cancellation, distributivity
 
@@ -469,26 +469,26 @@ proposition inv_unique {R : Type u}
   (x y : R) : x ≠ 0 → x * y = 1 → y = x⁻¹ := by
   intro hne0
   intro hxy
-  have h2 : x⁻¹ * (x * y) = x⁻¹ * 1 := congrArg (x⁻¹ * ·) hxy
-  rw [<-IsMulAssoc.mul_assoc] at h2
-  rw [inv_mul_cancel x hne0] at h2
-  rw [IsOneMul.one_mul] at h2
-  rw [mul_one] at h2
-  exact h2
+  have heq : x⁻¹ * (x * y) = x⁻¹ * 1 := congrArg (x⁻¹ * ·) hxy
+  rw [<-IsMulAssoc.mul_assoc] at heq
+  rw [inv_mul_cancel x hne0] at heq
+  rw [IsOneMul.one_mul] at heq
+  rw [mul_one] at heq
+  exact heq
 
 -- | `proposition` | `inv_unique_left` | `x ≠ 0 → y * x = 1 → y = x⁻¹` | `inv_unique` | Z b.2° |
 proposition inv_unique_left {R : Type u}
   [Zero R] [One R] [Mul R] [Inv R] [IsMulInvCancel R] [IsMulComm R] [IsMulAssoc R] [IsOneMul R]
   (x y : R) : x ≠ 0 → y * x = 1 → y = x⁻¹ := by
   intro hxne0
-  intro h2
-  have h3 : (y * x) * x⁻¹ = 1 * x⁻¹ := congrArg (· * x⁻¹) h2
-  rw [IsMulAssoc.mul_assoc] at h3
-  rw [IsMulComm.mul_comm x x⁻¹] at h3
-  rw [inv_mul_cancel x hxne0] at h3
-  rw [mul_one] at h3
-  rw [IsOneMul.one_mul] at h3
-  exact h3
+  intro hyx
+  have heq : (y * x) * x⁻¹ = 1 * x⁻¹ := congrArg (· * x⁻¹) hyx
+  rw [IsMulAssoc.mul_assoc] at heq
+  rw [IsMulComm.mul_comm x x⁻¹] at heq
+  rw [inv_mul_cancel x hxne0] at heq
+  rw [mul_one] at heq
+  rw [IsOneMul.one_mul] at heq
+  exact heq
 
 -- | `proposition` | `mul_left_cancel` | `x ≠ 0 → x * y = x * z → y = z` | `mul_right_cancel` | Z b.3° |
 proposition mul_left_cancel {R : Type u}
@@ -496,15 +496,15 @@ proposition mul_left_cancel {R : Type u}
   (x y z : R) : x ≠ 0 → x * y = x * z → y = z := by
   intro hxne0
   intro hxy
-  have h2 : x⁻¹ * (x * y) = x⁻¹ * (x * z) := congrArg (x⁻¹ * ·) hxy
-  rw [<-IsMulAssoc.mul_assoc] at h2
-  rw [inv_mul_cancel x hxne0] at h2
-  rw [IsOneMul.one_mul] at h2
-  rw [<-IsMulAssoc.mul_assoc] at h2
-  rw [IsMulComm.mul_comm] at h2
-  rw [inv_mul_cancel x hxne0] at h2
-  rw [mul_one] at h2
-  exact h2
+  have heq : x⁻¹ * (x * y) = x⁻¹ * (x * z) := congrArg (x⁻¹ * ·) hxy
+  rw [<-IsMulAssoc.mul_assoc] at heq
+  rw [inv_mul_cancel x hxne0] at heq
+  rw [IsOneMul.one_mul] at heq
+  rw [<-IsMulAssoc.mul_assoc] at heq
+  rw [IsMulComm.mul_comm] at heq
+  rw [inv_mul_cancel x hxne0] at heq
+  rw [mul_one] at heq
+  exact heq
 
 -- | `proposition` | `mul_right_cancel` | `x ≠ 0 → y * x = z * x → y = z` | `mul_left_cancel` | Z b.3° |
 proposition mul_right_cancel {R : Type u}
@@ -568,20 +568,20 @@ proposition mul_eq_iff_eq_div {R : Type u}
   (a x b : R) : a ≠ 0 → (a * x = b ↔ x = b / a) := by
   intro hane0
   constructor
-  . -- .->
+  . -- (⇒) divide both sides by a
     intro h
-    have h2 : a * x / a = b / a := congrArg (· / a) h
-    rw [IsDivEqMulInv.div_eq_mul_inv] at h2
-    rw [IsMulComm.mul_comm a x] at h2
-    rw [IsMulAssoc.mul_assoc] at h2
-    rw [IsMulInvCancel.mul_inv_cancel a hane0] at h2
-    rw [mul_one] at h2
-    exact h2
-  . -- <-
+    have heq : a * x / a = b / a := congrArg (· / a) h
+    rw [IsDivEqMulInv.div_eq_mul_inv] at heq
+    rw [IsMulComm.mul_comm a x] at heq
+    rw [IsMulAssoc.mul_assoc] at heq
+    rw [IsMulInvCancel.mul_inv_cancel a hane0] at heq
+    rw [mul_one] at heq
+    exact heq
+  . -- (⇐) multiply both sides by a
     intro h
-    have h2 : a * x = a * (b / a) := congrArg (fun t => a * t) h
-    rw [div_mul_cancel_left b a hane0] at h2
-    exact h2
+    have heq : a * x = a * (b / a) := congrArg (fun t => a * t) h
+    rw [div_mul_cancel_left b a hane0] at heq
+    exact heq
 
 -- | `proposition` | `mul_eq_iff_eq_div_right` | `a ≠ 0 → (x * a = b ↔ x = b / a)` | `mul_eq_iff_eq_div` | Z b.3° |
 proposition mul_eq_iff_eq_div_right {R : Type u}
@@ -590,22 +590,22 @@ proposition mul_eq_iff_eq_div_right {R : Type u}
   (a x b : R) : a ≠ 0 → (x * a = b ↔ x = b / a) := by
   intro hane0
   constructor
-  . -- ->
+  . -- (⇒) multiply both sides by a⁻¹
     intro hxa
-    have h2 : x * a * a⁻¹ = b * a⁻¹ := congrArg (· * a⁻¹) hxa
-    rw [IsMulAssoc.mul_assoc] at h2
-    rw [IsMulInvCancel.mul_inv_cancel a hane0] at h2
-    rw [mul_one] at h2
-    rw [mul_inv_eq_div b a] at h2
-    exact h2
-  . -- <-
+    have heq : x * a * a⁻¹ = b * a⁻¹ := congrArg (· * a⁻¹) hxa
+    rw [IsMulAssoc.mul_assoc] at heq
+    rw [IsMulInvCancel.mul_inv_cancel a hane0] at heq
+    rw [mul_one] at heq
+    rw [mul_inv_eq_div b a] at heq
+    exact heq
+  . -- (⇐) multiply both sides by a
     intro h
-    have h2 : x * a = b / a * a := congrArg (· * a) h
-    rw [IsDivEqMulInv.div_eq_mul_inv b a] at h2
-    rw [IsMulAssoc.mul_assoc] at h2
-    rw [inv_mul_cancel a hane0] at h2
-    rw [mul_one] at h2
-    exact h2
+    have heq : x * a = b / a * a := congrArg (· * a) h
+    rw [IsDivEqMulInv.div_eq_mul_inv b a] at heq
+    rw [IsMulAssoc.mul_assoc] at heq
+    rw [inv_mul_cancel a hane0] at heq
+    rw [mul_one] at heq
+    exact heq
 
 
 -- | `corollary` | `add_mul` | `(a + b) * c = a * c + b * c` | `mul_add` (ax) | — |

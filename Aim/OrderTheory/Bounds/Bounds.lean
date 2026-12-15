@@ -205,10 +205,10 @@ an upper bound of `S`.
 lemma mem_upperBounds_iff {X : Type u} [LE X]
   {S : Set X} {a : X} : a ∈ upperBounds S ↔ IsUpperBound S a := by
   constructor
-  . --
+  . -- (⇒) membership in upperBounds S is the definition
     intro haub
     exact haub
-  . --
+  . -- (⇐) an upper bound of S belongs to upperBounds S
     intro hub
     exact hub
 
@@ -219,12 +219,12 @@ a lower bound of `S`.
 lemma mem_lowerBounds_iff {X : Type u} [LE X]
   {S : Set X} {a : X} : a ∈ lowerBounds S ↔ IsLowerBound S a := by
   constructor
-  . --
-    intro haub
-    exact haub
-  . --
-    intro hub
-    exact hub
+  . -- (⇒) membership in lowerBounds S is the definition
+    intro halb
+    exact halb
+  . -- (⇐) a lower bound of S belongs to lowerBounds S
+    intro hlb
+    exact hlb
 
 -- ## 8. The upper side: bounded above ⟸ supremum ⟸ maximum
 
@@ -411,16 +411,16 @@ proposition IsGreatest.isMaximal {X : Type u} [LE X] [IsLEAntisymm X]
   {S : Set X} {a : X} (h : IsGreatest S a) : IsMaximal S a := by
   unfold IsMaximal
   constructor
-  . --
+  . -- a ∈ S
     exact h.1
-  . --
+  . -- an element of S above a equals a
     intro x hx
     unfold IsGreatest at h
     unfold upperBounds at h
     unfold IsUpperBound at h
-    have hxlt := (h.2 x) hx
-    intro hxgt
-    exact le_antisymm hxgt hxlt
+    have hxa := (h.2 x) hx
+    intro hax
+    exact le_antisymm hax hxa
 
 /-- A least element is a minimal element.
 
@@ -429,16 +429,16 @@ proposition IsLeast.isMinimal {X : Type u} [LE X] [IsLEAntisymm X]
   {S : Set X} {a : X} (h : IsLeast S a) : IsMinimal S a := by
   unfold IsMinimal
   constructor
-  . --
+  . -- a ∈ S
     exact h.1
-  . --
+  . -- an element of S below a equals a
     intro x hx
     unfold IsLeast at h
     unfold lowerBounds at h
     unfold IsLowerBound at h
-    have halt := (h.2 x) hx
-    intro hxlt
-    exact le_antisymm halt hxlt
+    have hax := (h.2 x) hx
+    intro hxa
+    exact le_antisymm hax hxa
 
 /-- If `S` has a greatest element, it is the only maximal element of `S`.
 
@@ -449,9 +449,9 @@ lemma IsMaximal.eq_of_isGreatest {X : Type u} [LE X]
   unfold IsGreatest at ha
   unfold upperBounds at ha
   unfold IsUpperBound at ha
-  have hh2 := (ha.2 b) hb.1
-  have hh1 := (hb.2 a) ha.1
-  exact (hh1 hh2)
+  have hba := (ha.2 b) hb.1
+  have hmax := (hb.2 a) ha.1
+  exact (hmax hba)
 
 /-- If `S` has a least element, it is the only minimal element of `S`.
 
@@ -462,8 +462,8 @@ lemma IsMinimal.eq_of_isLeast {X : Type u} [LE X]
   unfold IsLeast at ha
   unfold lowerBounds at ha
   unfold IsLowerBound at ha
-  have hh2 := (ha.2 b) hb.1
-  have hh1 := (hb.2 a) ha.1
-  exact (hh1 hh2)
+  have hab := (ha.2 b) hb.1
+  have hmin := (hb.2 a) ha.1
+  exact (hmin hab)
 
 end Aim

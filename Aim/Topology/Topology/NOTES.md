@@ -14234,3 +14234,1737 @@ InfoView and ask: is one of them the other with `¬` in front,
 character for character? If not, reshape one of them first.
 
 **Status:** answered.
+
+### Q277. "Theorem count, sorry count, total count pct for top level folders" (13 December 2026)
+
+`python scripts/proof_status.py`, with `lake build` completing
+(228 jobs). Folders with no statements are left out.
+
+| Folder | Proved | With a hole | Total | Proved % |
+|---|---:|---:|---:|---:|
+| Algebra | 228 | 63 | 291 | 78.4% |
+| OrderTheory | 94 | 124 | 218 | 43.1% |
+| SetTheory | 96 | 105 | 201 | 47.8% |
+| NumberSystems | 78 | 7 | 85 | 91.8% |
+| MetaLanguage | 7 | 24 | 31 | 22.6% |
+| IdentityAndEquality | 24 | 1 | 25 | 96.0% |
+| MetricSpaces | 9 | 16 | 25 | 36.0% |
+| Relations | 20 | 0 | 20 | 100.0% |
+| Functions | 7 | 5 | 12 | 58.3% |
+| Common | 10 | 0 | 10 | 100.0% |
+| Borrowed | 5 | 1 | 6 | 83.3% |
+| Analysis | 1 | 4 | 5 | 20.0% |
+| Induction | 5 | 0 | 5 | 100.0% |
+| PeanoSystem | 3 | 1 | 4 | 75.0% |
+| NormedSpaces | 0 | 1 | 1 | 0.0% |
+| **Total** | **587** | **352** | **939** | **62.5%** |
+
+**Today.** OrderTheory went from 81 to 94 proved; the total from 570
+to 587. `Comparability.lean` has no hole left (18 of 18).
+
+**What the count is.** A source count: a statement is "proved" when
+its own text has no `sorry`. It does not follow dependence: his
+`comparable_iff_lt_or_eq_or_gt` counts as proved and cites
+`le_of_eq`, which is a hole.
+
+**Status:** answered.
+
+### Q278. "go through the code in Aim/ and fix the comments on the `. -- ` and put a succinct english comment there. I also want you to tidy up the variable names. I use a lot of gg qq" (13 December 2026)
+
+His instruction; Claude made the edits under `Aim/`. Backlog item
+**STYLE-001**, done.
+
+**What was changed.** 42 files, 1242 lines, and nothing but comments
+on case bullets and names of hypotheses.
+
+- *Bullets.* 272 had an empty comment and about 40 more a one-word one
+  (`->`, `mp`, `pos`, `neg`, `lhs`). Each now says what the bullet
+  proves.
+- *Names.* Every `gg`, `qq`, `hh`, `kk`, `ff`, `jjj`, `mm`, `ss`,
+  `tt`, `xx`, `dd`, `ll`, `vv`, and every `h1`, `h2`, `h3`, `h0`,
+  `h'`, is renamed for what it says.
+
+**The conventions, so that he can keep to them.**
+
+| In a comment | Means |
+|---|---|
+| `(⇒) …`, `(⇐) …` | the two directions after `constructor` on an `↔` |
+| `case a ≤ b` | one case after `rcases` or `by_cases` |
+| `base: …`, `step: …` | the two parts of an induction |
+| `x ∈ S` | the bullet proves that statement (one half of an "and") |
+
+| Name | Says |
+|---|---|
+| `hxS`, `hxnS` | `x ∈ S`, `x ∉ S` |
+| `hab`, `hba` | `a ≤ b`, `b ≤ a` |
+| `hlt`, `heq`, `hgt` | `a < b`, `a = b`, `b < a` |
+| `hboth` | an "and" not yet taken apart |
+| `himp` | an implication waiting for its hypothesis |
+| `hex` | an "there exists" |
+| `heq` in algebra | the equation being rewritten step by step |
+| `hxEmpty`, `hxUniv` | `x ∈ ∅`, `x ∈ univ` |
+
+**Three things found on the way.**
+
+1. *Sets and pairs had been introduced under element or hypothesis
+   names.* In `Powerset.lean` a set was `x` and its elements `xx`;
+   they are now `A` and `x`. In `GeneratedSet.lean` and
+   `Membership.lean` a set was `hS`, `sX` or `hSX`; now `S`. In
+   `Relation.lean` a pair was `hXxY`; now `p`. This is the variable
+   rule of `AGENTS.md`.
+2. *Shadowing.* In several proofs an inner `rcases … with hl | hr`
+   hid outer `hl`, `hr` of a different meaning (the case he met in
+   Q266). Each now has its own name.
+3. *`have` lines that are never used* were left in place and only
+   renamed (for example `hnba` in `Incomparable.ne`, `hsame` in
+   `sub_sub`). Removing a step is a change to his proof and was not
+   asked for.
+
+**What was not changed.** No statement, no proof step, no line count:
+every file has as many lines added as removed, so line numbers
+recorded elsewhere (SET-005) still hold. A lone `h` was left alone.
+Names that already said something were kept.
+
+**Checks.** `lake build`: "Build completed successfully (228 jobs)".
+Every file under `tests/`: no error. `check_conventions.py`: PASS.
+`proof_status.py`: 587 of 939, as before. A scan for empty bullets and
+placeholder names under `Aim/`: none left. No changed line is a
+declaration.
+
+**Method**, for the record: two small scripts in the session
+scratchpad, one to print the proofs concerned and one to apply a list
+of comments and renames by line range; each file was built after it
+was patched. They are not in the repository.
+
+**Caution.** `Aim/Functions/Theorems/Graph.lean` and `Image.lean`
+were touched (comments, and three names). His other session works on
+functions; if it has changed the same lines, the merge will ask.
+
+**Git.** Not staged, not committed.
+
+**Status:** done; not committed.
+
+### Q279. "The formalization of Bruckner got accidentally committed to this repo. can you move the files and folders up and over to formalized mathematics in the correct place and commit there and remove them from here." (13 December 2026)
+
+His instruction; Claude moved the files and made one commit in each
+repository. Nothing was pushed.
+
+**What was here.** 737 files: `validation/mathlib/Bruckner/` and
+`validation/mathlib/Bruckner.lean`, added by 33 commits (`ca433d5`
+through `369eb0b`, all of 13 December 2026). 732 Lean files, three
+notes (`SOURCE`, `REPRESENTATION`, `PROGRESS`) and two coverage files.
+They import only Mathlib and each other. The local branch was 12
+commits behind the remote, and those 12 were more Bruckner; the move
+used the remote's latest state.
+
+**Where they went.** The other repository,
+`F:\repos\formalized-mathematics`, lays books out as
+`<Author>/<Book>/…` with `<Author>.lean` at the root, and its own
+`Bruckner/PROMPT.md` names `Bruckner/ElementaryRealAnalysis/` and
+`Bruckner.lean`. So:
+
+| From (this repository) | To (formalized-mathematics) |
+|---|---|
+| `validation/mathlib/Bruckner/**` | `Bruckner/**` |
+| `validation/mathlib/Bruckner.lean` | `Bruckner.lean` |
+
+No file needed editing: module names start at `Bruckner.` in both.
+
+**Commits.**
+
+- There: `2bdbf72`, "Bruckner: bring in Elementary Real Analysis from
+  AdventuresInMathematics", 737 files added. That branch is 55 commits
+  ahead of its remote (54 were already unpushed).
+- Here: local `main` was fast-forwarded to the remote, then `f2ce2d8`,
+  "Remove the Bruckner formalization, which belongs in
+  formalized-mathematics", 737 files deleted. `main` is 1 ahead of the
+  remote.
+
+**Checks.** Every one of the 737 files staged there had the same
+content hash as its source here (compared before committing). Only
+the Bruckner deletions were staged here; the uncommitted work of
+STYLE-001, `TODO.md` and these notes was left as it was.
+`check_conventions.py` here: PASS, 250 files (it had counted 618 with
+Bruckner present).
+
+**Not done, on purpose.**
+
+- *History.* The 33 commits stay in this repository's history; the
+  other repository has the files as one commit. Rewriting history was
+  not asked for.
+- *Lean was not run on the Bruckner files.* The prompt file there
+  says they were written without compiling.
+- *The lakefile there was not changed.* The prompt says to leave Lake
+  configuration alone. One consequence: the root `build.sh` there
+  builds every root `.lean` file that has no `build.sh` of its own
+  folder, so it will now ask for `lake build Bruckner`, which is not
+  a registered library. The repository-wide build script will stop
+  there until Bruckner is registered or given entry points.
+
+**To watch.** The agent that wrote the files committed them to this
+repository's remote from somewhere other than this folder. If it runs
+again with the same setting it will add them here again.
+
+**Status:** done; neither repository pushed.
+
+### Q280. "Push both" (13 December 2026)
+
+Both pushed, on his word.
+
+- `AdventuresInMathematics`: `main`, `369eb0b..f2ce2d8` (the one
+  removal commit).
+- `formalized-mathematics`: `main`, `a596cf6..2bdbf72`: the Bruckner
+  commit and the 54 commits that were already waiting there (Abbott,
+  Rudin and the others).
+
+Both branches are level with their remotes. The uncommitted work here
+(STYLE-001, `TODO.md`, these notes) was not part of the push.
+
+**Status:** done.
+
+### Q281. "Between.lean is complete" (13 December 2026)
+
+Checked `Aim/OrderTheory/Between.lean`.
+
+**It is complete.** Three lemmas, no `sorry`:
+`StrictlyBetween.between`, `Between.le`, `StrictlyBetween.lt`.
+`lake build Aim.OrderTheory.Between`: "Build completed successfully
+(8 jobs)". `#print axioms` on each: `propext` for the two strict ones and none
+for `Between.le`; no `sorryAx`, so none rests on a
+hole further down (`le_of_lt`, `le_trans` and `lt_trans` are all
+proved).
+
+**Form.** Each proof opens its definition by name
+(`rw [StrictlyBetween] at h`, `rw [Between]`) and then cites one
+lemma. Nothing closes by unfolding. This is the form SET-005 asks
+for.
+
+**Three small remarks, none of them an error.**
+
+1. The two new bullets at lines 47 and 49 have an empty comment.
+   By the convention of Q278 they would read `a ≤ c` and `c ≤ b`.
+2. The last line of each proof is `apply`, where the term given
+   already is the whole goal. `exact` says that more plainly; `apply`
+   is for when something is left to prove.
+3. The statements assume `[TotalOrder X]`. His own proofs go through
+   unchanged with `[Preorder X]` (checked in scratch `Btw.lean`):
+   they use only `le_of_lt`, `le_trans` and `lt_trans`, which are
+   preorder lemmas. The assumption is part of the statement, so
+   whether to weaken it is his decision; `Bounds/Completeness.lean`
+   imports this file and would still work, since a total order is a
+   preorder.
+
+**Counts.** `proof_status.py`: OrderTheory 97 of 218 without a hole
+(94 before); total 590 of 939.
+
+**Status:** verified.
+
+### Q282. "update the bullets in Between.lean proofs" (13 December 2026)
+
+His instruction; Claude edited two comment lines in
+`Aim/OrderTheory/Between.lean`, in `StrictlyBetween.between`:
+
+- line 47: `. -- a ≤ c, from a < c`
+- line 49: `. -- c ≤ b, from c < b`
+
+The other two proofs have no bullets. Nothing else was changed. The
+file builds.
+
+**Status:** done; not committed.
+
+### Q283. "How do I use densely ordered here?" (`nonempty_Icc_iff`, second direction) (13 December 2026)
+
+In `Aim/OrderTheory/Intervals.lean`. His first direction is done
+(take the element out, `mem_Icc_iff.mp`, `le_trans`). In the second he
+has `hran : a ≤ b`, the goal `∃ x, x ∈ Icc a b` after `rw [Nonempty]`,
+and a `have []` left unfinished.
+
+**Dense order is not needed here, and could not be used.** The
+statement assumes only `[Preorder X]`; there is no `[DenselyOrdered X]`
+to draw on (the budget point of Q256). And it is not needed because a
+*closed* interval contains its endpoints. The witness is `a` itself:
+
+- `a ≤ a` by reflexivity, `le_refl a`;
+- `a ≤ b` is the hypothesis `hran`.
+
+`b` works as well. The natural numbers show the theorem cannot need
+density: `Icc 3 4` is nonempty and nothing lies strictly between 3
+and 4.
+
+**Giving a witness to a "there exists" goal.** This is the step he
+has not written before in this shape:
+
+| Line | Goal after |
+|---|---|
+| `rw [Nonempty]` (written) | `∃ x, x ∈ Icc a b` |
+| `refine ⟨a, ?_⟩` | `a ∈ Icc a b` |
+| `rw [mem_Icc_iff]` | `a ≤ a ∧ a ≤ b` |
+| `constructor`, then one line each | done |
+
+`refine ⟨a, ?_⟩` says: the witness is `a`, and the `?_` is what is
+left to prove about it. It is the reverse of
+`obtain ⟨x, hx⟩ := h`, which takes a witness out. Checked in scratch
+`Icc.lean`.
+
+**Where dense order is used: the open interval.** `Ioo a b` leaves
+out both endpoints, so from `a < b` alone there is no witness to
+name. `DenselyOrdered` (in `Bounds/Completeness.lean`, line 135)
+supplies one:
+
+`DenselyOrdered.dense a b : a < b → ∃ c, StrictlyBetween a c b`
+
+Use: `obtain ⟨c, hac, hcb⟩ := DenselyOrdered.dense a b hlt`, then `c`
+is the witness. The statement of such a theorem must carry
+`[DenselyOrdered X]` in its brackets. Checked. No
+`nonempty_Ioo_iff` is declared in the file at present.
+
+**Status:** answered with the witness and the tool; the lines left to
+him.
+
+### Q284. "Inclusion:" (`lt_iff_subset_and_not_subset`, `apply PartialOrder hlt`) (13 December 2026)
+
+His attempt, in `Aim/OrderTheory/Inclusion.lean`: `constructor`,
+`intro hlt`, `apply PartialOrder hlt`.
+
+**The error** (scratch `Incl.lean`):
+
+> Application type mismatch: The argument `hlt` has type `S < T` of
+> sort `Prop` but is expected to have type `Type ?u`
+
+**Why.** `PartialOrder` is not a lemma. It is the *class*: the name
+of the kind of structure, a function from a type to "the data of a
+partial order on it". `PartialOrder (Set X)` makes sense;
+`PartialOrder hlt` asks for a partial order *on a proof*, which is
+what the message says. The idea behind the attempt is right: the fact
+he wants is one of the laws packed inside the partial order. A law is
+cited by the name of its field, not by the name of the class.
+
+**The law he wants.** A partial order extends a preorder, which
+includes `IsLTIffLENotLE` (`OrderRelations.lean`, line 35):
+
+`IsLTIffLENotLE.lt_iff_le_not_le : ∀ a b, a < b ↔ a ≤ b ∧ ¬b ≤ a`
+
+He has used it himself in `Orders/Preorder.lean`
+(`rw [IsLTIffLENotLE.lt_iff_le_not_le]`). It is an `↔`, so it is used
+with `rw`.
+
+**The route, checked.**
+
+| Line | Goal after |
+|---|---|
+| start | `S < T ↔ S ⊆ T ∧ ¬T ⊆ S` |
+| `rw [IsLTIffLENotLE.lt_iff_le_not_le]` | `S ≤ T ∧ ¬T ≤ S ↔ S ⊆ T ∧ ¬T ⊆ S` |
+| `rw [le_iff_subset, le_iff_subset]` | closed: both sides are the same |
+
+`le_iff_subset` is the theorem just above this one in the file, which
+he proved. Two are needed, one for each `≤` (first-match rule). No
+`constructor` is needed: an `↔` whose two sides can be rewritten into
+each other is proved by rewriting. With `constructor` the same two
+rewrites go `at hlt` in the first direction and on the goal in the
+second.
+
+**To find the laws inside a class:** `#print PartialOrder` lists what
+it extends; `#print Preorder` and `#print IsLTIffLENotLE` go down to
+the fields. The field name with the class name in front is the lemma.
+
+**Status:** answered with the lemma name; the lines left to him.
+
+### Q285. "Why isn't this what I use: `lt := fun S T => S ⊆ T ∧ ¬T ⊆ S`" (13 December 2026)
+
+Follow-up to Q284. He points at the line of the instance in
+`Inclusion.lean` that defines `<` on sets.
+
+**It is what makes the theorem true, and it can be used.** Two
+separate things stopped it looking usable:
+
+1. *It has no name to cite.* `lt :=` is a field inside an instance,
+   not a declaration. `rw [lt]` gives "Unknown identifier `lt`".
+   `unfold LT.lt` does open it but shows the plumbing:
+   `instPartialOrder.toLT.1 S T ↔ …`. (Scratch `Incl2.lean`.)
+2. *Lean already sees through it.* `S < T` and `S ⊆ T ∧ ¬T ⊆ S` are
+   the same thing by definition, so nothing needs rewriting. The
+   whole theorem is `exact Iff.rfl`. Checked. With `constructor`,
+   each direction is `intro h; exact h`. To make a hypothesis *show*
+   the opened form: `change S ⊆ T ∧ ¬T ⊆ S at hlt`. Checked.
+
+**The two routes compared.**
+
+| | Uses | Holds because |
+|---|---|---|
+| Q284: `rw [IsLTIffLENotLE.lt_iff_le_not_le]`, `rw [le_iff_subset, le_iff_subset]` | a law of every partial order, then his own theorem | the laws |
+| This one: `exact Iff.rfl` | the instance's definition directly | how the instance happens to be written |
+
+**Which to use (Claude's recommendation, his decision).** For *this*
+theorem the direct route is the honest one. The theorem's job is to
+give that line of the instance a name. It is the same role
+`mem_Icc_iff` has for `Icc`: the one place that looks inside the
+definition, so that every later proof cites
+`lt_iff_subset_and_not_subset` and none looks inside the instance
+again. His `le_iff_subset` just above already works this way
+(`exact hsub`).
+
+**The general point.** A definition gives two things: the fact, and
+(if it is a `def` or `theorem`) a name to cite. A field of an
+instance gives only the fact. That is why each instance is followed
+by small "it is what it says" theorems: `le_iff_subset`,
+`lt_iff_subset_and_not_subset`.
+
+**Status:** answered; the choice of route left to him.
+
+### Q286. "this one took some thinking" (`isUpperBound_iff_forall_subset`, his proof) (13 December 2026)
+
+He pasted a finished proof for `Aim/OrderTheory/Inclusion.lean`.
+
+**It is correct.** Compiled as written in scratch `UB.lean`;
+`#print axioms`: `propext`, `Quot.sound`, no `sorryAx`.
+
+**The file on disk still has `sorry` at this theorem** (line 99) at
+the time of checking, so the proof was not yet saved there.
+
+**Why it took thinking.** Everything is one level up. The "set" is a
+collection `C`, its "elements" are sets `S`, and `≤` between them is
+`⊆`. Opened, `IsUpperBound C T` is `∀ S, S ∈ C → S ≤ T`. The right
+side is `∀ S, S ∈ C → S ⊆ T`. The two differ in one symbol, so each
+direction is: open the definition, hand over `S` and its membership,
+translate with `le_iff_subset`. He found exactly that.
+
+**Remarks, none an error.**
+
+1. *The second direction is the tighter one.* `hmem S hsc` feeds the
+   set and the membership in one step. The first direction does the
+   same in three lines (`have hhh := hub S`, `intro hinclus`,
+   `have gg := hhh hinclus`); it can take the second's shape:
+   `intro hub S hSC`, open, `exact le_iff_subset.mp (hub S hSC)`.
+   Checked. A hypothesis of the form `∀ S, S ∈ C → …` is a function
+   of two arguments: the set, then the proof of membership.
+2. *Two names say the opposite of what they hold.* `hinclus` is a
+   membership (`S ∈ C`), and `hmem` is the "for every member"
+   statement. By the convention of Q278: `hSC` for `S ∈ C`, `hall`
+   for the for-all. `hhh` and `gg` are placeholders.
+3. The two bullets have empty comments: `(⇒)` and `(⇐)`.
+
+**Next.** `isLowerBound_iff_forall_subset` is the mirror image: same
+steps, `T ⊆ S` in place of `S ⊆ T`.
+
+**Counts.** `proof_status.py` on the files as saved: OrderTheory 104
+of 218 without a hole (97 at Q281); total 597 of 939.
+
+**Status:** verified.
+
+### Q287. "Could I use order dual to prove this based on the last theorem proved? `isLowerBound_iff_forall_subset`" (13 December 2026)
+
+**No, not from `isUpperBound_iff_forall_subset` as it is stated.**
+Tried in scratch `Dual.lean`:
+`exact isUpperBound_iff_forall_subset (X := OrderDual X)` gives
+
+> Type mismatch … has type
+> `IsUpperBound ?C ?T ↔ ∀ (S : Set (OrderDual X)), S ∈ ?C → S ⊆ ?T`
+> but is expected to have type
+> `IsLowerBound C T ↔ ∀ (S : Set X), S ∈ C → T ⊆ S`
+
+**Two reasons.**
+
+1. *The wrong thing gets dualized.* In that theorem `X` is the type
+   of the *elements*. The ordered type is `Set X`, and it is not a
+   variable of the theorem, so there is nothing to set to its dual.
+   `Set (OrderDual X)` is still ordered by inclusion, the same way
+   round.
+2. *The right side is written with `⊆`.* The dual turns `≤` round.
+   It does not touch `⊆`, which is a fixed relation on sets. So even
+   with the left side turned into a lower bound, the right side would
+   still say `S ⊆ T`.
+
+**What the dual needs** (from the header of `OrderDual.lean`): a
+theorem about an *arbitrary* ordered type `X` with `[LE X]`, stated
+only with `≤` and the order notions. Then `(X := OrderDual X)` turns
+every `≤` round at once. The theorems of `Bounds/Bounds.lean` have
+that form. The theorems of `Inclusion.lean` do not: each is about one
+particular order and translates `≤` into `⊆`.
+
+**Why nothing is lost here.** Stated for an arbitrary order, this
+theorem is `IsUpperBound S a ↔ ∀ x, x ∈ S → x ≤ a`, which is the
+definition. All its content is the translation of `≤` to `⊆`, and
+that is the part with no dual. (Reading that definition in the dual
+of `Set X` does compile, scratch `Dual2.lean`, but the hypothesis
+then displays `x ≤ T` meaning `T ⊆ x`, and it closes only because
+Lean sees through the instance. Longer than the direct proof and
+harder to read; not recommended.)
+
+**What to do.** The mirror proof: his proof of the upper theorem with
+`IsLowerBound` for `IsUpperBound`. The lines are otherwise the same,
+`le_iff_subset.mp` and `.mpr` included, because `T ≤ S` becomes
+`T ⊆ S` by the same lemma. Checked.
+
+**The same will hold further down the file.** "The union is the
+least upper bound" and "the intersection is the greatest lower bound"
+are mirror statements, but `OrderDual` does not turn `⋃` into `⋂`.
+That duality is complement (De Morgan), a different tool.
+
+**Status:** answered; the proof left to him.
+
+### Q288. His remark: a least upper bound sits between two sets of bounds (13 December 2026)
+
+His words: "I was thinking about lubs and how they were ge those
+below and le those above. IE it sat between 2 sets of bounds.
+everything in the interval to the left is a lower bound of the
+interval to the right and vice versa."
+
+**The picture is right, and it is already in his files under three
+names.** Write `U` for `upperBounds S`.
+
+| His sentence | In the files |
+|---|---|
+| everything on the left is at most everything on the right | `SetBelow S U` (`SetOrder.lean`, line 20) |
+| each `x ∈ S` is a lower bound of `U`; each `b ∈ U` is an upper bound of `S` | `setBelow_iff_upperBounds`, `setBelow_iff_lowerBounds` (the same fact read from either side) |
+| the supremum is ≥ those below and ≤ those above | the two halves of `IsLUB S a`: `a ∈ U`, and `a ≤ b` for every `b ∈ U` |
+
+`SetBelow S (upperBounds S)` holds for every `S`, in three lines
+(scratch `Lub.lean`).
+
+**One step further than he said.** The supremum is on the boundary
+from *both* sides at once: the least upper bound of `S` is the
+greatest lower bound of `U`.
+
+`IsLUB S a → IsGLB (upperBounds S) a`
+
+Checked in scratch (preorder; no completeness needed). So
+`sup S = inf (upper bounds of S)`, and the mirror
+`inf S = sup (lower bounds of S)`. Neither is a declared theorem in
+the files at present.
+
+**He has already used it.** `exists_isGLB` in
+`Bounds/Completeness.lean` is this picture as a proof: to get an
+infimum of `S`, take the supremum of `lowerBounds S`. The comment he
+wrote there says so.
+
+**Two cautions about "interval".**
+
+1. `S` need not be an interval; any set works. `U` is always closed
+   upward.
+2. The two sides can share a point, and at most one in a partial
+   order: an element of `S` that is also an upper bound of `S` is
+   the greatest element of `S`, and then it is the supremum.
+   Otherwise the supremum lies in `U` and not in `S` (`Ioo 0 1` and
+   `1`).
+
+**Where the picture leads.** Take the gap between the two sides as
+the *definition* of a number and it is a Dedekind cut. State
+"whenever `A` lies below `B`, some `c` lies between" as an axiom and
+it is the cut form of completeness, equivalent to the
+least-upper-bound form in a total order. Both are in the plan for
+the constructions of the reals; nothing is started by this note.
+
+**Status:** remark recorded; no change to files or backlog.
+
+### Q289. His remark: "The GLB and LUB are effectively 'Middle Bounds'" (13 December 2026)
+
+Yes, with one adjustment: each is the middle of a *different* pair.
+
+| | lies between |
+|---|---|
+| `sup S` | `S` and `upperBounds S` |
+| `inf S` | `lowerBounds S` and `S` |
+
+So the full line, left to right, is
+`lowerBounds S ≤ inf S ≤ S ≤ sup S ≤ upperBounds S`
+(for nonempty `S`; for the empty set every element is both kinds of
+bound and the line collapses). "Least upper" and "greatest lower"
+name the same position from one side each; "middle" names it from
+both.
+
+**Status:** remark recorded.
+
+### Q290. Which order relations are primitive and which are derived (13 December 2026)
+
+His words: "Order Relations has < <= ie, the primitive relations on
+order. Under order theory is also derived relations derived from the
+primitive order relations: Min, Max, Unique, Different (not in there
+but if unique is there it is), Applied Relations, Between, Greater,
+Least correct?"
+
+**Mostly right, three corrections.**
+
+1. `≤` is the one primitive. `<` is a second symbol tied to it by
+   `IsLTIffLENotLE` (`a < b ↔ a ≤ b ∧ ¬ b ≤ a`). Neither symbol is
+   defined in `OrderRelations.lean`; the file holds the laws on them.
+2. "Unique" and "Different" are not order relations. Unique is two
+   theorems, `IsGreatest.unique` and `IsLeast.unique`, stated with
+   `=`. `≠` is the negation of equality and is defined nowhere in
+   `Aim/OrderTheory`.
+3. Nothing is named "Applied Relations". The nearest are
+   `Inclusion.lean` (`⊆` as the `≤` on sets) and `OrderDual.lean`.
+
+**The derived things are of different kinds.**
+
+| Kind | Names |
+|---|---|
+| operations `X → X → X` | `max`, `min` |
+| two elements | `Comparable`, `Incomparable` |
+| three elements | `Between`, `StrictlyBetween` |
+| an element and a set | `IsUpperBound`, `IsGreatest`, `IsLeast`, `IsLUB`, `IsGLB`, `IsMaximal`, `IsMinimal` |
+| two sets | `SetBelow`, `SetStrictlyBelow`, `EgliMilner` |
+| sets built from the order | `Icc`, …, `upperBounds`, `lowerBounds` |
+| a property of a set | `BddAbove`, `IsChain`, `IsAntichain` |
+
+"Greater, Least" are `IsGreatest` and `IsLeast`; they are not `max`
+and `min`, which are functions of two elements and need
+`LEDecidable`.
+
+**Status:** answered.
+
+### Q291. "I don't understand why different is not an implication from order theory" (13 December 2026)
+
+His argument: two items ordered so that one is before the other must
+be different, since identical objects share all properties.
+
+**He is right, and it is `ne_of_lt`** (`Orders/Preorder.lean`, line
+37, proved). His argument is its proof: if `a = b` then `a < b`
+becomes `b < b`, which `lt_irrefl` forbids. What order theory cannot
+do is *define* `≠`, because the implication runs one way only.
+
+| Statement | Holds in |
+|---|---|
+| `a < b → a ≠ b` | every preorder |
+| `Comparable a b → a ≠ b` | false: `Comparable a a` holds |
+| `a ≠ b → a < b ∨ b < a` | a total order only (`ne_iff_lt_or_gt`, open) |
+
+In a partial order `{1}` and `{2}` under `⊆` are different and
+incomparable. In a bare preorder two different elements can be below
+each other (the integers ordered by absolute value: `2` and `-2`).
+Antisymmetry is the axiom that removes that case: Leibniz gives
+"identical implies same properties" free of charge; "the order cannot
+tell them apart implies identical" is `IsLEAntisymm`.
+
+**Status:** settled.
+
+### Q292. His remark: chains, uncountable chains, "everything ordered by the same thing" (13 December 2026)
+
+His words: "Uncountable chains or more apt sub chains from something
+that is uncountable bother me a bit. ... things having and order -vs-
+things having a cohenrent or consistent or same or similar. Not sure
+how to express it but everything ordered by the same 'thing'".
+
+**One example joins chains, intervals and uncountability.** For each
+real `r` let `S_r = {q ∈ ℚ : q < r}`. These lower rays form a chain
+under `⊆`, with one member for each real: an uncountable chain of
+subsets of a countable set. Dedekind's construction is this chain.
+
+**Three things "ordered by the same thing" could mean.**
+
+1. *Inherited order.* A chain is a subset on which the ambient order
+   is already total (`IsChain`). Compare the well-ordering of `ℝ`,
+   which has nothing to do with `<`.
+2. *Order pulled back along a map.* `a ≤ b` when `f a ≤ f b`: one
+   ruler `f` ranks everything. A preorder in general; a partial order
+   when `f` is injective.
+3. *Same order type.* An order-preserving bijection between two
+   chains.
+
+**Size is not what removes "the next element".** Well-ordered (every
+nonempty subset has a least element; can be uncountable and still
+walked step by step), dense (`ℚ` is countable and dense), complete
+(separates `ℝ` from `ℚ`).
+
+**Status:** remark recorded. Which of the three he means is not
+settled. `isChain_sUnion` in `Chains.lean` is stated and open.
+
+### Q293. His remark: completeness adjoins the two endpoints and makes `(a,b)` well ordered (13 December 2026)
+
+His words: "It's like a way to turn a non-well ordered subset to a
+well ordered subset by adjoining 2 points ie [glb]U(a,b)U[lub]".
+
+**The idea is right; "well ordered" is the wrong name.** `[a,b]` is
+not well ordered: its subset `(a,b)` still has no least element.
+Adjoining the endpoints gives the set a least and a greatest element:
+
+- `(a,b)`: `IsGLB (a,b) a` holds, `IsLeast (a,b) a` fails.
+- `[a,b]`: `IsLeast [a,b] a` and `IsGreatest [a,b] b` hold.
+
+**The parallel he sensed.**
+
+| | every nonempty subset ... |
+|---|---|
+| well ordered | has a *least element* |
+| complete | that is bounded below has a *greatest lower bound* |
+
+Completeness is the weaker promise: the bound exists and need not
+belong to the subset. It is a property of the ambient order. In `ℝ`
+the point `a` was always there. In `ℚ`, `{q : q² < 2}` has no least
+upper bound at all; that point is created by building `ℝ`. The name
+for what `[a,b]` has and `(a,b)` lacks is compactness, later.
+
+**Status:** settled.
+
+### Q294. His remark: "the real numbers are the promises of algorithms" (13 December 2026)
+
+His words: "Sort of all the possible values of convergence even if
+you cant actually know thier actual values."
+
+**Right in form, wrong in one word.** In the Cauchy construction a
+real number *is* a convergent process: a class of rational sequences
+whose terms crowd together. But an algorithm is a finite text, so
+there are countably many, and uncountably many reals.
+
+| Layer | Example | Size |
+|---|---|---|
+| computable | `√2`, `π`, `e` | countable |
+| definable, not computable | Chaitin's constant | countable |
+| no finite description | (none can be named) | the rest |
+
+So: the reals are the promises of *all* sequences, including those
+nobody could specify. Completeness does not ask whether the process
+can be carried out.
+
+**Status:** remark recorded.
+
+### Q295. "I bet that is where uncountability comes from" (13 December 2026)
+
+Said of the numbers that no algorithm defines.
+
+**The other way round.** Uncountability is the cause; those numbers
+are the consequence.
+
+- *Cause:* Cantor's diagonal argument. Given any list of reals, build
+  a number whose `n`th digit differs from the `n`th digit of the
+  `n`th entry. A real is infinitely many independent choices, the
+  same thing as a subset of `ℕ`, and a powerset is strictly bigger
+  than its set.
+- *Consequence, by counting:* countably many finite texts,
+  uncountably many reals.
+
+Where they meet: the diagonal argument run on a list of all
+computable reals gives a number that is not computable, because
+producing that list is the halting problem.
+
+**Status:** settled.
+
+### Q296. "In a math universe without AOC is it possible to construct the reals?" (13 December 2026)
+
+**Yes.** Dedekind cuts, Cauchy classes, uniqueness of the complete
+ordered field, and uncountability all go through in ZF. What is lost
+is behaviour, each of these being consistent with ZF:
+
+- no well-ordering of `ℝ`;
+- `ℝ` a countable union of countable sets;
+- continuity at a point no longer the same as preserving limits of
+  sequences (the proof picks an `xₙ` for each `n`);
+- no basis of `ℝ` over `ℚ`; no non-measurable set (that model needs a
+  large cardinal).
+
+In Lean, `#print axioms name` shows whether `Classical.choice` is
+used. Caveat: excluded middle is derived from it, so it appears for
+any classical case split.
+
+**Status:** answered.
+
+### Q297. Countable choice "as defining a program" (13 December 2026)
+
+His words: "Im fine with countable choice. I always thought of it as
+defining a program."
+
+**That describes the cases where the axiom is not needed.** A rule
+that says which element to take is already the choice function.
+Russell: from pairs of shoes take the left one (a rule); from pairs
+of socks there is no rule (the axiom). Sets of naturals: take the
+least. Sets of rationals: first in a fixed enumeration. Sets of
+reals: nothing singles one out, and this is where countable choice
+works. The axiom gathers infinitely many arbitrary picks into one
+sequence.
+
+**Status:** corrected; led to Q298.
+
+### Q298. "I thought countable choice was like a set comprehension with a predicate" (13 December 2026)
+
+**Two different axioms; the difference is who supplies the rule.**
+
+| | comprehension | countable choice |
+|---|---|---|
+| given | a set `A`, a predicate `P` | nonempty `A₀, A₁, …` |
+| result | `{x ∈ A : P x}` | `x₀, x₁, …` with `xₙ ∈ Aₙ` |
+| decided by | the predicate | nothing written down |
+| status | ZF | an extra axiom |
+
+**Why they were confused:** both occur in the same proof, one after
+the other. Comprehension builds each `Aₙ`; choice picks from each.
+Only the second step uses the axiom.
+
+**Status:** settled.
+
+### Q299. His remark: predicate applications against function applications, and "invocation amounts" (13 December 2026)
+
+**Half right.** A predicate checks a given element; a function must
+produce one. But a predicate is also applied infinitely often with no
+trouble, so the count alone is not it. A proof is a finite text: one
+rule written once covers infinitely many cases; an arbitrary pick
+costs a line each. It is the number of *unruled* invocations that
+matters.
+
+**In the terms of the chapter he is reading.** For a relation `R`:
+
+| for each `n` | a function inside `R` |
+|---|---|
+| exactly one `x` with `R n x` | `R` is its graph; no axiom |
+| at least one `x` with `R n x` | exists only by choice |
+
+Lean states it so: `Classical.axiomOfChoice`, from `∀ x, ∃ y, r x y`
+to `∃ f, ∀ x, r x (f x)`.
+
+**Status:** remark recorded.
+
+### Q300. "where do we stand on order theory proofs" (13 December 2026)
+
+`python scripts/proof_status.py --folder OrderTheory --files`, with
+`lake build Aim.OrderTheory.OrderTheoryAggregator` succeeding: 115
+proved, 103 open, of 218.
+
+- Complete: `OrderRelations`, `Comparability`, `MinMax`, `Between`,
+  `Bounds/Bounds`, `Bounds/Completeness`, `OrderDual`.
+- Partly: `Preorder` 15 of 21, `PartialOrder` 5 of 6, `TotalOrder` 5
+  of 10, `Intervals` 9 of 13, `Inclusion` 13 of 25, `SetOrder` 1 of
+  8.
+- Not started: `MinMaxComparisons` 12, `Chains` 27, `ClosureSystem`
+  29.
+
+**Correction made in the same answer:** three lemmas cited in Q291
+and Q292 are stated and open (`lt_or_gt_of_ne`, `ne_iff_lt_or_gt`,
+`isChain_sUnion`).
+
+**Status:** INT-001 in `TODO.md` brought up to date at his word ("Yes,
+update it"); status changed from planned to active.
+
+### Q301. "How hard is it to do nested intervals using our interval? Or count the points of a sequence in an interval" (14 December 2026)
+
+**Nested intervals: not hard, and it is pure order theory.** Checked
+in scratch against the files as they stand; the proof is about 25
+lines, uses no `sorry`, and `#print axioms` shows `propext` only (no
+choice).
+
+Statement that compiled: `X` a preorder with `IsOrderComplete`; an
+index `I` with a total `≤`; `a b : I → X` with `a` rising, `b`
+falling, and `a i ≤ b i`. Then some `c` lies in
+`Set.iInter (fun i => Set.Icc (a i) (b i))`.
+
+The proof in words: every left endpoint is below every right endpoint
+(compare the two indices); so the set of left endpoints is nonempty
+and bounded above; its least upper bound is in every interval.
+
+| Needed | State |
+|---|---|
+| `Icc`, `mem_Icc_iff` | proved |
+| `iInter`, `mem_iInter_iff` | proved |
+| `IsOrderComplete`, `IsLUB.mem_upperBounds`, `IsLUB.le_of_mem_upperBounds` | proved |
+| `Icc_subset_Icc_iff`, to pass from "each interval inside the last" to the endpoints | open, the one he is on |
+| "rising" and "falling" as named definitions (monotone, antitone) | not in the project; listed "not agreed" under ORD-002 |
+| from step `n → n+1` to all `i ≤ j` | an induction on the naturals, only if nesting is stated step by step |
+
+Not order theory: that the intersection is a *single* point. That
+needs the lengths `b n - a n` to shrink, so subtraction and the
+Archimedean property (ANA-001).
+
+**Counting: the number is hard, the three counts analysis uses are
+easy.**
+
+- *How many* indices `n` have `x n ∈ I`: the set is
+  `preimage x I`, which exists, but its size needs finite sets and a
+  count. That is CARD-001: planned, five decisions open, no Lean.
+- *Eventually* (`∃ N, ∀ n ≥ N, x n ∈ I`), *frequently*
+  (`∀ N, ∃ n ≥ N, x n ∈ I`) and *finitely often* (eventually not):
+  each is one line with `≤` on the index and no cardinality. The
+  pigeonhole step of Bolzano–Weierstrass (frequently in `S ∪ T`
+  gives frequently in `S` or in `T`) compiled in scratch in 20
+  lines; it uses excluded middle.
+
+Two things to keep apart: indices against values (a constant sequence
+has infinitely many indices in the interval and one point), and that
+`Aim/Analysis/Sequences.lean` is an empty file, so "sequence" has no
+definition yet; a function from the index is enough for all of the
+above.
+
+**Status:** answered; nothing written under `Aim/`, no backlog item
+added. Scratch file not kept in the repository.
+
+### Q302. "add monotone and antitone to order theory" (14 December 2026)
+
+Written by Claude at his request:
+`Aim/OrderTheory/Monotone.lean`, imported by the aggregator.
+
+| Name | Says |
+|---|---|
+| `Monotone f` | `∀ a b : X, a ≤ b → f a ≤ f b` |
+| `Antitone f` | `∀ a b : X, a ≤ b → f b ≤ f a` |
+| `monotone_iff`, `antitone_iff` | each definition by name; open, his to prove |
+
+**Choices made, to be undone if he disagrees.**
+
+- Only `[LE X] [LE Y]` is asked for ("Bare order"). The two types may
+  differ.
+- `a` and `b` are explicit, as in `IsUpperBound`. So a hypothesis
+  `hf : Monotone f` is used as `hf a b hab`. Mathlib makes them
+  implicit and writes `hf hab`.
+- The names are Mathlib's. Davey and Priestley, 1.34 (i), say
+  "order-preserving (or, alternatively, monotone)" and have no name
+  for antitone.
+- Not strict: a constant function is both. `StrictMono` and
+  `StrictAnti` are not added.
+
+**Left out on purpose:** composition (the function layer is still
+parked), the link to `IsMonotoneOperator` in
+`Induction/GeneratedSet.lean` (the same condition for set-valued
+operators, with `⊆` written out), and every nested-interval statement.
+
+**Status:** `lake build Aim.OrderTheory.OrderTheoryAggregator`
+succeeds; `check_conventions.py` passes. Two new open proofs; the
+folder is 115 proved and 105 open of 220. Recorded under ORD-002 in
+`TODO.md`.
+
+### Q303. "What do I have left to fully construct N" (14 December 2026)
+
+**In the narrow sense nothing: `N` is constructed.** The contract, the
+model `LeanNat` and its certificate are complete, and
+`#print axioms` on the certificates shows no open proof beneath them
+(`NaturalNumbers LeanNat` and `TotalOrder N`: `propext`;
+`CommSemiring N` and `AddCancelCommMonoid N`: no axiom).
+`lake build Aim.NumberSystems.NumberSystemsAggregator` succeeds;
+`proof_status.py` counts 78 proved and 7 open of 85.
+
+**What is left, in three tiers.**
+
+1. *Stated and open (8).* The seven in
+   `Theorems/Exponentiation.lean` (`pow_one`, `one_pow`,
+   `zero_pow_succ`, `pow_add`, `mul_pow`, `pow_mul`, `pow_two`), and
+   `recursion` in `PeanoSystem/Theorems/Recursion.lean`, which waits
+   on `total_and_singleValued_iff` in `Functions/Theorems/Graph.lean`.
+2. *Landau's Chapter I not yet stated.* By the record in NAT-001, 9
+   of his 36 theorems are in the files in some form (5, 6, 8, 29, 30,
+   31, and 10, 17, 19 for `≤`). Not stated: Theorems 1 to 3, 4, 7, 9;
+   everything about `<` (10 as "exactly one of three", 11 to 16, 18,
+   20 to 26); Theorem 27, the least-element principle, and strong
+   induction after it; Theorem 28; Theorems 32 to 36.
+3. *Beside the book, not written.* Stage 0 (the Peano system as a
+   triple, and the three non-examples showing the axioms
+   independent); stages 2 and 3 (the iteration theorem and the
+   isomorphism of two Peano systems from the project's own
+   `recursion`; `LeanNatCast.lean` has the isomorphism with `LeanNat`
+   through Lean's recursion); decision 6 of NAT-001. The Zermelo
+   construction and the counting numbers are five files with a title
+   and no declaration; Zermelo waits on SET-002. NAT-002 is deferred.
+
+**What other subjects wait for:** Theorem 27 and strong induction
+(CARD-001), and the `<` theorems (indices of sequences).
+
+**Not checked today:** the root `lake build` and the validation
+package, both recorded as unconfirmed in NAT-001 on 10 December.
+
+**Status:** answered; no file under `Aim/` and no backlog entry
+changed.
+
+### Q304. "If I didnt prove landaus theorems how do I have addition and multiplication?" (14 December 2026)
+
+**Because `+` and `*` were assumed and supplied, not derived.** Two
+places:
+
+1. *The contract assumes them.* `NaturalNumberAddition N` has `Add N`
+   as data and the two equations `add_base` (`a + 0 = a`) and
+   `add_succ` (`a + succ b = succ (a + b)`) as fields.
+   `NaturalNumberMultiplication N` does the same with `mul_base` and
+   `mul_succ`. This is decision 10 of NAT-001 (3 December).
+2. *The model supplies them.* The `LeanNat` certificate writes
+   `add := Nat.add` and `mul := Nat.mul`. Lean defines those by
+   recursion on its inductive type `Nat`, and three of the four
+   equations close by `rfl` because they are the defining clauses.
+
+**What he did prove** are the laws, from the equations and induction:
+Theorems 5, 6, 8 and 29 to 31 with their helper lemmas.
+
+**What Theorems 4 and 28 would add.** From the Peano axioms alone,
+with no `+` given: (A) at most one operation satisfies the two
+equations; (B) one exists. So what is borrowed today is *recursion*,
+from Lean's kernel. The same debt is the open `recursion` in
+`PeanoSystem/Theorems/Recursion.lean`.
+
+**Where the debt comes due.** A construction that is not an inductive
+type has no built-in recursion: for the Zermelo numerals `+` and `*`
+would have to come from Theorems 4 and 28 or from the iteration
+theorem. Uniqueness (A) is also what says two models cannot disagree
+about `+`.
+
+**Status:** settled.
+
+### Q305. "Define a sequence and a cauchy sequence in Aim/Analysis/Sequences/ ... In MetricSpaces create a Sequence folder" (14 December 2026)
+
+**His words.** "Define a sequence and a cauchy sequence in
+Aim/Analysis/Sequences/ Sequences.lean and CauchySequences.lean. You will
+need to create the Sequence directory and Move the sequence file and wire
+it in. These sequences are absolute value sequences. In MetricSpaces
+create a Sequence folder and inside it a CauchySequence.lean file. We
+will study sequenes in and out of metric spaces. Hence the
+seperation/duplication"
+
+Written by Claude at his request. Three definitions, no statement, no
+open proof.
+
+| Name | File | Says |
+|---|---|---|
+| `Sequence N X` | `Aim/Analysis/Sequences/Sequences.lean` | an `abbrev` for `N → X`, with `[NaturalNumbers N]` |
+| `Sequence.IsCauchy a` | `Aim/Analysis/Sequences/CauchySequences.lean` | `∀ ε, 0 < ε → ∃ k, ∀ m n, k ≤ m → k ≤ n → abs (a m - a n) < ε`, for `a : Sequence N R`, `R` an ordered field |
+| `MetricSpace.IsCauchy a` | `Aim/MetricSpaces/Sequence/CauchySequence.lean` | the same with `dist (a m) (a n) < ε`, for `a : N → X`, `X` a metric space |
+
+`Aim/Analysis/Sequences.lean` was moved with `git mv` to
+`Aim/Analysis/Sequences/Sequences.lean`. Each new folder has its
+aggregator (`SequencesAggregator.lean`, `SequenceAggregator.lean`), and
+the Analysis and Metric Spaces aggregators import them.
+
+**Sources read.** Abbott, *Understanding Analysis*, Definition 2.2.1
+(p. 42) for a sequence and Definition 2.6.1 (p. 66) for a Cauchy
+sequence with the absolute value. Sutherland, Definition 6.27 (p. 68),
+for the metric one. Ó Searcóid, Definition 6.8.1 (p. 94), states it with
+balls and tails; that form is not written.
+
+**Choices made, to be undone if he disagrees.**
+
+- The index is the project's natural numbers, by his decision of
+  10 December (Q116). The threshold index is `k`, because `N` is the
+  type.
+- `Sequence` is an `abbrev`, not a `def`: a sequence is applied as a
+  function, and `range a` and `Monotone a` accept it. `Sequence N X` asks
+  for `[NaturalNumbers N]`, so the name cannot be used with another index
+  type.
+- `Sequence N X` is for any `X`. "Absolute value sequences" was read as:
+  the notions in this folder measure with `abs`. The values are in an
+  ordered field where a definition needs them, as in `Sequence.IsCauchy`.
+- Two definitions with the same last name, each in the namespace of its
+  type, as with the two `IsOpen`. The name `IsCauchy` is the one used in
+  the sketches of 7 and 10 December. Mathlib has the same pair:
+  `IsCauSeq abv f` for an absolute value and `CauchySeq` for a space.
+  Mathlib's `IsCauSeq` compares each `f j` with `f i` for one threshold
+  `i`; the definition here compares two terms past the threshold, as the
+  books do.
+- The metric file does not import `Aim/Analysis`. It writes `N → X`.
+  Because `Sequence` is an `abbrev`, a `Sequence N X` is accepted there.
+- The metric file has the definition, not only a header. He asked to
+  "create" that file; the definition is the "duplication" he named.
+
+**Checked in scratch, not in the project.** For `a : Sequence N R` on an
+ordered field `R`, with the real line as the metric space,
+`Sequence.IsCauchy a ↔ MetricSpace.IsCauchy a` closes by `Iff.rfl`.
+`a 3`, `a.IsCauchy`, `Monotone a` and `range a` are accepted.
+
+**Not written:** convergence in either folder, completeness, the theorem
+joining the two notions, "a convergent sequence is a Cauchy sequence",
+and any `_iff` lemma that restates a definition by name.
+
+**Status:** `lake build` succeeds (233 jobs); `check_conventions.py`
+passes (255 files); `build_notation.py --check` is up to date. The proof
+count is unchanged: 608 proved and 333 open of 941. Recorded under
+ANA-001 in `TODO.md`.
+
+### Q306. "Where should we start proving today" (14 December 2026)
+
+**Found first.** `Aim/OrderTheory/Intervals.lean` does not compile.
+Line 222, inside `Icc_subset_Icc_iff`, reads
+
+    have gg := Set.le_iff_subset Icc ab Icc c d
+
+and Lean answers ``Unknown constant `Aim.Set.le_iff_subset` ``. Three
+things are wrong with the line:
+
+- The name is `Aim.le_iff_subset`, not `Aim.Set.le_iff_subset`. It is in
+  `Inclusion.lean`, which `Intervals.lean` does not import.
+- `ab` is not a name. `a b` was meant.
+- It is the wrong tool. `le_iff_subset` turns `S ≤ T` into `S ⊆ T`. The
+  hypothesis is already `⊆`. The lemma that opens `⊆` is
+  `Set.subset_def`.
+
+While the file is broken, every file that imports it fails too, the
+order theory aggregator included.
+
+**Order recommended for today.**
+
+1. `Icc_subset_Icc_iff` (`Intervals.lean`, line 215). It is the proof he
+   is in the middle of, and it repairs the build. Every lemma it needs
+   is proved: `Set.subset_def`, `mem_Icc_iff`, `le_refl`, `le_trans`.
+   - Left to right: the hypothesis says every point of `Icc a b` is in
+     `Icc c d`. Use it on the point `a`, then on the point `b`. Both are
+     in `Icc a b` because `a ≤ b`.
+   - Right to left: for `x` with `a ≤ x` and `x ≤ b`, two uses of
+     transitivity.
+2. The twelve open lemmas in `Orders/`: six in `Preorder.lean`
+   (`ne_of_gt`, `le_of_eq`, `le_of_lt_or_eq`, `lt_of_le_not_ge`,
+   `lt_of_lt_of_eq`, `lt_of_eq_of_lt`), one in `PartialOrder.lean`
+   (`eq_or_lt_of_le`), five in `TotalOrder.lean` (`lt_or_ge`, `le_or_gt`,
+   `lt_iff_not_ge`, `lt_or_gt_of_ne`, `ne_iff_lt_or_gt`). Each is a few
+   lines. Later files cite them.
+3. If time is left: `abs_le_iff`, `abs_lt_iff`, `abs_sub_lt_iff` in
+   `Aim/Algebra/Theorems/AbsoluteValue.lean`. They are the form in which
+   the new `Sequence.IsCauchy` will be used. Not checked: whether they
+   need the open lemmas of `OrderedField/Negation.lean` (12 open) or
+   `Subtraction.lean` (9 open).
+
+**Not recommended today:** `Chains.lean` (27 open), `ClosureSystem.lean`
+(29 open), the two `Monotone` lemmas (each restates its definition), and
+anything about sequences: the three definitions of Q305 have no
+statement to prove yet.
+
+**Counts.** Order theory: 115 proved, 105 open of 220. Whole project:
+608 proved, 333 open of 941. These are source counts.
+
+**Status:** open. `Intervals.lean` fails to build until line 222 is
+removed or corrected.
+
+**Correction (same day).** The first point above is wrong in one part.
+`Intervals.lean` does import `Inclusion.lean`; he added that import in
+the working tree. The name fails for the other reason alone: inside
+`namespace Aim.Set`, `Set.le_iff_subset` is read as
+`Aim.Set.le_iff_subset`, and the lemma is `Aim.le_iff_subset`.
+
+### Q307. "help. cannot find lemma" in `Icc_subset_Icc_iff` (14 December 2026)
+
+**His attempt.** After `intro hint` and `constructor`, the goal is
+`c ≤ a` and `hint : Icc a b ⊆ Icc c d`. He tried
+
+    rw [mem_Icc_iff] at hint
+
+and, commented out, `Set.subset_def`, `Set.le_iff_subset`,
+`nonempty_Icc_iff`, `rw [Icc, Icc]`, and `have gg := le_`.
+
+**Why no lemma is found.** No lemma is missing. The step that is missing
+is not a rewrite. It is a use of the hypothesis on one point.
+
+- `rw [mem_Icc_iff] at hint` fails: "Did not find an occurrence of the
+  pattern `?m ∈ Icc ?m ?m` in `Icc a b ⊆ Icc c d`". There is no `∈` to
+  see until `⊆` is opened.
+- After `rw [Set.subset_def] at hint`, the hypothesis is
+  `∀ x, x ∈ Icc a b → x ∈ Icc c d`. `rw [mem_Icc_iff] at hint` fails
+  again with the same message. The `∈` is now under `∀ x`, and `rw` does
+  not rewrite an expression that contains the bound variable `x`.
+- What works: give `hint` a point. `hint a` is
+  `a ∈ Icc a b → a ∈ Icc c d`. It needs a proof that `a ∈ Icc a b`.
+  After that, the result is a plain membership and `rw [mem_Icc_iff]`
+  applies to it.
+
+**The route, in order.**
+
+1. `rw [Set.subset_def] at hint`, before `constructor`, so both bullets
+   have it.
+2. `have haIn : a ∈ Icc a b`. Proof: `rw [mem_Icc_iff]`, then the pair
+   `le_refl a` and `hab`.
+3. `have ha := hint a haIn`, then `rw [mem_Icc_iff] at ha`. Now
+   `ha : c ≤ a ∧ a ≤ d`, and `ha.1` is the first goal.
+4. The same with `b` for the second goal: `hb.2`.
+5. The right-to-left bullet is not in the file yet. `intro h`,
+   `rw [Set.subset_def]`, `intro x hx`, rewrite both memberships, then
+   `le_trans` twice.
+
+**Lemma names used.** `Set.subset_def`
+(`Aim/SetTheory/Theorems/Membership.lean`, line 37), `mem_Icc_iff`
+(`Intervals.lean`, line 31), `le_refl` and `le_trans`
+(`OrderRelations.lean`, lines 48 and 52).
+
+**General point.** A hypothesis that begins `∀ x, …` is a function. It
+is used by applying it to a value, not by rewriting inside it.
+
+**Checked in scratch, not in the project.** The whole route compiles
+with no error. Both failing rewrites give the messages quoted above.
+
+**Status:** open. He writes the proof.
+
+### Q306. "There will be a cauchy and sequence definition in bothe Analysis/Sequences and in MetricSpace / sequences" (14 December 2026)
+
+**His words.** "There will be a cauchy and sequence definition in bothe
+Analysis/Sequences and in MetricSpace / sequences. Analysis books do them
+first in Analysis and only later cover them in metric. So duplication is
+ok."
+
+**What it settles from Q305.** The duplication is his decision, with his
+reason: analysis books give both definitions first for numbers and meet
+them again in a metric space. The metric file keeps its definition.
+
+**What was missing.** The metric folder had a Cauchy sequence and no
+sequence: `MetricSpace.IsCauchy` took `a : N → X`. Written by Claude:
+
+| Name | File | Says |
+|---|---|---|
+| `MetricSpace.Sequence N X` | `Aim/MetricSpaces/Sequence/Sequence.lean` | an `abbrev` for `N → X`, with `[NaturalNumbers N]` |
+| `MetricSpace.IsCauchy a` | `Aim/MetricSpaces/Sequence/CauchySequence.lean` | unchanged, except that `a : Sequence N X`, the one of this folder |
+
+So each folder now has two definitions:
+
+| | Sequence | Cauchy sequence |
+|---|---|---|
+| `Aim/Analysis/Sequences/` | `Sequence` | `Sequence.IsCauchy` (`abs`) |
+| `Aim/MetricSpaces/Sequence/` | `MetricSpace.Sequence` | `MetricSpace.IsCauchy` (`dist`) |
+
+**Source read.** Ó Searcóid, *Metric Spaces*, Definition B.18.1 (p. 268):
+a function into `X` is a sequence in `X` when its domain is an
+enumeratively ordered infinite set. Here the domain is always a system of
+natural numbers.
+
+**Claude's reading, to be undone if he disagrees.**
+
+- "There will be" was read as asking for the definition now.
+- The name `MetricSpace.Sequence`, and the file name `Sequence.lean`
+  beside his `CauchySequence.lean`. A second `Aim.Sequence` cannot exist:
+  the root module imports both folders.
+- The definition does not mention the distance. A sequence in a metric
+  space is a sequence in its set of points.
+- The metric folder still does not import `Aim/Analysis`.
+
+**A cost, checked in scratch.** With `open Aim` and `open Aim.MetricSpace`
+together, the bare name `Sequence` is refused:
+
+```
+error: Ambiguous term
+  Sequence
+Possible interpretations:
+  MetricSpace.Sequence N X : Type (max w u)
+  Aim.Sequence N X : Type (max w u)
+```
+
+Write `MetricSpace.Sequence` or `Aim.Sequence` there. Inside
+`namespace MetricSpace` the bare name is the metric one. Both are an
+`abbrev` for `N → X`, so a sequence written with one name is accepted
+where the other is asked for; that compiled too, with the `Iff.rfl`
+between the two Cauchy notions on the real line.
+
+**An error met on the way, in his file.** The project's `lake build`
+fails:
+
+```
+error: Aim/OrderTheory/Intervals.lean:222:15: Unknown constant `Aim.Set.le_iff_subset`
+```
+
+The line is in his proof of `Icc_subset_Icc_iff`:
+`have gg := Set.le_iff_subset Icc ab Icc c d`. Cause: there is no
+`Set.le_iff_subset`. The lemma is `le_iff_subset`, in
+`Aim/OrderTheory/Inclusion.lean`, which `Intervals.lean` does not import,
+and its two sets are implicit, so it takes no arguments. It turns `S ≤ T`
+into `S ⊆ T`; his hypothesis `hint : Icc a b ⊆ Icc c d` is already a
+`⊆`. Not touched: it is his proof.
+
+**Status.** `check_conventions.py` passes (256 files);
+`build_notation.py --check` is up to date; the proof count is unchanged.
+The new files could not be built in the project, because
+`Aim/MetricSpaces` imports `Intervals.lean`. They build in a scratch copy
+of the project with line 222 removed (234 jobs). The error at line 222 is
+open, and his.
+
+### Q308. "Add this lemma: have haIn : a ∈ Icc a b ... interval has memmber or something" (14 December 2026)
+
+(The number 306 is used twice above: two sessions wrote to this file at
+the same time. This entry takes the next free number.)
+
+**His words.** "Add this lemma: have haIn : a ∈ Icc a b := by
+rw [mem_Icc_iff]....interval has memmber or something. I was looking for
+something like that and couldn't find it"
+
+**Why he could not find it.** It was not in the project. The only place
+the fact appeared was inside the proof of `nonempty_Icc_iff`.
+
+**Added by Claude at his request,** in `Aim/OrderTheory/Intervals.lean`,
+before `Icc_subset_Icc_iff`. Both proofs are left to him.
+
+| Name | Says |
+|---|---|
+| `left_mem_Icc` | `a ≤ b → a ∈ Icc a b` |
+| `right_mem_Icc` | `a ≤ b → b ∈ Icc a b` |
+
+- **The second one** was not asked for by name. It is the same fact for
+  `b`, and `Icc_subset_Icc_iff` needs it in its second bullet.
+- **Order level:** `[LE X] [IsLERefl X]`. Only reflexivity is used
+  ("Bare order").
+- **Names:** Mathlib's `Set.left_mem_Icc` and `Set.right_mem_Icc`. In
+  Mathlib each is the two-way statement `a ∈ Icc a b ↔ a ≤ b`. Here each
+  is the one direction he uses, so the name has no `_iff`.
+- **Use:** `left_mem_Icc hab` is a proof of `a ∈ Icc a b`. In
+  `Icc_subset_Icc_iff`: `have ha := hint a (left_mem_Icc hab)`.
+- **Proof of each:** `rw [mem_Icc_iff]`, then the pair of `le_refl` and
+  `hab`. Checked in scratch at this order level.
+
+**Status:** both lemmas are stated and open. `Intervals.lean`: 9 proved,
+6 open of 15. The two new lemmas compile (warnings for `sorry` only).
+The file as a whole does not build: `Icc_subset_Icc_iff` reports
+"unsolved goals", because its right-to-left bullet is not written.
+`check_conventions.py` passes (256 files). Recorded under INT-001 in
+`TODO.md`.
+
+**"I don't see them" (same day).** The lemmas are in the file on disk, at
+lines 221 and 231. The likely cause: the file was open in his editor
+with unsaved changes. An editor keeps its own unsaved copy and does not
+load a change made on disk by another program. Remedy given: paste the
+two lemmas into the editor's copy and save; if the editor then reports
+that the file on disk is newer, choose to overwrite.
+
+### Q308. "How do i reuse my order theory bounds to support upcoming work on sup/inf, limsup/liminf, and bounded sequences and functions" (14 December 2026)
+
+**His words.** "How do i reuse my order theory bounds to support upcoming
+work on sup/inf, limsup/liminf, and bounded sequences and functions"
+
+**Short answer.** Add no second vocabulary of bounds. Turn the function or
+the sequence into a set with `range` or `image`, and the 22 theorems of
+`Bounds.lean` and the 2 of `Completeness.lean` apply as they stand. This is
+his own phrase of 11 December, "anything that can thunk to a set" (Q177),
+and the rule of 3 December for functions: one definition, applied to the
+graph. It continues Q183.
+
+**How each thing is written.** All typechecked in scratch today.
+
+| Wanted | Written as | Needs |
+|---|---|---|
+| `a` is bounded above | `BddAbove (range a)` | `[LE X]` |
+| `a` is bounded | `Bounded (range a)` | `[LE X]` |
+| `f` is bounded on `A` | `Bounded (image f A)` | `[LE Y]` |
+| the supremum of `a` is `s` | `IsLUB (range a) s` | `[LE X]` |
+| the supremum of `f` on `A` is `s` | `IsLUB (image f A) s` | `[LE Y]` |
+| the uniform distance is `d` | `IsLUB (range (fun x => abs (f x - g x))) d` | `[OrderedField F]` |
+| a supremum exists | `IsOrderComplete.exists_isLeastUpperBound (range f) …` | completeness |
+| the tail of `a` from `n` | `image a (Set.Ici n)` | `[LE N]` |
+| `L` is the lim sup of `a` | `∃ u, (∀ n, IsLUB (tail a n) (u n)) ∧ IsGLB (range u) L` | `[LE X]` |
+| `L` is the lim inf of `a` | `∃ l, (∀ n, IsGLB (tail a n) (l n)) ∧ IsLUB (range l) L` | `[LE X]` |
+
+**The one new layer: bridge lemmas.** Each is proved once from
+`mem_range_iff` or `mem_image_iff`; after them no proof opens `range`.
+
+- `IsUpperBound (range f) b ↔ ∀ x, f x ≤ b`
+- `IsUpperBound (image f A) b ↔ ∀ x, x ∈ A → f x ≤ b`
+- `BddAbove (range f) ↔ ∃ b, ∀ x, f x ≤ b`
+- `IsLUB (range f) s ↔ (∀ x, f x ≤ s) ∧ ∀ b, (∀ x, f x ≤ b) → s ≤ b`
+- the four lower-side mirrors.
+
+Three carry lemmas, order only (they are BND-001 items):
+`S ⊆ T → IsUpperBound T b → IsUpperBound S b`;
+`S ⊆ T → IsLUB S a → IsLUB T b → a ≤ b` (this makes the tail suprema
+antitone); and, for a nonempty `S` under a transitive order,
+`IsGLB S a → IsLUB S b → a ≤ b` (this gives lim inf ≤ lim sup).
+
+The four upper-side bridge lemmas and the three carry lemmas were proved in
+the scratch file, citing `mem_range_iff` and `mem_image_iff`.
+
+**Lim sup and lim inf are order theory.** The definitions use `≤`,
+`image`, `range` and a ray, and no arithmetic. By the split of BND-001 they
+are declared on a bare order. `IsLiminf a L ↔ IsLimsup (X := OrderDual X) a L`
+closed by `Iff.rfl` in scratch, so lim inf is lim sup read in the dual.
+
+**Why the form with the sequence `u`.** The shorter form, "`L` is the
+greatest lower bound of the set of tail suprema", goes wrong where some
+tails have a supremum and later ones have none (possible in the rationals):
+it then reports a value. The form with `u` asks every tail to have one. It
+also names the object the proofs use: `a n ≤ u n` and `u` is antitone.
+
+**What it does not give.** A sequence with no upper bound has no lim sup in
+this form, and one whose tail suprema fall without bound has none either.
+Those are `+∞` and `−∞`, and wait for the extended real numbers, as he
+decided for `sup ∅` (Q104). The supremum stays a relation; no `sSup` with a
+made-up value (Q80, Q104).
+
+**Completeness enters only at existence** (Q184). "A monotone sequence
+converges to the least upper bound of its range" is stated over
+`[OrderedField F]` with `IsLUB (range a) s` as a hypothesis and proved from
+`exists_mem_gt_of_lt_isLUB`. "A bounded monotone sequence converges" is that
+plus one call to completeness.
+
+**What is open or missing before any of it.**
+
+- `mem_range_iff`, `mem_image_iff`, `mem_preimage_iff` and
+  `range_eq_image_univ` in `Aim/Functions/Theorems/Image.lean` are open
+  (`mem_range_iff` is begun). Every bridge lemma cites the first two.
+- `monotone_iff` and `antitone_iff` in `Monotone.lean` are open.
+- The lower-side approximation lemma is not stated:
+  `a < b → IsGLB S a → ∃ x, x ∈ S ∧ x < b`. The ε form of lim inf needs it.
+- Convergence of a sequence is not defined in `Aim/Analysis/Sequences/`.
+- "Convergent implies bounded" and "one bounded tail implies bounded" need
+  the largest of finitely many terms, which is an induction on `N`.
+- The dual order has `≤` and antisymmetry only (INT-001, step 4).
+
+**Where the files would go.** Not decided; Claude's proposal. The bridge
+lemmas import `Bounds.lean` and `Functions/Theorems/Image.lean`; neither
+imports algebra, so they can sit in `Aim/OrderTheory/Bounds/`. Tails, lim
+sup and lim inf also need `Intervals.lean` and the order on `N`; they can
+sit in order theory or in `Aim/Analysis/Sequences/`. The absolute-value
+form `Bounded (range a) ↔ ∃ M, ∀ n, abs (a n) ≤ M` uses `abs`, so analysis.
+
+**Two notions of bounded.** `Bounded (range a)` is the order notion.
+`IsBounded (range a)` in `MetricSubsets.lean` is the metric one. On the
+real line they agree; that equivalence is a candidate of TFAE-001.
+
+**An error met on the way, in his file.** `lake build
+Aim.OrderTheory.Intervals` fails today:
+
+```
+error: Aim/OrderTheory/Intervals.lean:217:57: unsolved goals
+case mpr
+⊢ c ≤ a ∧ b ≤ d → Icc a b ⊆ Icc c d
+```
+
+It is the second half of `Icc_subset_Icc_iff`, not yet written. The error
+of Q307 at line 222 is gone. Because of it the scratch file used a local
+copy of `Set.Ici`. Not touched: it is his proof.
+
+**Status:** an answer and a proposal. Nothing written under `Aim/`, no
+decision made, `TODO.md` unchanged. Open for him: whether a bounded
+sequence gets a name of its own or is written `Bounded (range a)`; the
+form of lim sup; the files.
+
+### Q309. "We could do the same for open and clopen sets if they were Dense?" (14 December 2026)
+
+(The number 308 is used twice above, for the same reason as 306.)
+
+**His question.** After `left_mem_Icc` and `right_mem_Icc`: is there the
+same kind of lemma for the open and the half-open intervals, if the order
+is dense?
+
+**Short answer.** Half-open: yes, and density is not needed. Open: yes
+with density, but the lemma changes kind. It says "a member exists", not
+"this point is a member".
+
+| Interval | Lemma | Needs |
+|---|---|---|
+| `Ico a b` | `a < b → a ∈ Ico a b` | reflexivity of `≤` |
+| `Ioc a b` | `a < b → b ∈ Ioc a b` | reflexivity of `≤` |
+| `Ico a b` | `b ∉ Ico a b` | `<` is irreflexive |
+| `Ioc a b` | `a ∉ Ioc a b` | `<` is irreflexive |
+| `Ioo a b` | `a ∉ Ioo a b`, `b ∉ Ioo a b` | `<` is irreflexive |
+| `Ioo a b` | `a < b → ∃ c, c ∈ Ioo a b` | `DenselyOrdered X` |
+
+- **Why the open interval is different.** Neither endpoint is in
+  `Ioo a b`. No point of it can be named from `a` and `b` with order
+  alone. Density is exactly the statement that a point exists.
+- **Without density it is false.** In the integers `Ioo 0 1` is empty,
+  and `0 < 1`.
+- **The other direction needs no density:** a member `c` gives `a < c`
+  and `c < b`, so `a < b` by transitivity. Together, in a dense order,
+  `Nonempty (Ioo a b) ↔ a < b`.
+- **In an ordered field the point has a name:** the midpoint
+  `(a + b) / 2`. That is how an ordered field is shown to be dense. It
+  belongs in the algebra folder, not in order theory.
+
+**In the project.** `DenselyOrdered` exists
+(`Aim/OrderTheory/Bounds/Completeness.lean`, line 135):
+`a < b → ∃ c, StrictlyBetween a c b`. No lemma joins it to `Ioo`. None of
+the lemmas in the table is written.
+
+**Two words.**
+
+- "Clopen" in topology means a set that is both open and closed, such as
+  the empty set and the whole space. `[a, b)` is called half-open. On the
+  real line it is neither open nor closed.
+- "Dense" here is a property of the order ("densely ordered"), not of
+  the interval. A dense set is a different notion: a set that meets every
+  nonempty open set, as the rationals do in the reals.
+
+**Status:** an answer. Nothing written under `Aim/`; `TODO.md` unchanged.
+
+### Q310. "if importing that into this file makes things worse architecturally. How does mathlib handle it" (14 December 2026)
+
+**His question.** `DenselyOrdered` is in `Bounds/Completeness.lean`.
+Would `Intervals.lean` importing that file be worse design? What does
+Mathlib do?
+
+**Short answer.** Yes, it would be worse. The import is not the trouble;
+the place of the class is. Mathlib keeps the class at the bottom and uses
+it as a hypothesis on single lemmas.
+
+**Mathlib, read in the copy under `validation/mathlib/.lake`.**
+
+- `class DenselyOrdered (α) [LT α]` is in `Mathlib/Order/Basic.lean`,
+  line 977, with `exists_between` at line 987. That is the base file of
+  order theory. It knows nothing of intervals, bounds or completeness.
+- The intervals are defined in `Mathlib/Order/Interval/Set/Defs.lean`.
+  Their lemmas are in `Mathlib/Order/Interval/Set/Basic.lean`.
+- In that file density is an assumption on the one lemma that needs it:
+  `theorem nonempty_Ioo [DenselyOrdered α] : (Ioo a b).Nonempty ↔ a < b`
+  (line 166). Also `Ioo_eq_empty_iff` (line 402). The other lemmas of
+  the file do not mention it.
+- Completeness is in files far above both.
+
+**The project today.**
+
+- `Completeness.lean` imports `Bounds.lean` and `Between.lean`.
+- `Intervals.lean` imports `SetOrder.lean`, `Inclusion.lean` and
+  `Membership.lean`. Neither imports the other.
+- So `Intervals.lean` importing `Completeness.lean` makes no cycle today.
+
+**Why it is still worse.**
+
+- Density is not about completeness. The rationals are dense and not
+  complete. `Intervals.lean` would depend on the least upper bound
+  property to say one thing about `Ioo`.
+- A cycle is one step away. INT-001 joins intervals to `IsLUB` and
+  `IsGLB`. The first completeness theorem that names an interval makes
+  `Completeness.lean` need `Intervals.lean`, and then the two import each
+  other.
+
+**What Mathlib's arrangement would be here.** Move the five lines of
+`DenselyOrdered` down, either into `Between.lean` (it is stated with
+`StrictlyBetween`, and `Completeness.lean` imports that file already) or
+into a file of its own that imports `Between.lean`. `Intervals.lean` then
+imports that file. The `Ioo` lemma carries `[DenselyOrdered X]` on
+itself, as in Mathlib.
+
+**One difference from Mathlib in the lemma names.** Mathlib's
+`left_mem_Ioc` is `a ∈ Ioc a b ↔ False` and `right_mem_Ico` is
+`b ∈ Ico a b ↔ False`. They are simp lemmas. In the project the same
+fact would be written `a ∉ Ioc a b`.
+
+**Status:** an answer and a recommendation. Nothing moved, nothing
+written under `Aim/`, `TODO.md` unchanged. Open for him: whether the
+class moves, and where.
+
+**Moved (same day), on his "Yes".** `DenselyOrdered` is now at the end of
+`Aim/OrderTheory/Between.lean`, under a heading "Density". It was cut
+from `Bounds/Completeness.lean`, section 4. The name, the namespace and
+the statement are unchanged, so nothing that uses it changes.
+
+- `Completeness.lean`: title is now "Order Completeness"; its header
+  says where density went. It still imports `Between.lean`.
+- `flashcards/content/sets-order/bounds-completeness.json`: the card for
+  `DenselyOrdered` now points to `Between.lean`.
+- To use it in `Intervals.lean`: add `import Aim.OrderTheory.Between`
+  and write `[DenselyOrdered X]` on the lemma. Not done; no `Ioo` lemma
+  is written.
+
+**Checked.** `lake build Aim.OrderTheory.Between
+Aim.OrderTheory.Bounds.Completeness` succeeds.
+`lake build Aim.Algebra.AlgebraAggregator` succeeds (52 jobs).
+`check_conventions.py` passes (256 files). **Not checked:** metric
+spaces and topology, which import `Intervals.lean`; that file stops at
+line 241 with "unsolved goals" in `Icc_subset_Icc_iff`, his proof in
+progress. Recorded under INT-001 in `TODO.md`.
+
+**Seen in the count.** Order theory is now 117 proved and 105 open of
+222: `left_mem_Icc` and `right_mem_Icc` are proved by him.
+
+### Q311. "add the Ioo nonempty lemma with DenselyOrdered" (14 December 2026)
+
+**Added by Claude at his request,** in `Aim/OrderTheory/Intervals.lean`,
+after `nonempty_Icc_iff`. The proof is left to him.
+
+    theorem nonempty_Ioo_iff {X : Type u} [Preorder X] [DenselyOrdered X]
+        (a b : X) : Nonempty (Ioo a b) ↔ a < b
+
+- **Import added:** `import Aim.OrderTheory.Between`, where
+  `DenselyOrdered` now is (Q310).
+- **Name:** Mathlib's `Set.nonempty_Ioo`, with `_iff` because it is
+  two-way, as `nonempty_Icc_iff` is.
+- **Order level:** `[Preorder X] [DenselyOrdered X]`, as in Mathlib.
+  `a` and `b` are explicit, as in `nonempty_Icc_iff`.
+
+**Route for the proof.**
+
+- Left to right: `rw [Nonempty]`, take the member `c` out with `obtain`,
+  `rw [mem_Ioo_iff]`, then `lt_trans`.
+- Right to left: `DenselyOrdered.dense a b hab` gives `c` with
+  `StrictlyBetween a c b`. `rw [StrictlyBetween]` turns that into
+  `a < c ∧ c < b`. Give `c` as the member with `refine ⟨c, ?_⟩`, then
+  `rw [mem_Ioo_iff]`.
+
+**Checked in scratch:** that route compiles at this order level and
+depends on `propext` only.
+
+**Status:** stated and open. `Intervals.lean`: 11 proved, 5 open of 16.
+The new statement compiles (warning for `sorry` only).
+`check_conventions.py` passes (256 files). The file still stops at
+`Icc_subset_Icc_iff` with "unsolved goals". Recorded under INT-001 in
+`TODO.md`.
+
+### Q312. "i am struggling to determine what is the correct thm ... by definition the endpoint do what is wanted" (14 December 2026)
+
+**His words.** "in this theorem i am struggling to determine what is the
+correct thm. is inteval is subset of interval. hence by definition the
+endpoint do what is wanted"
+
+**The misunderstanding.** He is looking for a lemma that says "a
+subinterval has its endpoints inside". That lemma is the theorem he is
+proving. It is not the definition.
+
+- The definition of `⊆` speaks of points, not of endpoints:
+  `Icc a b ⊆ Icc c d` means `∀ x, x ∈ Icc a b → x ∈ Icc c d`.
+- The endpoint statement `c ≤ a ∧ b ≤ d` is a consequence. It comes from
+  using the definition on two chosen points: `x := a` and `x := b`.
+- Used on `a`: `a ∈ Icc a b → a ∈ Icc c d`. The left side is true because
+  `a ≤ b` (`left_mem_Icc hab`). The right side unfolds to
+  `c ≤ a ∧ a ≤ d`. Its first half is the goal.
+- This is why the theorem has the hypothesis `hab : a ≤ b`. If `b < a`,
+  `Icc a b` is empty, it is a subset of every interval, and the endpoints
+  say nothing.
+
+**In his attempt.**
+
+- `have gg := mem_Icc_iff a c d`: the arguments of `mem_Icc_iff` are in
+  curly brackets, so they are not written. This line is an error.
+- `rw [Icc, Icc] at hint` unfolds both intervals into set-builder form.
+  After it `mem_Icc_iff` and `left_mem_Icc` no longer match. Remove it.
+- `hint c` and `hint d` use the hypothesis on the endpoints of the outer
+  interval. Nothing says `c` or `d` is in `Icc a b`.
+
+**The first inner bullet, shown to him** (four lines):
+`rw [Set.subset_def] at hint`, `have ha := hint a (left_mem_Icc hab)`,
+`rw [mem_Icc_iff] at ha`, `exact ha.1`. The second inner bullet and the
+right-to-left direction are left to him.
+
+**General point, the same as in Q307.** To get a fact about one object
+from a "for all" statement, apply the statement to that object.
+
+**Status:** open. He writes the proof.
+
+### Q313. "i thought it was a mistake to use subset def, like i was thunking too low" (14 December 2026)
+
+**His remark.** He avoided `Set.subset_def` because it felt like working
+at too low a level.
+
+**Answer.** The instinct is right in general and wrong for this theorem.
+There are three levels here.
+
+| Level | What it is | In this proof |
+|---|---|---|
+| Top | theorems about intervals, such as `Icc_subset_Icc_iff` | the thing being proved |
+| Middle | the membership lemmas: `Set.subset_def`, `mem_Icc_iff`, `left_mem_Icc` | the right tools |
+| Bottom | the definitions themselves: `rw [Icc]`, set-builder | too low |
+
+- **Rule:** cite the highest lemma that says what is needed. Go down one
+  level only when no such lemma exists.
+- **Here none exists.** This is the first theorem in the project that
+  joins `⊆` to `Icc`. There is nothing above the membership lemmas to
+  cite, so the proof stands on them.
+- **After it is proved,** later proofs cite `Icc_subset_Icc_iff` and do
+  not open `⊆` again. That is how the level rises.
+- **Where his instinct was right:** `rw [Icc, Icc] at hint`. That is the
+  bottom level, and it broke the middle-level lemmas.
+- This is the project's own rule (AGENTS.md): set operations are defined
+  by set-builder, "and proofs cite the membership lemmas".
+
+**Status:** settled.
+
+### Q314. "taking the SetBelow are whooping me" in `setBelow_Icc_iff` (14 December 2026)
+
+**Before it:** `Icc_subset_Icc_iff` is proved by him, both directions.
+`lake build Aim.OrderTheory.Intervals` succeeds (22 jobs). The file
+builds again.
+
+**His attempt.** `rw [SetBelow] at hBelow`, then `have aa := hBelow a`,
+`have bb := hBelow b`, and an unfinished `have gg :=`.
+
+**What the hypothesis is.** `SetBelow A B` is `∀ a ∈ A, ∀ b ∈ B, a ≤ b`
+(`SetOrder.lean`, line 20). After the rewrite the InfoView shows
+
+    hBelow : ∀ (a_1 : X), a_1 ∈ Icc a b → ∀ (b : X), b ∈ Icc c d → a_1 ≤ b
+
+It is a function of four arguments, in this order:
+
+1. a point of the left interval,
+2. the proof that it is in the left interval,
+3. a point of the right interval,
+4. the proof that it is in the right interval.
+
+It returns: the first point `≤` the second point.
+
+**Two things that tripped him.**
+
+- **The names.** The definition calls its points `a` and `b`. The
+  theorem also has an `a` and a `b`. Lean renames one to `a_1`, and the
+  inner `b` of the display is not the theorem's `b`. They are only
+  names of slots.
+- **The points.** `hBelow a` and `hBelow b` each fill slot 1 only, and
+  `a` is the wrong point for it. The goal is `b ≤ c`. So slot 1 is `b`
+  and slot 3 is `c`: the largest point on the left and the smallest on
+  the right.
+
+**Left to right.** Slot 1: `b`. Slot 2: `right_mem_Icc hab`. Slot 3:
+`c`. Slot 4: `left_mem_Icc hcd`. The result is `b ≤ c`, the goal. One
+line.
+
+**Right to left.** `intro hbc`, `rw [SetBelow]`, then four `intro`s
+(`x`, `hx`, `y`, `hy`). `rw [mem_Icc_iff] at hx hy`. Then the chain
+`x ≤ b ≤ c ≤ y`: `le_trans` twice, with `hx.2`, `hbc`, `hy.1`.
+
+**Checked in scratch,** importing the project's `Intervals.lean`: both
+directions compile as described.
+
+**The same pattern for the next two.** `setStrictlyBelow_Icc_iff` is the
+same with `<`; its right-to-left chain is `x ≤ b < c ≤ y`, which needs
+`lt_of_le_of_lt` and `lt_of_lt_of_le` (both proved). Not checked in
+scratch.
+
+**Status:** open. He writes the proof.
+
+**Later the same day:** `setBelow_Icc_iff` is proved by him, both
+directions. `Intervals.lean` is 13 proved and 3 open of 16; open are
+`nonempty_Ioo_iff`, `setStrictlyBelow_Icc_iff`, `egliMilner_Icc_iff`.
+
+### Q315. "add to my guides ... A lecture notes series on Intervals and Between and the above and below topic, with diagrams" (14 December 2026)
+
+**His words.** "Can you add to my guides that you have been writing A
+lecture notes series on Intervals and Between and the above and below
+topic, with diagrams int hte style of a professor explaining things to a
+curious student", then "In my google drive and with the style guide that
+is there".
+
+**Made.** A Google Doc, "IntervalsAndBetweenness", in the Drive folder
+AdvancedMath, beside "BoundsAndExtrema". Id
+`1kAjb011HJbE52eOLNS65hELf4NJxomvkos-01IMru3s`. About 6,000 words, 16
+pages, six figures. Style: "LRA Google Docs Style Guide" in that folder,
+read before writing.
+
+| Lecture | Subject | Figure |
+|---|---|---|
+| 1 | `Between`, `StrictlyBetween`, the three lemmas, `DenselyOrdered` | betweenness |
+| 2 | the eight intervals, their names, the membership lemmas | the eight intervals |
+| 3 | endpoints, `nonempty_Icc_iff`, half-open, `nonempty_Ioo_iff` | integers against a dense order |
+| 4 | `Icc_subset_Icc_iff`, "a for-all is a function", three levels | an interval inside an interval |
+| 5 | `SetBelow`, `SetStrictlyBelow`, the four slots, bounds | three positions of two intervals |
+| 6 | `CofinalDominates`, `CoinitialMinorizes`, `EgliMilner` | Egli–Milner comparison |
+| 7 | summary table, status of each statement, exercises | none |
+
+**His questions are in it.** The paragraphs headed "A question from the
+class" are Q291 (different), Q307 and Q312 (by definition), Q308 (could
+not find the lemma), Q309 (clopen, dense), Q313 (too low), Q314 (the
+four slots).
+
+**Rules kept.**
+
+- Every statement has a full proof in English.
+- A Lean proof is shown only where he has written it:
+  `StrictlyBetween.between`, `left_mem_Icc`, `Icc_subset_Icc_iff`,
+  `setBelow_Icc_iff`. The open ones are exercises, with no Lean proof.
+- Every statement and snippet was compiled first, in a scratch file
+  that imports `Intervals.lean`. That includes my own proofs of the open
+  statements, which are not in the document and not in the project.
+- No book is cited. `READINGS.MD` has no page for these files. The one
+  source named is the file's own docstring (Schröder, Proposition 1.3),
+  reported as what the docstring says.
+
+**Two things the notes say that are not in the project.**
+
+- The three `Between` lemmas are stated for `[TotalOrder X]` and their
+  proofs compile with `[Preorder X]` (Remark 1.6).
+- The six endpoint facts for `Ico`, `Ioc`, `Ioo`, and
+  `x ∈ Icc a b ↔ Between a x b`, are not stated anywhere. They are
+  capstone exercises.
+
+**Kept locally,** git-ignored, in
+`output/docs/intervals-and-betweenness/`: `build.py` (the text),
+`figures.py` (the six diagrams, PyMuPDF), `inspect_doc.py` (reads the
+uploaded document back and writes the fix-up requests).
+
+**Checked.** After upload the document was read back: fonts kept
+(Arial, Roboto Mono, Cambria Math), 6 images at full width, 7 headings
+of level 1 and 27 of level 2. One fix-up batch of 14 requests: title and
+subtitle styles, table text at 9.5 pt, 248 non-breaking spaces replaced.
+A PDF export was rendered and six of its 16 pages were looked at.
+
+**Status:** done. Nothing changed under `Aim/`; `TODO.md` unchanged.
+
+### Q316. "theorem, sorry total, pct count" (14 December 2026)
+
+Source counts from `python scripts/proof_status.py`, not checked by a
+build.
+
+| Scope | Proved | Open | Total | Proved % |
+|---|---:|---:|---:|---:|
+| Whole project | 613 | 331 | 944 | 64.9% |
+| Order theory | 120 | 103 | 223 | 53.8% |
+| `Intervals.lean` | 14 | 2 | 16 | 87.5% |
+
+At the start of the day (Q306): project 608 of 941, order theory 115 of
+220. Today: 5 more proved, 3 statements added.
+
+**Status:** settled.

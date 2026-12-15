@@ -42,15 +42,15 @@ For a pair `p` that is not written out, use `x := p.1` and `y := p.2`. -/
 theorem mem_graph_iff {X : Type u} {Y : Type v} {f : X → Y} {x : X} {y : Y} :
     (x, y) ∈ graph f ↔ y = f x := by
     constructor
-    . --
+    . -- (⇒) unfold the graph
       unfold graph
-      intro hpair
-      rw [Set.mem_setOf_iff] at hpair
-      change y = f x at hpair
-      exact hpair
-    . --
-      intro hfunc
-      rw [hfunc]
+      intro hxy
+      rw [Set.mem_setOf_iff] at hxy
+      change y = f x at hxy
+      exact hxy
+    . -- (⇐) substitute y = f x and unfold the graph
+      intro hy
+      rw [hy]
       unfold graph
       rw [Set.mem_setOf_iff]
 
@@ -103,10 +103,10 @@ theorem total_and_singleValued_iff {X : Type u} {Y : Type v} {R : Relation X Y} 
     R.Total ∧ R.SingleValued ↔ ∃ f : X → Y, graph f = R := by
   --rw [Total, SingleValued]
   constructor
-  . --
-    intro A
+  . -- (⇒) a total single-valued relation is the graph of a function
+    intro hboth
     sorry
-  · --
+  · -- (⇐) the graph of a function is total and single-valued
     intro hF
     obtain ⟨f, hf⟩ := hF
     rw [← hf]

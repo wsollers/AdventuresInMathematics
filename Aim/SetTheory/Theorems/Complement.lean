@@ -17,12 +17,12 @@ theorem compl_empty {X : Type u}  :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro lhs
-    rw [mem_compl_iff] at lhs
+  . -- (⇒) every element is in univ
+    intro hx
+    rw [mem_compl_iff] at hx
     exact mem_univ
-  . --
-    intro hxu
+  . -- (⇐) nothing is in ∅
+    intro hxUniv
     rw [mem_compl_iff]
     exact notMem_empty
 
@@ -32,14 +32,14 @@ theorem compl_univ {X : Type u}  :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro huc
-    rw [mem_compl_iff] at huc
-    have hcontradiction := huc mem_univ
+  . -- (⇒) x ∉ univ is impossible
+    intro hxnUniv
+    rw [mem_compl_iff] at hxnUniv
+    have hcontradiction := hxnUniv mem_univ
     contradiction
-  . --
-    intro h0
-    change False at h0
+  . -- (⇐) nothing is in ∅
+    intro hxEmpty
+    change False at hxEmpty
     contradiction
 
 /-- Complement is an involution (classical). -/
@@ -50,14 +50,14 @@ theorem compl_compl {X : Type u} (S : Set X) :
   rw [mem_compl_iff]
   rw [mem_compl_iff]
   constructor
-  . --
-    intro hdubneg
-    rw [Classical.not_not] at hdubneg
-    exact hdubneg
-  .
-    intro hxs
+  . -- (⇒) remove the double negation
+    intro hnn
+    rw [Classical.not_not] at hnn
+    exact hnn
+  . -- (⇐) add the double negation
+    intro hxS
     rw [Classical.not_not]
-    exact hxs
+    exact hxS
 
 /-- De Morgan: complement exchanges union with intersection. -/
 theorem compl_union {X : Type u} (S T : Set X) :
@@ -69,16 +69,16 @@ theorem compl_union {X : Type u} (S T : Set X) :
   rw [mem_compl_iff]
   rw [mem_compl_iff]
   constructor
-  . --
-    intro hsut
-    rw [mem_union_iff] at hsut
-    rw [not_or] at hsut
-    exact hsut
-  . --
-    intro hnand
+  . -- (⇒) De Morgan: not in S ∪ T gives not in S and not in T
+    intro hx
+    rw [mem_union_iff] at hx
+    rw [not_or] at hx
+    exact hx
+  . -- (⇐) De Morgan, the other way
+    intro hboth
     rw [mem_union_iff]
     rw [not_or]
-    exact hnand
+    exact hboth
 
 /-- De Morgan: complement exchanges intersection with union (classical). -/
 theorem compl_inter {X : Type u} (S T : Set X) :
@@ -86,41 +86,41 @@ theorem compl_inter {X : Type u} (S T : Set X) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro lhs
+  . -- (⇒) De Morgan: not in S ∩ T gives not in S or not in T
+    intro hx
     rw [mem_union_iff]
-    rw [mem_compl_iff] at lhs
-    rw [mem_inter_iff] at lhs
+    rw [mem_compl_iff] at hx
+    rw [mem_inter_iff] at hx
     rw [mem_compl_iff]
     rw [mem_compl_iff]
-    rw [Classical.not_and_iff_not_or_not] at lhs
-    exact lhs
-  . --
-    intro rhs
-    rw [mem_union_iff] at rhs
+    rw [Classical.not_and_iff_not_or_not] at hx
+    exact hx
+  . -- (⇐) either denial refutes x ∈ S ∩ T
+    intro hx
+    rw [mem_union_iff] at hx
     rw [mem_compl_iff]
     rw [mem_inter_iff]
-    rw [mem_compl_iff] at rhs
-    rw [mem_compl_iff] at rhs
-    intro hand
-    rcases hand with ⟨hxS, hxT⟩
-    rcases rhs with hnS | hnT
-    . have hContra : False := hnS hxS
+    rw [mem_compl_iff] at hx
+    rw [mem_compl_iff] at hx
+    intro hxST
+    rcases hxST with ⟨hxS, hxT⟩
+    rcases hx with hxnS | hxnT
+    . have hContra : False := hxnS hxS
       cases hContra
-    . have hContra : False := hnT hxT
+    . have hContra : False := hxnT hxT
       cases hContra
 
 /-- Complement reverses inclusion. -/
 theorem compl_subset_compl {X : Type u} {S T : Set X} (hST : S ⊆ T) :
     Tᶜ ⊆ Sᶜ := by
   rw [subset_def]
-  intro x hsc
-  rw [mem_compl_iff] at hsc
+  intro x hxnT
+  rw [mem_compl_iff] at hxnT
   rw [mem_compl_iff]
   rw [subset_def] at hST
-  have gg := hST x
-  have vv : x ∉ T → x ∉ S := mt gg
-  exact vv hsc
+  have himp := hST x
+  have hcontra : x ∉ T → x ∉ S := mt himp
+  exact hcontra hxnT
 
 /-- Complement transfers inclusion to the reversed inclusion (classical). -/
 theorem subset_iff_compl_subset_compl {X : Type u} {S T : Set X} :

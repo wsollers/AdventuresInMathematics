@@ -56,47 +56,47 @@ proposition add_le_add {F : Type u} [OrderedField F] {a b c d : F}
     (hab : a ≤ b) (hcd : c ≤ d) : a + c ≤ b + d := by
   have hadd1 : a + c ≤ b + c := add_le_add_right hab c
   have hadd2 : b + c ≤ b + d := add_le_add_left hcd b
-  have qq := le_trans hadd1 hadd2
-  exact qq
+  have hle := le_trans hadd1 hadd2
+  exact hle
 
 /-- Adding the same element on the right preserves `<`. -/
 proposition add_lt_add_right {F : Type u} [OrderedField F] {a b : F}
     (hab : a < b) (c : F) : a + c < b + c := by
-  have qq := le_of_lt hab
-  have gg:= add_le_add_right qq c
-  have hh := lt_of_le_not_ge gg
-  apply hh
-  intro h
-  have mm := add_le_add_right h (-c)
-  rw [IsAddAssoc.add_assoc] at mm
-  rw [IsAddNeg.add_neg] at mm
-  rw [add_zero] at mm
-  rw [IsAddAssoc.add_assoc] at mm
-  rw [IsAddNeg.add_neg] at mm
-  rw [add_zero] at mm
-  have ss := ne_of_lt hab
-  have tt := le_antisymm qq mm
-  exact ss tt
+  have hab_le := le_of_lt hab
+  have hsum_le:= add_le_add_right hab_le c
+  have hstrict := lt_of_le_not_ge hsum_le
+  apply hstrict
+  intro hge
+  have hba := add_le_add_right hge (-c)
+  rw [IsAddAssoc.add_assoc] at hba
+  rw [IsAddNeg.add_neg] at hba
+  rw [add_zero] at hba
+  rw [IsAddAssoc.add_assoc] at hba
+  rw [IsAddNeg.add_neg] at hba
+  rw [add_zero] at hba
+  have hne := ne_of_lt hab
+  have heq := le_antisymm hab_le hba
+  exact hne heq
 
 /-- Adding the same element on the left preserves `<`. -/
 proposition add_lt_add_left {F : Type u} [OrderedField F] {a b : F}
     (hab : a < b) (c : F) : c + a < c + b := by
-  have qq := le_of_lt hab
-  have gg:= add_le_add_left qq c
-  have hh := lt_of_le_not_ge gg
-  apply hh
-  intro h
-  have mm := add_le_add_right h (-c)
-  rw [IsAddComm.add_comm c b] at mm
-  rw [IsAddComm.add_comm c a] at mm
-  rw [IsAddAssoc.add_assoc] at mm
-  rw [IsAddAssoc.add_assoc] at mm
-  rw [IsAddNeg.add_neg] at mm
-  rw [add_zero] at mm
-  rw [add_zero] at mm
-  have ss := ne_of_lt hab
-  have tt := le_antisymm qq mm
-  exact ss tt
+  have hab_le := le_of_lt hab
+  have hsum_le:= add_le_add_left hab_le c
+  have hstrict := lt_of_le_not_ge hsum_le
+  apply hstrict
+  intro hge
+  have hba := add_le_add_right hge (-c)
+  rw [IsAddComm.add_comm c b] at hba
+  rw [IsAddComm.add_comm c a] at hba
+  rw [IsAddAssoc.add_assoc] at hba
+  rw [IsAddAssoc.add_assoc] at hba
+  rw [IsAddNeg.add_neg] at hba
+  rw [add_zero] at hba
+  rw [add_zero] at hba
+  have hne := ne_of_lt hab
+  have heq := le_antisymm hab_le hba
+  exact hne heq
 
 /-- Adding the same element on the right reflects `<`. -/
 lemma lt_of_add_lt_add_right {F : Type u} [OrderedField F] {a b c : F}

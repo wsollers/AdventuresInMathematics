@@ -134,8 +134,8 @@ theorem add_left_cancel {N : Type u} [NaturalNumberAddition N] (a b c : N) :
   · -- step
     intro n ih h
     rw [succ_add, succ_add] at h
-    have h' := PeanoSystem.succ_injective h
-    exact ih h'
+    have hpred := PeanoSystem.succ_injective h
+    exact ih hpred
 
 /-- A summand on the left can be cancelled, as a law. -/
 instance {N : Type u} [NaturalNumberAddition N] : IsAddLeftCancel N :=

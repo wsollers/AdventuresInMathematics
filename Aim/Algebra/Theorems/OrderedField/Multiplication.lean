@@ -67,10 +67,10 @@ proposition mul_le_mul_of_nonneg_left {F : Type u} [OrderedField F] {a b c : F}
 /-- Multiplication by a negative right factor reverses `<`. -/
 proposition mul_lt_mul_of_neg_right {F : Type u} [OrderedField F] {a b c : F}
     (hab : a < b) (hc : c < 0) : b * c < a * c := by
-  have hh := neg_pos_of_neg hc
-  have ff := mul_lt_mul_of_pos_right hab hh
-  rw [mul_neg, mul_neg] at ff
-  have hrev := neg_lt_neg ff
+  have hnegc := neg_pos_of_neg hc
+  have hmul := mul_lt_mul_of_pos_right hab hnegc
+  rw [mul_neg, mul_neg] at hmul
+  have hrev := neg_lt_neg hmul
   rw [neg_neg, neg_neg] at hrev
   exact hrev
 

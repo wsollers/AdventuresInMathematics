@@ -56,22 +56,22 @@ instance : NaturalNumbers LeanNat where
   induction := by
     intro P hBase step
     intro num
-    have hans := (step num)
+    have hstep := (step num)
     --exact
     induction num with
     | zero =>
       exact hBase
     | succ j ih =>
-      have qq := step j
-      have ll := ih qq
-      exact qq ll
+      have hstepj := step j
+      have hPj := ih hstepj
+      exact hstepj hPj
 
   add := Nat.add
   mul := Nat.mul
 
   add_base := by
-    intro ha
-    induction ha with
+    intro a
+    induction a with
     | zero =>
       rfl
     | succ j ih =>
@@ -82,7 +82,7 @@ instance : NaturalNumbers LeanNat where
     rfl
 
   mul_base := by
-    intro ha
+    intro a
     rfl
 
   mul_succ := by
@@ -106,24 +106,24 @@ instance : NaturalNumbers LeanNat where
   le_iff_exists_add := by
     intro a b
     constructor
-    . --
-      intro haleb
-      obtain ⟨d, hd⟩ := Nat.le.dest haleb
+    . -- (⇒) Lean's ≤ gives the difference d
+      intro hle
+      obtain ⟨d, hd⟩ := Nat.le.dest hle
       exact ⟨d, hd.symm⟩
-    . --
-      intro haleb
-      obtain ⟨d, hd⟩ := haleb
+    . -- (⇐) a ≤ a + d
+      intro hex
+      obtain ⟨d, hd⟩ := hex
       rw [hd]
       exact Nat.le_add_right a d
 
   lt_iff_le_not_le := by
     intro a b
     constructor
-    . --
-      intro haltb
-      exact ⟨Nat.le_of_lt haltb, Nat.not_le_of_gt haltb⟩
-    . --
-      intro hand
-      exact Nat.lt_of_not_le hand.2
+    . -- (⇒) a < b gives a ≤ b and not b ≤ a
+      intro hlt
+      exact ⟨Nat.le_of_lt hlt, Nat.not_le_of_gt hlt⟩
+    . -- (⇐) not b ≤ a gives a < b
+      intro hboth
+      exact Nat.lt_of_not_le hboth.2
 
 end Aim

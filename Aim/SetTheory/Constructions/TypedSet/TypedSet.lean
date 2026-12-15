@@ -94,11 +94,11 @@ theorem mem_setOf_iff {X : Type u}
   {x : X} {p : X → Prop} : -- Everything before the : is implicitly for all
   x ∈ { y | p y } ↔ p x := by
   constructor
-  . --
-    intro h
+  . -- (⇒) membership in { y | p y } is p x
+    intro hx
     --show p x
-    exact h
-  . --
+    exact hx
+  . -- (⇐) p x is membership in { y | p y }
     intro hpx
     show p x
     exact hpx

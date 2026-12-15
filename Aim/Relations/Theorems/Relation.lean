@@ -28,14 +28,14 @@ for some `y`. Feferman (2:3-15). -/
 theorem mem_domain_iff {X : Type u} {Y : Type v} {R : Relation X Y} {x : X} :
     x ∈ R.domain ↔ ∃ y : Y, (x, y) ∈ R := by
   constructor
-  . --
-    intro hxDomain
-    rw [domain] at hxDomain
-    exact hxDomain
-  . --
-    intro hxyInR
+  . -- (⇒) unfold the domain
+    intro hx
+    rw [domain] at hx
+    exact hx
+  . -- (⇐) a witness y puts x in the domain
+    intro hex
     rw [domain]
-    exact hxyInR
+    exact hex
 
 
 /-- An element `y` belongs to the range of `R` exactly when `(x, y) ∈ R`
@@ -43,29 +43,29 @@ for some `x`. Feferman (2:3-16). -/
 theorem mem_range_iff {X : Type u} {Y : Type v} {R : Relation X Y} {y : Y} :
     y ∈ R.range ↔ ∃ x : X, (x, y) ∈ R := by
   constructor
-  . --
+  . -- (⇒) unfold the range
     rw [range]
-    intro hyR
-    exact hyR
-  . --
+    intro hy
+    exact hy
+  . -- (⇐) a witness x puts y in the range
     rw [range]
-    intro hxR
-    exact hxR
+    intro hex
+    exact hex
 
 /-- A relation is contained in the product of its domain and its range.
 Feferman (2:3-17). -/
 theorem subset_domain_prod_range {X : Type u} {Y : Type v} (R : Relation X Y) :
     R ⊆ R.domain ×ˢ R.range := by
   rw [domain, range]
-  intro hXxY hxy
+  intro p hpR
   rw [Set.prod]
-  have hX := hXxY.fst
-  have hY := hXxY.snd
+  have x := p.fst
+  have y := p.snd
   constructor
-  . --
-    exact ⟨hXxY.snd, hxy⟩
-  . --
-    exact ⟨hXxY.fst, hxy⟩
+  . -- the first entry is in the domain: the second entry is its witness
+    exact ⟨p.snd, hpR⟩
+  . -- the second entry is in the range: the first entry is its witness
+    exact ⟨p.fst, hpR⟩
 
 /-- `R` is a relation between elements of `A` and elements of `B` exactly
 when its domain lies in `A` and its range lies in `B`. The domain and the
@@ -78,34 +78,34 @@ theorem subset_prod_iff {X : Type u} {Y : Type v} {R : Relation X Y}
     R ⊆ A ×ˢ B ↔ R.domain ⊆ A ∧ R.range ⊆ B := by
   rw [Set.subset_def]
   constructor
-  . --
-    intro hR
+  . -- (⇒) the domain is inside A and the range is inside B
+    intro hsub
     constructor
-    . --
+    . -- domain R ⊆ A
       rw [Set.subset_def]
       intro x
-      intro hxD
-      rw [mem_domain_iff] at hxD
-      obtain ⟨y, hxy⟩ := hxD
-      have kk := hR _ hxy
-      rw [Set.mem_prod_iff] at kk
-      exact kk.1
-    . --
+      intro hx
+      rw [mem_domain_iff] at hx
+      obtain ⟨y, hxy⟩ := hx
+      have hprod := hsub _ hxy
+      rw [Set.mem_prod_iff] at hprod
+      exact hprod.1
+    . -- range R ⊆ B
       rw [Set.subset_def]
-      intro x
-      intro hxD
-      rw [mem_range_iff] at hxD
-      obtain ⟨y, hxy⟩ := hxD
-      have kk := hR _ hxy
-      rw [Set.mem_prod_iff] at kk
-      exact kk.2
-  . --
-    intro llhs
-    have rInProd := subset_domain_prod_range R
+      intro y
+      intro hy
+      rw [mem_range_iff] at hy
+      obtain ⟨x, hxy⟩ := hy
+      have hprod := hsub _ hxy
+      rw [Set.mem_prod_iff] at hprod
+      exact hprod.2
+  . -- (⇐) R is inside domain R ×ˢ range R, which is inside A ×ˢ B
+    intro hboth
+    have hRsub := subset_domain_prod_range R
     have hProd : R.domain ×ˢ R.range ⊆ A ×ˢ B := by
-      have gg := Set.prod_mono llhs.1 llhs.2
-      exact gg
-    exact Set.subset_trans rInProd hProd
+      have hmono := Set.prod_mono hboth.1 hboth.2
+      exact hmono
+    exact Set.subset_trans hRsub hProd
 
 -- ## The domain against union, intersection and difference
 --
@@ -120,22 +120,22 @@ theorem domain_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hUD
-    rw [mem_domain_iff] at hUD
+  . -- (⇒) a witness for the union is a witness for R or for S
+    intro hx
+    rw [mem_domain_iff] at hx
     rw [Set.mem_union_iff]
     rw [mem_domain_iff]
-    obtain ⟨y, hy⟩ := hUD
-    rw [Set.mem_union_iff] at hy
-    rcases hy with hR | hS
+    obtain ⟨y, hxy⟩ := hx
+    rw [Set.mem_union_iff] at hxy
+    rcases hxy with hxyR | hxyS
     . left
-      exact ⟨y, hR⟩
+      exact ⟨y, hxyR⟩
     . right
-      exact ⟨y, hS⟩
-  . --
-    intro xU
-    rw [Set.mem_union_iff] at xU
-    exact exists_or.mpr xU
+      exact ⟨y, hxyS⟩
+  . -- (⇐) a witness for either is a witness for the union
+    intro hx
+    rw [Set.mem_union_iff] at hx
+    exact exists_or.mpr hx
 
 /-- The domain of an intersection lies in the intersection of the domains.
 Suppes, Theorem 6.
@@ -145,15 +145,15 @@ empty, and `1` is in both domains. -/
 theorem domain_inter_subset {X : Type u} {Y : Type v} (R S : Relation X Y) :
     (R ∩ S).domain ⊆ R.domain ∩ S.domain := by
   rw [Set.subset_def]
-  intro x hxD
-  rw [mem_domain_iff] at hxD
-  obtain ⟨y, hxy⟩ := hxD
+  intro x hx
+  rw [mem_domain_iff] at hx
+  obtain ⟨y, hxy⟩ := hx
   rw [Set.mem_inter_iff] at hxy
   constructor
-  . --
+  . -- x ∈ domain R
     rw [mem_domain_iff]
     exact ⟨y, hxy.1⟩
-  . --
+  . -- x ∈ domain S
     rw [mem_domain_iff]
     exact ⟨y, hxy.2⟩
 
@@ -189,36 +189,36 @@ theorem range_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
   apply Set.ext
   intro y
   constructor
-  . --
-    intro hUnion
-    rw [mem_range_iff] at hUnion
-    obtain ⟨x, hx⟩ := hUnion
-    rw [Set.mem_union_iff] at hx
+  . -- (⇒) a witness for the union is a witness for R or for S
+    intro hy
+    rw [mem_range_iff] at hy
+    obtain ⟨x, hxy⟩ := hy
+    rw [Set.mem_union_iff] at hxy
     rw [Set.mem_union_iff]
     rw [mem_range_iff, mem_range_iff]
-    rcases hx with hR|hS
-    . --
+    rcases hxy with hxyR|hxyS
+    . -- case (x, y) ∈ R
       left
-      exact ⟨x, hR⟩
-    . --
+      exact ⟨x, hxyR⟩
+    . -- case (x, y) ∈ S
       right
-      exact ⟨x, hS⟩
-  . --
-    intro hUnion
-    rw [Set.mem_union_iff] at hUnion
-    rw [mem_range_iff, mem_range_iff] at hUnion
+      exact ⟨x, hxyS⟩
+  . -- (⇐) a witness for either is a witness for the union
+    intro hy
+    rw [Set.mem_union_iff] at hy
+    rw [mem_range_iff, mem_range_iff] at hy
     rw [mem_range_iff]
-    rcases hUnion with ⟨x, hR⟩ | ⟨x, hS⟩
-    . --
+    rcases hy with ⟨x, hxyR⟩ | ⟨x, hxyS⟩
+    . -- case y ∈ range R
       refine ⟨x, ?_⟩
       rw [Set.mem_union_iff]
       left
-      exact hR
-    . --
+      exact hxyR
+    . -- case y ∈ range S
       refine ⟨x, ?_⟩
       rw [Set.mem_union_iff]
       right
-      exact hS
+      exact hxyS
 
 -- ## The converse
 
@@ -229,15 +229,15 @@ For a pair `p` that is not written out, use `y := p.1` and `x := p.2`. -/
 theorem mem_converse_iff {X : Type u} {Y : Type v} {R : Relation X Y} {x : X} {y : Y} :
     (y, x) ∈ R.converse ↔ (x, y) ∈ R := by
   constructor
-  . --
-    intro hconv
-    unfold converse at hconv
-    rw [Set.mem_setOf_iff] at hconv
-    exact hconv
-  . --
-    intro hReg
+  . -- (⇒) unfold the converse
+    intro hyx
+    unfold converse at hyx
+    rw [Set.mem_setOf_iff] at hyx
+    exact hyx
+  . -- (⇐) (x, y) ∈ R puts (y, x) in the converse
+    intro hxy
     unfold converse
-    exact hReg
+    exact hxy
 
 /-- The converse of the converse of `R` is `R`. -/
 theorem converse_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
@@ -255,51 +255,51 @@ theorem domain_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
   apply Set.ext
   intro y
   constructor
-  . --
-    intro hyConvDom
-    rw [mem_domain_iff] at hyConvDom
-    --rw [mem_converse_iff] at hyConvDom
+  . -- (⇒) a witness for the domain of the converse is a witness for the range
+    intro hy
+    rw [mem_domain_iff] at hy
+    --rw [mem_converse_iff] at hy
     rw [mem_range_iff]
-    exact hyConvDom
-  . --
-    intro yR
+    exact hy
+  . -- (⇐) a witness for the range is a witness for the domain of the converse
+    intro hy
     rw [mem_domain_iff]
-    rw [mem_range_iff] at yR
-    exact yR
+    rw [mem_range_iff] at hy
+    exact hy
 
 /-- The converse of a union is the union of the converses. -/
 theorem converse_union {X : Type u} {Y : Type v} (R S : Relation X Y) :
     (R ∪ S).converse = R.converse ∪ S.converse := by
   apply Set.ext
-  intro xXy
+  intro p
   constructor
-  . --
-    intro hInUnion
-    rw [mem_converse_iff] at hInUnion
+  . -- (⇒) the converse of the union is inside the union of the converses
+    intro hp
+    rw [mem_converse_iff] at hp
     rw [Set.mem_union_iff]
     rw [mem_converse_iff]
     rw [mem_converse_iff]
-    rw [Set.mem_union_iff] at hInUnion
-    exact hInUnion
-  . --
+    rw [Set.mem_union_iff] at hp
+    exact hp
+  . -- (⇐) each converse is inside the converse of the union
     --rw [Set.mem_union_iff]
     --rw [mem_converse_iff]
     --rw [mem_converse_iff]
     --rw [mem_converse_iff]
-    intro ha
-    rcases ha with hl | hr
-    . --
+    intro hp
+    rcases hp with hpR | hpS
+    . -- case p ∈ converse R
       rw [mem_converse_iff]
       rw [Set.mem_union_iff]
-      rw [mem_converse_iff] at hl
+      rw [mem_converse_iff] at hpR
       left
-      exact hl
-    . --
+      exact hpR
+    . -- case p ∈ converse S
       rw [mem_converse_iff]
       rw [Set.mem_union_iff]
-      rw [mem_converse_iff] at hr
+      rw [mem_converse_iff] at hpS
       right
-      exact hr
+      exact hpS
 
 -- ## The image and the preimage of a set
 --
@@ -325,18 +325,18 @@ theorem mem_preimage_iff {X : Type u} {Y : Type v} {R : Relation X Y} {B : Set Y
 theorem range_eq_image_univ {X : Type u} {Y : Type v} (R : Relation X Y) :
     R.range = R.image Set.univ := by
   apply Set.ext
-  intro x
+  intro y
   constructor
-  . --
-    intro hxR
-    obtain ⟨a, haR⟩ := hxR
-    refine ⟨a, ?_, ?_⟩
+  . -- (⇒) a witness for the range, with x ∈ univ
+    intro hy
+    obtain ⟨x, hxy⟩ := hy
+    refine ⟨x, ?_, ?_⟩
     · exact Set.mem_univ
-    · exact haR
-  . --
-    intro hiu
-    obtain ⟨a, _, haR⟩ := hiu
-    exact mem_range_iff.mpr ⟨a, haR⟩
+    · exact hxy
+  . -- (⇐) drop the membership in univ
+    intro hy
+    obtain ⟨x, _, hxy⟩ := hy
+    exact mem_range_iff.mpr ⟨x, hxy⟩
 
 /-- The domain of `R` is the preimage of the whole of `Y`. -/
 theorem domain_eq_preimage_univ {X : Type u} {Y : Type v} (R : Relation X Y) :
@@ -344,18 +344,18 @@ theorem domain_eq_preimage_univ {X : Type u} {Y : Type v} (R : Relation X Y) :
   apply Set.ext
   intro x
   constructor
-  . --
-    intro hd
-    obtain ⟨a, hxd⟩ := hd
-    refine ⟨a, ?_, ?_⟩
-    . --
+  . -- (⇒) a witness for the domain, with y ∈ univ
+    intro hx
+    obtain ⟨y, hxy⟩ := hx
+    refine ⟨y, ?_, ?_⟩
+    . -- y ∈ univ
       exact Set.mem_univ
-    . --
-      exact hxd
-  . --
-    intro hpiu
-    obtain ⟨a, hu, haD⟩ := hpiu
-    exact mem_domain_iff.mpr ⟨a, haD⟩
+    . -- (x, y) ∈ R
+      exact hxy
+  . -- (⇐) drop the membership in univ
+    intro hx
+    obtain ⟨y, hyUniv, hxy⟩ := hx
+    exact mem_domain_iff.mpr ⟨y, hxy⟩
 
 /-- The preimage of `B` under `R` is the image of `B` under the converse of
 `R`. A preimage is therefore not a new idea: each theorem about images
@@ -367,14 +367,14 @@ theorem preimage_eq_image_converse {X : Type u} {Y : Type v} (R : Relation X Y) 
   --unfold temporary
 
   constructor
-  . --
-    intro hxip
-    exact mem_image_iff.mpr hxip
-  . --
-    intro hic
-    rw [mem_image_iff] at hic
+  . -- (⇒) a witness for the preimage is a witness for the image under the converse
+    intro hx
+    exact mem_image_iff.mpr hx
+  . -- (⇐) and back
+    intro hx
+    rw [mem_image_iff] at hx
     rw [mem_preimage_iff]
-    exact mem_preimage_iff.mp hic
+    exact mem_preimage_iff.mp hx
 
 theorem mem_relation {X : Type u} {Y : Type v} (R : Relation X Y) :
     (∀ x : X, x ∈ R.domain ↔ ∃ y : Y, (x, y) ∈ R) ∧

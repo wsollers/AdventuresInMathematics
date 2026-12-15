@@ -155,6 +155,9 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/MetricSpaces/Spaces/MetricPointLike.lean`](Aim/MetricSpaces/Spaces/MetricPointLike.lean) — Point functions and pointlike functions (Ó Searcóid, section 1.2). No declarations yet.
    - [`Aim/MetricSpaces/Spaces/MetricIsometries.lean`](Aim/MetricSpaces/Spaces/MetricIsometries.lean) — Isometries of metric spaces (Ó Searcóid, section 1.4). No declarations yet.
    - [`Aim/MetricSpaces/Spaces/SpacesAggregator.lean`](Aim/MetricSpaces/Spaces/SpacesAggregator.lean) — Aggregator.
+   - [`Aim/MetricSpaces/Sequence/Sequence.lean`](Aim/MetricSpaces/Sequence/Sequence.lean) — `MetricSpace.Sequence N X`, a sequence in a metric space, indexed by a system of natural numbers. The definition only; a second definition beside `Sequence` of `Aim/Analysis/Sequences/`, on purpose.
+   - [`Aim/MetricSpaces/Sequence/CauchySequence.lean`](Aim/MetricSpaces/Sequence/CauchySequence.lean) — `MetricSpace.IsCauchy`, a Cauchy sequence in a metric space, stated with the distance. The definition only.
+   - [`Aim/MetricSpaces/Sequence/SequenceAggregator.lean`](Aim/MetricSpaces/Sequence/SequenceAggregator.lean) — Aggregator.
    - [`Aim/MetricSpaces/MetricSpacesAggregator.lean`](Aim/MetricSpaces/MetricSpacesAggregator.lean) — Aggregator.
    - Design: [`architecture/spaces-and-euclidean-notes.md`](architecture/spaces-and-euclidean-notes.md).
 16. **Topology** (`namespace Aim`; stubs)
@@ -176,7 +179,9 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/BanachSpaces/Spaces/SpacesAggregator.lean`](Aim/BanachSpaces/Spaces/SpacesAggregator.lean) — Aggregator.
    - [`Aim/BanachSpaces/BanachSpacesAggregator.lean`](Aim/BanachSpaces/BanachSpacesAggregator.lean) — Aggregator.
 19. **Real Analysis** (stubs)
-   - [`Aim/Analysis/Sequences.lean`](Aim/Analysis/Sequences.lean) — Real sequences, Monotone Convergence, Bolzano-Weierstrass.
+   - [`Aim/Analysis/Sequences/Sequences.lean`](Aim/Analysis/Sequences/Sequences.lean) — `Sequence N X`, a sequence indexed by a system of natural numbers. The definition only; convergence, Monotone Convergence and Bolzano-Weierstrass are not stated yet.
+   - [`Aim/Analysis/Sequences/CauchySequences.lean`](Aim/Analysis/Sequences/CauchySequences.lean) — `Sequence.IsCauchy`, a Cauchy sequence in an ordered field, stated with the absolute value. The definition only.
+   - [`Aim/Analysis/Sequences/SequencesAggregator.lean`](Aim/Analysis/Sequences/SequencesAggregator.lean) — Aggregator.
    - [`Aim/Analysis/Series.lean`](Aim/Analysis/Series.lean) — Infinite series, Root/Ratio/Comparison tests.
    - [`Aim/Analysis/Limits.lean`](Aim/Analysis/Limits.lean) — $\varepsilon$-$\delta$ functional limits, continuity, IVT, EVT.
    - [`Aim/Analysis/Derivative.lean`](Aim/Analysis/Derivative.lean) — Differentiation, Rolle's Theorem, Mean Value Theorem, Taylor's Theorem.
