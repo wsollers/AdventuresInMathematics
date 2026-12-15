@@ -28,6 +28,7 @@ within each book. Use unique labels across the series (for example,
 `vol-i:book-i:definition-name`). Cross-volume references can be wired when
 there is content to reference; no external LRA auxiliary files are loaded.
 The Lean operator-precedence reference note is also retained separately.
+[`librarian.md`](librarian.md) explains how to search the book library.
 
 ## Build
 
