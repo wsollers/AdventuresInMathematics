@@ -15,6 +15,16 @@ file says a statement was proved there, it was; every other statement is
 listed from the sources and has not been proved in Lean. No Lean file was
 added to the project.
 
+**State on 15 December 2026.** Layer 0 is written:
+`Aim/SetTheory/Finite.lean` and `Aim/SetTheory/Theorems/Finite.lean`
+(18 statements, all open). Two things differ from the code block under
+"Layer 0" below: the two rules are `protected`, so they are written
+`Finite.empty` and `Finite.insert`; and the difference of sets is named
+`sdiff`, as in the project's `mem_sdiff_iff`. The order on the natural
+numbers, listed below as missing, is written and proved. The rest of this
+file is as it was on 30 November and 6 December. Details are in CARD-001
+in `TODO.md`.
+
 Sources: Enderton, *Elements of Set Theory*, chapter 6: equinumerosity
 (p. 129), Cantor's theorem (p. 132), finite sets (p. 133), the pigeonhole
 principle (p. 134), domination (p. 145), the Schröder–Bernstein theorem

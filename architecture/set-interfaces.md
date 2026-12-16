@@ -78,10 +78,11 @@ Aim/SetTheory/
   Powerset.lean         the power set 𝒫
   Pair.lean             the pair {a, b}
   Product.lean          the product of two sets ×ˢ
+  Finite.lean           finite and infinite sets
   Theorems/                       Membership, Predicates, Subset, Algebra,
                                   Complement, Difference, SymmetricDifference,
                                   Indexed, IndexSets, Powerset, Pair,
-                                  Product
+                                  Product, Cover, Finite
 ```
 
 ### Rules

@@ -29,6 +29,13 @@ The cancellation and fraction tactics also accept `at h`. Strict order
 uses the sign of the factor, and cancelling in an equation requires it to
 be nonzero.
 
+`fold_sub` writes every `x + -y` as `x - y`, in the goal or `at h`. The
+moves above leave sums of negatives; this puts the subtractions back.
+
+`exact_comm h` closes the goal with `h` when the two differ only in the
+order and grouping of their sums and products. `add_both_sides c at h`
+adds on the right, so it leaves `b + c` where the goal may have `c + b`.
+
 `help?` tries the moves on the goal, and `help? at h` on a hypothesis, and
 suggests the first one that makes progress. It changes nothing itself. It
 suggests a single step and never a solver (`aim_sub_order`, `aim_order`,
@@ -191,6 +198,30 @@ macro "subtract_both_sides " c:term " at " h:ident : tactic =>
 /-- Cancel a shared summand in the goal or in a hypothesis. -/
 macro "cancel_add" loc:(Lean.Parser.Tactic.location)? : tactic =>
   `(tactic| simp only [ne_eq, aim_order_cancel] $[$loc]?)
+
+/-- Write every `x + -y` as `x - y`, in the goal or in a hypothesis.
+
+It cites one law, `IsSubEqAddNeg.sub_eq_add_neg : a - b = a + -b`, read
+from right to left. For one place only, use
+`nth_rw n [← IsSubEqAddNeg.sub_eq_add_neg] at h`. -/
+macro "fold_sub" loc:(Lean.Parser.Tactic.location)? : tactic =>
+  `(tactic| simp only
+    [← $(Lean.mkIdent `Aim.IsSubEqAddNeg.sub_eq_add_neg):term] $[$loc]?)
+
+/-- Close the goal with the hypothesis `h` when the two differ only in the
+order and the grouping of their sums and products, as `b + a ≤ c` and
+`a + b ≤ c` do. A subtraction `x - y` is read as `x + -y`.
+
+It reorders with the type's own commutative and associative laws, so in a
+structure where `+` does not commute it refuses. It does not turn a
+comparison round and does not move a term across. -/
+macro "exact_comm " h:ident : tactic =>
+  `(tactic| first
+    | exact $h
+    | (try simp only
+        [$(Lean.mkIdent `Aim.IsSubEqAddNeg.sub_eq_add_neg):term] at $h:ident ⊢
+       ac_nf at $h:ident ⊢
+       all_goals exact $h))
 
 open Lean Elab Term Meta in
 /-- `side_type_of% h c` is `c`, read in the type of the two sides of the
@@ -510,5 +541,78 @@ elab "help?" : tactic => arithmeticHelp none
 
 /-- Preview a checked arithmetic step on a named hypothesis. -/
 elab "help?" " at " h:ident : tactic => arithmeticHelp (some h)
+
+/-! ## Which laws a proof rests on
+
+`#laws name` walks the proof of `name` down through the project's own
+lemmas and instances and lists the laws it reaches. A law is a field of a
+class that states a proposition, such as `IsAddComm.add_comm`. A move
+tidies with `add_comm` and `add_assoc` without saying so; this shows them.
+
+It also lists the open proofs it passed through: each lemma on the way
+whose own proof contains `sorry`. -/
+
+open Lean Meta in
+/-- Is `c` a law: a field of a class that states a proposition, and not
+the link from a class to one of its parents? -/
+private def isLawField (env : Environment) (c : Name) : MetaM Bool := do
+  unless env.isProjectionFn c do return false
+  unless isClass env c.getPrefix do return false
+  let some info := env.find? c | return false
+  forallTelescope info.type fun _ body => do
+    if let .const parent _ := body.getAppFn then
+      if isClass env parent then return false
+    return (← inferType body).isProp
+
+open Lean in
+/-- Is `c` declared in this project, or in the file being checked? -/
+private def isProjectConstant (env : Environment) (c : Name) : Bool :=
+  match env.getModuleIdxFor? c with
+  | none => true
+  | some index => (env.header.moduleNames[index.toNat]!).getRoot == `Aim
+
+/-- What `#laws` has found so far. -/
+private structure LawSearch where
+  seen : Lean.NameSet := {}
+  laws : Lean.NameSet := {}
+  openProofs : Lean.NameSet := {}
+
+open Lean Meta in
+/-- Collect the laws under `n`, and the open proofs passed on the way. -/
+private partial def collectLaws (env : Environment) (n : Name) :
+    StateT LawSearch MetaM Unit := do
+  if (← get).seen.contains n then return
+  modify fun search => { search with seen := search.seen.insert n }
+  let some info := env.find? n | return
+  let some value := info.value? (allowOpaque := true) | return
+  for c in value.getUsedConstants do
+    if c == ``sorryAx then
+      modify fun search => { search with openProofs := search.openProofs.insert n }
+    else if ← isLawField env c then
+      modify fun search => { search with laws := search.laws.insert c }
+    else if isProjectConstant env c then
+      collectLaws env c
+
+open Lean in
+/-- A name as the user wrote it, without `Aim.` in front. -/
+private def shortName (n : Name) : String :=
+  let user := (privateToUserName? n).getD n
+  (user.replacePrefix `Aim Name.anonymous).toString
+
+open Lean Elab Command in
+/-- `#laws name` lists the laws that the proof of `name` rests on, and the
+open proofs under it. Several names may be given. -/
+elab "#laws " names:ident+ : command => do
+  let env ← getEnv
+  for name in names do
+    let n ← liftCoreM <| realizeGlobalConstNoOverload name
+    let (_, search) ← liftTermElabM <| (collectLaws env n).run {}
+    let laws := (search.laws.toList.map shortName).toArray.qsort (· < ·)
+    let openProofs := (search.openProofs.toList.map shortName).toArray.qsort (· < ·)
+    let lawLines := String.join (laws.toList.map fun law => s!"\n  {law}")
+    let openLine :=
+      if openProofs.isEmpty then "\nNo open proof under it."
+      else s!"\nOpen proofs under it: {", ".intercalate openProofs.toList}"
+    logInfoAt name m!"{shortName n} rests on {laws.size} laws:{lawLines}{openLine}"
 
 end Aim

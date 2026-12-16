@@ -199,6 +199,57 @@ example : True := by
   trivial
 end
 
+-- A sum with a negative is written back as a subtraction.
+section
+variable {X : Type} [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] (a b c : X)
+
+example (h : c + -b < c + -a) : c - b < c - a := by
+  fold_sub at h
+  guard_hyp h :ₛ c - b < c - a
+  exact h
+example (h : c - b < c - a) : c + -b < c + -a := by
+  fold_sub
+  guard_target =ₛ c - b < c - a
+  exact h
+example (h : a < b) : c - b < c - a := by
+  add_both_sides c at h
+  subtract_both_sides a at h
+  subtract_both_sides b at h
+  fold_sub at h
+  guard_hyp h :ₛ c - b < c - a
+  exact h
+example (h : a < b) : a < b := by
+  fail_if_success fold_sub at h
+  exact h
+end
+
+-- A hypothesis closes the goal when the two differ only in order and grouping.
+section
+variable {X : Type} [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] (a b c d : X)
+
+example (h : b + a ≤ c) : a + b ≤ c := by exact_comm h
+example (h : a + (b + c) < d + a) : c + b + a < a + d := by exact_comm h
+example (h : -a + c ≤ b) : c - a ≤ b := by exact_comm h
+example (h : c - a ≤ b) : -a + c ≤ b := by exact_comm h
+example (h : a + b = c) : b + a = c := by exact_comm h
+example (h : a ≤ b) : a ≤ b := by exact_comm h
+example (h : b ≤ c - a) : a + b ≤ c := by
+  add_both_sides a at h
+  exact_comm h
+example (_h : a + b ≤ c) : True := by
+  fail_if_success have : a + c ≤ b := by exact_comm _h
+  fail_if_success have : c ≤ b + a := by exact_comm _h
+  trivial
+end
+
+example {F : Type} [OrderedField F] (a b c : F) (h : a * b + c ≤ 0) : c + b * a ≤ 0 := by
+  exact_comm h
+
+-- Where `+` does not commute, the order of the terms is not ignored.
+example {X : Type} [AddGroup X] (a b c : X) (_h : a + b = c) : True := by
+  fail_if_success have : b + a = c := by exact_comm _h
+  trivial
+
 -- A numeral from 1 upward is positive in an ordered field, so it is nonzero.
 section
 variable {F : Type} [OrderedField F] (a b x y : F)

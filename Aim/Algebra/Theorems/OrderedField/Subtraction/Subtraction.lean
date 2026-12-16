@@ -22,19 +22,27 @@ lemma sub_nonneg {X : Type u}
     0 ≤ a - b ↔ b ≤ a := by
   constructor
   . --
-    intro hab
-
-    sorry
+    intro hamb
+    add_both_sides b at hamb
+    exact hamb
   . --
-
-    sorry
+    intro hba
+    subtract_both_sides b at hba
+    exact hba
 
 /-- Subtraction detects strict order. -/
 lemma sub_pos {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X} :
     0 < a - b ↔ b < a := by
-  sorry
-
+  constructor
+  . --
+    intro hamb
+    add_both_sides b at hamb
+    exact hamb
+  . --
+    intro hba
+    subtract_both_sides b at hba
+    exact hba
 
 /-- A difference is nonpositive exactly when the first element is at most
 the second.
@@ -43,7 +51,15 @@ the second.
 lemma sub_nonpos {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X} :
     a - b ≤ 0 ↔ a ≤ b := by
-  sorry
+  constructor
+  . --
+    intro hamb
+    add_both_sides b at hamb
+    exact hamb
+  . --
+    intro hba
+    subtract_both_sides b at hba
+    exact hba
 
 /-- A difference is negative exactly when the first element is strictly
 below the second.
@@ -52,7 +68,15 @@ below the second.
 lemma sub_neg {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X} :
     a - b < 0 ↔ a < b := by
-  sorry
+  constructor
+  . --
+    intro hamb
+    add_both_sides b at hamb
+    exact hamb
+  . --
+    intro hba
+    subtract_both_sides b at hba
+    exact hba
 
 -- ## Subtracting from both sides, and moving a term across `<`
 --
@@ -65,7 +89,8 @@ lemma sub_neg {X : Type u}
 lemma sub_lt_sub_right {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
     (h : a < b) (c : X) : a - c < b - c := by
-  sorry
+  add_both_sides (-c) at h
+  exact h
 
 /-- Subtracting both sides from the same element reverses `<`.
 
@@ -73,7 +98,11 @@ lemma sub_lt_sub_right {X : Type u}
 lemma sub_lt_sub_left {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
     (h : a < b) (c : X) : c - b < c - a := by
-  sorry
+  add_both_sides (c) at h
+  subtract_both_sides a at h
+  subtract_both_sides b at h
+  simp only [← IsSubEqAddNeg.sub_eq_add_neg] at h
+  exact h
 
 /-- Subtracting a larger element from a smaller one gives less than
 subtracting a smaller element from a larger one.
@@ -82,7 +111,10 @@ subtracting a smaller element from a larger one.
 lemma sub_lt_sub {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c d : X}
     (hab : a < b) (hcd : c < d) : a - d < b - c := by
-  sorry
+  subtract_both_sides c at hcd     -- hcd : 0 < d + -c
+  subtract_both_sides d at hcd     -- hcd : -d < -c
+  have h := add_lt_add hab hcd     -- h : a + -d < b + -c
+  exact h
 
 /-- A subtracted term on the right of `<` moves to the left as an added term.
 
@@ -90,7 +122,16 @@ lemma sub_lt_sub {X : Type u}
 lemma lt_sub_iff_add_lt {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X} :
     a < c - b ↔ a + b < c := by
-  sorry
+    constructor
+    . --
+      intro hacmb
+      add_both_sides (b) at hacmb
+      exact hacmb
+    . --
+      intro habc
+      subtract_both_sides (b) at habc
+      fold_sub at habc
+      exact habc
 
 /-- A subtracted term on the left of `<` moves to the right as an added term.
 
@@ -98,7 +139,15 @@ lemma lt_sub_iff_add_lt {X : Type u}
 lemma sub_lt_iff_lt_add {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X} :
     a - c < b ↔ a < b + c := by
-  sorry
+  constructor
+  . --
+    intro hamcb
+    add_both_sides (c) at hamcb
+    exact hamcb
+  . --
+    intro habc
+    subtract_both_sides (c) at habc
+    exact habc
 
 -- ## The same for `≤`: subtracting from both sides, and moving a term
 --
@@ -110,7 +159,9 @@ lemma sub_lt_iff_lt_add {X : Type u}
 lemma sub_le_sub_right {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
     (h : a ≤ b) (c : X) : a - c ≤ b - c := by
-  sorry
+  subtract_both_sides (c) at h
+  exact h
+
 
 /-- Subtracting both sides from the same element reverses `≤`.
 
@@ -118,7 +169,10 @@ lemma sub_le_sub_right {X : Type u}
 lemma sub_le_sub_left {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
     (h : a ≤ b) (c : X) : c - b ≤ c - a := by
-  sorry
+  add_both_sides (c) at h
+  subtract_both_sides (a) at h
+  subtract_both_sides (b) at h
+  exact h
 
 /-- Subtracting a larger element from a smaller one gives at most what
 subtracting a smaller element from a larger one gives.
@@ -127,7 +181,9 @@ subtracting a smaller element from a larger one gives.
 lemma sub_le_sub {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c d : X}
     (hab : a ≤ b) (hcd : c ≤ d) : a - d ≤ b - c := by
-  sorry
+  have hcd := neg_le_neg  hcd
+  have hab := add_le_add hab hcd
+  exact hab
 
 /-- A subtracted term on the right of `≤` moves to the left as an added term.
 
@@ -135,7 +191,15 @@ lemma sub_le_sub {X : Type u}
 lemma le_sub_iff_add_le {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X} :
     a ≤ c - b ↔ a + b ≤ c := by
-  sorry
+  constructor
+  . --
+    intro hacb
+    add_both_sides (b) at hacb
+    exact hacb
+  . --
+    intro habc
+    add_both_sides (-b) at habc
+    exact habc
 
 /-- A subtracted term on the left of `≤` moves to the right as an added term.
 
@@ -143,7 +207,15 @@ lemma le_sub_iff_add_le {X : Type u}
 lemma sub_le_iff_le_add {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X} :
     a - c ≤ b ↔ a ≤ b + c := by
-  sorry
+  constructor
+  . --
+    intro hacb
+    add_both_sides (c) at hacb
+    exact hacb
+  . --
+    intro hbc
+    subtract_both_sides (c) at hbc
+    exact hbc
 
 -- ## Moving a term, with the term written on the left of `+`
 --
@@ -157,7 +229,15 @@ added in front.
 lemma le_sub_iff_add_le' {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X} :
     b ≤ c - a ↔ a + b ≤ c := by
-  sorry
+  constructor
+  . --
+    intro hbca
+    add_both_sides (a) at hbca
+    exact_comm hbca
+  . --
+    intro habc
+    add_both_sides (-a) at habc
+    exact habc
 
 /-- A subtracted term on the left of `≤` moves to the right, where it is
 added in front.
@@ -166,7 +246,15 @@ added in front.
 lemma sub_le_iff_le_add' {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X} :
     a - b ≤ c ↔ a ≤ b + c := by
-  sorry
+  constructor
+  . --
+    intro hambc
+    add_both_sides (b) at hambc
+    exact_comm hambc
+  . --
+    intro habc
+    subtract_both_sides (b) at habc
+    exact habc
 
 /-- A subtracted term on the right of `<` moves to the left, where it is
 added in front.
@@ -175,7 +263,14 @@ added in front.
 lemma lt_sub_iff_add_lt' {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X} :
     b < c - a ↔ a + b < c := by
-  sorry
+  constructor
+  . --
+    intro hbcma
+    subtract_both_sides (-a) at hbcma
+    exact_comm hbcma
+  . --
+
+    sorry
 
 /-- A subtracted term on the left of `<` moves to the right, where it is
 added in front.
@@ -184,7 +279,15 @@ added in front.
 lemma sub_lt_iff_lt_add' {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X} :
     a - b < c ↔ a < b + c := by
-  sorry
+  constructor
+  . --
+    intro hambc
+    add_both_sides (b) at hambc
+    exact_comm hambc
+  . --
+    intro habc
+    subtract_both_sides (b) at habc
+    exact_comm habc
 
 -- ## Subtracting from both sides, as an equivalence
 
@@ -195,7 +298,15 @@ destroys `≤`.
 lemma sub_le_sub_iff_right {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X} (c : X) :
     a - c ≤ b - c ↔ a ≤ b := by
-  sorry
+  constructor
+  . --
+    intro h
+    add_both_sides (c) at h
+    exact_comm h
+  . --
+    intro h
+    subtract_both_sides (c) at h
+    exact_comm h
 
 /-- Subtracting both sides from the same element reverses `≤`, and nothing
 more.
@@ -204,6 +315,7 @@ more.
 lemma sub_le_sub_iff_left {X : Type u}
     [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] (a : X) {b c : X} :
     a - b ≤ a - c ↔ c ≤ b := by
+
   sorry
 
 /-- Subtracting the same element from both sides neither creates nor

@@ -18606,6 +18606,159 @@ the second pair is about completeness and countable sets.
 **Status:** fixed in this file. The result of the site build after the
 push is in the reply, not here.
 
+### Q363. "Let's get the definition of Finite and Infinite and (Countable and uncountable) into the project. What do you recommend" (15 December 2026)
+
+**What is there already.** Backlog item CARD-001 and its design,
+`architecture/cardinality.md` (30 November 2026), with five open
+decisions. No Lean file for it exists.
+
+**What changed since the design was written.**
+
+| The design needs | State on 15 December 2026 |
+|---|---|
+| `insert`, `mem_insert_iff` | written and proved |
+| `<` and `≤` on the natural numbers, a total order | written and proved (`Theorems/Ordering.lean`, 10 of 10) |
+| `Relation.Injective`, `IsFunctionGraph`, `SurjectiveOn`, composition | not written; parked by him on 9 December |
+| `range` of a function | written (11 December); `mem_range_iff` is open |
+
+So "finite" can start today. "Countable" as the design defines it
+(dominated by the natural numbers) waits for the parked relation
+definitions.
+
+**Claude's recommendation. Nothing is decided.**
+
+1. *Finite and infinite now, as the design has them.* "Finite" is built
+   from `∅` by adding one element at a time (an inductive predicate),
+   and "infinite" is "not finite". In `Aim/SetTheory/Finite.lean`, with
+   the theorems in `Aim/SetTheory/Theorems/Finite.lean`. The names are
+   Mathlib's (`Set.Finite`, `Set.Infinite`); Mathlib's definition is a
+   different one. The book form, "in bijection with `{1, …, n}`", is a
+   theorem for later.
+2. *Countable by listing, not by a bijection.* `S` is countable when
+   `S = ∅` or there is a sequence `a : N → X` with `S ⊆ range a`. It
+   uses only `range`. The first case is there because an empty type has
+   no sequence. Enderton's form (dominated by the natural numbers) and
+   Zorich's (in bijection with them) become theorems when the relations
+   reading reaches one-to-one.
+3. *The word.* "Countable" in Mathlib's sense: finite sets are
+   countable. The book's "countable" (Q358) is then
+   `CountablyInfinite`, which is "countable and infinite".
+   "Uncountable" is "not countable".
+4. *The natural numbers are an argument*, `S.Countable N`, as in
+   `Sequence N X` and `Archimedean N F`. Mathlib writes `s.Countable`.
+5. *Countable goes in `Aim/Cardinality/`*, because it imports functions
+   and the natural numbers and the set folder imports neither.
+
+**Why listing.**
+
+- "A subset of a countable set is countable" is one line. With the
+  bijection form it is Zorich's Proposition a.
+- Cantor's theorem as written in Q358, "for every sequence `x : N → R`
+  there is a `c` in `[0, 1]` with `c ≠ x n` for all `n`", is then
+  exactly "`[0, 1]` is uncountable".
+- It asks for nothing he parked.
+
+**What it costs.** "Finite sets are countable" needs a sequence defined
+by cases on `0` and the successor. "Countable is finite or countably
+infinite" needs the least-element principle. The disjunct `S = ∅` is
+carried in every proof.
+
+**Checked.** The five definitions compile against the project in a
+scratch file. No theorem about them was proved there.
+
+**Not decided:** each of the five points above; who writes the
+definitions and the first statements; whether "countable" waits until
+the four open proofs in `Aim/Functions/Theorems/Image.lean` are done
+(his rule: prove before scaffolding).
+
+**Status:** recommendation given. Nothing written under `Aim/`,
+`TODO.md` not changed. Scratch file, not in the repository:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\921346113217\scratchpad\CardScratch.lean`.
+
+### Q364. "You write them" — finite and infinite sets written (15 December 2026)
+
+His answer to "Who writes the Finite and Infinite definitions and their
+first statements?" (Q363).
+
+**Written.**
+
+- `Aim/SetTheory/Finite.lean`: `Set.Finite` and `Set.Infinite`.
+- `Aim/SetTheory/Theorems/Finite.lean`: 18 statements, all open, his to
+  prove. Both files are in the set aggregator.
+
+**The definition.**
+
+```lean
+inductive Finite {X : Type u} : Set X → Prop
+  | protected empty : Finite ∅
+  | protected insert (a : X) {S : Set X} (h : Finite S) : Finite (insert a S)
+
+def Infinite {X : Type u} (S : Set X) : Prop :=
+  ¬ S.Finite
+```
+
+**The statements, in the order of the file.**
+
+| Section | Names |
+|---|---|
+| 1. A fact about sets | `insert_empty_eq` |
+| 2. The first finite sets | `finite_empty`, `finite_singleton` |
+| 3. Induction | `Finite.induction_on` |
+| 4. Unions | `Finite.union` |
+| 5. Subsets | `Finite.subset`, `Finite.inter_of_left`, `Finite.inter_of_right`, `Finite.sdiff`, `finite_insert_iff`, `finite_union_iff` |
+| 6. A finite collection | `Finite.sUnion` |
+| 7. Infinite sets | `not_infinite_iff`, `finite_or_infinite`, `Infinite.mono`, `Infinite.nonempty`, `Infinite.sdiff`, `infinite_union_iff` |
+
+**An error met while writing, and what it teaches.** With the two rules
+not `protected`, the statement `P (insert a T)` failed inside
+`theorem Finite.induction_on`:
+
+```
+Application type mismatch: The argument T has type Set X
+but is expected to have type Finite ?m.9
+```
+
+The cause: in a theorem named `Finite.something`, Lean looks up a short
+name in `Set.Finite` first. There `insert` is the rule of the definition,
+not the set. The same happened to `sUnion` inside `Finite.sUnion`. The
+fix: the rules are `protected`, so the short name never means them, and
+the union of a collection is written `⋃₀ C`. Mathlib does the same
+(`protected theorem Set.Finite.insert`).
+
+**How to use the definition.**
+
+- Build a finite set: `Finite.empty`, `Finite.insert a hS`, or
+  `hS.insert a`. `{a, b}` is finite by `(finite_singleton b).insert a`.
+- Prove something of every finite set: `induction hS with`, then
+  `| empty => …` and `| insert a h ih => …`. The set that `h` speaks of
+  has no name in the second goal; `rename_i T` names it.
+- `Finite.subset` needs `induction hT generalizing S`.
+
+**Names.** Mathlib's, looked up by `#check` in `validation/mathlib`. Four
+differ by the project's rule that an "if and only if" ends in `_iff`:
+`finite_insert_iff`, `finite_union_iff`, `not_infinite_iff`,
+`infinite_union_iff`. Mathlib's `Set.Finite.diff` and `Set.Infinite.diff`
+are deprecated there for `sdiff`, which is the name used.
+
+**Checked.** All 18 proved in a scratch file against the project's
+`Finite.lean`; `#print axioms` on four of them (`Finite.union`,
+`Finite.subset`, `Finite.sUnion`, `infinite_union_iff`, in the first
+scratch file) shows no `sorryAx`, and the second scratch file compiles
+with no `sorry` warning. `Finite.subset`, `Finite.induction_on` and five
+of the six statements on infinite sets use excluded middle. `lake build`
+succeeds (256 jobs); the conventions check passes (280 files); the proof
+count is 664 proved, 629 open, 1293.
+
+**Not checked.** That this definition and Mathlib's `Set.Finite` hold of
+the same sets.
+
+**Not written.** Countable and uncountable sets (Q363, not decided);
+tests; flashcards.
+
+**Status:** written, not committed. Backlog item CARD-001 is updated.
+The scratch proofs, not in the repository:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\921346113217\scratchpad\FiniteTheoremsProved.lean`.
+
 ### Q365. "Proceed and get get the rename done. Do it in an agent with a loer model. Then we can continue" (15 December 2026)
 
 **Done for 14 more lemmas.** The table and the limits were set by
@@ -19568,6 +19721,28 @@ base arithmetic; the work order's route for `sub_pos` is
 
 ---
 
+### Q381. "pull" (15 December 2026)
+
+**Why a pull was needed.** After the push of Q377 the workflow "Build
+ordered field reference PDF" rebuilt the reference PDF on GitHub and
+committed it to `main` as `bf2d607`. Local `main` was one commit behind.
+
+**What was done.** `git pull --ff-only origin main`, from `f2fc0ea` to
+`bf2d607`. It changed two files, `ordered_field_reference.pdf` and
+`output/pdf/ordered_field_reference.pdf`. No uncommitted file was
+touched. `main` and `origin/main` agree.
+
+**CI on `f2fc0ea`, the "not checked" of Q377.** All passed: `lake build`,
+the validation against Mathlib, conventions and the notation page, the
+flashcard checks, the reference PDF and the Pages deployment.
+
+**Q366 is out of date.** It says the rename `285a687` is on a branch and
+not pushed. It has been on `main` and on GitHub since Q377.
+
+**Status:** done; no Lean changed.
+
+---
+
 ### Q382. "I am getting a bit frustrated just trying to find lemmas" — `sub_nonneg` again (15 December 2026)
 
 **What he had.** The first direction of `sub_nonneg`, in
@@ -19868,6 +20043,133 @@ step 4"; the table at the top of `WORK_ORDER.md`.
 **Status:** done; not committed. Probe file:
 `C:\Users\wsoll\AppData\Local\Temp\claude\s\955166572610\scratchpad\ProbeLow.lean`.
 
+---
+
+### Q386. "did you add that little bit of algebra for gcd etc for natural numbers?" (15 December 2026)
+
+**Short answer.** Yes, earlier today, and it is committed and on GitHub
+(`f2fc0ea`, NAT-003 in `TODO.md`). It was not part of the binder work of
+Q384 and Q385.
+
+**What is there.** `Aim/NumberSystems/NaturalNumbers/Theorems/GCD.lean`,
+after Olmsted §408:
+
+| Kind | Names |
+|---|---|
+| definitions | `IsGCD a b d`, `IsLCM a b e`: predicates, "d is a greatest common divisor of a and b" |
+| statements, all open | `exists_isGCD`, `IsGCD.unique`, `coprime_iff_isGCD_one`, `coprime_of_isGCD`, `exists_isLCM`, `IsLCM.unique`, `mul_eq_mul_of_isGCD_of_isLCM` |
+
+Beside it, from the same commit: `∣`, `Even`, `Odd`
+(`Aim/Algebra/Divisibility.lean`); `Prime`, `Composite`
+(`Theorems/Divisibility.lean`); `Coprime`, `InLowestTerms`
+(`Theorems/LowestTerms.lean`); division with a remainder
+(`Theorems/Division.lean`). `tests/Divisibility.lean` uses each
+definition.
+
+**What is not there.** No function `gcd a b` or `lcm a b` that returns a
+number, and no Euclidean algorithm (Olmsted §405 to §407). Both are
+under "Not decided" in NAT-003; of going further he said "I think we
+dont have to go further."
+
+**Status:** answered; nothing changed.
+
+---
+
+### Q387. "how do i regroup: gg : b ≤ b + (a - b)" — `sub_nonneg` (15 December 2026)
+
+**Where he was.** The first direction of `sub_nonneg`, at the group
+rung, with `gg : b ≤ b + (a - b)` and the goal `b ≤ a`. Claude's reading
+of how `gg` came about: `add_le_add_right hab b`, then `add_zero`.
+
+**The answer: one lemma, no regrouping.** `b + (a - b) = a` is a lemma
+of its own, `add_sub_cancel` in `Aim/Algebra/Theorems/Operation.lean`,
+proved:
+
+```lean
+lemma add_sub_cancel (x y : R) : y + (x - y) = x
+```
+
+So `rw [add_sub_cancel] at gg` gives `gg : b ≤ a`, and `exact gg`
+closes the goal. Compiled in scratch. Found by the method of Q382:
+`have : b + (a - b) = a := by exact?` answers
+`exact add_sub_cancel a b`.
+
+**Why "regroup" did not work.** `add_assoc` moves brackets between
+additions: `x + y + z = x + (y + z)`. In `b + (a - b)` the inner term is
+a subtraction, so `add_assoc` has nothing to match until `a - b` is
+written as `a + -b`.
+
+**The same step by hand**, two ways, both compiled:
+
+- Swap, then cancel: `rw [add_comm b (a - b)] at gg`, then
+  `rw [sub_add_cancel] at gg`.
+- From the definition of subtraction, five rewrites:
+  `IsSubEqAddNeg.sub_eq_add_neg`, `add_comm a (-b)`, `← add_assoc`,
+  `add_neg_cancel`, `zero_add`.
+
+**A trap found on the way.** The short name `sub_eq_add_neg` is in
+`Theorems/Field.lean` and asks for `[Field F]`. In `Subtraction/` it now
+fails: "failed to synthesize instance of type class `Field ?m.16`". The
+law's own name, `IsSubEqAddNeg.sub_eq_add_neg`, works at the group.
+`Field.lean` is one of the places of step 4 not yet done (Q384).
+
+**The four cancelling lemmas**, all proved, all in `Operation.lean`:
+
+| Name | Statement |
+|---|---|
+| `sub_add_cancel` | `x - y + y = x` |
+| `add_sub_cancel` | `y + (x - y) = x` |
+| `add_sub_cancel_right` | `x + y - y = x` |
+| `add_sub_cancel_left` | `y + x - y = x` |
+
+**Status:** answered; no Lean changed. Probe file:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\955166572610\scratchpad\ProbeRegroup.lean`.
+
+---
+
+### Q388. "rw [IsSubEqAddNeg.sub_eq_add_neg] at gg how to turn -b + a int a - b" — `sub_nonneg` (15 December 2026)
+
+**Where he was.** In `sub_nonneg`, after unfolding a subtraction in `gg`
+with the law of Q387, with `-b + a` in `gg` and `a - b` wanted. His
+file was not saved, so the exact `gg` was not seen; the step was
+compiled on `gg : 0 ≤ -b + a` with the goal `0 ≤ a - b`.
+
+**The answer: two rewrites, both with proved lemmas.**
+
+```lean
+rw [add_comm (-b) a] at gg      -- -b + a  becomes  a + -b
+rw [add_neg_eq_sub] at gg       -- a + -b  becomes  a - b
+```
+
+- `add_comm (x y) : x + y = y + x` swaps the two terms.
+- `add_neg_eq_sub (a b) : a + -b = a - b` folds the sum into a
+  subtraction. It is the law `IsSubEqAddNeg.sub_eq_add_neg` read from
+  right to left; `rw [← IsSubEqAddNeg.sub_eq_add_neg] at gg` does the
+  same.
+
+**Give `add_comm` its two terms.** A bare `rw [add_comm] at gg` swaps
+the first sum it meets. Tried on `gg : b + 0 ≤ b + (-b + a)`: it gave
+`0 + b ≤ b + (-b + a)`, the wrong sum. `add_comm (-b) a` names the one
+meant.
+
+**The lemma that does it in one step is open.** `neg_add_eq_sub`,
+`-x + y = y - x`, is the exact statement, and `rw [neg_add_eq_sub] at
+gg` compiles, but its proof in `Operation.lean` is `sorry`
+(`#print axioms` shows `sorryAx`). Its proof is the two rewrites above.
+So is `sub_eq_neg_add`, the same equation turned round.
+
+**The second rewrite can be left out.** `a - b` is `a + -b` by
+definition, so after the swap `exact gg` already closes `0 ≤ a - b`.
+Compiled. The rewrite makes the step visible.
+
+**Avoiding the swap.** If `-b + a` came from adding `-b` in front
+(`add_le_add_right hba (-b)`), then `add_le_add_left hba (-b)` adds it
+behind and gives `b + -b ≤ a + -b` with nothing to swap;
+`add_neg_cancel` and `add_neg_eq_sub` finish. Compiled.
+
+**Status:** answered; no Lean changed. Probe file:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\955166572610\scratchpad\ProbeNegAdd.lean`.
+
 ### Q389. "stop worrying about left cancel, right cancel ... it's like we are programming in assembly, when we should be programming in a higher level langauge. Understand?" (15 December 2026)
 
 **What he sent.** A pasted reference, "Birkhoff's Rules & Equational
@@ -20166,3 +20468,885 @@ five "Open" points are his to decide. The class sketches were compiled
 in a scratch file only (Q390).
 
 **Status:** answered; no Lean changed.
+
+### Q396. "I thought there was a more generic structure to be done." — and a pasted Gemini conversation on equational logic (15 December 2026)
+
+**Short answer.** There is, and the draft of Q390 left it out. It is the
+level of an arbitrary operation: a law said once for `op`, with `+`, `*`,
+`∪`, `∩` as cases. It is his own design
+(`architecture/relations-functions-maps.md`, "Operations"), and a first
+part was written on 8 December 2026.
+
+**What is written and what is not.**
+
+| | Written | Not written |
+|---|---|---|
+| General laws | associative, commutative, identity, absorbing element, distributivity | idempotent, inverse, cancellation, absorption of one operation by another, the unary laws (involutive and two more), the forms on a subset |
+| Theorems proved once | identity unique, absorbing element unique, one side from the other | inverse unique, inverses give cancellation, the side theorems for inverse and cancellation |
+| Class = general law | 12 classes | the inverse and cancellation classes |
+
+**Where it sits.** Between the logic and the classes: general law, then
+the class (that law at `+`), then a theorem proved once, then the move
+lemma (that theorem at `+`), then the tactic. Tried in scratch: "left
+inverses give left cancellation" proved once; the `+` version and the `*`
+version are two lines each, no axioms.
+
+**What it does not do.** It does not reach the moves on `≤` and `<`,
+which need an order. It does not fit `*` in a field without the forms on
+a subset, because `0` has no inverse. It does not save typing: the
+general law is longer to cite than `add_assoc`.
+
+**The pasted code, compiled.** Opinion only; nothing is decided from it.
+
+| Claim or code | Result in Lean |
+|---|---|
+| The file as pasted | does not compile: `syntax "assoc_op ←"` is an invalid atom |
+| `comm_op (· + ·)` | fails, "failed to synthesize `IsCommutativeOp`": the type of the operation is not known. It works as `comm_op ((· + ·) : X → X → X)` |
+| `cancel_op (· + ·)` on a goal | leaves `?a + -(b + a) = ?a + (-a + -b)`, with `?a` unknown. It cannot know what to cancel; it needs the term |
+| The example proof of `-(b + a) = -a + -b` | fails at the fourth step. `assoc_op ←` undoes the step before it; the goal its comment shows is not the goal Lean has |
+| The same proof with the project's names | compiles: `apply add_left_cancel (b + a)` and one `rw` |
+| "Add `IsMulLeftCancel` for the integral domains and ℕ" | false as stated: `0 * b = 0 * c` for every `b`, `c`. The law needs `a ≠ 0`; the design already says this |
+| Identities against implications; the list of laws missing for a general operation | right, and the list is the one in his design |
+
+**The names.** The reference books it gives (Burris and Sankappanavar,
+Chapter II §14; Baader and Nipkow) are real and are the standard ones.
+Not checked: the links, and whether the Librarian holds them.
+
+**Done.** A section "The general level" in
+`architecture/algebra-move-library.md`, point 7 of its "Open", and a line
+in ALG-006. No Lean changed. Scratch files:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\GenericOp3.lean`,
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\GeneralOnce.lean`.
+
+**Put to him.** Whether to write the rest of the general laws now.
+
+**Status:** answered; draft extended; not committed.
+
+### Q397. "I think we should list exactly the indented list of what we want to build so it is clear" — the build list (15 December 2026)
+
+**His words.** "I'm willing to pause here for the acceleration it will
+provide. Currying the op and passing in input should be able to work for
+most well behaved things (numbers), even across order ops as we arent
+messing with them and we can avoid the troubling */ ops that might flip
+the sign/ tho flip sign would be a good one as well. as well as a few
+special equational, implicational, or expressional ones."
+
+**The book.** Burris and Sankappanavar, *A Course in Universal Algebra*,
+is in the Librarian (two copies, folder Algebra/Universal Algebra).
+
+**His idea, made exact.** Fix one argument of an operation and it is a
+function of one variable: `(· + c)`, `(c * ·)`, `(- ·)`. A move is "apply
+this function to both sides". What happens to `=`, `≤`, `<` depends only
+on the function:
+
+| The function is | On both sides it | Undoing it |
+|---|---|---|
+| any function | keeps `=` | |
+| `Injective` | | gives back `=` |
+| `Monotone` | keeps `≤` | |
+| `StrictMono` | keeps `<` | gives back `<` and `≤` |
+| `Antitone` | turns `≤` round | |
+| `StrictAnti` | turns `<` round | gives back them, turned round |
+
+- Addition has no condition: `(· + c)` is injective and strictly
+  monotone for every `c`. That is why it is "well behaved".
+- The sign flip is `(- ·)`: involutive and strictly antitone.
+- Multiplication is the troubling one because each fact has a condition
+  on `c` (`c ≠ 0`, `0 < c`, `c < 0`). It is the same move with a side
+  condition, and it is stage 2.
+
+**The list.** In `architecture/algebra-move-library.md`, section "The
+build list": 7 parts. 1 definitions (17 new); 2 theorems proved once
+(about 23 new); 3 bridges from class to general law (6 new); 4 one fact
+for each curried operation (10 for addition and the sign, 12 later);
+5 the named lemmas, each one line from 2 and 4; 6 the moves
+(`apply_both_sides f at h`, its goal form, `cancel_both_sides`,
+`negate_both_sides`, and a table of facts the tactic reads); 7 the
+special moves.
+
+**Names.** Each name marked (M) in the list was looked up in the pinned
+Mathlib. `Monotone` and `Antitone` are already in
+`Aim/OrderTheory/Monotone.lean`. `neg_antitone` and `neg_strictAnti` are
+not Mathlib's names; Mathlib has none.
+
+**A trap.** Mathlib's `add_left_strictMono` is about `fun x => x + c`:
+the variable is on the left.
+
+**Tried.** Scratch file
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\Curried.lean`:
+the definitions, `StrictMono.lt_iff_lt`, the facts for `(· + c)` and
+`(- ·)`, one tactic for `=`, `≤`, `<` and the sign flip, and
+`add_lt_add_iff_right` in one line. Compiles, no error.
+
+**Not done.** Nothing under `Aim/` is written. Waiting on him: whether
+the list is right, and who writes parts 1 to 4.
+
+**Status:** list written in the draft; not committed.
+
+### Q398. "That is a lot of stuff. I was thinking like this" — `add_expressions ≤ hab hcd`, the large step (15 December 2026)
+
+**Asked.** On the build list of Q397: "That is a lot of stuff. I was
+thinking like this", with
+
+```lean
+proposition add_le_addXXXX {X : Type u}
+    [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c d : X}
+    (hab : a ≤ b) (hcd : c ≤ d) : a + c ≤ b + d := by
+    have hans :=  add_expressions ≤ hab hcd
+    exact hans
+
+proposition add_addXXXX {X : Type u}
+    [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c d : X}
+    (hab : a + b = e) (hcd : c + d = f) : a + b + c + d = e + f := by
+    have hans :=  add_expressions = hab hcd
+    exact
+```
+
+"for the large algebraic step where the operator passed in and the types
+had to agree that they supported the needed algebraic requirements."
+And, while the answer was being worked: "There are still the finer grain
+algebraic ones like you have mentioned, but these would be like an
+orchestrator of those with some solver."
+
+**Answer.** It can be built, and his first example compiles exactly as
+typed. Two levels: the fine level (one law or lemma at a time; the build
+list of Q397 stays) and the large step, which picks the fine lemma and
+tidies the result.
+
+- A class `Compatible op r s t`: the operation `op` carries `r a b` and
+  `s c d` to `t (op a c) (op b d)`. The operation and the relations are
+  arguments. Each instance is one named lemma and asks for the algebra
+  that lemma needs. For `+` the five cases are `=` (every operation, no
+  algebra), and `add_le_add`, `add_lt_add`, `add_lt_add_of_le_of_lt`,
+  `add_lt_add_of_lt_of_le`, all already proved by him.
+- The move as a term: `add_expressions hab hcd` reads the relation from
+  the facts; `add_expressions ≤ hab hcd` writes the relation of the
+  result and Lean checks it.
+- The move as a tactic: combine, then a small solver removes `+ 0` and
+  regroups and reorders sums (`ac_nf`), then closes the goal.
+- A step that is not allowed has no instance and is refused:
+  `multiply_expressions` on two `≤` facts gives "failed to synthesize
+  `Compatible (fun x y => x * y) LE.le LE.le LE.le`".
+
+**His second example has three faults of its own.**
+
+1. `e` and `f` are not bound. The project has `autoImplicit` off, so
+   `{a b c d e f : X}`.
+2. The last line `exact` has no term.
+3. `a + b + c + d` is `((a + b) + c) + d`. The step returns
+   `a + b + (c + d) = e + f`. Either state it grouped that way, or
+   `rw [← IsAddAssoc.add_assoc] at hans` first, or use the tactic form,
+   which regroups.
+
+Also: adding two equations needs no algebra, so `[Add X]` is enough
+there (`[IsAddAssoc X]` as well when the sum is to be regrouped).
+
+**Mathlib (pinned copy).** The same idea is `Covariant M N μ r` and
+`CovariantClass`: operation and relation as arguments. `linarith` proves
+the mixed case; `linear_combination h₁ + h₂` proves the second example;
+`gcongr` does not prove the mixed case. No `Compatible` in Mathlib; the
+names here are working names.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\AddExpressions.lean` (term form, the refusals,
+`#print axioms`: his first example depends on no axioms) and
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\AddExpressions2.lean` (with the tactic form; no error);
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\AcProbe.lean` (`ac_nf` on the project's `+`);
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\MathlibNames3.lean` (the lookup).
+
+**Written.** `architecture/algebra-move-library.md`, section "The large
+step", and "Open" point 8; `TODO.md`, ALG-006. Nothing under `Aim/`.
+
+**Open.** The names; term form, tactic form or both; whether to build it
+now, before the build list.
+
+### Q399. "What do you suggest for large scale algebra moves? ... Lets try it on Subtrasction I will tell you the moves i would make and we record and dedupe" (15 December 2026)
+
+**Asked.** "What do you suggest for large scale algebra moves? It has
+been awhile since I was in school, but it seems if we can have th
+algebra know the structutre and its bounded laws then we wont need
+specific structures. Lets try it on Subtrasction I will tell you the
+moves i would make and we record and dedupe."
+
+**Answer.**
+
+- On the aim: a move finds the laws through the type, by asking Lean for
+  the instance. The structures stay, since they are what the move reads.
+  What goes is the structure-specific lemma name written by hand.
+- Suggested large moves, seven: the same thing to both sides; a term
+  across; negate both sides; two facts into one; chain; replace by an
+  equal; tidy. Three exist today (`add_both_sides` and
+  `subtract_both_sides`, `aim_order`, `rewrite_expr`), one is a
+  prototype (`add_expressions`, Q398), three are not built.
+- `Subtraction/Subtraction.lean` has 31 lemmas (see Q400 for their
+  proofs). They fall into eight shapes, A to H. Guess, to be tested: the
+  eight shapes need four of the moves and the tidy.
+- The procedure: he gives his moves for one lemma of each shape, in his
+  words; each goes in the log; the log is then deduped into a table of
+  distinct large moves.
+
+**Written.** `architecture/algebra-move-library.md`, section "The move
+log: subtraction" (shapes, empty log, empty deduped table, the
+suggestion); `TODO.md`, ALG-006. No Lean changed. Nothing built or run.
+
+**Open.** His moves for shape A first: `0 ≤ a - b ↔ b ≤ a`.
+
+### Q400. "the got filled out again. can you sorry them all" — `Subtraction/Subtraction.lean` (15 December 2026)
+
+**Asked.** While Q399 was being answered: "the got filled out again. can
+you sorry them all".
+
+**Found.** `Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean`
+had every one of its 31 proofs filled in, uncommitted, as term-mode
+`calc` proofs. Not by this session. Compared with the committed version
+(`HEAD`), with the proofs stripped from both: the lemma names, the
+statements and the docstrings are the same. Only the proofs differed.
+
+**Done.** A copy of the filled-in file was kept at
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\Subtraction.filled.lean`.
+The file was then put back to the committed version
+(`git restore --source=HEAD --worktree`). It has 31 lemmas and 32
+`sorry` (two in `sub_nonneg`, which keeps his `constructor` and
+`intro hab`). `Negation.lean` was not touched; it has the same 31
+`sorry` as the committed version.
+
+**Not recovered.** His own later steps in `sub_nonneg` (Q387, Q388) were
+never committed and were already gone from the filled-in file.
+
+**Checked.** `lake build Aim.Algebra.Theorems.OrderedField.Subtraction.Subtraction`:
+success, 34 jobs. `python scripts/check_conventions.py`: PASS, 301
+files, 7 rules.
+
+**Open.** Which session fills these in is not known. If it happens
+again the cause is worth finding before more is lost.
+
+### Q401. "first leg is a : combine_cancel hamb b , second leg: move_right hba b" — shape A of the move log, `sub_nonneg` (15 December 2026)
+
+**Asked.** "sub_nonneg is a <-> so I know whatever i do to the left or
+right end of one i can do the the other, that may be a bit spicy. so i
+will construct. first leg is a : combine_cancel hamb b , second leg:
+move_right hba b total lemma:"
+
+```lean
+lemma sub_nonneg {X : Type u}
+    [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X} :
+    0 ≤ a - b ↔ b ≤ a := by
+  constructor
+  . --
+    intro hamb
+    --combine_cancel b
+    sorry
+  . --
+    intro hba
+    --move_right hba b
+    sorry
+```
+
+**Answer.**
+
+- Both moves exist today under other names. `add_both_sides b at hamb`
+  turns `0 ≤ a - b` into `b ≤ a`. `subtract_both_sides b at hba` turns
+  `b ≤ a` into `0 ≤ a + -b`, and `exact hba` closes `0 ≤ a - b` (the
+  display shows `a + -b`; `exact` accepts it for `a - b`).
+- So with today's tactics each leg is two lines: the move, then
+  `exact`.
+- His names differ in two ways: hypothesis first and term second, and
+  the move closes the goal itself.
+- Deduped: the two are one move, a term across, read in two directions.
+  `combine_cancel hamb b` is the twin `move_left` of his `move_right`.
+- The move is reversible, so one reversible form could do both legs of
+  the `↔`. None exists. Noted only.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ShapeA.lean`:
+no error. It holds both legs with today's tactics, his two names as
+one-line macros over them, his lemma as typed with the comment marks
+removed, and `sub_pos`, `sub_nonpos`, `sub_neg` by the same two lines.
+
+**Written.** `architecture/algebra-move-library.md`, the log and the
+deduped table of "The move log: subtraction"; `TODO.md`, ALG-006.
+Nothing under `Aim/`: his file still has both `sorry`.
+
+**Open.** Shape B next: `a ≤ b → a - c ≤ b - c`.
+
+### Q402. Pasted with no words: his `sub_pos` and `sub_nonpos`, each by `add_both_sides b at hamb` and `subtract_both_sides b at hba` (15 December 2026)
+
+**Pasted.** Two lemmas of shape A, each proved as
+
+```lean
+  constructor
+  . --
+    intro hamb
+    add_both_sides b at hamb
+    exact hamb
+  . --
+    intro hba
+    subtract_both_sides b at hba
+    exact hba
+```
+
+**Answer.** Both compile exactly as pasted. `sub_pos` depends on
+`[propext]` only and `sub_nonpos` on no axioms, so neither rests on an
+open proof.
+
+**State of his file when checked.** `sub_nonneg` is saved and proved
+(no `sorry` warning for it). `sub_pos` and `sub_nonpos` were still
+`sorry` on disk, so the pasted proofs were not yet saved. The file
+compiles with 30 `sorry` warnings.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ShapeA2.lean`
+(the paste, with a prime on each name); `lake env lean` on
+`Subtraction/Subtraction.lean`.
+
+**For the log.** Shape A confirmed by his own proofs: one move, in two
+directions, with `exact` after it. `sub_neg` is the fourth and takes
+the same lines.
+
+### Q403. "next one the same" — his `sub_neg` (15 December 2026)
+
+**Pasted.** `sub_neg : a - b < 0 ↔ a < b`, proved by the same six lines
+as Q402 (`add_both_sides b at hamb`, `exact hamb`;
+`subtract_both_sides b at hba`, `exact hba`).
+
+**Answer.** It compiles exactly as pasted and depends on `[propext]`
+only. Shape A is complete: all four lemmas by one move in two
+directions.
+
+**State of his file when checked.** Still 30 `sorry` warnings on disk;
+the first is `sub_pos` at line 34. So `sub_pos`, `sub_nonpos` and
+`sub_neg` are proved in his editor and not saved, or saved elsewhere.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ShapeA3.lean`;
+`lake env lean` on `Subtraction/Subtraction.lean`.
+
+### Q404. Pasted with no words: his `sub_lt_sub_right`, by `add_both_sides (-c) at h` — shape B (15 December 2026)
+
+**Pasted.**
+
+```lean
+lemma sub_lt_sub_right {X : Type u}
+    [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
+    (h : a < b) (c : X) : a - c < b - c := by
+  add_both_sides (-c) at h
+  exact h
+```
+
+**Answer.** It compiles exactly as pasted and depends on `[propext]`
+only.
+
+- `subtract_both_sides c at h` is the same step under the name that
+  matches the statement: it is defined as `add_both_sides (-c) at h`.
+  Either leaves `h : a + -c < b + -c`, and `exact h` closes
+  `a - c < b - c`.
+- The `≤` twin `sub_le_sub_right` goes by the same two lines.
+- For the log: shape B is the same move as shape A, with nothing to
+  cancel. Still one deduped move.
+
+**State of his file when checked.** Saved. It compiles with no error
+and 26 `sorry` warnings, the first at line 98. So `sub_nonneg`,
+`sub_pos`, `sub_nonpos`, `sub_neg` and `sub_lt_sub_right` are proved on
+disk; the worry of Q402 and Q403 is over.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ShapeB.lean`;
+`lake env lean` on `Subtraction/Subtraction.lean`.
+
+**Open.** Shape C next: `a < b → c - b < c - a`, where the comparison
+turns round.
+
+### Q405. "This is one I would take my time on because it is not-trivial with the sign flip." — shape C, `sub_lt_sub_left` (15 December 2026)
+
+**Said.** Of `(h : a < b) (c : X) : c - b < c - a`: "This is one I would
+take my time on because it is not-trivial with the sign flip."
+
+**Answer.** No proof given; it is his to work. What is in reach:
+
+- No tactic turns a comparison round today. "Negate both sides" is the
+  third move of the suggested list (Q399) and is not built.
+- The fine lemma for the turn is `neg_lt_neg : a < b → -b < -a` in
+  `Subtraction/Negation.lean`. It has a written proof, but
+  `#print axioms` shows `[propext, sorryAx]`: its proof calls
+  `neg_le_neg`, which is a hole.
+- So `neg_le_neg : a ≤ b → -b ≤ -a` is the one open proof under the
+  whole of shape C. With it proved, `neg_lt_neg` is closed as it stands.
+- `Negation.lean`: 4 of 33 lemmas proved (`neg_lt_neg`,
+  `neg_pos_of_neg`, `neg_nonpos_of_nonneg`, `neg_le_self`).
+
+**For the log.** Shape C entered with no move yet. It is the first
+shape that the one deduped move does not cover.
+
+### Q406. Pasted with no words: his `sub_lt_sub_left`, three moves and no `exact` — shape C (15 December 2026)
+
+**Pasted.**
+
+```lean
+lemma sub_lt_sub_left {X : Type u}
+    [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
+    (h : a < b) (c : X) : c - b < c - a := by
+  add_both_sides (c) at h
+  subtract_both_sides a at h
+  subtract_both_sides b at h
+```
+
+**Answer.** The three steps are right, and one line is missing:
+`exact h` at the end. As pasted the goal is left open.
+
+What `h` is after each step:
+
+| Step | `h` |
+|---|---|
+| start | `a < b` |
+| `add_both_sides (c) at h` | `a + c < b + c` |
+| `subtract_both_sides a at h` | `c < b + (c + -a)` |
+| `subtract_both_sides b at h` | `c + -b < c + -a` |
+
+`exact h` then closes `c - b < c - a`.
+
+- With `exact h` added it compiles, and `#print axioms` gives
+  `[propext, Quot.sound]`: no `sorryAx`. So his proof does not rest on
+  `neg_le_neg` or `neg_lt_neg`. He went round the sign flip: the
+  comparison turns because `a` and `b` each cross to the other side.
+- This corrects Q405, which said the open `neg_le_neg` lay under the
+  whole of shape C. It lies under the route through `neg_lt_neg`; his
+  route does not use it.
+- The brackets in `(c)` are not needed.
+- For the log: shape C is the same one move, three times. Still one
+  deduped move after six lemmas. "Negate both sides" is not needed for
+  this shape.
+
+**State of his file when checked.** No error, 26 `sorry` warnings: this
+lemma was not yet saved.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ShapeC.lean`.
+
+### Q407. "I would then want one like nth rw to turn -?'s into - ?'s" and "I think its IsAddNeg" (15 December 2026)
+
+**Asked.** While Q406 was being answered: "I would then want one like
+nth rw to turn -?'s into - ?'s", then "I think its IsAddNeg".
+
+**Answer.**
+
+- The class is `IsSubEqAddNeg`, not `IsAddNeg`. Its law is
+  `IsSubEqAddNeg.sub_eq_add_neg : a - b = a + -b`
+  (`Aim/Algebra/Laws/Operation.lean`, line 283). `IsAddNegCancel` is a
+  different law, `a + -a = 0`.
+- `nth_rw` is in the project (`Aim/Common/Tactics.lean`). On
+  `h : c + -b < c + -a`:
+  - `nth_rw 2 [← IsSubEqAddNeg.sub_eq_add_neg] at h` gives
+    `h : c + -b < c - a`;
+  - then `nth_rw 1 [← IsSubEqAddNeg.sub_eq_add_neg] at h` gives
+    `h : c - b < c - a`.
+- All at once: `simp only [← IsSubEqAddNeg.sub_eq_add_neg] at h`.
+- Plain `rw [← IsSubEqAddNeg.sub_eq_add_neg] at h` takes the first
+  place only (`c - b < c + -a`). Naming the pieces picks the place:
+  `rw [← IsSubEqAddNeg.sub_eq_add_neg c a] at h`.
+- In `sub_lt_sub_left` the fold is for reading only: `exact h` closes
+  `c - b < c - a` from `h : c + -b < c + -a` without it.
+- A move with a name of its own (tried as `fold_sub at h`, one line
+  over the `simp only`) does not exist in the project. Entered in the
+  deduped table as his second asked-for move.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\FoldSub.lean`
+and `FoldSub2.lean` in the same folder; no error.
+
+### Q408. "add fold_sub to AimTactic , but I am fine using regular things just not the step by step. Like write the regular proof for sub_lt_sub_left" (15 December 2026)
+
+**Asked.** "add fold_sub to AimTactic , but I am fine using regular
+things just not the step by step. Like write the regular proof for
+sub_lt_sub_left". And while it was being done: "I could have even
+shorted it moe by doing 1 sub but I am more for understandable".
+
+**Done: `fold_sub`.** In `Aim/Common/AimTactic.lean`, after
+`cancel_add`:
+
+```lean
+macro "fold_sub" loc:(Lean.Parser.Tactic.location)? : tactic =>
+  `(tactic| simp only
+    [← $(Lean.mkIdent `Aim.IsSubEqAddNeg.sub_eq_add_neg):term] $[$loc]?)
+```
+
+It writes every `x + -y` as `x - y`, in the goal or `at h`. It fails
+when there is nothing to fold. Four examples added to
+`tests/PlainAlgebra.lean`. `help?` does not offer it.
+
+**The regular proof of `sub_lt_sub_left`**, his three moves written out
+(not put into his file):
+
+```lean
+  have h1 : a + c < b + c := add_lt_add_left h c
+  have h2 : a + c + -a < b + c + -a := add_lt_add_left h1 (-a)
+  have h3 : a + c + -a + -b < b + c + -a + -b := add_lt_add_left h2 (-b)
+  have hleft : a + c + -a + -b = c - b := by
+    rw [IsAddComm.add_comm a c, IsAddAssoc.add_assoc c a (-a),
+      IsAddNegCancel.add_neg_cancel, IsAddZero.add_zero,
+      ← IsSubEqAddNeg.sub_eq_add_neg]
+  have hright : b + c + -a + -b = c - a := by
+    rw [IsAddAssoc.add_assoc b c (-a), IsAddComm.add_comm b (c + -a),
+      IsAddAssoc.add_assoc (c + -a) b (-b), IsAddNegCancel.add_neg_cancel,
+      IsAddZero.add_zero, ← IsSubEqAddNeg.sub_eq_add_neg]
+  rw [hleft, hright] at h3
+  exact h3
+```
+
+It compiles; axioms `[propext]`. Three order steps and eleven rewrites.
+The textbook two-line route (`rw` the two subtractions, then
+`exact add_lt_add_right (neg_lt_neg h) c`) also compiles but shows
+`sorryAx`, through the open `neg_le_neg`.
+
+**Shorter, as he said.** One step, `add_both_sides (c - a - b) at h`,
+leaves `h : c + -b < c + -a`; so do `add_both_sides c at h` then
+`subtract_both_sides (a + b) at h`. He prefers the three for reading.
+
+**Checked.** `lake build`: success, 276 jobs. All 18 files under
+`tests/`: no error. `python scripts/check_conventions.py`: PASS, 301
+files, 7 rules.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\RegularProof.lean`, `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\OneStep.lean`.
+
+**Written.** `Aim/Common/AimTactic.lean`, `tests/PlainAlgebra.lean`,
+`architecture/algebra-move-library.md` (the log), `TODO.md` (ALG-006).
+Nothing committed.
+
+### Q409. "This one i'd think: sub_lt_sub because i mess up < >" — shape D, `multiply_inqequality_neg_one` and `add_inequalities` (15 December 2026)
+
+**Pasted.**
+
+```lean
+lemma sub_lt_sub {X : Type u}
+    [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c d : X}
+    (hab : a < b) (hcd : c < d) : a - d < b - c := by
+  multiply_inqequality_neg_one at hcd
+  add_inequalities hab hcd at hab
+  exact hab
+  sorry
+```
+
+**Answer.** The plan is right: negate `hcd`, add the two, done. Neither
+move exists as a tactic. The same proof with what exists today:
+
+```lean
+  subtract_both_sides c at hcd     -- hcd : 0 < d + -c
+  subtract_both_sides d at hcd     -- hcd : -d < -c
+  have h := add_lt_add hab hcd     -- h : a + -d < b + -c
+  exact h
+```
+
+It compiles. The turn of the comparison is the move of shape C used
+twice: `c` crosses, then `d` crosses.
+
+- His two names as prototypes in scratch: with them his lemma compiles
+  as typed, once `inqequality` is spelled `inequality` and the last
+  `sorry` is removed (after `exact hab` there is no goal left, so
+  `sorry` is an error).
+- `sub_le_sub` goes by the same three lines.
+- The adding move needs no new class: the prototype tries
+  `add_lt_add`, `add_le_add`, `add_lt_add_of_le_of_lt`,
+  `add_lt_add_of_lt_of_le`, all his and proved.
+- The negating move needs `a < b → -b < -a` and `a ≤ b → -b ≤ -a`. His
+  `neg_lt_neg` rests on the open `neg_le_neg`. The prototype's own two
+  rules are proved by the first move twice and show no `sorryAx`. The
+  `≤` rule has the statement of his open exercise `neg_le_neg`.
+- On the name: an ordered additive group has no multiplication, so
+  "multiply by -1" is "negate" there.
+
+**For the log.** Shape D adds two moves: negate both sides, and two
+facts into one. Deduped total: three moves and `fold_sub`.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ShapeD.lean`:
+no error.
+
+**Open.** Whether to build the two moves into `AimTactic.lean` under his
+names. If so, the `≤` rule under the negating move would be a 24th copy
+of an open exercise (Q392, "Keep the copies").
+
+### Q410. "Are we enforcing the proper algebra. IE requiring left right orperations as needed or assoc etc..." (15 December 2026)
+
+**Asked.** "We are clearing as much math tonight as possible i think
+we've done 5 or 6 thms in just the last little bit. My question is. Are
+we enforcing the proper algebra. IE requiring left right orperations as
+needed or assoc etc..."
+
+**Answer.** Yes for soundness, no for seeing it.
+
+- Enforced by Lean: a move applies lemmas, each lemma asks for its laws
+  as instances, and where the type lacks one the move stops. In a group
+  that is not commutative, `subtract_both_sides b at h` on `b + a = c`
+  leaves `b + (a + -b) = c + -b`; in a commutative one it gives
+  `a = c + -b`. With no `IsOrderedAddMonoid`, `add_both_sides` on a `≤`
+  fails (with a poor message).
+- The laws his proofs used, computed: `sub_nonneg` and `sub_nonpos` 8
+  (`add_assoc`, `add_comm`, `add_zero`, `zero_add`, `add_neg_cancel`,
+  `neg_add_cancel`, `sub_eq_add_neg`, `add_le_add_left` of the ordered
+  monoid); `sub_pos` and `sub_neg` 14 (those, and `add_left_cancel`,
+  `le_of_add_le_add_left`, `le_refl`, `le_antisymm`, `le_total`,
+  `lt_iff_le_not_le`); `sub_lt_sub_right` 12.
+- Not seen: the moves do not say which laws they used.
+- Left and right: not kept apart. The tidy uses `add_comm` to bring a
+  term to its negative. Correct where `+` commutes; elsewhere the move
+  stops and does not try the law of one side.
+- The statements ask for more than the proofs use: `sub_nonneg` asks for
+  `[LinearOrder X]` and uses one law of the order.
+- `sub_lt_sub_right` does not cite `sub_eq_add_neg`: `exact h` closed
+  `a - c < b - c` from `a + -c < b + -c` by unfolding, since subtraction
+  is defined as `a + -b`.
+
+**Count.** Six of the 31 lemmas of `Subtraction.lean` have his proof on
+this day: `sub_nonneg`, `sub_pos`, `sub_nonpos`, `sub_neg`,
+`sub_lt_sub_right` on disk when checked, and `sub_lt_sub_left` as
+pasted.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\LawsUsed.lean` (the command `#laws`),
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\MissingLaw.lean`.
+
+**Written.** `architecture/algebra-move-library.md`, "Are the laws
+enforced?". No Lean under `Aim/` changed.
+
+**Open.** Whether `#laws` should go into the project so he can ask it of
+any lemma.
+
+### Q411. "Yes, add #laws" — and his `sub_le_sub_left`: "This isn't the way i'de prove. I would have multiplied the one by -a1 and then added." (15 December 2026)
+
+**Asked.** "Yes, add #laws". Then, while it was being built, his
+`sub_le_sub_left` by the three crossings (`add_both_sides (c) at h`,
+`subtract_both_sides (a) at h`, `subtract_both_sides (b) at h`,
+`exact h`) and: "This isn't the way i'de prove. I would have multiplied
+the one by -a1 and then added. So i think they wanted me to do a bit
+different."
+
+**Done: `#laws`.** At the end of `Aim/Common/AimTactic.lean`.
+`#laws name` (several names allowed) walks the proof of `name` through
+the project's own lemmas and instances and lists:
+
+- the laws it reaches: fields of a class that state a proposition, the
+  links from a class to its parents left out;
+- the open proofs under it: each lemma on the way whose own proof holds
+  `sorry`.
+
+Test file `tests/Laws.lean`: one law cited directly; no law (congruence);
+a move (`add_both_sides`), 8 laws; an open proof under another lemma.
+
+**His `sub_le_sub_left`.** Compiles as pasted. `#laws`: 6 laws
+(`add_assoc`, `add_comm`, `add_neg_cancel`, `add_zero`, `zero_add`,
+`IsOrderedAddMonoid.add_le_add_left`), no open proof under it.
+
+**His other way: negate, then add.** That is the textbook route, and the
+files are ordered for it (`Negation.lean` before `Subtraction.lean`).
+With the lemmas that exist:
+
+```lean
+  have hneg := neg_le_neg h            -- hneg : -b ≤ -a
+  exact add_le_add_right hneg c        -- c + -b ≤ c + -a
+```
+
+It compiles. `#laws` reports "Open proofs under it: neg_le_neg". So his
+three crossings are the route that rests on nothing open today.
+
+**A left and right found on the way.** `add_both_sides c at hneg` gives
+`-b + c ≤ -a + c`, with `c` on the right, and `exact hneg` is refused
+for `c - b ≤ c - a`. `add_le_add_right hneg c` adds on the left. Or
+after the move: `rw [IsAddComm.add_comm (-b) c, IsAddComm.add_comm (-a) c] at hneg`.
+This is the case he asked about in Q410: the move offers one side only.
+
+**Also seen.** `#laws neg_lt_neg`: 8 laws, "Open proofs under it:
+neg_le_neg". His file on disk: no error, 20 `sorry` warnings, so 11 of
+the 31 lemmas have a proof.
+
+**Checked.** `lake build`: success, 276 jobs. All 19 files under
+`tests/`: no error. `python scripts/check_conventions.py`: PASS, 302
+files, 7 rules.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ShapeC2.lean`, `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ShapeC3.lean`.
+
+**Written.** `Aim/Common/AimTactic.lean`, `tests/Laws.lean` (new),
+`architecture/algebra-move-library.md`, `TODO.md` (ALG-006). Nothing
+committed.
+
+### Q412. "This is an interesting one from order: sub_le_sub I don't want to lose it -wrt- a sign flip and add" (15 December 2026)
+
+**Said.** "This is an interesting one from order: sub_le_sub I don't
+want to lose it -wrt- a sign flip and add".
+
+**Kept.** `sub_le_sub : a ≤ b → c ≤ d → a - d ≤ b - c` is entered in the
+draft under "Kept examples" as the model of a sign flip followed by an
+add. The proof in that form, with lemmas that exist:
+
+```lean
+  have hneg := neg_le_neg hcd          -- hneg : -d ≤ -c
+  have hadd := add_le_add hab hneg     -- hadd : a + -d ≤ b + -c
+  exact hadd
+```
+
+- It compiles. `#laws`: 7 laws (`add_assoc`, `add_comm`,
+  `add_neg_cancel`, `add_zero`, `zero_add`, `le_trans`,
+  `IsOrderedAddMonoid.add_le_add_left`), "Open proofs under it:
+  neg_le_neg".
+- With the flip done by two crossings in place of `neg_le_neg`
+  (`subtract_both_sides c at hcd`, `subtract_both_sides d at hcd`): the
+  same 7 laws and no open proof.
+- In his file `sub_le_sub` is still `sorry`. Nothing was written there.
+- The two moves he named for this in Q409
+  (`multiply_inequality_neg_one`, `add_inequalities`) are still not
+  built; his answer to building them has not been given.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ShapeD2.lean`.
+
+### Q413. "It is more like a range op. more for an interval or abs value" — `sub_le_sub` (15 December 2026)
+
+**Said.** Of `sub_le_sub`: "It is more like a range op. more for an
+interval or abs value".
+
+**Answer.** Yes. With `x` between `a` and `b`, and `y` between `c` and
+`d`:
+
+- `add_le_add` is the sum of two ranges: `x + y` between `a + c` and
+  `b + d`.
+- `neg_le_neg` is the negative of a range: `-y` between `-d` and `-c`.
+  The ends change places, which is the sign flip.
+- `sub_le_sub` is the difference of two ranges: `x - y` between `a - d`
+  and `b - c`. It is the negative, then the sum, which is his "sign flip
+  and add".
+
+One `sub_le_sub` gives one end of the range. Both ends take it twice,
+once each way round.
+
+It is a two-fact step: it bounds a difference from two bounds. That is
+the work of intervals and of `abs (x - y)`, not of rearranging one
+comparison. Bridger is the book on his shelf for interval arithmetic;
+not opened for this answer.
+
+**Written.** `architecture/algebra-move-library.md`, "Kept examples".
+No Lean changed.
+
+### Q414. "what is the one to multiply inequality by -1" (15 December 2026)
+
+**Asked.** "what is the one to multiply inequality by -1"
+
+**Answer.** There is no tactic for it. The lemmas, in
+`Subtraction/Negation.lean`:
+
+- `neg_le_neg : a ≤ b → -b ≤ -a`
+- `neg_lt_neg : a < b → -b < -a`
+
+Used as `have hneg := neg_le_neg h`, or in place as
+`replace h := neg_le_neg h`. Both compile. `neg_le_neg` is still `sorry`
+and `neg_lt_neg` rests on it.
+
+With the moves, and nothing open: `subtract_both_sides a at h`, then
+`subtract_both_sides b at h`, turns `a ≤ b` into `-b ≤ -a`.
+
+`multiply_both_sides (-1) at h` does not do it, even in an ordered
+field: the move cannot see that `-1` is negative and fails ("Function
+expected at h"). In an ordered additive group there is no `*` at all.
+
+The move he named in Q409, `multiply_inequality_neg_one at h`, is a
+prototype in scratch only (`ShapeD.lean`). Not built; his answer on
+building it has not been given.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\NegateToday.lean`.
+
+### Q415. "do we have 2 inequalties or equations?" (15 December 2026)
+
+**Asked.** "do we have 2 inequalties or equations?"
+
+**Answer.** No tactic that takes two facts. The lemmas exist and are
+proved (`Addition/Addition.lean`), used as `have h := lemma h₁ h₂`:
+
+| `h₁` | `h₂` | Lemma | `h` |
+|---|---|---|---|
+| `a ≤ b` | `c ≤ d` | `add_le_add` | `a + c ≤ b + d` |
+| `a < b` | `c < d` | `add_lt_add` | `a + c < b + d` |
+| `a ≤ b` | `c < d` | `add_lt_add_of_le_of_lt` | `a + c < b + d` |
+| `a < b` | `c ≤ d` | `add_lt_add_of_lt_of_le` | `a + c < b + d` |
+
+All four compile.
+
+- Two equations: no named lemma. `rw [h₁, h₂]` on the goal
+  `a + c = b + d` closes it. `congrArg₂` is not in the project: "Unknown
+  identifier". It is Mathlib's. The draft's table D named it; corrected.
+- An equation and a comparison: `add_le_add (le_of_eq h₁) h₂` compiles.
+- Seen again: `add_both_sides b at h₂` on `c ≤ d` gives `c + b ≤ d + b`,
+  and `exact` refuses it for `b + c ≤ b + d`. The move adds on the right
+  only (Q411).
+
+The move he named in Q409, `add_inequalities h₁ h₂ at h₁`, and the
+earlier `add_expressions h₁ h₂` (Q398) are prototypes in scratch only.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\TwoFacts.lean`.
+
+### Q416. "can we make the solver resolve commutative issues?" — `le_sub_iff_add_le'`, and `exact_comm` (15 December 2026)
+
+**Asked.** "can we make the solver resolve commutative issues?" with
+
+```lean
+lemma le_sub_iff_add_le' {X : Type u}
+    [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X} :
+    b ≤ c - a ↔ a + b ≤ c := by
+  constructor
+  . --
+    intro hbca
+    add_both_sides (a) at hbca
+    exact hbca
+  . --
+    intro habc
+    add_both_sides (-a) at habc
+    exact habc
+```
+
+**The error.** First leg, at `exact hbca`: "Type mismatch: hbca has type
+`b + a ≤ c` but is expected to have type `a + b ≤ c`". The move adds on
+the right. The second leg compiles.
+
+**Done: `exact_comm h`.** In `Aim/Common/AimTactic.lean`, after
+`fold_sub`. It closes the goal with `h` when the two differ only in the
+order and grouping of sums and products; `x - y` is read as `x + -y`.
+It tries `exact h` first; then it unfolds subtraction in both, puts both
+in one order with Lean's `ac_nf`, and closes.
+
+- It uses the type's own commutative and associative laws. In an
+  `AddGroup` that is not commutative it refuses `b + a = c` from
+  `a + b = c`.
+- It refuses a different statement (`a + c ≤ b` from `a + b ≤ c`) and a
+  comparison turned round (`c ≤ b + a` from `a + b ≤ c`).
+
+**For his file.** Two lines to change, and no other:
+
+- line 236, in `le_sub_iff_add_le'`: `exact hbca` to `exact_comm hbca`;
+- line 253, in `sub_le_iff_le_add'`: `exact hambc` to
+  `exact_comm hambc` (there `hambc : a ≤ c + b` and the goal is
+  `a ≤ b + c`).
+
+Checked on a copy of his file with those two lines changed: no error,
+16 `sorry` warnings. His file itself was not changed.
+
+**Checked.** `lake build Aim.Common.AimTactic` and every module below
+the subtraction file: built. The new examples of
+`tests/PlainAlgebra.lean`, in a scratch copy: pass. The 15 test files
+that do not import the subtraction file: no error.
+`python scripts/check_conventions.py`: PASS, 302 files.
+
+**Not checked.** The full `lake build` fails at
+`Subtraction/Subtraction.lean` on his two lines above, so its `.olean`
+is missing and four test files cannot load: `Algebra`,
+`CoordinateSpace`, `MetricFit`, `PlainAlgebra`. The example with a
+product in an ordered field was checked earlier in scratch, before the
+file broke, and not since.
+
+**For the log.** Shape E entered: a term across, then a close up to
+order. `exact_comm` is the fifth entry of the deduped table.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ExactComm.lean`, `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\SubtractionCopy.lean`,
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\NewTests.lean`.
+
+### Q417. "i saved" — the full build after `exact_comm` (15 December 2026)
+
+**Said.** "i saved", after changing the two `exact` lines of Q416.
+
+**Checked.**
+
+- `lake build`: success, 276 jobs.
+- All 19 files under `tests/`: no error. This now includes
+  `PlainAlgebra` with the `exact_comm` and `fold_sub` examples and the
+  one with a product in an ordered field.
+- `python scripts/check_conventions.py`: PASS, 302 files, 7 rules.
+- `Subtraction/Subtraction.lean`: no error, 15 `sorry` warnings, so 16
+  of its 31 lemmas have a proof. He uses `exact_comm` at three lines
+  (236, 253, 270).
+
+What was "not checked" in Q416 is now checked.

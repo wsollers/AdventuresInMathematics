@@ -694,9 +694,10 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## CARD-001 — Finite sets, equinumerosity, counting and countable sets
 
-- **Status:** planned (design written 30 November 2026; its five open
-  decisions are not settled, and implementation needs explicit
-  authorization).
+- **Status:** active since 15 December 2026, when layer 0 was written
+  (see "Layer 0 written" below). Design written 30 November 2026.
+  Decisions 2, 3 and 5 are not settled, and layers 1 to 3 need explicit
+  authorization.
 - **Scope:** four layers. Finite and infinite sets, defined from sets alone.
   Equinumerosity and domination, with Cantor's theorem and
   Schröder–Bernstein. Counting with natural numbers and the pigeonhole
@@ -726,6 +727,49 @@ Listing an item does not authorize work on it in an unrelated task.
   as objects (layer 4) are placed with the ordinals, under ORD-001. This
   records the placement only: the status, the five open decisions and the
   dependencies above are unchanged, and no Lean file was added.
+- **Layer 0 written (15 December 2026), at the user's word.** He asked
+  for the definitions of finite, infinite, countable and uncountable;
+  Claude recommended the design's layer 0 as it stands, and to the
+  question of who writes the finite and infinite definitions and their
+  first statements he answered "You write them".
+  [Finite.lean](Aim/SetTheory/Finite.lean) defines `Set.Finite` (an
+  inductive predicate with the two rules `Finite.empty` and
+  `Finite.insert`, both `protected`) and `Set.Infinite`.
+  [Theorems/Finite.lean](Aim/SetTheory/Theorems/Finite.lean) states 18
+  theorems, all open, his to prove: `insert_empty_eq`, `finite_empty`,
+  `finite_singleton`, `Finite.induction_on`, `Finite.union`,
+  `Finite.subset`, `Finite.inter_of_left`, `Finite.inter_of_right`,
+  `Finite.sdiff`, `finite_insert_iff`, `finite_union_iff`,
+  `Finite.sUnion`, `not_infinite_iff`, `finite_or_infinite`,
+  `Infinite.mono`, `Infinite.nonempty`, `Infinite.sdiff`,
+  `infinite_union_iff`. Both files are in
+  [SetTheoryAggregator.lean](Aim/SetTheory/SetTheoryAggregator.lean).
+  Names are Mathlib's (looked up by `#check` in `validation/mathlib`),
+  except that the four "if and only if" statements end in `_iff`.
+  Evidence: all 18 proved in a scratch file against the project's
+  `Finite.lean`, resting only on proved lemmas (`#print axioms` shows no
+  `sorryAx`); `lake build` succeeds (256 jobs);
+  `python scripts/check_conventions.py` PASS (280 files);
+  `python scripts/proof_status.py` counts the file 0 of 18 and the
+  project 664 proved, 629 open, 1293.
+- **Decisions 1 and 4, acted on, 15 December 2026.** The file is written
+  with the inductive definition (decision 1) in `Aim/SetTheory`
+  (decision 4), as recommended. His word was "You write them" to that
+  recommendation; he did not speak to either decision by name.
+- **Not written:** countable and uncountable sets. Claude's
+  recommendation of the same day (define "countable" by a sequence that
+  lists the set, so that nothing parked under SET-001 is needed) is in
+  the working notes, [Q363](Aim/Topology/Topology/NOTES.md), and is not
+  decided. Also not written: finite sets under `image` and the power set
+  (layer 1), finite chains, finite subcovers, the comparison with
+  Mathlib's `Set.Finite` in `validation/mathlib`, tests under `tests/`,
+  and flashcards.
+- **State of the dependencies on 15 December 2026.** The order on the
+  natural numbers, which the design lists as missing, is written and
+  proved ([Ordering.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Ordering.lean)).
+  `Relation.Injective`, `IsFunctionGraph`, `SurjectiveOn` and composition
+  are still not written (parked under SET-001), so layer 1 as designed
+  still waits.
 
 ## ORD-001 — Well-ordered sets, ordinals, and cardinal numbers as objects
 
@@ -2644,6 +2688,86 @@ Listing an item does not authorize work on it in an unrelated task.
   goes when he has proved its lemma and the lemma rests on nothing open. Evidence: `lake build` succeeds (276
   jobs), the 18 test files compile, `check_conventions.py` PASS (301
   files). Notes Q391, Q392.
+- **The general level added to the draft (15 December 2026)**, after the
+  user said "I thought there was a more generic structure to be done".
+  The draft had left out the laws of an arbitrary operation (track A of
+  SET-001, part written on 8 December 2026). It now has a section "The
+  general level" that says what is written, what the design still lacks
+  in Lean, and which moves could be proved once there. Whether to write
+  the rest of the general laws is point 7 of "Open"; not decided. No Lean
+  changed. Notes Q396.
+- **The build list written (15 December 2026)**, at the user's word ("we
+  should list exactly the indented list of what we want to build"; "I'm
+  willing to pause here for the acceleration it will provide"). It is
+  the section "The build list" of the draft: definitions of a function
+  and of an operation, theorems proved once, bridges, one fact for each
+  curried operation, the named lemmas, and one move that applies a
+  function to both sides. Stage 1 is addition and the sign; stage 2 is
+  multiplication. Tried in scratch and compiles. Nothing under `Aim/`
+  is written. Waiting on him: whether the list is right, and who writes
+  parts 1 to 4. Notes Q397.
+- **The large step added to the draft (15 December 2026)**, at the
+  user's word on the build list ("That is a lot of stuff. I was thinking
+  like this": `add_expressions ≤ hab hcd`; "these would be like an
+  orchestrator of those with some solver"). Section "The large step" of
+  the draft: a class `Compatible op r s t`, one instance for each
+  allowed case of `+` (his five proved lemmas), and the move
+  `add_expressions` as a term and as a tactic that tidies with a small
+  solver. Both of his examples compile in scratch. The build list stays
+  as the fine level. Nothing under `Aim/` is written. Waiting on him:
+  the names, and whether to build it now. Notes Q398.
+- **The move log started (15 December 2026)**, at the user's word ("Lets
+  try it on Subtraction. I will tell you the moves i would make and we
+  record and dedupe"). Section "The move log: subtraction" of the draft:
+  the 31 lemmas of `Subtraction/Subtraction.lean` in eight shapes, an
+  empty log for his moves, an empty deduped table, and a suggested list
+  of seven large moves to test against the log. Waiting on him: his
+  moves, shape by shape. The question of building `add_expressions` now
+  is left until the log is deduped. Notes Q399. The file's proofs,
+  filled in by another session, were put back to `sorry` at his word
+  (Notes Q400). Shape A logged (his `combine_cancel hamb b` and
+  `move_right hba b`): both are the existing `add_both_sides` and
+  `subtract_both_sides` under other names; one deduped move so far.
+  Shape B logged the same day (his `add_both_sides (-c) at h`): the
+  same move, so still one deduped move. He has proved five of the 31
+  lemmas with it. Shape C logged the same day (his three steps for
+  `sub_lt_sub_left`): the same move three times, with no negation
+  lemma, so still one deduped move. Shape D logged the same day (his
+  `multiply_inqequality_neg_one at hcd` and `add_inequalities hab hcd
+  at hab` for `sub_lt_sub`): two more moves, neither built; three
+  deduped moves and `fold_sub`. Shapes E to H to come. Notes Q401 to
+  Q406, Q409. `sub_le_sub` is kept at his word as the model of a sign
+  flip and an add ("Kept examples" in the draft; Notes Q412), and is
+  the first test of the two moves of shape D when they are built.
+- **`fold_sub` added (15 December 2026)** at the user's word: it writes
+  every `x + -y` as `x - y`, in the goal or `at h`, by the one law
+  `IsSubEqAddNeg.sub_eq_add_neg`. In
+  [AimTactic.lean](Aim/Common/AimTactic.lean), with four examples in
+  [tests/PlainAlgebra.lean](tests/PlainAlgebra.lean). Checked: `lake
+  build` succeeds (276 jobs), all 18 files under `tests/` compile with
+  no error, the conventions check passes. `help?` does not offer it.
+  Notes Q408.
+- **`#laws` added (15 December 2026)** at the user's word, after his
+  question whether the algebra is enforced (Notes Q410): `#laws name`
+  lists the law-class fields the proof of `name` rests on, through the
+  project's lemmas and instances, and the open proofs under it. In
+  [AimTactic.lean](Aim/Common/AimTactic.lean), with
+  [tests/Laws.lean](tests/Laws.lean). Checked: `lake build` succeeds
+  (276 jobs), all 19 files under `tests/` compile with no error, the
+  conventions check passes (302 files). Notes Q411.
+- **`exact_comm` added (15 December 2026)** at the user's word ("can we
+  make the solver resolve commutative issues?"): `exact_comm h` closes
+  the goal with `h` when the two differ only in the order and grouping
+  of sums and products; it refuses where `+` does not commute. In
+  [AimTactic.lean](Aim/Common/AimTactic.lean), with examples in
+  [tests/PlainAlgebra.lean](tests/PlainAlgebra.lean). Checked:
+  `AimTactic` and every module below the subtraction file build; the
+  new examples pass in a scratch copy; the conventions check passes.
+  The full build and four test files could not be checked at first,
+  because his saved `Subtraction.lean` failed at two `exact` lines on
+  term order. After he changed them to `exact_comm` and saved: `lake
+  build` succeeds (276 jobs), all 19 files under `tests/` compile with
+  no error, the conventions check passes (302 files). Notes Q416, Q417.
 - **Dependencies:** ALG-005 step 4 for the moves on `*` (the lemmas of
   `Multiplication/` still ask for an ordered field).
 - **Context:** working notes,

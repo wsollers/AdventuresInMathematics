@@ -41,6 +41,528 @@ moves", and a table of the classes that carry each move. It is used here
 as a reading list and a checklist. No decision is taken from it. Where it
 is wrong for this project, the section "Corrections" says so.
 
+## The large step
+
+Written 15 December 2026, after the build list below. The user on that
+list: "That is a lot of stuff. I was thinking like this", with two
+examples:
+
+```lean
+have hans := add_expressions ≤ hab hcd   -- hab : a ≤ b, hcd : c ≤ d
+have hans := add_expressions = hab hcd   -- hab : a + b = e, hcd : c + d = f
+```
+
+and: "for the large algebraic step where the operator passed in and the
+types had to agree that they supported the needed algebraic
+requirements." Then, of the build list: "There are still the finer grain
+algebraic ones like you have mentioned, but these would be like an
+orchestrator of those with some solver."
+
+So there are two levels, and the build list is not withdrawn:
+
+| Level | What it is | Example |
+|---|---|---|
+| Fine | one law or one lemma at a time: the build list, and his named lemmas | `add_le_add_left hab c`, `rw [add_zero] at h` |
+| Large | one step of algebra as written on paper; it picks the fine lemma, and a small solver tidies the result | `add_expressions hab hcd` |
+
+**What a large step is made of.** Three parts, each traceable:
+
+1. **A class that says the step is allowed.**
+   `Compatible op r s t`: the operation `op` carries a fact `r a b` and a
+   fact `s c d` to the fact `t (op a c) (op b d)`. The operation and the
+   relations are arguments, as he asked. The carrier's algebra is what
+   each instance asks for.
+2. **One instance for each allowed case**, and each instance is one named
+   lemma. Where no instance exists the step is refused.
+3. **The move**, in two forms. As a term, `add_expressions hab hcd` (the
+   relation is read from the two facts) or `add_expressions ≤ hab hcd`
+   (the relation of the result is written, and Lean checks it). As a
+   tactic, `add_expressions hab hcd` combines, then tidies and closes the
+   goal.
+
+**The instances for `+`.** All five lemmas are in the project and proved.
+
+| First fact | Second fact | Result | Lemma | Asks for |
+|---|---|---|---|---|
+| `=` | `=` | `=` | congruence, for every operation | nothing |
+| `≤` | `≤` | `≤` | `add_le_add` | `IsOrderedAddMonoid` |
+| `<` | `<` | `<` | `add_lt_add` | the same |
+| `≤` | `<` | `<` | `add_lt_add_of_le_of_lt` | the same |
+| `<` | `≤` | `<` | `add_lt_add_of_lt_of_le` | the same |
+
+**The solver.** After combining, the result often differs from the goal
+only by grouping, order of summands, or a `0`. The tactic form tries, in
+order: the result as it stands; the result after `x + 0` and `0 + x` are
+removed; the result after regrouping and reordering the sums (Lean's
+`ac_nf`, which reads the project's `IsAddAssoc` and `IsAddComm`). It
+uses no order lemma, so it cannot hide the step itself.
+
+**Tried in scratch against the project** (`AddExpressions2.lean`; it
+compiles with no error, and his first example depends on no axioms):
+
+- his first example exactly as typed;
+- his second example, once `e f` are bound and the sum is grouped
+  `a + b + (c + d)`, asking only `[Add X]`. As typed it has three faults
+  of its own: `e` and `f` are not bound (the project has `autoImplicit`
+  off), the last line `exact` has no term, and `a + b + c + d` means
+  `((a + b) + c) + d`, which the term form does not regroup. The tactic
+  form proves it as he grouped it, given `[IsAddAssoc X]`;
+- `0 ≤ a → 0 ≤ b → 0 ≤ a + b` and `0 ≤ a → 0 < b → 0 < a + b` in one
+  line each (today three lines in `AdditionSigns.lean`);
+- `a ≤ b → c ≤ d → c + a ≤ d + b`, the sum in the other order;
+- three facts, by two steps.
+
+**What is refused, and how it reads** (`AddExpressions.lean`):
+
+- `add_expressions < hab hcd` with two `≤` facts: "failed to synthesize
+  `Compatible (fun x y => x + y) LE.le LE.le LT.lt`".
+- `multiply_expressions hab hcd` with two `≤` facts: "failed to
+  synthesize `Compatible (fun x y => x * y) LE.le LE.le LE.le`". This is
+  right: the product of two comparisons is false without signs. It is
+  his "troubling" case. Multiplying two equations is allowed.
+
+**The other large steps of the same shape** (table D below, "Two
+statements into one"). Not prototyped:
+
+| Step | Would cite | Why it is not a plain instance |
+|---|---|---|
+| `subtract_expressions` | `sub_le_sub : a ≤ b → c ≤ d → a - d ≤ b - c` | the second fact is used turned round |
+| `multiply_expressions` on comparisons | `mul_le_mul : a ≤ b → c ≤ d → 0 ≤ c → 0 ≤ b → a * c ≤ b * d` | two sign conditions come back as goals |
+| `negate_expression` | `neg_le_neg`, `neg_lt_neg` | one fact, the relation turned round |
+
+**How it sits on the build list.** The large step needs none of the
+build list to work for `+`: its five lemmas are already his. The build
+list is the fine level under the one-fact steps (`add_both_sides` and
+its fellows). The two meet in one place: a one-fact step is the two-fact
+step with `c = c` as the second fact.
+
+**Mathlib, looked up in the pinned copy on this day.** The same idea is
+`Covariant M N μ r` and `CovariantClass`, with the operation `μ` and the
+relation `r` as arguments. Its lemma names are the project's:
+`add_le_add`, `add_lt_add`, `add_lt_add_of_le_of_lt`,
+`add_lt_add_of_lt_of_le`. Its tactics for the step: `linarith` proves
+the mixed case, `linear_combination h₁ + h₂` proves his second example,
+and `gcongr` does not prove the mixed case (it asks for `a < b`). Mathlib
+has no `Compatible`; that name and `add_expressions` are working names.
+
+**Open on it.** The names; whether the term form, the tactic form or
+both; whether it is built now. Nothing under `Aim/` is written.
+
+## The move log: subtraction
+
+Started 15 December 2026, at the user's word: "Lets try it on
+Subtraction. I will tell you the moves i would make and we record and
+dedupe." And his aim: "if we can have the algebra know the structure
+and its bounded laws then we wont need specific structures."
+
+On that aim. A move finds the laws through the type: it asks Lean for
+the instance, and the instance is there because the type's structure
+supplies it. So the structures stay, and they are what a move reads.
+What goes is the lemma name tied to one structure, written by hand in
+the proof.
+
+**The file.** `Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean`
+states 31 lemmas over `[AddCommGroup X] [LinearOrder X]
+[IsOrderedAddMonoid X]`. All 31 are open: on this day the file was found
+with every proof filled in by another session, and at his word ("can you
+sorry them all") it was put back to the committed version, which
+differed only in the proofs. They fall into eight shapes. One lemma of each shape is enough to ask about.
+
+| Shape | Lemmas | The first of them |
+|---|---|---|
+| A. Sign of a difference | `sub_nonneg`, `sub_pos`, `sub_nonpos`, `sub_neg` | `0 ≤ a - b ↔ b ≤ a` |
+| B. Subtract the same from both sides | `sub_le_sub_right`, `sub_lt_sub_right`, `sub_le_sub_iff_right`, `sub_lt_sub_iff_right` | `a ≤ b → a - c ≤ b - c` |
+| C. Subtract both sides from the same | `sub_le_sub_left`, `sub_lt_sub_left`, `sub_le_sub_iff_left`, `sub_lt_sub_iff_left` | `a ≤ b → c - b ≤ c - a` |
+| D. Two facts, crosswise | `sub_le_sub`, `sub_lt_sub` | `a ≤ b → c ≤ d → a - d ≤ b - c` |
+| E. A term across | `le_sub_iff_add_le`, `sub_le_iff_le_add`, `lt_sub_iff_add_lt`, `sub_lt_iff_lt_add`, and the four with a prime | `a - c ≤ b ↔ a ≤ b + c` |
+| F. Two differences | `sub_le_sub_iff` | `a - b ≤ c - d ↔ a + d ≤ c + b` |
+| G. Subtract a nonnegative or a positive | `sub_le_self`, `sub_lt_self`, `sub_le_self_iff`, `sub_lt_self_iff` | `0 ≤ b → a - b ≤ a` |
+| H. Exchange | `sub_le_comm`, `le_sub_comm`, `sub_lt_comm`, `lt_sub_comm` | `a - b ≤ c ↔ a - c ≤ b` |
+
+**The log.** His moves, in his words, one row for each move of each
+shape. Filled in as he gives them.
+
+| Shape | Step | His move, in his words | Large move | Fine lemmas it would cite |
+|---|---|---|---|---|
+| A | `0 ≤ a - b` to `b ≤ a` | "combine_cancel hamb b" | add `b` to both sides, cancel `-b + b`, drop `0 +` | `add_le_add_left`; `sub_eq_add_neg`, `neg_add_cancel`, `zero_add`, `add_zero` |
+| A | `b ≤ a` to `0 ≤ a - b` | "move_right hba b" | subtract `b` from both sides, cancel `b + -b` | `add_le_add_left` at `-b`; `add_neg_cancel` |
+| B | `a < b` to `a - c < b - c` | `add_both_sides (-c) at h`, then `exact h` (his proof of `sub_lt_sub_right`) | subtract `c` from both sides; nothing to cancel | `add_lt_add_left` at `-c` |
+| E | `b ≤ c - a` to `a + b ≤ c` | `add_both_sides (a) at hbca`, then `exact hbca` (his `le_sub_iff_add_le'`). The `exact` is refused: the move leaves `b + a ≤ c` | a term across, then close up to order | `add_le_add_left`; `add_comm` for the close |
+| E | `a + b ≤ c` to `b ≤ c - a` | `add_both_sides (-a) at habc`, then `exact habc`. Compiles | a term across | `add_le_add_left` at `-a` |
+| C | `a < b` to `c - b < c - a` | First: "This is one I would take my time on because it is not-trivial with the sign flip." Then his three steps: `add_both_sides (c) at h`, `subtract_both_sides a at h`, `subtract_both_sides b at h` | the same thing to both sides, three times: add `c`; take `a` across; take `b` across | `add_lt_add_left` three times; cancelling by `aim_ring` and `cancelOpposites`. No negation lemma |
+| D | `c < d` to `-d < -c` | "multiply_inqequality_neg_one at hcd" ("because i mess up < >") | negate both sides; the comparison turns round | `neg_lt_neg`, which rests on the open `neg_le_neg`; or the first move twice (`subtract_both_sides c`, then `d`), which rests on nothing open |
+| D | `a < b` and `-d < -c` to `a + -d < b + -c` | "add_inequalities hab hcd at hab", then `exact hab` | two facts into one, by `+` | `add_lt_add` (his, proved); `add_le_add` and the two mixed for the other cases |
+
+On shape A he said: "sub_nonneg is a <-> so I know whatever i do to the
+left or right end of one i can do the the other, that may be a bit
+spicy. so i will construct." So he splits the `↔` and gives one move
+for each leg.
+
+Tried in scratch (`ShapeA.lean`, no error):
+
+- Each of his two moves is a tactic the project has, under another
+  name. `add_both_sides b at hamb` turns `0 ≤ a - b` into `b ≤ a`.
+  `subtract_both_sides b at hba` turns `b ≤ a` into `0 ≤ a + -b`, and
+  `exact hba` then closes `0 ≤ a - b`.
+- His two names written as one-line macros over those two tactics, each
+  closing the goal with the result. With them `sub_nonneg` compiles as
+  he typed it, comment marks removed. So do `sub_pos`, `sub_nonpos` and
+  `sub_neg`, with the same two lines.
+
+His form differs from the existing one in two ways: the hypothesis comes
+first and the term second (`move_right hba b` against
+`subtract_both_sides b at hba`), and the move also closes the goal.
+
+He then proved `sub_nonneg`, `sub_pos` and `sub_nonpos` himself with the
+two existing tactics, each followed by `exact` (15 December 2026). The
+pasted proofs compile; notes Q402.
+
+**Deduped.** One row for each distinct large move, once the log has
+rows.
+
+| Large move | Shapes that use it | Exists today as |
+|---|---|---|
+| The same thing to both sides, then cancel and tidy. In A a term goes across; in B nothing cancels; in C it is used three times | A, both legs; B; C | `add_both_sides c at h`, `subtract_both_sides c at h` |
+| Negate both sides; the comparison turns round. His name: `multiply_inqequality_neg_one at h` | D | no tactic. Today: `subtract_both_sides c at hcd` then `subtract_both_sides d at hcd` turns `c < d` into `-d < -c` |
+| Two facts into one, by `+`. His name: `add_inequalities h₁ h₂ at h₁` | D | no tactic. Today: `have h := add_lt_add hab hcd`. Prototypes: `add_expressions` (section "The large step") and his form (`ShapeD.lean`) |
+| Close the goal with `h` when the two differ only in order and grouping. Asked for on shape E: "can we make the solver resolve commutative issues?" | E (`le_sub_iff_add_le'`, `sub_le_iff_le_add'`); C by the second way | `exact_comm h`, added to `Aim/Common/AimTactic.lean` on 15 December 2026 |
+| Write `x + -y` as `x - y`, at all places or at a chosen one. Asked for by him after shape C: "I would then want one like nth rw to turn -?'s into - ?'s" | after any of the above, for reading; `exact` does not need it | `fold_sub` and `fold_sub at h`, added to `Aim/Common/AimTactic.lean` on 15 December 2026 at his word ("add fold_sub to AimTactic"); it does all places. `nth_rw 2 [← IsSubEqAddNeg.sub_eq_add_neg] at h` does the second only |
+
+His two names are one move read in two directions. In the first leg the
+subtracted `b` goes from the right side to the left; in the second the
+`b` goes from the left side to the right. So `move_right` has a twin
+`move_left`, and "combine_cancel hamb b" is `move_left hamb b`. Not
+decided: one name with a direction, or his two names.
+
+The move is reversible, which is his "spicy" remark: one reversible
+move could prove both legs of the `↔` at once. No such form exists
+today. Noted, not proposed.
+
+**A suggestion, made before he has given any move, to be tested against
+the log.** Asked: "What do you suggest for large scale algebra moves?"
+
+| Large move | What it does | Today |
+|---|---|---|
+| Same thing to both sides | add or subtract `c` on both sides of `=`, `≤`, `<`; forward and back | `add_both_sides`, `subtract_both_sides` |
+| A term across | a term changes side and changes sign | none; it is the move above, then cancel, then tidy |
+| Negate both sides | the comparison turns round | none |
+| Two facts into one | add, or subtract crosswise | prototype `add_expressions` |
+| Chain | two comparisons end to end | `aim_order` |
+| Replace by an equal | one expression for another equal to it | `rewrite_expr old as new` |
+| Tidy | regroup, drop `0`, `a - a = 0`, `a + -b` as `a - b` | `cancel_add` in part |
+
+Guess: shapes A to H need the first four and the tidy, and no others.
+After shape A: one of the four used, the first two rows being one move.
+After shape B: still one. Five lemmas proved by him, one deduped move.
+After shape C: still one, and the guess is wrong on one point. The turn
+of the comparison did not need a move of its own: his three steps leave
+`h : a + c < b + c`, then `h : c < b + (c + -a)`, then
+`h : c + -b < c + -a`, and `exact h` closes `c - b < c - a`
+(`ShapeC.lean`; axioms `[propext, Quot.sound]`, no `sorryAx`, so it
+does not rest on the open `neg_le_neg`). "Negate both sides" would be a
+shorter way to say it, not a needed one.
+
+His own remark on shape C: "I could have even shorted it moe by doing 1
+sub but I am more for understandable". Checked: one step,
+`add_both_sides (c - a - b) at h`, leaves the same `h`, and so do two,
+`add_both_sides c at h` then `subtract_both_sides (a + b) at h`
+(`OneStep.lean`). He keeps the three.
+
+After shape D: three moves, as the guess had it for this shape. Tried in
+scratch (`ShapeD.lean`, no error): `sub_lt_sub` with today's tactics in
+four lines; his two names as prototypes, with which his lemma compiles
+as typed (the name's spelling corrected, the trailing `sorry` removed);
+the `≤` twin `sub_le_sub` by the same three lines. The prototype of his
+adding move needs no class: it tries his four lemmas in turn, as
+`add_both_sides` does today. The prototype of the negating move rests on
+two rules proved by the first move twice; they show no `sorryAx`. The
+rule for `≤` has the statement of his open exercise `neg_le_neg`.
+
+His second way for shape C, on `sub_le_sub_left` (15 December 2026):
+"This isn't the way i'de prove. I would have multiplied the one by -a1
+and then added. So i think they wanted me to do a bit different." That
+is the textbook route and the order of the files (`Negation.lean` comes
+first): `have hneg := neg_le_neg h`, then
+`exact add_le_add_right hneg c`. It compiles and rests on the open
+`neg_le_neg`; his three crossings rest on nothing open (`#laws`: 6 laws).
+Both are entered: three crossings, or negate and add.
+
+And on what he wants from the moves: "I am fine using regular things
+just not the step by step." The step by step, for the same lemma, is
+`RegularProof.lean`: his three moves written out as three
+`add_lt_add_left` and eleven rewrites, 16 lines of proof against his 4.
+
+**Kept examples.** Lemmas he has asked to keep as the model of a move.
+
+| Lemma | The model of | His words | The proof in that form, today |
+|---|---|---|---|
+| `sub_le_sub : a ≤ b → c ≤ d → a - d ≤ b - c` | a sign flip, then an add | "This is an interesting one from order: sub_le_sub I don't want to lose it -wrt- a sign flip and add" (15 December 2026) | `have hneg := neg_le_neg hcd` (gives `-d ≤ -c`), `have hadd := add_le_add hab hneg` (gives `a + -d ≤ b + -c`), `exact hadd` |
+
+Checked (`ShapeD2.lean`): that form compiles and rests on 7 laws, with
+`neg_le_neg` open under it. With the flip done by two crossings
+(`subtract_both_sides c at hcd`, `subtract_both_sides d at hcd`) in
+place of `neg_le_neg`, the same 7 laws and nothing open. When the two
+moves of shape D are built, this lemma is their first test:
+`multiply_inequality_neg_one at hcd`, `add_inequalities hab hcd at hab`,
+`exact hab`.
+
+His reading of it, the same day: "It is more like a range op. more for
+an interval or abs value". Read that way the three lemmas are the
+arithmetic of ranges, with `x` between `a` and `b` and `y` between `c`
+and `d`:
+
+| Range rule | Lemma | Shape D step |
+|---|---|---|
+| `x + y` lies between `a + c` and `b + d` | `add_le_add` | the add |
+| `-y` lies between `-d` and `-c` | `neg_le_neg` | the sign flip |
+| `x - y` lies between `a - d` and `b - c` | `sub_le_sub` | the flip, then the add |
+
+So `sub_le_sub` is used where a difference has to be bounded from two
+bounds, which is the work of intervals and of absolute value, and less
+the work of rearranging one comparison. It is a two-fact step, not a
+move on one fact.
+
+### Are the laws enforced?
+
+Asked 15 December 2026: "Are we enforcing the proper algebra. IE
+requiring left right orperations as needed or assoc etc..."
+
+**Enforced, by Lean.** A move can only apply a lemma, and each lemma
+names the laws it needs as instances. Tried on types that lack a law
+(`MissingLaw.lean`):
+
+| The type has | The step | What happens |
+|---|---|---|
+| `[Add X]` only | `add_both_sides c at h` on `a = b` | `a + c = b + c`; right, no law is needed |
+| `[AddGroup X]`, not commutative | `add_both_sides b at h` on `a - b = 0` | `a = b`; right, this needs no commutativity |
+| `[AddGroup X]`, not commutative | `subtract_both_sides b at h` on `b + a = c` | `b + (a + -b) = c + -b`, left as it is; right, it is not `a` there |
+| `[AddCommGroup X]` | the same | `a = c + -b` |
+| an order with no `IsOrderedAddMonoid` | `add_both_sides c at h` on `a ≤ b` | the move fails. The message is poor: "Function expected at h" |
+
+**The laws each of his proofs used** (first computed in scratch; the
+command is now `#laws name` in `Aim/Common/AimTactic.lean`, added 15
+December 2026 at his word, with `tests/Laws.lean`. It also names the
+open proofs under a lemma):
+
+| Lemma | Laws |
+|---|---|
+| `sub_nonneg`, `sub_nonpos` | 8: `add_assoc`, `add_comm`, `add_zero`, `zero_add`, `add_neg_cancel`, `neg_add_cancel`, `sub_eq_add_neg`, and of the order only `IsOrderedAddMonoid.add_le_add_left` |
+| `sub_pos`, `sub_neg` | 14: those 8, and `add_left_cancel`, `le_of_add_le_add_left`, `le_refl`, `le_antisymm`, `le_total`, `lt_iff_le_not_le` |
+| `sub_lt_sub_right` | 12: the 14 less `neg_add_cancel` and `sub_eq_add_neg` |
+
+**Not enforced, or not seen.**
+
+1. The laws are not shown. A move uses `add_comm` and `add_assoc` in its
+   tidy without saying so. The table above had to be computed.
+2. Left and right are not kept apart. The tidy brings a term to its
+   negative by `add_comm`, so one move serves both sides. In a
+   commutative structure that is correct. In one that is not, the move
+   stops, as the third row shows; it does not fall back to the law of
+   one side.
+3. The statement asks for the whole rung, and the proof uses less.
+   `sub_nonneg` asks for `[LinearOrder X]` and uses no law of the order
+   but `add_le_add_left`: no totality, not even transitivity. The cause
+   is in the fine lemmas, which are each stated at the full rung.
+4. The strict lemmas use `le_total`. That comes from how
+   `add_lt_add_left` is proved today, not from the mathematics.
+5. `add_both_sides c` adds on the right only. Found on shape C, his
+   second way: after `have hneg := neg_le_neg h`, `add_both_sides c at
+   hneg` gives `-b + c ≤ -a + c`, and `exact` refuses it for
+   `c - b ≤ c - a`. The lemma that adds on the left,
+   `add_le_add_right hneg c`, gives `c + -b ≤ c + -a`, which `exact`
+   takes. So there is a left and a right here, and the move offers one.
+   Met again on shape E, and answered there with `exact_comm h`, which
+   closes the goal up to the order and grouping of sums and products,
+   by the type's own commutative and associative laws.
+
+## The build list
+
+Written 15 December 2026, at the user's word: "I think we should list
+exactly the indented list of what we want to build so it is clear."
+His idea, in his words: "Currying the op and passing in input should be
+able to work for most well behaved things (numbers), even across order
+ops ... and we can avoid the troubling */ ops that might flip the sign
+/ tho flip sign would be a good one as well. as well as a few special
+equational, implicational, or expressional ones."
+
+**The idea in one line.** Fix one argument of an operation and it is a
+function of one variable: `(· + c)`, `(c * ·)`, `(- ·)`. A move is
+"apply this function to both sides". What the move does to `=`, `≤` and
+`<` is decided by four properties of the function, and by nothing else:
+
+| The function is | Then on both sides it | Undoing it |
+|---|---|---|
+| any function | keeps `=` (this is congruence, no algebra) | |
+| `Injective` | | gives back `=`: `f a = f b ↔ a = b` |
+| `Monotone` | keeps `≤` | |
+| `StrictMono` | keeps `<` | gives back `<` and `≤` |
+| `Antitone` | turns `≤` round | |
+| `StrictAnti` | turns `<` round | gives back `<` and `≤`, turned round |
+
+So there is one move and a short table of facts, one line per curried
+operation, in place of one lemma for each operation, relation and side.
+
+Tried in scratch against the project (`Curried.lean`): the definitions,
+the general theorem `StrictMono.lt_iff_lt`, the facts for `(· + c)` and
+`(- ·)`, one tactic that applies a function to both sides of `=`, `≤`
+and `<` and turns the relation round for negation, and the lemma
+`add_lt_add_iff_right` in one line from the general theorem. It compiles.
+
+Marks: **have** is in the project today; **new** is to be written;
+(M) the name is Mathlib's, looked up in the pinned Mathlib on this day;
+(P) Mathlib has no such name and the name is by the project's rule.
+
+### The list
+
+- **1. Definitions: what can be said of a function or an operation**
+  - **1.1 Of one function `f : X → Y`**
+    - `Injective f`: `f a = f b → a = b`. new (M)
+    - `Involutive f`: `f (f a) = a`. new (M)
+    - `Monotone f`: `a ≤ b → f a ≤ f b`. have
+    - `Antitone f`: `a ≤ b → f b ≤ f a`. have
+    - `StrictMono f`: `a < b → f a < f b`. new (M)
+    - `StrictAnti f`: `a < b → f b < f a`. new (M)
+  - **1.2 Of one operation `op`**
+    - `Associative`, `Commutative`. have
+    - `IsLeftIdentity e`, `IsRightIdentity e`, `IsIdentity e`, `HasIdentity`. have
+    - `IsLeftAbsorbing z`, `IsRightAbsorbing z`, `IsAbsorbing z`. have
+    - `Idempotent`: `op a a = a`. new
+    - `IsLeftInverseOperation e inv`: `op (inv a) a = e`. new
+    - `IsRightInverseOperation e inv`: `op a (inv a) = e`. new
+    - `IsInverseOperation e inv`: both. new
+    - `IsLeftCancellable a`: `op a b = op a c → b = c`. new
+    - `IsRightCancellable a`: `op b a = op c a → b = c`. new
+    - `IsCancellable a`: both. new
+    - `LeftCancellative`, `RightCancellative`: every `a` is. new
+    - `Cancellative`: both. new
+  - **1.3 Of two operations**
+    - `LeftDistributiveOver`, `RightDistributiveOver`, `DistributiveOver`. have
+    - `Absorbs`: `op₁ a (op₂ a b) = a`. new
+  - **1.4 Of a function and an operation**
+    - `f.DistributesOver op`: `f (op a b) = op (f a) (f b)`. new
+    - `f.Exchanges op₁ op₂`: `f (op₁ a b) = op₂ (f a) (f b)`. new
+- **2. Theorems proved once**
+  - **2.1 Undoing a function on both sides**
+    - `Injective.eq_iff`: `f a = f b ↔ a = b`. new (M)
+    - `Injective.ne`: `a ≠ b → f a ≠ f b`. new (M)
+    - `Involutive.injective`. new (M)
+    - `StrictMono.lt_iff_lt`: `f a < f b ↔ a < b`. new (M)
+    - `StrictMono.le_iff_le`: `f a ≤ f b ↔ a ≤ b`. new (M)
+    - `StrictAnti.lt_iff_gt`: `f a < f b ↔ b < a`. new (M)
+    - `StrictAnti.le_iff_ge`: `f a ≤ f b ↔ b ≤ a`. new (M)
+    - `StrictMono.injective`, `StrictAnti.injective`. new (M)
+    - `StrictMono.monotone`, `StrictAnti.antitone`. new (M)
+  - **2.2 About one operation**
+    - An identity is unique; an absorbing element is unique. have
+    - One side from the other under commutativity: identity, distributivity. have
+    - The same for inverse and for cancellation. new
+    - A left inverse and a right inverse of one element are equal. new
+    - Inverses give cancellation, left and right. new
+    - The inverse operation is involutive. new
+    - The inverse of the identity is the identity. new
+    - `inv (op a b) = op (inv b) (inv a)`. new
+    - `op.LeftCancellative ↔ ∀ a, Injective (op a)`, and on the right. new.
+      This is the join between 1.2 and 1.1: cancelling is undoing the
+      curried operation.
+    - Two operations that absorb each other are idempotent. new
+- **3. Each class is a general law** (one `_iff` theorem each)
+  - The 12 classes for associativity, commutativity, identity, absorbing
+    element, distributivity. have
+  - `IsAddNegCancel`, `IsNegAddCancel`: inverse operation of `+`. new
+  - `IsMulInv`, `IsInvMul`: inverse operation of `*`. new
+  - `IsAddLeftCancel`, `IsAddRightCancel`: cancellation of `+`. new
+- **4. Facts: one line for each curried operation**
+  - **4.1 Stage 1: addition and the sign. No condition on `c`.**
+    - `add_left_injective c`: `Injective (· + c)`. new (M)
+    - `add_right_injective c`: `Injective (c + ·)`. new (M)
+    - `add_left_mono c`: `Monotone (· + c)`. new (M)
+    - `add_right_mono c`: `Monotone (c + ·)`. new (M)
+    - `add_left_strictMono c`: `StrictMono (· + c)`. new (M)
+    - `add_right_strictMono c`: `StrictMono (c + ·)`. new (M)
+    - `neg_involutive`: `Involutive (- ·)`. new (M)
+    - `neg_injective`: `Injective (- ·)`. new (M)
+    - `neg_antitone`: `Antitone (- ·)`. new (P)
+    - `neg_strictAnti`: `StrictAnti (- ·)`. new (P)
+    - Subtraction needs no facts: `a - c` is `a + -c` by definition.
+  - **4.2 Stage 2: multiplication. Every fact has a condition on `c`.**
+    - `mul_left_injective₀`: `c ≠ 0 → Injective (· * c)`. new (M)
+    - `mul_right_injective₀`: `c ≠ 0 → Injective (c * ·)`. new (M)
+    - `strictMono_mul_right_of_pos`: `0 < c → StrictMono (· * c)`. new (M)
+    - `strictMono_mul_left_of_pos`: `0 < c → StrictMono (c * ·)`. new (M)
+    - `monotone_mul_right_of_nonneg`: `0 ≤ c → Monotone (· * c)`. new (M)
+    - `monotone_mul_left_of_nonneg`: `0 ≤ c → Monotone (c * ·)`. new (M)
+    - `strictAnti_mul_right`: `c < 0 → StrictAnti (· * c)`. new (M)
+    - `strictAnti_mul_left`: `c < 0 → StrictAnti (c * ·)`. new (M)
+    - `antitone_mul_right`: `c ≤ 0 → Antitone (· * c)`. new (M)
+    - `antitone_mul_left`: `c ≤ 0 → Antitone (c * ·)`. new (M)
+    - Division needs no facts: `a / c` is `a * c⁻¹` by definition.
+  - **4.3 Stage 3: the inverse**
+    - `inv_involutive`, `inv_injective`. new (M)
+    - `x⁻¹` turns the order round on the positive elements only. This
+      needs the forms on a subset (`StrictAntiOn`) and is last.
+- **5. The named lemmas, each one line from 2 and 4** (the names proofs cite)
+  - On `+`: `add_left_inj`, `add_right_inj`, `add_le_add_iff_left`,
+    `add_le_add_iff_right`, `add_lt_add_iff_left`, `add_lt_add_iff_right`.
+  - On the sign: `neg_neg`, `neg_inj`, `neg_le_neg_iff`, `neg_lt_neg_iff`.
+  - On `*`, stage 2: `mul_left_inj'`, `mul_right_inj'`, and the `↔`
+    lemmas for a positive and for a negative factor.
+  - These are stated today; several are his open exercises and several
+    are the copies of "Open", point 6.
+- **6. The moves** (tactics, in `Aim/Common/AimTactic.lean`)
+  - `apply_both_sides f at h`: new. Reads the relation of `h`, finds the
+    fact about `f` in the table of part 4, and replaces `h`. For an
+    antitone `f` the relation comes out turned round. A condition on `c`
+    is taken from the hypotheses.
+  - `apply_both_sides f`: new. The goal form: to prove `a < b`, prove
+    `f a < f b`. Uses the "undoing" theorems of 2.1.
+  - `cancel_both_sides f at h`, `cancel_both_sides f`: new. From
+    `f a < f b` to `a < b`, on a hypothesis or the goal.
+  - `negate_both_sides at h`: new. The sign flip: `apply_both_sides (- ·)`.
+  - `add_both_sides c at h`, `subtract_both_sides c at h`: have. They
+    become `apply_both_sides (· + c)` and `(· + -c)`, then the tidy step.
+  - `multiply_both_sides c at h`, `divide_both_sides c at h`: have.
+    Stage 2: they become `apply_both_sides (· * c)` and `(· * c⁻¹)`.
+  - A table of facts the tactic reads (an attribute), so a new fact adds
+    a new case with no change to the tactic. `help?` reads the same table.
+- **7. The special moves** (not a function on both sides)
+  - Equational, inside one side: `rewrite_expr old as new`, `cancel_add`,
+    `cancel_mul`, `expand_products`, `factor_common`. have.
+  - Equational, to name with him: regroup a sum (his question "how do i
+    regroup"); fold `a + -b` back to `a - b` (his question on `-b + a`).
+  - Implicational: a chain of comparisons, `aim_order`. have. The zero
+    product (`a * b = 0`) is stage 2.
+  - Expressional: `aim_abs` for absolute values. have.
+
+### Not on the list
+
+- A class indexed by the operation (`IsCommutativeOp op`) and a tactic
+  that takes the operation (`comm_op (· + ·)`), as in the pasted text.
+  Compiled and found to be longer to use than `add_comm`.
+- Any change to the classes or to the names proofs cite.
+- The moves across a comparison (`a - c ≤ b` to `a ≤ b + c`). They are
+  two steps of this list: apply `(· + c)`, tidy. Whether they keep names
+  of their own is "Open", point 1.
+
+### Counts and who writes
+
+| Part | New | Proposed writer |
+|---|---:|---|
+| 1. Definitions | 17 | Claude, on his word, as on 8 December 2026 |
+| 2. Theorems proved once | about 23 | Claude, with every proof, on his word |
+| 3. Bridges | 6 | Claude |
+| 4. Facts, stage 1 | 10 | Claude; each is one line from a law or a lemma |
+| 4. Facts, stages 2 and 3 | 12 | later |
+| 5. Named lemmas | none new | his; each becomes one line |
+| 6. Moves | 4 tactics and the table | Claude |
+
+The proposed writer is a proposal. Parts 1 to 4 are not his exercises
+today because none of them is stated.
+
+**The trap in Mathlib's names.** `add_left_strictMono` is about
+`fun x => x + c`: the *variable* is on the left. `add_right_injective c`
+is about `fun x => c + x`. The list above writes the function out each
+time for that reason.
+
 ## The stack
 
 Four layers. Each rests only on the one below it.
@@ -107,6 +629,68 @@ The pasted text makes one distinction that explains most of the ladder.
 - **A field is neither.** Its inverse law has the condition `a ≠ 0`, and
   `≠` is not an equation. Every move that divides carries a side
   condition for that reason, and no tactic can remove it.
+
+## The general level: one operation, any symbol
+
+Added 15 December 2026, after the user said: "I thought there was a more
+generic structure to be done." He is right, and the first draft of this
+note left it out. It anchored the moves at the classes written with `+`
+and `*` and stopped there.
+
+**It is already designed, and a part is written.** The design is
+[relations-functions-maps.md](relations-functions-maps.md), section
+"Operations" (track A of SET-001). A law is stated once, for an arbitrary
+`op : BinaryOperation X`; `+`, `*`, `∪`, `∩` and composition are then cases
+of one statement, and a theorem that follows from the laws alone is proved
+once.
+
+| | Written (8 December 2026) | In the design, not written |
+|---|---|---|
+| Laws of one operation | `Associative`, `Commutative`; `IsLeftIdentity`, `IsRightIdentity`, `IsIdentity`, `HasIdentity`; `IsLeftAbsorbing`, `IsRightAbsorbing`, `IsAbsorbing` | `Idempotent`; an inverse of one element (left, right, both); an inverse operation (left, right, both); `HasInverses`; a cancellable element (left, right, both); `LeftCancellative`, `RightCancellative`, `Cancellative` |
+| Laws of two operations | `LeftDistributiveOver`, `RightDistributiveOver`, `DistributiveOver` | `Absorbs` |
+| Laws of a unary operation | none | `Involutive`, `DistributesOver`, `Exchanges` |
+| Laws on a subset | none | the `On` forms; a field's inverse is one, on the nonzero elements |
+| Theorems proved once | an identity is unique; an absorbing element is unique; one side from the other under commutativity, for the identity and distributivity | an inverse is unique; inverses give cancellation; one side from the other for inverses and cancellation; two operations that absorb each other are idempotent |
+| "This class is that general law" | 12 classes, one `_iff` theorem each | the classes for inverses and cancellation |
+
+The two-sided law he asked for ("a Cancellative that is both") is in that
+design as `op.Cancellative`, the conjunction of the two sides. The same
+holds for `IsInverseOperation` and the rest.
+
+**The stack with this level in it.**
+
+| Layer | What it is |
+|---|---|
+| 0 | Equality: Birkhoff's rules |
+| 1a | **A general law**: a statement about any operation, `op.Cancellative` |
+| 1b | A class: that law at one notation, `IsAddLeftCancel X`. Lean finds it and `rw` can use it |
+| 2a | **A theorem proved once**, from general laws: inverses give cancellation |
+| 2b | A move lemma: that theorem at `+` or at `*`, with Mathlib's name, `add_left_cancel` |
+| 3 | A move: the tactic |
+
+A move is then traced in three steps: the tactic cites the move lemma,
+the move lemma is the general theorem at one operation, and the general
+theorem rests on general laws.
+
+**Tried in scratch.** "Left inverses give left cancellation" was proved
+once for any associative operation with a left identity. The version for
+`+` in a group and the version for `*` in a group written with `*` are
+then each two lines: name the inverse law of the operation, and `exact`
+the general theorem. Neither depends on an axiom.
+
+**What this level reaches, and what it does not.**
+
+| Reached: said once, used at each operation | Not reached |
+|---|---|
+| The moves on `=` that use one operation: cancel a term, move a term across with the inverse, `neg_neg` and `inv_inv`, `neg_add_rev` and `mul_inv_rev`, `add_left_comm` and `mul_left_comm`, uniqueness of the identity and of an inverse | The moves on `≤` and `<` (tables B, C, D). They need an order and the law that the operation respects it; that is a law of an operation and a relation, and it is not in the design |
+| The set identities: `∪` and `∩` are associative, commutative, idempotent, and absorb each other | `*` in a field. Its inverse exists only off zero, so its laws are the `On` forms and its lemmas are the `₀` ones |
+| A group written with `*`, and composition of endomaps, when they come | Speed at the keyboard. A general law is longer to cite than `add_assoc`; the moves are what save typing |
+
+**What it would change in this note.** Step 3 of the order of work (prove
+the holes on `+`) splits in two: write the general theorem once, then
+state the `+` lemma from it. For the families in the left column that is
+one proof where there are two or three today. It does not replace the
+classes or the names; proofs keep citing `add_assoc`.
 
 ## Left and right
 
@@ -250,7 +834,7 @@ goal splits into two goals (`apply add_le_add`; compiled).
 
 | Move | Lemmas | Rung |
 |---|---|---|
-| Add two equations | congruence, `congrArg₂` | any `+` |
+| Add two equations | congruence. `congrArg₂` is Mathlib's and is not in the project (found 15 December 2026); today `rw [h₁, h₂]` on the goal | any `+` |
 | Add two comparisons | `add_le_add`, `add_lt_add` *, `add_lt_add_of_le_of_lt` *, `add_lt_add_of_lt_of_le` | `IsOrderedAddMonoid` |
 | Subtract crosswise | `sub_le_sub` *, `sub_lt_sub` * | `AddCommGroup`, the same mixin |
 | Multiply two comparisons | `mul_le_mul` H, `mul_lt_mul` *, `mul_lt_mul'` * | `IsStrictOrderedRing` |
@@ -258,7 +842,8 @@ goal splits into two goals (`apply add_le_add`; compiled).
 | Two `≤` into `=`; `≤` and `≠` into `<` | `le_antisymm`, `lt_of_le_of_ne`; `lt_of_le_not_ge` H | `PartialOrder`; `Preorder` |
 
 **Tactics today:** `aim_order` chains any number of comparisons. Nothing
-adds two.
+adds two. The section "The large step" proposes `add_expressions` for
+the first two rows.
 
 ### E. Opening a statement
 
@@ -461,6 +1046,18 @@ Each step can be the last one done.
    exercises. Each copy stays until he has proved its lemma and that
    lemma rests on nothing open; then the copy is removed and the tactic
    cites his. No copy's proof is put into his exercise.
+
+7. **The general level.** The user, 15 December 2026: "I'm willing to
+   pause here for the acceleration it will provide." What is to be built
+   is "The build list" above. Open on it: whether the list is right, and
+   who writes parts 1 to 4. His answer on the same day: "That is a lot
+   of stuff", and the list stays as the fine level ("There are still the
+   finer grain algebraic ones").
+
+8. **The large step.** His `add_expressions`, in the section "The large
+   step" above: an orchestrator over the fine level with a small solver.
+   Prototyped in scratch. Open: the names, the term or tactic form, and
+   whether to build it now and before the build list.
 
 ## Done: step 2 (15 December 2026)
 
