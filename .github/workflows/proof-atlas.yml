@@ -1,0 +1,76 @@
+name: Regenerate the proof atlas data
+
+# The proof atlas page, site/proof-map/, reads one generated file,
+# site/proof-map/data.json. The central site (wsollers/wsollers.github.io)
+# copies that folder as it is and does not build Lean, so the data are
+# committed here. This workflow keeps them equal to the Lean sources on main:
+# it builds the project, writes the data again, and commits the file when it
+# has changed.
+#
+# The commit is pushed with the workflow's own token. A push made with that
+# token starts no workflow, so this one cannot start itself.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Aim/**/*.lean"
+      - "Aim.lean"
+      - "AdventuresInMathematics.lean"
+      - "lakefile.lean"
+      - "lake-manifest.json"
+      - "lean-toolchain"
+      - "scripts/ProofMap.lean"
+      - "scripts/proof_map.py"
+      - "scripts/check_conventions.py"
+      - "site/proof-map/data.json"
+      - ".github/workflows/proof-atlas.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A newer push replaces a run that has not finished: its data would be older
+# than the sources.
+concurrency:
+  group: proof-atlas
+  cancel-in-progress: true
+
+jobs:
+  regenerate:
+    name: Write site/proof-map/data.json
+    # A manual run from another branch would push that branch's data to main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Installs the toolchain named in lean-toolchain and runs `lake build`.
+      # The job stops here when the build fails; the data are left as they are.
+      - uses: leanprover/lean-action@v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Write the atlas data from the compiled project
+        run: python scripts/proof_map.py --no-build
+      - name: Commit the data to main when they have changed
+        run: |
+          git add site/proof-map/data.json
+          if git diff --cached --quiet; then
+            echo "site/proof-map/data.json is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate the proof atlas data"
+          # main may have moved while this job ran. Put the one commit on top
+          # of the new main and try again. If the newer commits changed Lean
+          # sources, they started a run of their own, which replaces this one.
+          # If they changed data.json, the rebase stops and the job fails.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git pull --rebase origin main
+          done
+          echo "main moved three times during the push. Run this workflow again."
+          exit 1
