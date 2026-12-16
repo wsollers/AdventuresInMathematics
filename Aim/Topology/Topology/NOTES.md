@@ -22985,3 +22985,602 @@ Others that give an "or": `le_total a b : a ≤ b ∨ b ≤ a` (proved);
 holes today).
 
 **The rest of the proof is his.** Not written.
+
+### Q455. "what debt is left" (16 December 2026)
+
+**Read from the files** (commit `49b7e19`). `lake build` succeeds, 282
+jobs.
+
+**Done since Q450.** `Multiplication/Signs.lean` has no hole. In the
+ordered field, addition, subtraction, negation and multiplication are
+complete.
+
+**Whole project** (`python scripts/proof_status.py`): 828 proved, 623
+holes, 1451, 57.1%.
+
+| Folder | Proved | Holes |
+|---|---:|---:|
+| Algebra | 417 | 229 |
+| SetTheory | 96 | 123 |
+| OrderTheory | 126 | 116 |
+| FormalConceptAnalysis | 3 | 52 |
+| NumberSystems | 80 | 39 |
+| MetaLanguage | 7 | 24 |
+| Analysis | 15 | 16 |
+| MetricSpaces | 10 | 15 |
+| Functions | 7 | 5 |
+| the rest | 67 | 4 |
+
+**Algebra, by file** (lemmas and theorems counted from the source):
+
+| File | Proved | Holes |
+|---|---:|---:|
+| `Theorems/Field.lean` | 7 | 56 |
+| `Theorems/Operation.lean` | 41 | 32 |
+| `Theorems/Divisibility.lean` | 0 | 14 |
+| `OrderedField/Division/Inverse.lean` | 0 | 26 |
+| `OrderedField/Division/Division.lean` | 0 | 38 |
+| `OrderedField/Division/Halves.lean` | 0 | 15 |
+| `OrderedField/AbsoluteValue/AbsoluteValue.lean` | 11 | 37 |
+| `CoordinateSpace/VectorOperations.lean` | 5 | 8 |
+
+**Order theory, the small ones under the algebra.**
+`Orders/TotalOrder.lean` 5 holes (`lt_or_ge`, `le_or_gt`,
+`lt_iff_not_ge`, `lt_or_gt_of_ne`, `ne_iff_lt_or_gt`),
+`Orders/PartialOrder.lean` 1 (`eq_or_lt_of_le`), `Intervals.lean` 2,
+`Monotone.lean` 2. The larger files there (`ClosureSystem` 29, `Chains`
+22, `GaloisConnection` 14, `Inclusion` 12, `MinMaxComparisons` 12,
+`SetOrder` 7, `Lattices/CompleteLattice` 5) are other topics.
+
+**Recommended order for the algebra.**
+
+1. `TotalOrder.lean` and `PartialOrder.lean`, 6 holes. They give the
+   "or" to split on (`lt_or_ge`, `le_or_gt`), which the division and
+   absolute value proofs will want.
+2. `Theorems/Field.lean`, 56. The inverse and division files cite it.
+3. `Division/Inverse.lean` 26, then `Division/Division.lean` 38, then
+   `Division/Halves.lean` 15.
+4. `AbsoluteValue/AbsoluteValue.lean`, 37.
+5. `Theorems/Operation.lean`, 32, as its lemmas are needed or at the
+   end. Ten of them are one-line cases of the star format (ALG-007),
+   which is deferred.
+
+After step 4 the tools of an ε proof are all proved (Q453).
+
+### Q456. "Do a break out of what's left in algebra" (16 December 2026)
+
+**Source.** Lean's own warnings, "declaration uses `sorry`", for each
+file under `Aim/Algebra` (`lake env lean` on each). 229 in all, the
+same number `python scripts/proof_status.py --folder Algebra` gives.
+Each warning was placed under the `-- ##` heading it follows in its
+file.
+
+**Correction to Q455.** `AbsoluteValue.lean` has 40 open, not 37. Three
+are declared with the keyword `proposition` (`abs_le`, `abs_lt`,
+`abs_mul`) and my count of lemmas and theorems left them out.
+
+| File | Open | Proved |
+|---|---:|---:|
+| `Theorems/Field.lean` | 56 | 7 |
+| `OrderedField/AbsoluteValue/AbsoluteValue.lean` | 40 | 11 |
+| `OrderedField/Division/Division.lean` | 38 | 0 |
+| `Theorems/Operation.lean` | 32 | 41 |
+| `OrderedField/Division/Inverse.lean` | 26 | 0 |
+| `OrderedField/Division/Halves.lean` | 15 | 0 |
+| `Theorems/Divisibility.lean` | 14 | 0 |
+| `CoordinateSpace/VectorOperations.lean` | 8 | 5 |
+| Total | 229 | |
+
+**By section, every open name.**
+
+**`CoordinateSpace/VectorOperations.lean`** — holes 8, proved 5
+
+- The entry at position `i`: complete (5 proved)
+- The laws of addition (4 open, 0 proved): `add_comm`, `add_assoc`, `zero_add`, `add_neg`
+- The laws of scalar multiplication (4 open, 0 proved): `smul_add`, `add_smul`, `mul_smul`, `one_smul`
+
+**`Theorems/Divisibility.lean`** — holes 14, proved 0
+
+- Every element divides itself; one divides every element (2 open, 0 proved): `dvd_refl`, `one_dvd`
+- Transitivity (1 open, 0 proved): `dvd_trans`
+- Products (4 open, 0 proved): `dvd_mul_right`, `dvd_mul_left`, `dvd_mul_of_dvd_left`, `dvd_mul_of_dvd_right`
+- Sums (1 open, 0 proved): `dvd_add`
+- Zero (2 open, 0 proved): `dvd_zero`, `zero_dvd_iff`
+- Even and odd (4 open, 0 proved): `even_iff_exists_two_mul`, `even_iff_two_dvd`, `even_two_mul`, `odd_two_mul_add_one`
+
+**`Theorems/Field.lean`** — holes 56, proved 7
+
+- Subtraction and division in a field: complete (2 proved)
+- A field is a commutative ring: complete (5 proved)
+- Negation and multiplication: the remaining identities (6 open, 0 proved): `neg_one_mul`, `mul_neg_one`, `neg_eq_neg_one_mul`, `neg_mul_eq_neg_mul`, `neg_mul_eq_mul_neg`, `neg_mul_comm`
+- Reordering multiplication (2 open, 0 proved): `mul_right_comm`, `mul_mul_mul_comm`
+- A field has no zero divisors (9 open, 0 proved): `mul_eq_zero`, `zero_eq_mul`, `mul_ne_zero`, `mul_ne_zero_iff`, `mul_self_eq_zero`, `mul_eq_zero_of_left`, `mul_eq_zero_of_right`, `mul_self_eq_mul_self_iff`, `mul_self_eq_one_iff`
+- Inverses: the statements that use no value of `0⁻¹` (6 open, 0 proved): `inv_one`, `inv_eq_one_div`, `eq_inv_of_mul_eq_one_left`, `eq_inv_of_mul_eq_one_right`, `inv_eq_of_mul_eq_one_left`, `inv_eq_of_mul_eq_one_right`
+- Division: identities that use no value of `0⁻¹` (13 open, 0 proved): `div_self`, `div_one`, `one_div`, `zero_div`, `mul_one_div`, `div_ne_zero`, `neg_div`, `add_div`, `sub_div`, `div_sub_div_same`, `mul_div_assoc`, `div_mul_eq_mul_div`, `mul_div_right_comm`
+- Division: moving a nonzero denominator across `=` (6 open, 0 proved): `div_eq_iff`, `eq_div_iff`, `eq_div_of_mul_eq`, `div_eq_of_eq_mul`, `div_eq_one_iff_eq`, `div_eq_div_iff`
+- Division: sums of quotients (4 open, 0 proved): `div_add_div`, `div_sub_div`, `same_add_div`, `same_sub_div`
+- Inverses and quotients of nonzero elements (10 open, 0 proved): `inv_inv`, `mul_inv`, `inv_neg`, `inv_div`, `div_neg`, `div_div`, `div_div_eq_mul_div`, `div_mul_div_comm`, `mul_div_mul_left`, `mul_div_mul_right`
+
+**`Theorems/Operation.lean`** — holes 32, proved 41
+
+- (before the first heading): complete (1 proved)
+- The laws that no structure here derives: complete (8 proved)
+- Reordering addition: complete (1 proved)
+- Subtraction and division as derived operations: complete (2 proved)
+- Reflexivity of equality: complete (1 proved)
+- Addition and subtraction: identities, inverses, cancellation: complete (18 proved)
+- Subtraction: the remaining identities (17 open, 0 proved): `zero_sub`, `sub_ne_zero`, `sub_neg_eq_add`, `neg_add_eq_sub`, `sub_eq_neg_add`, `sub_sub_cancel`, `sub_sub_cancel_left`, `sub_add_eq_sub_sub`, `sub_add_eq_add_sub`, `add_sub_assoc`, `sub_sub_sub_cancel_right`, `sub_add_sub_cancel`, `sub_right_inj`, `sub_left_inj`, `sub_eq_iff_eq_add`, `eq_sub_of_add_eq`, `sub_eq_of_eq_add`
+- Addition and negation: the remaining identities (15 open, 0 proved): `add_left_comm`, `add_right_comm`, `add_add_add_comm`, `add_left_inj`, `add_right_inj`, `neg_add_cancel_left`, `add_neg_cancel_left`, `neg_add_cancel_right`, `add_neg_cancel_right`, `add_eq_zero_iff_eq_neg`, `add_eq_zero_iff_neg_eq`, `eq_neg_iff_add_eq_zero`, `neg_eq_zero`, `neg_ne_zero`, `neg_inj`
+- Multiplication and division: identities, inverses, cancellation, distributivity: complete (10 proved)
+
+**`Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean`** — holes 40, proved 11
+
+- Definition and evaluation: complete (3 proved)
+- Comparison with the element: complete (2 proved)
+- Sign and value (4 open, 4 proved): `abs_of_neg`, `abs_pos_of_pos`, `abs_pos_of_neg`, `abs_pos`
+- Absolute value and inequalities (2 open, 1 proved): `lt_abs`, `abs_sub_lt_iff`
+- The triangle inequality: complete (1 proved)
+- Absolute value and arithmetic (1 open, 0 proved): `abs_abs_sub_abs_le_abs_sub`
+- The ε-principle for equality (1 open, 0 proved): `eq_of_forall_pos_abs_sub_lt`
+- Evaluation and zero: the remaining statements (7 open, 0 proved): `abs_of_pos`, `abs_one`, `abs_ne_zero`, `abs_nonpos_iff`, `abs_eq_self`, `abs_eq_neg_self`, `abs_by_cases`
+- Comparison: the remaining statements (5 open, 0 proved): `neg_abs_le`, `le_abs`, `abs_le_abs`, `abs_le_abs_of_nonneg`, `abs_le_max_abs_abs`
+- Equations with absolute value (4 open, 0 proved): `abs_eq`, `abs_eq_abs`, `eq_of_abs_sub_nonpos`, `eq_of_abs_sub_le_all`
+- Triangle inequalities: the remaining forms (6 open, 0 proved): `abs_sub`, `abs_sub_le`, `abs_sub_abs_le_abs_sub`, `abs_add_three`, `abs_sub_le_iff`, `abs_sub_lt_of_nonneg_of_lt`
+- Absolute value and squares (5 open, 0 proved): `abs_mul_abs_self`, `abs_mul_self`, `abs_le_iff_mul_self_le`, `abs_lt_iff_mul_self_lt`, `abs_le_one_iff_mul_self_le_one`
+- Absolute value of an inverse and of a quotient (2 open, 0 proved): `abs_inv`, `abs_div`
+- Declared with the keyword `proposition` (3 open): `abs_le`, `abs_lt`, `abs_mul`
+
+**`Theorems/OrderedField/Division/Division.lean`** — holes 38, proved 0
+
+- Division and comparison (10 open, 0 proved): `div_pos`, `div_nonneg`, `div_le_div_iff_of_pos_right`, `div_lt_div_iff_of_pos_right`, `div_le_div_right_of_neg`, `div_lt_div_right_of_neg`, `div_le_iff₀`, `div_lt_iff₀`, `le_div_iff₀`, `lt_div_iff₀`
+- A negative quotient (1 open, 0 proved): `div_neg_of_neg_of_pos`
+- The sign of a quotient: the remaining cases (2 open, 0 proved): `div_neg_of_pos_of_neg`, `div_pos_of_neg_of_neg`
+- Dividing both sides, and dividing by both sides (7 open, 0 proved): `one_div_le_one_div_of_le`, `one_div_lt_one_div_of_lt`, `div_le_div_of_nonneg_left`, `div_lt_div_of_pos_left`, `div_lt_div_of_pos_right`, `div_le_div_iff_of_pos_left`, `div_lt_div_iff_of_pos_left`
+- Moving a positive denominator across, as a factor in front (4 open, 0 proved): `le_div_iff₀'`, `div_le_iff₀'`, `lt_div_iff₀'`, `div_lt_iff₀'`
+- Moving a negative denominator across (4 open, 0 proved): `le_div_iff_of_neg`, `div_le_iff_of_neg`, `lt_div_iff_of_neg`, `div_lt_iff_of_neg`
+- A quotient compared with one, and with its numerator (8 open, 0 proved): `div_le_one`, `div_lt_one`, `one_le_div`, `one_lt_div`, `div_le_self`, `div_lt_self`, `le_div_self`, `mul_le_of_le_div₀`
+- Two statements of Mathlib, with a positive denominator (2 open, 0 proved): `div_le_div_of_pos_right`, `one_div_pos_of_pos`
+
+**`Theorems/OrderedField/Division/Halves.lean`** — holes 15, proved 0
+
+- Halves (6 open, 0 proved): `two_pos`, `one_lt_two`, `half_pos`, `add_halves`, `half_lt_self`, `midpoint_between`
+- The ε-principle (1 open, 0 proved): `le_of_forall_pos_le_add`
+- Halves and doubles: the remaining statements (8 open, 0 proved): `two_mul`, `mul_two`, `half_le_self`, `sub_half`, `left_lt_add_div_two`, `add_div_two_lt_right`, `exists_between`, `le_of_forall_pos_lt_add`
+
+**`Theorems/OrderedField/Division/Inverse.lean`** — holes 26, proved 0
+
+- (before the first heading) (2 open, 0 proved): `inv_pos_of_pos`, `inv_neg_of_neg`
+- The inverse reverses order (6 open, 0 proved): `inv_le_inv₀`, `inv_lt_inv₀`, `inv_anti₀`, `inv_strictAnti₀`, `inv_le_inv_of_neg`, `inv_lt_inv_of_neg`
+- An inverse compared with one (6 open, 0 proved): `inv_le_one₀`, `inv_lt_one₀`, `one_le_inv₀`, `one_lt_inv₀`, `inv_le_one_of_one_le₀`, `inv_lt_one_of_one_lt₀`
+- Exchanging an inverse across `≤` and `<` (4 open, 0 proved): `inv_le_comm₀`, `le_inv_comm₀`, `inv_lt_comm₀`, `lt_inv_comm₀`
+- Moving a positive inverse factor across `≤` and `<` (8 open, 0 proved): `inv_mul_le_iff₀`, `le_inv_mul_iff₀`, `mul_inv_le_iff₀`, `le_mul_inv_iff₀`, `inv_mul_lt_iff₀`, `lt_inv_mul_iff₀`, `mul_inv_lt_iff₀`, `lt_mul_inv_iff₀`
+
+**By kind of mathematics.**
+
+| Kind | Open | Files |
+|---|---:|---|
+| Algebra of a field, no order | 88 | `Field.lean` 56, `Operation.lean` 32 |
+| Order and division | 79 | `Inverse.lean` 26, `Division.lean` 38, `Halves.lean` 15 |
+| Absolute value | 40 | `AbsoluteValue.lean` |
+| Divisibility | 14 | `Divisibility.lean` |
+| Vectors by coordinates | 8 | `VectorOperations.lean` |
+
+### Q457. "Can we generate 1 theorem in Order that relates the various combinations of <, >, <=, >=, eq and neq?" (16 December 2026)
+
+**Said.** "Can we generate 1 theorem in Order that relates the various
+combinations of <, >,<=, >=, eq and neq? Collect the order relation
+lemmas in one place. Regardless of op. Generate the theorem and show
+me".
+
+**Yes.** Written in a scratch file, not under `Aim/`:
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\OrderTable.lean`.
+It compiles. `#laws`: it rests on 4 laws (`le_refl`, `le_antisymm`,
+`le_total`, `lt_iff_le_not_le`) and "No open proof under it".
+Transitivity is not among them.
+
+```lean
+theorem order_relations {F : Type u} [TotalOrder F] (a b : F) :
+    -- `>` and `≥` are `<` and `≤` read from the right
+    (a > b ↔ b < a) ∧
+    (a ≥ b ↔ b ≤ a) ∧
+    -- each relation, said by the others
+    (a < b ↔ a ≤ b ∧ a ≠ b) ∧
+    (a ≤ b ↔ a < b ∨ a = b) ∧
+    (a = b ↔ a ≤ b ∧ b ≤ a) ∧
+    (a ≠ b ↔ a < b ∨ b < a) ∧
+    -- the negation of a relation is another relation
+    (¬ a < b ↔ b ≤ a) ∧
+    (¬ a ≤ b ↔ b < a) ∧
+    -- trichotomy: one of the three holds, and no two together
+    (a < b ∨ a = b ∨ b < a) ∧
+    ¬ (a < b ∧ a = b) ∧
+    ¬ (a < b ∧ b < a) ∧
+    ¬ (a = b ∧ b < a)
+```
+
+**Each line is a lemma the project has.**
+
+| Line | Lemma | File | State | Needs |
+|---|---|---|---|---|
+| 1 | by definition (Mathlib: `gt_iff_lt`) | | | nothing |
+| 2 | by definition (Mathlib: `ge_iff_le`) | | | nothing |
+| 3 | `lt_iff_le_and_ne` | `Orders/PartialOrder.lean` | proved | partial order |
+| 4 | `le_iff_lt_or_eq` | `Orders/PartialOrder.lean` | proved | partial order |
+| 5 | `le_antisymm_iff` | `Orders/PartialOrder.lean` | proved | reflexive, antisymmetric |
+| 6 | `ne_iff_lt_or_gt` | `Orders/TotalOrder.lean` | hole | total order |
+| 7 | `not_lt` | `Orders/TotalOrder.lean` | proved | total order |
+| 8 | `not_le` | `Orders/TotalOrder.lean` | proved | total order |
+| 9 | `lt_trichotomy` | `Orders/TotalOrder.lean` | proved | total order |
+| 10 | `ne_of_lt` | `Orders/Preorder.lean` | proved | preorder |
+| 11 | `lt_asymm` | `Orders/Preorder.lean` | proved | preorder |
+| 12 | `ne_of_gt` | `Orders/Preorder.lean` | proved | preorder |
+
+**Line 6 is one of his holes.** The scratch proof proves it inside
+itself, from `lt_trichotomy`. The proof was not shown to him for that
+reason.
+
+**How a line is used.** `obtain ⟨-, -, -, -, -, -, hnotlt, -⟩ :=
+order_relations a b` names line 7 and drops the others. Checked. It is
+clumsy; the single lemma (`not_lt`) is the handle for a proof, and the
+theorem is the table to read. A form with a name for each line (a
+structure in `Prop` with twelve fields) is possible and was not written.
+
+**Not done.** Nothing under `Aim/`. Asked whether to put it in
+`Orders/TotalOrder.lean`.
+
+### Q458. "Does lean support theorems with bulleted conditions under them like you see in textbooks" (16 December 2026)
+
+**Answer.** Not as a syntax of its own. A theorem has one statement.
+Four forms give the textbook shape.
+
+1. **A structure in `Prop`: one named line per bullet.** The closest.
+
+   ```lean
+   structure OrderRelations {F : Type u} [LE F] [LT F] (a b : F) : Prop where
+     gt_iff_lt : a > b ↔ b < a
+     not_lt : ¬ a < b ↔ b ≤ a
+     trichotomy : a < b ∨ a = b ∨ b < a
+     ...
+
+   theorem order_relations {F : Type u} [TotalOrder F] (a b : F) :
+       OrderRelations a b where
+     gt_iff_lt := by ...
+     not_lt := by ...
+     trichotomy := by ...
+   ```
+
+   Each bullet is proved under its name, and used by its name:
+   `(order_relations a b).not_lt.mp h`. Checked in a scratch file with
+   eight lines: it compiles.
+   `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\Bulleted.lean`.
+   Cost: two declarations, the list and the theorem.
+
+2. **A conjunction**, as in Q457: `(…) ∧ (…) ∧ (…)`, one line each with
+   a comment. One declaration. The lines have no names; a line is
+   reached with `obtain ⟨-, -, h, -⟩`.
+
+3. **Separate lemmas after one `variable` line.** This is what Mathlib
+   does. The "Let `a`, `b` be..." of the textbook is the `variable`
+   line, and each bullet is its own lemma. The project's rule that each
+   theorem writes its own binders is against this form.
+
+4. **"The following are equivalent."** Mathlib has `List.TFAE` for this
+   one kind of list. In the project it is TFAE-001, planned, not
+   written.
+
+**Bulleted hypotheses** are already there: each `(h : …)` binder on its
+own line is one condition.
+
+**For the order table of Q457,** form 1 is the better one: each line
+keeps the name of its lemma.
+
+### Q459. "I would call the structure OrderingRelations Or ElementRelations ... Give your opinion" and "strict dominates regular" (16 December 2026)
+
+**Said.** "I would call the structure OrderingRelations Or
+ElementRelations or something these are relations on the elements of the
+set, not relations over the set itself if that matters. I don't know.
+Give your opinion.. I would also think about adding the strict dominates
+regular ie lt of lte -> lt".
+
+**Opinion, no decision made.**
+
+*His distinction is right and it matters.* `≤` is the relation: one
+object, on the set. `a ≤ b` is a statement about two elements. The table
+is about the second.
+
+*The word the project already has for the second is "comparison".*
+
+- `Aim/OrderTheory/OrderRelations.lean`, header: "Individual laws for
+  non-strict and strict comparisons". That file is titled "Order
+  Relations" and holds the laws of `≤` as a relation (`IsLERefl`,
+  `IsLETrans`, ...). So `OrderRelations` as the name of the table would
+  say the wrong one of the two, and repeat a file's title.
+- `Aim/OrderTheory/MinMaxComparisons.lean`: "Comparing an Element with a
+  Maximum or a Minimum".
+- `Aim/OrderTheory/Comparability.lean`: `Comparable a b`.
+
+*On his two names.* `OrderingRelations`: `Ordering` is a type of core
+Lean (the three values `lt`, `eq`, `gt` that `compare` returns), and the
+name still says "relations". `ElementRelations`: it says elements, and
+drops the order; membership and equality are also relations between
+elements.
+
+*Proposed:* `Comparisons a b` for the table of two elements, and the
+theorem `comparisons a b`.
+
+**Strict dominates: yes, as a second table.** Two reasons to keep it
+apart from the first:
+
+- it is about three elements, `a`, `b`, `c`;
+- it needs a preorder only. The first table needs a total order.
+
+Proposed: `ComparisonChains a b c`. Eight lines, compiled in a scratch
+file with `[Preorder F]`
+(`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\Chains.lean`):
+
+| First link | Second link | Result | Lemma |
+|---|---|---|---|
+| `a ≤ b` | `b ≤ c` | `a ≤ c` | `le_trans` |
+| `a < b` | `b < c` | `a < c` | `lt_trans` |
+| `a < b` | `b ≤ c` | `a < c` | `lt_of_lt_of_le` |
+| `a ≤ b` | `b < c` | `a < c` | `lt_of_le_of_lt` |
+| `a = b` | `b ≤ c` | `a ≤ c` | rewriting |
+| `a ≤ b` | `b = c` | `a ≤ c` | rewriting |
+| `a = b` | `b < c` | `a < c` | `lt_of_eq_of_lt` |
+| `a < b` | `b = c` | `a < c` | `lt_of_lt_of_eq` |
+
+The rule in one sentence: the result is strict if one link is strict,
+and a link of equality changes nothing. It is the rule `calc` follows
+(Q452).
+
+**The line `a ≠ b ↔ a < b ∨ b < a` in the first table.** It is his hole
+`ne_iff_lt_or_gt`. In the named form the line can cite that lemma. The
+table then rests on an open proof until he proves it, and the hole stays
+his.
+
+**Not done.** Nothing under `Aim/`. Asked whether to use these names and
+put both in.
+
+### Q460. "Yes, both" (16 December 2026)
+
+**Said.** "Yes, both", to: use `Comparisons` and `ComparisonChains` and
+put both into the order files.
+
+**Done.** One new file, so that the tables are in one place and no file
+he is proving in is edited:
+`Aim/OrderTheory/Orders/Comparisons.lean`.
+
+- `structure Comparisons (a b : F) : Prop`, twelve lines, and
+  `theorem comparisons {F : Type u} [TotalOrder F] (a b : F) :
+  Comparisons a b`.
+- `structure ComparisonChains (a b c : F) : Prop`, eight lines, and
+  `theorem comparisonChains {F : Type u} [Preorder F] (a b c : F) :
+  ComparisonChains a b c`.
+- Each line has the name of its lemma and its proof is that lemma.
+- The file is in `OrderTheoryAggregator.lean` and in `README.md`.
+- `tests/Comparisons.lean`: a line read by its name in a total order, in
+  an ordered field, in a preorder and in a partial order.
+
+**How a line is used.** `(comparisons a b).not_lt.mp h` and
+`(comparisonChains a b c).lt_of_lt_of_le hab hbc`.
+
+**The line `ne_iff_lt_or_gt`.** It cites his lemma of that name in
+`TotalOrder.lean`, which is a hole. So `#laws Aim.comparisons` says
+"Open proofs under it: ne_iff_lt_or_gt". The hole stays his; when he
+proves it the table rests on nothing open. `comparisonChains` rests on
+2 laws (`le_trans`, `lt_iff_le_not_le`) and no open proof.
+
+**A word to know.** "Chain" also names a totally ordered subset in
+`Aim/OrderTheory/Chains.lean`. `ComparisonChains` is a different thing:
+two comparisons joined.
+
+**Checked.** `lake build` success, 283 jobs. 22 test files and the
+flashcard examples: no error. Conventions: PASS, 312 files. Backlog:
+ORD-005, done.
+
+### Q461. His remark: neighbours, length, width, ideals and filters (16 December 2026)
+
+**Said.** "-wrt- comparison chains is an order based succ type thing.
+lower and upper neighborr. I learned this from the formal concept
+analysis. it's like anti-density. More like discrete. if a < b and the
+exists no c .st. a < c < b then b is the upper neghbor of a and a is
+the lower neighbor of b. along with the lenght and width of a ordered
+set. and the interval of a ordered set, principal ideal and principal
+filter. Fascinating stuff".
+
+A remark, not a request. Nothing was built.
+
+**His definition is right.** It is the covering relation. Mathlib
+writes it `a ⋖ b` (`CovBy`). The project has it:
+`IsLowerNeighbour x y` in
+`Aim/OrderTheory/Lattices/CompleteLattice.lean`, line 42.
+
+**"Anti-density" is exact.** `DenselyOrdered` (in
+`Aim/OrderTheory/Between.lean`, line 83) says: between any `a < b`
+there is a `c`. That is: no pair of neighbours. An order is dense
+exactly when the neighbour relation is empty.
+
+**Where it meets the chain table, and where it does not.**
+
+- The table `ComparisonChains` says comparisons join: `a < b` and
+  `b < c` give `a < c`. Neighbours are the comparisons that cannot be
+  split into two.
+- In a finite order every `a < b` is a run of neighbour steps. So `<`
+  is what the neighbour steps generate under joining. That is the Hasse
+  diagram: draw the neighbour steps only, read `<` by following them.
+- In a dense order there are no neighbour steps and joining still
+  holds. So the two are not one notion.
+- "Succ" is right for the natural numbers and the integers: `n + 1` is
+  the upper neighbour of `n`. The rationals and the reals have no
+  neighbours.
+
+**The other notions he named.**
+
+| Notion | Says | In the project |
+|---|---|---|
+| chain | a subset in which every two elements are comparable | `IsChain`, `Chains.lean` |
+| antichain | a subset in which no two are comparable | `IsAntichain`, `Chains.lean` |
+| length | the size of the longest chain, less one | not written |
+| width | the size of the largest antichain | not written |
+| principal ideal of `a` | all `x ≤ a` | `Iic a`, `Intervals.lean`; `principalIdeals_representation` is stated in `CompleteLattice.lean` |
+| principal filter of `a` | all `x ≥ a` | `Ici a`, `Intervals.lean` |
+| interval `[a, b]` | principal filter of `a` meets principal ideal of `b` | `Icc`, `Intervals.lean` |
+
+`b` is the upper neighbour of `a` exactly when `a < b` and the interval
+`[a, b]` has only the two elements `a` and `b`.
+
+**The word "chain".** The chain of "length" is the first row: a
+totally ordered subset. `ComparisonChains` is two comparisons joined.
+His remark is about the first sense.
+
+### Q462. "Add them to the todo list" and "how do we leverage the Lean inductive type system to make graphs" (16 December 2026)
+
+**Said.** "We will need to build these at some point in the future. So
+Add them to the todo list. What I am curious is to how do we leverage
+the Lean inductive type system to make graphs. IE amth graphs like a ->
+b, b->c to put hasse diagrams in Lean. Or is that not possible with the
+inductive types? Because to me inductive plays well with recursive data
+structures".
+
+**Backlog.** ORD-006 in `TODO.md`, deferred: neighbours, length and
+width, principal ideals and filters, the Hasse diagram. No entry held
+them before (searched).
+
+**Answer: yes, and in a way other than the one he expects.**
+
+*What does not fit.* A graph as a recursive data structure, a node that
+holds its neighbours. An inductive value is a finite tree: nothing in it
+is shared and nothing loops. In the diamond, `top` is above both `l`
+and `r`; as a tree it is written twice and nothing says the two are one
+vertex. A graph with a cycle cannot be written at all.
+
+*What fits.* Three uses of `inductive`, each compiled in
+`architecture/sketches/Hasse.lean` (core Lean only).
+
+1. **The vertices are an inductive type**, one constructor each:
+   `inductive V | bot | l | r | top`.
+2. **The arrows are an inductive relation**, one constructor per arrow.
+   This is "a → b, b → c" written down:
+
+   ```lean
+   inductive Arrow : V → V → Prop where
+     | bot_l : Arrow .bot .l
+     | bot_r : Arrow .bot .r
+     | l_top : Arrow .l .top
+     | r_top : Arrow .r .top
+   ```
+
+   `Arrow a b` is a statement, and a constructor is its proof. That
+   there is no arrow from `top` to `bot` is proved by `cases`: no
+   constructor fits.
+3. **"Reached by following arrows" is an inductive relation**, for any
+   arrows `E`. Here the recursion he has in mind does live:
+
+   ```lean
+   inductive Reaches {X : Type} (E : X → X → Prop) : X → X → Prop where
+     | refl (a : X) : Reaches E a a
+     | step {a b c : X} : Reaches E a b → E b c → Reaches E a c
+   ```
+
+   It is the reflexive and transitive closure of `E` (Mathlib:
+   `Relation.ReflTransGen`). The order a Hasse diagram draws is
+   `Reaches Arrow`. Transitivity is proved by induction on the run.
+
+*So the recursion is in the paths, not in the vertices.* A run of arrows
+is a list-like thing: empty, or a run and one more arrow. With arrows as
+data (`Type` in place of `Prop`) a run is a value and `Run.length` is
+defined by recursion; the left side of the diamond has length 2,
+checked by `rfl`. The length of an ordered set is the longest run.
+
+*For computing,* a diagram is a list of arrows, `List (V × V)`, and the
+upper neighbours of a vertex are found by filtering it. Checked:
+`upperNeighbours .bot` is `[l, r]`.
+
+**What Mathlib does.** A graph is a structure holding a relation
+(`SimpleGraph V` with `Adj : V → V → Prop`; `Quiver` for arrows as
+data), not an inductive type. Its Hasse diagram, `SimpleGraph.hasse`, is
+the graph whose relation is "one covers the other". Paths in a quiver
+are an inductive type, as in point 3.
+
+**In the project** the arrows of a Hasse diagram would be
+`IsLowerNeighbour`, and the statement to prove is: in a finite order,
+`a ≤ b` exactly when `Reaches IsLowerNeighbour a b`. It is in ORD-006.
+
+### Q463. "How does our Algebra structures handle Order? Are we duplicating things there" (16 December 2026)
+
+**Said.** "How does our Algebra structures handle Order? Are we
+duplicating things there or are we appropraitely structure4d".
+
+**Answer: structured correctly. The order is not duplicated. One law is
+stated twice on purpose, and three things are unfinished.** Nothing was
+changed.
+
+**How it is built.**
+
+- The order belongs to order theory. `Preorder`, `PartialOrder`,
+  `TotalOrder`, `LinearOrder` and the laws of `≤` are under
+  `Aim/OrderTheory`. No file under `Aim/OrderTheory` imports
+  `Aim/Algebra` (searched). The algebra imports the order.
+- No algebra structure holds an order of its own. "Ordered" is a class
+  beside the structure and the order, as in Mathlib:
+  `[AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]`.
+  The classes are in `Aim/Algebra/Structures/Ordered.lean`:
+  `IsOrderedAddMonoid`, `IsOrderedCancelAddMonoid`,
+  `IsStrictOrderedRing`. Each is a `Prop` and holds no operation.
+- `OrderedField` extends `Field`, `TotalOrder`, `LEDecidable` and the
+  two bare laws `IsAddLEAddLeft`, `IsMulPos`. Instances then give
+  `LinearOrder`, `IsOrderedAddMonoid` and `IsStrictOrderedRing`.
+- `abs` is `max x (-x)` with the `max` of order theory.
+  `CompleteOrderedField` extends `IsOrderComplete` of order theory.
+
+**Searched for duplication.**
+
+- A lemma of pure order restated in the algebra: none. The one
+  statement with `[TotalOrder F]` under `Aim/Algebra` is
+  `le_iff_of_reverse_lt_iff` in `Theorems/OrderedField/Order/Order.lean`;
+  it has no operation in it and is not in order theory.
+- `le_refl`, `le_trans`, `le_antisymm`, `le_total` appear twice: in
+  `OrderRelations.lean` and in
+  `NumberSystems/NaturalNumbers/Theorems/Ordering.lean`. The second are
+  `Aim.NaturalNumbers.le_refl` and so on: the proofs, from the Peano
+  axioms, that the natural numbers have the law. Each is followed by its
+  instance. That is a certificate, not a copy.
+
+**The one law stated twice.** `a ≤ b → a + c ≤ b + c` is the law of
+`IsAddLEAddLeft` (bare `+` and `≤`, `Laws/Ordered.lean`) and of
+`IsOrderedAddMonoid` (over a commutative monoid and a preorder,
+`Structures/Ordered.lean`). It is deliberate and written in both
+headers: a number system's contract states the bare one before any
+structure is certified; a lemma asks for the other. An instance joins
+them, so it is proved once per number system.
+
+**Unfinished.**
+
+1. *Two levels of generality.* Of the 327 ordered lemmas under
+   `Aim/Algebra`: 53 ask for
+   `[AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X]`
+   (addition), 65 for `[AddCommGroup X] [LinearOrder X]
+   [IsOrderedAddMonoid X]` (negation, subtraction), 208 for
+   `[OrderedField F]` (multiplication, signs, division, halves, absolute
+   value), 1 for `[TotalOrder F]`. So addition and subtraction hold for
+   the natural numbers and the integers; multiplication and absolute
+   value hold for a field only.
+2. *`IsStrictOrderedRing` is defined and certified for an ordered field,
+   and no lemma asks for it.* The natural numbers are not yet one
+   (`Satisfies/IsOrderedAddMonoid.lean` says so). So `mul_pos` and the
+   sign lemmas are not there for the naturals or, later, the integers.
+3. *Density is not joined.* `exists_between` in `Halves.lean` (a hole,
+   his) is the statement that an ordered field is dense. There is no
+   instance `DenselyOrdered F` for an ordered field, so
+   `nonempty_Ioo_iff` in `Intervals.lean`, which asks for
+   `[DenselyOrdered X]`, cannot be used on one.
+
+**Small.** `OrderedField` could extend `LinearOrder` in place of
+`TotalOrder` and `LEDecidable`; today an instance says the same.
+`le_iff_of_reverse_lt_iff` could live in `Orders/TotalOrder.lean`.
+
+**Opinion.** Leave the shape. Item 2 matters when the integers are
+built: lowering the multiplication lemmas to
+`[CommRing X] [LinearOrder X] [IsStrictOrderedRing X]` is a change of
+binders, like the one done for addition on 15 December. Item 3 is one
+instance, three lines, once he has proved `exists_between`.

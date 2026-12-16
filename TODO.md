@@ -931,6 +931,95 @@ Listing an item does not authorize work on it in an unrelated task.
   [NOTES.md](Aim/Topology/Topology/NOTES.md). Its earlier entries name the
   old paths, as they were on the day.
 
+## ORD-005 — The comparison tables: the order lemmas in one place
+
+- **Status:** done (16 December 2026).
+- **Requested by the user (16 December 2026):** "Can we generate 1 theorem
+  in Order that relates the various combinations of <, >,<=, >=, eq and
+  neq? Collect the order relation lemmas in one place. Regardless of op."
+  Then, of the form with one named line per statement and of a second
+  table for "strict dominates regular", to the names `Comparisons` and
+  `ComparisonChains`: "Yes, both".
+- **Scope:** one new file,
+  [Orders/Comparisons.lean](Aim/OrderTheory/Orders/Comparisons.lean).
+  - `Comparisons a b`, a structure in `Prop` of twelve lines, and
+    `comparisons : [TotalOrder F] → Comparisons a b`.
+  - `ComparisonChains a b c`, eight lines, and
+    `comparisonChains : [Preorder F] → ComparisonChains a b c`.
+  Each line has the name of the lemma that proves it and cites that
+  lemma. A table adds no mathematics. No other file's lemma was changed;
+  the file is added to
+  [OrderTheoryAggregator.lean](Aim/OrderTheory/OrderTheoryAggregator.lean).
+- **Why "comparison":** `≤` is a relation on the type; `a ≤ b` is a
+  statement about two elements. The project's word for the second is
+  "comparison" (`OrderRelations.lean`, `MinMaxComparisons.lean`). His
+  point: "these are relations on the elements of the set, not relations
+  over the set itself".
+- **Completion condition:** both theorems are in the file with no
+  `sorry`; a test reads a line by its name in a total order, in an
+  ordered field and in a preorder; the build, the tests and the
+  conventions check pass.
+- **Evidence (16 December 2026):** `lake build` succeeds (283 jobs);
+  [tests/Comparisons.lean](tests/Comparisons.lean) and the other 21 test
+  files and the flashcard examples compile with no error;
+  `python scripts/check_conventions.py` passes (312 files). `#laws`:
+  `comparisonChains` rests on 2 laws (`le_trans`,
+  `lt_iff_le_not_le`) and no open proof; `comparisons`
+  rests on one open proof, `ne_iff_lt_or_gt` in
+  [Orders/TotalOrder.lean](Aim/OrderTheory/Orders/TotalOrder.lean),
+  which is the learner's hole and is cited, not proved, by the table.
+- **Left open, not part of this item:** the word "chain" also names a
+  totally ordered subset in
+  [Chains.lean](Aim/OrderTheory/Chains.lean); `ComparisonChains` is the
+  name he approved. Notes Q457 to Q460.
+
+## ORD-006 — Neighbours, length and width, principal ideals and filters, and the Hasse diagram
+
+- **Status:** deferred (the user, 16 December 2026: "We will need to build
+  these at some point in the future. So Add them to the todo list."). He
+  met them in formal concept analysis. Nothing is built for this item.
+- **State on 16 December 2026:**
+  - the neighbour relation exists once, for the lattice work:
+    `IsLowerNeighbour x y` (`x < y` and no `z` with `x < z < y`) in
+    [Lattices/CompleteLattice.lean](Aim/OrderTheory/Lattices/CompleteLattice.lean);
+  - `DenselyOrdered` in [Between.lean](Aim/OrderTheory/Between.lean);
+  - `IsChain` and `IsAntichain` in [Chains.lean](Aim/OrderTheory/Chains.lean);
+  - `Iic`, `Ici` and `Icc` in [Intervals.lean](Aim/OrderTheory/Intervals.lean).
+  Not written: the length and the width of an ordered set, the names
+  "principal ideal" and "principal filter", "reached by neighbour steps"
+  (the reflexive and transitive closure of a relation), and the diagram.
+- **Scope:**
+  - the neighbour relation as a notion of order theory, lower and upper,
+    with: an order is dense exactly when no two elements are neighbours;
+    `b` is the upper neighbour of `a` exactly when `a < b` and `Icc a b`
+    has only `a` and `b`;
+  - the length of an ordered set (the longest chain, less one) and its
+    width (the largest antichain);
+  - the principal ideal and the principal filter of an element, as names
+    for `Iic a` and `Ici a`, and the interval as their intersection;
+  - the Hasse diagram: the graph whose arrows are the neighbour pairs,
+    and the statement that in a finite order `a ≤ b` exactly when `b` is
+    reached from `a` by neighbour steps.
+- **How the diagram is written in Lean (a sketch, compiled):**
+  [architecture/sketches/Hasse.lean](architecture/sketches/Hasse.lean).
+  Vertices are an inductive type; arrows are an inductive relation, one
+  constructor per arrow; "reached" is an inductive relation for any
+  arrows. A node that holds its children does not fit: an inductive
+  value is a tree, and a diagram shares vertices.
+- **Completion condition:** each notion of the scope is defined under
+  `Aim/OrderTheory` with its statements; the two "exactly when"
+  statements about neighbours and the statement about a finite order are
+  stated; and a file under `tests/` builds the diamond of the sketch and
+  reads its length and width.
+- **Revisit trigger:** the formal concept analysis work needs the diagram
+  of a concept lattice, or a statement needs the length or the width of
+  an ordered set; or at his word. (The trigger is Claude's suggestion;
+  his words were "at some point in the future".)
+- **Dependencies:** a notion of finite set for the length, the width and
+  the statement about a finite order (CARD-001). LAT-001 is where
+  `IsLowerNeighbour` is today.
+- **Context:** notes Q461 and Q462.
+
 ## BND-001 — The algebra of bounds and extrema, proved directly
 
 - **Status:** active since 15 December 2026, when the first statements
@@ -2937,6 +3026,18 @@ Listing an item does not authorize work on it in an unrelated task.
   `AdditionSigns.lean`, `Multiplication.lean` and `Signs.lean`: no open
   proof under any. Next in his order: `Multiplication/Signs.lean`, 28
   holes. Notes Q450.
+- **Later again (his work, commit `49b7e19`):** `Multiplication/Signs.lean`
+  has no hole. Addition, subtraction, negation and multiplication of the
+  ordered field are complete. `lake build` succeeds (282 jobs). Algebra:
+  417 proved, 229 holes, 646 (64.6%). Holes left in the algebra, by
+  file: `Field.lean` 56, `Operation.lean` 32, `Divisibility.lean` 14,
+  `Division/Inverse.lean` 26, `Division/Division.lean` 38,
+  `Division/Halves.lean` 15, `AbsoluteValue/AbsoluteValue.lean` 40
+  (37 lemmas and the three propositions `abs_le`, `abs_lt`, `abs_mul`;
+  the count 37 given before left those out),
+  `CoordinateSpace/VectorOperations.lean` 8. These sum to 229, the
+  number of "declaration uses `sorry`" warnings Lean gives for the
+  folder. The breakdown by section is in notes Q456. Notes Q455.
 - **Dependencies:** ALG-005 step 4 for the moves on `*` (the lemmas of
   `Multiplication/` still ask for an ordered field).
 - **Context:** working notes,

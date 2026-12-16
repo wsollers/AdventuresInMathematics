@@ -101,6 +101,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/OrderTheory/Orders/Preorder.lean`](Aim/OrderTheory/Orders/Preorder.lean) — Bundles reflexivity, transitivity, and linked strict comparison; derives strict and mixed comparison lemmas.
    - [`Aim/OrderTheory/Orders/PartialOrder.lean`](Aim/OrderTheory/Orders/PartialOrder.lean) — `PartialOrder` extends `Preorder` with antisymmetry and its comparison lemmas.
    - [`Aim/OrderTheory/Orders/TotalOrder.lean`](Aim/OrderTheory/Orders/TotalOrder.lean) — `TotalOrder` extends `PartialOrder` with totality; strict comparison is inherited and decidability is separate.
+   - [`Aim/OrderTheory/Orders/Comparisons.lean`](Aim/OrderTheory/Orders/Comparisons.lean) — The order lemmas in one place: `Comparisons a b` (what `<`, `≤`, `=`, `≠`, `>`, `≥` say of each other, in a total order) and `ComparisonChains a b c` (how two comparisons join; strict wins, in a preorder). Each line has the name of its lemma.
    - [`Aim/OrderTheory/Comparability.lean`](Aim/OrderTheory/Comparability.lean) — Comparable and incomparable elements, `a ∥ b`; totality as comparability of every pair. Learner theorem stubs.
    - [`Aim/OrderTheory/MinMax.lean`](Aim/OrderTheory/MinMax.lean) — Maximum and minimum from decidable comparison.
    - [`Aim/OrderTheory/Between.lean`](Aim/OrderTheory/Between.lean) — Inclusive and strict betweenness.
