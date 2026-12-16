@@ -21695,3 +21695,1055 @@ the second leg of `lt_sub_iff_add_lt'` (line 263).
 in the working tree.
 
 **Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\NegationLaws.lean`.
+
+### Q428. "ok i fixed that sorry. Give me the theorem proved, sorry, total and pct for the top level fodlers" (16 December 2026)
+
+**Said.** "ok i fixed that sorry. Give me the theorem proved, sorry,
+total and pct for the top level fodlers".
+
+**The fix.** `Subtraction/Subtraction.lean`: no error, no `sorry`
+warning. `lake build`: success, 278 jobs. So subtraction is 31 of 31
+and negation 34 of 34.
+
+**The count** (`python scripts/proof_status.py`, 16 December 2026).
+Folders under `Aim/` that have at least one counted declaration:
+
+| Folder | Proved | Sorry | Total | Proved % |
+|---|---:|---:|---:|---:|
+| Algebra | 351 | 291 | 642 | 54.7% |
+| OrderTheory | 120 | 103 | 223 | 53.8% |
+| SetTheory | 96 | 123 | 219 | 43.8% |
+| NumberSystems | 80 | 39 | 119 | 67.2% |
+| Analysis | 15 | 16 | 31 | 48.4% |
+| MetaLanguage | 7 | 24 | 31 | 22.6% |
+| IdentityAndEquality | 24 | 1 | 25 | 96.0% |
+| MetricSpaces | 10 | 15 | 25 | 40.0% |
+| Relations | 20 | 0 | 20 | 100.0% |
+| Functions | 7 | 5 | 12 | 58.3% |
+| Common | 10 | 0 | 10 | 100.0% |
+| Borrowed | 5 | 1 | 6 | 83.3% |
+| Induction | 5 | 0 | 5 | 100.0% |
+| PeanoSystem | 3 | 1 | 4 | 75.0% |
+| NormedSpaces | 0 | 1 | 1 | 0.0% |
+| **Total** | **753** | **620** | **1373** | **54.8%** |
+
+Ten folders have none: BanachSpaces, DifferentialEquations,
+FormalConceptAnalysis, LambdaCalculus, LieTheory, Logic, ModelTheory,
+ProofTheory, Topology, TypeTheory.
+
+**What the count is.** A count of the source text: a declaration with
+no `sorry` in its own proof is counted as proved. The build succeeds,
+so each compiles. The count does not say whether a proved declaration
+rests on one that is still `sorry`; `#laws name` answers that for one
+declaration.
+
+### Q429. "what is the next operation to do" (16 December 2026)
+
+**Asked.** "what is the next operation to do"
+
+**The files of the ordered field, in the order they import each other**
+(`python scripts/proof_status.py --folder Algebra --files`):
+
+| # | File | Proved | Sorry |
+|---|---|---:|---:|
+| 1 | `Addition/Addition.lean` | 16 | 0 |
+| 2 | `Addition/AdditionSigns.lean` | 8 | 28 |
+| 3 | `Subtraction/Negation.lean` | 34 | 0 |
+| 4 | `Subtraction/Subtraction.lean` | 31 | 0 |
+| 5 | `Multiplication/Multiplication.lean` | 15 | 6 |
+| 6 | `Multiplication/Signs.lean` | 8 | 28 |
+| 7 | `Division/Inverse.lean` | 0 | 26 |
+| 8 | `Division/Division.lean` | 0 | 38 |
+| 9 | `Division/Halves.lean` | 0 | 15 |
+| 10 | `AbsoluteValue/AbsoluteValue.lean` | 13 | 40 |
+
+The `Rules.lean` files have no hole.
+
+**Answer.** The next operation is multiplication: files 5 and 6. But
+addition is not finished: file 2 has 28 open, and it lies under
+everything after it.
+
+**Suggested: file 2 first.** It is the same setting as tonight (sums
+and signs, no `*`), so `add_both_sides`, `subtract_both_sides` and
+`exact_comm` apply as they are. Most of its lemmas are one move, for
+example `le_add_of_nonneg_right : 0 ≤ b → a ≤ a + b`. Then file 5 (6
+left: `mul_le_mul`, `mul_le_mul_iff_of_pos_left`,
+`mul_le_mul_left_of_neg`, `mul_lt_mul_left_of_neg`,
+`le_of_mul_le_mul_left`, `le_of_mul_le_mul_right`), then file 6.
+
+**If he prefers a new operation now:** file 5, six lemmas, and they are
+where `multiply_both_sides` gets tried in earnest.
+
+**One hole outside these files** lies under the multiply move:
+`lt_of_le_not_ge` in `Aim/OrderTheory/Orders/Preorder.lean` (line 137).
+
+**Not decided.** His choice.
+
+### Q430. "This one immediately hits add equation move" — `add_neg_of_neg_of_nonpos` (16 December 2026)
+
+**Said.** "This one immediately hits add equation move", with
+`add_neg_of_neg_of_nonpos : a < 0 → b ≤ 0 → a + b < 0`, the first open
+lemma of `Addition/AdditionSigns.lean`.
+
+**He is right.** The step is: add the two facts, left sides together
+and right sides together. `a < 0` and `b ≤ 0` give `a + b < 0 + 0`.
+There is no tactic for it yet. It is the move he named on 15 December
+(`add_inequalities hab hcd at hab`, `add_expressions ≤ hab hcd`),
+logged as "two facts into one" in the move log, and not built.
+
+**Today, by lemma.** The four lemmas are in `Addition/Addition.lean`,
+all proved:
+
+| First fact | Second fact | Lemma | Gives |
+|---|---|---|---|
+| `a ≤ b` | `c ≤ d` | `add_le_add` | `a + c ≤ b + d` |
+| `a < b` | `c < d` | `add_lt_add` | `a + c < b + d` |
+| `a < b` | `c ≤ d` | `add_lt_add_of_lt_of_le` | `a + c < b + d` |
+| `a ≤ b` | `c < d` | `add_lt_add_of_le_of_lt` | `a + c < b + d` |
+
+For this lemma it is the third: `have h := add_lt_add_of_lt_of_le ha hb`
+gives `h : a + b < 0 + 0`; `rw [IsAddZero.add_zero] at h`; `exact h`.
+The same pattern as his own `add_nonneg` at the top of the file.
+Checked: compiles, 11 laws, no open proof under it.
+
+**The move, tried in scratch only.** One tactic that tries the four
+lemmas in turn, then congruence for two equations, then removes
+`0 + x` and `x + 0`. In the setting of this file it gave:
+
+- `a < 0`, `b ≤ 0`: `a + b < 0`;
+- `a ≤ b`, `c ≤ d`: `a + c ≤ b + d`;
+- `a = b`, `c = d`: `a + c = b + d`;
+- `0 ≤ a`, `0 < b`: `0 < a + b`;
+- an equation with a comparison: refused.
+
+**Open.** Whether to put it in `AimTactic.lean`, and under which of his
+names. Asked; not built.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\AddFacts.lean`.
+
+### Q431. "add_inequalities is perfectly fine, might as well do subtract, as well and both for equations." (16 December 2026)
+
+**Said.** Asked whether to add the move as `add_inequalities h₁ h₂ at h`:
+"add_inequalities is perfectly fine, might as well do subtract, as well
+and both for equations."
+
+**Done.** Four moves in `Aim/Common/AimTactic.lean`. Each puts its
+result in `h`, which may be one of the two facts (it is replaced) or a
+new name.
+
+| Move | From | Puts in `h` |
+|---|---|---|
+| `add_inequalities h₁ h₂ at h` | `a ≤ b`, `c ≤ d` | `a + c ≤ b + d` |
+| `subtract_inequalities h₁ h₂ at h` | `a ≤ b`, `c ≤ d` | `a - d ≤ b - c` |
+| `add_equations h₁ h₂ at h` | `a = b`, `c = d` | `a + c = b + d` |
+| `subtract_equations h₁ h₂ at h` | `a = b`, `c = d` | `a - c = b - d` |
+
+- **Comparisons.** Each may be `≤` or `<`; the result is `<` when
+  either is. The move picks the lemma: `add_le_add`, `add_lt_add`,
+  `add_lt_add_of_lt_of_le`, `add_lt_add_of_le_of_lt`.
+- **Subtracting comparisons turns the second one round**: `a - d` on
+  the left, `b - c` on the right. This is his range rule (Q412, Q413).
+  It negates `h₂` by `neg_le_neg` or `neg_lt_neg` and then adds, so it
+  needs `Subtraction/Negation.lean` imported.
+- **Subtracting equations turns nothing round.**
+- **Tidy.** Opposites cancel and zeros go, as in `add_both_sides`.
+  The tidy is now one shared step, `aim_tidy_sum`, used by all five
+  moves; it also cites `neg_add_rev` and `neg_zero`.
+- **Mixed.** An equation with a comparison is refused, and the message
+  of each move names the other.
+
+**What they give.**
+
+- `a < 0`, `b ≤ 0`, add: `a + b < 0`. This is his
+  `add_neg_of_neg_of_nonpos` in two lines: the move, then `exact h`.
+- `a ≤ b`, `0 ≤ a`, subtract: `0 ≤ b`.
+- `a - b ≤ c`, `b ≤ d`, add: `a ≤ c + d`.
+- `x + y = c`, `x - y = d`, add: `x + x = c + d`. Subtract:
+  `y + y = c - d`. Elimination of one unknown.
+
+**Error met while building.** "unknown tactic" at two lines of
+`AimTactic.lean`: the new moves called `fold_sub`, which is declared
+further down the file. They now cite the law directly.
+
+**Open proofs under them** (`#laws`). `<` with `≤`: none. `≤` with `≤`:
+none. `<` with `<`, and `≤` with `<`: `lt_of_le_not_ge`, in
+`Aim/OrderTheory/Orders/Preorder.lean`, through his `add_lt_add` and
+`add_lt_add_of_le_of_lt`. The equations: none.
+
+**Checked.** `lake build`: success, 278 jobs. All 21 files under
+`tests/` and the flashcard examples: no error. Conventions: PASS, 306
+files. New test file `tests/TwoFacts.lean`, in three settings: no
+negation (that of `AdditionSigns.lean`), an ordered additive group, an
+ordered field.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\FourMoves.lean`,
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\TwoFactsLaws.lean`,
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\Which.lean`.
+
+### Q432. "We have these as lemmas but where is our Strict < dominates <= theorem" (16 December 2026)
+
+**Asked.** With `add_neg_of_nonpos_of_neg` proved by
+`add_inequalities ha hb at h`, `exact h`: "We have these as lemmas but
+where is our Strict < dominates <= theorem".
+
+**Answer.** It is stated, in two places, and at both it is a pair of
+lemmas. No single theorem states the rule once.
+
+| Where the two facts meet | Lemmas | File |
+|---|---|---|
+| in a chain: `a < b`, `b ≤ c` give `a < c` | `lt_of_lt_of_le`, `lt_of_le_of_lt` | `Aim/OrderTheory/Orders/Preorder.lean`, lines 80 and 95 |
+| in a sum: `a < b`, `c ≤ d` give `a + c < b + d` | `add_lt_add_of_lt_of_le`, `add_lt_add_of_le_of_lt` | `Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean`, lines 157 and 147 |
+
+- **The chain pair is the root.** Its docstrings say it: "A strict
+  inequality followed by a non-strict one remains strict." Both are
+  proved; each rests on 2 laws (`le_trans`, `lt_iff_le_not_le`) and on
+  no open proof. This is a fact about the order alone: no `+`.
+- **The sum pair is a consequence.** His proof of
+  `add_lt_add_of_lt_of_le` adds `c` to the strict one, adds `b` to the
+  other, and joins the two by `lt_of_lt_of_le`. So "strict wins in a
+  sum" is "strict wins in a chain" plus "adding keeps the order".
+- **Mathlib has the same four names** and no single theorem either
+  (`lt_of_lt_of_le`, `lt_of_le_of_lt` in
+  `Mathlib/Order/Defs/PartialOrder.lean`).
+- **In the move.** `add_inequalities` tries the four sum lemmas in
+  turn; for `≤` with `<` it lands on `add_lt_add_of_le_of_lt`.
+
+**To know.** The one he just used, `add_lt_add_of_le_of_lt`, still has
+an open proof under it: `lt_of_le_not_ge` (`Preorder.lean`, line 137).
+So does `add_lt_add`. The mirror, `add_lt_add_of_lt_of_le`, does not.
+
+**Not done.** No new theorem written. A single statement would be
+possible (one of the two is strict, so the sum is strict), but neither
+the project nor Mathlib has it, and he has not asked for one.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\Dominates.lean`.
+
+### Q433. "I would have thought mathlib would have had one ... where do they have it?" (16 December 2026)
+
+**Said.** "I would have thought mathlib would have had one because that
+is an important fact. But if they have all the cases covered with
+little lemmas then there is no need to i suppose. where do they have
+it?"
+
+**Where, in the pinned Mathlib.**
+
+| What | Names | File and lines |
+|---|---|---|
+| in a chain | `lt_of_lt_of_le`, `lt_of_le_of_lt` | `Mathlib/Order/Defs/PartialOrder.lean`, 91 to 97 |
+| the chain rule given to `calc` | `instTransLTLE`, `instTransLELT` | the same file, 128 and 129 |
+| in a product | `mul_lt_mul_of_lt_of_le`, `mul_lt_mul_of_le_of_lt` | `Mathlib/Algebra/Order/Monoid/Unbundled/Basic.lean`, 181 to 191 |
+| in a sum | `add_lt_add_of_lt_of_le`, `add_lt_add_of_le_of_lt` | not written out; made from the product pair by the tag `@[to_additive]` on those lines |
+
+- **The sum lemmas have no text of their own.** Mathlib proves the
+  rule once for `*` in a monoid and the tag `@[to_additive]` produces
+  the `+` version with `add` in the name. That is why a search of
+  Mathlib for `theorem add_lt_add_of_lt_of_le` finds only special
+  cases.
+- **Nearest to one statement: the two `Trans` instances.** They tell
+  `calc` that `<` followed by `≤` is `<`. With them a chain
+  `a < b`, `_ ≤ c` ends in `a < c` with no lemma named. So Mathlib
+  states the fact as a rule that the chain notation uses.
+- **Its proof there** is the one he has: `lt_of_lt_of_le` by
+  `lt_of_le_not_ge` and `le_trans`; the product one by adding to each
+  side and joining with `trans_lt`.
+
+**In the project.** The four lemmas are his (Q432). `calc` does mix
+`<` and `≤` today: a chain `a < b`, `_ ≤ c` proves `a < c` in a file
+that imports `Addition/Addition.lean` (checked). The instances that
+allow it are in `Aim/OrderTheory/Orders/Preorder.lean`, after the
+comment at line 157 ("`calc` joins two steps of a chain with an
+instance of core Lean's `Trans`").
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\CalcMix.lean`.
+
+### Q434. "What's wrongwith this" — `le_add_iff_nonneg_right`, `subtract_both_sides` where there is no negation (16 December 2026)
+
+**Asked.** "What's wrongwith this", with
+`le_add_iff_nonneg_right : a ≤ a + b ↔ 0 ≤ b` in
+`Addition/AdditionSigns.lean`. First leg: `subtract_both_sides (a) at h`,
+`exact h`. Second leg: `add_both_sides (a) at h`, `exact_comm h`.
+
+**The error.** On `subtract_both_sides (a) at h`: "Function expected at
+`h` but this term has type `a ≤ a + b`. Note: Expected a function because
+this term is being applied to the argument
+`((Aim.add_eq_add_iff_right _ _ (-(a))).mp e)`".
+
+**Cause.** The file's setting is `[AddCancelCommMonoid X]`. A monoid has
+`+` and `0` and no negation, so `-a` does not exist there and nothing
+can be subtracted. `subtract_both_sides a` is `add_both_sides (-a)`; all
+four of its ways fail, and the message shown is that of the last one,
+which says nothing about the cause.
+
+**The second leg is right.** `add_both_sides (a) at h` gives
+`h : a ≤ b + a`, and `exact_comm h` closes `a ≤ a + b`.
+
+**What replaces subtracting: cancelling.** The setting has cancellation
+in place of negation; that is the word `Cancel` in its name. The lemma
+is in `Addition/Addition.lean`:
+`le_of_add_le_add_left : c + a ≤ c + b → a ≤ b`. It needs `a +` on both
+sides, and `h : a ≤ a + b` has a bare `a` on the left. So first write
+that `a` as `a + 0`: `nth_rw 1 [← IsAddZero.add_zero a] at h` gives
+`h : a + 0 ≤ a + b`. Then `le_of_add_le_add_left h : 0 ≤ b`. Checked:
+with this first leg the lemma compiles; 10 laws, no open proof.
+
+**Why no move does it.** `cancel_add at h` cancels `a + c ≤ a + b` to
+`c ≤ b` where `Addition/Rules.lean` is imported, but not `a ≤ a + b`:
+"`simp` made no progress". The rule for the bare `a` is the lemma he is
+proving now. Once the four `..._iff_nonneg_...` lemmas are proved they
+could be tagged `aim_order_cancel`, and `cancel_add` would do this
+shape. Not done.
+
+**Open.** A clearer message from `subtract_both_sides` where the type
+has no negation. Asked; not built.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\NoNeg.lean`, `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\NoNeg2.lean`.
+
+### Q435. "Yes, fix message" — and `add_both_sides (-a) at h` in the same lemma (16 December 2026)
+
+**Said.** "Yes, fix message". While it was being done he sent the first
+leg of `le_add_iff_nonneg_right` again, with `add_both_sides (-a) at h`
+in place of `subtract_both_sides (a) at h`.
+
+**The second try has the same fault.** `add_both_sides (-a)` and
+`subtract_both_sides a` are one move. In `[AddCancelCommMonoid X]` there
+is no `-a` to add. Writing the negative out does not make one.
+
+**The message, before.** "Function expected at `h` but this term has
+type `a ≤ a + b`".
+
+**The message, now**, for both spellings:
+
+> add_both_sides: this type has no negation, so `(-a)` does not exist
+> and nothing can be subtracted.
+> Where the type has cancellation, cancel in its place:
+> `le_of_add_le_add_left : c + a ≤ c + b → a ≤ b`,
+> `le_of_add_le_add_right : a + c ≤ b + c → a ≤ b`, and the same two
+> with `lt`.
+> A side with no sum on it must first be written with a zero: `a` as
+> `a + 0` by `IsAddZero.add_zero`, or as `0 + a` by
+> `IsZeroAdd.zero_add`, read from right to left with `nth_rw`.
+
+(The first wording also named `cancel_add at h`, which did not work in
+that file then; see Q436.)
+
+**Also.** When `h` is not a comparison, an equation or a `≠`, the move
+now says "add_both_sides: nothing was added. The hypothesis must be ..."
+in place of "Function expected". A term with another fault (a name that
+does not exist) gets Lean's own error: "Unknown identifier".
+
+**How.** `add_both_sides` tries its step; on failure it checks whether
+the term to add means anything in this type, and chooses the message
+from that. The step is unchanged.
+
+**The first leg, as in Q434.** `nth_rw 1 [← IsAddZero.add_zero a] at h`,
+then `exact le_of_add_le_add_left h`.
+
+**Checked.** His `AdditionSigns.lean` has this one error, at the line of
+the move, so the full build stops there in the checkout. On a throwaway
+copy with the committed `AdditionSigns.lean`: `lake build` success, 278
+jobs; all 21 test files and the flashcard examples, no error.
+Conventions: PASS. Tests added to `tests/BareMoves.lean`. The copy is
+deleted.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\NoNeg3.lean`.
+
+### Q436. "why doesn't the cancel tactics work" — `cancel_add (-a) at h` in `le_add_iff_nonneg_left` (16 December 2026)
+
+**Asked.** "why doesn't the cancel tactics work". In his file, first
+leg of `le_add_iff_nonneg_left : a ≤ b + a ↔ 0 ≤ b`:
+`cancel_add (-a) at h`.
+
+**The errors.** "unexpected token '('; expected command", and
+"`simp` made no progress".
+
+**Three causes.**
+
+1. `cancel_add` takes no term. The form is `cancel_add at h`; it finds
+   the term itself. Lean stopped reading at `(`, so the tactic ran on
+   the goal with nothing after it.
+2. It read only the rule set `aim_order_cancel`, which is filled in
+   `Addition/Rules.lean`. `AdditionSigns.lean` does not import that
+   file, so the set was empty there. The same cause as Q421 and Q426.
+3. Its rules need a sum on both sides: `a + c ≤ a + b`. Here one side is
+   the bare `a`. The rule for that shape is the lemma he is proving.
+
+**Done.** `cancel_add` in `Aim/Common/AimTactic.lean`:
+
+- where the rule set is empty it cites the four lemmas of
+  `Addition/Addition.lean` itself: `add_le_add_iff_left`,
+  `add_le_add_iff_right`, `add_lt_add_iff_left`, `add_lt_add_iff_right`;
+- `at h`, when one side is a single term that is also a summand of the
+  other side, it first writes `h` with a zero beside the bare term:
+  `a ≤ a + b` as `0 + a ≤ b + a`. Then the right-hand rule cancels.
+
+**What it gives now, in that file's setting** (no negation, no rules):
+
+| `h` | `cancel_add at h` gives |
+|---|---|
+| `a ≤ a + b` | `0 ≤ b` |
+| `a ≤ b + a` | `0 ≤ b` |
+| `a < a + b` | `0 < b` |
+| `a + b ≤ a` | `b ≤ 0` |
+| `b + a < a` | `b < 0` |
+| `a + c ≤ a + b` | `c ≤ b` |
+| `a ≤ b + a + c` | `0 ≤ b + c` |
+| `a ≤ b` | refused: "cancel_add: nothing was cancelled ..." |
+
+So the first legs of the `..._iff_nonneg_...` lemmas are
+`cancel_add at h`, `exact h`. The second legs are `add_both_sides a at h`
+and `exact_comm h`, as he has them.
+
+**Error met while building.** In the prototype, "No goals to be solved":
+`ac_nf` had closed the goal before `exact`. Fixed with
+`all_goals exact h`, as in `exact_comm`.
+
+**To know.** Equations cancel only where `Addition/Rules.lean` is
+imported; `add_eq_add_iff_left` and `_right` are declared there.
+
+**Checked.** His file still has `cancel_add (-a) at h`, so the full
+build stops there in the checkout. On a throwaway copy with the
+committed `AdditionSigns.lean`: `lake build` success, 278 jobs; all 21
+test files and the flashcard examples, no error. Conventions: PASS, 306
+files. Tests added to `tests/BareMoves.lean`. The copy is deleted.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\CancelProto.lean`, `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\NoNegTests.lean`.
+
+### Q437. "not faithfully modelling the algebra ... This should be in a IsCancellable" — two-sided laws in the nouns (16 December 2026)
+
+**Said.** With `class AddCancelCommMonoid (X) extends AddCommMonoid X,
+IsAddLeftCancel X, IsAddRightCancel X`: "THis is what I am talking about
+not faithfully modelling the algebra This is a Commutative Monid that is
+Cancelitave ... This should be in a IsCancellable : IsAddLeftCancel X,
+IsAddRightCancel X. By default the ops are two sided be default ."
+Then: "Same for this: class AddMonoid (X : Type u) extends
+AddSemigroup X, Zero X, IsZeroAdd X, IsAddZero X".
+
+**What he asks.** A noun should name the two-sided law. The left and
+right laws stay, as its two halves.
+
+**This revises a recorded agreement.** `architecture/natural-numbers.md`,
+"Algebraic underpinnings (stage 4)", agreed 3 December 2026: "Left and
+right are separate classes. The two-sided law is having both; it is not
+a third class to prove." His earlier wish for "a Cancellative that is
+both" is in `architecture/algebra-move-library.md` as `op.Cancellative`,
+the conjunction, not yet written.
+
+**The two can both hold.** A two-sided class that extends the two
+one-sided ones has no field of its own. Nothing new is proved for it;
+an instance of a noun gives the same fields as now. A lemma still
+assumes only the side it uses.
+
+**The pairs in `Aim/Algebra/Laws/Operation.lean`, and where the nouns
+list them.**
+
+| Law | Left and right today | Noun that lists both | Mathlib's two-sided |
+|---|---|---|---|
+| cancellation of `+` | `IsAddLeftCancel`, `IsAddRightCancel` | `AddCancelCommMonoid` | `IsCancelAdd` |
+| identity of `+` | `IsZeroAdd`, `IsAddZero` | `AddMonoid` | `AddZeroClass` (carries `0` and `+` too) |
+| identity of `*` | `IsOneMul`, `IsMulOne` | `Monoid` | `MulOneClass` |
+| inverse for `+` | `IsAddNegCancel`, `IsNegAddCancel` | `AddGroup` | none; one side is the axiom |
+| inverse for `*` | `IsMulInv`, `IsInvMul` | `Group` | none |
+| `0` absorbs under `*` | `IsZeroMul`, `IsMulZero` | `CommSemiring` | `MulZeroClass` |
+| distributivity | `IsMulAdd`, `IsAddMul` | `CommSemiring` | `Distrib` |
+
+**Names.** His word is `IsCancellable`. By the project's rule (a law
+class is `Is` + its law, operation first, as in `IsAddLeftCancel`) the
+two-sided names would be `IsAddCancel`, `IsAddIdentity`,
+`IsMulIdentity`, `IsAddInverse`, `IsMulInverse`, `IsMulAbsorbing`,
+`IsDistrib`. `IsCancellable` alone does not say which operation; a ring
+has two, and `*` cancels only for nonzero factors. Mathlib's
+`IsCancelAdd` is the same class with the words in Mathlib's order.
+
+**Two things to know before deciding.**
+
+- `Field` lists one side only, on purpose: `IsZeroAdd`,
+  `IsAddNegCancel`, `IsOneMul`, `IsMulInvCancel`, `IsMulAdd`. With
+  commutativity the other side is proved. That is the short axiom list
+  of his books and would stay.
+- In a commutative monoid one side of cancellation gives the other.
+  Mathlib's `AddCancelCommMonoid` extends only the left one. Listing
+  the two-sided law is the textbook wording and costs nothing.
+
+**What the change would touch.** `Laws/Operation.lean` (the new
+classes), the `extends` lines of `Monoid.lean`, `Group.lean`,
+`Semiring.lean`, and any instance that the new parent structure breaks:
+10 instances of nouns and 16 of one-sided laws were counted.
+
+**Not decided, nothing written.** Go-ahead and names asked.
+
+### Q438. "Like this ... woint that work -wo- having to reprove?" — `IsCancellable` (16 December 2026)
+
+**Asked.** With the class written out:
+
+```lean
+/-- Addition is cancellative on both the left and the right. -/
+class IsCancellable (X : Type u) [Add X] : Prop extends
+    IsAddLeftCancel X, IsAddRightCancel X
+```
+
+"woint that work -wo- having to reprove?"
+
+**Answer: yes.** Tried on a throwaway copy of the project: his class
+added after `IsAddRightCancel` in `Aim/Algebra/Laws/Operation.lean`,
+and `AddCancelCommMonoid` changed to
+`extends AddCommMonoid X, IsCancellable X` in
+`Aim/Algebra/Structures/Monoid.lean`. Nothing else changed.
+
+- `lake build`: success, 278 jobs. All 22 test files and the flashcard
+  examples: no error.
+- The three instances of `AddCancelCommMonoid` compile as they are: the
+  two written `{ }` (abelian group, natural numbers) and the one in
+  `tests/Algebra.lean` that lists `add_left_cancel` and
+  `add_right_cancel` as fields. Lean flattens the parents, so the
+  fields of the noun are the same as before.
+- The two halves give the whole with nothing to prove:
+  `example [IsAddLeftCancel X] [IsAddRightCancel X] : IsCancellable X := { }`.
+- The whole gives each half, found by Lean: a lemma that assumes
+  `[IsAddLeftCancel X]` is usable where `[IsCancellable X]` is known.
+
+**Why.** The class has no field of its own. Its only content is its two
+parents.
+
+**One thing it does not do by itself.** Where the two halves are known
+as separate instances (not through a noun), Lean does not conclude
+`IsCancellable X` unless an instance says so. One line would:
+`instance [IsAddLeftCancel X] [IsAddRightCancel X] : IsCancellable X := { }`.
+Not needed for the nouns.
+
+**Name.** He kept `IsCancellable`. My opinion was given in Q437
+(`IsAddCancel`); his decision stands.
+
+**Not written into the project.** The copy is deleted. The same form
+would serve `AddMonoid` (identity) and the other pairs of Q437.
+
+### Q439. "Yes, put it in" — `IsCancellable` in the project (16 December 2026)
+
+**Said.** Asked whether to put `IsCancellable` into `Operation.lean` and
+`Monoid.lean`: "Yes, put it in".
+
+**Done.**
+
+- `Aim/Algebra/Laws/Operation.lean`: his class, after
+  `IsAddRightCancel`, as he wrote it:
+  `class IsCancellable (X : Type u) [Add X] : Prop extends
+  IsAddLeftCancel X, IsAddRightCancel X`. The comment above the three
+  classes says that it has no law of its own.
+- `Aim/Algebra/Structures/Monoid.lean`: `AddCancelCommMonoid` now
+  `extends AddCommMonoid X, IsCancellable X`. Docstring and header
+  updated.
+- No instance changed and no lemma changed.
+- `architecture/natural-numbers.md`: the agreement of 3 December 2026
+  ("it is not a third class to prove") is marked as revised by him on
+  16 December 2026, with what the revision is.
+- `architecture/algebra-move-library.md`: "Open" point 2 marked done for
+  cancellation.
+- `tests/Algebra.lean`: five examples (the two sides give the whole;
+  the whole gives each side; the noun has all three).
+
+**Checked.** On a throwaway copy with the committed
+`AdditionSigns.lean`: `lake build` success, 278 jobs; all 21 test files
+and the flashcard examples, no error. In the checkout
+`Aim.Algebra.Structures.Monoid` builds; the full build still stops at
+his proof in progress in `AdditionSigns.lean`. The copy is deleted.
+
+**Conventions: FAIL, 12 problems in 306 files.** All 12 are
+`set-variable-case` in
+`Aim/FormalConceptAnalysis/FormalConceptAnalysis.lean` (lines 22 to 100:
+`s`, `t`, `sInf` "is a set and should be uppercase"). That file is
+changed in the working tree and not by this work. None of the 12 is in
+a file this work touched. The check passed (306 files) earlier today,
+at Q436. Not fixed: not my file.
+
+**Not done, not asked.** The same for the identity of `AddMonoid`
+("Same for this", Q437) and the other pairs. They need names from him:
+by his pattern for cancellation the identity one would have no
+operation in its name either, and there are two identities (`0` for `+`,
+`1` for `*`), so one name cannot serve both.
+
+### Q440. "Ideally the operation would just be a binary operation called identity ... But IsAddIdentity and IsMulIdentity is fine" (16 December 2026)
+
+**Said.** "Ideally the operation would just be a binary operation called
+identity. A (identity-op) A and it becomes mult ident when assigned to
+mult or add ident when on add. Like abstractly they are the same
+operation just implemented differently inside their parent/owning /
+implementing op. if that makes sense. But IsAddIdentity and
+IsMulIdentity is fine".
+
+**His ideal is already in the project.** `Aim/Algebra/Laws/Operation.lean`
+states each law once for any operation:
+
+- `BinaryOperation X` is the type of binary operations on `X`.
+- `op.IsIdentity e` says `e` is an identity of `op`, on both sides
+  (`op.IsLeftIdentity e ∧ op.IsRightIdentity e`). One definition, no `+`
+  and no `*` in it.
+- `addition X` and `multiplication X` are the operations written `+`
+  and `*`.
+
+So the additive identity law is `(addition X).IsIdentity 0` and the
+multiplicative one is `(multiplication X).IsIdentity 1`: one law, of
+two operations. That is what he describes.
+
+**Why the classes at `+` and `*` exist as well.** The file's header
+gives the reason: "`rw` does not find a general law in a goal written
+with `+`". A proof rewrites with `add_zero`; Lean finds the class by
+itself. The general law is the definition; the class is the handle.
+
+**Done.**
+
+- `Aim/Algebra/Laws/Operation.lean`:
+  `class IsAddIdentity (X) [Zero X] [Add X] : Prop extends IsZeroAdd X, IsAddZero X`
+  and
+  `class IsMulIdentity (X) [One X] [Mul X] : Prop extends IsOneMul X, IsMulOne X`.
+  The table of left and right laws has a third column, "Two-sided".
+  The sentence "it is not a third class" is replaced.
+- `Aim/Algebra/Structures/Monoid.lean`: `AddMonoid` extends
+  `AddSemigroup X, Zero X, IsAddIdentity X`; `Monoid` extends
+  `Semigroup X, One X, IsMulIdentity X`.
+- `Aim/Algebra/Theorems/BinaryOperation.lean`: two theorems that say the
+  classes are his one law:
+  `isAddIdentity_iff : IsAddIdentity X ↔ (addition X).IsIdentity 0` and
+  `isMulIdentity_iff : IsMulIdentity X ↔ (multiplication X).IsIdentity 1`.
+  Every class of the laws file that has a general law written has such
+  a theorem; these two follow that rule.
+- No instance changed and no lemma changed.
+
+**Error met.** `tests/Algebra.lean`: "Unknown identifier
+`Aim.isAddIdentity_iff.mp`". The test file did not import
+`Aim.Algebra.Theorems.BinaryOperation`. Import added.
+
+**Checked.** On a throwaway copy with the committed
+`AdditionSigns.lean`: `lake build` success, 278 jobs; all 21 test files
+and the flashcard examples, no error. Conventions: PASS, 306 files (the
+12 problems of Q439 are gone; that file was changed by someone else).
+In the checkout the full build still stops at his proof in progress in
+`AdditionSigns.lean`. The copy is deleted.
+
+**Not done.** The two-sided classes for the inverse, the absorbing zero
+and distributivity. Not asked.
+
+### Q441. "do the same for inverse, absorbing zero and distributivity" (16 December 2026)
+
+**Said.** "do the same for inverse, absorbing zero and distributivity".
+
+**Done.** Four classes in `Aim/Algebra/Laws/Operation.lean`, each
+extending its two sides and with no field of its own. Names as in the
+table of Q437.
+
+| Two-sided class | Left | Right | Noun that now extends it |
+|---|---|---|---|
+| `IsAddInverse` | `IsNegAddCancel`: `-a + a = 0` | `IsAddNegCancel`: `a + -a = 0` | `AddGroup` |
+| `IsMulInverse` | `IsInvMul`: `a⁻¹ * a = 1` | `IsMulInv`: `a * a⁻¹ = 1` | `Group` |
+| `IsMulAbsorbing` | `IsZeroMul`: `0 * a = 0` | `IsMulZero`: `a * 0 = 0` | `CommSemiring` |
+| `IsDistrib` | `IsMulAdd`: `a * (b + c) = a * b + a * c` | `IsAddMul`: `(a + b) * c = a * c + b * c` | `CommSemiring` |
+
+With today's three (`IsCancellable`, `IsAddIdentity`, `IsMulIdentity`)
+every left and right pair of the laws file has its two-sided class.
+
+**The nouns now read as the textbook does.**
+
+- `AddMonoid`: `AddSemigroup X, Zero X, IsAddIdentity X`.
+- `AddCancelCommMonoid`: `AddCommMonoid X, IsCancellable X`.
+- `AddGroup`: `AddMonoid X, Neg X, IsAddInverse X`.
+- `Group`: `Monoid X, Inv X, IsMulInverse X`.
+- `CommSemiring`: `AddCommMonoid X, CommMonoid X, IsDistrib X, IsMulAbsorbing X`.
+
+**Left alone on purpose.**
+
+- `Field`: it lists one side of each law (`IsZeroAdd`, `IsAddNegCancel`,
+  `IsOneMul`, `IsMulInvCancel`, `IsMulAdd`) and proves the other from
+  commutativity. A field still has every two-sided law, through the
+  nouns it is an instance of: `[Field F]` gives `IsAddInverse F` and
+  `IsDistrib F` (in the tests).
+- `IsMulInvCancel`, the inverse of a field: it is asked of nonzero
+  elements only and has one side.
+
+**Bridge theorems** in `Aim/Algebra/Theorems/BinaryOperation.lean`,
+where a general law is written:
+`isMulAbsorbing_iff : IsMulAbsorbing X ↔ (multiplication X).IsAbsorbing 0`
+and
+`isDistrib_iff : IsDistrib X ↔ (multiplication X).DistributiveOver (addition X)`.
+None for the inverse: no general inverse law is written yet.
+
+**No instance and no lemma changed.** The instances written `{ }`
+(a field is an abelian group, a field is a commutative ring, an abelian
+group has cancellation, the natural numbers) compile as they are.
+
+**Checked.** On a throwaway copy with the committed
+`AdditionSigns.lean`: `lake build` success, 281 jobs (other work in the
+checkout added three files); all 21 test files and the flashcard
+examples, no error. Conventions: one run reported "FAIL: 2 problem(s) in
+310 files" and the next, a minute later, "PASS: 310 files". Another
+session is adding files under `Aim/FormalConceptAnalysis` and
+`Aim/OrderTheory` at the same time; the two problems were not listed
+before they went and were not in this work's files as far as the
+passing run shows. The Mathlib comparison modules under `validation/`
+name none of these nouns (text search); not rebuilt. In the checkout
+the full build still stops at his proof in progress in
+`AdditionSigns.lean`. The copy is deleted.
+
+### Q442. "what's the cancel tactic called?" (16 December 2026)
+
+**Answer.** `cancel_add`. On a hypothesis: `cancel_add at h`. It takes no
+term: it finds the summand that stands on both sides.
+
+- `h : a ≤ a + b` becomes `h : 0 ≤ b`.
+- `h : a + c < b + c` becomes `h : a < b`.
+
+Its partner for products is `cancel_mul` (`cancel_mul at h`). It also
+takes no term, but the sign of the factor, or a proof that it is not
+zero, must be among the hypotheses.
+
+**The error behind the question.** In `le_add_iff_nonneg_left` he wrote
+`cancel_add (-a) at h`. The tactic takes no term in brackets. Write
+`cancel_add at h`, then `exact h`.
+
+### Q443. "how does lean prove this theorem in mathlib: le_add_iff_nonneg_left" (16 December 2026)
+
+**Where.** `Mathlib/Algebra/Order/Monoid/Unbundled/Basic.lean`, lines
+474 to 478. It is written once, for `*`, and `@[to_additive]` makes the
+`+` copy:
+
+```lean
+@[to_additive (attr := simp) le_add_iff_nonneg_left]
+theorem le_mul_iff_one_le_left' [MulRightMono α]
+    [MulRightReflectLE α] (a : α) {b : α} :
+    a ≤ b * a ↔ 1 ≤ b :=
+  Iff.trans (by rw [one_mul]) (mul_le_mul_iff_right a)
+```
+
+**Read with `+`.** Two steps, joined by `Iff.trans`:
+
+1. `a ≤ b + a ↔ 0 + a ≤ b + a`. Proved by `rw [zero_add]`: the right
+   side `0 + a ≤ b + a` becomes `a ≤ b + a`, and the two sides are then
+   the same.
+2. `0 + a ≤ b + a ↔ 0 ≤ b`. This is `add_le_add_iff_right a`, the
+   cancellation lemma, with `0` in the place of its `b` and `b` in the
+   place of its `c`.
+
+So Mathlib writes the bare `a` as `0 + a` and cancels `a` on the right.
+It is the proof `cancel_add at h` does: the tactic writes the same zero
+(Q436).
+
+**No negation, no subtraction.** The proof never moves a term across.
+
+**What it assumes.** Not a noun. Two small order laws:
+
+- `AddRightMono`: `b ≤ c → b + a ≤ c + a`.
+- `AddRightReflectLE`: `b + a ≤ c + a → b ≤ c`. This is cancellation
+  for `≤`, taken as a law.
+
+and `add_le_add_iff_right` is those two laws put together as one `↔`
+(lines 97 to 100 of the same file, by `rel_iff_cov'`, which is the pair
+`⟨reflect, mono⟩`).
+
+**In the project.** The same route compiles (checked in a scratch
+file, no error):
+
+```lean
+  apply Iff.trans _ (add_le_add_iff_right a)
+  rw [IsZeroAdd.zero_add]
+```
+
+The project's `add_le_add_iff_right` is in `Addition/Addition.lean`,
+line 179, and has no open proof under it.
+
+**His own proof** of this lemma is two legs: `cancel_add at h` then
+`exact h`; and `add_both_sides a at h` then `exact h`. It says the same
+thing in two directions. Mathlib's is one `↔` chain.
+
+### Q444. "what is this: @[to_additive (attr := simp) le_add_iff_nonneg_left]" (16 December 2026)
+
+**Answer.** An attribute: an instruction to Lean attached to the theorem
+below it. It is not part of the statement or the proof. Three parts.
+
+- `to_additive`: Mathlib's attribute that makes a second theorem from
+  this one. It copies the statement and the proof and changes every
+  `*` to `+`, `1` to `0`, `a⁻¹` to `-a`, and every class to its `+`
+  partner (`MulRightMono` to `AddRightMono`, `Monoid` to `AddMonoid`).
+  So the theorem is proved once, for `*`, and the `+` theorem exists
+  with no second proof.
+- `le_add_iff_nonneg_left`: the name to give the copy. `to_additive`
+  can guess a name from the `*` name (`mul` to `add`, `one` to `zero`).
+  Here the guess would be `le_add_iff_zero_le_left'`, and Mathlib wants
+  `nonneg`, so the name is written out.
+- `(attr := simp)`: put the attribute `simp` on both theorems, the `*`
+  one and the `+` copy. `simp` then rewrites `a ≤ b + a` to `0 ≤ b` by
+  itself.
+
+**Why Mathlib does it.** A group written with `*` and a group written
+with `+` have the same theorems. `to_additive` is the machine that says
+so: one proof, two names. It is his point of Q440 made by a program:
+one law, of two operations.
+
+**In the project.** There is no `to_additive`. Each noun and each
+theorem is written twice by hand (`AddGroup` and `Group`). The general
+laws in `Aim/Algebra/Laws/Operation.lean` (`op.IsIdentity e`) are the
+project's way to say the two are one.
+
+### Q445. "I am envious of that. I'd love to just have the theorems in generic star format" (16 December 2026)
+
+**Said.** "Actually, I am envious of that. I'd love to just have the
+theorems in generic "star" format and then have that for mult and
+addition."
+
+**Two different things.** `to_additive` is not the star format. With it
+a theorem is written with `*` and a program writes the `+` copy. His
+wish is a theorem written with neither: one operation `⋆`, and `+` and
+`*` are two cases of it.
+
+**The project has the star format begun.** In
+`Aim/Algebra/Theorems/BinaryOperation.lean`:
+
+- `IsIdentity.unique` (line 91): for any operation `op`, two identities
+  of `op` are equal. Proved once. No `+`, no `*`.
+- `eq_zero_of_isIdentity` (line 199) and `eq_one_of_isIdentity`
+  (line 269): the same fact for `+` and for `*`. Each proof is two
+  lines that call `IsIdentity.unique`.
+
+So today: one real proof, and two short theorems that name its two
+cases. The same is done for the absorbing element.
+
+**What is missing for more.**
+
+1. General laws for the inverse and for cancellation. `Laws/Operation.lean`
+   has associative, commutative, identity, absorbing, distributive. It
+   has no `op.IsInverse e inv` and no `op.IsLeftCancel`.
+2. The symbol. A theorem about `op` reads `op a e = a`. A local notation
+   `a ⋆ b` for `op a b` would make it read as the textbook does.
+3. The two short theorems per general theorem are still typed by hand.
+   Only a program like `to_additive` removes them.
+
+**Three ways. Opinion, no decision made.**
+
+| Way | Cost | Gives |
+|---|---|---|
+| Star theorems over `BinaryOperation`, two short theorems per case, by hand | small; all project-owned | his wish as said; one real proof |
+| Copy `to_additive` from Mathlib | about 3,050 lines in 9 files under `Mathlib/Tactic/Translate`; they import Batteries and other Mathlib files; it is an attribute, not a tactic, so the AGENTS.md exception does not cover it | no hand copies; but theorems are written with `*`, not with `⋆` |
+| A small project program that writes the two short theorems | new metaprogramming, unknown size | the first way with no hand copies |
+
+**Recommendation.** The first way, tried on one small family before
+any wider change: the general inverse law, then "an inverse is unique"
+proved once with `⋆`, then its `+` and `*` cases. It would show whether
+the star proofs read well and whether the short theorems are a burden.
+
+**Limit to know.** The star format covers theorems of one operation
+(monoid, group) and of two (distributivity). It does not help the
+ordered-field lemmas he is proving now: `a ≤ b + a ↔ 0 ≤ b` for `+` and
+`a ≤ b * a ↔ 1 ≤ b` for `*` hold under different conditions in a field
+(the `*` one needs `0 < a`), so they are not one theorem.
+
+**Asked** whether to try it on one family. No answer yet.
+
+### Q446. "I would star the fundamental lemmas in + and *. ... Verify in scatch" (16 December 2026)
+
+**Said.** "I would "star" the fundamental lemmas in + and *. It would
+be easy to run away with it. But i think the basic is probably where
+the boundary might exist. But we'll see. Verify in scatch".
+
+**Scratch file.**
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\Star.lean`.
+It compiles with no error, no warning and no `sorry`
+(`lake env lean`). Nothing under `Aim/` was changed.
+
+**What is in it.**
+
+1. General laws the laws file lacks: `op.IsLeftInverse e inv`,
+   `op.IsRightInverse e inv`, `op.IsInverse e inv`. Two bundles of
+   laws, said of any operation: `op.IsMonoid e` (associative, identity)
+   and `op.IsGroup e inv` (a monoid with an inverse).
+2. Eight star lemmas, each proved once, with `⋆` and no `+` or `*`:
+
+   | Star lemma | Statement |
+   |---|---|
+   | `IsMonoid.left_inverse_eq_right_inverse` | `c ⋆ a = e → a ⋆ b = e → c = b` |
+   | `Associative.op_op_op_comm` | `(a ⋆ b) ⋆ (c ⋆ d) = (a ⋆ c) ⋆ (b ⋆ d)` |
+   | `IsGroup.left_cancel` | `a ⋆ b = a ⋆ c → b = c` |
+   | `IsGroup.right_cancel` | `b ⋆ a = c ⋆ a → b = c` |
+   | `IsGroup.eq_inv_of_op_eq` | `a ⋆ b = e → b = inv a` |
+   | `IsGroup.inv_inv` | `inv (inv a) = a` |
+   | `IsGroup.inv_identity` | `inv e = e` |
+   | `IsGroup.inv_op_rev` | `inv (a ⋆ b) = inv b ⋆ inv a` |
+
+3. Four theorems that say `+` and `*` are cases: `isMonoid_addition`,
+   `isMonoid_multiplication`, `isGroup_addition`
+   (`(addition X).IsGroup 0 (fun a => -a)` from `[AddGroup X]`),
+   `isGroup_multiplication`.
+4. Twelve cases, six for `+` and six for `*`, each one line:
+   `neg_neg` / `inv_inv`, `neg_zero` / `inv_one`, `neg_add_rev` /
+   `mul_inv_rev`, `add_left_cancel` / `mul_left_cancel`,
+   `add_right_cancel` / `mul_right_cancel`, `eq_neg_of_add_eq_zero` /
+   `eq_inv_of_mul_eq_one`. For example:
+
+   ```lean
+   theorem neg_neg {X : Type u} [AddGroup X] (a : X) : - -a = a := by
+     exact isGroup_addition.inv_inv a
+   ```
+
+**What works.**
+
+- `exact` sees through `addition X` to `+`. No unfolding is written.
+- A named case rewrites in a goal written with `+` (`rw [neg_neg]`).
+- A star lemma also rewrites directly in a `+` goal:
+  `rw [isGroup_addition.inv_inv]` worked. So a case need not be named
+  to be used.
+- Every `+` case holds in a field, since a field is an `AddCommGroup`.
+- The cases are for a group, with no commutativity. The project's
+  `neg_add_rev` in `Theorems/Operation.lean` assumes `IsAddComm`; the
+  star one does not.
+
+**What does not work, or costs.**
+
+1. The local `⋆` and the rule of own binders. `local infixl:70 " ⋆ " => op`
+   names the `op` of a `variable` line. A theorem that writes its own
+   `{X : Type u} {op : BinaryOperation X}` is not seen by it: "expected
+   to have type X✝". Two ways out, both compile:
+   - the star lemmas take `X` and `op` from one `variable` line (an
+     exception to the binder rule, for these two names);
+   - the operation is written in the symbol, `a ⋆[op] b`, and each
+     theorem keeps its own binders.
+2. The InfoView does not show `⋆`. The goal reads
+   `inv (op a b) = op (inv b) (inv a)`. The symbol is for writing the
+   statement only. Not tried: a display rule to print it back.
+3. The named cases are still typed by hand: twelve lines here.
+
+**The boundary found.**
+
+- `*` of a field is a monoid and not a group: `0` has no inverse. So
+  the group lemmas give a field its `+` cases only. The `*` cases are
+  for `Group`, and nothing in the project is a `Group` today (text
+  search: no instance, no use outside `Structures/Group.lean`).
+- The monoid and semigroup lemmas serve both operations of a field.
+  `op_op_op_comm` gives `(a + b) + (c + d) = (a + c) + (b + d)` and
+  `(a * b) * (c * d) = (a * c) * (b * d)` in a field.
+- A monoid lemma can still reach the field's `*` with `a ≠ 0` as a
+  hypothesis: `a ≠ 0 → a * b = 1 → a⁻¹ = b` came from
+  `left_inverse_eq_right_inverse` and `inv_mul_cancel₀`, in one line.
+- So his guess fits what the scratch shows: the star level is the
+  semigroup, the monoid and the group. Past that (two operations
+  together, order) the `+` and `*` facts stop being one theorem.
+
+**Not decided.** Whether any of this goes into `Aim/`, and which of the
+two notations.
+
+### Q447. "a ⋆ b, shared binders" (16 December 2026)
+
+**Decided by him.** The star is written `a ⋆ b`. The star lemmas take
+`{X : Type u} {op : BinaryOperation X}` from one `variable` line, and
+`local infixl:70 " ⋆ " => op` names the operation. This is an exception
+to the rule that every theorem writes `{X : Type u}` itself, for these
+two names in star lemmas only. The other binders (`e`, `inv`, the
+hypotheses) stay on each theorem.
+
+**Scratch file put in that form.**
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\Star.lean`:
+the `a ⋆[op] b` trial is removed. It compiles, no error.
+
+**Names of the cases against the project, by search.**
+
+| Case | In the project today |
+|---|---|
+| `neg_neg`, `neg_zero`, `neg_add_rev` | `Theorems/Operation.lean`, lines 331, 339, 407; stated with single laws and `IsAddComm` |
+| `add_add_add_comm` | `Theorems/Operation.lean`, line 672 |
+| `mul_mul_mul_comm`, `inv_one`, `inv_inv` | `Theorems/Field.lean`, lines 208, 286, 501; for a field |
+| `add_left_cancel`, `add_right_cancel` | only for the natural numbers; the general law is the class `IsAddLeftCancel` |
+| `mul_inv_rev`, `mul_left_cancel`, `mul_right_cancel`, `eq_neg_of_add_eq_zero`, `eq_inv_of_mul_eq_one` | none |
+
+So most `+` cases already have a proof of their own. Putting the star
+lemmas in does not need them touched: the laws, the eight star lemmas
+and the four "is a case" theorems are all new names. Whether an
+existing proof is then replaced by its one-line case is a separate
+choice, lemma by lemma.
+
+**Not done.** Nothing is under `Aim/`. Asked whether to put the laws,
+the star lemmas and the four case theorems in, with no existing lemma
+changed.
+
+### Q448. "Lets fully design it and add it as a todo design for once we start sequences. Lets focus on getting proof debt complete" (16 December 2026)
+
+**Said.** "Lets fully design it and add it as a todo design for once we
+start sequences. Lets focus on getting proof debt complete".
+
+**Done.**
+
+- The design: `architecture/star-format.md`.
+- The code it rests on, kept as a sketch so it is not lost:
+  `architecture/sketches/Star.lean`. Check with
+  `lake env lean architecture/sketches/Star.lean`: no error, no warning,
+  no `sorry`. The scratch file of Q446 is superseded by it.
+- The backlog entry: ALG-007 in `TODO.md`, status deferred, revisit
+  trigger "work on sequences starts".
+- Nothing under `Aim/` was changed.
+
+**What the full set is.** 6 general laws (inverse and cancellation, each
+left, right and both) and 2 bundles (`op.IsMonoid e`,
+`op.IsGroup e inv`); 19 star lemmas; 8 theorems that tie the classes and
+the nouns to them; 32 cases, 16 for `+` and 16 for `*`.
+
+**One change from the scratch of Q446.** The "is a case" theorems ask
+for the laws and not for a noun. `isGroup_addition` assumes
+`[IsAddAssoc X] [IsZeroAdd X] [IsAddZero X] [IsNegAddCancel X]
+[IsAddNegCancel X]`. So a lemma stated law by law, as those of
+`Theorems/Operation.lean` are, keeps its statement and is still a case.
+
+**Found while designing: it meets his proof debt.** Ten statements that
+are holes today are one-line cases of a star lemma. Each compiled in a
+throwaway file.
+
+- In `Theorems/Operation.lean`: `add_left_comm`, `add_right_comm`,
+  `add_add_add_comm`, `neg_inj`, `neg_add_cancel_left`,
+  `add_neg_cancel_left`, `neg_add_cancel_right`, `add_neg_cancel_right`.
+- In `Theorems/Field.lean`: `mul_right_comm`, `mul_mul_mul_comm`.
+
+They stay his to prove. The design lists three choices for each as an
+open point and takes "he proves it" as the default.
+
+**Also found.** The field's `inv_inv`, `inv_one`, `mul_inv` and
+`eq_inv_of_mul_eq_one_right` are not group cases: `0` has no inverse.
+Mathlib gives the group cases those same names. So the `*` group cases
+wait until the project has a `Group`. It has none today.
+
+**Proof count today** (`python scripts/proof_status.py`): 776 proved,
+675 holes, 1451 total, 53.5%.
+
+### Q449. "AdditionSigns complete what's next" (16 December 2026)
+
+**Checked.** Not quite complete. `AdditionSigns.lean` has 36 lemmas, 34
+proved. Two holes are left, the last two of the file:
+
+- `add_lt_of_le_of_neg` (line 402): `b ≤ c → a < 0 → b + a < c`.
+- `add_lt_of_lt_of_neg` (line 410): `b < c → a < 0 → b + a < c`.
+
+The file has no error. `lake build` succeeds in the checkout, 282 jobs.
+
+**Hint for the two.** The move of the lemma just above them,
+`add_lt_of_lt_of_nonpos`, works for both: `add_inequalities hbc ha at h`.
+Checked in a scratch file; the result closes with `exact h`.
+
+**What they will rest on.** `≤` with `<`, and `<` with `<`, are added by
+`add_lt_add_of_le_of_lt` and `add_lt_add`. Both rest on the open proof
+`lt_of_le_not_ge` in `Aim/OrderTheory/Orders/Preorder.lean` (`#laws`).
+
+**What is next. Recommended order.**
+
+1. The two holes above.
+2. The six holes of `Aim/OrderTheory/Orders/Preorder.lean`: `ne_of_gt`,
+   `le_of_eq`, `le_of_lt_or_eq`, `lt_of_le_not_ge`, `lt_of_lt_of_eq`,
+   `lt_of_eq_of_lt`. They are short and have no algebra. With
+   `lt_of_le_not_ge` proved, every addition and subtraction lemma he has
+   written rests on no open proof.
+3. `Multiplication/Multiplication.lean`, 6 holes: `mul_le_mul`,
+   `mul_le_mul_iff_of_pos_left`, `mul_le_mul_left_of_neg`,
+   `mul_lt_mul_left_of_neg`, `le_of_mul_le_mul_left`,
+   `le_of_mul_le_mul_right`.
+4. `Multiplication/Signs.lean`, 28 holes.
+5. Then `Division/Inverse.lean` (26), `Division/Division.lean` (38),
+   `Division/Halves.lean` (15), `AbsoluteValue/AbsoluteValue.lean` (37).
+
+**Debt below the order, not in that list.** `Theorems/Operation.lean`
+has 32 holes and `Theorems/Field.lean` has 56 (7 proved). They are the
+algebra of a field with no order. A multiplication proof that cites one
+of them compiles and rests on an open proof. His choice whether to
+clear `Field.lean` before step 3 or as its lemmas are needed.
+
+**Counts** (`python scripts/proof_status.py --folder Algebra`): 381
+proved, 265 holes, 646, 59.0%.

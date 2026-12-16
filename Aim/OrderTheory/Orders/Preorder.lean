@@ -115,20 +115,23 @@ lemma lt_of_le_of_lt {F : Type u} [Preorder F] {a b c : F}
 
   ∀ a b : F,  b < a → a ≠ b -/
 lemma ne_of_gt {F : Type u} [Preorder F] {a b : F} (h : b < a) : a ≠ b := by
-  sorry
+  exact (ne_of_lt h).symm
 
 /-- Equal elements are comparable.
 
   ∀ a b : F,  a = b → a ≤ b -/
 lemma le_of_eq {F : Type u} [Preorder F] {a b : F} (h : a = b) : a ≤ b := by
-  sorry
+  subst b
+  exact le_refl a
 
 /-- An element that is strictly less than or equal to another is at most it.
 
   ∀ a b : F,  a < b ∨ a = b → a ≤ b -/
 lemma le_of_lt_or_eq {F : Type u} [Preorder F] {a b : F}
     (h : a < b ∨ a = b) : a ≤ b := by
-  sorry
+  rcases h with hlt | rfl
+  · exact le_of_lt hlt
+  · exact le_refl a
 
 /-- The two halves of the definition of `<` give a strict inequality. This
 builds `a < b` without unfolding the definition.
@@ -136,21 +139,22 @@ builds `a < b` without unfolding the definition.
   ∀ a b : F,  a ≤ b → ¬ b ≤ a → a < b -/
 lemma lt_of_le_not_ge {F : Type u} [Preorder F] {a b : F}
     (hab : a ≤ b) (hba : ¬ b ≤ a) : a < b := by
-  sorry
+  rw [IsLTIffLENotLE.lt_iff_le_not_le]
+  exact ⟨hab, hba⟩
 
 /-- A strict inequality followed by an equality.
 
   ∀ a b c : F,  a < b → b = c → a < c -/
 lemma lt_of_lt_of_eq {F : Type u} [LT F] {a b c : F}
     (hab : a < b) (hbc : b = c) : a < c := by
-  sorry
+  exact hbc ▸ hab
 
 /-- An equality followed by a strict inequality.
 
   ∀ a b c : F,  a = b → b < c → a < c -/
 lemma lt_of_eq_of_lt {F : Type u} [LT F] {a b c : F}
     (hab : a = b) (hbc : b < c) : a < c := by
-  sorry
+  exact hab.symm ▸ hbc
 
 -- ## Bridges to core Lean: chains with `calc` that contain `<`
 --

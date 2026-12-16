@@ -120,7 +120,9 @@ lemma lt_add_of_pos_left {X : Type u}
 lemma add_neg_of_neg_of_nonpos {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
     (ha : a < 0) (hb : b ≤ 0) : a + b < 0 := by
-  sorry
+  add_inequalities ha hb at h
+  exact h
+
 
 /-- A nonpositive element plus a negative one is negative.
 
@@ -128,7 +130,8 @@ lemma add_neg_of_neg_of_nonpos {X : Type u}
 lemma add_neg_of_nonpos_of_neg {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
     (ha : a ≤ 0) (hb : b < 0) : a + b < 0 := by
-  sorry
+  add_inequalities ha hb at h
+  exact h
 
 /-- Adding a nonnegative element on the right does not go below.
 
@@ -136,7 +139,9 @@ lemma add_neg_of_nonpos_of_neg {X : Type u}
 lemma le_add_of_nonneg_right {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
     (h : 0 ≤ b) : a ≤ a + b := by
-  sorry
+  add_both_sides (a) at h
+  exact_comm h
+
 
 /-- Adding a nonnegative element on the left does not go below.
 
@@ -144,7 +149,8 @@ lemma le_add_of_nonneg_right {X : Type u}
 lemma le_add_of_nonneg_left {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
     (h : 0 ≤ b) : a ≤ b + a := by
-  sorry
+  add_both_sides (a) at h
+  exact_comm h
 
 /-- Adding a nonpositive element on the right does not go above.
 
@@ -152,7 +158,8 @@ lemma le_add_of_nonneg_left {X : Type u}
 lemma add_le_of_nonpos_right {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
     (h : b ≤ 0) : a + b ≤ a := by
-  sorry
+  add_both_sides (a) at h
+  exact_comm h
 
 /-- Adding a nonpositive element on the left does not go above.
 
@@ -160,7 +167,8 @@ lemma add_le_of_nonpos_right {X : Type u}
 lemma add_le_of_nonpos_left {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
     (h : b ≤ 0) : b + a ≤ a := by
-  sorry
+  add_both_sides (a) at h
+  exact_comm h
 
 /-- Adding a negative element on the right goes strictly below.
 
@@ -168,7 +176,8 @@ lemma add_le_of_nonpos_left {X : Type u}
 lemma add_lt_of_neg_right {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] (a : X) {b : X}
     (h : b < 0) : a + b < a := by
-  sorry
+  add_both_sides (a) at h
+  exact_comm h
 
 /-- Adding a negative element on the left goes strictly below.
 
@@ -176,7 +185,8 @@ lemma add_lt_of_neg_right {X : Type u}
 lemma add_lt_of_neg_left {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] (a : X) {b : X}
     (h : b < 0) : b + a < a := by
-  sorry
+  add_both_sides (a) at h
+  exact_comm h
 
 -- ## The same as equivalences
 
@@ -186,7 +196,15 @@ lemma add_lt_of_neg_left {X : Type u}
 lemma le_add_iff_nonneg_right {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] (a : X) {b : X} :
     a ≤ a + b ↔ 0 ≤ b := by
-  sorry
+  constructor
+  . --
+    intro h
+    nth_rw 1 [← IsAddZero.add_zero a] at h
+    exact le_of_add_le_add_left h
+  . --
+    intro h
+    add_both_sides (a) at h
+    exact_comm h
 
 /-- An element is at most `b` plus itself exactly when `b` is nonnegative.
 
@@ -194,7 +212,15 @@ lemma le_add_iff_nonneg_right {X : Type u}
 lemma le_add_iff_nonneg_left {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] (a : X) {b : X} :
     a ≤ b + a ↔ 0 ≤ b := by
-  sorry
+  constructor
+  . --
+    intro h
+    cancel_add at h
+    exact h
+  . --
+    intro h
+    add_both_sides a at h
+    exact h
 
 /-- An element is strictly below itself plus `b` exactly when `b` is positive.
 
@@ -202,7 +228,15 @@ lemma le_add_iff_nonneg_left {X : Type u}
 lemma lt_add_iff_pos_right {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] (a : X) {b : X} :
     a < a + b ↔ 0 < b := by
-  sorry
+  constructor
+  . --
+    intro h
+    cancel_add at h
+    exact h
+  . --
+    intro h
+    add_both_sides a at h
+    exact_comm h
 
 /-- An element is strictly below `b` plus itself exactly when `b` is positive.
 
@@ -210,7 +244,15 @@ lemma lt_add_iff_pos_right {X : Type u}
 lemma lt_add_iff_pos_left {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] (a : X) {b : X} :
     a < b + a ↔ 0 < b := by
-  sorry
+  constructor
+  . --
+    intro h
+    cancel_add at h
+    exact h
+  . --
+    intro h
+    add_both_sides a at h
+    exact h
 
 /-- An element plus `b` is at most the element exactly when `b` is nonpositive.
 
@@ -218,7 +260,15 @@ lemma lt_add_iff_pos_left {X : Type u}
 lemma add_le_iff_nonpos_right {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] (a : X) {b : X} :
     a + b ≤ a ↔ b ≤ 0 := by
-  sorry
+  constructor
+  . --
+    intro h
+    cancel_add at h
+    exact h
+  . --
+    intro h
+    add_both_sides a at h
+    exact_comm h
 
 /-- `a` plus an element is at most the element exactly when `a` is nonpositive.
 
@@ -226,7 +276,15 @@ lemma add_le_iff_nonpos_right {X : Type u}
 lemma add_le_iff_nonpos_left {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X} :
     a + b ≤ b ↔ a ≤ 0 := by
-  sorry
+  constructor
+  . --
+    intro h
+    cancel_add at h
+    exact h
+  . --
+    intro h
+    add_both_sides b at h
+    exact h
 
 /-- `a` plus an element is strictly below the element exactly when `a` is negative.
 
@@ -237,7 +295,16 @@ names the side of the element that stays, not the side of `a`.
 lemma add_lt_iff_neg_right {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a : X} (b : X) :
     a + b < b ↔ a < 0 := by
-  sorry
+  constructor
+  . --
+    intro h
+    cancel_add at h
+    exact h
+  . --
+    intro h
+    add_both_sides b at h
+    exact h
+
 
 /-- An element plus `b` is strictly below the element exactly when `b` is negative.
 
@@ -245,7 +312,15 @@ lemma add_lt_iff_neg_right {X : Type u}
 lemma add_lt_iff_neg_left {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X} :
     a + b < a ↔ b < 0 := by
-  sorry
+  constructor
+  . --
+    intro h
+    cancel_add at h
+    exact h
+  . --
+    intro h
+    add_both_sides a at h
+    exact_comm h
 
 -- ## A bound, then an element of known sign
 
@@ -255,7 +330,8 @@ lemma add_lt_iff_neg_left {X : Type u}
 lemma le_add_of_le_of_nonneg {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X}
     (hbc : b ≤ c) (ha : 0 ≤ a) : b ≤ c + a := by
-  sorry
+  add_inequalities hbc ha at h
+  exact h
 
 /-- A bound from above still holds after a nonnegative element is added on the left.
 
@@ -263,7 +339,8 @@ lemma le_add_of_le_of_nonneg {X : Type u}
 lemma le_add_of_nonneg_of_le {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X}
     (ha : 0 ≤ a) (hbc : b ≤ c) : b ≤ a + c := by
-  sorry
+  add_inequalities hbc ha at h
+  exact_comm h
 
 /-- A strict bound from above still holds after a positive element is added on the right.
 
@@ -271,7 +348,8 @@ lemma le_add_of_nonneg_of_le {X : Type u}
 lemma lt_add_of_lt_of_pos {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X}
     (hbc : b < c) (ha : 0 < a) : b < c + a := by
-  sorry
+  add_inequalities hbc ha at h
+  exact_comm h
 
 /-- A strict bound from above still holds after a positive element is added on the left.
 
@@ -279,7 +357,8 @@ lemma lt_add_of_lt_of_pos {X : Type u}
 lemma lt_add_of_pos_of_lt {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X}
     (ha : 0 < a) (hbc : b < c) : b < a + c := by
-  sorry
+  add_inequalities hbc ha at h
+  exact_comm h
 
 /-- A strict bound from above still holds after a nonnegative element is added.
 
@@ -287,7 +366,8 @@ lemma lt_add_of_pos_of_lt {X : Type u}
 lemma lt_add_of_lt_of_nonneg {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X}
     (hbc : b < c) (ha : 0 ≤ a) : b < c + a := by
-  sorry
+  add_inequalities hbc ha at h
+  exact_comm h
 
 /-- A bound from above becomes strict after a positive element is added.
 
@@ -295,7 +375,8 @@ lemma lt_add_of_lt_of_nonneg {X : Type u}
 lemma lt_add_of_le_of_pos {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X}
     (hbc : b ≤ c) (ha : 0 < a) : b < c + a := by
-  sorry
+  add_inequalities hbc ha at h
+  exact_comm h
 
 /-- A bound from below still holds after a nonpositive element is added.
 
@@ -303,7 +384,8 @@ lemma lt_add_of_le_of_pos {X : Type u}
 lemma add_le_of_le_of_nonpos {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X}
     (hbc : b ≤ c) (ha : a ≤ 0) : b + a ≤ c := by
-  sorry
+  add_inequalities hbc ha at h
+  exact_comm h
 
 /-- A strict bound from below still holds after a nonpositive element is added.
 
@@ -311,7 +393,8 @@ lemma add_le_of_le_of_nonpos {X : Type u}
 lemma add_lt_of_lt_of_nonpos {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X}
     (hbc : b < c) (ha : a ≤ 0) : b + a < c := by
-  sorry
+  add_inequalities hbc ha at h
+  exact_comm h
 
 /-- A bound from below becomes strict after a negative element is added.
 
@@ -319,7 +402,8 @@ lemma add_lt_of_lt_of_nonpos {X : Type u}
 lemma add_lt_of_le_of_neg {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X}
     (hbc : b ≤ c) (ha : a < 0) : b + a < c := by
-  sorry
+  add_inequalities hbc ha at h
+  exact_comm h
 
 /-- A strict bound from below still holds after a negative element is added.
 
@@ -327,7 +411,8 @@ lemma add_lt_of_le_of_neg {X : Type u}
 lemma add_lt_of_lt_of_neg {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c : X}
     (hbc : b < c) (ha : a < 0) : b + a < c := by
-  sorry
+  add_inequalities hbc ha at h
+  exact_comm h
 
 -- ## A sum of nonnegative elements, and three summands
 
@@ -337,7 +422,14 @@ lemma add_lt_of_lt_of_neg {X : Type u}
 lemma add_eq_zero_iff_of_nonneg {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b : X}
     (ha : 0 ≤ a) (hb : 0 ≤ b) : a + b = 0 ↔ a = 0 ∧ b = 0 := by
-  sorry
+  constructor
+  · intro hsum
+    have h₁ : a ≤ a + b := le_add_of_nonneg_right hb
+    have h₂ : b ≤ a + b := le_add_of_nonneg_left ha
+    rw [hsum] at h₁ h₂
+    exact ⟨le_antisymm h₁ ha, le_antisymm h₂ hb⟩
+  · rintro ⟨rfl, rfl⟩
+    exact IsAddZero.add_zero 0
 
 /-- Three inequalities add.
 
@@ -345,6 +437,6 @@ lemma add_eq_zero_iff_of_nonneg {X : Type u}
 lemma add_le_add_three {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] {a b c d e f : X}
     (h₁ : a ≤ d) (h₂ : b ≤ e) (h₃ : c ≤ f) : a + b + c ≤ d + e + f := by
-  sorry
+  exact add_le_add (add_le_add h₁ h₂) h₃
 
 end Aim

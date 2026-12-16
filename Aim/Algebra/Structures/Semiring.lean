@@ -12,8 +12,9 @@ commutative semiring is
 * a commutative monoid under `+`, with identity `0`;
 * a commutative monoid under `*`, with identity `1`;
 * multiplication distributing over addition, from the left and from the
-  right;
-* zero absorbing for multiplication, on the left and on the right.
+  right (`IsDistrib`);
+* zero absorbing for multiplication, on the left and on the right
+  (`IsMulAbsorbing`).
 
 There is no negation. In a ring `a * 0 = 0` is a theorem, proved from
 distributivity and cancellation. A semiring has no cancellation to prove it
@@ -30,6 +31,6 @@ universe u
 /-- A commutative semiring. -/
 class CommSemiring (X : Type u)
     extends AddCommMonoid X, CommMonoid X,
-      IsMulAdd X, IsAddMul X, IsZeroMul X, IsMulZero X
+      IsDistrib X, IsMulAbsorbing X
 
 end Aim

@@ -23,11 +23,14 @@ written with `*`, identity `1` and inverse `a⁻¹`.
 | `AddGroup` | `Group` |
 | `AddCommGroup` | `CommGroup` |
 
-A group has the inverse law on both sides as two parents: `IsAddNegCancel`
-(`a + -a = 0`) and `IsNegAddCancel` (`-a + a = 0`) for `+`, and `IsMulInv`
-(`a * a⁻¹ = 1`) and `IsInvMul` (`a⁻¹ * a = 1`) for `*`. In an abelian group
-one side follows from the other, and `Aim/Algebra/Theorems/Operation.lean`
-gives the instance, so a certificate may prove one side only.
+A group names the two-sided inverse law. `AddGroup` extends `IsAddInverse`,
+which is `IsNegAddCancel` (`-a + a = 0`) and `IsAddNegCancel`
+(`a + -a = 0`) together. `Group` extends `IsMulInverse`, which is `IsInvMul`
+(`a⁻¹ * a = 1`) and `IsMulInv` (`a * a⁻¹ = 1`) together. A two-sided law has
+no field of its own, so a certificate still gives the two sides. In an
+abelian group one side follows from the other, and
+`Aim/Algebra/Theorems/Operation.lean` gives the instance, so a certificate
+may prove one side only.
 
 An abelian group extends the group and the commutative monoid. So an
 instance of `AddCommGroup X` gives `AddGroup X`, `AddCommMonoid X`,
@@ -66,7 +69,7 @@ universe u
 /-- A group written with `+`: a monoid with a negation that is an inverse on
 the right and on the left. -/
 class AddGroup (X : Type u)
-    extends AddMonoid X, Neg X, IsAddNegCancel X, IsNegAddCancel X
+    extends AddMonoid X, Neg X, IsAddInverse X
 
 /-- An abelian group written with `+`: a group whose addition is
 commutative. -/
@@ -88,7 +91,7 @@ instance {X : Type u} [AddGroup X] : IsSubEqAddNeg X := ⟨fun _ _ => rfl⟩
 /-- A group written with `*`: a monoid with an inverse on the right and on
 the left, for every element. -/
 class Group (X : Type u)
-    extends Monoid X, Inv X, IsMulInv X, IsInvMul X
+    extends Monoid X, Inv X, IsMulInverse X
 
 /-- An abelian group written with `*`: a group whose multiplication is
 commutative. -/

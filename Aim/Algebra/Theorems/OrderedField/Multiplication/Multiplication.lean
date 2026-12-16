@@ -176,41 +176,62 @@ lemma mul_lt_mul_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
   ∀ a b c d : F,  a ≤ b → c ≤ d → 0 ≤ c → 0 ≤ b → a * c ≤ b * d -/
 lemma mul_le_mul {F : Type u} [OrderedField F] {a b c d : F}
     (hab : a ≤ b) (hcd : c ≤ d) (hc : 0 ≤ c) (hb : 0 ≤ b) : a * c ≤ b * d := by
-  sorry
+  calc
+    a * c ≤ b * c := mul_le_mul_of_nonneg_right hab hc
+    _ ≤ b * d := mul_le_mul_of_nonneg_left hcd hb
 
 /-- A positive factor on the left cancels from both sides of `≤`.
 
   ∀ a b c : F,  0 < a → (a * b ≤ a * c ↔ b ≤ c) -/
 lemma mul_le_mul_iff_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
     (ha : 0 < a) : a * b ≤ a * c ↔ b ≤ c := by
-  sorry
+  constructor
+  · intro h
+    apply le_of_not_gt
+    intro hcb
+    exact not_lt_of_ge h (mul_lt_mul_of_pos_left hcb ha)
+  · intro hbc
+    exact mul_le_mul_of_nonneg_left hbc (le_of_lt ha)
 
 /-- A negative factor on the left cancels from both sides of `≤` and reverses it.
 
   ∀ a b c : F,  c < 0 → (c * a ≤ c * b ↔ b ≤ a) -/
 lemma mul_le_mul_left_of_neg {F : Type u} [OrderedField F] {a b c : F}
     (hc : c < 0) : c * a ≤ c * b ↔ b ≤ a := by
-  sorry
+  constructor
+  · intro h
+    apply le_of_not_gt
+    intro hab
+    exact not_lt_of_ge h (mul_lt_mul_of_neg_left hab hc)
+  · intro hba
+    exact mul_le_mul_of_nonpos_left hba (le_of_lt hc)
 
 /-- A negative factor on the left cancels from both sides of `<` and reverses it.
 
   ∀ a b c : F,  c < 0 → (c * a < c * b ↔ b < a) -/
 lemma mul_lt_mul_left_of_neg {F : Type u} [OrderedField F] {a b c : F}
     (hc : c < 0) : c * a < c * b ↔ b < a := by
-  sorry
+  constructor
+  · intro h
+    apply lt_of_not_ge
+    intro hab
+    exact not_le_of_gt h (mul_le_mul_of_nonpos_left hab (le_of_lt hc))
+  · intro hba
+    exact mul_lt_mul_of_neg_left hba hc
 
 /-- A positive factor on the left cancels from `≤`.
 
   ∀ a b c : F,  a * b ≤ a * c → 0 < a → b ≤ c -/
 lemma le_of_mul_le_mul_left {F : Type u} [OrderedField F] {a b c : F}
     (h : a * b ≤ a * c) (ha : 0 < a) : b ≤ c := by
-  sorry
+  exact (mul_le_mul_iff_of_pos_left ha).mp h
 
 /-- A positive factor on the right cancels from `≤`.
 
   ∀ a b c : F,  b * a ≤ c * a → 0 < a → b ≤ c -/
 lemma le_of_mul_le_mul_right {F : Type u} [OrderedField F] {a b c : F}
     (h : b * a ≤ c * a) (ha : 0 < a) : b ≤ c := by
-  sorry
+  rw [IsMulComm.mul_comm b a, IsMulComm.mul_comm c a] at h
+  exact le_of_mul_le_mul_left h ha
 
 end Aim

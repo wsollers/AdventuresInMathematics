@@ -199,8 +199,10 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
 21. **Lie Theory** (placeholder)
    - [`Aim/LieTheory/LieTheory.lean`](Aim/LieTheory/LieTheory.lean) — Placeholder; no declarations yet. Source book: John Stillwell, *Naive Lie Theory*.
    - [`Aim/LieTheory/LieTheoryAggregator.lean`](Aim/LieTheory/LieTheoryAggregator.lean) — Aggregator.
-22. **Formal Concept Analysis** (placeholder)
-   - [`Aim/FormalConceptAnalysis/FormalConceptAnalysis.lean`](Aim/FormalConceptAnalysis/FormalConceptAnalysis.lean) — Placeholder; no declarations yet.
+22. **Formal Concept Analysis**
+   - [`Aim/FormalConceptAnalysis/FormalConceptAnalysis.lean`](Aim/FormalConceptAnalysis/FormalConceptAnalysis.lean) — Formal contexts, derivation operators, and the complete lattice of concepts ordered by extent inclusion.
+   - [Context reduction and arrow relations](Aim/FormalConceptAnalysis/ContextReduction.lean) — Clarification, irreducibles, and double foundedness.
+   - [Ganter and Wille source coverage through §1.2](Aim/FormalConceptAnalysis/SourceCoverage.md)
    - [`Aim/FormalConceptAnalysis/FormalConceptAnalysisAggregator.lean`](Aim/FormalConceptAnalysis/FormalConceptAnalysisAggregator.lean) — Aggregator.
 23. **Borrowed** (declarations directly in `namespace Aim`)
    - Functions used before the project can construct them. Each file says what is borrowed and what repays it. No `axiom`.

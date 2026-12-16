@@ -1464,8 +1464,8 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## LAT-001 — Lattices in order theory
 
-- **Status:** deferred (placement agreed with the user on 6 December 2026;
-  no design exists).
+- **Status:** partially implemented for formal concept analysis. The wider lattice program remains deferred.
+- **Evidence:** [complete lattices](Aim/OrderTheory/Lattices/CompleteLattice.lean) and [the FCA source audit](Aim/FormalConceptAnalysis/SourceCoverage.md) cover bounds, irreducibles, density, and the distributive and modular laws used or introduced by Ganter and Wille through §1.2.
 - **Scope:** lattices as a subfolder of order theory,
   `Aim/OrderTheory/Lattices/`, with its aggregator
   `LatticesAggregator.lean`: lattice, complete lattice, distributive
@@ -2821,7 +2821,115 @@ Listing an item does not authorize work on it in an unrelated task.
   compile with no error; conventions check passes (305 files);
   `proof_status.py --folder Algebra`: 350 of 642 with no hole. Still
   open: one `sorry` in `Subtraction.lean` (second leg of
-  `lt_sub_iff_add_lt'`). Notes Q427.
+  `lt_sub_iff_add_lt'`). Notes Q427. (Closed by him the same day:
+  `Subtraction.lean` has no `sorry`. Notes Q428.)
+- **Two facts into one (16 December 2026)**, at the user's word
+  ("add_inequalities is perfectly fine, might as well do subtract, as
+  well and both for equations"): `add_inequalities h₁ h₂ at h`,
+  `subtract_inequalities h₁ h₂ at h`, `add_equations h₁ h₂ at h`,
+  `subtract_equations h₁ h₂ at h` in
+  [AimTactic.lean](Aim/Common/AimTactic.lean). The tidy of
+  `add_both_sides` became the shared step `aim_tidy_sum`, which also
+  cites `neg_add_rev` and `neg_zero`. Tests in
+  [tests/TwoFacts.lean](tests/TwoFacts.lean). Checked: `lake build`
+  succeeds (278 jobs), all 21 test files and the flashcard examples
+  compile with no error, the conventions check passes (306 files).
+  `#laws`: the `<` with `<` and `≤` with `<` cases rest on the open
+  `lt_of_le_not_ge` (`OrderTheory/Orders/Preorder.lean`), through
+  `add_lt_add` and `add_lt_add_of_le_of_lt`. Notes Q431.
+- **Plain message where the type has no negation (16 December
+  2026)**, at the user's word ("Yes, fix message"): in an
+  `AddCancelCommMonoid`, `subtract_both_sides a at h` and
+  `add_both_sides (-a) at h` said "Function expected at h". They now
+  say that the type has no negation and name the cancelling lemmas.
+  `add_both_sides` also says so when `h` is not a comparison or an
+  equation. Tests in [tests/BareMoves.lean](tests/BareMoves.lean).
+  Checked on a throwaway copy with the committed
+  `AdditionSigns.lean`: `lake build` succeeds (278 jobs), all 21 test
+  files and the flashcard examples compile with no error. In the
+  checkout the full build stops at the user's proof in progress in
+  `Addition/AdditionSigns.lean`. Conventions check passes. Notes Q435.
+- **`cancel_add` where no rules are imported, and against a bare side
+  (16 December 2026)**, from the user's report ("why doesn't the
+  cancel tactics work"): it now cites the four cancelling lemmas of
+  `Addition/Addition.lean` itself where the rule set is empty, and
+  `at h` it reads a bare side as the term plus zero, so `a ≤ a + b`
+  becomes `0 ≤ b`. It needs no negation. Tests in
+  [tests/BareMoves.lean](tests/BareMoves.lean). Checked on a throwaway
+  copy with the committed `AdditionSigns.lean`: `lake build` succeeds
+  (278 jobs), all 21 test files and the flashcard examples compile
+  with no error; conventions check passes (306 files). Notes Q436.
+- **Open, the user's design point (16 December 2026):** the nouns
+  should extend a two-sided law ("IsCancellable", and the same for the
+  identity of `AddMonoid`) in place of the left and the right law
+  listed separately. This revises the agreement of 3 December 2026
+  ("the two-sided law is having both; it is not a third class"). Names
+  and go-ahead asked; nothing written. Notes Q437.
+- **`IsCancellable` written (16 December 2026)**, the class as the user
+  wrote it, at his word ("Yes, put it in"): in
+  [Laws/Operation.lean](Aim/Algebra/Laws/Operation.lean) it extends
+  `IsAddLeftCancel` and `IsAddRightCancel` and has no field of its own;
+  `AddCancelCommMonoid` in
+  [Structures/Monoid.lean](Aim/Algebra/Structures/Monoid.lean) extends
+  it. No instance and no lemma was changed. The agreement of 3 December
+  is marked as revised in
+  [natural-numbers.md](architecture/natural-numbers.md). Examples in
+  [tests/Algebra.lean](tests/Algebra.lean). Checked on a throwaway copy
+  with the committed `AdditionSigns.lean`: `lake build` succeeds (278
+  jobs), all 21 test files and the flashcard examples compile with no
+  error. The conventions check fails with 12 problems, all
+  `set-variable-case` in
+  `Aim/FormalConceptAnalysis/FormalConceptAnalysis.lean`, a file changed
+  in the working tree and not by this work; none is in a file this
+  work touched. Still open: the same form for the
+  other pairs (identity in `AddMonoid` and `Monoid`, inverse, absorbing
+  zero, distributivity) and their names. Notes Q438, Q439.
+- **`IsAddIdentity` and `IsMulIdentity` written (16 December 2026)**,
+  at the user's word ("IsAddIdentity and IsMulIdentity is fine"): each
+  extends its left and right law and has no field of its own;
+  `AddMonoid` and `Monoid` extend them. No instance and no lemma was
+  changed. [Theorems/BinaryOperation.lean](Aim/Algebra/Theorems/BinaryOperation.lean)
+  gains `isAddIdentity_iff` and `isMulIdentity_iff`: each class is the
+  one general law `op.IsIdentity e`, said of `addition X` with `0` and
+  of `multiplication X` with `1`. Examples in
+  [tests/Algebra.lean](tests/Algebra.lean). Checked on a throwaway copy
+  with the committed `AdditionSigns.lean`: `lake build` succeeds (278
+  jobs), all 21 test files and the flashcard examples compile with no
+  error; the conventions check passes (306 files; the 12 problems in
+  `FormalConceptAnalysis.lean` are gone, by a change that is not this
+  work's). Still open: the pairs for the inverse, the absorbing zero and
+  distributivity. Notes Q440.
+- **The remaining two-sided laws written (16 December 2026)**, at the
+  user's word ("do the same for inverse, absorbing zero and
+  distributivity"): `IsAddInverse`, `IsMulInverse`, `IsMulAbsorbing`,
+  `IsDistrib` in [Laws/Operation.lean](Aim/Algebra/Laws/Operation.lean),
+  each extending its left and right law with no field of its own.
+  `AddGroup` and `Group` in
+  [Structures/Group.lean](Aim/Algebra/Structures/Group.lean) extend the
+  inverse ones; `CommSemiring` in
+  [Structures/Semiring.lean](Aim/Algebra/Structures/Semiring.lean)
+  extends `IsDistrib` and `IsMulAbsorbing`. `Field` keeps its one-sided
+  list. No instance and no lemma was changed.
+  [Theorems/BinaryOperation.lean](Aim/Algebra/Theorems/BinaryOperation.lean)
+  gains `isMulAbsorbing_iff` and `isDistrib_iff`. So every left and
+  right pair of the laws file now has its two-sided class. Checked on a
+  throwaway copy with the committed `AdditionSigns.lean`: `lake build`
+  succeeds (281 jobs), all 21 test files and the flashcard examples
+  compile with no error; the conventions check passes (310 files).
+  Notes Q441.
+- **State of the ordered-field proofs, 16 December 2026 (his work):**
+  `Addition/AdditionSigns.lean` has 34 of 36 proved; the two left are
+  `add_lt_of_le_of_neg` and `add_lt_of_lt_of_neg`, the last two of the
+  file. `Addition.lean`, `Negation.lean` and `Subtraction.lean` have no
+  hole. `lake build` succeeds in the checkout (282 jobs). Open beneath
+  them: six lemmas in
+  [Orders/Preorder.lean](Aim/OrderTheory/Orders/Preorder.lean), of which
+  `lt_of_le_not_ge` lies under `add_lt_add` and
+  `add_lt_add_of_le_of_lt`. Holes ahead: `Multiplication.lean` 6,
+  `Signs.lean` 28, `Inverse.lean` 26, `Division.lean` 38, `Halves.lean`
+  15, `AbsoluteValue.lean` 37; and below the order, `Operation.lean` 32
+  and `Field.lean` 56. Algebra: 381 proved, 265 holes, 646 (59.0%).
+  Notes Q449.
 - **Dependencies:** ALG-005 step 4 for the moves on `*` (the lemmas of
   `Multiplication/` still ask for an ordered field).
 - **Context:** working notes,
@@ -2830,6 +2938,51 @@ Listing an item does not authorize work on it in an unrelated task.
   Parts 2 to 2c, and
   [arithmetic-structure-ladder.md](architecture/arithmetic-structure-ladder.md),
   section 6.
+
+## ALG-007 — The star format: basic lemmas of one operation, proved once
+
+- **Status:** deferred (the user, 16 December 2026: "Lets fully design it
+  and add it as a todo design for once we start sequences. Lets focus on
+  getting proof debt complete"). Nothing under `Aim/` is changed.
+- **The point:** a basic lemma of one operation is proved once, for any
+  operation `op`, written `a ⋆ b`; addition and multiplication are two
+  cases, each one line. His words: "I'd love to just have the theorems in
+  generic "star" format and then have that for mult and addition", and of
+  the scope: "I would "star" the fundamental lemmas in + and *. It would
+  be easy to run away with it."
+- **The design:**
+  [architecture/star-format.md](architecture/star-format.md). The code
+  compiles as a sketch,
+  [architecture/sketches/Star.lean](architecture/sketches/Star.lean):
+  6 general laws and 2 bundles, 19 star lemmas, 8 theorems that tie the
+  classes and the nouns to them, 32 cases under Mathlib's names.
+- **Decided by him, 16 December 2026:** the scope is the basic lemmas
+  (semigroup, monoid, group); the symbol is `a ⋆ b`; the star lemmas take
+  `{X : Type u} {op : BinaryOperation X}` from one `variable` line, an
+  exception to the binder rule for those two names.
+- **Files it will touch:**
+  [Laws/Operation.lean](Aim/Algebra/Laws/Operation.lean),
+  [Theorems/BinaryOperation.lean](Aim/Algebra/Theorems/BinaryOperation.lean),
+  [Theorems/Group.lean](Aim/Algebra/Theorems/Group.lean),
+  [conventions.json](Aim/Common/conventions.json), and a new
+  `tests/Star.lean`.
+- **Completion condition:** steps 1 to 5 of the design's order of work
+  are under `Aim/` (the laws and bundles, the nineteen star lemmas with
+  no `sorry`, the eight theorems, the cases with new names, the
+  convention and the tests); `lake build` succeeds, `tests/Star.lean`
+  compiles and `python scripts/check_conventions.py` passes; and each
+  point of the design's "Open" section is decided and recorded there.
+- **Revisit trigger:** work on sequences starts.
+- **Bears on proof debt, and does not reduce it:** ten statements that
+  are holes today are one-line cases of a star lemma (eight for `+` in
+  [Theorems/Operation.lean](Aim/Algebra/Theorems/Operation.lean), two for
+  `*` in [Theorems/Field.lean](Aim/Algebra/Theorems/Field.lean); each
+  checked in a throwaway file on 16 December 2026). They stay holes for
+  him unless he says otherwise; it is point 1 of the design's "Open".
+- **Dependencies:** none. It adds names and changes no existing lemma.
+- **Checked on 16 December 2026:**
+  `lake env lean architecture/sketches/Star.lean`, no error, no warning,
+  no `sorry`. Notes Q445 to Q448.
 
 ## RAT-001 — The rational numbers as a declared contract
 

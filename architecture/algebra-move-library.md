@@ -225,7 +225,7 @@ rows.
 | The same thing to both sides, then cancel and tidy. In A a term goes across; in B nothing cancels; in C it is used three times | A, both legs; B; C | `add_both_sides c at h`, `subtract_both_sides c at h` |
 | Negate both sides; the comparison turns round. His name: `multiply_inqequality_neg_one at h` | D | `multiply_both_sides (-1) at h`, added 16 December 2026: `a ≤ b` becomes `-b ≤ -a` by his `neg_le_neg` or `neg_lt_neg`, with no `*` needed. Also `subtract_both_sides c at hcd` then `subtract_both_sides d at hcd` |
 | Multiply both sides by a signed fraction. Asked for after subtraction: "we need a multiply (+/_)(p/q) for inequalities and or equations" | multiplication, to come | `multiply_both_sides c at h` with `c` such as `1 / 2`, `-3 / 4`, `-2`; the sign is proved by the new `aim_sign`, and a negative factor turns the comparison round |
-| Two facts into one, by `+`. His name: `add_inequalities h₁ h₂ at h₁` | D | no tactic. Today: `have h := add_lt_add hab hcd`. Prototypes: `add_expressions` (section "The large step") and his form (`ShapeD.lean`) |
+| Two facts into one, by `+`. His name: `add_inequalities h₁ h₂ at h₁` | D | `add_inequalities h₁ h₂ at h`, added 16 December 2026 with `subtract_inequalities`, `add_equations` and `subtract_equations`, at his word. It tries `add_le_add`, `add_lt_add` and the two mixed lemmas in turn; no class is involved. Subtracting turns the second comparison round (`a - d ≤ b - c`, his range rule under "Kept examples"); for equations nothing turns round. The prototype `add_expressions` (section "The large step") stays a prototype |
 | Close the goal with `h` when the two differ only in order and grouping. Asked for on shape E: "can we make the solver resolve commutative issues?" | E (`le_sub_iff_add_le'`, `sub_le_iff_le_add'`); C by the second way | `exact_comm h`, added to `Aim/Common/AimTactic.lean` on 15 December 2026 |
 | Write `x + -y` as `x - y`, at all places or at a chosen one. Asked for by him after shape C: "I would then want one like nth rw to turn -?'s into - ?'s" | after any of the above, for reading; `exact` does not need it | `fold_sub` and `fold_sub at h`, added to `Aim/Common/AimTactic.lean` on 15 December 2026 at his word ("add fold_sub to AimTactic"); it does all places. `nth_rw 2 [← IsSubEqAddNeg.sub_eq_add_neg] at h` does the second only |
 
@@ -247,7 +247,7 @@ the log.** Asked: "What do you suggest for large scale algebra moves?"
 | Same thing to both sides | add or subtract `c` on both sides of `=`, `≤`, `<`; forward and back | `add_both_sides`, `subtract_both_sides` |
 | A term across | a term changes side and changes sign | none; it is the move above, then cancel, then tidy |
 | Negate both sides | the comparison turns round | none |
-| Two facts into one | add, or subtract crosswise | prototype `add_expressions` |
+| Two facts into one | add, or subtract crosswise | `add_inequalities`, `subtract_inequalities`, `add_equations`, `subtract_equations` |
 | Chain | two comparisons end to end | `aim_order` |
 | Replace by an equal | one expression for another equal to it | `rewrite_expr old as new` |
 | Tidy | regroup, drop `0`, `a - a = 0`, `a + -b` as `a - b` | `cancel_add` in part |
@@ -723,7 +723,8 @@ His point, and what the algebra says about it.
   `AddCancelCommMonoid` and an `AddCommGroup` each have it with no proof
   written. It would change no lemma. It is listed under "Open" as a
   choice of name, with the rename already noted as undecided in the laws
-  note.
+  note. **Written on 16 December 2026 under his name, `IsCancellable`**,
+  in `Aim/Algebra/Laws/Operation.lean`; `AddCancelCommMonoid` extends it.
 
 ## Two forms of a move
 
@@ -1036,9 +1037,12 @@ Each step can be the last one done.
 1. **Names of the moves.** Keep `add_both_sides` and its fellows and add
    words in the same style, or rename the set now. (The names were left
    open in the working notes, Q356.)
-2. **One class for both cancellations**, `IsCancelAdd`, and with it the
-   rename of `IsAddLeftCancel` and `IsAddRightCancel` to Mathlib's
-   `IsLeftCancelAdd` and `IsRightCancelAdd`.
+2. **One class for both cancellations**: done on 16 December 2026 as
+   `IsCancellable`, his name. Still open: the rename of `IsAddLeftCancel`
+   and `IsAddRightCancel` to Mathlib's `IsLeftCancelAdd` and
+   `IsRightCancelAdd`. The other pairs were done the same day:
+   `IsAddIdentity`, `IsMulIdentity`, `IsAddInverse`, `IsMulInverse`,
+   `IsMulAbsorbing`, `IsDistrib`.
 3. **May a move be used to prove a move lemma?** Lean's imports already
    forbid a circle. The question is one of learning: a lemma of table B
    proved by `aim_sub_order` is proved, and he has not written its

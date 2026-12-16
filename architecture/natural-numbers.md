@@ -1533,6 +1533,14 @@ says of `Field`.
 - An **adjective** is one law on one side, as one `Prop` class:
   `IsAddAssoc N`, `IsZeroAdd N`. Left and right are separate classes. The
   two-sided law is having both; it is not a third class to prove.
+  (Revised by the user on 16 December 2026: a noun names the two-sided
+  law. `IsCancellable` is a class that extends `IsAddLeftCancel` and
+  `IsAddRightCancel` and has no field of its own, so there is still
+  nothing to prove for it. `AddCancelCommMonoid` extends it. The same
+  day: `IsAddIdentity` and `IsMulIdentity`, which `AddMonoid` and
+  `Monoid` extend; and `IsAddInverse`, `IsMulInverse` (`AddGroup`,
+  `Group`), `IsMulAbsorbing` and `IsDistrib` (`CommSemiring`). Every
+  pair now has its two-sided class. `Field` keeps its one-sided list.)
 - A **noun** is a named bundle of adjectives: commutative monoid,
   commutative semiring, field. The nouns build up to the complete ordered
   field. Only the ones the natural numbers need are written now.

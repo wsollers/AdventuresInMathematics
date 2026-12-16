@@ -42,17 +42,32 @@ of these classes, and a lemma assumes only the laws it uses, so it is proved
 once for every structure that has them.
 
 A law that has a left and a right form is two classes, one for each side.
-The two-sided law is having both classes; it is not a third class.
+The two-sided law is having both. Where it is written, it is a class that
+extends the two sides and has no law of its own, so nothing is proved for
+it: a noun names it (`AddMonoid` extends `IsAddIdentity`), and a lemma
+assumes only the side it uses.
 
-| Law | Left | Right |
-|---|---|---|
-| identity for `+` | `IsZeroAdd`: `0 + a = a` | `IsAddZero`: `a + 0 = a` |
-| identity for `*` | `IsOneMul`: `1 * a = a` | `IsMulOne`: `a * 1 = a` |
-| absorbing element | `IsZeroMul`: `0 * a = 0` | `IsMulZero`: `a * 0 = 0` |
-| distributivity | `IsMulAdd`: `a * (b + c) = a * b + a * c` | `IsAddMul`: `(a + b) * c = a * c + b * c` |
-| cancellation for `+` | `IsAddLeftCancel`: `a + b = a + c → b = c` | `IsAddRightCancel`: `b + a = c + a → b = c` |
-| inverse for `+` | `IsNegAddCancel`: `-a + a = 0` | `IsAddNegCancel`: `a + -a = 0` |
-| inverse for `*`, of every element | `IsInvMul`: `a⁻¹ * a = 1` | `IsMulInv`: `a * a⁻¹ = 1` |
+| Law | Left | Right | Two-sided |
+|---|---|---|---|
+| identity for `+` | `IsZeroAdd`: `0 + a = a` | `IsAddZero`: `a + 0 = a` | `IsAddIdentity` |
+| identity for `*` | `IsOneMul`: `1 * a = a` | `IsMulOne`: `a * 1 = a` | `IsMulIdentity` |
+| absorbing element | `IsZeroMul`: `0 * a = 0` | `IsMulZero`: `a * 0 = 0` | `IsMulAbsorbing` |
+| distributivity | `IsMulAdd`: `a * (b + c) = a * b + a * c` | `IsAddMul`: `(a + b) * c = a * c + b * c` | `IsDistrib` |
+| cancellation for `+` | `IsAddLeftCancel`: `a + b = a + c → b = c` | `IsAddRightCancel`: `b + a = c + a → b = c` | `IsCancellable` |
+| inverse for `+` | `IsNegAddCancel`: `-a + a = 0` | `IsAddNegCancel`: `a + -a = 0` | `IsAddInverse` |
+| inverse for `*`, of every element | `IsInvMul`: `a⁻¹ * a = 1` | `IsMulInv`: `a * a⁻¹ = 1` | `IsMulInverse` |
+
+`IsAddIdentity` and `IsMulIdentity` are one law, `op.IsIdentity e`, said of
+two operations: of `addition X` with `0`, and of `multiplication X` with
+`1`. `Aim/Algebra/Theorems/BinaryOperation.lean` proves that
+(`isAddIdentity_iff`, `isMulIdentity_iff`), and the same for
+`IsMulAbsorbing` (`op.IsAbsorbing z`) and `IsDistrib`
+(`mul.DistributiveOver add`). The inverse and cancellation laws have no
+general form written yet, so `IsAddInverse`, `IsMulInverse` and
+`IsCancellable` have no such theorem.
+
+`Field` lists one side of each law and proves the other from
+commutativity, so it extends none of the two-sided classes.
 
 The sides are separate because a system is given some and proves others, and
 which is which depends on the system. A field is given `0 + a = a` and
@@ -172,7 +187,10 @@ class IsMulAssoc (X : Type u) [Mul X] : Prop where
 class IsMulComm (X : Type u) [Mul X] : Prop where
   mul_comm : ∀ a b : X, a * b = b * a
 
--- ## Identity elements, one side each
+-- ## Identity elements: each side, and both
+--
+-- `IsAddIdentity` and `IsMulIdentity` are the two-sided laws. Neither has a
+-- law of its own: each is the left law and the right law together.
 
 /-- Zero is a left identity for addition. -/
 class IsZeroAdd (X : Type u) [Zero X] [Add X] : Prop where
@@ -182,6 +200,10 @@ class IsZeroAdd (X : Type u) [Zero X] [Add X] : Prop where
 class IsAddZero (X : Type u) [Zero X] [Add X] : Prop where
   add_zero : ∀ a : X, a + 0 = a
 
+/-- Zero is an identity for addition, on the left and on the right. -/
+class IsAddIdentity (X : Type u) [Zero X] [Add X] : Prop extends
+    IsZeroAdd X, IsAddZero X
+
 /-- One is a left identity for multiplication. -/
 class IsOneMul (X : Type u) [One X] [Mul X] : Prop where
   one_mul : ∀ a : X, 1 * a = a
@@ -190,11 +212,15 @@ class IsOneMul (X : Type u) [One X] [Mul X] : Prop where
 class IsMulOne (X : Type u) [One X] [Mul X] : Prop where
   mul_one : ∀ a : X, a * 1 = a
 
+/-- One is an identity for multiplication, on the left and on the right. -/
+class IsMulIdentity (X : Type u) [One X] [Mul X] : Prop extends
+    IsOneMul X, IsMulOne X
+
 /-- The additive and multiplicative identities are distinct. -/
 class IsZeroNeOne (X : Type u) [Zero X] [One X] : Prop where
   zero_ne_one : (0 : X) ≠ 1
 
--- ## The absorbing element, one side each
+-- ## The absorbing element: each side, and both
 
 /-- Zero is absorbing for multiplication on the left: zero times any element
 is zero. -/
@@ -205,6 +231,10 @@ class IsZeroMul (X : Type u) [Zero X] [Mul X] : Prop where
 zero is zero. -/
 class IsMulZero (X : Type u) [Zero X] [Mul X] : Prop where
   mul_zero : ∀ a : X, a * 0 = 0
+
+/-- Zero is absorbing for multiplication, on the left and on the right. -/
+class IsMulAbsorbing (X : Type u) [Zero X] [Mul X] : Prop extends
+    IsZeroMul X, IsMulZero X
 
 -- ## Inverses
 
@@ -217,6 +247,10 @@ class IsAddNegCancel (X : Type u) [Zero X] [Add X] [Neg X] : Prop where
 Mathlib's `neg_add_cancel`. -/
 class IsNegAddCancel (X : Type u) [Zero X] [Add X] [Neg X] : Prop where
   neg_add_cancel : ∀ a : X, -a + a = 0
+
+/-- Negation supplies an additive inverse, on the left and on the right. -/
+class IsAddInverse (X : Type u) [Zero X] [Add X] [Neg X] : Prop extends
+    IsNegAddCancel X, IsAddNegCancel X
 
 /-- Every nonzero element has a multiplicative inverse. This is the inverse
 of a field, where `0` has none. -/
@@ -233,7 +267,12 @@ class IsMulInv (X : Type u) [One X] [Mul X] [Inv X] : Prop where
 class IsInvMul (X : Type u) [One X] [Mul X] [Inv X] : Prop where
   inv_mul : ∀ a : X, a⁻¹ * a = 1
 
--- ## Distributivity, one side each
+/-- Every element has a multiplicative inverse, on the left and on the
+right. This is the inverse of a group written with `*`. -/
+class IsMulInverse (X : Type u) [One X] [Mul X] [Inv X] : Prop extends
+    IsInvMul X, IsMulInv X
+
+-- ## Distributivity: each side, and both
 
 /-- Multiplication distributes over addition from the left. -/
 class IsMulAdd (X : Type u) [Add X] [Mul X] : Prop where
@@ -243,10 +282,19 @@ class IsMulAdd (X : Type u) [Add X] [Mul X] : Prop where
 class IsAddMul (X : Type u) [Add X] [Mul X] : Prop where
   add_mul : ∀ a b c : X, (a + b) * c = a * c + b * c
 
--- ## Cancellation for addition, one side each
+/-- Multiplication distributes over addition, from the left and from the
+right. -/
+class IsDistrib (X : Type u) [Add X] [Mul X] : Prop extends
+    IsMulAdd X, IsAddMul X
+
+-- ## Cancellation for addition: each side, and both
 --
 -- No inverse is mentioned. The natural numbers have cancellation and no
 -- negation. A structure with negation proves cancellation from it.
+--
+-- `IsCancellable` is the two-sided law. It has no law of its own: it is the
+-- left law and the right law together. A noun names it; a lemma assumes
+-- only the side it uses, and Lean finds that side from the two-sided law.
 
 /-- A summand on the left can be cancelled. -/
 class IsAddLeftCancel (X : Type u) [Add X] : Prop where
@@ -255,6 +303,10 @@ class IsAddLeftCancel (X : Type u) [Add X] : Prop where
 /-- A summand on the right can be cancelled. -/
 class IsAddRightCancel (X : Type u) [Add X] : Prop where
   add_right_cancel : ∀ a b c : X, b + a = c + a → b = c
+
+/-- Addition is cancellative on both the left and the right. -/
+class IsCancellable (X : Type u) [Add X] : Prop extends
+    IsAddLeftCancel X, IsAddRightCancel X
 
 -- ## Bridges to core Lean
 --

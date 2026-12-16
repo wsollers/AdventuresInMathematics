@@ -3,6 +3,7 @@ import Aim.Algebra.Structures.Group
 import Aim.Algebra.Structures.Ring
 import Aim.Algebra.Structures.Ordered
 import Aim.Algebra.Theorems.Field
+import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Theorems.Ordered
 import Aim.Algebra.Theorems.OrderedField.Satisfies.SatisfiesAggregator
 
@@ -229,6 +230,120 @@ example {X : Type u} [Add X] [Aim.IsAddLeftCancel X] (a b c : X)
 
 example {X : Type u} [Zero X] [Add X] [Aim.IsAddZero X] (a : X) : a + 0 = a := by
   exact Aim.add_zero a
+
+-- ## The two-sided law of the identity
+
+-- The two sides give the two-sided law, with nothing to prove.
+example {X : Type u} [Zero X] [Add X] [Aim.IsZeroAdd X] [Aim.IsAddZero X] :
+    Aim.IsAddIdentity X := by
+  exact { }
+
+example {X : Type u} [One X] [Mul X] [Aim.IsOneMul X] [Aim.IsMulOne X] :
+    Aim.IsMulIdentity X := by
+  exact { }
+
+-- The two-sided law gives each side.
+example {X : Type u} [Zero X] [Add X] [Aim.IsAddIdentity X] (a : X) : 0 + a = a := by
+  exact Aim.IsZeroAdd.zero_add a
+
+example {X : Type u} [Zero X] [Add X] [Aim.IsAddIdentity X] (a : X) : a + 0 = a := by
+  exact Aim.add_zero a
+
+-- The nouns have it.
+example {X : Type u} [Aim.AddMonoid X] : Aim.IsAddIdentity X := by
+  infer_instance
+
+example {X : Type u} [Aim.Monoid X] : Aim.IsMulIdentity X := by
+  infer_instance
+
+-- One law of any operation, said of `+` and of `*`.
+example {X : Type u} [Aim.AddMonoid X] : (Aim.addition X).IsIdentity 0 := by
+  exact Aim.isAddIdentity_iff.mp inferInstance
+
+example {X : Type u} [Aim.Monoid X] : (Aim.multiplication X).IsIdentity 1 := by
+  exact Aim.isMulIdentity_iff.mp inferInstance
+
+-- ## The two-sided laws of the inverse, the absorbing zero and distributivity
+
+-- The two sides give the two-sided law, with nothing to prove.
+example {X : Type u} [Zero X] [Add X] [Neg X] [Aim.IsNegAddCancel X] [Aim.IsAddNegCancel X] :
+    Aim.IsAddInverse X := by
+  exact { }
+
+example {X : Type u} [One X] [Mul X] [Inv X] [Aim.IsInvMul X] [Aim.IsMulInv X] :
+    Aim.IsMulInverse X := by
+  exact { }
+
+example {X : Type u} [Zero X] [Mul X] [Aim.IsZeroMul X] [Aim.IsMulZero X] :
+    Aim.IsMulAbsorbing X := by
+  exact { }
+
+example {X : Type u} [Add X] [Mul X] [Aim.IsMulAdd X] [Aim.IsAddMul X] :
+    Aim.IsDistrib X := by
+  exact { }
+
+-- The two-sided law gives each side.
+example {X : Type u} [Zero X] [Add X] [Neg X] [Aim.IsAddInverse X] (a : X) : a + -a = 0 := by
+  exact Aim.IsAddNegCancel.add_neg_cancel a
+
+example {X : Type u} [Zero X] [Add X] [Neg X] [Aim.IsAddInverse X] (a : X) : -a + a = 0 := by
+  exact Aim.IsNegAddCancel.neg_add_cancel a
+
+example {X : Type u} [Add X] [Mul X] [Aim.IsDistrib X] (a b c : X) :
+    (a + b) * c = a * c + b * c := by
+  exact Aim.IsAddMul.add_mul a b c
+
+-- The nouns have them.
+example {X : Type u} [Aim.AddGroup X] : Aim.IsAddInverse X := by
+  infer_instance
+
+example {X : Type u} [Aim.Group X] : Aim.IsMulInverse X := by
+  infer_instance
+
+example {X : Type u} [Aim.CommSemiring X] : Aim.IsDistrib X := by
+  infer_instance
+
+example {X : Type u} [Aim.CommSemiring X] : Aim.IsMulAbsorbing X := by
+  infer_instance
+
+-- A field has every one of them, through the nouns it is an instance of.
+example {F : Type u} [Aim.Field F] : Aim.IsAddInverse F := by
+  infer_instance
+
+example {F : Type u} [Aim.Field F] : Aim.IsDistrib F := by
+  infer_instance
+
+-- The general laws of any operation, said of `*` and of `*` over `+`.
+example {X : Type u} [Aim.CommSemiring X] : (Aim.multiplication X).IsAbsorbing 0 := by
+  exact Aim.isMulAbsorbing_iff.mp inferInstance
+
+example {X : Type u} [Aim.CommSemiring X] :
+    (Aim.multiplication X).DistributiveOver (Aim.addition X) := by
+  exact Aim.isDistrib_iff.mp inferInstance
+
+-- ## The two-sided law of cancellation
+
+-- The two sides give the two-sided law, with nothing to prove.
+example {X : Type u} [Add X] [Aim.IsAddLeftCancel X] [Aim.IsAddRightCancel X] :
+    Aim.IsCancellable X := by
+  exact { }
+
+-- The two-sided law gives each side: a lemma that asks for one side is
+-- usable where the two-sided law is known.
+example {X : Type u} [Add X] [Aim.IsCancellable X] (a b c : X)
+    (h : a + b = a + c) : b = c := by
+  exact Aim.add_left_cancel a b c h
+
+example {X : Type u} [Add X] [Aim.IsCancellable X] (a b c : X)
+    (h : b + a = c + a) : b = c := by
+  exact Aim.IsAddRightCancel.add_right_cancel a b c h
+
+-- The noun has the two-sided law, and so each side.
+example {X : Type u} [Aim.AddCancelCommMonoid X] : Aim.IsCancellable X := by
+  infer_instance
+
+example {X : Type u} [Aim.AddCancelCommMonoid X] : Aim.IsAddLeftCancel X := by
+  infer_instance
 
 -- A field has the law by an instance, so the short name still applies.
 example {F : Type u} [Aim.Field F] (a b c : F) (h : a + b = a + c) : b = c := by

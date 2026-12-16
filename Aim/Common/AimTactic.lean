@@ -30,6 +30,12 @@ uses the sign of the factor, and cancelling in an equation requires it to
 be nonzero. The sign of a constant factor such as `1 / 2` or `-3 / 4` is
 proved by `aim_sign`; `multiply_both_sides (-1) at h` negates both sides.
 
+Two facts are combined by `add_inequalities h₁ h₂ at h` and
+`subtract_inequalities h₁ h₂ at h` (comparisons; subtracting turns the
+second one round: `a ≤ b` and `c ≤ d` give `a - d ≤ b - c`), and by
+`add_equations h₁ h₂ at h` and `subtract_equations h₁ h₂ at h`. The result
+goes into `h`, which may be one of the two or a new name.
+
 `fold_sub` writes every `x + -y` as `x - y`, in the goal or `at h`. The
 moves above leave sums of negatives; this puts the subtractions back.
 
@@ -257,37 +263,220 @@ macro "aim_side_condition" : tactic =>
     | exact $(Lean.mkIdent `Aim.le_of_lt) (by aim_sign)
     | fail "no matching sign or nonzero hypothesis")
 
-/-- Add the given term to both sides of a hypothesis and simplify the sums.
+/-- Tidy a sum in the hypothesis `h`, after a move has added terms to it.
 
-The tidy cites three laws itself, so that it works also in a file that
-imports no `Rules.lean`, where the rule set `aim_ring` is empty:
+It cites its laws itself, so that it works also in a file that imports no
+`Rules.lean`, where the rule set `aim_ring` is empty. In order:
 
-* first `IsSubEqAddNeg.sub_eq_add_neg`, so that a subtracted term `a - c`
-  is read as `a + -c` and cancels against an added `c`, and `neg_neg`,
-  so that `- -c` is read as `c`;
-* then the cancelling of opposites;
-* last `IsZeroAdd.zero_add` and `IsAddZero.add_zero`, to remove `0 + x`
-  and `x + 0`. -/
-macro "add_both_sides " c:term " at " h:ident : tactic =>
+* `IsSubEqAddNeg.sub_eq_add_neg`, so that a subtracted term `a - c` is
+  read as `a + -c` and cancels against an added `c`;
+* `neg_add_rev`, `neg_neg` and `neg_zero`, so that `-(a + b)` is read as
+  `-b + -a`, `- -c` as `c` and `-0` as `0`;
+* the cancelling of opposites;
+* `IsZeroAdd.zero_add` and `IsAddZero.add_zero`, to remove `0 + x` and
+  `x + 0`.
+
+A law that the type does not have, or that the file does not import, is
+passed over. -/
+macro "aim_tidy_sum " h:ident : tactic =>
+  `(tactic| (
+    try simp only [$(Lean.mkIdent `Aim.IsSubEqAddNeg.sub_eq_add_neg):term] at $h:ident
+    try simp only [$(Lean.mkIdent `Aim.neg_add_rev):term] at $h:ident
+    try simp only [$(Lean.mkIdent `Aim.neg_neg):term] at $h:ident
+    try simp only [$(Lean.mkIdent `Aim.neg_zero):term] at $h:ident
+    try simp only [aim_ring, cancelOpposites] at $h:ident
+    try simp only [$(Lean.mkIdent `Aim.IsZeroAdd.zero_add):term,
+      $(Lean.mkIdent `Aim.IsAddZero.add_zero):term] at $h:ident))
+
+/-- The step of `add_both_sides`, with Lean's own error when it fails. -/
+macro "add_both_sides_step " c:term " at " h:ident : tactic =>
   `(tactic| (
     first
     | replace $h := $(Lean.mkIdent `Aim.add_le_add_left) $h $c
     | replace $h := $(Lean.mkIdent `Aim.add_lt_add_left) $h $c
     | replace $h := congrArg (· + $c) $h
     | replace $h := fun e => $h (($(Lean.mkIdent `Aim.add_eq_add_iff_right) _ _ $c).mp e)
-    try simp only [$(Lean.mkIdent `Aim.IsSubEqAddNeg.sub_eq_add_neg):term] at $h:ident
-    try simp only [$(Lean.mkIdent `Aim.neg_neg):term] at $h:ident
-    try simp only [aim_ring, cancelOpposites] at $h:ident
-    try simp only [$(Lean.mkIdent `Aim.IsZeroAdd.zero_add):term,
-      $(Lean.mkIdent `Aim.IsAddZero.add_zero):term] at $h:ident))
+    aim_tidy_sum $h))
 
-/-- Subtract a term from both sides and cancel additive inverses. -/
+open Lean Elab Tactic in
+/-- Add the given term to both sides of a hypothesis and simplify the sums.
+
+The sums are tidied by `aim_tidy_sum`: a subtracted term cancels against
+the term added, and `0 + x` and `x + 0` are removed, also in a file that
+imports no `Rules.lean`.
+
+When nothing can be added it says why. In a type with no negation, such
+as an `AddCancelCommMonoid`, a term `-a` does not exist; the message says
+so and names the cancelling lemmas to use in its place. -/
+elab "add_both_sides " c:term " at " h:ident : tactic => do
+  let saved ← saveState
+  try
+    evalTactic (← `(tactic| add_both_sides_step $c at $h))
+  catch ex =>
+    if ex.isInterrupt then throw ex
+    saved.restore
+    -- Does the term to add mean anything here?
+    let termAccepted ← try
+        evalTactic (← `(tactic| have := $c))
+        pure true
+      catch _ => pure false
+    saved.restore
+    if termAccepted then
+      throwError "add_both_sides: nothing was added. The hypothesis must be a comparison (≤ or <), an equation or a ≠, of a type with ordered addition, in a file that imports the addition lemmas."
+    else
+      let isNegation := match c with
+        | `(-$_) => true
+        | `((-$_)) => true
+        | _ => false
+      -- Some other fault in the term: Lean's own error says what.
+      unless isNegation do
+        evalTactic (← `(tactic| have := $c))
+      throwError "add_both_sides: this type has no negation, so `{c}` does not exist and nothing can be subtracted.\nWhere the type has cancellation, cancel in its place: `le_of_add_le_add_left : c + a ≤ c + b → a ≤ b`, `le_of_add_le_add_right : a + c ≤ b + c → a ≤ b`, and the same two with `lt`.\nA side with no sum on it must first be written with a zero: `a` as `a + 0` by `IsAddZero.add_zero`, or as `0 + a` by `IsZeroAdd.zero_add`, read from right to left with `nth_rw`."
+
+/-- Subtract a term from both sides and cancel additive inverses.
+
+It adds `-c` to both sides, so the type must have a negation; where it
+has none, the message of `add_both_sides` says so. -/
 macro "subtract_both_sides " c:term " at " h:ident : tactic =>
   `(tactic| add_both_sides (- $c) at $h)
 
-/-- Cancel a shared summand in the goal or in a hypothesis. -/
-macro "cancel_add" loc:(Lean.Parser.Tactic.location)? : tactic =>
-  `(tactic| simp only [ne_eq, aim_order_cancel] $[$loc]?)
+-- ## Two facts into one
+
+/-- Add two comparisons, left sides together and right sides together:
+from `h₁ : a ≤ b` and `h₂ : c ≤ d` it puts `a + c ≤ b + d` in `h`. Each
+may be `≤` or `<`; the result is `<` when either is.
+
+`h` may be one of the two, which is then replaced, or a new name. The
+sums are tidied as by `add_both_sides`: opposites cancel and zeros go, so
+`a < 0` and `b ≤ 0` give `a + b < 0`.
+
+One named lemma does the step: `add_le_add`, `add_lt_add`,
+`add_lt_add_of_lt_of_le` or `add_lt_add_of_le_of_lt`. -/
+macro "add_inequalities " h₁:ident ppSpace h₂:ident " at " h:ident : tactic =>
+  `(tactic| (
+    first
+    | replace $h := $(Lean.mkIdent `Aim.add_le_add) $h₁ $h₂
+    | replace $h := $(Lean.mkIdent `Aim.add_lt_add) $h₁ $h₂
+    | replace $h := $(Lean.mkIdent `Aim.add_lt_add_of_lt_of_le) $h₁ $h₂
+    | replace $h := $(Lean.mkIdent `Aim.add_lt_add_of_le_of_lt) $h₁ $h₂
+    | fail "add_inequalities needs two comparisons, each ≤ or <. For two equations use add_equations."
+    aim_tidy_sum $h))
+
+/-- Subtract the second comparison from the first. The second one turns
+round: from `h₁ : a ≤ b` and `h₂ : c ≤ d` it puts `a - d ≤ b - c` in `h`.
+The least of the first minus the greatest of the second is below the
+greatest of the first minus the least of the second. Each may be `≤` or
+`<`; the result is `<` when either is.
+
+It negates `h₂` by `neg_le_neg` or `neg_lt_neg`, which turns it round,
+and then adds as `add_inequalities` does. So it works where
+`Subtraction/Negation.lean` is imported. -/
+macro "subtract_inequalities " h₁:ident ppSpace h₂:ident " at " h:ident : tactic =>
+  `(tactic| (
+    first
+    | replace $h := $(Lean.mkIdent `Aim.add_le_add) $h₁
+        ($(Lean.mkIdent `Aim.neg_le_neg) $h₂)
+    | replace $h := $(Lean.mkIdent `Aim.add_lt_add) $h₁
+        ($(Lean.mkIdent `Aim.neg_lt_neg) $h₂)
+    | replace $h := $(Lean.mkIdent `Aim.add_lt_add_of_lt_of_le) $h₁
+        ($(Lean.mkIdent `Aim.neg_le_neg) $h₂)
+    | replace $h := $(Lean.mkIdent `Aim.add_lt_add_of_le_of_lt) $h₁
+        ($(Lean.mkIdent `Aim.neg_lt_neg) $h₂)
+    | fail "subtract_inequalities needs two comparisons, each ≤ or <, in a file that imports the negation lemmas. For two equations use subtract_equations."
+    aim_tidy_sum $h
+    -- Write `x + -y` back as `x - y`, as `fold_sub` does.
+    try simp only [← $(Lean.mkIdent `Aim.IsSubEqAddNeg.sub_eq_add_neg):term] at $h:ident))
+
+/-- Add two equations, left sides together and right sides together: from
+`h₁ : a = b` and `h₂ : c = d` it puts `a + c = b + d` in `h`. Opposites
+cancel and zeros go, so `x + y = c` and `x - y = d` give `x + x = c + d`.
+
+It needs only `+` on the type; the tidy uses the laws the type has. -/
+macro "add_equations " h₁:ident ppSpace h₂:ident " at " h:ident : tactic =>
+  `(tactic| (
+    first
+    | replace $h := congr (congrArg (fun x y => x + y) ($h₁ : _ = _)) ($h₂ : _ = _)
+    | fail "add_equations needs two equations. For two comparisons use add_inequalities."
+    try dsimp only at $h:ident
+    aim_tidy_sum $h))
+
+/-- Subtract the second equation from the first, side by side: from
+`h₁ : a = b` and `h₂ : c = d` it puts `a - c = b - d` in `h`. Nothing
+turns round, unlike `subtract_inequalities`. Opposites cancel and zeros
+go, so `x + y = c` and `x - y = d` give `y + y = c - d`. -/
+macro "subtract_equations " h₁:ident ppSpace h₂:ident " at " h:ident : tactic =>
+  `(tactic| (
+    first
+    | replace $h := congr (congrArg (fun x y => x - y) ($h₁ : _ = _)) ($h₂ : _ = _)
+    | fail "subtract_equations needs two equations. For two comparisons use subtract_inequalities."
+    try dsimp only at $h:ident
+    aim_tidy_sum $h
+    -- Write `x + -y` back as `x - y`, as `fold_sub` does.
+    try simp only [← $(Lean.mkIdent `Aim.IsSubEqAddNeg.sub_eq_add_neg):term] at $h:ident))
+
+open Lean Elab Tactic Meta in
+/-- If one side of the comparison or equation `h` is a single term that is
+also a summand of the other side, write `h` with that term last on both
+sides and a zero beside the bare one: `a ≤ a + b` becomes `0 + a ≤ b + a`.
+Then the cancelling rules, which need a sum on both sides, apply. -/
+private def exposeBareSide (h : TSyntax `ident) : TacticM Unit := withMainContext do
+  let decl ← getLocalDeclFromUserName h.getId
+  let type := (← instantiateMVars decl.type).consumeMData
+  let isLE := type.isAppOfArity ``LE.le 4
+  let isLT := type.isAppOfArity ``LT.lt 4
+  let some (lhs, rhs) :=
+    (if isLE || isLT then some (type.getArg! 2, type.getArg! 3)
+    else if type.isAppOfArity ``Eq 3 then some (type.getArg! 1, type.getArg! 2)
+    else none) | return
+  let ls := summands lhs
+  let rs := summands rhs
+  -- The bare side, the summands of the other side, and which side is bare.
+  let (bare, others, bareOnLeft) ←
+    if ls.size == 1 && rs.size > 1 && rs.contains ls[0]! then pure (ls[0]!, rs, true)
+    else if rs.size == 1 && ls.size > 1 && ls.contains rs[0]! then pure (rs[0]!, ls, false)
+    else return
+  let some i := others.findIdx? (· == bare) | return
+  let rest := others.extract 0 i ++ others.extract (i + 1) others.size
+  let term ← Term.exprToSyntax bare
+  let mut restSum ← Term.exprToSyntax rest[0]!
+  for k in [1:rest.size] do
+    restSum ← `($restSum + $(← Term.exprToSyntax rest[k]!))
+  let withZero ← `(0 + $term)
+  let withRest ← `($restSum + $term)
+  let (l, r) := if bareOnLeft then (withZero, withRest) else (withRest, withZero)
+  let newType ← if isLE then `($l ≤ $r) else if isLT then `($l < $r) else `($l = $r)
+  evalTactic (← `(tactic|
+    replace $h : $newType := by
+      rw [$(mkIdent `Aim.IsZeroAdd.zero_add):term]
+      first
+      | exact $h
+      | (ac_nf at $h:ident ⊢
+         all_goals exact $h)))
+
+open Lean Elab Tactic in
+/-- Cancel a term that stands on both sides of a comparison or an equation,
+in the goal or `at h`: `a + c ≤ a + b` becomes `c ≤ b`.
+
+`at h`, a side that is the bare term counts as that term plus zero:
+`a ≤ a + b` becomes `0 ≤ b`, and `b + a < a` becomes `b < 0`.
+
+It uses the rules tagged `aim_order_cancel`. In a file that imports no
+`Rules.lean` it cites the four lemmas of `Addition/Addition.lean` itself:
+`add_le_add_iff_left`, `add_le_add_iff_right`, `add_lt_add_iff_left`,
+`add_lt_add_iff_right`. Cancelling needs no negation, so it works in an
+`AddCancelCommMonoid`, where nothing can be subtracted. -/
+elab "cancel_add" loc:(Lean.Parser.Tactic.location)? : tactic => do
+  if let some l := loc then
+    match l with
+    | `(Lean.Parser.Tactic.location| at $h:ident) =>
+      try exposeBareSide h catch ex => if ex.isInterrupt then throw ex
+    | _ => pure ()
+  evalTactic (← `(tactic| first
+    | simp only [ne_eq, aim_order_cancel] $[$loc]?
+    | simp only [ne_eq,
+        $(mkIdent `Aim.add_le_add_iff_left):term, $(mkIdent `Aim.add_le_add_iff_right):term,
+        $(mkIdent `Aim.add_lt_add_iff_left):term, $(mkIdent `Aim.add_lt_add_iff_right):term] $[$loc]?
+    | fail "cancel_add: nothing was cancelled. It cancels a term that stands on both sides of a comparison, or of an equation where Addition/Rules.lean is imported."))
 
 /-- Write every `x + -y` as `x - y`, in the goal or in a hypothesis.
 

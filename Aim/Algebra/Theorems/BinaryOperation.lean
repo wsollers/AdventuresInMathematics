@@ -32,14 +32,18 @@ statement.
 | `IsAddComm X` | `(addition X).Commutative` |
 | `IsZeroAdd X` | `(addition X).IsLeftIdentity 0` |
 | `IsAddZero X` | `(addition X).IsRightIdentity 0` |
+| `IsAddIdentity X` | `(addition X).IsIdentity 0` |
 | `IsMulAssoc X` | `(multiplication X).Associative` |
 | `IsMulComm X` | `(multiplication X).Commutative` |
 | `IsOneMul X` | `(multiplication X).IsLeftIdentity 1` |
 | `IsMulOne X` | `(multiplication X).IsRightIdentity 1` |
+| `IsMulIdentity X` | `(multiplication X).IsIdentity 1` |
 | `IsZeroMul X` | `(multiplication X).IsLeftAbsorbing 0` |
 | `IsMulZero X` | `(multiplication X).IsRightAbsorbing 0` |
+| `IsMulAbsorbing X` | `(multiplication X).IsAbsorbing 0` |
 | `IsMulAdd X` | `(multiplication X).LeftDistributiveOver (addition X)` |
 | `IsAddMul X` | `(multiplication X).RightDistributiveOver (addition X)` |
+| `IsDistrib X` | `(multiplication X).DistributiveOver (addition X)` |
 
 Each of these proofs has the same two steps. From the class to the general
 law, the field of the class is the general law once `addition` is unfolded,
@@ -181,6 +185,16 @@ theorem isIdentity_zero_iff {X : Type u} [Zero X] [Add X] :
   . intro h
     exact ⟨h.1.zero_add, h.2.add_zero⟩
 
+/-- The class `IsAddIdentity` says that `0` is an identity of addition. It
+is the law `IsIdentity` of any operation, said of `+`. -/
+theorem isAddIdentity_iff {X : Type u} [Zero X] [Add X] :
+    IsAddIdentity X ↔ (addition X).IsIdentity 0 := by
+  constructor
+  . intro h
+    exact ⟨h.zero_add, h.add_zero⟩
+  . intro h
+    exact { zero_add := h.1, add_zero := h.2 }
+
 /-- The additive identity is unique: any identity of addition is `0`. -/
 theorem eq_zero_of_isIdentity {X : Type u} [Zero X] [Add X]
     [IsZeroAdd X] [IsAddZero X] {e : X}
@@ -239,6 +253,17 @@ theorem isIdentity_one_iff {X : Type u} [One X] [Mul X] :
   . intro h
     exact ⟨h.1.one_mul, h.2.mul_one⟩
 
+/-- The class `IsMulIdentity` says that `1` is an identity of
+multiplication. It is the law `IsIdentity` of any operation, said of `*`:
+the same law as `IsAddIdentity`, of another operation. -/
+theorem isMulIdentity_iff {X : Type u} [One X] [Mul X] :
+    IsMulIdentity X ↔ (multiplication X).IsIdentity 1 := by
+  constructor
+  . intro h
+    exact ⟨h.one_mul, h.mul_one⟩
+  . intro h
+    exact { one_mul := h.1, mul_one := h.2 }
+
 /-- The multiplicative identity is unique: any identity of multiplication
 is `1`. -/
 theorem eq_one_of_isIdentity {X : Type u} [One X] [Mul X]
@@ -277,6 +302,16 @@ theorem isAbsorbing_zero_iff {X : Type u} [Zero X] [Mul X] :
     exact ⟨⟨h.1⟩, ⟨h.2⟩⟩
   . intro h
     exact ⟨h.1.zero_mul, h.2.mul_zero⟩
+
+/-- The class `IsMulAbsorbing` says that `0` is an absorbing element of
+multiplication. -/
+theorem isMulAbsorbing_iff {X : Type u} [Zero X] [Mul X] :
+    IsMulAbsorbing X ↔ (multiplication X).IsAbsorbing 0 := by
+  constructor
+  . intro h
+    exact ⟨h.zero_mul, h.mul_zero⟩
+  . intro h
+    exact { zero_mul := h.1, mul_zero := h.2 }
 
 /-- The absorbing element of multiplication is unique: any absorbing
 element of multiplication is `0`. -/
@@ -319,5 +354,16 @@ theorem isAddMul_iff {X : Type u} [Add X] [Mul X] :
     exact h.add_mul
   . intro h
     exact ⟨h⟩
+
+/-- The class `IsDistrib` says that multiplication distributes over
+addition, from the left and from the right. -/
+theorem isDistrib_iff {X : Type u} [Add X] [Mul X] :
+    IsDistrib X ↔
+      (multiplication X).DistributiveOver (addition X) := by
+  constructor
+  . intro h
+    exact ⟨h.mul_add, h.add_mul⟩
+  . intro h
+    exact { mul_add := h.1, add_mul := h.2 }
 
 end Aim

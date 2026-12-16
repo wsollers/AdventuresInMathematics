@@ -2,6 +2,8 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.OrderTheory.OrderRelations
+import Aim.OrderTheory.Lattices.LatticesAggregator
+import Aim.OrderTheory.GaloisConnection
 import Aim.OrderTheory.OrderDual
 import Aim.OrderTheory.Orders.Preorder
 import Aim.OrderTheory.Orders.PartialOrder
