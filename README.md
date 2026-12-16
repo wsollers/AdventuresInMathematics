@@ -286,6 +286,27 @@ open proofs by how many theorems and instances rest on them. It also reports a
 one part of the project while another file does not compile. An `example`
 (and so an `exercise`) leaves no declaration behind and is not seen.
 
+## Proof atlas
+
+[`site/proof-map/`](site/proof-map/index.html) is a page that draws every
+declaration of the library on a wheel: one sector for each top-level folder of
+`Aim/`, divided by module, with one mark for each declaration. Selecting a mark
+shows its statement, what its statement and its proof cite, and a link to its
+line in the source. A gold diamond is a declaration with a `sorry` of its own.
+The page is ported from the proof atlas of the `lra-lean` repository.
+
+```bash
+python scripts/proof_map.py              # build, then write site/proof-map/data.json
+python scripts/proof_map.py --check      # exit 1 if the data is out of date
+python -m http.server 8137 --directory site   # then open http://localhost:8137/proof-map/
+```
+
+The data are read from the compiled project by
+[`scripts/ProofMap.lean`](scripts/ProofMap.lean) and are committed, because the
+central site (`wsollers/wsollers.github.io`) copies `site/proof-map/` as it is
+and does not build Lean. Run the first command again after changing the Lean
+sources; nothing regenerates the data automatically.
+
 ## Building
 
 ```bash

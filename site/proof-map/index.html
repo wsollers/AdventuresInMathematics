@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Every declaration of the Adventures in Mathematics Lean library, drawn on a wheel by subject and module.">
+  <link rel="canonical" href="https://wsollers.dev/AdventuresInMath/proof-map/">
+  <title>Proof atlas · Adventures in Mathematics · wsollers.dev</title>
+  <link rel="stylesheet" href="proof-map.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="Adventures in Mathematics home">
+      <span class="brand-mark" aria-hidden="true">Aim</span>
+      <span>Adventures in Mathematics</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="/">wsollers.dev</a>
+      <a href="../">Mathematics</a>
+      <a class="active" href="./" aria-current="page">Proof atlas</a>
+      <a href="https://github.com/wsollers/AdventuresInMathematics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Proof atlas controls">
+      <label class="search-box" for="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search declarations and subjects" autocomplete="off" list="search-results">
+        <datalist id="search-results"></datalist>
+      </label>
+      <div class="view-switch" role="group" aria-label="Layout">
+        <button id="wheel-view" type="button" aria-pressed="true">Corpus wheel</button>
+        <button id="treemap-view" type="button" aria-pressed="false">Treemap</button>
+      </div>
+      <button id="help-button" type="button" class="icon-button" aria-expanded="false" aria-controls="help-panel" aria-label="How to read the proof atlas">?</button>
+    </section>
+
+    <section class="atlas-shell">
+      <aside class="guide-panel" aria-labelledby="guide-title">
+        <div class="metrics" id="metrics" aria-live="polite">
+          <div><strong>—</strong><span>declarations</span></div>
+          <div><strong>—</strong><span>citations</span></div>
+          <div><strong>—</strong><span>open proofs</span></div>
+        </div>
+
+        <div class="project-intro" id="project-intro">
+          <h1 id="guide-title">Proof atlas</h1>
+          <p>Every declaration of the Lean library, arranged by subject and module. A subject is a top-level folder of <code>Aim/</code>.</p>
+        </div>
+
+        <div class="selection" id="selection" aria-live="polite">
+          <p class="selection-kicker">Selection</p>
+          <h2>Adventures in Mathematics</h2>
+          <p>Select a mark to read its statement and see what it cites. Select a band on the rim to look at one subject.</p>
+        </div>
+
+        <div class="area-heading">
+          <span>Subjects</span>
+          <span id="area-count"></span>
+        </div>
+        <div class="area-list" id="area-list"></div>
+      </aside>
+
+      <section class="map-panel" aria-label="Interactive proof atlas">
+        <div class="legend" aria-label="Declaration legend">
+          <span><i class="mark pending"></i>Open proof</span>
+          <span><i class="mark theorem"></i>Theorem</span>
+          <span><i class="mark definition"></i>Definition / instance</span>
+          <span><i class="mark structure"></i>Class / structure</span>
+          <span><i class="mark axiom"></i>Structure field</span>
+        </div>
+
+        <div class="help-panel" id="help-panel" hidden>
+          <strong>How to read the map</strong>
+          <p>Each band on the rim is a subject. Its width grows with the square root of its number of declarations, so a small subject stays visible. The thin lines inside a sector divide its Lean modules, and each mark is one declaration. A gold diamond is a declaration whose proof is still a <code>sorry</code>: most of them are exercises left open on purpose. Select a mark to draw lines to what its statement (green) and its proof (orange) cite.</p>
+        </div>
+
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="atlas" width="1200" height="900" aria-label="Radial map of the declarations of the Aim library"></canvas>
+          <div class="loading" id="loading" role="status">Loading the declarations…</div>
+          <div class="hover-card" id="hover-card" hidden></div>
+          <div class="zoom-controls" aria-label="Map zoom controls">
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button id="zoom-fit" type="button" aria-label="Show everything">◎</button>
+          </div>
+          <div class="map-status" id="map-status" aria-live="polite"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="proof-map.js"></script>
+</body>
+</html>
