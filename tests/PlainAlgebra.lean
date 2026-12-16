@@ -268,3 +268,18 @@ info: No checked move found on this hypothesis. For a factor or denominator, che
 example {F : Type} [OrderedField F] (a b c : F) (h : a * c < b * c) : a * c < b * c := by
   help? at h
   exact h
+
+-- A hint is one step. The solver that would close this goal is not offered.
+/--
+info: No checked arithmetic hint found. Use help? at h to explore a move on a hypothesis.
+---
+info: Undo the subtraction on both sides.
+  [apply] add_both_sides b at h
+h becomes b ≤ a
+-/
+#guard_msgs in
+example {F : Type} [OrderedField F] (a b : F) (h : 0 ≤ a - b) : b ≤ a := by
+  help?
+  help? at h
+  add_both_sides b at h
+  exact h

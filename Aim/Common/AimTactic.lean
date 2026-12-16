@@ -30,7 +30,10 @@ uses the sign of the factor, and cancelling in an equation requires it to
 be nonzero.
 
 `help?` tries the moves on the goal, and `help? at h` on a hypothesis, and
-suggests the first one that makes progress. It changes nothing itself.
+suggests the first one that makes progress. It changes nothing itself. It
+suggests a single step and never a solver (`aim_sub_order`, `aim_order`,
+`aim_algebra`), because a solver is the whole proof. In a file that
+imports no `Rules.lean` file it says that it has no moves there.
 -/
 
 namespace Aim
@@ -419,6 +422,19 @@ private def previewArithmeticMove (move : TSyntax `tactic) (hyp? : Option Ident)
     return none
   finally saved.restore (restoreInfo := true)
 
+open Lean Meta in
+/-- Whether the file has any of the rules the moves use. The rule sets are
+filled in the `Rules.lean` files, so in a file that imports none of them
+no arithmetic move can succeed. -/
+private def rulesInReach : MetaM Bool := do
+  for ext in [aimRingExt, aimOrderCancelExt, aimAbsExt, aimProductExt,
+      aimFactorCancelExt, aimCrossExt, aimFractionExt, aimExpandExt] do
+    unless (← ext.getTheorems).lemmaNames.isEmpty do return true
+  return false
+
+private def noRulesMessage : String :=
+  "help? has no arithmetic moves in this file: it imports none of the Rules.lean files that supply them."
+
 open Lean Elab Tactic Meta in
 private def arithmeticHelp (h? : Option Ident) : TacticM Unit := focus do
   withMainContext do
@@ -451,6 +467,9 @@ private def arithmeticHelp (h? : Option Ident) : TacticM Unit := focus do
             | some ``HSub.hSub => pure (← `(tactic| add_both_sides $term at $h), "Undo the subtraction on both sides.")
             | _ => pure (← `(tactic| divide_both_sides $term at $h), "Divide both sides by the factor.")
           if ← suggest move why true then return
+      unless ← rulesInReach do
+        logInfo noRulesMessage
+        return
       logInfo "No checked move found on this hypothesis. For a factor or denominator, check whether its sign or nonzero proof is available."
     else
       for (move, why) in #[
@@ -479,11 +498,11 @@ private def arithmeticHelp (h? : Option Ident) : TacticM Unit := focus do
           (← `(tactic| cancel_mul at $h:ident), "Cancel the common factor in the hypothesis."),
           (← `(tactic| cross_multiply at $h:ident), "Clear the denominator in the hypothesis.")] do
           if ← suggestAt (some h) move why false then return
-      for (move, why) in #[
-        (← `(tactic| aim_sub_order), "Shift the additive terms across the comparison."),
-        (← `(tactic| aim_order), "Join the order comparisons."),
-        (← `(tactic| aim_algebra), "Normalize the algebraic expressions.")] do
-        if ← suggest move why false then return
+      -- The solvers (`aim_sub_order`, `aim_order`, `aim_algebra`) are not
+      -- offered: a hint is one step, and a solver is the whole proof.
+      unless ← rulesInReach do
+        logInfo noRulesMessage
+        return
       logInfo "No checked arithmetic hint found. Use help? at h to explore a move on a hypothesis."
 
 /-- Preview a checked arithmetic step for the current goal. -/

@@ -8,14 +8,25 @@ namespace Aim
 
 universe u
 
-private theorem mul_left_comm {F : Type u} [Mul F] [IsMulAssoc F] [IsMulComm F]
-    (a b c : F) : a * (b * c) = b * (a * c) := by ac_rfl
+/-- The first two factors of a product of three can change places. The
+name is Mathlib's.
 
--- A coefficient such as 3 expands to three copies through distributivity.
-private theorem expand_coefficient {F : Type u} [Add F] [One F] (n : Nat) :
-    OfNat.ofNat (α := F) (n + 2) = (numeral n : F) + 1 := rfl
+  ∀ a b c : F,  a * (b * c) = b * (a * c) -/
+theorem mul_left_comm {F : Type u}
+    [Mul F] [IsMulAssoc F] [IsMulComm F]
+    (a b c : F) : a * (b * c) = b * (a * c) := by
+  ac_rfl
 
-attribute [aim_product] expand_coefficient numeral_zero numeral_succ
+/-- A numeral from `2` upward is the numeral before it, plus `1`. With
+distributivity this expands a coefficient such as `3` into three copies.
+
+  ∀ n : Nat,  the literal `n + 2` is `numeral n + 1` -/
+theorem ofNat_eq_numeral_add_one {F : Type u}
+    [Add F] [One F]
+    (n : Nat) : OfNat.ofNat (α := F) (n + 2) = (numeral n : F) + 1 := by
+  rfl
+
+attribute [aim_product] ofNat_eq_numeral_add_one numeral_zero numeral_succ
 attribute [aim_product] IsMulAssoc.mul_assoc mul_left_comm IsMulComm.mul_comm
   IsMulAdd.mul_add IsAddMul.add_mul IsZeroMul.zero_mul IsMulZero.mul_zero
   IsOneMul.one_mul IsMulOne.mul_one neg_mul mul_neg
@@ -40,9 +51,12 @@ theorem mul_le_mul_right_of_neg (hc : c < 0) : a * c ≤ b * c ↔ b ≤ a :=
 theorem mul_le_mul_iff_of_pos_right (hc : 0 < c) : a * c ≤ b * c ↔ a ≤ b :=
   le_iff_of_reverse_lt_iff (mul_lt_mul_iff_of_pos_right hc)
 
-private theorem mul_eq_mul_left_iff {K : Type u} [Field K] {x y z : K} (hz : z ≠ 0) :
-    z * x = z * y ↔ x = y :=
-  ⟨mul_left_cancel₀ z x y hz, congrArg (z * ·)⟩
+/-- A nonzero factor on the left can be cancelled from an equation, and put
+back. The name is Mathlib's; `mul_left_inj'` is the same for a factor on the
+right. -/
+theorem mul_right_inj' {K : Type u} [Field K] {a b c : K} (ha : a ≠ 0) :
+    a * b = a * c ↔ b = c :=
+  ⟨mul_left_cancel₀ a b c ha, congrArg (a * ·)⟩
 
 private theorem cancel_lt_neg_left (hc : c < 0) :
     c * a < c * b ↔ b < a := by
@@ -63,6 +77,6 @@ end
 
 attribute [aim_factor_cancel] mul_left_inj' mul_lt_mul_iff_of_pos_right
   mul_lt_mul_right_of_neg mul_le_mul_iff_of_pos_right mul_le_mul_right_of_neg
-  mul_eq_mul_left_iff mul_lt_mul_iff_of_pos_left cancel_lt_neg_left cancel_le_neg_left cancel_le_pos_left
+  mul_right_inj' mul_lt_mul_iff_of_pos_left cancel_lt_neg_left cancel_le_neg_left cancel_le_pos_left
 
 end Aim

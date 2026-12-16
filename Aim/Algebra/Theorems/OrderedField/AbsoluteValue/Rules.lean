@@ -13,7 +13,10 @@ theorem abs_of_nonpos {F : Type u} [OrderedField F] {x : F} (hx : x ≤ 0) :
     x ≤ 0 := hx
     _ ≤ -x := by aim_sub_order
 
-private theorem abs_abs {F : Type u} [OrderedField F] (x : F) : abs (abs x) = abs x :=
+/-- Taking the absolute value twice is taking it once. The name is Mathlib's.
+
+  ∀ x : F,  abs (abs x) = abs x -/
+theorem abs_abs {F : Type u} [OrderedField F] (x : F) : abs (abs x) = abs x :=
   abs_of_nonneg (abs_nonneg x)
 
 attribute [aim_abs_rule] abs_zero abs_neg abs_abs abs_of_nonneg abs_of_nonpos

@@ -974,6 +974,13 @@ Listing an item does not authorize work on it in an unrelated task.
   [lean-build.yml](.github/workflows/lean-build.yml) now runs `lake env
   lean tests/PlainAlgebra.lean` after `lake build`. The command exits 0
   here; it has not run on GitHub, because nothing is pushed.
+  **`help?` no longer offers a solver (15 December 2026, Notes Q379),**
+  after the user met `aim_sub_order`, "This closes the goal", in his
+  own exercise `sub_nonneg`. It suggests single steps only, and in a
+  file that imports no `Rules.lean` file it says it has no moves there.
+  Evidence: `lake build` succeeds (276 jobs),
+  [PlainAlgebra.lean](tests/PlainAlgebra.lean) compiles with one new
+  guarded example, `check_conventions.py` PASS (301 files).
 - **Subtraction proofs given back (15 December 2026), at the user's
   word** ("when I had the tactic created it got accidently completed.
   Could you sorry those inadvertent compl3tions"). The tactic work had
@@ -2602,6 +2609,49 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Constraint:** the rule "prove before scaffolding". Steps 1 to 3 added
   definitions and one-line proofs and no hole. Step 5 adds three
   statements for the natural numbers.
+
+## ALG-006 — The move library, anchored to the ladder
+
+- **Status:** planned (the user, 15 December 2026: "Yes", to a draft of
+  the list of moves with goal and hypothesis forms; and "I would like it
+  to be anchored in proper algebra I can see and trace").
+- **The point:** a move (add to both sides, cancel, move a term across)
+  is one word in a proof; the tactic picks the left or right lemma. Each
+  move names the lemmas it cites and the rung that carries it.
+- **The draft:**
+  [architecture/algebra-move-library.md](architecture/algebra-move-library.md).
+  It is for his review. Nothing in it is decided and nothing under
+  `Aim/` was changed for it.
+- **Completion condition:** he has reviewed the draft and the points of
+  its "Open" section are decided and recorded there (point 6 is; points
+  1 to 5 are not); the work that
+  follows from the decisions is entered here as steps, each with its own
+  condition.
+- **State today:** of 222 move lemmas looked up in Lean, 103 are proved,
+  35 are proved and rest on an open proof, 64 are holes, 20 are not
+  stated under that name. 24 rules of the tactics were private; 17 of
+  them, and six public rules, carry a proof of a statement whose public
+  lemma is an open exercise.
+- **Step 2 of the draft done as far as it could go (15 December 2026),
+  at the user's word** ("Yes, start step 2"). Five private rules that
+  restate nothing are public: `add_neg_cancel_comm_assoc`,
+  `mul_left_comm`, `mul_right_inj'`, `abs_abs` (Mathlib's names, looked
+  up in the pinned Mathlib) and `ofNat_eq_numeral_add_one`. The private
+  `ltRightIff` is retired for his `add_lt_add_iff_right`. 18 private
+  rules remain. The 23 rules that restate his open exercises were left:
+  removing one means proving his exercise or resting the tactic on a
+  hole. **Decided by the user the same day: "Keep the copies".** A copy
+  goes when he has proved its lemma and the lemma rests on nothing open. Evidence: `lake build` succeeds (276
+  jobs), the 18 test files compile, `check_conventions.py` PASS (301
+  files). Notes Q391, Q392.
+- **Dependencies:** ALG-005 step 4 for the moves on `*` (the lemmas of
+  `Multiplication/` still ask for an ordered field).
+- **Context:** working notes,
+  [Q389, Q390](Aim/Topology/Topology/NOTES.md); the earlier notes
+  [algebra-moves-and-certificates.md](architecture/algebra-moves-and-certificates.md),
+  Parts 2 to 2c, and
+  [arithmetic-structure-ladder.md](architecture/arithmetic-structure-ladder.md),
+  section 6.
 
 ## RAT-001 — The rational numbers as a declared contract
 
