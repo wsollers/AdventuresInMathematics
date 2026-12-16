@@ -199,7 +199,10 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
 21. **Lie Theory** (placeholder)
    - [`Aim/LieTheory/LieTheory.lean`](Aim/LieTheory/LieTheory.lean) — Placeholder; no declarations yet. Source book: John Stillwell, *Naive Lie Theory*.
    - [`Aim/LieTheory/LieTheoryAggregator.lean`](Aim/LieTheory/LieTheoryAggregator.lean) — Aggregator.
-22. **Borrowed** (declarations directly in `namespace Aim`)
+22. **Formal Concept Analysis** (placeholder)
+   - [`Aim/FormalConceptAnalysis/FormalConceptAnalysis.lean`](Aim/FormalConceptAnalysis/FormalConceptAnalysis.lean) — Placeholder; no declarations yet.
+   - [`Aim/FormalConceptAnalysis/FormalConceptAnalysisAggregator.lean`](Aim/FormalConceptAnalysis/FormalConceptAnalysisAggregator.lean) — Aggregator.
+23. **Borrowed** (declarations directly in `namespace Aim`)
    - Functions used before the project can construct them. Each file says what is borrowed and what repays it. No `axiom`.
    - [`Aim/Borrowed/SquareRoot.lean`](Aim/Borrowed/SquareRoot.lean) — `sqrtNonneg`, chosen from the open statement `exists_nonneg_square_root`, and its two properties `sqrtNonneg_spec`.
    - [`Aim/Borrowed/Power.lean`](Aim/Borrowed/Power.lean) — `x ^ n` with the exponent in Lean's `Nat`, so that `x ^ 2` can be written; `pow_zero`, `pow_succ` and `pow_two`, all proved.

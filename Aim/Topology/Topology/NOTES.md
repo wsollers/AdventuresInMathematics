@@ -21350,3 +21350,49 @@ order. `exact_comm` is the fifth entry of the deduped table.
   (236, 253, 270).
 
 What was "not checked" in Q416 is now checked.
+
+### Q418. "I think we are halfway throug subtract" (15 December 2026)
+
+**Said.** "I think we are halfway throug subtract"
+
+**Counted.** `Subtraction/Subtraction.lean` compiles with no error: 18
+of 31 lemmas proved, 13 open.
+
+- Proved: shape A (4), B (3 of 4: `sub_le_sub_right`,
+  `sub_lt_sub_right`, `sub_le_sub_iff_right`), C (2 of 4:
+  `sub_le_sub_left`, `sub_lt_sub_left`), D (2), E (7 of 8).
+- Open: `lt_sub_iff_add_lt'` (E); `sub_lt_sub_iff_right` (B);
+  `sub_le_sub_iff_left`, `sub_lt_sub_iff_left` (C); `sub_le_sub_iff`
+  (F); `sub_le_self`, `sub_lt_self`, `sub_le_self_iff`,
+  `sub_lt_self_iff` (G); `sub_le_comm`, `le_sub_comm`, `sub_lt_comm`,
+  `lt_sub_comm` (H).
+
+Shapes F, G and H have no entry in the move log yet.
+
+### Q419. "what is the mul -1 to an inequality: rw [neg_le_neg] at h" (16 December 2026)
+
+**Asked.** "what is the mul -1 to an inequality: rw [neg_le_neg] at h"
+
+**The error.** "Invalid rewrite argument: Expected an equality or iff
+proof or definition name, but `neg_le_neg ?h` is a proof of
+`-?m.11 ≤ -?m.10`".
+
+**Why.** `rw` replaces one side of an `=` or `↔` by the other.
+`neg_le_neg : a ≤ b → -b ≤ -a` is an implication: it takes a proof and
+gives a proof. It is applied, not rewritten with.
+
+**What works**, on `h : a ≤ b`:
+
+- `replace h := neg_le_neg h` gives `h : -b ≤ -a`.
+- `have hneg := neg_le_neg h` keeps `h` and adds `hneg : -b ≤ -a`.
+- `rw [← neg_le_neg_iff] at h` also gives `h : -b ≤ -a`: the `↔` form
+  `neg_le_neg_iff : -a ≤ -b ↔ b ≤ a`, read from right to left.
+
+All three compile. `neg_le_neg` and `neg_le_neg_iff` are both still
+`sorry`. With nothing open: `subtract_both_sides a at h`, then
+`subtract_both_sides b at h` (Q414).
+
+The rule of thumb given: an arrow `→` goes with `replace h := lemma h`
+or `have`; an `=` or `↔` goes with `rw`.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\RwNeg.lean`.
