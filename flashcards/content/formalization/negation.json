@@ -170,7 +170,7 @@
     "difficulty": "foundation",
     "front": "Complete the proof.\n\nexample (P Q : Prop) (h : ¬ Q → ¬ P) : P → Q := by\n  -- your proof",
     "back": "contrapositive\nexact h",
-    "explanation": "The project tactic requires Aim.Common.Tactics. Changing this goal to its contrapositive uses classical reasoning.",
+    "explanation": "The project tactic requires Aim.Common.AimTactic. Changing this goal to its contrapositive uses classical reasoning.",
     "source": {
       "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
     },

@@ -7,7 +7,8 @@ Lean's ordered pair, and common errors. All cards are immediately available; exi
 storage remain unchanged.
 
 `generate.py` owns both the card JSON and `Examples.lean`. Its 72 executable
-answers are checked in Lean 4.32.1 with Lean, `Aim.Common.Tactics`, and the set
+answers are checked in Lean 4.32.1 with Lean, `Aim.Common.Tactics`,
+`Aim.Common.AimTactic`, and the set
 membership interface. Conceptual and intentionally incorrect snippets are
 explanations, not standalone proofs. The set examples may depend transitively on
 learner `sorry` declarations; checking these examples is not a proof audit of
@@ -16,14 +17,14 @@ the imported mathematics. No learner exercise is completed by this deck.
 `obtain` and `rcases` are available in the pinned environment. `use` is not;
 the witness cards teach `refine ⟨a, ?_⟩` and `exact ⟨a, ha⟩` instead. Classical
 steps are explicitly identified. The project `contrapositive` tactic requires
-`Aim.Common.Tactics`.
+`Aim.Common.AimTactic`.
 
 Regenerate and check from the repository root:
 
 ```text
 python flashcards/content/formalization/generate.py
 python flashcards/content/build_curriculum.py
-lake build Aim.Common.Tactics Aim.SetTheory.Theorems.Membership
+lake build Aim.Common.Tactics Aim.Common.AimTactic Aim.SetTheory.Theorems.Membership
 lake env lean flashcards/content/formalization/Examples.lean
 python scripts/check_conventions.py
 node --test flashcards/web/tests/*.test.mjs

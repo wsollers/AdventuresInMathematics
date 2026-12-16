@@ -250,6 +250,66 @@ example {X : Type} [AddGroup X] (a b c : X) (_h : a + b = c) : True := by
   fail_if_success have : b + a = c := by exact_comm _h
   trivial
 
+-- The sign of a constant built from numerals with `-`, `/` and `⁻¹`.
+section
+variable {F : Type} [OrderedField F] (a b c : F)
+
+example : (0 : F) < 3 / 4 := by aim_sign
+example : (-3 / 4 : F) < 0 := by aim_sign
+example : (-1 : F) < 0 := by aim_sign
+example : (3 / (-4) : F) < 0 := by aim_sign
+example : (0 : F) < -3 / (-4) := by aim_sign
+example : (0 : F) < (2 : F)⁻¹ := by aim_sign
+example (hc : c < 0) : 0 < -c / 2 := by aim_sign
+example : (-3 / 4 : F) ≠ 0 := by aim_side_condition
+example : (0 : F) ≤ 3 / 4 := by aim_side_condition
+example : True := by
+  fail_if_success have : (0 : F) < -3 / 4 := by aim_sign
+  fail_if_success have : (3 / 4 : F) < 0 := by aim_sign
+  trivial
+
+-- Multiplying by a signed fraction; a negative one turns the comparison round.
+example (h : a ≤ b) : a * (1 / 2) ≤ b * (1 / 2) := by
+  multiply_both_sides (1 / 2) at h
+  exact h
+example (h : a < b) : a * (3 / 4) < b * (3 / 4) := by
+  multiply_both_sides (3 / 4) at h
+  exact h
+example (h : a < b) : b * (-3 / 4) < a * (-3 / 4) := by
+  multiply_both_sides (-3 / 4) at h
+  exact h
+example (h : a ≤ b) : b * -2 ≤ a * -2 := by
+  multiply_both_sides (-2) at h
+  exact h
+example (h : a = b) : a * (-3 / 4) = b * (-3 / 4) := by
+  multiply_both_sides (-3 / 4) at h
+  exact h
+example (h : a ≠ b) : a * (-3 / 4) ≠ b * (-3 / 4) := by
+  multiply_both_sides (-3 / 4) at h
+  exact h
+example (h : a / 3 < b) : a < b * 3 := by
+  multiply_both_sides 3 at h
+  exact h
+
+-- Multiplying by -1 negates both sides.
+example (h : a ≤ b) : -b ≤ -a := by
+  multiply_both_sides (-1) at h
+  exact h
+example (h : a < b) : -b < -a := by
+  multiply_both_sides (-1) at h
+  exact h
+example (h : a = b) : -a = -b := by
+  multiply_both_sides (-1) at h
+  exact h
+end
+
+-- Multiplying by -1 where there is no multiplication: an ordered additive group.
+example {X : Type} [AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X] (a b c d : X)
+    (hab : a ≤ b) (hcd : c ≤ d) : a - d ≤ b - c := by
+  multiply_both_sides (-1) at hcd
+  have h := add_le_add hab hcd
+  exact h
+
 -- A numeral from 1 upward is positive in an ordered field, so it is nonzero.
 section
 variable {F : Type} [OrderedField F] (a b x y : F)

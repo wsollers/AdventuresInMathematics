@@ -2768,6 +2768,60 @@ Listing an item does not authorize work on it in an unrelated task.
   term order. After he changed them to `exact_comm` and saved: `lake
   build` succeeds (276 jobs), all 19 files under `tests/` compile with
   no error, the conventions check passes (302 files). Notes Q416, Q417.
+- **Multiplying by a signed fraction (16 December 2026)**, at the user's
+  word ("we need a multiply (+/_)(p/q) for inequalities and or
+  equations"): `aim_sign` proves `0 < c` or `c < 0` for a constant built
+  from numerals with `-`, `/`, `⁻¹`; `aim_side_condition` uses it, so
+  `multiply_both_sides`, `divide_both_sides`, `cancel_mul` and
+  `cross_multiply` accept `1 / 2`, `-3 / 4`, `-2`;
+  `multiply_both_sides (-1) at h` negates both sides and needs no `*`.
+  The sign lemmas cited are his; `#laws` names those still open
+  (`div_pos`, `neg_pos`, `neg_neg_of_pos`, `div_neg_of_neg_of_pos`,
+  `neg_le_neg`, `lt_of_le_not_ge`). Notes Q420.
+- **Zero tidy in `add_both_sides` (16 December 2026)**, at the user's
+  word: the move cites `IsZeroAdd.zero_add` and `IsAddZero.add_zero`
+  itself, so `0 + x` no longer survives in a file with no rules
+  imported. New test file [tests/BareMoves.lean](tests/BareMoves.lean).
+  Checked for both: `lake build` succeeds (278 jobs), all 20 files
+  under `tests/` compile with no error, the conventions check passes
+  (305 files). Notes Q421.
+- **`contrapositive` moved to `AimTactic.lean` (16 December 2026)**, at
+  the user's word ("move it to AimTactic"). It was written for the
+  project on 3 December 2026 and sat in the file of Mathlib copies;
+  [Tactics.lean](Aim/Common/Tactics.lean) now holds Mathlib copies
+  only. Text moved unchanged; its name is now `Aim.contrapositive`.
+  The formalization flashcards import
+  [AimTactic.lean](Aim/Common/AimTactic.lean) as well (generator,
+  deck README and `Examples.lean` regenerated). Checked: `lake build
+  Aim.Common.Common Aim.Common.Tactics Aim.Common.AimTactic
+  Aim.SetTheory.Theorems.Membership` succeeds; `tests/Tactics.lean`
+  and the 72 flashcard examples compile with no error; the
+  conventions check passes (305 files). **Not checked:** the full
+  `lake build`, which stops at an error in the user's work in
+  progress at `Subtraction/Negation.lean` line 326, and so the four
+  test files that import it. Notes Q424, Q425.
+- **`add_both_sides` cancels a subtracted term (16 December 2026)**,
+  from the user's report on `neg_le_sub_iff_le_add`: in a file with no
+  rules imported, adding `c` to `0 ≤ a - c + b` left
+  `c ≤ a - c + b + c`. The move now cites
+  `IsSubEqAddNeg.sub_eq_add_neg` and `neg_neg` itself before it
+  cancels, so the result is `c ≤ a + b`. Tests added to
+  [tests/BareMoves.lean](tests/BareMoves.lean). Checked on a
+  throwaway copy of the project in which the one unfinished leg of
+  `Negation.lean` was filled in: `lake build` succeeds (278 jobs), all
+  20 test files and the flashcard examples compile with no error. In
+  the checkout itself the full build still stops at that unfinished
+  leg (line 435). Conventions check passes (305 files). Notes Q426.
+- **`Subtraction/Negation.lean` proved by the user (16 December
+  2026).** All 34 lemmas, no `sorry`. `#laws` on each: 6 to 14 laws,
+  "No open proof under it" for every one. This also closes what was
+  open under `sub_le_sub`, `sub_lt_sub_iff_left` and
+  `multiply_both_sides (-1)`. Evidence: `lake build` succeeds in the
+  checkout (278 jobs); all 20 test files and the flashcard examples
+  compile with no error; conventions check passes (305 files);
+  `proof_status.py --folder Algebra`: 350 of 642 with no hole. Still
+  open: one `sorry` in `Subtraction.lean` (second leg of
+  `lt_sub_iff_add_lt'`). Notes Q427.
 - **Dependencies:** ALG-005 step 4 for the moves on `*` (the lemmas of
   `Multiplication/` still ask for an ordered field).
 - **Context:** working notes,

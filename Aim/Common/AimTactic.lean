@@ -27,7 +27,8 @@ operation modules. Use `add_both_sides c at h`, `multiply_both_sides c at h`,
 `cancel_add`, `cancel_mul`, or `cross_multiply` for an individual step.
 The cancellation and fraction tactics also accept `at h`. Strict order
 uses the sign of the factor, and cancelling in an equation requires it to
-be nonzero.
+be nonzero. The sign of a constant factor such as `1 / 2` or `-3 / 4` is
+proved by `aim_sign`; `multiply_both_sides (-1) at h` negates both sides.
 
 `fold_sub` writes every `x + -y` as `x - y`, in the goal or `at h`. The
 moves above leave sums of negatives; this puts the subtractions back.
@@ -35,6 +36,13 @@ moves above leave sums of negatives; this puts the subtractions back.
 `exact_comm h` closes the goal with `h` when the two differ only in the
 order and grouping of their sums and products. `add_both_sides c at h`
 adds on the right, so it leaves `b + c` where the goal may have `c + b`.
+
+`contrapositive` changes a goal `P → Q` to `¬ Q → ¬ P`, using classical
+reasoning. `contrapositive at h` replaces `h : P → Q` with its contrapositive
+constructively. Negations are kept literally (including double negations).
+Introduce any outer quantified variables first. A hypothesis cannot be replaced
+if the target or another hypothesis depends on its proof. It needs no rules
+file.
 
 `help?` tries the moves on the goal, and `help? at h` on a hypothesis, and
 suggests the first one that makes progress. It changes nothing itself. It
@@ -44,6 +52,51 @@ imports no `Rules.lean` file it says that it has no moves there.
 -/
 
 namespace Aim
+
+-- ## Logic: the contrapositive
+
+open Lean Meta in
+/-- The two sides `P` and `Q` of an implication `P → Q` between propositions. -/
+private def contrapositiveParts (type : Expr) : MetaM (Expr × Expr) := do
+  let type ← whnf (← instantiateMVars type)
+  match type with
+  | .forallE _ p q _ =>
+    if q.hasLooseBVars then
+      throwError "contrapositive expects a nondependent implication P → Q between propositions"
+    unless (← isProp p) && (← isProp q) do
+      throwError "contrapositive expects a nondependent implication P → Q between propositions"
+    return (p, q)
+  | _ =>
+    throwError "contrapositive expects a nondependent implication P → Q between propositions"
+
+/-- Change `P → Q` into `¬ Q → ¬ P`, at the goal or at one hypothesis.
+No simplification of negations is performed. -/
+syntax (name := contrapositive) "contrapositive" (" at " ident)? : tactic
+
+open Lean Elab Tactic Meta in
+elab_rules : tactic
+  | `(tactic| contrapositive $[at $h]?) => withMainContext do
+  let goal ← getMainGoal
+  if let some h := h then
+    let fvarId ← getFVarId h
+    let decl ← fvarId.getDecl
+    let (p, q) ← contrapositiveParts decl.type
+    let proof ← withLocalDeclD `hnq (mkNot q) fun hnq =>
+      withLocalDeclD `hp p fun hp =>
+        mkLambdaFVars #[hnq, hp] (mkApp hnq (mkApp (mkFVar fvarId) hp))
+    let (_, newGoal) ← goal.note decl.userName proof
+    -- Clearing must succeed: silently retaining the original would not replace it.
+    let newGoal ← newGoal.clear fvarId
+    replaceMainGoal [newGoal]
+  else
+    let (p, q) ← contrapositiveParts (← goal.getType)
+    let newGoal ← mkFreshExprSyntheticOpaqueMVar (← mkArrow (mkNot q) (mkNot p))
+    let proof ← withLocalDeclD `hp p fun hp => do
+      let contradiction ← withLocalDeclD `hnq (mkNot q) fun hnq =>
+        mkLambdaFVars #[hnq] (mkApp2 newGoal hnq hp)
+      mkLambdaFVars #[hp] (← mkAppM ``Classical.byContradiction #[contradiction])
+    goal.assign proof
+    replaceMainGoal [newGoal.mvarId!]
 
 initialize aimRingExt : Lean.Meta.SimpExtension ←
   Lean.Meta.registerSimpAttr `aim_ring "Additive normalization for Aim."
@@ -168,20 +221,53 @@ macro "aim_numeral_pos" : tactic =>
     | exact $(Lean.mkIdent `Aim.ofNat_pos) _
     | exact $(Lean.mkIdent `Aim.zero_lt_one))
 
+/-- Prove the sign of a constant: `0 < c` or `c < 0`, where `c` is built
+from positive numerals, and from terms whose sign is a hypothesis, with
+`-`, `/` and `⁻¹`. So `0 < 3 / 4`, `-3 / 4 < 0` and `-1 < 0` are proved.
+
+Each step is one named lemma: `neg_neg_of_pos`, `neg_pos_of_neg`,
+`div_pos`, `div_neg_of_neg_of_pos`, `div_neg_of_pos_of_neg`,
+`div_pos_of_neg_of_neg`, `inv_pos_of_pos`. -/
+syntax "aim_sign" : tactic
+
+macro_rules
+  | `(tactic| aim_sign) => `(tactic| first
+    | assumption
+    | aim_numeral_pos
+    | (apply $(Lean.mkIdent `Aim.neg_neg_of_pos); aim_sign)
+    | (apply $(Lean.mkIdent `Aim.neg_pos_of_neg); aim_sign)
+    | (apply $(Lean.mkIdent `Aim.div_pos) <;> aim_sign)
+    | (apply $(Lean.mkIdent `Aim.div_neg_of_neg_of_pos) <;> aim_sign)
+    | (apply $(Lean.mkIdent `Aim.div_neg_of_pos_of_neg) <;> aim_sign)
+    | (apply $(Lean.mkIdent `Aim.div_pos_of_neg_of_neg) <;> aim_sign)
+    | (apply $(Lean.mkIdent `Aim.inv_pos_of_pos); aim_sign))
+
 -- The laws below are provided by the operation modules at the tactic call site.
-/-- Prove a sign or nonzero condition from a hypothesis, or for a numeral. -/
+/-- Prove a sign or nonzero condition from a hypothesis, or for a constant
+such as `2`, `-1`, `3 / 4` or `-3 / 4`. -/
 macro "aim_side_condition" : tactic =>
   `(tactic| first
     | assumption
     | exact $(Lean.mkIdent `Aim.ne_of_lt) (by assumption)
     | exact Ne.symm ($(Lean.mkIdent `Aim.ne_of_lt) (by assumption))
     | exact $(Lean.mkIdent `Aim.le_of_lt) (by assumption)
-    | aim_numeral_pos
-    | exact Ne.symm ($(Lean.mkIdent `Aim.ne_of_lt) (by aim_numeral_pos))
-    | exact $(Lean.mkIdent `Aim.le_of_lt) (by aim_numeral_pos)
+    | aim_sign
+    | exact $(Lean.mkIdent `Aim.ne_of_lt) (by aim_sign)
+    | exact Ne.symm ($(Lean.mkIdent `Aim.ne_of_lt) (by aim_sign))
+    | exact $(Lean.mkIdent `Aim.le_of_lt) (by aim_sign)
     | fail "no matching sign or nonzero hypothesis")
 
-/-- Add the given term to both sides of a hypothesis and simplify the sums. -/
+/-- Add the given term to both sides of a hypothesis and simplify the sums.
+
+The tidy cites three laws itself, so that it works also in a file that
+imports no `Rules.lean`, where the rule set `aim_ring` is empty:
+
+* first `IsSubEqAddNeg.sub_eq_add_neg`, so that a subtracted term `a - c`
+  is read as `a + -c` and cancels against an added `c`, and `neg_neg`,
+  so that `- -c` is read as `c`;
+* then the cancelling of opposites;
+* last `IsZeroAdd.zero_add` and `IsAddZero.add_zero`, to remove `0 + x`
+  and `x + 0`. -/
 macro "add_both_sides " c:term " at " h:ident : tactic =>
   `(tactic| (
     first
@@ -189,7 +275,11 @@ macro "add_both_sides " c:term " at " h:ident : tactic =>
     | replace $h := $(Lean.mkIdent `Aim.add_lt_add_left) $h $c
     | replace $h := congrArg (· + $c) $h
     | replace $h := fun e => $h (($(Lean.mkIdent `Aim.add_eq_add_iff_right) _ _ $c).mp e)
-    try simp only [aim_ring, cancelOpposites] at $h:ident))
+    try simp only [$(Lean.mkIdent `Aim.IsSubEqAddNeg.sub_eq_add_neg):term] at $h:ident
+    try simp only [$(Lean.mkIdent `Aim.neg_neg):term] at $h:ident
+    try simp only [aim_ring, cancelOpposites] at $h:ident
+    try simp only [$(Lean.mkIdent `Aim.IsZeroAdd.zero_add):term,
+      $(Lean.mkIdent `Aim.IsAddZero.add_zero):term] at $h:ident))
 
 /-- Subtract a term from both sides and cancel additive inverses. -/
 macro "subtract_both_sides " c:term " at " h:ident : tactic =>
@@ -236,8 +326,25 @@ elab "side_type_of% " h:ident c:term:max : term => do
   else
     elabTerm c none
 
-/-- Multiply both sides of a hypothesis. The sign determines the order direction. -/
+/-- Multiply both sides of a hypothesis. The sign determines the order direction.
+
+The factor may be a constant such as `2`, `1 / 2`, `-3 / 4`: its sign is
+proved by `aim_sign`, and a negative factor turns the comparison round.
+
+`multiply_both_sides (-1) at h` negates both sides: `a ≤ b` becomes
+`-b ≤ -a`, by `neg_le_neg` or `neg_lt_neg`. It needs no `*`, so it also
+works in an ordered additive group. -/
 macro "multiply_both_sides " c:term " at " h:ident : tactic => do
+  let isNegOne := match c with
+    | `(-1) => true
+    | `((-1)) => true
+    | _ => false
+  if isNegOne then
+    return ← `(tactic| first
+      | replace $h := $(Lean.mkIdent `Aim.neg_le_neg) $h
+      | replace $h := $(Lean.mkIdent `Aim.neg_lt_neg) $h
+      | replace $h := congrArg Neg.neg $h
+      | fail "multiplying by -1 needs a comparison or an equation")
   let c ← `((side_type_of% $h ($c)))
   `(tactic| (
     first

@@ -21396,3 +21396,302 @@ The rule of thumb given: an arrow `→` goes with `replace h := lemma h`
 or `have`; an `=` or `↔` goes with `rw`.
 
 **Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\RwNeg.lean`.
+
+### Q420. "subtraction done. we need a multiply (+/_)(p/q) for inequalities and or equations." (16 December 2026)
+
+**Said.** "subtraction done. we need a multiply (+/_)(p/q) for
+inequalities and or equations."
+
+**Subtraction.** `Subtraction/Subtraction.lean` compiles with no error
+and one `sorry` warning: the second leg of `lt_sub_iff_add_lt'`
+(`a + b < c → b < c - a`), where the bullet is empty. So 30 of 31 are
+closed. Two of the closed ones rest on the open `neg_le_neg` (`#laws`):
+`sub_le_sub`, `sub_lt_sub_iff_left`. He committed the work himself as
+`88f212e` and `cbf33a0`.
+
+**Multiplying, before.** `multiply_both_sides c at h` worked on a
+comparison only for a positive whole numeral. With `-1`, `1 / 2`,
+`3 / 4`, `-3 / 4`, `-2` it failed ("Function expected at h"): it could
+not prove the sign of the factor.
+
+**Done.** In `Aim/Common/AimTactic.lean`:
+
+- `aim_sign` proves `0 < c` or `c < 0` where `c` is built from positive
+  numerals, and terms whose sign is a hypothesis, with `-`, `/`, `⁻¹`.
+  Each step is one of his lemmas: `neg_neg_of_pos`, `neg_pos_of_neg`,
+  `div_pos`, `div_neg_of_neg_of_pos`, `div_neg_of_pos_of_neg`,
+  `div_pos_of_neg_of_neg`, `inv_pos_of_pos`.
+- `aim_side_condition` uses it, so every move that needs a sign accepts
+  such constants: `multiply_both_sides`, `divide_both_sides`,
+  `cancel_mul`, `cross_multiply`.
+- `multiply_both_sides (-1) at h` negates both sides by `neg_le_neg`,
+  `neg_lt_neg`, or congruence for an equation. No `*` is needed, so it
+  works in an ordered additive group.
+
+**What it gives.**
+
+| `h` | Step | `h` after |
+|---|---|---|
+| `a ≤ b` | `multiply_both_sides (1 / 2) at h` | `a * (1 / 2) ≤ b * (1 / 2)` |
+| `a < b` | `multiply_both_sides (-3 / 4) at h` | `b * (-3 / 4) < a * (-3 / 4)` |
+| `a ≤ b` | `multiply_both_sides (-2) at h` | `b * -2 ≤ a * -2` |
+| `a = b` | `multiply_both_sides (-3 / 4) at h` | `a * (-3 / 4) = b * (-3 / 4)` |
+| `a ≠ b` | the same | `a * (-3 / 4) ≠ b * (-3 / 4)` |
+| `a / 3 < b` | `multiply_both_sides 3 at h` | `a < b * 3` |
+| `a ≤ b` | `multiply_both_sides (-1) at h` | `-b ≤ -a` |
+
+**Not tidied.** `2 * a ≤ b` times `1 / 2` stays `2 * a * (1 / 2) ≤ b * (1 / 2)`;
+`divide_both_sides 2 at h` is the step for that. `-a / 3 < b` times `-3`
+stays `b * -3 < -a / 3 * -3`.
+
+**Open proofs under it** (`#laws` on three test lemmas): by `3 / 4`:
+`div_pos`, `lt_of_le_not_ge`, `neg_le_neg`, `neg_pos`; by `-3 / 4`:
+also `div_neg_of_neg_of_pos`, `neg_neg_of_pos`; by `-1`: `neg_le_neg`.
+The moves cite his lemmas, so they are as solid as those are.
+
+**Checked.** `lake build`: success, 278 jobs. All files under `tests/`:
+no error. Conventions: PASS. Examples added to `tests/PlainAlgebra.lean`.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\MulToday.lean` (before),
+`C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\MulProto.lean`, `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\MulLaws.lean`.
+
+### Q421. "add and subtract both_sides should hit things with a add_zero zero_add before they return" (16 December 2026)
+
+**Said.** While Q420 was being built: "add and subtract both_sides
+should hit things with a add_zero zero_add before they return".
+
+**Found.** The moves already tidied with the rule set `aim_ring`, which
+holds `add_zero` and `zero_add`. But `aim_ring` is filled in
+`Addition/Rules.lean`, and `Subtraction/Negation.lean` imports
+`Addition/AdditionSigns` and no rules file. There the set is empty, and
+the moves left:
+
+- `subtract_both_sides a`, then `b`, on `a ≤ b`: `0 + -b ≤ -a`;
+- `subtract_both_sides a at h` on `0 < a`: `0 + -a < 0`;
+- `add_both_sides (-a) at h` on `a < 0`: `0 < 0 + -a`.
+
+**Done.** `add_both_sides` (and so `subtract_both_sides`, which is
+defined by it) now cites `IsZeroAdd.zero_add` and `IsAddZero.add_zero`
+itself, after its tidy. The three cases give `-b ≤ -a`, `-a < 0`,
+`0 < -a`.
+
+**Checked.** New test file `tests/BareMoves.lean`, with the imports of
+`Negation.lean`: passes. `lake build`: success, 278 jobs. All 20 files
+under `tests/`: no error. Conventions: PASS, 305 files. His
+`Subtraction.lean` and `Negation.lean` compile with no error after the
+change (1 and 29 `sorry` warnings).
+
+**Note for him.** In `Negation.lean` the other tactics that read a rule
+set (`cancel_add`, `aim_sub_order`, the tidy that folds `a - b`) still
+have nothing to read. Importing `Addition/Rules.lean` there would give
+them their rules; his choice.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ZeroTidy.lean` (before).
+
+### Q422. "whats the lemma to get 0 in between -a <= a" — `neg_le_self_iff`, first leg (16 December 2026)
+
+**Asked.** "whats the lemma to get 0 in between -a <= a", with
+`neg_le_self_iff : -a ≤ a ↔ 0 ≤ a`. His second leg is done
+(`neg_nonpos_of_nonneg h`, then `le_trans`). In the first leg he has
+`h : -a ≤ a`, the goal `0 ≤ a`, and `exact h`.
+
+**The error.** "Type mismatch: h has type `-a ≤ a` but is expected to
+have type `0 ≤ a`".
+
+**Answer.** No lemma puts `0` between them, because from `-a ≤ a` alone
+it is not yet known on which side of `0` the element `a` lies. The
+lemma to reach for is the one that says it lies on one side or the
+other: `le_total 0 a : 0 ≤ a ∨ a ≤ 0`. This is the first proof tonight
+that needs the order to be total.
+
+- `rcases le_total 0 a with hpos | hneg` gives two cases.
+- `hpos : 0 ≤ a` is the goal.
+- `hneg : a ≤ 0`: then `neg_nonneg_of_nonpos hneg : 0 ≤ -a`, and
+  `le_trans` with `h : -a ≤ a` gives `0 ≤ a`. Here `0` does come in
+  between: `0 ≤ -a ≤ a`.
+
+Checked: that route compiles. `#laws`: 2 laws (`le_total`, `le_trans`),
+"Open proofs under it: neg_nonneg_of_nonpos". So `neg_nonneg_of_nonpos`
+is still `sorry` in his file and is worth doing first.
+
+The moves do not do this one: adding `a` to both sides gives
+`0 ≤ a + a`, and halving is not available in an additive group.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\NegLeSelf.lean`.
+
+### Q423. "is there a WLOG for lean ?" (16 December 2026)
+
+**Asked.** "is there a WLOG for lean ?"
+
+**Answer.** In Mathlib, yes: the tactic `wlog`
+(`Mathlib/Tactic/WLOG.lean` in the pinned copy, 171 lines; it imports
+`Mathlib.Tactic.Core` and `Mathlib.Tactic.Push`). Lean itself has none,
+and the project has none: `Aim/Common/Tactics.lean` holds `nth_rewrite`,
+`nth_rw`, `contrapositive` and `push`.
+
+- Form: `wlog h : a ≤ b with H`. Two goals come back. The main one has
+  `h : a ≤ b` added. The other has `h : ¬ a ≤ b` and `H`, the statement
+  for the case already granted, and asks that this case be reduced to
+  it, usually by swapping `a` and `b`.
+- Without it: `rcases le_total a b with h | h`, prove one case, and get
+  the other by applying the same result with `a` and `b` exchanged. That
+  needs the result stated first as a lemma of its own.
+- It does not apply to `neg_le_self_iff` (Q422): that has one element
+  and no two things to exchange. It is a plain case split.
+
+**Open.** Whether to copy `wlog` into `Aim/Common/Tactics.lean` under
+the Mathlib-tactic exception of `AGENTS.md`. Not done.
+
+**Decided.** Asked whether to copy it, he answered "Not now" (16
+December 2026). It is not to be offered again unless he raises it.
+
+### Q424. "contrapositive is one of ours i think? Or it might have been the first we borrowed" — then "move it to AimTactic" (16 December 2026)
+
+**Asked.** "contrapositive is one of ours i think? Or it might have
+been the first we borrowed". Then: "move it to AimTactic".
+
+**Answer.** Ours. The header of `Aim/Common/Tactics.lean` said
+"`contrapositive` is project-owned". The history of the file:
+
+- 17 November 2026, first commit: `nth_rewrite`, `nth_rw`, adapted from
+  Mathlib's `NthRewrite.lean`. These were the first borrowed.
+- 3 December 2026: `contrapositive` added, written for the project.
+- later: `push_neg` and `@[push]`, adapted from three Mathlib files.
+
+Mathlib's own tactic is `contrapose`, a different tactic.
+
+**Done.** `contrapositive` and its helper `contrapositiveParts` moved,
+text unchanged, to the top of `Aim/Common/AimTactic.lean` under a
+heading "Logic: the contrapositive". Its paragraph of the module
+docstring moved with it. `Tactics.lean` now says that every tactic in
+it is adapted from Mathlib. The tactic's name is now
+`Aim.contrapositive` (was `Aim.Common.Tactics.contrapositive`); nothing
+cited the name.
+
+**What else named its place.**
+
+- The formalization flashcards: `generate.py` writes `Examples.lean`
+  with `import Aim.Common.Tactics`. It now imports
+  `Aim.Common.AimTactic` as well, the card "contrapositive" says the
+  tactic requires `Aim.Common.AimTactic`, and the deck's `README.md`
+  says the same. Regenerated: 104 cards, 72 examples;
+  `build_curriculum.py` run.
+- `README.md` (the Common section) and one line of
+  `architecture/algebra-move-library.md`.
+
+**Checked.** `lake build Aim.Common.Common Aim.Common.Tactics
+Aim.Common.AimTactic Aim.SetTheory.Theorems.Membership`: success.
+`tests/Tactics.lean` (the tests of `contrapositive`): no error.
+`flashcards/content/formalization/Examples.lean`: no error. Conventions:
+PASS, 305 files. Of the 21 files (20 tests and the examples), 17 compile.
+
+**Not checked.** The full `lake build`: it stops at his file, Q425.
+The four test files that import that file (`Algebra`,
+`CoordinateSpace`, `MetricFit`, `PlainAlgebra`) cannot be loaded until
+it compiles. `scripts/check_builtins.py` needs a full build and did not
+report.
+
+### Q425. `neg_lt_self_iff`: "Application type mismatch ... `-0 < 0` ... expected `0 < 0`" (16 December 2026)
+
+**Met.** While building after Q424. In `Subtraction/Negation.lean`, line
+326, in his proof of `neg_lt_self_iff`, the middle case:
+
+```lean
+    . rw [heq] at h
+      exact False.elim (lt_irrefl 0 h)
+```
+
+**The error.** "Application type mismatch: The argument `h` has type
+`-0 < 0` but is expected to have type `0 < 0`".
+
+**Cause.** `heq : a = 0` and `h : -a < a`. After `rw [heq] at h` the
+hypothesis is `-0 < 0`. Lean does not know that `-0` is `0` until told.
+
+**Fix, for him to type.** `rw [heq, neg_zero] at h`. Then `h : 0 < 0`
+and `lt_irrefl 0 h` is accepted. `neg_zero : -0 = 0` is in reach in
+that file. Checked on a copy of the case: compiles. His file is not
+edited.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\NegZero.lean`.
+
+### Q426. "add both sides has a bit of an issure -wrt-0 order" — `neg_le_sub_iff_le_add` (16 December 2026)
+
+**Said.** "add both sides has a bit of an issure -wrt-0 order", with the
+first leg of `neg_le_sub_iff_le_add : -b ≤ a - c ↔ c ≤ a + b`:
+`add_both_sides (b) at h`, then `add_both_sides (c) at h`.
+
+**What he saw.** From `h : -b ≤ a - c`:
+
+- after adding `b`: `h : 0 ≤ a - c + b`;
+- after adding `c`: `h : c ≤ a - c + b + c`. The `- c` and the `+ c`
+  stayed. `exact h` then failed: "Type mismatch: h has type
+  `c ≤ a - c + b + c` but is expected to have type `c ≤ a + b`".
+
+**Cause.** The zero was not the fault; `0 + c` did become `c`. The
+cancelling looks for a term and its negative among the summands, and
+`a - c` is one summand, a subtraction, with `-c` hidden inside it. In a
+file that imports `Subtraction/Rules.lean` the rule set unfolds `a - c`
+to `a + -c` first. `Negation.lean` imports no rules file, so there it
+did not. The same cause as Q421, a second law.
+
+**Done.** `add_both_sides` (and so `subtract_both_sides`) now cites two
+more laws itself, before it cancels: `IsSubEqAddNeg.sub_eq_add_neg`
+and `neg_neg`. The order of its tidy is: read `a - c` as `a + -c` and
+`- -c` as `c`; cancel opposites; remove `0 + x` and `x + 0`.
+
+**After.** The same two steps give `0 ≤ a + -c + b`, then `c ≤ a + b`,
+and `exact h` closes the leg. Also, in that setting:
+`add_both_sides b` on `a - b ≤ c` gives `a ≤ c + b`, and
+`subtract_both_sides (-b)` on `a ≤ -b` gives `a + b ≤ 0` (it gave
+`a + - -b ≤ 0`).
+
+**To know.** A subtraction that does not cancel is now shown as
+`a + -c` after the move, in every file, as it already was where the
+rules are imported. `fold_sub at h` writes it back as `a - c`; `exact h`
+accepts either.
+
+**Checked.** His file has one error left, line 435: the second leg of
+the same lemma, where `exact h` stands with no step before it. So the
+full build does not pass in the checkout. On a throwaway copy of the
+project with that leg filled in: `lake build` success, 278 jobs; all
+20 test files and the flashcard examples, no error; `Subtraction.lean`,
+no error. Conventions: PASS, 305 files. Tests added to
+`tests/BareMoves.lean`. The copy is deleted.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\ZeroOrder.lean`.
+
+### Q427. "negation is complete" (16 December 2026)
+
+**Said.** "negation is complete".
+
+**Checked: yes.**
+
+- `Subtraction/Negation.lean`: no error, no `sorry` warning, 34 lemmas.
+- `#laws` on each of the 34: between 6 and 14 laws, and "No open proof
+  under it" for every one. So nothing below them is a hole either.
+- The `≤` lemmas rest on 6 to 8 laws; the `<` lemmas on 12 to 14
+  (they add `le_total`, `le_antisymm`, `lt_iff_le_not_le` and the
+  cancellation laws).
+- `lake build` in the checkout: success, 278 jobs. All 20 test files
+  and the flashcard examples: no error. Conventions: PASS, 305 files.
+- `proof_status.py --folder Algebra`: 350 with no hole, 292 with a
+  hole, 642 in all (54.5%). At the half-way count of subtraction
+  (Q418) it was 306.
+
+**What it closes elsewhere.**
+
+- `sub_le_sub` and `sub_lt_sub_iff_left` in `Subtraction.lean` rested
+  on the open `neg_le_neg`. Now: no open proof under either.
+- `multiply_both_sides (-1) at h`: no open proof under it.
+- Multiplying by a fraction still rests on open lemmas of the
+  multiplication and division files: `div_pos`,
+  `div_neg_of_neg_of_pos`, `lt_of_le_not_ge`. The negation ones
+  (`neg_pos`, `neg_neg_of_pos`, `neg_le_neg`) are gone from that list.
+
+**Still open in the two files.** One `sorry`, in `Subtraction.lean`:
+the second leg of `lt_sub_iff_add_lt'` (line 263).
+
+**Not committed.** `Negation.lean` and the tactic changes of today are
+in the working tree.
+
+**Evidence.** `C:\Users\wsoll\AppData\Local\Temp\claude\s\240125925956\scratchpad\NegationLaws.lean`.

@@ -223,7 +223,8 @@ rows.
 | Large move | Shapes that use it | Exists today as |
 |---|---|---|
 | The same thing to both sides, then cancel and tidy. In A a term goes across; in B nothing cancels; in C it is used three times | A, both legs; B; C | `add_both_sides c at h`, `subtract_both_sides c at h` |
-| Negate both sides; the comparison turns round. His name: `multiply_inqequality_neg_one at h` | D | no tactic. Today: `subtract_both_sides c at hcd` then `subtract_both_sides d at hcd` turns `c < d` into `-d < -c` |
+| Negate both sides; the comparison turns round. His name: `multiply_inqequality_neg_one at h` | D | `multiply_both_sides (-1) at h`, added 16 December 2026: `a ≤ b` becomes `-b ≤ -a` by his `neg_le_neg` or `neg_lt_neg`, with no `*` needed. Also `subtract_both_sides c at hcd` then `subtract_both_sides d at hcd` |
+| Multiply both sides by a signed fraction. Asked for after subtraction: "we need a multiply (+/_)(p/q) for inequalities and or equations" | multiplication, to come | `multiply_both_sides c at h` with `c` such as `1 / 2`, `-3 / 4`, `-2`; the sign is proved by the new `aim_sign`, and a negative factor turns the comparison round |
 | Two facts into one, by `+`. His name: `add_inequalities h₁ h₂ at h₁` | D | no tactic. Today: `have h := add_lt_add hab hcd`. Prototypes: `add_expressions` (section "The large step") and his form (`ShapeD.lean`) |
 | Close the goal with `h` when the two differ only in order and grouping. Asked for on shape E: "can we make the solver resolve commutative issues?" | E (`le_sub_iff_add_le'`, `sub_le_iff_le_add'`); C by the second way | `exact_comm h`, added to `Aim/Common/AimTactic.lean` on 15 December 2026 |
 | Write `x + -y` as `x - y`, at all places or at a chosen one. Asked for by him after shape C: "I would then want one like nth rw to turn -?'s into - ?'s" | after any of the above, for reading; `exact` does not need it | `fold_sub` and `fold_sub at h`, added to `Aim/Common/AimTactic.lean` on 15 December 2026 at his word ("add fold_sub to AimTactic"); it does all places. `nth_rw 2 [← IsSubEqAddNeg.sub_eq_add_neg] at h` does the second only |
@@ -371,6 +372,13 @@ open proofs under a lemma):
    `c - b ≤ c - a`. The lemma that adds on the left,
    `add_le_add_right hneg c`, gives `c + -b ≤ c + -a`, which `exact`
    takes. So there is a left and a right here, and the move offers one.
+   (`add_both_sides` also left `0 + x` behind in a file that imports no
+   `Rules.lean`, such as `Negation.lean`, where the rule set `aim_ring`
+   is empty. At his word, 16 December 2026, it now cites
+   `IsZeroAdd.zero_add` and `IsAddZero.add_zero` itself before it
+   returns. The same day it was given `IsSubEqAddNeg.sub_eq_add_neg`
+   and `neg_neg` too: without them `a - c + b + c` did not cancel,
+   because the cancelling looks for `-c` and `a - c` hides it.)
    Met again on shape E, and answered there with `exact_comm h`, which
    closes the goal up to the order and grouping of sums and products,
    by the type's own commutative and associative laws.
@@ -863,7 +871,7 @@ the first two rows.
 Lean has these; no lemma is needed. Split it (`constructor`); rewrite
 with it (`rw [h]`, replacement for statements); chain it (`calc` with
 `↔`, as the proofs now in `Subtraction.lean` do); turn an implication
-round (`contrapositive`, in `Aim/Common/Tactics.lean`).
+round (`contrapositive`, in `Aim/Common/AimTactic.lean`).
 
 ## What the tactics cite today
 

@@ -29,8 +29,8 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
 
 1. **Common** (`namespace Aim.Common`)
    - [`Aim/Common/Common.lean`](Aim/Common/Common.lean) — Project-wide foundations, universe conventions, and the `lemma`, `proposition`, `corollary` and `exercise` keywords.
-   - [`Aim/Common/Tactics.lean`](Aim/Common/Tactics.lean) — Project-owned `contrapositive` (goal or `at h`), plus `nth_rewrite`, `nth_rw` and `push_neg` (with its `@[push]` attribute) adapted from Mathlib with attribution and the [Apache-2.0 license](Aim/Common/LICENSE). Imported by `Common`; requires only Lean, not Mathlib.
-   - [`Aim/Common/AimTactic.lean`](Aim/Common/AimTactic.lean) — The project's own arithmetic tactics (`aim_sub_order`, `aim_order`, `aim_algebra`, the single steps such as `add_both_sides` and `cancel_add`) and `help?`, which suggests a step. They use the lemmas tagged in the `Rules.lean` files under `Aim/Algebra/Theorems/OrderedField/`.
+   - [`Aim/Common/Tactics.lean`](Aim/Common/Tactics.lean) — `nth_rewrite`, `nth_rw` and `push_neg` (with its `@[push]` attribute) adapted from Mathlib with attribution and the [Apache-2.0 license](Aim/Common/LICENSE). Imported by `Common`; requires only Lean, not Mathlib.
+   - [`Aim/Common/AimTactic.lean`](Aim/Common/AimTactic.lean) — The project's own tactics: `contrapositive` (goal or `at h`), the arithmetic tactics (`aim_sub_order`, `aim_order`, `aim_algebra`, the single steps such as `add_both_sides` and `cancel_add`) and `help?`, which suggests a step. They use the lemmas tagged in the `Rules.lean` files under `Aim/Algebra/Theorems/OrderedField/`.
    - [`Aim/Common/conventions.json`](Aim/Common/conventions.json) and [`Aim/Common/Notation.tex`](Aim/Common/Notation.tex) — Notation, naming and conventions; see [Notation and conventions](#notation-and-conventions).
 2. **Identity and Equality** (class `Aim.Identity`; the mathematics-facing development, with Lean's `=` as the identity everything uses)
    - [`Aim/IdentityAndEquality/Interface/Identity.lean`](Aim/IdentityAndEquality/Interface/Identity.lean) — Identity characterized by Leibniz's law.

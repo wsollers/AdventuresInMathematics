@@ -269,8 +269,9 @@ lemma lt_sub_iff_add_lt' {X : Type u}
     subtract_both_sides (-a) at hbcma
     exact_comm hbcma
   . --
-
-    sorry
+    intro h
+    subtract_both_sides (a) at h
+    exact_comm h
 
 /-- A subtracted term on the left of `<` moves to the right, where it is
 added in front.
