@@ -22747,3 +22747,241 @@ clear `Field.lean` before step 3 or as its lemmas are needed.
 
 **Counts** (`python scripts/proof_status.py --folder Algebra`): 381
 proved, 265 holes, 646, 59.0%.
+
+### Q450. "what is next proof debt" (16 December 2026)
+
+**State read from the files.** Since Q449 he has closed three files
+(commit `0cf16ce`):
+
+- `Addition/AdditionSigns.lean`: 36 of 36.
+- `Aim/OrderTheory/Orders/Preorder.lean`: 14 of 14.
+- `Multiplication/Multiplication.lean`: 13 of 13.
+
+`lake build` succeeds, 282 jobs. `#laws` on the 69 proved lemmas of
+`Addition.lean`, `AdditionSigns.lean`, `Multiplication.lean` and
+`Signs.lean`: "No open proof under it" for every one. So nothing he has
+proved in the ordered field rests on a hole.
+
+**Next: `Multiplication/Signs.lean`, 28 holes** (8 proved). In the
+order of the file:
+
+- `lt_add_one`.
+- The sign of a product as an "exactly when": `mul_pos_iff`,
+  `mul_neg_iff`, `mul_nonneg_iff`, `mul_nonpos_iff`; and the weak cases
+  `mul_nonpos_of_nonneg_of_nonpos`, `mul_nonpos_of_nonpos_of_nonneg`,
+  `mul_nonneg_of_nonpos_of_nonpos`;
+  `pos_and_pos_or_neg_and_neg_of_mul_pos`, `pos_iff_pos_of_mul_pos`.
+- Squares: `mul_self_le_mul_self`, `mul_self_lt_mul_self`, and the two
+  `..._iff`.
+- Against `1`: `le_mul_of_one_le_right` and `_left`,
+  `mul_le_of_le_one_right` and `_left`, the four with `lt`,
+  `one_le_mul_of_one_le_of_one_le`, `mul_le_one₀`,
+  `one_lt_mul_of_le_of_lt`, `one_lt_mul_of_lt_of_le`,
+  `mul_lt_one_of_nonneg_of_lt_one_left` and `_right`.
+
+**After it.** `Division/Inverse.lean` 26, `Division/Division.lean` 38,
+`Division/Halves.lean` 15, `AbsoluteValue/AbsoluteValue.lean` 37.
+
+**Below the order, still open.** `Theorems/Field.lean` 56 holes,
+`Theorems/Operation.lean` 32, `Theorems/Divisibility.lean` 14. The
+inverse and division files will cite `Field.lean` (`inv_inv`,
+`inv_one`, `mul_inv`, `eq_inv_of_mul_eq_one_right` are holes there), so
+`Field.lean` is best cleared before `Inverse.lean`, not after.
+
+### Q451. "does lean let you have a hypothesis like: lower val < b = c < upper val ... without ands" (16 December 2026)
+
+**Said.** "does lean let you have a hypothesis like : lower val < b = c
+< upper val and have it without ands . Reason I am asking is for doing
+bounding work on limits".
+
+**Answer.** No, not as a statement. `h : a < b < c` does not parse:
+"unexpected token '<'; expected ')'" (checked in a scratch file). `<`
+takes two terms and does not chain. Mathlib is the same.
+
+**What Lean has in its place.**
+
+1. **The "and".** `h : lo < b ∧ b < hi`. Take it apart once with
+   `obtain ⟨hlo, hhi⟩ := h`, or use `h.1` and `h.2`.
+2. **The interval.** `h : b ∈ Ioo lo hi`. It is the "and" under one
+   name. The project has it: `Ioo` and `Icc` in
+   `Aim/OrderTheory/Intervals.lean`, with `mem_Ioo_iff : x ∈ Ioo a b ↔
+   a < x ∧ x < b` and `mem_Icc_iff`. This is the form Mathlib uses for
+   bounds.
+3. **`calc`, inside a proof.** A chain can be written there:
+
+   ```lean
+   calc lo < b := h1
+     _ = c := h2
+     _ < hi := h3
+   ```
+
+   It proves `lo < hi`, the two ends only. It does not keep the middle
+   facts as a hypothesis. Checked: it compiles.
+4. **For limits, the absolute value.** `abs (x - a) < ε` is the bound
+   `a - ε < x ∧ x < a + ε` under one name. In the project
+   `abs_sub_le_iff` is stated in `AbsoluteValue.lean` (a hole today):
+   `abs (x - y) ≤ z ↔ x - y ≤ z ∧ y - x ≤ z`.
+
+**A notation of our own is possible.** Tried in scratch: a syntax rule
+that reads `lo < b < hi` as `lo < b ∧ b < hi`, and one for
+`lo ≤ b < hi`. Both parse and the plain `a < b` still parses. Two
+limits:
+
+- the InfoView shows the "and" (`h : lo ≤ b ∧ b < hi`), not the chain;
+- each mix of `<`, `≤`, `=` and each length needs its own rule, or one
+  general program. A chain with `=` in the middle, as in his example,
+  was not tried.
+
+Not put in the project. Not asked.
+
+### Q452. "the and isn't the problem. Its the justification." (16 December 2026)
+
+**Said.** "the and isn't the problem. Its the justification. like if I
+am setting something to be less than a new upper bound. Like say i had
+an equality a = b. and an inequlaity b < c , but I wanted to bound it
+for abs value reasons or eps-delata reasons or what ever to say c < K.
+and then say a < K."
+
+**I answered the wrong question in Q451.** He does not want a chained
+statement. He wants a chain of steps, each with its reason, that ends
+in the bound.
+
+**Answer: `calc`.** Each line is one link and its reason. Lean joins
+the links.
+
+```lean
+example {F : Type u} [OrderedField F] {a b c K : F}
+    (h1 : a = b) (h2 : b < c) (h3 : c < K) : a < K := by
+  calc a = b := h1
+    _ < c := h2
+    _ < K := h3
+```
+
+Checked in a scratch file with the project's `OrderedField`: it
+compiles.
+
+**What to know about it.**
+
+- `_` stands for the right side of the line above.
+- The reason after `:=` is any proof: a hypothesis, a lemma applied to
+  terms, or `by` and a block of tactics.
+- `=`, `≤` and `<` mix. The result is `<` if one link is `<`, and `≤`
+  if none is. Checked: `=`, `≤`, `<`, `≤` gives `a < K`. The joining is
+  done by the `Trans` instances in
+  `Aim/OrderTheory/Orders/Preorder.lean` (after line 161) and by core
+  Lean for `=`.
+- A new bound is introduced by writing it: the line `_ < K := h3` is
+  where `K` enters. If `c < K` is not a hypothesis yet, its proof goes
+  there after `by`.
+- To keep the result for later steps:
+  `have hK : a < K := by` and the `calc` beneath it.
+
+**The same with no `calc`.** One lemma per link:
+`have hac : a < c := lt_of_eq_of_lt h1 h2` and then
+`exact lt_trans hac h3`. `calc` is those lemmas, chosen by Lean.
+(`lt_of_eq_of_lt` is one he proved today in `Preorder.lean`.)
+
+**The shape of an ε proof** is this chain. Not compiled; the lemma
+names in it are the usual ones and two are holes in the project today:
+
+    calc abs (s + t - (L + M))
+        = abs ((s - L) + (t - M)) := by ...      -- rearrange
+      _ ≤ abs (s - L) + abs (t - M) := ...       -- triangle inequality
+      _ < ε / 2 + ε / 2 := ...                   -- the two given bounds
+      _ = ε := ...                               -- two halves
+
+### Q453. "Like this:" and a picture of a bounding chain (16 December 2026)
+
+**Shown.** A picture of a worked bound: to get `(x + 1) / (x + 2)`
+within `1/10` of `1/2`, take `|x| < 1/5`. The chain in it:
+
+    |(x+1)/(x+2) - 1/2| = |(2(x+1) - (x+2)) / (2(x+2))|
+                        = |x| / (2|x+2|)
+                        ≤ |x| / 2            (a choice: |x+2| ≥ 1)
+                        < (1/5) / 2
+                        = 1/10
+
+**Opinion on the mathematics.** It is right. `|x| < 1` gives
+`x + 2 > 1`, so the denominator is not zero and `|x + 2| ≥ 1`. The
+equalities are algebra; the `≤` is the one place a bound is chosen.
+
+**In Lean this is one `calc`.** Each line of the picture is one line,
+with its reason after `:=`. Shape checked in a scratch file with the
+project's `OrderedField`: it is accepted, and the chain of `=`, `=`,
+`≤`, `<`, `=` gives the `<` of the statement. The reasons were left
+open in the scratch.
+
+```lean
+example {F : Type u} [OrderedField F] {x : F} (hx : abs x < 1 / 5) :
+    abs ((x + 1) / (x + 2) - 1 / 2) < 1 / 10 := by
+  have h1 : abs x < 1 := by ...
+  have hden : 1 < x + 2 := by ...
+  calc abs ((x + 1) / (x + 2) - 1 / 2)
+      = abs ((2 * (x + 1) - (x + 2)) / (2 * (x + 2))) := by ...
+    _ = abs x / (2 * abs (x + 2)) := by ...
+    _ ≤ abs x / 2 := by ...
+    _ < (1 / 5) / 2 := by ...
+    _ = 1 / 10 := by ...
+```
+
+**The reason for each line, and where its lemma is.** By name only; the
+exact statements were not matched.
+
+| Line | Reason | Lemma to look at | File, state |
+|---|---|---|---|
+| 1 | common denominator | `div_sub_div` | `Theorems/Field.lean`, hole |
+| 2 | the top is `x`; absolute value of a quotient | `abs_div` | `AbsoluteValue.lean` |
+| 3 | a larger denominator gives a smaller fraction | `div_le_div_of_nonneg_left` | `Division/Division.lean`, hole |
+| 4 | `hx`, both sides divided by `2` | `div_lt_div_of_pos_right` | `Division/Division.lean`, hole |
+| 5 | arithmetic | `div_div` | `Theorems/Field.lean`, hole |
+
+**What it shows about the order of work.** An ε proof is built from
+`Field.lean`, `Division.lean` and `AbsoluteValue.lean`. All three are
+proof debt today (56, 38 and 37 holes).
+
+**Picture's source.** Not stated; treated as an opinion from elsewhere.
+No decision is recorded from it.
+
+### Q454. "i keep forgetting rcases syntax" (16 December 2026)
+
+**His line**, in `mul_pos_iff` (`Multiplication/Signs.lean`), after
+`intro h`:
+
+    rcases (0 < a * b) with hpos | hneg
+
+**What is wrong.** `rcases` takes a proof, not a statement.
+`(0 < a * b)` is a statement. And a proof must be of something with
+cases in it: an "or", an "and", a "there exists". `h : 0 < a * b` is one
+fact and has no cases.
+
+**The rule.**
+
+    rcases  <a proof>  with  <a pattern>
+
+| The proof is of | Pattern | Example |
+|---|---|---|
+| `p ∨ q` | `hp \| hq` (two goals) | `rcases h with hp \| hq` |
+| `p ∨ q ∨ r` | `hp \| hq \| hr` (three goals) | `rcases lt_trichotomy a 0 with hneg \| hzero \| hpos` |
+| `p ∧ q` | `⟨hp, hq⟩` (one goal) | `rcases h with ⟨hp, hq⟩` |
+| `∃ x, p x` | `⟨x, hx⟩` | `rcases h with ⟨x, hx⟩` |
+| mixed | nest them | `rcases h with ⟨hp, hq⟩ \| hr` |
+| an equation to substitute | `rfl` in its place | `rcases h with ⟨n, rfl, hpos⟩` |
+
+`|` is for "or": one name per case. `⟨ , ⟩` is for "and" and "there
+exists": one name per part. The brackets are typed `\<` and `\>`.
+
+**Where the "or" comes from here.** No hypothesis is an "or", so a
+lemma supplies one: the sign of `a`.
+
+    rcases lt_trichotomy a 0 with hneg | hzero | hpos
+
+`lt_trichotomy a b : a < b ∨ a = b ∨ b < a` is proved in
+`Aim/OrderTheory/Orders/TotalOrder.lean`, line 51. Checked in a scratch
+file: three goals, with `hneg : a < 0`, `hzero : a = 0`, `hpos : 0 < a`,
+and `h : 0 < a * b` kept in each.
+
+Others that give an "or": `le_total a b : a ≤ b ∨ b ≤ a` (proved);
+`lt_or_ge`, `le_or_gt`, `lt_or_gt_of_ne`, `eq_or_lt_of_le` (stated,
+holes today).
+
+**The rest of the proof is his.** Not written.
