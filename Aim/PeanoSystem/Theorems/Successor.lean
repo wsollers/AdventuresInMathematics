@@ -63,7 +63,7 @@ theorem succ_ne_self {N : Type u} [PeanoSystem N] (n : N) :
   apply PeanoSystem.induction (fun k : N => succ k ≠ k)
   · -- base case: succ base ≠ base
     show succ (PeanoSystem.base : N) ≠ PeanoSystem.base
-    have hans := PeanoSystem.base_not_succ n
+    exact succ_ne_base base
   · -- step: from succ k ≠ k to succ (succ k) ≠ succ k
     intro k ih
     show succ (succ k) ≠ succ k
@@ -72,6 +72,7 @@ theorem succ_ne_self {N : Type u} [PeanoSystem N] (n : N) :
 /-- **Feferman, Theorem 3.3.** Every element is the base or a successor. -/
 theorem eq_base_or_exists_succ {N : Type u} [PeanoSystem N] (n : N) :
     n = base ∨ ∃ m : N, succ m = n := by
+
   sorry
 
 /-- An element other than the base is a successor. -/

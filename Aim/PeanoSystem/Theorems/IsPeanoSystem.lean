@@ -38,6 +38,7 @@ universe u
 theorem IsPeanoSystem.start_mem {X : Type u} {S : Set X} {f : X → X} {a : X}
     (h : IsPeanoSystem S f a) :
     a ∈ S := by
+
   sorry
 
 /-- The carrier of a Peano system is closed under the step. -/
