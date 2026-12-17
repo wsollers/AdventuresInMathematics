@@ -1,4 +1,5 @@
 import Aim.Induction.GeneratedSet
+import Aim.Induction.GeneratedFrom
 
 /-! Checks for generated sets: what `generatedSet` denotes, and that the two
 definitions have the shape their statements use. These check definitions,
@@ -31,3 +32,16 @@ example {X : Type u} (F : Aim.Set X → Aim.Set X) (hF : ∀ S : Aim.Set X, F S 
 -- The generated set is a set of elements of the same type.
 example {X : Type u} (F : Aim.Set X → Aim.Set X) : Aim.Set X :=
   Aim.generatedSet F
+
+-- ## Generated from a start along a step
+
+-- The set generated from `a` along `R` is a generated set: its operator is
+-- one step from a set.
+example {X : Type u} (a : X) (R : Aim.Relation X X) :
+    Aim.generatedFrom a R = Aim.generatedSet (Aim.stepFrom a R) := by
+  rfl
+
+-- One step from `S` is the start together with what `R` reaches from `S`.
+example {X : Type u} (a : X) (R : Aim.Relation X X) (S : Aim.Set X) :
+    Aim.stepFrom a R S = {y | y = a ∨ ∃ x : X, x ∈ S ∧ (x, y) ∈ R} := by
+  rfl

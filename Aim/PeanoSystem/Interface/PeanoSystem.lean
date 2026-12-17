@@ -6,7 +6,11 @@ map satisfying the three Peano axioms. The interface does not say what the
 base element is called: a zero-based system names it `0`, a one-based system
 names it `1`. That choice belongs to the number system built on top.
 
-Source: Feferman, *The Number Systems*, Chapter 3.
+The class is Feferman's Definition 3.1. His Axiom 3.2, that at least one
+Peano system exists, is not assumed here. A construction satisfies it by
+giving an instance of this class; see `Theorems/Existence.lean`.
+
+Source: Feferman, *The Number Systems*, Chapter 3, p. 65.
 -/
 
 namespace Aim

@@ -1,5 +1,6 @@
 import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
 import Aim.NumberSystems.NaturalNumbers.Constructions.LeanNat.LeanNat
+import Aim.PeanoSystem.Theorems.Existence
 
 /-!
 # Lean's natural numbers satisfy the contract
@@ -24,6 +25,17 @@ The fields are exercises for the learner.
 
 Every other law of arithmetic and of the order is proved from the contract
 and not here.
+
+The certificate contains a Peano system, so it is also the witness that a
+Peano system exists. At the end of the file:
+
+* `LeanNat.isPeanoSystem`: the Peano certificate as a triple,
+  `(Set.univ, Nat.succ, Nat.zero)`.
+* `LeanNat.exists_isPeanoSystem`: a Peano triple exists.
+* `LeanNat.exists_peanoSystem`: the same for the class.
+
+The first two cite `PeanoSystem.isPeanoSystem` and are as proved as that
+theorem. The third cites only the certificate.
 -/
 
 namespace Aim
@@ -125,5 +137,23 @@ instance : NaturalNumbers LeanNat where
     . -- (⇐) not b ≤ a gives a < b
       intro hboth
       exact Nat.lt_of_not_le hboth.2
+
+/-- **The Peano certificate of `LeanNat`, as a triple.** All of `LeanNat`,
+with `Nat.succ` as the step and `Nat.zero` as the start, is a Peano
+system. -/
+theorem LeanNat.isPeanoSystem :
+    IsPeanoSystem (Set.univ : Set LeanNat) Nat.succ Nat.zero := by
+  exact PeanoSystem.isPeanoSystem (N := LeanNat)
+
+/-- **Feferman's Axiom 3.2, as a theorem, for triples.** There exists at
+least one Peano system: the triple of `LeanNat.isPeanoSystem`. -/
+theorem LeanNat.exists_isPeanoSystem :
+    ∃ (X : Type) (S : Set X) (f : X → X) (a : X), IsPeanoSystem S f a := by
+  exact ⟨LeanNat, Set.univ, Nat.succ, Nat.zero, LeanNat.isPeanoSystem⟩
+
+/-- **Feferman's Axiom 3.2, as a theorem, for the class.** There exists at
+least one Peano system: `LeanNat` is one, by the certificate above. -/
+theorem LeanNat.exists_peanoSystem : ∃ N : Type, Nonempty (PeanoSystem N) := by
+  exact PeanoSystem.exists_of_instance LeanNat
 
 end Aim
