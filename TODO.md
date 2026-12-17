@@ -980,8 +980,10 @@ Listing an item does not authorize work on it in an unrelated task.
   met them in formal concept analysis. Nothing is built for this item.
 - **State on 16 December 2026:**
   - the neighbour relation exists once, for the lattice work:
-    `IsLowerNeighbour x y` (`x < y` and no `z` with `x < z < y`) in
-    [Lattices/CompleteLattice.lean](Aim/OrderTheory/Lattices/CompleteLattice.lean);
+    `IsLowerNeighbour x y` (`x < y` and no `z` with `x < z < y`), in a
+    file that was parked the same day (FCA-001):
+    [Parked/FormalConceptAnalysis/CompleteLattice.lean](Parked/FormalConceptAnalysis/CompleteLattice.lean).
+    So nothing under `Aim/` defines a neighbour;
   - `DenselyOrdered` in [Between.lean](Aim/OrderTheory/Between.lean);
   - `IsChain` and `IsAntichain` in [Chains.lean](Aim/OrderTheory/Chains.lean);
   - `Iic`, `Ici` and `Icc` in [Intervals.lean](Aim/OrderTheory/Intervals.lean).
@@ -1017,7 +1019,7 @@ Listing an item does not authorize work on it in an unrelated task.
   his words were "at some point in the future".)
 - **Dependencies:** a notion of finite set for the length, the width and
   the statement about a finite order (CARD-001). LAT-001 is where
-  `IsLowerNeighbour` is today.
+  `IsLowerNeighbour` was; it is parked under FCA-001.
 - **Context:** notes Q461 and Q462.
 
 ## BND-001 — The algebra of bounds and extrema, proved directly
@@ -1551,10 +1553,58 @@ Listing an item does not authorize work on it in an unrelated task.
   lists "Bounds and extrema of the eight kinds of interval" under order
   theory.
 
+## FCA-001 — Formal concept analysis: parked, to come back section by section
+
+- **Status:** deferred (parked 16 December 2026).
+- **What happened:** on 16 December 2026 another session added, in commit
+  `0cf16ce`, four files after Ganter and Wille, *Formal Concept Analysis*,
+  chapter 0 and chapter 1 through §1.2: five new types, 71 theorems of
+  which 68 were holes, and 27 further `sorry`s inside definitions and
+  instances. The user (16 December 2026): "I wanted to start studying the
+  formal concept analysis, I didn't want to drop a whole new family of
+  types. Does the code match our standards". The review (note Q464) found
+  that it builds and passes the conventions check and does not meet the
+  rules the check does not test. To "Park all four files (out of the
+  build ...) and bring definitions back one section at a time as he
+  reads, written to the rules" he said: "Park them".
+- **Where it is:** [Parked/](Parked/README.md), folder
+  `Parked/FormalConceptAnalysis/`: `CompleteLattice.lean`,
+  `GaloisConnection.lean`, `FormalConceptAnalysis.lean`,
+  `ContextReduction.lean`, `SourceCoverage.md`. Contents unchanged apart
+  from `import` lines. The two aggregators were deleted. `lakefile.lean`
+  has a second library, `Parked`, that is not a default target.
+- **Scope of the item:** as he reads a section of the book, its
+  definitions and statements come back under `Aim/`, written to the
+  rules: own type binders; docstring with the English statement and the
+  formal line; one statement per lemma; no `sorry` inside a definition or
+  an instance; names looked up in the pinned Mathlib, no Greek letters or
+  abbreviations; tactic-mode proofs; a test. He writes the proofs.
+- **Decisions that are his and are open:** whether a context holds the
+  sets `G` and `M` inside two types (the book, and the parked code) or is
+  two types and a relation (Mathlib's `Concept α β r`); whether a complete
+  lattice holds `sSup` and `sInf` as data (LAT-001); where the closure
+  operator on an ordered set goes beside
+  [ClosureSystem.lean](Aim/OrderTheory/ClosureSystem.lean).
+- **Completion condition:** to be set when the first section comes back.
+- **Revisit trigger:** he starts reading Ganter and Wille, or names a
+  section to bring back.
+- **Evidence of the parking (16 December 2026):** `lake build` succeeds
+  (277 jobs) with nothing under `Aim/` importing the parked files;
+  `lake build Parked` succeeds (31 jobs); the 22 test files, the flashcard
+  examples and the root sketches compile with no error;
+  `python scripts/check_conventions.py` passes (306 files).
+  `python scripts/proof_status.py`: 828 proved, 551 holes, 1379, 60.0%
+  (before: 831, 622, 1453, 57.2%). `site/proof-map/data.json` regenerated.
+  Notes Q464, Q465.
+
 ## LAT-001 — Lattices in order theory
 
-- **Status:** partially implemented for formal concept analysis. The wider lattice program remains deferred.
-- **Evidence:** [complete lattices](Aim/OrderTheory/Lattices/CompleteLattice.lean) and [the FCA source audit](Aim/FormalConceptAnalysis/SourceCoverage.md) cover bounds, irreducibles, density, and the distributive and modular laws used or introduced by Ganter and Wille through §1.2.
+- **Status:** deferred. (From 16 December 2026, commit `0cf16ce`, this
+  line read "partially implemented for formal concept analysis": another
+  session had added `Aim/OrderTheory/Lattices/CompleteLattice.lean`. The
+  file was parked the same day at the user's word, FCA-001, and is now
+  [Parked/FormalConceptAnalysis/CompleteLattice.lean](Parked/FormalConceptAnalysis/CompleteLattice.lean).
+  Nothing under `Aim/` defines a lattice.)
 - **Scope:** lattices as a subfolder of order theory,
   `Aim/OrderTheory/Lattices/`, with its aggregator
   `LatticesAggregator.lean`: lattice, complete lattice, distributive
@@ -4127,6 +4177,15 @@ Listing an item does not authorize work on it in an unrelated task.
   considerably, with no backlog item and no authorization to implement). It
   reads [the arithmetic structure ladder](architecture/arithmetic-structure-ladder.md),
   pushed from a web session the same day, against the repository.
+- [The order to do the open proofs in](architecture/proof-order.md) (recorded
+  16 December 2026 on the user's instruction, "Save it"; a snapshot of 554
+  open declarations in 53 files, with no backlog item and no authorization
+  to prove or to move a lemma).
+- [Proof log](notes/proof-log/README.md) (started 16 December 2026 on the
+  user's instruction: the rigorous English proof of each open theorem,
+  written before its Lean, in the order of the file above. Entry 1 is
+  [`recursion`](notes/proof-log/recursion.md), Feferman's Theorem 3.4; its
+  Lean proof is open, and IND-001 is unchanged).
 - [Project map and deferred real-number constructions](README.md).
 
 ## STYLE-001 — Bullet comments and hypothesis names in the proofs under `Aim/`
@@ -4209,6 +4268,10 @@ Listing an item does not authorize work on it in an unrelated task.
   `wsollers/wsollers.github.io`, whose deploy step copies `site/proof-map/`
   and whose landing page links to it. The deploy run succeeded, and the live
   page loaded the 2,147 declarations with no error.
-- **Open question:** the data are regenerated by hand. Whether CI should
-  regenerate and commit them, as the ordered-field PDF workflow does, is not
-  decided.
+- **Regeneration (16 December 2026, on the user's "Add the workflow"):**
+  [proof-atlas.yml](.github/workflows/proof-atlas.yml) builds the project
+  after a push to `main` that changes a Lean file, writes the data again, and
+  commits the file when it has changed, as the ordered-field PDF workflow
+  does. Pushed that day as commit `10010c3`. Its first run succeeded and
+  committed the data as `7acb143` (2,171 declarations, 645 with an open
+  proof).

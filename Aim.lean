@@ -25,7 +25,6 @@ import Aim.BanachSpaces.BanachSpacesAggregator
 import Aim.Analysis.AnalysisAggregator
 import Aim.DifferentialEquations.DifferentialEquationsAggregator
 import Aim.LieTheory.LieTheoryAggregator
-import Aim.FormalConceptAnalysis.FormalConceptAnalysisAggregator
 
 /-!
 # Adventures in Mathematics (`aim`)

@@ -23584,3 +23584,205 @@ built: lowering the multiplication lemmas to
 `[CommRing X] [LinearOrder X] [IsStrictOrderedRing X]` is a change of
 binders, like the one done for addition on 15 December. Item 3 is one
 instance, three lines, once he has proved `exists_between`.
+
+### Q464. "review the lattice code that got put into OrderTheory ... Does the code match our standards" (16 December 2026)
+
+**Said.** "review the lattice code that got put into OrderTheory. I
+wanted to start studying the formal concept analysis, I didn't want to
+drop a whole new family of types. Does the code match our standards".
+
+**Answer: no.** It builds and passes the conventions check, and it does
+not follow the house rules the check does not test. It is also far more
+than a start. Nothing was changed.
+
+**What came in** (commit `0cf16ce`, 16 December 2026, from another
+session; a first 16 lines in `cbf33a0`):
+
+| File | Lines | Types and definitions | Theorems | Declarations Lean marks `sorry` |
+|---|---:|---:|---:|---:|
+| `OrderTheory/Lattices/CompleteLattice.lean` | 160 | 1 class, 25 defs | 5 | 6 |
+| `OrderTheory/GaloisConnection.lean` | 153 | 2 structures, 4 defs | 14 | 16 |
+| `FormalConceptAnalysis/FormalConceptAnalysis.lean` | 309 | 2 structures, 11 defs, 3 instances | 33 | 41 |
+| `FormalConceptAnalysis/ContextReduction.lean` | 195 | 15 defs | 19 | 22 |
+
+New types: `CompleteLattice` (a class with data), `AntitoneGaloisConnection`,
+`ClosureOperator`, `FormalContext`, `FormalConcept`. 71 theorems, 68 of
+them holes; 85 declarations use `sorry` by Lean's count. Ganter and
+Wille chapter 0 and chapter 1 through context reduction.
+
+**Passes.** Builds. No Mathlib. Flat `namespace Aim`, sub-namespaces only
+for types. Sets uppercase. Each item names its definition or proposition
+in Ganter and Wille. `completeLatticeOfInf` is Mathlib's name.
+
+**Fails, by rule.**
+
+1. *Every theorem writes `{X : Type u}` itself.* 8 of 71 do. The rest
+   take `L`, `P`, `Q`, `φ`, `ψ`, `Obj`, `Attr` and the context `K` from
+   six `variable` lines.
+2. *English statement and the formal line in the docstring.* None has
+   the formal line. 45 of 134 declarations have no docstring. One
+   docstring ("Definitions 12 and 13") is written over three `def`s and
+   belongs to the first only.
+3. *Small named lemmas.* Six theorems are conjunctions of three to six
+   statements: `irreducible_iff_unique_neighbour`, `bounds_of_closures`,
+   `iff_antitone_extensive`, `duality_on_fixed_points`,
+   `exists_unique_of_galois`, `adjoint_of_preserves_infima`.
+4. *Proof holes are theorems the learner can see and count.* 15
+   definitions and instances hold 27 `sorry`s inside them:
+   `instance : PartialOrder K.FormalConcept` has all four laws `sorry`
+   and `instance : CompleteLattice K.FormalConcept` is built on it;
+   `objectConcept g hg` passes `(by sorry)` for `{g} ⊆ K.G`.
+   `proof_status.py` counts theorems, so it does not see them.
+5. *Names.* Greek in lemma names: `le_ψ_φ`, `φ_ψ_φ`, `antitone_φ`,
+   `ψ_φ_ψ`. Abbreviations: `objDeriv`, `attrDeriv`, `gc`, `cl`, `idemp`.
+   No lookup against Mathlib is recorded. Mathlib has `CovBy` for
+   `IsLowerNeighbour`, `SupIrred` / `InfIrred` for `IsJoinIrreducible` /
+   `IsMeetIrreducible`, `upperPolar` / `lowerPolar` for the derivations,
+   `Concept` for `FormalConcept`, `le_u_l`, `u_l_u_eq_u` for the
+   connection lemmas. Mathlib's `GaloisConnection` is the monotone one;
+   it has no antitone structure.
+6. *Tactic-mode proofs.* `derivation_galois` is a term.
+7. *Backlog.* No entry for formal concept analysis. LAT-001 was
+   "deferred" with a revisit trigger (measure theory, or a second use
+   of a fixed point); the same commit changed it to "partially
+   implemented". No request of his is quoted there.
+8. *Tests.* None.
+9. *Prove before scaffolding* (his rule): 68 holes were stated ahead of
+   the reading.
+
+**Design points, his to decide.**
+
+- `FormalContext` holds `G : Set Obj` and `M : Set Attr` inside types.
+  So nearly every theorem carries `hA : A ⊆ K.G`, and the file has a
+  second, subtype form (`carrierIncidence`) with two bridge theorems.
+  Mathlib's `Concept α β r` uses the two types and a relation, nothing
+  else. The book's form is the first.
+- `CompleteLattice` holds `sSup` and `sInf` as data, beside
+  `IsOrderComplete` (a `Prop`). `meet`, `join`, `IsDistributive`,
+  `IsModular` are defined on a complete lattice only; `IsLattice` is a
+  separate `Prop` with no operations. LAT-001's design is not set.
+- `ClosureOperator` is in `GaloisConnection.lean`; `ClosureSystem.lean`
+  (ORD-002) is not joined to it. `bounds_of_closures` is about closure
+  systems and sits in `namespace CompleteLattice`.
+- `OrderTheoryAggregator.lean` imports both files, so every consumer of
+  order theory loads them. `Aim.lean` imports the new subject.
+
+**Not checked.** The statements were read for sense; none looked false.
+They were not compared with the pages of Ganter and Wille.
+
+**Effect on the debt.** By `proof_status.py`: 52 holes in
+`FormalConceptAnalysis`, 19 in the two order files. 71 of the
+project's holes came from this commit.
+
+**Opinion.** Park all four files (out of the build, as
+`MetricBallsParked.lean` is) and bring definitions back one section at
+a time as he reads, written to the rules. `IsLowerNeighbour` is the one
+piece another entry (ORD-006) points at; the entry would say "parked".
+
+### Q465. "Park them" and "Show me Mathlib's Concept" (16 December 2026)
+
+**Said.** "Park them", then, while the files were being moved, "Show me
+Mathlib's Concept".
+
+**Parked.** The four files and the audit are in
+`Parked/FormalConceptAnalysis/`, moved with `git mv`, contents unchanged
+apart from `import` lines. The two aggregators were deleted (imports
+only). `Aim.lean` and `OrderTheoryAggregator.lean` no longer import them.
+`Aim/OrderTheory/Lattices/` and `Aim/FormalConceptAnalysis/` are gone.
+
+**Why a folder and a second library, not one root file.** The four
+files import each other. `MetricBallsParked.lean` is one file and is
+checked by `lake env lean`; that does not work for a file that imports
+another file outside the build. So `lakefile.lean` has
+
+    lean_lib Parked where
+      globs := #[.submodules `Parked]
+
+which is not a default target. `lake build` leaves it alone;
+`lake build Parked` checks all four. `Parked/README.md` says so.
+
+**Checked.** `lake build`: success, 277 jobs. `lake build Parked`:
+success, 31 jobs. 22 test files, the flashcard examples,
+`MetricBallsParked.lean`, `CantorBaire.lean` and the Hasse sketch: no
+error. Conventions: PASS, 306 files. Proof count: 828 proved, 551
+holes, 1379 total, 60.0% (before: 831, 622, 1453, 57.2%). The proof
+atlas data was regenerated.
+
+**Backlog.** FCA-001 (new, deferred): comes back section by section as
+he reads. LAT-001 is "deferred" again. ORD-006 says `IsLowerNeighbour`
+is parked.
+
+**Mathlib's `Concept`** (`Mathlib/Order/Concept.lean`, 606 lines, pinned
+copy). There is no context type. Its note says: the type of `r`
+determines `α` and `β` already.
+
+```lean
+variable {α β : Type*} (r : α → β → Prop)
+
+def upperPolar (s : Set α) : Set β :=
+  { b | ∀ ⦃a⦄, a ∈ s → r a b }
+
+def lowerPolar (t : Set β) : Set α :=
+  { a | ∀ ⦃b⦄, b ∈ t → r a b }
+
+structure Concept where
+  extent : Set α
+  intent : Set β
+  upperPolar_extent : upperPolar r extent = intent
+  lowerPolar_intent : lowerPolar r intent = extent
+```
+
+- A concept is four fields: two sets and two equations. No `G`, no `M`,
+  no hypotheses `A ⊆ G`.
+- `upperPolar` is the book's `A′`, `lowerPolar` its `B′`.
+  `upperPolar (· ≤ ·) s = upperBounds s` holds by `rfl`.
+- The Galois connection is one line:
+  `t ⊆ upperPolar r s ↔ s ⊆ lowerPolar r t`.
+- Two concepts with the same extent are equal (`Concept.ext`). The
+  order is carried over from the extents:
+  `instance : PartialOrder (Concept α β r) := .lift _ extent_injective`.
+  So no law of the order is proved by hand.
+- `ofObjects r s`, `ofAttributes r t` make the concept of a set;
+  `ofObject r a`, `ofAttribute r b` of one element.
+  `ofObject r a ≤ ofAttribute r b ↔ r a b`.
+- `instance : CompleteLattice (Concept α β r)` ends the file: the first
+  half of the basic theorem.
+- Sources named: Davey and Priestley; Birkhoff. Not Ganter and Wille.
+
+**Against the parked code.** The parked `FormalContext` holds
+`G : Set Obj`, `M : Set Attr`, `I` and a proof that `I ⊆ G × M`; its
+`FormalConcept` has six fields; nearly every theorem takes `hA : A ⊆
+K.G`. That is the book's form. Mathlib's is the same mathematics with
+the carriers as the two types. Which form the project takes is open in
+FCA-001.
+
+### Q466. His remark: "I didn't think mathlib had concept analysis in it" (16 December 2026)
+
+**Said.** "I didn't think mathlib had concept analysis in it".
+
+**It has one file of it.** `Mathlib/Order/Concept.lean`, 606 lines, 78
+theorems, copyright 2022. Its title is "Formal concept analysis".
+
+**What is there.** The two derivations (`upperPolar`, `lowerPolar`),
+their Galois connection, extents and intents (`IsExtent`, `IsIntent`),
+`Concept`, the concept of a set and of one element, the order, the
+complete lattice, the meets and joins read on extents and intents, and
+the dual: the concept lattice of the reversed relation is the reversed
+lattice (`swapEquiv`). That is Ganter and Wille §1.1 up to the first
+half of the basic theorem.
+
+**What is not there** (searched the file): the second half of the basic
+theorem (which complete lattices are concept lattices, by dense
+labels), clarified and reduced contexts, the arrow relations, double
+foundedness, implications, attribute exploration. So §1.2 onward is not
+in Mathlib.
+
+**Why Mathlib has it at all.** It is used. `Mathlib/Order/Completion.lean`
+builds the Dedekind–MacNeille completion of an order as the concept
+lattice of `≤`: a cut is a concept, the lower set is the extent and the
+upper set is the intent. The only two files of Mathlib that name
+`Concept` are these.
+
+**For the project.** The definitions of §1.1 can take Mathlib's names
+where they obey the naming rule. From §1.2 on there is no Mathlib name
+to match. FCA-001.

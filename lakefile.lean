@@ -11,3 +11,7 @@ package AdventuresInMathematics where
 lean_lib AdventuresInMathematics where
   roots := #[`Aim, `AdventuresInMathematics]
 
+-- Parked files: not part of `lake build`. `lake build Parked` checks them.
+lean_lib Parked where
+  globs := #[.submodules `Parked]
+

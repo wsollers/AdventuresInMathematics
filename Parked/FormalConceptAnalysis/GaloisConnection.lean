@@ -5,7 +5,7 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 import Aim.OrderTheory.Orders.PartialOrder
 import Aim.OrderTheory.Monotone
 import Aim.OrderTheory.Inclusion
-import Aim.OrderTheory.Lattices.CompleteLattice
+import Parked.FormalConceptAnalysis.CompleteLattice
 
 /-!
 # Antitone Galois connections

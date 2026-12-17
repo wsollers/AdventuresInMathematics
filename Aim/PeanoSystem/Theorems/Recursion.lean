@@ -38,6 +38,11 @@ variable {N : Type u} [PeanoSystem N] {X : Type v}
 commuting with successor and `f`. -/
 theorem recursion (a : X) (f : X → X) :
     ∃ g : N → X, g PeanoSystem.base = a ∧ ∀ n, g (succ n) = f (g n) := by
+  constructor
+  . --
+
+    sorry
+  . --
 
     sorry
 

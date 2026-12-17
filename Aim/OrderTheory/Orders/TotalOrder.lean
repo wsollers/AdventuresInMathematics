@@ -94,34 +94,63 @@ the first.
 
   ∀ a b : F,  a < b ∨ b ≤ a -/
 lemma lt_or_ge {F : Type u} [TotalOrder F] (a b : F) : a < b ∨ b ≤ a := by
-  sorry
+  have hans : a ≤ b ∨ b ≤ a := by
+      exact le_total a b
+  rcases hans with hab | hba
+  . -- We know a ≤ b. Check the reverse comparison.
+    by_cases hba : b ≤ a
+    . exact Or.inr hba
+    . exact Or.inl (lt_of_le_not_ge hab hba)
+  . -- We already have b ≤ a.
+    exact Or.inr hba
 
 /-- Any two elements: the first is at most the second, or the second is
 strictly less.
 
   ∀ a b : F,  a ≤ b ∨ b < a -/
 lemma le_or_gt {F : Type u} [TotalOrder F] (a b : F) : a ≤ b ∨ b < a := by
-  sorry
+  rcases lt_or_ge b a with hba | hab
+  . -- hba : b < a proves the right side.
+    exact Or.inr hba
+  . -- hab : a ≤ b proves the left side.
+    exact Or.inl hab
 
 /-- In a total order a strict inequality is one fact: the reverse non-strict
 comparison fails.
 
   ∀ a b : F,  a < b ↔ ¬ b ≤ a -/
 lemma lt_iff_not_ge {F : Type u} [TotalOrder F] {a b : F} : a < b ↔ ¬ b ≤ a := by
-  sorry
+  constructor
+  . -- (⇒) A strict inequality rules out the reverse comparison.
+    intro hab
+    exact not_le_of_gt hab
+  . -- (⇐) The reverse comparison fails, so a < b.
+    intro hba
+    exact lt_of_not_ge hba
 
 /-- Unequal elements are strictly ordered one way or the other.
 
   ∀ a b : F,  a ≠ b → a < b ∨ b < a -/
 lemma lt_or_gt_of_ne {F : Type u} [TotalOrder F] {a b : F}
     (h : a ≠ b) : a < b ∨ b < a := by
-  sorry
+  rcases lt_trichotomy a b with hlt | heq | hgt
+  . exact Or.inl hlt
+  . exact False.elim (h heq)
+  . exact Or.inr hgt
 
 /-- Two elements are unequal exactly when one is strictly less than the other.
 
   ∀ a b : F,  a ≠ b ↔ a < b ∨ b < a -/
 lemma ne_iff_lt_or_gt {F : Type u} [TotalOrder F] {a b : F} :
     a ≠ b ↔ a < b ∨ b < a := by
-  sorry
+  constructor
+  . -- (⇒) Unequal elements are strictly ordered.
+    intro hne
+    exact lt_or_gt_of_ne hne
+  . -- (⇐) Either strict comparison rules out equality.
+    intro h
+    rcases h with hlt | hgt
+    . exact ne_of_lt hlt
+    . exact ne_of_gt hgt
 
 end Aim

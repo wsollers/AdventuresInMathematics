@@ -78,7 +78,7 @@ corollary lt_or_eq_of_le {F : Type u} [PartialOrder F] {a b : F}
   ∀ a b : F,  a ≤ b → a = b ∨ a < b -/
 lemma eq_or_lt_of_le {F : Type u} [PartialOrder F] {a b : F}
     (h : a ≤ b) : a = b ∨ a < b := by
-  sorry
+  exact Or.symm (lt_or_eq_of_le h)
 
 /-- Strict order is non-strict order between unequal elements. -/
 lemma lt_iff_le_and_ne {F : Type u} [PartialOrder F] (a b : F) :

@@ -24,8 +24,8 @@ The named statements are learner exercises wherever their bodies contain `sorry`
 
 ## Modules
 
-- [Lattice definitions and bounds](../OrderTheory/Lattices/CompleteLattice.lean)
-- [Galois connections](../OrderTheory/GaloisConnection.lean)
-- [Closure systems](../OrderTheory/ClosureSystem.lean)
+- [Lattice definitions and bounds](CompleteLattice.lean)
+- [Galois connections](GaloisConnection.lean)
+- [Closure systems](../../Aim/OrderTheory/ClosureSystem.lean)
 - [Formal concepts and representation](FormalConceptAnalysis.lean)
 - [Context reduction and arrows](ContextReduction.lean)

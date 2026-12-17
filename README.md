@@ -200,11 +200,8 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
 21. **Lie Theory** (placeholder)
    - [`Aim/LieTheory/LieTheory.lean`](Aim/LieTheory/LieTheory.lean) — Placeholder; no declarations yet. Source book: John Stillwell, *Naive Lie Theory*.
    - [`Aim/LieTheory/LieTheoryAggregator.lean`](Aim/LieTheory/LieTheoryAggregator.lean) — Aggregator.
-22. **Formal Concept Analysis**
-   - [`Aim/FormalConceptAnalysis/FormalConceptAnalysis.lean`](Aim/FormalConceptAnalysis/FormalConceptAnalysis.lean) — Formal contexts, derivation operators, and the complete lattice of concepts ordered by extent inclusion.
-   - [Context reduction and arrow relations](Aim/FormalConceptAnalysis/ContextReduction.lean) — Clarification, irreducibles, and double foundedness.
-   - [Ganter and Wille source coverage through §1.2](Aim/FormalConceptAnalysis/SourceCoverage.md)
-   - [`Aim/FormalConceptAnalysis/FormalConceptAnalysisAggregator.lean`](Aim/FormalConceptAnalysis/FormalConceptAnalysisAggregator.lean) — Aggregator.
+22. **Formal Concept Analysis** (parked; not part of the build)
+   - [`Parked/`](Parked/README.md) — Parked on 16 December 2026: complete lattices, antitone Galois connections, formal contexts and concepts, and context reduction, after Ganter and Wille through §1.2. `lake build Parked` checks them. Definitions come back under `Aim/` one section at a time as it is read (FCA-001 in `TODO.md`).
 23. **Borrowed** (declarations directly in `namespace Aim`)
    - Functions used before the project can construct them. Each file says what is borrowed and what repays it. No `axiom`.
    - [`Aim/Borrowed/SquareRoot.lean`](Aim/Borrowed/SquareRoot.lean) — `sqrtNonneg`, chosen from the open statement `exists_nonneg_square_root`, and its two properties `sqrtNonneg_spec`.
@@ -305,8 +302,17 @@ python -m http.server 8137 --directory site   # then open http://localhost:8137/
 The data are read from the compiled project by
 [`scripts/ProofMap.lean`](scripts/ProofMap.lean) and are committed, because the
 central site (`wsollers/wsollers.github.io`) copies `site/proof-map/` as it is
-and does not build Lean. Run the first command again after changing the Lean
-sources; nothing regenerates the data automatically.
+and does not build Lean.
+
+The workflow [`proof-atlas.yml`](.github/workflows/proof-atlas.yml) keeps the
+data equal to the sources on `main`. After a push that changes a Lean file it
+builds the project, writes the data again, and commits the file as
+`github-actions[bot]` when it has changed. So `main` can gain a commit you did
+not make: run `git pull --rebase` before the next push. Running the first
+command by hand is still correct and is needed only to see the page locally.
+If a pull stops on a conflict in `data.json`, run the first command again and
+keep its output. The public page follows at the next deploy of the central
+site, which runs daily.
 
 ## Building
 
