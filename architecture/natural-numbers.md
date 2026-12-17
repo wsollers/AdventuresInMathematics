@@ -191,7 +191,10 @@ proved last, in both forms. It was stated on `PeanoSystem` that day, as
 `mem_of_zero_mem_of_succ_mem` is that theorem with `base` written `0`; see
 [Landau on his own one-based system](#landau-on-his-own-one-based-system).
 
-L1 (Theorems 1–3) is not written. It starts when L0 is proved.
+L1 (Theorems 1–3) was stated on 16 December 2026, on `PeanoSystem`, in
+`Aim/PeanoSystem/Theorems/Successor.lean`: `succ_ne_succ`, `succ_ne_self`
+and `existsUnique_succ_eq_of_ne_base`, with five more statements of the
+same group. All eight are learner stubs, each proved in a scratch file.
 
 Each step is definitions, then statements, then proofs, and the next step
 starts when the one before it is proved. None of L0 to L4 needs
@@ -596,6 +599,35 @@ singleton is not the base, and the singleton is injective.
    of Landau's Theorems 4 and 28, or from the iteration theorem. So this
    certificate is where the existence half is used.
 
+**The certificate comes in two stages** (16 December 2026). The
+constructions stay side by side under `Constructions/`, as `LeanNat` and
+`Zermelo` are now, and the Peano folder gets no `Constructions/` of its
+own: every construction is built to be a number system, and its
+certificate contains the Peano one. `LeanNat` gives its certificate in one
+step, because `Nat` already has `+`. A set-based construction cannot: it
+has no `+` until it is a Peano system. So it certifies in the same folder
+in two files.
+
+1. `Satisfies/PeanoSystem.lean`: the Peano certificate as a triple,
+   `IsPeanoSystem S f a`, with `S` the set of numerals. The carrier is a
+   set here and not a type, which is what the triple is for. This is where
+   the axiom of infinity is used, as a field of the set theory interface
+   (SET-002) and not as a Lean `axiom`. Existence is then immediate, with
+   the triple as the witness.
+2. `Satisfies/NaturalNumbers.lean` (or `CountingNumbers.lean`): `+`, `*`
+   and the rest, built on the first stage.
+
+*Checked in a scratch file* on a small inductive type standing in for the
+construction: the Peano certificate alone gives existence with no axioms;
+addition defined by `recurse` on it gives a `NaturalNumberAddition`
+certificate whose Peano system is the first stage by `rfl`, and
+`AddCancelCommMonoid` follows with nothing more written. That second stage
+depends on `recursion` in `Aim/PeanoSystem/Theorems/Recursion.lean`, which
+is `sorry`. Also checked: on `LeanNat` the one certificate gives the Peano
+system, `AddCancelCommMonoid`, `CommMonoid`, `CommSemiring`, `LinearOrder`
+and `IsOrderedAddMonoid`, each with only `propext` under `#print axioms`.
+Neither file of the two stages is written.
+
 **What does not wait for it.** Landau's theorems are proved from the
 contract, so they need the contract and no construction. A contract with
 no certificate is not known to be satisfiable; the inductive type checked
@@ -697,14 +729,14 @@ Integers". Page numbers are the printed ones.
 | Item | Page | Statement | In this project |
 | --- | --- | --- | --- |
 | 3.1 Definition | 65 | A Peano system `(P, Sc, 1)`: (i) `Sc x ≠ 1`; (ii) `Sc` is one-to-one; (iii) a subset containing `1` and closed under `Sc` is all of `P` | `PeanoSystem` with `base_not_succ`, `succ_injective`, `induction` (present) |
-| 3.2 Axiom | 65 | There exists at least one Peano system | The certificate for `LeanNat`; its three fields are `sorry` |
+| 3.2 Axiom | 65 | There exists at least one Peano system | Not an axiom. For triples, as he states it: `PeanoSystem.exists_isPeanoSystem` and `LeanNat.exists_isPeanoSystem`, as proved as the stub `PeanoSystem.isPeanoSystem`. For the class: `PeanoSystem.exists_of_instance` and `LeanNat.exists_peanoSystem`, proved |
 | Three systems | 65–66 | Each satisfies two of the conditions and fails the third | Not written (stage 0) |
-| 3.3 Theorem | 66 | Every element is `1` or the successor of a unique element | Not written (stage 1) |
+| 3.3 Theorem | 66 | Every element is `1` or the successor of a unique element | `PeanoSystem.eq_base_or_exists_succ` and `existsUnique_succ_eq_of_ne_base`, learner stubs in `Theorems/Successor.lean` (16 December 2026) |
 | 3.4 Theorem | 68 | For a set `S`, an element `c` and a function `G` on `S`, there is a unique `F` with `F 1 = c` and `F (Sc x) = G (F x)` | `recursion` is stated and is `sorry`; uniqueness is a comment |
 | 3.4′ Theorem | 70 | The same with `F (Sc x) = G (x, F x)` | Not written (stage 3) |
 | 3.5 Theorem | 71 | Any two Peano systems are isomorphic | Not written (stage 3) |
 | 3.6 Convention | 72 | Fix one Peano system and call it the positive integers | A marker class (stage 5) |
-| Exercise 3.1.1 | 72 | `Sc x ≠ x` | Not written (stage 1) |
+| Exercise 3.1.1 | 72 | `Sc x ≠ x` | `PeanoSystem.succ_ne_self`, a learner stub in `Theorems/Successor.lean` (16 December 2026) |
 | 3.7, 3.7′ Theorems | 74–75 | Recursion with a parameter: `F (x, 1) = H x` and `F (x, Sc y) = G (x, F (x, y))` | No theorem is needed: apply 3.4 once for each `x` |
 | 3.8 Definition | 75 | Addition: `x + 1 = Sc x` and `x + Sc y = Sc (x + y)` | Not written (stage 7) |
 | 3.9 Theorem | 75 | Addition is associative | Not written (stages 6 and 7) |
@@ -722,6 +754,27 @@ The reason is to prove induction and recursion once, for any step and any
 start, and to have the class `PeanoSystem N` as the case where `S` is the
 whole type. The names below are proposed and are settled when the files are
 written.
+
+**Written on 16 December 2026**, on the user's instruction that the Peano
+certificate of a construction is the triple. The names below were kept.
+
+| What | File | State |
+| --- | --- | --- |
+| `stepFrom`, `generatedFrom` and five theorems (layer A, without forward and backward induction as named instances) | `Aim/Induction/GeneratedFrom.lean` | definitions written; the five theorems are learner stubs |
+| `IsPeanoSystem S f a` (layer B) | `Aim/PeanoSystem/Interface/IsPeanoSystem.lean` | written |
+| `IsPeanoSystem.start_mem`, `step_mem`, `induction`, and `PeanoSystem.isPeanoSystem` (the class is one triple) | `Aim/PeanoSystem/Theorems/IsPeanoSystem.lean` | four learner stubs |
+| `PeanoSystem.exists_isPeanoSystem`, `LeanNat.isPeanoSystem`, `LeanNat.exists_isPeanoSystem` | `Theorems/Existence.lean` and the `LeanNat` certificate | proved from `PeanoSystem.isPeanoSystem`, so as proved as that stub |
+
+One statement differs from the block below: the step of
+`generatedFrom_induction` also has the hypothesis
+`x ∈ generatedFrom a R`, and the step of `IsPeanoSystem.induction` has
+`x ∈ S`. A step on a carrier set needs it to use the other two fields. All
+nine stubs were proved in a scratch file against the definitions as
+written, citing only proved theorems; `#print axioms` reported `propext`
+for eight and `propext` and `Quot.sound` for `PeanoSystem.isPeanoSystem`.
+Not written: the iteration theorem on a triple, the isomorphism, the three
+non-examples, and the step from a triple on a carrier set to the class
+(decision 6).
 
 **Layer A: generated from a start along a step.** The step is a relation,
 so that a step can be followed in either direction.
@@ -1460,6 +1513,38 @@ lemmas above them, where the route through `+` gets them from
 cancellation. The gain is that order, well order and counting do not wait
 for arithmetic.
 
+### Compared with Learning Real Analysis
+
+Checked on 16 December 2026, at the user's request, against the Peano
+chapter of `lra-volume-ii` (local checkout `a5ca802`; the one Peano file
+changed upstream differs only in `≠` written as `!=`) and the Peano files
+of `lra-lean` (`1ad9f63`, the same as GitHub).
+
+| | Volume II | `lra-lean` | Here |
+| --- | --- | --- | --- |
+| Shape | triple `(P, S, 1)` of sets | bundled record `PeanoSystem Element SetObject`, passed as a value | class `PeanoSystem N`; triple `IsPeanoSystem S f a` |
+| Carrier | a set; `1 ∈ P` and closure are axioms P1, P2 | the whole type | the whole type (class) or a set in a type (triple) |
+| Induction | for a subset (P5) | for a value of an abstract set type; `FullPredicateInduction` is a separate hypothesis on recursion and categoricity | for a property (class); from `generated` (triple) |
+| Existence | an axiom, `ax:peano-system-existence` | no statement; a Landau witness from six Lean `axiom`s, a von Neumann witness on axiomatic ZFC with its Peano proofs open | a theorem, no axiom |
+| Successor and predecessor group | 8 statements | 12 statements | 8 stubs, `Theorems/Successor.lean` |
+| Strong induction | for a relation `<` with two hypotheses | stated, but the step hypothesis is vacuous | none on a Peano system (stage 1b) |
+| Iteration (3.4) | existence and uniqueness by a minimal relation | the same, 14 statements | `recursion`, existence only; uniqueness is a comment |
+| Index-dependent step (3.4′) | yes | yes | not written (stage 3) |
+| Isomorphism (3.5) | unique bijection | two inverse maps | not written (stage 3) |
+| Model-theoretic form | a figure | signature, Henkin theory, `PeanoModel` | none |
+| Generated set from a start along a step | none | none | `generatedFrom` |
+| Proofs | all 24 proof files are TODO | all 37 Peano theorems are `sorry` | see `python scripts/proof_status.py` |
+
+Not taken from `lra-lean`: the abstract set type as a parameter of the
+structure, Lean `axiom`s for a construction, and the binary iterator (the
+contract carries `+` and `*`). `StrongInductionOnPeanoSystem` there is not
+to be ported as written: its inner hypothesis concludes
+`predecessor ∈ subset` from `predecessor ∈ subset`.
+
+Two deltas are left open and are not commitments: a theorem that Volume
+II's five clauses P1 to P5 are equivalent to `IsPeanoSystem S f a`, and
+uniqueness of `recursion` as a stated theorem.
+
 ### Is the Peano system well defined
 
 Four checks, in this order.
@@ -1467,10 +1552,21 @@ Four checks, in this order.
 1. **The statement matches 3.1.** The one difference is that condition
    (iii) is stated here for a predicate and by Feferman for a subset. Stage
    0 adds the set form as a lemma (*checked*).
-2. **One exists.** Feferman assumes it as Axiom 3.2. Here it is a theorem:
-   Lean's `Nat` is one. That theorem is the `LeanNat` certificate, and its
-   three fields are `sorry`. Until they are proved, every theorem about
-   `[PeanoSystem N]` is about a class with no proved instance.
+2. **One exists.** Feferman assumes it as Axiom 3.2. Here it is not an
+   axiom (settled with the user on 16 December 2026). The class
+   `PeanoSystem N` is the statement to be satisfied, and a construction
+   satisfies it by its certificate.
+   `PeanoSystem.exists_of_instance`, in
+   `Aim/PeanoSystem/Theorems/Existence.lean`, turns any certificate into
+   the statement of 3.2. `LeanNat.exists_peanoSystem`, beside the `LeanNat`
+   certificate, is the proved case; `#print axioms` reports only `propext`
+   for it. The certificate itself is the triple: `IsPeanoSystem S f a`,
+   which for `LeanNat` is `LeanNat.isPeanoSystem` on
+   `(Set.univ, Nat.succ, Nat.zero)`, with `LeanNat.exists_isPeanoSystem`
+   as Feferman's statement. Those two rest on the stub
+   `PeanoSystem.isPeanoSystem`. A set-based construction proves its certificate from the axiom
+   of infinity of its set theory; see
+   [numerals as sets](#numerals-as-sets-for-the-counting-numbers).
 3. **The three conditions are independent.** Three small types under
    `tests/`, each satisfying two conditions and failing the third, as on
    Feferman pp. 65–66.
@@ -1807,12 +1903,13 @@ Proposed, and settled only when each stage is written.
 
 ```text
 Aim/Relations/Interface/Relation.lean           gains converse (present)
-Aim/Induction/GeneratedFrom.lean                layer A: stepFrom, generatedFrom
+Aim/Induction/GeneratedFrom.lean                layer A: stepFrom, generatedFrom (present)
 Aim/PeanoSystem/Interface/PeanoSystem.lean      the class (present)
-Aim/PeanoSystem/Interface/IsPeanoSystem.lean    layer B: the triple
+Aim/PeanoSystem/Interface/IsPeanoSystem.lean    layer B: the triple (present)
 Aim/PeanoSystem/Interface/Iteration.lean        IsIterationOn
-Aim/PeanoSystem/Theorems/IsPeanoSystem.lean     the triple's theorems; the class as a triple
-Aim/PeanoSystem/Theorems/Successor.lean         stage 1
+Aim/PeanoSystem/Theorems/IsPeanoSystem.lean     the triple's theorems; the class as a triple (present)
+Aim/PeanoSystem/Theorems/Existence.lean         3.2 from a certificate (present)
+Aim/PeanoSystem/Theorems/Successor.lean         stage 1 (present, eight stubs)
 Aim/PeanoSystem/Interface/Order.lean            stage 1b: the order from the successor
 Aim/PeanoSystem/Theorems/Order.lean             stage 1b: total order, well order
 Aim/PeanoSystem/Theorems/Iteration.lean         3.4 on a triple

@@ -1686,6 +1686,14 @@ Listing an item does not authorize work on it in an unrelated task.
   only on proved theorems; the iteration theorem still waits for layer 2,
   and on a carrier set also for `Relation.TotalOn` (NAT-001 decision 6,
   open). The scope and completion condition above are unchanged.
+- **Progress (16 December 2026):** the generated layer between layers 1
+  and 3 is written on the user's instruction: `stepFrom` and
+  `generatedFrom` with five learner stubs in
+  [GeneratedFrom.lean](Aim/Induction/GeneratedFrom.lean), and
+  `IsPeanoSystem S f a` with four learner stubs under
+  `Aim/PeanoSystem/` (see NAT-001). Each stub was proved in a scratch file
+  from proved theorems only. `python scripts/proof_status.py` gives
+  Induction 5 of 10. The iteration theorem (layer 3) is not written.
 - **Deferred:** recursion on any freely generated set (Enderton, *A
   Mathematical Introduction to Logic*, §1.4, p. 39). Revisit trigger: a
   second consumer, such as the formulas of a language in LOGIC-001. A second
@@ -1785,6 +1793,66 @@ Listing an item does not authorize work on it in an unrelated task.
   `mem_of_zero_mem_of_succ_mem` in
   [Theorems/Axioms.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Axioms.lean).
   L1 is not written.
+- **Progress (16 December 2026): Feferman's Axiom 3.2 is a theorem, not
+  an axiom.** Settled with the user the same day, after a Lean `axiom` was
+  first added and then removed: the class `PeanoSystem N` is the statement
+  to be satisfied, and each construction satisfies it by its certificate.
+  Added
+  [PeanoSystem/Theorems/Existence.lean](Aim/PeanoSystem/Theorems/Existence.lean)
+  with `PeanoSystem.exists_of_instance` (any certificate gives existence),
+  and `LeanNat.exists_peanoSystem` at the end of the
+  [LeanNat certificate](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/Satisfies/NaturalNumbers.lean).
+  Both are proved, by Claude, as one-line corollaries; no proof hole was
+  added. Evidence: `lake build`, `python scripts/check_conventions.py`,
+  `tests/NaturalNumbers.lean` and `tests/Induction.lean` pass, and
+  `#print axioms` reports no axioms for the first and only `propext` for
+  the second. Also settled: the constructions stay side by side in the
+  number-system `Constructions/` folders, the Peano folder gets no
+  `Constructions/` of its own, and a set-based construction certifies in
+  two stages (Peano system first, from the axiom of infinity of SET-002;
+  then the arithmetic). Neither stage is written for Zermelo. See
+  [numerals as sets](architecture/natural-numbers.md#numerals-as-sets-for-the-counting-numbers).
+- **Progress (16 December 2026, later): the triple is written, and the
+  Peano certificate is the triple.** On the user's instruction. Layer A:
+  `stepFrom`, `generatedFrom` and five learner stubs in
+  [GeneratedFrom.lean](Aim/Induction/GeneratedFrom.lean). Layer B:
+  `IsPeanoSystem S f a` in
+  [Interface/IsPeanoSystem.lean](Aim/PeanoSystem/Interface/IsPeanoSystem.lean),
+  and four learner stubs in
+  [Theorems/IsPeanoSystem.lean](Aim/PeanoSystem/Theorems/IsPeanoSystem.lean):
+  `IsPeanoSystem.start_mem`, `step_mem`, `induction`, and
+  `PeanoSystem.isPeanoSystem` (the class is one triple). On top of that
+  stub, proved by Claude as one-line corollaries:
+  `PeanoSystem.exists_isPeanoSystem`, `LeanNat.isPeanoSystem` and
+  `LeanNat.exists_isPeanoSystem`. The class forms of existence are
+  unchanged and still rest on no open proof. All nine stubs were proved in
+  a scratch file against the definitions as written. Evidence:
+  `lake build`, `python scripts/check_conventions.py` and
+  `tests/Induction.lean` pass; `python scripts/proof_status.py` gives
+  Induction 5 of 10 and PeanoSystem 5 of 10; `#print axioms` shows
+  `sorryAx` under `LeanNat.isPeanoSystem` and
+  `LeanNat.exists_isPeanoSystem`, and not under
+  `LeanNat.exists_peanoSystem`. Not written: forward and backward
+  induction as named instances, the iteration theorem on a triple, the
+  isomorphism, the three non-examples, and the step from a triple on a
+  carrier set to the class (decision 6). See
+  [the triple](architecture/natural-numbers.md#the-triple-carrier-set-step-and-start).
+- **Progress (16 December 2026, last): stage 1 stated, which is also
+  Landau's Theorems 1–3 (step L1).** On the user's instruction, after a
+  comparison with `lra-volume-ii` and `lra-lean`, both of which have this
+  group. [Theorems/Successor.lean](Aim/PeanoSystem/Theorems/Successor.lean)
+  has eight learner stubs on `PeanoSystem`: `succ_ne_base`, `succ_ne_succ`
+  (Theorem 1), `succ_ne_self` (Theorem 2), `eq_base_or_exists_succ`
+  (Feferman 3.3), `exists_succ_eq_of_ne_base`,
+  `existsUnique_succ_eq_of_ne_base` (Theorem 3),
+  `ne_base_iff_existsUnique_succ_eq` and `eq_base_iff_forall_succ_ne`. No
+  predecessor is defined; each statement writes `succ m = n`. Each stub was
+  proved in a scratch file as stated, with no axioms. Evidence:
+  `lake build` and `python scripts/check_conventions.py` pass;
+  `python scripts/proof_status.py` gives PeanoSystem 5 of 18. The
+  comparison is recorded in
+  [compared with Learning Real Analysis](architecture/natural-numbers.md#compared-with-learning-real-analysis);
+  two deltas it lists are left open and are not commitments.
 - **Design change (3 December 2026):** the Peano system is a triple of
   carrier set, step and start, `IsPeanoSystem S f a`, with the class
   `PeanoSystem N` as the triple on the whole type. Induction is stated once
