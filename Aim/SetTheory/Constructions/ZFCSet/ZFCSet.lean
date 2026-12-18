@@ -1,5 +1,3 @@
-import Aim.SetTheory.UnaryUnion
-
 /-!
 # The ZFC set
 
@@ -78,20 +76,20 @@ axiom Pairing (A B : ZFCSet) : (∃ C : ZFCSet, ∀ x : ZFCSet, x ∈ C ↔ x = 
 For every set A, there exists a set ⋃ A such that x belongs to ⋃ A if and
 only if there is some B in A such that x belongs to B. In particular,
 the binary union a ∪ b is the union of the pair {a, b}. -/
-axiom Union (A : ZFCSet.{u}) :
-    ∃ C : ZFCSet.{u}, ∀ x : ZFCSet.{u}, x ∈ C ↔
-      ∃ B : ZFCSet.{u}, B ∈ A ∧ x ∈ B
 
-/-- A chosen set containing exactly the elements of the members of `A`. -/
-noncomputable def bigUnion (A : ZFCSet.{u}) : ZFCSet.{u} :=
-  Classical.choose (Union A)
+class UnaryUnion (α : Type u) where
+  unaryUnion : α → α
 
-noncomputable instance : UnaryUnion ZFCSet.{u} where
-  unaryUnion := bigUnion
+scoped prefix:110 "⋃ " => UnaryUnion.unaryUnion
 
-theorem mem_bigUnion_iff (A x : ZFCSet.{u}) :
-    x ∈ ⋃ A ↔ ∃ B : ZFCSet.{u}, B ∈ A ∧ x ∈ B := by
-  exact Classical.choose_spec (Union A) x
+axiom zfcUnaryUnion : UnaryUnion ZFCSet.{u}
+
+attribute [instance] zfcUnaryUnion
+
+axiom Union :
+    ∀ A : ZFCSet.{u}, ∀ x : ZFCSet.{u},
+      x ∈ ⋃A ↔ ∃ B : ZFCSet.{u}, B ∈ A ∧ x ∈ B
+
 
 example (A x : ZFCSet.{u}) :
     x ∈ ⋃ A ↔ ∃ B : ZFCSet.{u}, B ∈ A ∧ x ∈ B := by
