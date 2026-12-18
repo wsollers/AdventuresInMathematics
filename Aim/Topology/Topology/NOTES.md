@@ -25561,3 +25561,103 @@ document whose last paragraph has text; `add_starting_out.py`;
 `StartingOut.lean`.
 
 **Status.** Done. Open with him: the one-line change to the instance.
+
+### Q505. The third part of the notes: the axioms of extensionality and the empty set (17 December 2026)
+
+**Asked.** "Now that we have a primitive zfcset, existing in a Lean
+universe, and membership operation we can proceed to the actual ZFCSet
+axioms themselves. The zfc axioms are the primitive atoms from which the
+rest of axiomatic set theory rests on. First there is the axiom of
+extensionality. intuitively extenionality means that two sets are equal
+iff they have the same contents. Formatted for lean this means that
+given any two sets A B they are = iff any arbitrary set that exists in
+one of the sets exists in the other. [...] Next comes the axiom of the
+empty set. The empty set is a set that contains no members. Lean has
+notation built in for this and we do a similar codeing convention as wil
+membership [...] and then tie the lean empty collection to it to get the
+familiar empty set symbol. This axiom isn't needed as it is a
+consequence of later axioms but it makes things a bit simpler to have it
+declared on it's own. There are two examples for the empty set that it
+contains no members and that it trivialy is a subset of every set."
+
+**Done.** The Google Doc "Set Theory Notes" has a third part, "The First
+Axioms: Extensionality and the Empty Set", after "Starting Out". Its
+sections: the axiom of extensionality; using the axiom; the axiom of the
+empty set; the empty set in Lean; the symbol `∅`; two examples; the file
+so far. The Lean shown is his, from
+`Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean` as it stood this
+evening (he had already repaired the membership instance of Q504 and
+shortened `Aim.ZFCSet` to `ZFCSet`).
+
+**New in the document: the axiom box.** The two axioms stand in the
+Axiom block of the style guide, Section 6.3: fill #F7EEEE, left rule
+#8A4B4B, bold label "Axiom 1 — Extensionality" in the rule colour, then
+the statement in English and in symbols, with the explanation after the
+box. Built like the Lean note (a one-cell table, left rule only). The
+numbers 1 and 2 are the numbers in his file.
+
+**Three new Lean notes.** Applying a statement (`Extensionality A B h`);
+Noncomputable; Negation (`¬ P` is `P → False`, `∉`, `False.elim`,
+`contradiction`). Notes written so far in the document: Namespaces,
+Universes, Type classes, Examples, Applying a statement, Noncomputable,
+Negation.
+
+**Checked against the book** (Enderton, *Elements of Set Theory*).
+- Extensionality Axiom, p. 17 (PDF 27), lines 17–31: an implication,
+  same members to equal. His outline said "= iff".
+- The converse, p. 2 (PDF 12), lines 39–43: if A = B then by logic
+  t ∈ A iff t ∈ B; Enderton calls this the converse to the principle of
+  extensionality. So the document gives the axiom as one direction and
+  the "iff" as the axiom together with logic.
+- Empty Set Axiom, p. 18 (PDF 28), lines 10–11: an existence statement,
+  ∃B ∀x x ∉ B. Definition of ∅ and the two facts a name needs
+  (existence from the axiom, uniqueness from extensionality), lines
+  53–65.
+- "Not needed": p. 18, lines 51–52 say only that some of the axioms will
+  be found redundant, without naming them there. That the empty set
+  axiom is one of them (a subset axiom applied to any set c with the
+  condition x ≠ x) is standard and is stated in the document as
+  mathematics, not as a citation.
+- Subset and "vacuously true", p. 3 (PDF 13), lines 35–39.
+
+**Where the document departs from his outline.**
+1. Extensionality is an implication, not an "iff" (above).
+2. His Lean states the empty set axiom as two declarations, a named set
+   `EmptySet` and the fact `emptySetNoMembers`, where Enderton has one
+   existence statement. The document says so, and says that uniqueness
+   is not assumed: it is a theorem from extensionality (T1 of Q501,
+   still to be stated and proved by him).
+
+**Points told to him, nothing changed in his file.**
+1. The axioms sit after `end ZFCSet`, so their names are
+   `Aim.Extensionality`, `Aim.EmptySet`, `Aim.emptySetNoMembers`.
+2. The two examples say `EmptySet`, not `∅`. The instance works:
+   `example : (∅ : ZFCSet) = EmptySet := rfl` and
+   `example (x : ZFCSet) : x ∉ (∅ : ZFCSet) := emptySetNoMembers x`
+   both pass, so the examples can be restated with `∅` when he wants.
+3. `noncomputable` is required on the `EmptyCollection` instance:
+   without it Lean reports `Aim.EmptySet` not supported by the code
+   generator.
+4. The document breaks the `axiom Extensionality` line in two so that it
+   fits the code block; his file has it on one line.
+5. Typed-set twins: `Set.ext` (`Constructions/TypedSet/TypedSet.lean`,
+   a theorem there, by `funext` and `propext`), `notMem_empty`
+   (`Theorems/Membership.lean`), `empty_subset` (`Theorems/Subset.lean`).
+   All three are proved, so there is nothing sorried to complete for
+   these two axioms.
+
+**Check.** His `ZFCSet.lean` compiles (`lake env lean`, exit 0). Every
+Lean line shown is in `output/docs/set-theory-notes/FirstAxioms.lean`,
+which compiles (exit 0) and holds the `rfl` checks above. `check_doc.py`
+gave `bad: 0` on the 145 style requests before they were sent; the
+insert batch and the three style batches returned no errors. PDF export:
+ten pages; pages 6 to 8 were viewed. `python scripts/check_conventions.py`:
+PASS, 311 files. No `lake build`: no Lean source under `Aim/` was
+changed by Claude.
+
+**Files** (git-ignored, `output/docs/set-theory-notes/`): `docgen.py`
+gained `box(role, title, text)` for the formal boxes of the style guide
+(the Axiom role so far); `add_first_axioms.py`; `FirstAxioms.lean`.
+
+**Status.** Done. Next on the list of Q501: T1, uniqueness of the empty
+set, then A3 pairing (p. 18).
