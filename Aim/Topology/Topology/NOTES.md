@@ -26206,8 +26206,8 @@ Ten theorems in `Theorems/Powerset.lean` still have a hole:
 (186), `subset_powerset_sUnion` (191),
 `subset_powerset_iff_sUnion_subset` (196),
 `powerset_mem_powerset_powerset_sUnion` (202), `powerset_iInter` (207),
-`iUnion_powerset_subset` (212). The first three use only what the notes
-have covered so far.
+`iUnion_powerset_subset` (212). The first two are the nearest to this part:
+they need the power set with the union and the difference of two sets.
 
 **Check.** His `ZFCSet.lean` compiles (`lake env lean`, exit 0). The
 mirror `output/docs/set-theory-notes/Power.lean` holds every Lean line of
