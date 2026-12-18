@@ -25927,3 +25927,83 @@ files. `python scripts/proof_status.py`: SetTheory 103 without holes of
 
 **Status.** Done. The three typed-set twins of the pairing axiom are
 proved. Next on the plan: A4, the union axiom (Enderton p. 18).
+
+### Q511. The fifth part of the notes: the union axiom (18 December 2026)
+
+**Asked.** "ZFC Union. Union in ZFC is a little different. Then
+primitive axiomatic union is a unary union U X (\bigcup) It takes all
+the elements of a set and flattens them out into another set without
+duplication. ie consider:" (a pasted example: A = {1, 2, 3},
+B = {3, 4, 5}, C = {5, 6, 7}, F = {A, B, C}, ⋃F = {1, ..., 7}, with a
+tree diagram) "In order to hook up BigCup U we have to declare a class
+like with the other syntactic sugar".
+
+**Done.** The Google Doc "Set Theory Notes" has a fifth part, "The Union
+Axiom". Sections: the union of one set; an example on paper (his sets
+and a tree); the axiom of union (Axiom box 4); the symbol ⋃: a class of
+our own; the axiom in Lean; an example in Lean; why pairing came first:
+the union of two sets; the file so far. Three new Lean notes: Declaring
+a class, Prefix notation, Instance by attribute. The Lean shown is his,
+from `ZFCSet.lean` (`class UnaryUnion`, `scoped prefix:110 "⋃ "`,
+`axiom zfcUnaryUnion`, `attribute [instance]`, `axiom Union`, one
+example).
+
+**Checked against the book** (Enderton, *Elements of Set Theory*).
+- Union Axiom, Preliminary Form (two sets), p. 18 (PDF 28), lines 24–30.
+- Why a more general union is needed, and the definition of ⋃A, p. 23
+  (PDF 33), lines 40–55.
+- The image of the melting pot, p. 24 (PDF 34), lines 5–8; his own
+  small example, lines 9–17; the Union Axiom, lines 18–32; ⋃{a, b} =
+  a ∪ b and the remark that the preliminary form can be discarded, lines
+  40–51; ⋃{a} = a and ⋃∅ = ∅, lines 52–60.
+
+**Where the document departs from his outline.**
+1. "A class like with the other syntactic sugar": for `∈` and `∅` we
+   used a class that Lean already has. For `⋃` core Lean has none, so
+   here the class itself is declared. The document says so.
+2. "Without duplication" is not a rule of union. It is extensionality:
+   a set does not count its members.
+3. "Flattens": by one level only. ⋃{{{1}}} = {{1}}.
+4. The numbers in the example stand in for sets; numbers are not built
+   yet.
+5. His file has two axioms where Enderton has one statement "there
+   exists B": `zfcUnaryUnion` (the operation) and `Union` (its rule).
+   Enderton's statement follows (checked). This is the style of the
+   empty set, not that of pairing.
+6. The plan of Q501 listed A4 as the preliminary form of p. 18. His file
+   states the form of p. 24. Nothing is lost: ⋃{a, b} is a ∪ b.
+
+**Points told to him, nothing changed in his file.**
+1. The axiom's name `Union` hides Lean's own class `Union`, the one
+   behind the symbol `∪`, inside `namespace Aim`. Tested: after the
+   axiom, `instance : Union ZFCSet where ...` fails with "Application
+   type mismatch"; `instance : _root_.Union ZFCSet where ...` works. It
+   will matter when the binary union gets its symbol.
+2. The example restates the axiom.
+3. The class is not required. A plain function with a `prefix` notation
+   would give the same symbol. The class pays only if a second type is
+   to share `⋃`.
+4. Typed-set twins. `mem_sUnion_iff` (`Theorems/Membership.lean:318`,
+   symbol `⋃₀`) is the same statement and is proved. Still `sorry` in
+   `Theorems/Indexed.lean`: `subset_sUnion` (78), `sUnion_subset_iff`
+   (83), `sUnion_mono` (98), `sUnion_empty` (108), `sUnion_union` (136).
+
+**Check.** His `ZFCSet.lean` compiles (`lake env lean`, exit 0). Every
+block shown is in `output/docs/set-theory-notes/Union.lean`, which
+compiles (exit 0) and also proves, as checks not shown: x ∈ ⋃{a, b} ↔
+x ∈ a ∨ x ∈ b; ⋃{a, a} = a; ⋃∅ = ∅; the existence form of Enderton's
+axiom. `check_doc.py`: `bad: 0` on 105 style requests. Insert batch and
+three style batches: no errors. First PDF export showed two faults,
+both repaired in one more batch: the tree's bottom row did not sit under
+its branches (the diagram was redrawn), and `⋃` was drawn by a fallback
+font, smaller than `∪` (all 28 signs of the part now use Noto Sans
+Math). Second export: sixteen pages; the page with the example viewed;
+the 28 signs report `NotoSansMath-Regular`.
+`python scripts/check_conventions.py`: PASS. No `lake build`: no Lean
+source under `Aim/` was changed.
+
+**Files** (git-ignored, `output/docs/set-theory-notes/`): `add_union.py`,
+`Union.lean`, `fix_union.py`.
+
+**Status.** Done. Next on the plan: A5, the power set axiom (Enderton
+p. 18).
