@@ -114,7 +114,33 @@ example (A x : ZFCSet) :
 /-- 5. Power set.
 For every set A, there exists a set whose elements are exactly the subsets
 of A. Here x is a subset of A if every element of x belongs to A. -/
-private def zfcPowerSetNote : Nat := 0
+instance : HasSubset ZFCSet where
+  Subset lhs rhs := ∀ s : ZFCSet, s ∈ lhs → s ∈ rhs
+
+axiom Powerset :  ∀ A : ZFCSet, ∃ ℬ : ZFCSet, ∀ x : ZFCSet, x ∈ ℬ ↔ x ⊆ A
+
+example (A : ZFCSet) :
+    ∃ ℬ : ZFCSet, ∀ x : ZFCSet, x ∈ ℬ ↔ x ⊆ A := by
+  exact Powerset A
+
+example (one two : ZFCSet) :
+    ∃ P : ZFCSet,
+      (∀ x : ZFCSet, x ∈ P ↔ x ⊆ {one, two}) ∧
+      EmptySet ∈ P ∧
+      {one, one} ∈ P ∧
+      {two, two} ∈ P ∧
+      {one, two} ∈ P := by
+  obtain ⟨P, hP⟩ := Powerset {one, two}
+  refine ⟨P, hP, ?_, ?_, ?_, ?_⟩
+  all_goals
+    rw [hP]
+    intro x hx
+  · exact False.elim (emptySetNoMembers x hx)
+  · simp only [mem_pair, or_self] at hx ⊢
+    exact Or.inl hx
+  · simp only [mem_pair, or_self] at hx ⊢
+    exact Or.inr hx
+  · exact hx
 
 /-- 6. Subset schema (Separation).
 For each first-order formula φ(x, p₁, …, pₖ) in the language of set theory,
