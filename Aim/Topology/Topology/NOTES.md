@@ -26851,3 +26851,31 @@ The file compiles (`lake env lean`, no errors). Next hole:
 `sInter_anti`.
 
 **Status.** Answered. Nothing changed in the repository.
+
+### Q529. Indexed.lean committed with four new proofs (18 December 2026)
+
+**Asked.** "Commit Indexed.lean"
+
+**Done.** `Aim/SetTheory/Theorems/Indexed.lean` committed alone on
+`main` and pushed, commit `b24c9cd`. It holds four new proofs of his,
+one more than Q528 saw: `sInter_subset`, `subset_sInter_iff`,
+`sUnion_mono`, `sInter_anti`.
+
+**Check.** `lake env lean` on the file, no errors.
+`lake build Aim.SetTheory.Theorems.Indexed` completed (10 jobs).
+`#print axioms` on each of the four: `propext` only, so none rests on a
+hole. Conventions PASS (311 files, 7 rules). Proof status: SetTheory
+110 without holes of 224; Total 859 of 1406.
+
+**Points of form told to him** (for the clean-up run, not errors):
+all four cite `subset_def`, `mem_sInter_iff` and `mem_sUnion_iff` and
+open no definition, as the project rule asks. The names are the
+remaining matter: `hSX`, `hS`, `hSS`, `hX` name sets, where the
+convention gives a set a capital letter and keeps `h…` for hypotheses;
+`gg`, `ff`, `qq`, `hh` say nothing about what they hold.
+
+**Left alone.** `ZFCSet.lean` has uncommitted changes of his; not
+staged.
+
+**Status.** Done. 22 holes left in the file; next `sUnion_empty`
+(line 166).
