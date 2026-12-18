@@ -26090,3 +26090,39 @@ set named by a styled B, the script ℬ (`\McB`) is the one that works.
 like B and is a different character.
 
 **Status.** Answered.
+
+### Q514. Will the symbol ⊆ break the subset axioms that come next? (18 December 2026)
+
+**Asked.** "I am worried about hooking up subset notation. How can I do
+it without breaking the subset that comes next?"
+
+**Answer.** It cannot break them. The symbol `⊆` belongs to Lean's class
+`HasSubset`; an instance for `ZFCSet` only says what `A ⊆ B` means. The
+subset axioms (Separation, axiom 6) are a separate declaration with its
+own name, stated with `∈` and "and". The two meet in one place only: the
+set that Separation gives is a subset of the set it was cut from, and
+there the symbol is useful.
+
+**Tested** on scratch files shaped like his (namespace `Aim.ZFCSet`,
+membership, an instance of `HasSubset`, the power set axiom as he wrote
+it, then a Separation axiom, then three uses of `⊆` after it):
+
+| Name given to the Separation axiom | Result |
+|---|---|
+| `Separation` | compiles; `⊆` works before and after |
+| `Subset` | compiles; `⊆` still works; a later `HasSubset` instance for another type still works |
+| `HasSubset` | `⊆` on `ZFCSet` still works, but a later `instance : HasSubset ...` fails ("Application type mismatch") |
+| `Separation`, with an unrelated declaration named `Subset` placed before the instance | compiles |
+
+So the one name to stay away from is `HasSubset`, for the reason
+`Union` was a problem in Q511: a declaration of ours with the name of a
+class of Lean's hides the class inside the namespace. `Separation` is
+the name recommended to him; it also keeps the two meanings of "subset"
+apart when reading (Q512).
+
+**Syntax shown to him** on a made-up type, not on `ZFCSet` (he writes
+his own): a structure `Shelf` with a list of books, an instance of
+`HasSubset` whose field `Subset` says every book of the first is on the
+second, and `s ⊆ s` proved. Compiled, exit 0.
+
+**Status.** Answered. His `ZFCSet.lean` is unchanged and uncommitted.
