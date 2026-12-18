@@ -26007,3 +26007,54 @@ source under `Aim/` was changed.
 
 **Status.** Done. Next on the plan: A5, the power set axiom (Enderton
 p. 18).
+
+### Q512. Power set before "subset"? Two different things called subset (18 December 2026)
+
+**Asked.** "we will move the end of the zfcset namespace to collect
+everything into the zfcset namespace. However i hit a snag powerset
+showed up before subset in the list:" (pasted:
+`axiom Powerset : ∀ A : ZFCSet, ∃ 𝒫 : ZFCSet, ∀ x : ZFCSet, x ∈ 𝒫 ↔ x ⊆ A`)
+"am i even close to defining powerset there correctly? I think we need
+swap subset and powerset".
+
+**Answer.** The statement is Enderton's axiom, symbol for symbol:
+∀a ∃B ∀x (x ∈ B ⇔ x ⊆ a) (*Elements of Set Theory*, p. 18 (PDF 28),
+lines 32–38). No swap of axioms is needed. Two things carry the word
+"subset":
+1. the relation ⊆, which is a definition: x ⊆ a means ∀t (t ∈ x ⇒
+   t ∈ a) (p. 18, lines 40–42; first given on p. 3). The power set axiom
+   needs this one.
+2. the subset axioms, axiom 6 in his list (Separation), p. 21 (PDF 31),
+   lines 5–21. They are named so because the set they give is a subset
+   of c (lines 18–19). They use ∈ and "and", not the symbol ⊆. Enderton
+   lists them after power set (p. 18, lines 43–49).
+
+**The error.** `lake env lean` on his file: line 117, "failed to
+synthesize instance of type class `HasSubset ZFCSet`". Lean has the
+symbol `⊆` (class `HasSubset`, field `Subset`) and nobody has said what
+it means for `ZFCSet`. Two repairs, each compiled on a scratch copy,
+exit 0:
+1. before the axiom, an instance of `HasSubset` for `ZFCSet` that
+   defines `A ⊆ B` as "every member of A is a member of B"; his axiom
+   then stands as written;
+2. no symbol: write the condition out in the axiom, as Enderton allows
+   on lines 40–42.
+
+**Other points told to him.**
+1. The bound name `𝒫` is accepted, but it is the letter he will want
+   for the notation of the power set. Enderton uses B there.
+2. Moving `end ZFCSet` to the bottom compiles (scratch copy, exit 0).
+   Names change: `Aim.ZFCSet.Extensionality`, `Aim.ZFCSet.Union`,
+   `Aim.ZFCSet.UnaryUnion`, and `ZFCSet.pair` becomes
+   `Aim.ZFCSet.ZFCSet.pair`, so that definition should then be named
+   `pair`. The axiom `Union` still hides Lean's class `Union` inside the
+   namespace (Q511).
+3. Typed-set twin: `mem_powerset_iff`
+   (`Aim/SetTheory/Theorems/Powerset.lean:24`), proved.
+
+**Check.** As above. `python scripts/check_conventions.py`: PASS. His
+file is uncommitted and does not compile until `⊆` is defined; nothing
+in it was changed by Claude.
+
+**Status.** Open with him: which repair, and the namespace move. The
+notes document's part on power set waits for his file.
