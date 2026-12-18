@@ -20,6 +20,24 @@
   unions and intersections, (2:2-12), p. 34; §2.3 for pairs, products,
   relations and functions, pp. 36–53.
 
+**Basis since 17 December 2026: Enderton.** The user's decision. Study goes
+forward through his chapters in order, and the other books are read beside
+him. His chapters against the files, from his table of contents:
+
+| Enderton | Pages | Files here |
+|---|---|---|
+| 1, Introduction: extensionality, the empty set, pairs, union, intersection, subset, the set of all `x` such that | 1–6 | `Constructions/TypedSet/TypedSet.lean`, `Set.lean` |
+| 2, Axioms | 17–22 | `Set.lean`, `Theorems/Membership.lean`, `Theorems/Pair.lean`, `Theorems/Powerset.lean` |
+| 2, Arbitrary Unions and Intersections | 23–26 | `Theorems/Membership.lean` (`mem_sUnion_iff`, `mem_sInter_iff`), `Theorems/Indexed.lean` |
+| 2, Algebra of Sets | 27–32 | `Theorems/Subset.lean`, `Algebra.lean`, `Complement.lean`, `Difference.lean`, `SymmetricDifference.lean`, `IndexSets.lean` |
+| 3, Relations and Functions, ending with Ordering Relations | 35–64 | `Aim/Relations/`, `Aim/Functions/`, `Aim/OrderTheory/` |
+| 4, Inductive Sets | 67–69 | `Aim/Induction/` |
+| 4, Peano's Postulates | 70–72 | `Aim/PeanoSystem/` (`IsPeanoSystem`) |
+| 4, Recursion on ω | 73–78 | `Aim/PeanoSystem/Theorems/Recursion.lean` |
+
+Read in full on that day: pp. 2, 17, 68 and 70. The other page ranges are
+from the table of contents.
+
 These are the chosen readings for this development. Record editions and exact
 chapter, page, and theorem references as the material is studied.
 
