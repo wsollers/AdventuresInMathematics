@@ -25770,3 +25770,54 @@ source under `Aim/` was changed by Claude.
 
 **Status.** Done. Open with him: `Type` or `Type u` for `ZFCSet`. Next:
 the three typed-set pair theorems, then A4 union (p. 18).
+
+### Q507. Decision: `ZFCSet` lives in `Type`, not `Type u` (18 December 2026)
+
+**Asked.** To the question "Should `ZFCSet` be declared in `Type` instead
+of `Type u`?" he answered: "Use Type". While the notes were being
+revised he added: "This has been quite the useful exercise."
+
+**Decided.** `axiom ZFCSet : Type`. ZFC has one universe of sets, so
+one type is enough, and no universe level is written anywhere in the
+file. This closes the question left open in Q506.
+
+**His file.** Not changed by Claude; he makes the edits. Checked by
+compiling copies of `ZFCSet.lean` in scratch:
+
+| Edit | Result |
+|---|---|
+| line 20 to `Type` only, the `.{u}` left in | errors: `ZFCSet` takes no level, so every `ZFCSet.{u}` is rejected |
+| line 20 to `Type`, every `.{u}` removed (lines 24, 26, 76, 102, 107, 108, 110, 111), `universe u` kept for `class UnaryUnion (α : Type u)` | compiles |
+| the same, and `universe u` deleted, line 97 to `(α : Type)` | compiles |
+
+With `Type`, `#check ZFCSet.Mem` under `pp.universes` prints no level,
+and `#print axioms ZFCSet.pair` still reports `Pairing`, `ZFCSet`,
+`ZFCSet.Mem` and `Classical.choice`.
+
+**The notes document.** "Set Theory Notes" now agrees with the decision.
+- "Starting Out": the section "A universe" says the sets go in the
+  first universe, `Type`; the code block `universe u` is gone; the Lean
+  note "Universes" explains `Type`, and says that a level can be left
+  open with `universe u` and `Type u` and that we do not do it for sets.
+  The declaration reads `axiom ZFCSet : Type`, and the line `universe u`
+  is out of "The file so far".
+- "The Pairing Axiom": the first section is now "First, a repair: one
+  universe of sets". It tells what happened (declared in `Type u`, two
+  levels in `Mem`, the error at pairing), names both repairs (write
+  `ZFCSet.{u}` at every use, or give the sets one universe) and says the
+  file uses the second. Its code block is the one line
+  `axiom ZFCSet : Type`. The Lean note "Universe annotations" is
+  removed. Every `ZFCSet.{u}` in the code shown is now `ZFCSet`.
+- "Looking inside": the sentence about `#check ZFCSet.Mem` now says it
+  printed two levels with the first declaration and prints none now.
+
+**Check.** The three mirror files `StartingOut.lean`, `FirstAxioms.lean`
+and `Pairing.lean` were changed the same way and compile (exit 0). Text
+batch: ten replacements, 5 + 8 + eight single occurrences, as counted
+beforehand. Delete batch and code-font batch: no errors. PDF export,
+thirteen pages; pages 4 and 10 viewed; in the whole text `universe u`
+occurs once and `Type u` twice (the Lean note and the account of the
+repair), `.{u}` once, "Universe annotations" not at all.
+
+**Status.** Done in the notes. His `ZFCSet.lean` still has `Type u` and
+the annotations until he edits it.
