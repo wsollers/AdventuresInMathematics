@@ -25221,3 +25221,266 @@ library's index (§1 "The Axiom of Extension", §3 "Unordered Pairs", §5
 "Complements and Powers"); the pages were not read today.
 
 **Status.** Answered. `architecture/proof-order.md` is unchanged.
+
+### Q499. His decision: "lets use enderton as the basis for set theory" (17 December 2026)
+
+**Decision, his.** Enderton, *Elements of Set Theory*, is the basis
+for set theory. With Q498: start at sets and study forward.
+
+**What Enderton's order is** (table of contents, and pp. 2, 17, 68 and
+70 read in full).
+
+| Enderton | Pages | Topic of Q498 | Files | State |
+|---|---|---|---|---|
+| 1, Introduction | 1–6 | 1, what a set is | `TypedSet.lean`, `Set.lean` | proved |
+| 2, Axioms | 17–22 | 2, membership | `Membership.lean`; also `Pair.lean`, `Powerset.lean` | 16 of 16; 3 open; 10 open of 17 |
+| 2, Arbitrary Unions and Intersections | 23–26 | 6, families | `Indexed.lean` | 0 of 28 |
+| 2, Algebra of Sets | 27–32 | 3, 4, 5 | `Subset`, `Algebra`, `Complement`, `Difference` | 15, 20, 6 of 10, 8 |
+| 3, Relations and Functions; Ordering Relations | 35–64 | | `Relations/`, `Functions/`, `OrderTheory/` | |
+| 4, Inductive Sets | 67–69 | | `Induction/` | `GeneratedSet` proved; `GeneratedFrom` 5 open |
+| 4, Peano's Postulates | 70–72 | | `PeanoSystem/` | `IsPeanoSystem` 4 open |
+| 4, Recursion on ω | 73–78 | | `Recursion.lean` | 1 open |
+
+**The finding.** Enderton's order is the ladder he asked for in Q494:
+sets, then relations with order, then inductive sets, then Peano
+systems.
+
+- p. 68: "A natural number is a set that belongs to every inductive
+  set." That is the intersection of all closed sets: Dedekind's chain
+  (Q489) and `generatedSet`.
+- p. 70: a Peano system is a triple ⟨N, S, e⟩ with (i) e ∉ ran S, (ii)
+  S one-to-one, (iii) any subset of N that contains e and is closed
+  under S equals N. That is `IsPeanoSystem S f a`. He writes "closed
+  under S" as S[A] ⊆ A, Dedekind's chain condition, and says Peano
+  attributed the axioms to Dedekind.
+
+**One difference of order.** Enderton puts arbitrary unions and
+intersections (pp. 23–26) before the algebra of sets (pp. 27–32). The
+repository's files have them after, because `Indexed.lean` imports
+`Complement.lean`. Following Enderton page by page, he meets `⋃₀` and
+`⋂₀` early; their two membership lemmas are already proved in
+`Membership.lean`, and the 28 theorems of `Indexed.lean` can still be
+done after the algebra.
+
+**One difference of setting**, already in `READINGS.MD`: Enderton's
+sets are untyped and every object is a set; here a set is a `Set X` of
+elements of a type. His axioms say a set exists; here the same sets are
+defined by set-builder.
+
+**Written.** `Aim/SetTheory/READINGS.MD`: a paragraph "Basis since 17
+December 2026: Enderton" with the table of chapters against files.
+Memory: `sets-first-enderton`.
+
+**Where to start.** Enderton pp. 1–6, with `TypedSet.lean` and
+`Set.lean` open beside the book.
+
+**Status.** Decision recorded. No Lean file changed.
+
+### Q500. The four-day goal: ZFC from Enderton, each topic then reviewed in the typed set (17 December 2026)
+
+**His words.** "Let's work through the construction of zfc set based on
+Enderton. That way we start at zero. you have access to the book and
+keep us on target. That way by the end of the weekend we will have notes
+and tex and lean and understand it all to start building N or doing
+analysis. The goal for the next 4 days. Put a firm foundation on
+things." Then: "As we learn the topic in zfc you will then point to the
+same topic in typed set and we will review it and complete where it is
+sorried."
+
+**Decided by him.** ZFC from zero, Enderton as the book, four days
+(Thursday 17 to Sunday 20 December 2026), each topic twice: new in ZFC,
+then the same topic in the typed set, reviewed, with its `sorry` closed.
+SET-002 is now active.
+
+**The four days (Claude's proposal).**
+
+| Day | Enderton | ZFC, new | Typed set, review and close |
+|---|---|---|---|
+| Thu 17 | ch. 2, Axioms, pp. 17–19 | extensionality; the empty set and that it is the only one; pairing, `{u, v}`, `{x}`; union of two; power set | `TypedSet.lean`, `Set.lean`, `Membership.lean` (review); `Pair.lean` (3 open) |
+| Fri 18 | pp. 19–22, then Arbitrary Unions and Intersections, pp. 23–26 | subset axioms; `a ∩ b`; `A − B`; Theorem 2A, no set of all sets; the union axiom and `⋃A`; Theorem 2B, `⋂A` | `Subset.lean` (review); `Indexed.lean` (28 open: the ones that match pp. 23–26); `Powerset.lean` (10 open) |
+| Sat 19 | Algebra of Sets, pp. 27–32 | commutative, associative and distributive laws; De Morgan's laws for `C − A`; laws of `∅`; inclusion is kept by the operations | `Algebra.lean`, `Difference.lean` (review); `Complement.lean` (4 open) |
+| Sun 20 | ch. 4, Inductive Sets and Peano's Postulates, pp. 67–72 | successor `a⁺`; inductive set; the infinity axiom; `ω` (Theorem 4A); induction on `ω`; `ω` is a Peano system | `Induction/GeneratedSet.lean` (review); `GeneratedFrom.lean` (5 open); `IsPeanoSystem.lean` (4 open) |
+
+**The daily loop.** He reads the pages. Claude gives the day's list:
+Enderton's item and page, the ZFC statement, and its twin in the typed
+set with file, name and state. For each item: English proof in the proof
+log, then Lean in ZFC, then the twin. Claude checks each statement
+against the book, compiles, records every question here, and writes the
+day's TeX.
+
+**What the plan leaves out, and why.**
+
+- Chapter 3 (ordered pairs, relations, functions, orderings, pp. 35–64)
+  waits until after the weekend. Sunday reaches `ω` without it by using
+  a Lean function for `a ↦ a⁺` in place of a function built as a set of
+  pairs. The certificate that results is `IsPeanoSystem` on the members
+  of `ω`, which is what the design of 16 December asks of a set-based
+  construction.
+- The count does not fit four days at today's pace. The typed-set files
+  named above hold 54 open proofs (3, 28, 10, 4, 5, 4), and the ZFC side
+  adds about 35 statements. Today four proofs were closed. So each day
+  has a spine: the ZFC items, and the typed-set proofs that are the same
+  theorem. The rest of `Indexed.lean` and `Powerset.lean` stays open.
+
+**Design points, proposed by Claude, his to confirm.**
+
+1. ZFC is a class of axioms on a type `V` of sets, each axiom as
+   Enderton prints it, "there is a set B such that for every x ...".
+2. The subset axioms are stated for every Lean predicate, not for
+   first-order formulas. LOGIC-001 is then not needed.
+3. A named set (`∅`, `{u, v}`, `a ∪ b`, `𝒫 a`) is taken out of its
+   existence axiom with `Classical.choose`. This is Enderton's remark on
+   p. 18 that a definition needs both that the set exists and that there
+   is only one.
+4. No model is built: nothing shows that a type with these axioms
+   exists. Enderton assumes the same.
+5. Who writes the Lean statements each day: asked.
+6. Where the TeX goes: `notes/` has a series (Volume I, Book I is
+   reserved for the natural numbers; Book II is an empty placeholder).
+   Not settled.
+
+**Check.** A sketch of the first six axioms (pp. 17–21) as a class, with
+the uniqueness of the empty set, `∅` by `Classical.choose`, and Theorem
+2A, compiled in a scratch file with no errors. Nothing was written under
+`Aim/`.
+
+**Sources read.** Enderton pp. 17–21 in full, and pp. 2, 68, 70 earlier
+today; p. 22 to p. 32 and p. 67, 69, 71, 72 from the table of contents
+only.
+
+**Status.** Goal recorded; `TODO.md` SET-002 set to active.
+
+### Q501. "I write them": he writes the ZFC statements; tonight's list (17 December 2026)
+
+**Decision, his.** Asked who writes the Lean statements each day, he
+answered "I write them". So for ZFC he writes the axioms, the
+statements and the proofs. Claude gives each item in English with
+Enderton's page and symbols, names the twin in the typed set, checks
+what he writes against the book, and compiles.
+
+**Working defaults until he says otherwise** (design points 1 to 4 of
+Q500 were not answered): a class of axioms on a type `V`; axioms as
+Enderton prints them; no model.
+
+**Where.** `Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean`, the
+scaffold of 29 November 2026, which has no declarations. Suggested, not
+decided: the class is named `ZFC` and the theorems go in
+`namespace ZFC`, so that a name such as `notMem_empty` does not collide
+with the typed set's. `Aim.ZFC` is the name of a type, so the
+`flat-namespace` rule allows it. The model for the syntax of a class
+whose fields are statements is `Aim/PeanoSystem/Interface/PeanoSystem.lean`.
+
+**Tonight, Thursday 17 December: Enderton pp. 17–19.**
+
+| # | Enderton | In his symbols | Twin in the typed set | State |
+|---|---|---|---|---|
+| A1 | Extensionality Axiom, p. 17 | ∀A ∀B [∀x (x ∈ A ⇔ x ∈ B) ⇒ A = B] | `Set.ext`, `TypedSet.lean` | proved; a theorem there |
+| A2 | Empty Set Axiom, p. 18 | ∃B ∀x x ∉ B | `∅` in `Set.lean`; `notMem_empty` | proved |
+| A3 | Pairing Axiom, p. 18 | ∀u ∀v ∃B ∀x (x ∈ B ⇔ x = u or x = v) | `pair` in `Pair.lean`; `mem_pair_iff`, `pair_comm`, `pair_eq_pair_iff` in `Theorems/Pair.lean` | 3 open |
+| A4 | Union Axiom, Preliminary Form, p. 18 | ∀a ∀b ∃B ∀x (x ∈ B ⇔ x ∈ a or x ∈ b) | `mem_union_iff` | proved |
+| A5 | Power Set Axiom, p. 18 | ∀a ∃B ∀x (x ∈ B ⇔ x ⊆ a), with x ⊆ a written ∀t (t ∈ x ⇒ t ∈ a) | `powerset`, `mem_powerset_iff` | proved |
+| T1 | p. 18, in the text | there cannot be more than one set having no members | (none by that name) | new |
+
+Given to him as the one line of plumbing, compiled in the sketch of
+Q500: `instance : Membership V V := ⟨fun A x => ZFC.mem x A⟩`, which
+lets `x ∈ A` be written once the class has a field
+`mem : V → V → Prop`. In Lean's `Membership` the collection comes
+first, which is why the two letters are exchanged.
+
+**Left for Friday morning.** Naming `∅`, `{u, v}`, `{x}`, `a ∪ b` and
+`𝒫 a` out of the existence axioms (p. 18 to p. 19), then the subset
+axioms.
+
+**Status.** Decision recorded; list given.
+
+### Q502. An empty Google Doc for the set theory notes (17 December 2026)
+
+**His words.** "Lets create an empty notes -according to the style guide
+in google drive For Set Theory Notes. We will both collaborate in
+there."
+
+**Done.** The Google Doc "Set Theory Notes" is in the Drive folder
+AdvancedMath, id `1dzv9gnV3_iMEgSnSw4dv1c7qMn7Vrh8CkOYj4eWR1bk`:
+<https://docs.google.com/document/d/1dzv9gnV3_iMEgSnSw4dv1c7qMn7Vrh8CkOYj4eWR1bk/edit>.
+It holds the title, a subtitle and one empty paragraph. The subtitle,
+"Working notes on Enderton, Elements of Set Theory", is Claude's
+wording.
+
+**How it differs from the earlier documents.** Both of us type in this
+one, so the look had to sit in the document's own styles and not on each
+paragraph. The Docs connector cannot change a named style, and the
+style guide document itself has the default ones (its look is set
+paragraph by paragraph). What worked: a small Word file whose styles
+are the style guide's values, uploaded through Drive, which converts it
+and takes the styles over. Read back from the document:
+
+| Style | Font | Space before, after |
+|---|---|---|
+| Normal text | Arial 10 pt, black, line spacing 1.15 | 0, 3 pt |
+| Title | Arial 36 pt bold, black | 0, 3 pt |
+| Subtitle | Arial 24 pt italic, #666666 | 0, 12 pt |
+| Heading 1 | Arial 20 pt bold, #1A365D | 18, 8 pt |
+| Heading 2 | Arial 15 pt bold, #2B6CB0 | 16, 6 pt |
+| Heading 3 | Arial 12 pt bold, #2D3748 | 12, 4 pt |
+
+US Letter, 1 inch margins. So a heading he picks from the style menu
+comes out in the guide's look with no further step.
+
+**Not in the styles.** Tables (header fill #D1E6F7, 9.5 pt), code
+(Roboto Mono) and displayed formulas (Cambria Math) have no named style
+in Google Docs; they are formatted where they are written.
+
+**Check.** PDF export: one page; title Arial Bold 36 pt, subtitle Arial
+Italic 24 pt #666666, empty paragraph Arial 10 pt.
+
+**Files.** `output/docs/set-theory-notes/build.py` (git-ignored) writes
+the Word file.
+
+**Status.** Done. Nothing has been written into the document yet.
+
+### Q503. The first part of the notes: how an axiom, a definition and a theorem are written in Lean (17 December 2026)
+
+**His words.** "Perfect first thing we need in there is the format of an
+Axiom, definition and theorem in Lean. Just make a random up. don't give
+away set. This is just hilighting how the syntax is formulated for a
+beginner to understand".
+
+**Done.** The part "Lean Format: Axiom, Definition, Theorem" is in the
+Google Doc "Set Theory Notes", after the subtitle. It runs to three
+pages with the title. The example is made up and is not set theory: a
+type `Coin` and a relation `heavier`.
+
+| Section | What it holds |
+|---|---|
+| The common shape | `keyword name (givens) : statement := body`; a table of the five parts; a table of what stands after `:=` for `axiom`, `def`, `theorem` |
+| Axiom | `axiom Coin : Type`, `axiom heavier : Coin → Coin → Prop`, `heavier_irrefl`, `heavier_trans`; each line read in English |
+| Definition | `def IsHeaviest (a : Coin) : Prop := ∀ b : Coin, ¬ heavier b a`; `unfold` |
+| Theorem | `heavier_asymm`, its pieces in a table, the statement and the proof in English, `sorry` |
+| Axioms as the fields of a class | the same two axioms as a class `Weighing`, and the theorem with `[Weighing C]` |
+
+**Added beyond what he asked.** The last section. He asked for axiom,
+definition and theorem. The class form is there because the repository
+states its axioms that way (`PeanoSystem`) and the ZFC axioms of Q501
+were proposed in that form. He can delete it.
+
+**Check.** Every Lean line shown is in
+`output/docs/set-theory-notes/LeanFormat.lean`, which compiles with no
+message. A script confirmed that each code line of the source appears
+in that file and in the PDF export. Headings are the document's Heading
+1 and Heading 2; code is Roboto Mono in shaded one-cell tables; the
+four comparison tables have the guide's header fill and 9.5 pt text.
+Table rows do not split across pages, and a header row repeats on the
+next page.
+
+**Seen in the PDF, left as it is.** Roboto Mono has no `→`, `∀` or `□`,
+so the export draws those three from other fonts and the arrow comes
+out small. The characters in the document are the right ones, so a
+line copied into Lean is correct.
+
+**Files** (git-ignored, `output/docs/set-theory-notes/`): `docgen.py`
+(turns headings, paragraphs, code and tables into Docs requests from a
+start index), `add_lean_format.py` (this part), `check_doc.py` (checks
+a batch against the document as read), `LeanFormat.lean`,
+`SetTheoryNotes.pdf`.
+
+**Status.** Done.

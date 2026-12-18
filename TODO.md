@@ -520,7 +520,33 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
-- **Status:** deferred.
+- **Status:** active for ZFC since 17 December 2026, on the user's
+  instruction (the revisit trigger below was met); NBG stays deferred.
+- **Started (17 December 2026).** The user's words: "Let's work through
+  the construction of zfc set based on Enderton. That way we start at
+  zero ... by the end of the weekend we will have notes and tex and lean
+  and understand it all to start building N or doing analysis. The goal
+  for the next 4 days. Put a firm foundation on things." And: "As we
+  learn the topic in zfc you will then point to the same topic in typed
+  set and we will review it and complete where it is sorried." So each
+  topic is done twice: new in ZFC, then reviewed in the typed set with
+  its open proofs closed. The basis is Enderton, *Elements of Set
+  Theory*; the chapter-to-file table is in
+  [the reading guide](Aim/SetTheory/READINGS.MD). The four days, Thursday
+  17 to Sunday 20 December, are laid out in
+  [the working notes](Aim/Topology/Topology/NOTES.md), Q500. Proposed by
+  Claude and not yet confirmed by the user: the axioms as a class on a
+  type `V`, printed as Enderton prints them, with the subset axioms over
+  Lean predicates (so LOGIC-001 is not needed); named sets taken from
+  the existence axioms by `Classical.choose`; chapter 3 left for after
+  the weekend. A sketch of the first six axioms, with the uniqueness of
+  the empty set and Theorem 2A, compiled in a scratch file. No Lean file
+  under `Aim/` was written. The user writes the Lean statements
+  himself as well as the proofs ("I write them", 17 December 2026);
+  Claude gives each item in English with Enderton's page and checks what
+  he writes against the book. The notes are the shared Google Doc
+  "Set Theory Notes" in the Drive folder AdvancedMath (created empty,
+  17 December 2026; working notes Q502).
 - **Scope:** axiomatic ZFC and NBG as constructions under
   `Aim/SetTheory/Constructions/`, beside the typed set. Each proves, as its own
   theorems, that its operations behave as the set operations do, and owns a
