@@ -26596,3 +26596,58 @@ commit `f884f58`, pushed. The file was unchanged since the verification.
 
 **Status.** Done. Still to write in the file, his: the operation with
 its membership theorem, the notation, Theorem 2A (Q522).
+
+### Q524. Could a few equivalence theorems collapse the collection, family and index-set theorems? (18 December 2026)
+
+**Said.** "Seems to me that if we wrote a couple of equivalence theorems
+we could collapse the class, collection, family and index set theorems a
+lot"
+
+**Answer.** Yes, and the equivalence theorems are already stated in the
+files, unproved. There are six:
+
+| Bridge | Says | Where |
+|---|---|---|
+| `biUnion_univ`, `biInter_univ` | a union over every index is the indexed union | `Theorems/IndexSets.lean:78`, `:83` |
+| `sUnion_eq_biUnion`, `sInter_eq_biInter` | the union of a collection is the union of its members, ⋃₀ C = ⋃ S ∈ C, S | `Theorems/IndexSets.lean:148`, `:153` |
+| `sUnion_range`, `sInter_range` | forgetting the indices keeps the union, ⋃₀ (range F) = ⋃ i, F i | `Theorems/Indexed.lean:145`, `:150` |
+
+The union over a set of indices, ⋃ i ∈ J, F i, is the general form. The
+indexed union is the case J = univ. The union of a collection is the
+case where the index is the set itself and J = C. So each fact can be
+proved once for ⋃ i ∈ J and carried to the other two across a bridge.
+
+**Tested on scratch** (`Bridge.lean`, importing `IndexSets`; the
+bridges and the two hub theorems taken as given): `subset_sUnion` and
+`sUnion_subset_iff` each follow in two lines; `subset_iUnion` in two;
+`iUnion_subset_iff` in six, because "i ∈ univ" has to be discharged with
+`mem_univ`. The other route, indexed from collection across
+`sUnion_range`, also works (four lines). Compiled, no errors.
+
+**What it costs, told to him.**
+
+1. Order. The bridges must be proved directly from the membership
+   lemmas, and before the theorems they carry. Today `IndexSets.lean`
+   imports `Indexed.lean` and the bridges come last, so the proving
+   order (and later the file order) would be: membership lemmas, the
+   ⋃ i ∈ J theorems, the bridges, then the indexed and collection
+   versions.
+2. The saving is in ideas, not much in lines. A direct proof is three to
+   five lines; a carried one is two to six.
+3. The statements stay. All three forms are what later files cite
+   (covers, topology). Only the way they are proved changes. This also
+   keeps his rule of 6 December 2026 that duplicate theorems are
+   intended.
+4. The direct proofs are practice in "there exists" goals and
+   hypotheses, which he has said he wants.
+5. `Class` (`Aim/SetTheory/Class.lean`) is not part of this: it is a
+   predicate on a universe with ∈, made for proper classes, and has no
+   union theorems to collapse.
+
+**Recommended to him.** Treat it as a proving order, not a
+restructuring: prove the six bridges next (each is a real proof by
+`Set.ext` and two membership lemmas), then choose per theorem between a
+direct proof and a carried one. Move no files before the clean-up run.
+His decision; nothing changed in the repository.
+
+**Status.** Discussed. Waiting for his choice.
