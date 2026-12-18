@@ -1,12 +1,12 @@
 # Formalization
 
-104 cards in eleven topics, displayed before Logic and mathematical language.
+108 cards in eleven topics, displayed before Logic and mathematical language.
 The deck covers proof states, basic moves, connective introduction and elimination,
 quantifiers, negation, equality, definitions, proof structure, set interfaces,
 Lean's ordered pair, and common errors. All cards are immediately available; existing review IDs and
 storage remain unchanged.
 
-`generate.py` owns both the card JSON and `Examples.lean`. Its 72 executable
+`generate.py` owns both the card JSON and `Examples.lean`. Its 74 executable
 answers are checked in Lean 4.32.1 with Lean, `Aim.Common.Tactics`,
 `Aim.Common.AimTactic`, and the set
 membership interface. Conceptual and intentionally incorrect snippets are

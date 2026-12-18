@@ -38,14 +38,19 @@ universe u
 theorem IsPeanoSystem.start_mem {X : Type u} {S : Set X} {f : X → X} {a : X}
     (h : IsPeanoSystem S f a) :
     a ∈ S := by
-
-  sorry
+  rw [h.generated]
+  exact start_mem_generatedFrom a (graph f)
 
 /-- The carrier of a Peano system is closed under the step. -/
 theorem IsPeanoSystem.step_mem {X : Type u} {S : Set X} {f : X → X} {a : X}
     (h : IsPeanoSystem S f a) {x : X} (hx : x ∈ S) :
     f x ∈ S := by
+  --rw [h.generated]
+  have gg := start_mem_generatedFrom x (graph f)
+  --have hh := step_mem_generatedFrom gg (graph f)
+
   sorry
+
 
 /-- **Induction on a Peano system.** If `P` holds at the start, and `P`
 passes from each `x` in the carrier to `f x`, then `P` holds for every
@@ -54,6 +59,10 @@ theorem IsPeanoSystem.induction {X : Type u} {S : Set X} {f : X → X} {a : X}
     (h : IsPeanoSystem S f a) (P : X → Prop) (start : P a)
     (step : ∀ x : X, x ∈ S → P x → P (f x)) :
     ∀ x : X, x ∈ S → P x := by
+  intro x hx
+  have gg := step x hx
+  --have jj := gg start
+
   sorry
 
 /-- **The class is one triple.** On a type `N` with the Peano axioms, the

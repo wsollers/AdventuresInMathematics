@@ -185,5 +185,48 @@
       "basic-moves"
     ],
     "format": "lean"
+  },
+  {
+    "id": "aim.formalization.basic-moves.trivial",
+    "type": "example",
+    "stage": -10,
+    "topic": "Basic proof moves",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (P : Prop) (hp : P) : True ∧ P := by\n  -- your proof",
+    "back": "trivial",
+    "explanation": "trivial tries a short list of closing steps: the proof of True, assumption, rfl, contradiction, and splitting an ∧ whose two parts it can close. Here it splits the ∧, proves True, and finds hp.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "basic-moves"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(P : Prop) (hp : P)",
+      "goal": "True ∧ P",
+      "proof": "trivial"
+    }
+  },
+  {
+    "id": "aim.formalization.basic-moves.trivial-fails",
+    "type": "definition",
+    "stage": -10,
+    "topic": "Basic proof moves",
+    "difficulty": "foundation",
+    "front": "Goal: P ∨ Q, with hp : P in the context. Does trivial close it?",
+    "back": "No. trivial does not choose a side of an ∨. Write left, then exact hp.",
+    "explanation": "The error names the last step trivial tried, not the cause: Tactic `assumption` failed. trivial also gives no witness for an ∃ and does not use intro.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "basic-moves"
+    ],
+    "format": "lean"
   }
 ]

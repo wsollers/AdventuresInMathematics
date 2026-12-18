@@ -27,7 +27,8 @@
         "aim.formalization.proof-state.context",
         "aim.formalization.proof-state.by",
         "aim.formalization.proof-state.sorry",
-        "aim.formalization.proof-state.exact"
+        "aim.formalization.proof-state.exact",
+        "aim.formalization.proof-state.inaccessible"
       ]
     },
     {
@@ -42,7 +43,9 @@
         "aim.formalization.basic-moves.have-block",
         "aim.formalization.basic-moves.show",
         "aim.formalization.basic-moves.refine",
-        "aim.formalization.basic-moves.forward-backward"
+        "aim.formalization.basic-moves.forward-backward",
+        "aim.formalization.basic-moves.trivial",
+        "aim.formalization.basic-moves.trivial-fails"
       ]
     },
     {
@@ -89,6 +92,7 @@
         "aim.formalization.negation.false-elim",
         "aim.formalization.negation.exfalso",
         "aim.formalization.negation.contradiction",
+        "aim.formalization.negation.contradiction-ne",
         "aim.formalization.negation.classical",
         "aim.formalization.negation.contrapositive"
       ]

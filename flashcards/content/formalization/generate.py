@@ -41,6 +41,7 @@ card('context', 'Does every hypothesis in the context have to appear in your pro
 card('by', 'What does := by introduce in a theorem declaration?', 'A tactic block that constructs a proof of the declared proposition.', 'Tactics guide proof construction; Lean checks the resulting term.')
 card('sorry', 'What does sorry mean in this project?', 'An unfinished proof hole, not a verified mathematical argument.', 'Successful elaboration with sorry does not establish a completed proof.')
 ex('exact', '(P : Prop) (h : P)', 'P', 'exact h', 'The type of h is exactly the goal.')
+card('inaccessible', 'In a proof state, what does the cross in h✝ : P mean?', 'Lean made the name up because the proof gave none. A name with the cross cannot be typed.', 'Give the names when you split: cases h with | inl hP => ..., or rcases h with hP | hQ. Or write rename_i hP afterwards. assumption and contradiction search the context and need no name. inst✝ is the same mark on an instance that was written without a name.')
 
 group('basic-moves', 'Basic proof moves')
 ex('intro', '(P : Prop)', 'P → P', 'intro hp\nexact hp', 'intro assumes the antecedent and leaves the consequent as the goal.')
@@ -51,6 +52,8 @@ ex('have-block', '(P Q : Prop) (h : P → Q) (hp : P)', 'Q', 'have hq : Q := by\
 ex('show', '(P : Prop) (hp : P)', 'P', 'show P\nexact hp', 'show states the expected goal explicitly; it must be definitionally equal to the current goal.')
 ex('refine', '(P Q : Prop) (hp : P) (hq : Q)', 'P ∧ Q', 'refine ⟨hp, ?_⟩\nexact hq', 'refine supplies a partial proof; ?_ creates the remaining proof obligation.')
 card('forward-backward', 'Compare have hq : Q := h hp with apply h when h : P → Q.', 'have derives Q from evidence hp : P. With goal Q, apply h asks you to prove P.', 'Forward reasoning derives facts; backward reasoning reduces the goal to sufficient premises.')
+ex('trivial', '(P : Prop) (hp : P)', 'True ∧ P', 'trivial', 'trivial tries a short list of closing steps: the proof of True, assumption, rfl, contradiction, and splitting an ∧ whose two parts it can close. Here it splits the ∧, proves True, and finds hp.')
+card('trivial-fails', 'Goal: P ∨ Q, with hp : P in the context. Does trivial close it?', 'No. trivial does not choose a side of an ∨. Write left, then exact hp.', 'The error names the last step trivial tried, not the cause: Tactic `assumption` failed. trivial also gives no witness for an ∃ and does not use intro.')
 
 group('connectives', 'And, or, and iff')
 ex('and-intro', '(P Q : Prop) (hp : P) (hq : Q)', 'P ∧ Q', 'constructor\n· exact hp\n· exact hq', 'Conjunction introduction requires both components.')
@@ -82,6 +85,7 @@ ex('false', '(P : Prop) (hp : P) (hnp : ¬ P)', 'False', 'exact hnp hp', 'A nega
 ex('false-elim', '(P : Prop) (hf : False)', 'P', 'exact False.elim hf', 'False elimination proves any proposition from a contradiction.')
 ex('exfalso', '(P Q : Prop) (hp : P) (hnp : ¬ P)', 'Q', 'exfalso\nexact hnp hp', 'exfalso replaces the goal by False; you must still prove the contradiction.')
 ex('contradiction', '(P Q : Prop) (hp : P) (hnp : ¬ P)', 'Q', 'contradiction', 'The tactic finds the incompatible hypotheses already in the context.')
+ex('contradiction-ne', '(X : Type) (P : Prop) (a b : X) (h : a ≠ b) (heq : a = b)', 'P', 'contradiction', 'a ≠ b is ¬ (a = b), so h and heq are incompatible and any goal follows. The tactic needs no names: it also finds a hypothesis shown with a cross.')
 ex('classical', '(P : Prop) (hnn : ¬ ¬ P)', 'P', 'apply Classical.byContradiction\nintro hnp\nexact hnn hnp', 'Classical reasoning: assume ¬ P and derive False. Double-negation elimination is not generally constructive.')
 ex('contrapositive', '(P Q : Prop) (h : ¬ Q → ¬ P)', 'P → Q', 'contrapositive\nexact h', 'The project tactic requires Aim.Common.AimTactic. Changing this goal to its contrapositive uses classical reasoning.')
 

@@ -33,6 +33,13 @@ Listing an item does not authorize work on it in an unrelated task.
   and is not yet checked in the hosted app). The examples
   compile with Lean 4.32.1; all 25 web tests, static UI checks, and conventions
   checks pass. Set examples may depend on imported learner proof holes.
+- **Added 17 December 2026** (his request: "make sure this is in the lean
+  cards trivial, contradiction"): four cards, `proof-state.inaccessible`
+  (the cross in `h✝`), `basic-moves.trivial`, `basic-moves.trivial-fails`
+  and `negation.contradiction-ne`. `negation.contradiction` was there
+  already. The deck now has 108 cards and 74 Lean examples; the examples
+  compile, the conventions check passes (311 files), and all 25 web tests
+  and the static UI check pass. Not in the hosted app. Note Q479.
 - **Coverage report:** `python scripts/check_builtins.py` (added 3 December
   2026) builds the project and lists the Lean built-ins its files write that no
   card shows. On 3 December 2026 it listed 58 core declarations and 8 tactics.
@@ -1585,6 +1592,11 @@ Listing an item does not authorize work on it in an unrelated task.
   lattice holds `sSup` and `sInf` as data (LAT-001); where the closure
   operator on an ordered set goes beside
   [ClosureSystem.lean](Aim/OrderTheory/ClosureSystem.lean).
+- **Watching list** (videos he has named; started 17 December 2026):
+  1. "[Коллоквиум]: Formal Concept Analysis: A Useful Example of Modern
+     Mathematics", channel ФКН НИУ ВШЭ (HSE Faculty of Computer Science):
+     <https://www.youtube.com/watch?v=Xuxm929tIRY&t=908s>. The link he
+     gave starts at 15:08. Added 17 December 2026; not yet watched.
 - **Completion condition:** to be set when the first section comes back.
 - **Revisit trigger:** he starts reading Ganter and Wille, or names a
   section to bring back.
@@ -4246,9 +4258,11 @@ Listing an item does not authorize work on it in an unrelated task.
   reads [the arithmetic structure ladder](architecture/arithmetic-structure-ladder.md),
   pushed from a web session the same day, against the repository.
 - [The order to do the open proofs in](architecture/proof-order.md) (recorded
-  16 December 2026 on the user's instruction, "Save it"; a snapshot of 554
-  open declarations in 53 files, with no backlog item and no authorization
-  to prove or to move a lemma).
+  16 December 2026 on the user's instruction, "Save it", and made again on
+  17 December 2026; a snapshot of 569 open declarations in 55 files, with
+  no backlog item and no authorization to prove or to move a lemma). Each
+  open declaration is named, in order, in
+  [the listing](architecture/proof-order-listing.md).
 - [Proof log](notes/proof-log/README.md) (started 16 December 2026 on the
   user's instruction: the rigorous English proof of each open theorem,
   written before its Lean, in the order of the file above. Entry 1 is

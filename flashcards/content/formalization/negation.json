@@ -139,6 +139,30 @@
     }
   },
   {
+    "id": "aim.formalization.negation.contradiction-ne",
+    "type": "example",
+    "stage": -7,
+    "topic": "Negation and contradiction",
+    "difficulty": "foundation",
+    "front": "Complete the proof.\n\nexample (X : Type) (P : Prop) (a b : X) (h : a ≠ b) (heq : a = b) : P := by\n  -- your proof",
+    "back": "contradiction",
+    "explanation": "a ≠ b is ¬ (a = b), so h and heq are incompatible and any goal follows. The tactic needs no names: it also finds a hypothesis shown with a cross.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports. The answer is checked by Examples.lean; imported set lemmas may depend on learner proof holes."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "negation"
+    ],
+    "format": "lean",
+    "lean_example": {
+      "binders": "(X : Type) (P : Prop) (a b : X) (h : a ≠ b) (heq : a = b)",
+      "goal": "P",
+      "proof": "contradiction"
+    }
+  },
+  {
     "id": "aim.formalization.negation.classical",
     "type": "example",
     "stage": -7,

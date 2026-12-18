@@ -67,37 +67,101 @@ theorem succ_ne_self {N : Type u} [PeanoSystem N] (n : N) :
   · -- step: from succ k ≠ k to succ (succ k) ≠ succ k
     intro k ih
     show succ (succ k) ≠ succ k
-    sorry
+    intro heq
+    have hk : succ k = k := PeanoSystem.succ_injective heq
+    contradiction
 
 /-- **Feferman, Theorem 3.3.** Every element is the base or a successor. -/
 theorem eq_base_or_exists_succ {N : Type u} [PeanoSystem N] (n : N) :
     n = base ∨ ∃ m : N, succ m = n := by
-
-  sorry
+  apply PeanoSystem.induction (fun k : N => k = PeanoSystem.base ∨ ∃ m : N, succ m = k)
+  · -- base
+    left
+    rfl
+  . --
+    intro k ih
+    right
+    cases ih with
+    | inl hP => -- here hP : P
+      refine ⟨k, ?_⟩
+      rfl
+    | inr hQ => -- here hQ : Q
+      change ∃ p : N, succ p = k at hQ
+      refine ⟨k, ?_⟩
+      rfl
 
 /-- An element other than the base is a successor. -/
 theorem exists_succ_eq_of_ne_base {N : Type u} [PeanoSystem N] {n : N}
     (h : n ≠ base) :
     ∃ m : N, succ m = n := by
-  sorry
+  have hans := eq_base_or_exists_succ n
+  cases hans with
+  | inl =>
+    contradiction
+  | inr =>
+    trivial
 
 /-- **Landau, Theorem 3.** An element other than the base is the successor
 of exactly one element. -/
 theorem existsUnique_succ_eq_of_ne_base {N : Type u} [PeanoSystem N] {n : N}
     (h : n ≠ base) :
     ∃ m : N, succ m = n ∧ ∀ k : N, succ k = n → k = m := by
-  sorry
+  have h1 := eq_base_or_exists_succ n
+  cases h1 with
+  | inl L =>
+    contradiction
+  | inr R =>
+
+    have h2 := exists_succ_eq_of_ne_base h
+    have h3 := PeanoSystem.eq_base_or_exists_succ n
+    rcases R with ⟨w, hw⟩
+    refine ⟨w, ?_⟩
+    constructor --and
+    . exact hw --
+    .  --
+      intro k hk
+      have hans := succ_injective (Eq.trans hk (Eq.symm hw))
+      exact hans
+
 
 /-- An element is not the base exactly when it is the successor of exactly
 one element. -/
 theorem ne_base_iff_existsUnique_succ_eq {N : Type u} [PeanoSystem N] (n : N) :
     n ≠ base ↔ ∃ m : N, succ m = n ∧ ∀ k : N, succ k = n → k = m := by
-  sorry
+  constructor
+  . --
+    intro h
+    refine ⟨n, ?_⟩
+    have gg := existsUnique_succ_eq_of_ne_base h
+    obtain ⟨w, hw⟩ := gg
+    obtain ⟨hl, hr⟩ := hw
+    constructor
+    . --
+      exact
+      sorry
+    . --
+      intro m hm
+
+
+      have hans := succ_injective (Eq.trans hm (Eq.symm hl))
+      sorry
+  . --
+    intro h
+
+    sorry
 
 /-- The base is the one element that is not a successor. -/
 theorem eq_base_iff_forall_succ_ne {N : Type u} [PeanoSystem N] (n : N) :
     n = base ↔ ∀ m : N, succ m ≠ n := by
-  sorry
+  constructor
+  . --
+    intro hb
+
+    sorry
+  . --
+    intro hs
+    have hans := PeanoSystem.base_not_succ hs
+    sorry
 
 end PeanoSystem
 end Aim

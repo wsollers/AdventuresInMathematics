@@ -12,7 +12,7 @@ const index=indexCurriculum(curriculum,cards);
 test('curriculum order and assignments cover every stable card exactly once',()=>{
   assert.deepEqual(curriculum.subjects.slice(0,8).map(s=>s.id),['formalization','logic','geometry','analytic','vectors','sets','relations','functions']);
   assert.deepEqual(curriculum.subjects.slice(8,11).map(s=>s.id),['order','bounds','intervals']);
-  assert.equal(index.selections.get('subject:formalization').size,104);
+  assert.equal(index.selections.get('subject:formalization').size,108);
   assert.equal(index.cardTopics.size,cards.length);
   for(const subject of curriculum.subjects)for(const topic of subject.topics)if(topic.future)assert.deepEqual(topic.card_ids,[]);
   assert.equal(index.selections.get('subject:sets').size,199);

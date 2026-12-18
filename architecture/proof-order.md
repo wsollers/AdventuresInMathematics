@@ -1,8 +1,16 @@
 # The order to do the open proofs in
 
-Recorded 16 December 2026. On that day the compiled project had 554
-declarations with a `sorry` of their own, in 53 files: 545 theorems, 8
-definitions and 1 instance.
+Recorded 16 December 2026, and made again on 17 December 2026. On the
+second day the compiled project had 569 declarations with a `sorry` of
+their own, in 55 files: 560 theorems, 8 definitions and 1 instance.
+
+Every open declaration is listed by name, in the order to do it, in
+[proof-order-listing.md](proof-order-listing.md). This file gives the
+order of the files and the reasons for it.
+
+On 16 December there were 554 open declarations. The count of files
+recorded that day, 53, was wrong: the tables listed 52. The three files
+added since are `Successor`, `GeneratedFrom` and `IsPeanoSystem`.
 
 Working through the files in the order below, every lemma a proof can cite
 is already proved when the proof is written. Within a file, go from the top
@@ -17,7 +25,7 @@ make it again.
 
 - **The order of the files is exact.** A proof can cite only what its file
   imports and what stands above it in the same file. The order is read from
-  the `import` lines, after `lake build` passed (277 jobs).
+  the `import` lines, after `lake build` passed (282 jobs).
 - **The reorders and the gaps are a reading by Claude.** A proof that is
   `sorry` cites nothing, so Lean cannot say what it will need. The statements
   were read in `Operation`, `Field`, `Halves`, `AbsoluteValue`, `Finite`,
@@ -33,14 +41,17 @@ the file imports, directly or through other files.
 
 ### Start here
 
-Four single proofs that other declarations rest on.
+Peano systems, and four single proofs that other declarations rest on.
 
 | File | Open | Note |
 |---|---:|---|
+| [PeanoSystem/Theorems/Successor](../Aim/PeanoSystem/Theorems/Successor.lean) | 6 | needs nothing; top to bottom |
 | [PeanoSystem/Theorems/Recursion](../Aim/PeanoSystem/Theorems/Recursion.lean) | 1 | `recursion`; 9 proved theorems rest on it |
 | [SetTheory/Constructions/LeanPair/LeanPair](../Aim/SetTheory/Constructions/LeanPair/LeanPair.lean) | 1 | `orderedPair_eq_iff` |
 | [Functions/Theorems/Graph](../Aim/Functions/Theorems/Graph.lean) | 1 | `Relation.total_and_singleValued_iff` |
 | [IdentityAndEquality/.../Satisfies/Identity](../Aim/IdentityAndEquality/Constructions/LeanEquality/Satisfies/Identity.lean) | 1 | `instIdentityEq` |
+| [Induction/GeneratedFrom](../Aim/Induction/GeneratedFrom.lean) | 5 | needs nothing; top to bottom |
+| [PeanoSystem/Theorems/IsPeanoSystem](../Aim/PeanoSystem/Theorems/IsPeanoSystem.lean) | 4 | after `Graph` and `GeneratedFrom`; 3 proved declarations rest on `PeanoSystem.isPeanoSystem` |
 
 ### Algebra
 
@@ -51,13 +62,12 @@ A straight chain.
 | 1 | [Algebra/Theorems/Operation](../Aim/Algebra/Theorems/Operation.lean) | 32 | nothing |
 | 2 | [Algebra/Theorems/Field](../Aim/Algebra/Theorems/Field.lean) | 56 | 1 |
 | 3 | [Algebra/CoordinateSpace/VectorOperations](../Aim/Algebra/CoordinateSpace/VectorOperations.lean) | 8 | 2; 8 proved declarations rest on these |
-| 4 | [Analysis/Calculus/Calculus](../Aim/Analysis/Calculus/Calculus.lean) | 1 | 2 |
-| 5 | [OrderedField/Division/Inverse](../Aim/Algebra/Theorems/OrderedField/Division/Inverse.lean) | 26 | 2 |
-| 6 | [OrderedField/Division/Division](../Aim/Algebra/Theorems/OrderedField/Division/Division.lean) | 38 | 5 |
-| 7 | [OrderedField/Division/Halves](../Aim/Algebra/Theorems/OrderedField/Division/Halves.lean) | 15 | 6 |
-| 8 | [OrderedField/AbsoluteValue/AbsoluteValue](../Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean) | 40 | 7 |
-| 9 | [Analysis/RealLine/Bounds/Bounds](../Aim/Analysis/RealLine/Bounds/Bounds.lean) | 2 | 8 |
-| 10 | [Analysis/RealLine/Bounds/BoundsAlgebra](../Aim/Analysis/RealLine/Bounds/BoundsAlgebra.lean) | 4 | 9 |
+| 4 | [OrderedField/Division/Inverse](../Aim/Algebra/Theorems/OrderedField/Division/Inverse.lean) | 26 | 2 |
+| 5 | [OrderedField/Division/Division](../Aim/Algebra/Theorems/OrderedField/Division/Division.lean) | 38 | 4 |
+| 6 | [OrderedField/Division/Halves](../Aim/Algebra/Theorems/OrderedField/Division/Halves.lean) | 15 | 5 |
+| 7 | [OrderedField/AbsoluteValue/AbsoluteValue](../Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean) | 40 | 6; do it after Order theory 3, see the gaps |
+| 8 | [Analysis/RealLine/Bounds/Bounds](../Aim/Analysis/RealLine/Bounds/Bounds.lean) | 2 | 7 |
+| 9 | [Analysis/RealLine/Bounds/BoundsAlgebra](../Aim/Analysis/RealLine/Bounds/BoundsAlgebra.lean) | 4 | 8 |
 
 ### Sets
 
@@ -99,6 +109,7 @@ A straight chain.
 | 6 | [NaturalNumbers/Theorems/LowestTerms](../Aim/NumberSystems/NaturalNumbers/Theorems/LowestTerms.lean) | 4 | 4 |
 | 7 | [NaturalNumbers/Theorems/GCD](../Aim/NumberSystems/NaturalNumbers/Theorems/GCD.lean) | 7 | 6 |
 | 8 | [Analysis/Sequences/Progressions](../Aim/Analysis/Sequences/Progressions.lean) | 6 | `Recursion`; do it after 3, see the gaps |
+| 9 | [Analysis/Calculus/Calculus](../Aim/Analysis/Calculus/Calculus.lean) | 1 | 3, `Field`, `SquareRoot` |
 
 ### Metalanguage
 
@@ -137,8 +148,8 @@ definitions and one instance whose proof fields are open:
 [Borrowed/SquareRoot](../Aim/Borrowed/SquareRoot.lean) holds
 `exists_nonneg_square_root`, the borrowed statement of BOR-001 in
 [TODO.md](../TODO.md). It stays open until it is repaid by a proof from
-completeness, so `Euclidean` and `NormedR2` rest on it whatever order is
-chosen.
+completeness, so `Calculus`, `Euclidean` and `NormedR2` rest on it whatever
+order is chosen.
 
 ## Where the file order is wrong
 
@@ -158,7 +169,8 @@ In these four files an earlier lemma most naturally cites a later one.
 - **`AbsoluteValue.lean`.** Do `abs_sub_abs_le_abs_sub` (414) before
   `abs_abs_sub_abs_le_abs_sub` (251).
 
-The line numbers are those of 16 December 2026.
+The line numbers are those of 16 December 2026, and were the same on 17
+December 2026.
 
 ## Lemmas whose file does not import what they want
 
@@ -180,7 +192,7 @@ Whether adding each import is free of an import cycle was not checked.
    statements. `python scripts/proof_map.py` runs the same script and
    writes `site/proof-map/data.json`.
 3. `python scripts/sorry_audit.py`, for the proved declarations that rest on
-   an open one (32 on that day).
+   an open one (32 on 16 December 2026, 35 on 17 December 2026).
 4. The `import` lines of the files under `Aim/`, followed through every
    chain. A file with open proofs comes after each file with open proofs
    that it imports.
@@ -189,3 +201,9 @@ Whether adding each import is free of an import cycle was not checked.
 
 Steps 1 to 4 can be repeated by a tool. Step 5 is a reading and has no
 script.
+
+The listing in [proof-order-listing.md](proof-order-listing.md) puts the
+tracks in one line: start here, sets, order theory, algebra, natural
+numbers, metalanguage, metric and topology, borrowed. Sets and order theory
+stand before algebra in it so that `MinMaxComparisons` is done before
+`AbsoluteValue`.

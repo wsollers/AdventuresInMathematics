@@ -8,11 +8,11 @@ The calculus supplement in flashcards/content/calculus contains 607 cards in 28 
 
 The integrals supplement in `flashcards/content/integrals` adds 51 cards covering Riemann sums, definite integrals, integral algebra, limits of sums, and worked examples. All five topics are immediately available under Integrals.
 
-The geometry supplement adds 239 cards. The Formalization deck adds 104 cards
-and 72 checked Lean examples; see [its source and validation notes](../content/formalization/README.md).
+The geometry supplement adds 239 cards. The Formalization deck adds 108 cards
+and 74 checked Lean examples; see [its source and validation notes](../content/formalization/README.md).
 The sets-order collection adds 468 cards on sets, order theory, bounds, intervals and balls, and relations,
 written from the Lean sources; see [its notes](../content/sets-order/README.md).
-The complete app has 1,854 cards, with
+The complete app has 1,858 cards, with
 navigation defined separately in flashcards/content/curriculum.json. Subjects
 begin with Formalization, Logic, Euclidean Geometry, Analytic Geometry, Vectors, Sets, Relations,
 Functions, Order theory, Bounds and extrema, and Intervals and balls. Derivative and integral rules are separated from standard formulas;
@@ -38,7 +38,7 @@ The worker requires OPENAI_API_KEY as a Sites runtime secret; GRADING_MODEL defa
 
 Voice starts only after tapping Speak answer. It stops on reveal, navigation, hiding the tab, or Stop microphone. Speech recognition depends on browser support, permission and service availability; it may send audio to the browser vendor and require internet. Unsupported browsers can use keyboard dictation in the answer field. Real Samsung S Pen hardware and microphone service behavior need device verification.
 
-All 1,854 cards are available immediately in new and practice modes, regardless of level or prerequisite history. Due mode still follows review dates. Existing backups retain their format; old unlock lists no longer restrict study. Browse mode does not grade cards.
+All 1,858 cards are available immediately in new and practice modes, regardless of level or prerequisite history. Due mode still follows review dates. Existing backups retain their format; old unlock lists no longer restrict study. Browse mode does not grade cards.
 
 Run checks from repository root:
 

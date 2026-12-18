@@ -23786,3 +23786,1438 @@ upper set is the intent. The only two files of Mathlib that name
 **For the project.** The definitions of §1.1 can take Mathlib's names
 where they obey the naming rule. From §1.2 on there is no Mathlib name
 to match. FCA-001.
+
+### Q467. "what does the show tactic do" (17 December 2026)
+
+**Asked** while working on `succ_ne_self` in
+`Aim/PeanoSystem/Theorems/Successor.lean`, whose two bullets each begin
+with a `show` line.
+
+**Short answer.** `show T` restates the goal as `T`. It proves nothing.
+Lean checks that `T` and the goal are the same by definition; if they
+are, the goal now reads `T`, and if they are not, `show` fails.
+
+**What it is for.**
+
+- To see the goal in the form wanted. A goal that reads
+  `(fun k => succ k ≠ k) base` becomes `succ base ≠ base`; a goal
+  `S ⊆ T` becomes `∀ x, x ∈ S → x ∈ T`. Only unfolding of definitions
+  and applying a function to its argument are allowed, never a rewrite
+  by a proved equation.
+- To label a step. When the goal already reads `T`, `show T` changes
+  nothing, and the line tells the reader what is being proved. Lean
+  still checks the label, so a wrong label is an error.
+- To pick a goal. With several goals open, `show T` takes the first one
+  that matches `T` and puts it in front.
+
+**In `succ_ne_self`.** `show succ (PeanoSystem.base : N) ≠ PeanoSystem.base`
+states the base case, and `show succ (succ k) ≠ succ k` states the step.
+Deleting either line leaves the proof as it was, if the goal already
+reads that way in the InfoView.
+
+**Compared with `change`.** `change T` does the same to the goal and
+can also be aimed at a hypothesis: `change T at h`. `show` is for the
+goal only.
+
+**Status.** Answered.
+
+### Q468. "explain why this syntax works. In detail: have hk : succ k = k := succ_injective heq" (17 December 2026)
+
+**Where.** The step of `succ_ne_self` in
+`Aim/PeanoSystem/Theorems/Successor.lean`. At that line the context is
+`k : N`, `ih : succ k ≠ k`, `heq : succ (succ k) = succ k`, and the goal
+is `False`.
+
+**The four parts of the line.**
+
+| Part | What it is |
+|---|---|
+| `have` | adds a new hypothesis to the context; the goal stays as it is |
+| `hk` | the name of the new hypothesis |
+| `: succ k = k` | the statement claimed |
+| `:= succ_injective heq` | the proof of that statement |
+
+Lean works out what `succ_injective heq` proves and checks that it is
+the statement written after the colon.
+
+**Which `succ_injective`.** The theorem stands inside `namespace Aim`
+and `namespace PeanoSystem`, so the short name means
+`Aim.PeanoSystem.succ_injective`, the field of the class. Its statement
+in full is
+
+```lean
+PeanoSystem.succ_injective :
+  ∀ {N : Type u} [PeanoSystem N] {m n : N}, succ m = succ n → m = n
+```
+
+**Why one argument is enough.** The brackets say who supplies each
+argument.
+
+| Argument | Bracket | Supplied by |
+|---|---|---|
+| `N` | `{ }` | Lean, from the type of `heq` |
+| the instance `PeanoSystem N` | `[ ]` | Lean, from `[PeanoSystem N]` in the theorem's header |
+| `m`, `n` | `{ }` | Lean, by matching, see below |
+| a proof of `succ m = succ n` | none | the writer: `heq` |
+
+**An implication is a function.** A proof of `A → B` is used by handing
+it a proof of `A`; what comes back is a proof of `B`. Writing
+`succ_injective heq` is that step, modus ponens, with no tactic.
+
+**How `m` and `n` are found.** Lean lays the hypothesis the axiom wants
+over the one given:
+
+```text
+wanted:  succ  m         =  succ  n
+given:   succ (succ k)   =  succ  k
+```
+
+So `m` is `succ k` and `n` is `k`. The conclusion `m = n` is then
+`succ k = k`, the statement after the colon.
+
+**The same line written three other ways.**
+
+```lean
+have hk := succ_injective heq                                -- statement left for Lean to fill in
+have hk : succ k = k := succ_injective (m := succ k) (n := k) heq
+have hk : succ k = k := @succ_injective N _ (succ k) k heq  -- every argument by hand
+```
+
+**What the statement after the colon buys.** It is not needed; the
+proof of `succ_ne_succ` above leaves it out. Written, it is checked: a
+wrong statement, for example `k = succ k`, is a type mismatch error at
+that line, and the reader sees what was obtained without the InfoView.
+
+**After the line.** The context holds `hk : succ k = k` and
+`ih : succ k ≠ k`, a statement and its negation, so `contradiction`
+closes the goal `False`.
+
+**Status.** Answered.
+
+### Q469. "Help. my function is not right. I want it to say that k is base or a successor" (17 December 2026)
+
+**Where.** The first line of `eq_base_or_exists_succ` in
+`Aim/PeanoSystem/Theorems/Successor.lean`. The goal is
+`n = base ∨ ∃ m : N, succ m = n`.
+
+**The line that failed.**
+
+```lean
+apply PeanoSystem.induction base_not_succ (fun k : N => (k = PeanoSystem.base ∨ k = succ k))
+```
+
+**The message** (run in a scratch file):
+
+```text
+error: Tactic `apply` failed: could not unify the conclusion of `induction ?m.14 ?m.21`
+  ?m.14 ?n
+with the goal
+  n = base ∨ ∃ m, succ m = n
+```
+
+**Two faults.**
+
+1. `k = succ k` says that `k` is its own successor. The same letter
+   stands on both sides, so no second element is spoken of. "`k` is a
+   successor" speaks of some other element `m` whose successor is `k`:
+   `∃ m : N, succ m = k`. "Is a successor" always needs `∃`.
+2. `base_not_succ` stands where the property belongs. The first written
+   argument of `PeanoSystem.induction` is the property `P`. An axiom the
+   proof will use later is not an argument of `induction`; it is cited
+   inside the bullet that needs it.
+
+**The second fault alone**, with `base_not_succ` taken out and the
+function unchanged, gives
+
+```text
+could not unify the conclusion of `induction fun k => k = base ∨ k = succ k`
+  ?n = base ∨ ?n = succ ?n
+with the goal
+  n = base ∨ ∃ m, succ m = n
+```
+
+which shows the mismatch side by side: `?n = succ ?n` against
+`∃ m, succ m = n`.
+
+**The line that works.**
+
+```lean
+apply PeanoSystem.induction (fun k : N => k = PeanoSystem.base ∨ ∃ m : N, succ m = k)
+```
+
+**The rule for writing `P`.** Take the statement of the theorem and
+put `k` for `n`. Then `P n` is the goal, letter for letter, and `apply`
+can match it.
+
+**The two goals it leaves.**
+
+```text
+⊢ base = base ∨ ∃ m, succ m = base
+⊢ ∀ (n : N), (n = base ∨ ∃ m, succ m = n) → succ n = base ∨ ∃ m, succ m = succ n
+```
+
+**Status.** The `apply` line is settled. The two goals are his to
+prove.
+
+### Q470. His remark: "I did not know you could do this: ∃ m : N, succ m = k in a function like this, i tried -1 etc" (17 December 2026)
+
+**Said.** "I did not know you could do this: ∃ m : N, succ m = k in a
+function like this, i tried -1 etc... I almost want to put that on
+PeansoSystem as a reusable bit o function for internal use".
+
+**Why the `∃` is allowed.** The property handed to induction is a
+function from `N` to `Prop`. Its body can be any statement about `k`:
+an equation, an `∨`, a `∀`, an `∃`. A statement is not a computation,
+so nothing has to produce the `m`; the body only says that one exists.
+
+**Why `-1` was not there to use.** A Peano system has `base` and `succ`
+and no predecessor function. A predecessor would have to be built, and
+the theorem that lets it be built is the one being proved:
+`existsUnique_succ_eq_of_ne_base`, Landau's Theorem 3. Until then "`k`
+has a predecessor" can only be said with `∃`.
+
+**On naming it.** What it would be, in `namespace PeanoSystem`:
+
+```lean
+def IsSucc {N : Type u} [PeanoSystem N] (k : N) : Prop :=
+  ∃ m : N, succ m = k
+```
+
+Opinion given, not a decision:
+
+- For: the statements read as English, `n = base ∨ IsSucc n`.
+- Against: every proof has to open the name again before it can take
+  the `m` out or put one in.
+- Against: the head of `Successor.lean` already records the choice the
+  other way: "No name is defined for that: each statement writes the
+  equation out."
+- Against: the function is wanted once. Only `succ_ne_self` and
+  `eq_base_or_exists_succ` are proved by induction in that file. Once
+  `eq_base_or_exists_succ` is proved, the reusable piece is that
+  theorem, cited by name.
+- Mathlib defines no such name for the natural numbers; it writes the
+  `∃` out, as in `Nat.exists_eq_succ_of_ne_zero`.
+
+**Status.** Open: his to decide. Nothing was added to the Lean.
+
+### Q471. "help", with the base case of `eq_base_or_exists_succ` (17 December 2026)
+
+**What he had.**
+
+```lean
+  apply PeanoSystem.induction (fun k : N => k = PeanoSystem.base ∨ ∃ m : N, succ m = k)
+  · -- base
+    left
+    have hans : PeanoSystem.base = n := by
+      exact ???
+    exact hans
+    sorry
+```
+
+**The trouble.** He was trying to prove `base = n`. That is not the
+goal, and it cannot be proved: `n` is any element, and most elements
+are not the base.
+
+**The goal after `left`** (printed in a scratch file):
+
+```text
+n : N
+⊢ base = base
+```
+
+**Why `n` is not in it.** `apply PeanoSystem.induction P` matched the
+conclusion of induction, `P n`, against the goal. That used `n` up.
+What is left are the two premises of induction, and neither speaks of
+`n`:
+
+| Bullet | Goal | In words |
+|---|---|---|
+| base | `P base` | the property holds at the base |
+| step | `∀ n, P n → P (succ n)` | it passes from each element to its successor |
+
+In the base bullet the `k` of the function has become `base`, so the
+left side of the `∨` reads `base = base`. The letter `n` still stands
+in the context, but nothing in the goal depends on it. The `n` in the
+step goal is a new bound letter, not the old one.
+
+**What closes `base = base`.** An equation with the same term on both
+sides holds by reflexivity: `rfl`. No `have` is needed.
+
+**Habit to take from it.** After `apply` and after `left`, read the
+goal in the InfoView before writing the next line.
+
+**Status.** Base case explained. The step is his.
+
+### Q472. "add this to formal concept analysis watching list" (17 December 2026)
+
+**What he gave.** <https://www.youtube.com/watch?v=Xuxm929tIRY&t=908s>
+
+**What was found.** No watching list for formal concept analysis
+existed: not in the repository, not in the sibling repositories, not in
+Drive. One was started as a line of FCA-001 in `TODO.md`, and this video
+is its first entry.
+
+**The video.** "[Коллоквиум]: Formal Concept Analysis: A Useful Example
+of Modern Mathematics", on the channel ФКН НИУ ВШЭ (the Faculty of
+Computer Science of HSE University). The title and channel were read
+from YouTube. The speaker's name was not checked. His link starts at
+15:08.
+
+**Status.** Recorded. Not yet watched. FCA-001 stays deferred.
+
+### Q473. "I am confused of the ors in IH and the goal and how to take them apart" (17 December 2026)
+
+**What he had.** The step of `eq_base_or_exists_succ`, after
+`intro k ih`, with `right` commented out and a `sorry`. He knew that
+`left` and `right` act on the goal.
+
+**The state at the `sorry`** (printed in a scratch file):
+
+```text
+n k : N
+ih : k = base ∨ ∃ m, succ m = k
+⊢ succ k = base ∨ ∃ m, succ m = succ k
+```
+
+**The trouble.** An `∨` in a hypothesis and an `∨` in the goal are
+handled in opposite ways.
+
+| Where the `∨` is | What it means | What to do | Goals after |
+|---|---|---|---|
+| goal `⊢ P ∨ Q` | I must prove one side, and I choose which | `left` or `right` | one |
+| hypothesis `h : P ∨ Q` | one side holds, and I am not told which | split into cases | two, same goal in each |
+
+**Splitting a hypothesis.** Both spellings compile here with no
+Mathlib:
+
+```lean
+cases h with
+| inl hP => ...   -- here hP : P
+| inr hQ => ...   -- here hQ : Q
+```
+
+```lean
+rcases h with hP | hQ
+· ...             -- here hP : P
+· ...             -- here hQ : Q
+```
+
+If `Q` is an `∃`, the pattern `hP | ⟨m, hm⟩` opens it in the same
+line.
+
+**Order.** `left` and `right` cannot be undone, so choose a side only
+when it is known which side is true. If the side depends on the
+hypothesis, split the hypothesis first and choose inside each case.
+
+**Question left with him.** Read the goal alone: it is a statement
+about `succ k`. Which side is true of a successor? Does the choice
+depend on which side of `ih` holds?
+
+**Status.** Explained. The step is his. Nothing was added to the Lean.
+
+### Q474. "do we have Lean tactic / keyword flashcards?" (17 December 2026)
+
+**Answer.** Yes, in two places.
+
+- This repository: the Formalization deck,
+  `flashcards/content/formalization/`, 104 cards in eleven topics, each
+  answer checked in Lean with no Mathlib. Topics: reading a proof
+  state; basic moves (`intro`, `apply`, `have`, `show`, `refine`); and,
+  or, iff; quantifiers (`obtain`, `rcases`); negation; equality (`rfl`,
+  `rw`, `calc`, `subst`); definitions (`change`, `unfold`, `simp`);
+  structuring (bullets, `cases`); set interfaces; ordered pairs;
+  errors. The cards for Q473 are `or-left`, `or-right` and `or-elim`
+  in "And, or, and iff".
+- `F:\repos\lra-flashcards\cards\lean\`: `lean-core.json`, 143 cards,
+  27 of type `tactics`; `mathlib-analysis-algebra.json`, 48 cards.
+  These are written for Mathlib: `lean-core-061` teaches `use`, which
+  this project does not have.
+
+**What no card shows.** `python scripts/check_builtins.py` lists the
+tactics the project writes that the Formalization deck does not show.
+Among them: `by_cases` (28 uses), `induction` (11), `rintro` (7),
+`trivial` (7), `push_neg` (6), `conv` (5), `nth_rewrite` (5),
+`assumption` (3), `funext` (3). No card shows
+`apply PeanoSystem.induction` with the function written out either.
+
+**Status.** Answered. No card was added.
+
+### Q475. "i am weak on existence goals. explain them" (17 December 2026)
+
+**What `∃ x, P x` is.** A pair: a witness `w`, and a proof that `P w`
+holds. Lean writes the pair `⟨w, hw⟩`.
+
+**Goal and hypothesis are opposite, as with `∨` (Q473).**
+
+| Where the `∃` is | What it means | What to do | After |
+|---|---|---|---|
+| goal `⊢ ∃ x, P x` | I must name a witness and prove the body for it | `refine ⟨w, ?_⟩` | goal `P w` |
+| hypothesis `h : ∃ x, P x` | a witness exists, and I am not told what it is | `rcases h with ⟨w, hw⟩` | new `w` and `hw : P w` |
+
+**Three spellings for the goal.** All compile here with no Mathlib.
+`use` is Mathlib's and is not available.
+
+```lean
+exact ⟨a, ha⟩        -- witness and proof together, when ha : P a is at hand
+refine ⟨a, ?_⟩       -- witness now; the goal becomes P a
+exists a             -- same, and it tries to close P a by itself
+```
+
+**The body after the witness.** The witness is put in place of the
+bound letter. From `⊢ ∃ x : Nat, x + 2 = 5`, `refine ⟨3, ?_⟩` leaves
+
+```text
+⊢ 3 + 2 = 5
+```
+
+**Three things that go wrong.**
+
+1. *`intro x` on an `∃` goal.* Error: "There are no additional binders
+   ... to introduce". `intro` is for `∀` and `→`. With `∃` the witness
+   is mine to supply.
+2. *A wrong witness is accepted.* `refine ⟨4, ?_⟩` gives no error. It
+   leaves `⊢ 4 + 2 = 5`, which cannot be proved. The error comes one
+   line later, so read the goal after the `refine`.
+3. *The witness must already be in the context.* If it comes from an
+   `∃` hypothesis, take that apart first, then give the witness.
+
+**How to find the witness.** Read the body with the bound letter as an
+unknown, and solve for it on paper. Then look in the context for a
+term that is that solution.
+
+**Question left with him.** In `⊢ ∃ m, succ m = succ k`, what must `m`
+be for the two sides to be the same term?
+
+**Cards.** `exists-intro`, `witness-refine`, `obtain`, `rcases-exists`
+in "Quantifiers and witnesses" of the Formalization deck.
+
+**Status.** Explained. Nothing was added to the Lean.
+
+### Q476. "Here is where I fall down a bit", the `inr` case of `eq_base_or_exists_succ` (17 December 2026)
+
+**His state.**
+
+```text
+case a.inr
+n k : N
+hQ : ∃ m, succ m = k
+⊢ ∃ m, succ m = succ k
+```
+
+**The trouble.** An `∃` in the hypothesis and an `∃` in the goal, both
+with the letter `m`. The two `m`s are bound letters and have nothing
+to do with each other. Renamed:
+
+| Line | Says | In words |
+|---|---|---|
+| `hQ : ∃ p, succ p = k` | some `p` has successor `k` | `k` is a successor |
+| `⊢ ∃ q, succ q = succ k` | some `q` has successor `succ k` | `succ k` is a successor |
+
+**The method from Q475, applied.** The goal comes first: it says what
+is needed. The unknown is `q` in `succ q = succ k`. The terms of type
+`N` at hand are `n`, `k`, and `p` if `hQ` is opened. Put each in for
+`q` and read the equation:
+
+| `q` is | the body reads |
+|---|---|
+| `n` | `succ n = succ k` |
+| `k` | `succ k = succ k` |
+| `p` | `succ p = succ k` |
+
+One of the three can be closed with what he knows.
+
+**Questions left with him.** Which row? After that: was `hQ` used?
+Would the same lines close the `inl` case? If so, what does that say
+about splitting `ih`?
+
+**Status.** Hint given, no tactic line for his goal. The step is his.
+
+### Q477. "is there a way for lean to name them indepenedently?" (17 December 2026)
+
+**Why both show `m`.** `ih` and the goal are the same function,
+`fun k => k = base ∨ ∃ m, succ m = k`, at two arguments. The letter
+`m` is the one he wrote in that function, so Lean prints it in both.
+A bound letter is only a label: Lean treats `∃ m, succ m = k` and
+`∃ p, succ p = k` as the same statement.
+
+**Three ways to get other letters.** Checked in a scratch file.
+
+| Line | What it does | State after |
+|---|---|---|
+| `show ∃ q : N, succ q = succ k` | restates the goal with the letter he writes | `⊢ ∃ q, succ q = succ k` |
+| `change ∃ p : N, succ p = k at hQ` | the same for a hypothesis | `hQ : ∃ p, succ p = k` |
+| `rcases hQ with ⟨p, hp⟩` | opens the hypothesis; the names are his | `p : N`, `hp : succ p = k` |
+
+`show` and `change` succeed only if the new statement is the old one
+up to the letters, so they cannot change the meaning by mistake.
+
+**Which to use.** Opening the hypothesis is the usual way: the bound
+letter is gone and a real `p` stands in the context. In the goal the
+bound letter goes away when the witness is given. `show` is for
+reading; it is worth a line when the state confuses him.
+
+**Status.** Answered. Nothing was added to the Lean.
+
+### Q478. "why does the second h have the cross" (17 December 2026)
+
+**His state**, in `exists_succ_eq_of_ne_base`:
+
+```text
+case inl
+n : N
+h : n ≠ base
+h✝ : n = base
+⊢ ∃ m, succ m = n
+```
+
+**The answer.** The cross `✝` marks a name Lean made up because he
+gave none. He split an `∨` without naming the pieces, for example
+`cases eq_base_or_exists_succ n` with no `with`. Lean had to call the
+new fact something, chose `h`, and marked it so it cannot be mixed up
+with his own `h`. A name with the cross cannot be typed: `exact h✝`
+is a parse error.
+
+The same mark is on `inst✝ : PeanoSystem N`: the instance came from
+`[PeanoSystem N]`, where he wrote no name.
+
+**Reproduced in a scratch file** with `(h : ¬ P) (hor : P ∨ Q)`:
+
+| What is written | State in the first case |
+|---|---|
+| `cases hor` | `h : ¬P`, `h✝ : P` |
+| `cases hor with \| inl hP => ...` | `h : ¬P`, `hP : P` |
+| `rcases hor with hP \| hQ` | `h : ¬P`, `hP : P` |
+| `cases hor`, then `rename_i hP` | `h : ¬P`, `hP : P` |
+| `rcases hor with h \| h` | `h✝ : ¬P`, `h : P` |
+
+The last row is the other way to get a cross: a new name the same as
+an old one hides the old one, and the old one gets the mark.
+
+**Using a marked fact.** Name it, by one of the rows above. Or use a
+tactic that searches the context and needs no name, such as
+`assumption` or `contradiction`.
+
+**Status.** Answered. Nothing was added to the Lean.
+
+### Q479. "make sure this is in the lean cards trivial, contradiction" (17 December 2026)
+
+**What was there.** `contradiction` had a card
+(`negation.contradiction`, with `hp : P` and `hnp : ¬ P`). `trivial`
+had none. Nothing explained the cross.
+
+**How "this" was read.** As the cross of Q478, together with the two
+tactics. That reading is Claude's.
+
+**Added to the Formalization deck** (in `generate.py`, then
+regenerated):
+
+| Card | Front | Answer |
+|---|---|---|
+| `proof-state.inaccessible` | what the cross in `h✝ : P` means | a name Lean made up; cannot be typed; name the pieces, or `rename_i` |
+| `basic-moves.trivial` | prove `True ∧ P` from `hp : P` | `trivial` |
+| `basic-moves.trivial-fails` | does `trivial` close `P ∨ Q` with `hp : P`? | no: it does not choose a side |
+| `negation.contradiction-ne` | any goal from `h : a ≠ b` and `heq : a = b` | `contradiction` |
+
+**What `trivial` does** (tested in a scratch file). It closes `True`,
+a goal that is a hypothesis, `a = a`, an `∧` of such goals, and a
+context holding `P` with `¬ P` or `a = b` with `a ≠ b`. It does not
+close `P ∨ Q` from `hp : P`; the error there is "Tactic `assumption`
+failed", which names the last thing tried and not the cause.
+
+**Checks.** 108 cards, 74 Lean examples. `Examples.lean` compiles.
+Conventions check passes, 311 files. 25 web tests pass, after three
+hard-coded counts in the tests were raised by four (104 to 108, 1854
+to 1858, 1853 to 1857). The static UI check passes.
+
+**Left as it was.** No card has `assumption` as its answer. The
+coverage report no longer lists it, because the report matches text
+and the new cross card mentions the word.
+
+**Status.** Done locally. Not committed. Not in the hosted app.
+
+### Q480. "with an and in the goal, how do i dispatch the left so i can work the right" (17 December 2026)
+
+**His state**, in `existsUnique_succ_eq_of_ne_base`:
+
+```text
+h : n ≠ base
+R h2 : ∃ m, succ m = n
+⊢ ∃ m, succ m = n ∧ ∀ (k : N), succ k = n → k = m
+```
+
+**The trouble.** The goal is not an `∧`. `∃ m,` reaches as far right
+as it can, so the goal is `∃ m, (A ∧ B)`: an `∃` on the outside and
+the `∧` inside it. The `∧` cannot be touched until the witness is
+given, because both halves speak of `m`.
+
+**Order of work**, outside in:
+
+| Step | Line | Goal after |
+|---|---|---|
+| get a witness into the context | `rcases h with ⟨w, hw⟩` | unchanged; now `w` and `hw` exist |
+| give the witness | `refine ⟨w, ?_⟩` | `P w ∧ Q w` |
+| split the `∧` | `constructor` | two goals: `P w`, then `Q w` |
+| left half | `· exact hw` | |
+| right half | `· ...` | the work |
+
+**Shorter.** The angle brackets take all the pieces at once:
+`refine ⟨w, hw, ?_⟩` gives the witness, proves the left half with
+`hw`, and leaves only the right half as the goal. Checked in a scratch
+file on `∃ x, P x ∧ Q x`.
+
+**What not to do.** `constructor` first, before a witness: it works on
+the `∃`, and leaves the witness as an unknown `?w` in the goal.
+
+**Also seen.** `R` and `h2` are the same fact twice.
+
+**Status.** Explained on a toy goal. His proof is his.
+
+### Q481. "what is the equal lemma that is like transitive" (17 December 2026)
+
+**What he had.** `hw : succ w = n` and `hk : succ k = n`.
+
+**The lemmas** (as Lean prints them):
+
+```text
+Eq.trans : a = b → b = c → a = c
+Eq.symm  : a = b → b = a
+```
+
+**The trouble.** `Eq.trans` needs a chain: the right side of the first
+equation is the left side of the second. His two equations both end
+in `n`, so they do not chain. One must be turned round first with
+`Eq.symm`.
+
+| Fact | Statement |
+|---|---|
+| `hk` | `succ k = n` |
+| `hw.symm` | `n = succ w` |
+| `hk.trans hw.symm` | `succ k = succ w` |
+
+`hk.trans hw.symm` is the same as `Eq.trans hk (Eq.symm hw)`.
+
+**Other ways to the same equation**, all checked in a scratch file:
+
+- `rw [← hw] at hk` changes `hk` to `succ k = succ w`.
+- `calc` with the two steps `succ k = n := hk` and
+  `_ = succ w := hw.symm`.
+
+**Status.** Answered. What to do with `succ k = succ w` is his.
+
+### Q482. His remark: "It feels like rcases is overloaded and it does more than 1 things" (17 December 2026)
+
+**Answer.** `rcases` is "recursive `cases`". It has one job, the same
+job as `cases`: take a hypothesis apart into what it was built from.
+It looks like several jobs because `∧`, `∃` and `∨` are built
+differently, so the result differs.
+
+| Hypothesis | Built from | Pattern | Result |
+|---|---|---|---|
+| `h : P ∧ Q` | one way, two pieces | `⟨hp, hq⟩` | same goal, two new facts |
+| `h : ∃ x, P x` | one way, two pieces | `⟨w, hw⟩` | same goal, a witness and a fact |
+| `h : P ∨ Q` | two ways, one piece each | `hP \| hQ` | two goals, one fact in each |
+
+The pattern has two marks only: `⟨ , ⟩` for the pieces of one way,
+`|` between ways. They nest, and that is the "recursive":
+`rcases h with ⟨w, hpw, hqw⟩ | hR` on `(∃ x, P x ∧ Q x) ∨ R` is three
+`cases` inside each other. Checked in a scratch file: both forms
+compile.
+
+`cases` does every one of these too, one layer at a time, naming the
+way of building: `intro` for `∧` and `∃`, `inl` and `inr` for `∨`.
+
+**His wish to separate.** It can be done by habit, with no new tool:
+
+- `obtain ⟨w, hw⟩ := h` when the goal count stays the same (`∧`, `∃`).
+  `obtain` is `rcases` with the pattern written first.
+- `rcases h with hP | hQ`, or `cases h with | inl .. | inr ..`, when
+  the proof splits (`∨`).
+
+Then the word at the start of the line says whether a split is
+coming. Many Mathlib proofs are written this way. Whether to adopt it
+is his to decide.
+
+**What none of them does.** They work on hypotheses only. The goal is
+handled by `refine ⟨ , ⟩`, `constructor`, `left`, `right`.
+
+**Status.** Answered. No decision recorded.
+
+### Q483. "i didn't get to far today. what is the proof status" (17 December 2026)
+
+**Counts** from `python scripts/proof_status.py` (source counts; a
+proof with no `sorry` may still rest on one that has):
+
+| Area | Proved | Sorry | Total | % |
+|---|---:|---:|---:|---:|
+| Algebra | 417 | 229 | 646 | 64.6 |
+| Analysis | 15 | 16 | 31 | 48.4 |
+| Borrowed | 5 | 1 | 6 | 83.3 |
+| Common | 10 | 0 | 10 | 100.0 |
+| Functions | 7 | 5 | 12 | 58.3 |
+| IdentityAndEquality | 24 | 1 | 25 | 96.0 |
+| Induction | 5 | 5 | 10 | 50.0 |
+| MetaLanguage | 7 | 24 | 31 | 22.6 |
+| MetricSpaces | 10 | 15 | 25 | 40.0 |
+| NormedSpaces | 0 | 1 | 1 | 0.0 |
+| NumberSystems | 83 | 39 | 122 | 68.0 |
+| OrderTheory | 134 | 91 | 225 | 59.6 |
+| PeanoSystem | 11 | 7 | 18 | 61.1 |
+| Relations | 20 | 0 | 20 | 100.0 |
+| SetTheory | 96 | 123 | 219 | 43.8 |
+| **Total** | **844** | **557** | **1401** | **60.2** |
+
+Nine folders have no counted statement yet.
+
+**Today.** `Successor.lean` had six theorems open at the last commit
+(`ef63f06`) and has two open now. Closed since then, all his:
+`succ_ne_self`, `eq_base_or_exists_succ`, `exists_succ_eq_of_ne_base`,
+`existsUnique_succ_eq_of_ne_base`. `lake build
+Aim.PeanoSystem.Theorems.Successor` succeeds; the two warnings are the
+two theorems still open, `ne_base_iff_existsUnique_succ_eq` and
+`eq_base_iff_forall_succ_ne`.
+
+**Status.** Answered. His work is not committed.
+
+### Q484. "I think I need a refresher document to read before every proof session" (17 December 2026)
+
+**His words.** "with those questions I keep asking. Esp -wrt- obtain,
+rcases, cases, refine. Existentials in hypothesis and goals. As well as
+induction. Like a 1 -2 pager cheat sheet ... I can read it it over and
+over till it sticks."
+
+**What was made.** The guide "ProofSessionRefresher", a Google Doc in
+the Drive folder AdvancedMath, two pages, in the style of the LRA
+Google Docs Style Guide:
+<https://docs.google.com/document/d/1Ij7Sx4C98IKzZ8-c4XqqMV9DedBggxSypJk9zzA3xpE/edit>
+
+| Section | Holds | From |
+|---|---|---|
+| One habit | read the goal; the outermost symbol decides the move | Q471, Q480 |
+| 1. Goal or hypothesis | one table: seven symbols, the move in the goal, the move in a hypothesis | Q473, Q475 |
+| 2. Taking a hypothesis apart | `cases`, `rcases`, `obtain`; the two pattern marks; the cross | Q478, Q482 |
+| 3. Existence | receive or supply; three steps to a witness; `refine`; what goes wrong | Q475, Q476, Q477, Q480 |
+| 4. Induction on a Peano system | the statement; the function; the two goals of `succ_ne_self` | Q469, Q471 |
+| 5. Small tools | `h.trans h'`, `contradiction`, `trivial`, two Peano axioms | Q479, Q481 |
+
+**Checks.** Every Lean line in it compiles:
+`output/docs/proof-session-refresher/Snippets.lean` (git-ignored, with
+`build.py` and a PDF copy beside it). The goals shown for induction are
+copied from Lean's output. The PDF export is two pages. The induction
+block shows only the goals of `succ_ne_self`, which he had proved; no
+open proof is given away.
+
+**Left out to fit two pages.** A section of its own for `refine`
+(folded into Existence), the long list of steps for induction, and the
+sentence saying when the lines were compiled.
+
+**Status.** Done. Two earlier uploads of the same name, three pages
+each, were moved to the Drive trash.
+
+### Q485. "I am confused": `ne_base_iff_existsUnique_succ_eq`, the wrong witness (17 December 2026)
+
+**His text.** After `constructor` and `intro h` in the first branch he
+wrote `refine ⟨n, ?_⟩`, then `constructor`, and in the second bullet
+brought in `existsUnique_succ_eq_of_ne_base h` and took it apart.
+
+**The error.** The witness. The goal was
+
+```
+h : n ≠ base
+⊢ ∃ m, succ m = n ∧ ∀ (k : N), succ k = n → k = m
+```
+
+and `refine ⟨n, ?_⟩` puts `n` in for `m`, which leaves
+
+```
+⊢ succ n = n ∧ ∀ (k : N), succ k = n → k = n
+```
+
+The left part, `succ n = n`, is false: `succ_ne_self n` says so. Lean
+accepts any witness of the right type; it does not check that the
+witness can work. In the second bullet his steps were sound and ended at
+`hans : m = w` with the goal `m = n`, which cannot be closed, because the
+witness should have been `w`, the element before `n`, not `n`.
+
+**The cause.** Order. The witness `w` comes out of the lemma, so the
+lemma has to be brought in and taken apart before the witness is
+supplied. He supplied first and received afterwards. This is step 1 of
+"three steps to a witness" in the refresher (Q484): find where the
+witness comes from before writing `refine`.
+
+**The shorter observation.** With `h : n ≠ base` in the context, the
+goal of the first branch is the conclusion of
+`existsUnique_succ_eq_of_ne_base h`, symbol for symbol. Nothing needs to
+be taken apart; the lemma is the answer to that branch. An "exactly
+when" theorem whose one direction is an earlier theorem is common.
+
+**The second branch, in English.** The state is
+
+```
+h : ∃ m, succ m = n ∧ ∀ (k : N), succ k = n → k = m
+⊢ n ≠ base
+```
+
+`n ≠ base` is `n = base → False`, so assume `n = base`. Take the
+witness `m` out of `h` with `succ m = n`. Then `succ m = base`, and no
+successor is the base (`succ_ne_base m`). The uniqueness part of `h` is
+not used.
+
+**Checks.** His text with `trace_state` added, in a scratch file: the
+states above are Lean's output. `exact succ_ne_self n` proves
+`¬ (succ n = n)`. The lemma closes the first branch's goal as it stands,
+and the English plan for the second branch compiles. None of this was
+written into `Successor.lean`, which on disk still has `sorry` for this
+theorem.
+
+**Status.** Answered; the proof is his to write.
+
+### Q486. "what is this theorem in feferman": `ne_base_iff_existsUnique_succ_eq` (17 December 2026)
+
+**Answer.** Feferman does not state it. It has no number in *The Number
+Systems*. It is Theorem 3.3 put together with Axiom 3.1 (i):
+
+| Direction | In Feferman |
+|---|---|
+| if `n ≠ base` then exactly one `m` has `succ m = n` | Theorem 3.3, p. 66 |
+| if some `m` has `succ m = n` then `n ≠ base` | Axiom 3.1 (i), a successor is never 1 |
+
+Theorem 3.3 as printed: "Let (P, Sc, 1) be a Peano system. Then for any
+x ∈ P, either x = 1, or there is a y ∈ P with x = Sc(y); moreover, in the
+latter case, y is unique." It is an "or", not an "exactly when". The
+"exactly when" form is from LRA Volume II,
+`cor:unique-predecessor-characterization-away-from-one`, which is why the
+table at the top of `Successor.lean` leaves the Landau and Feferman
+columns empty for this row.
+
+**Source read.** Feferman, *The Number Systems*, Chapter 3, p. 66
+(PDF 82), lines 20–31, through the librarian.
+
+**Status.** Answered.
+
+### Q487. His remark: "Feferman rarely tries to prove from a ne condition. look at his theorems again" (17 December 2026)
+
+**He is right, and Q486 was loose.** Q486 gave "if `n ≠ base` then
+exactly one `m` has `succ m = n`" as Theorem 3.3. The content is 3.3;
+the form is not. Feferman's numbered statements about the successor,
+reread:
+
+| Feferman | Statement as printed | Where `≠` stands |
+|---|---|---|
+| 3.1 (i), p. 65 | for all x, Sc(x) ≠ 1 | conclusion |
+| 3.1 (ii), p. 65 | if Sc(x) = Sc(y) then x = y | none |
+| 3.3, p. 66 | x = 1, or there is a y with x = Sc(y); in the latter case y is unique | none: an "or" |
+| Exercise 3.1.1, p. 72 | Sc(x) ≠ x | conclusion |
+| Exercise 5, p. 82 | y = 1, or a unique x with y = 2·x, or a unique x with y = 2·x + 1 | none: an "or" |
+
+In none of them is `≠` a hypothesis. He does say it with "different
+from 1" in running prose: p. 64, "if b is a positive integer different
+from 1, then it is the successor of a unique integer a", and p. 73, "If
+b is not 1, b = Sc(c) for a unique c". The numbered theorem is the "or".
+
+**Where the `≠` hypotheses in `Successor.lean` come from.** Landau and
+LRA Volume II, not Feferman. Landau, Theorem 1: if x ≠ y then x′ ≠ y′.
+Landau, Theorem 3, p. 3: if x ≠ 1 then there exists one (hence, by
+Axiom 4, exactly one) u such that x = u′. (The scan's text layer prints
+"x= 1"; the sign is lost in it.) Landau's proof of Theorem 3 still uses
+the "or": his set is "the number 1 and all those x for which there
+exists such a u".
+
+| Here | Form | Whose form |
+|---|---|---|
+| `eq_base_or_exists_succ` | or | Feferman 3.3, without "y is unique" |
+| `exists_succ_eq_of_ne_base` | from `≠` | LRA Volume II |
+| `existsUnique_succ_eq_of_ne_base` | from `≠` | Landau, Theorem 3 |
+| `ne_base_iff_existsUnique_succ_eq` | `≠` exactly when | LRA Volume II |
+
+The table at the top of `Successor.lean` lists Feferman 3.3 beside
+`existsUnique_succ_eq_of_ne_base`; that is true of the content and not
+of the form. Not changed: the file is his.
+
+**Why the "or" is the form to prove.** Induction needs a property that
+holds at the base. "x = 1 or x is a successor" holds at 1 by its left
+side. The `≠` forms are then one step each: take the "or" apart, and
+the left case contradicts the hypothesis. That is what his proof of
+`exists_succ_eq_of_ne_base` does.
+
+**Not checked.** The rest of the book. "Rarely" is confirmed for the
+statements above only.
+
+**Sources read.** Feferman pp. 64, 65, 66, 72, 73 (PDF 80, 81, 82, 88,
+89) in full; p. 82 Exercise 5 and Landau p. 3 Theorem 3 from search
+snippets only.
+
+**Status.** Answered. No file other than these notes was changed.
+
+### Q488. His proposal: Peano theorems by author, a generic layer above, authors "package private" (17 December 2026)
+
+**His words.** "I am totally down with having Landau's axiomatic/theorem
+approach. I am down with having fefermans too, and dedekin and peano and
+thurston or olmstead etc... maybe we subpackage theorems for Peano
+system by author. Like a folder for Landau, Fefermen etc... with exactly
+their theorems expressed against our Pean System ... And then have above
+that a generic set of easy to understand theorms that captures all the
+requirements and facts in a simple manner. we can make the authors
+theorems maybe like package private or something?"
+
+**Status: proposed by him, not decided. Nothing was moved or written.**
+What follows is Claude's opinion of how to do it.
+
+**Facts checked.**
+
+| Fact | Checked how |
+|---|---|
+| Lean has no package-private. `private` hides a name from every other file, tests included. | Two scratch files: the second file could not name the `private` theorem. |
+| A name in a namespace must be written with the namespace from outside it. | Same two files. |
+| Rule `flat-namespace` is enforced: a namespace is `Aim` or `Aim.<a type>`. An author is not a type. | `Aim/Common/conventions.json`, `scripts/check_conventions.py`. |
+| Only the aggregator imports `Theorems/Successor.lean`. `Theorems/Axioms.lean` is also imported by `NaturalNumbers/Theorems/Axioms.lean`, which uses `mem_of_base_mem_of_succ_mem`. | `grep` over the Lean files. |
+| `Aim/NumberSystems/CountingNumbers/Constructions/Landau/Landau.lean` has no declarations yet. | Read. |
+| The sibling repository `formalized-mathematics` has `Landau/FoundationsOfAnalysis/ChapterI` to `ChapterV`, on its own definitions. | Listed. |
+
+**Opinion: the layout.**
+
+```
+Aim/PeanoSystem/
+  Interface/PeanoSystem.lean        unchanged
+  Theorems/Successor.lean           the generic layer
+  Theorems/Axioms.lean              generic: induction for a set
+  Authors/Landau.lean               Chapter I §1: Axioms 3 to 5, Theorems 1 to 3
+  Authors/Feferman.lean             Chapter 3: 3.1 (i) to (iii), 3.3, Exercise 3.1.1
+  Authors/LRA.lean                  Volume II corollaries
+```
+
+1. **The generic layer is five facts.** A successor is not the base;
+   the successor is one-to-one (the class field); no element is its own
+   successor; every element is the base or a successor; induction for a
+   set. Every statement of §1 in Landau, Feferman and LRA Volume II
+   follows from these in one or two steps.
+2. **Author files are leaves.** An author file imports the generic
+   layer. Nothing imports an author file except the aggregator and the
+   tests. So no later mathematics can come to depend on one author's
+   form.
+3. **"Package private" is the import rule plus a namespace.** A new
+   rule in `conventions.json`, checked by `check_conventions.py`: no
+   file outside `Authors/` imports from `Authors/`. It is the rule that
+   already keeps `SetTheory/Constructions/` out of other subjects. Each
+   author's theorems sit in a namespace of the author, so the names do
+   not mix with the generic ones.
+4. **Names are the author's numbers.** `Aim.Landau.theorem_3`,
+   `Aim.Feferman.theorem_3_3`, `Aim.Feferman.exercise_3_1_1`. Landau
+   numbers his theorems 1 to 301 through the whole book, so one
+   namespace `Aim.Landau` also serves the counting numbers (§2 on).
+   This needs the `flat-namespace` rule amended to allow an author's
+   name; that is his decision.
+5. **Each author theorem is stated exactly as printed**, with the page,
+   and proved either the author's way or in one line from the generic
+   layer. His choice each time; duplication is intended.
+
+**Where the eight statements of `Successor.lean` would go.**
+
+| Now | Stays generic | Also stated in |
+|---|---|---|
+| `succ_ne_base` | yes | Landau Axiom 3, Feferman 3.1 (i) |
+| `succ_ne_succ` | no | Landau Theorem 1 |
+| `succ_ne_self` | yes | Landau Theorem 2, Feferman Exercise 3.1.1 |
+| `eq_base_or_exists_succ` | yes | Feferman 3.3, with "y is unique" added |
+| `exists_succ_eq_of_ne_base` | no | LRA Volume II |
+| `existsUnique_succ_eq_of_ne_base` | no | Landau Theorem 3 |
+| `ne_base_iff_existsUnique_succ_eq` (open) | no | LRA Volume II |
+| `eq_base_iff_forall_succ_ne` (open) | no | LRA Volume II |
+
+**Cautions.**
+
+- Prove before scaffolding (his rule of 24 November and 4 December
+  2026): the first step should only move what exists. A new author
+  statement is added when he is about to prove it, not in bulk.
+- Dedekind does not define the system this way (his is a chain under a
+  one-to-one map), so a Dedekind file is an equivalence proof and not a
+  restatement. Peano's 1889 list has nine axioms; four are about
+  equality.
+- Landau from §2 on needs `+`, so only §1 belongs under `PeanoSystem`;
+  the rest goes with the counting numbers (NAT-001).
+- His editor holds work on `ne_base_iff_existsUnique_succ_eq` that is
+  not saved to disk; no file should move until it is.
+
+**Side effect of the check.** Running `lean` outside the repository
+made elan download and install Lean 4.37.1, its default toolchain, under
+`F:\tools\lean\toolchains`. The project still uses 4.32.1.
+
+**Not written.** No TODO entry: the proposal is not yet a decision.
+
+### Q489. His remark: Dedekind's formulation "is way cooler than peano's ... it foreshadows so much more math" (17 December 2026)
+
+**His words.** "I just looked at Dedekins formulation of the natural
+numbers. It is way cooler than peano's. I mean it foreshadows so much
+more math. I mean it is still 'api compaatible' but it is different. I"
+(the message ends there).
+
+**Dedekind's definition, as printed.** *Essays on the Theory of
+Numbers*, "The Nature and Meaning of Numbers", §VI, Definition 71, p. 33
+(PDF 38): a system N is simply infinite when there is a similar
+(one-to-one) transformation φ of N in itself such that N is the chain of
+an element not contained in φ(N). His four conditions:
+
+| Dedekind 71 | Says | In `IsPeanoSystem S f a` |
+|---|---|---|
+| α | φ(N) is part of N | follows from `generated` (the stub `step_mem`) |
+| β | N is the chain of 1 | `generated : S = generatedFrom a (graph f)` |
+| γ | 1 is not in φ(N) | `start_not_step` |
+| δ | φ is one-to-one | `step_injective` |
+
+**The finding.** The repository already has Dedekind's formulation: it
+is the triple of 16 December 2026. `generatedSet F` is defined as the
+intersection of all sets closed under `F`, which is how Dedekind builds
+the chain of an element (his 44). In both, induction is a theorem and
+not an axiom. `IsPeanoSystem.lean` cites Feferman 3.1 as its source;
+its shape is Dedekind's 71.
+
+**What it foreshadows** (Claude's list, not his): the smallest closed
+set as an intersection (closures, generated subgroups, spans, generated
+topologies); a set that is infinite because it matches a proper part of
+itself (his 64); every infinite set contains a copy of N (his 72);
+definition by recursion as a theorem (his 126); and all such systems
+are the same up to a one-to-one correspondence (his 132).
+
+**Bearing on Q488.** A Dedekind file needs no new formulation. It would
+be stated against `IsPeanoSystem`, where Landau and Feferman are stated
+against the class `PeanoSystem`.
+
+**Sources read.** Dedekind p. 33 in full (71, 72, 73). The numbers 44,
+64, 126 and 132 are from Definition 71's own cross-reference and from
+search snippets; their pages were not read in full.
+
+**Status.** Remark recorded; his message was cut off, so there may be
+more to it.
+
+### Q490. His remark: "the dedekin language is reminiscent of lattices" (17 December 2026)
+
+**His words.** "I don't know if it is the translation or what but the
+dedekin language is reminiscent of lattices".
+
+**Answer.** It is not the translation. §I of the essay proves, for
+"systems" (sets) and "part of" (⊆, printed ≺ and scanned as "3"),
+the laws that define a lattice with joins and meets of any family:
+
+| Dedekind, pp. 22–23 | Statement | Lattice name |
+|---|---|---|
+| 4 | A is part of A | reflexive |
+| 5 | if A is part of B and B of A then A = B | antisymmetric |
+| 7 | if A is part of B and B of C then A is part of C | transitive |
+| 8 | M(A, B, C, ...), the system "compounded" out of them | join (union) |
+| 9 | each of A, B, C, ... is part of M(A, B, C, ...) | upper bound |
+| 10 | if each is part of S then M(A, B, C, ...) is part of S | least upper bound |
+| 17 | G(A, B, C, ...), their "community" | meet (intersection) |
+| 19 | every part of G is a common part | lower bound |
+| 18 | every common part is part of G | greatest lower bound |
+
+Then §IV, p. 27: Definition 37, K is a chain when K′ is part of K, where
+K′ is the image of K under φ. A chain is a set closed under the map; the
+chain of A is the community of all chains that contain A. That is the
+least closed set, the construction the repository has as
+`generatedSet F = ⋂₀ {S | F S ⊆ S}` for a monotone `F`.
+
+One gap: Dedekind has no empty system, so G is "meaningless" when there
+is no common element (his 17). His parts of S have a top and no bottom.
+
+**History.** Dedekind is the origin of lattice theory. Nation, *Notes on
+Lattice Theory*, p. 45 (search snippet): the modular law "was invented
+in the 1890's by Richard Dedekind". Birkhoff, *Lattice Theory*, p. 65
+(search snippet): modular lattices are also called Dedekind lattices.
+From Claude's memory, not checked in the library: Dedekind's name for a
+lattice was "Dualgruppe", in papers of 1897 and 1900; the essay is from
+1888, so its language is nine years earlier.
+
+**Bearing on his work.** Formal concept analysis (FCA-001) is built on
+the same two things: a closure operator and the complete lattice of its
+closed sets.
+
+**Sources read.** Dedekind pp. 22, 23 and 27 (PDF 27, 28, 32) in full.
+Definition 44 (the chain of A) is on a page not read; its wording here
+is from Definition 71's reference to it and from Q489.
+
+**Status.** Answered.
+
+### Q491. His remark: "That explains why that small part of FCA is used in dedkins math on numbers in mathlib" (17 December 2026)
+
+**Checked in the pinned Mathlib** (`validation/mathlib`).
+
+| File | What it has |
+|---|---|
+| `Mathlib/Order/Concept.lean` | "Formal concept analysis": `upperPolar`, `lowerPolar`, `extentClosure`, `intentClosure`, `structure Concept` |
+| `Mathlib/Order/Completion.lean` | `abbrev DedekindCut [Preorder α] := Concept α α (· ≤ ·)`, with `left` the extent and `right` the intent |
+| `Mathlib/Data/Real/Basic.lean` | `structure Real where ofCauchy ::` |
+
+So he is right that Mathlib's Dedekind cuts are formal concepts, of the
+relation `≤`. Three precisions:
+
+1. It is Dedekind's other essay. Cuts are from "Continuity and
+   Irrational Numbers" (1872), not from the essay on the natural
+   numbers (1888) read in Q489 and Q490. Both are in his one volume.
+2. Mathlib's real numbers are not built from it. `Real` is Cauchy
+   sequences. `DedekindCut` is the Dedekind–MacNeille completion of any
+   order; the file's own to-do list has "Build the order isomorphism
+   `DedekindCut ℚ ≃o EReal`", the extended reals, because the empty cut
+   and the full cut are included.
+3. What explains it is the shared pattern and not the wording of 1888.
+   A concept is a pair of sets, each the set of everything related to
+   all of the other. For the relation `≤` that reads: `left` is the set
+   of lower bounds of `right`, and `right` is the set of upper bounds of
+   `left` (Mathlib's `upperBounds_left`, `lowerBounds_right`). That is a
+   cut. The closed sets of a closure operator form a complete lattice,
+   which is why the file says "we don't need to reprove that this is a
+   complete lattice".
+
+**Bearing on his work.** AGENTS.md lists Dedekind cuts among the planned
+constructions of the real numbers, and FCA-001 is the concept lattice.
+In Mathlib the first is one case of the second. Context only; nothing is
+planned from this.
+
+**Status.** Answered.
+
+### Q492. His question: "it is more inductive factories ... What is your opinion to make this right since so little depends on this now" (17 December 2026)
+
+**His words.** "This isn't really peano systems per se it is more
+inductive factories of some kind. Like we have the principle of
+mathematical induction that is used. but we package up two different
+factories and say they are equivalent because thy produce isomorphic
+widgets."
+
+**Status: Claude's opinion, asked for. Nothing decided, nothing
+changed.**
+
+**What is there now** (read today).
+
+| Role | In his words | What it is here | Where | State |
+|---|---|---|---|---|
+| Factory 1 | a factory | the set generated by a monotone operator, as an intersection; induction is a theorem | `Aim/Induction/` | `GeneratedSet.lean` proved; `GeneratedFrom.lean` five stubs |
+| Factory 2 | a factory | Lean's `inductive` type `Nat`; induction is its recursor | the `LeanNat` construction | certificate proved |
+| Specification, Dedekind's wording | | `IsPeanoSystem S f a`: the carrier is the generated set | `PeanoSystem/Interface/IsPeanoSystem.lean` | four stubs |
+| Specification, Peano's wording | | class `PeanoSystem N`: induction is a field | `PeanoSystem/Interface/PeanoSystem.lean` | used by the number systems |
+| The two wordings agree | | `PeanoSystem.isPeanoSystem`, one direction | `Theorems/IsPeanoSystem.lean` | stub; the converse is NAT-001 decision 6 |
+| Any two products are isomorphic | "isomorphic widgets" | Dedekind 132, Feferman 3.5 | not written | NAT-001 |
+
+Dependents outside the two folders: `Recursion.lean` (Algebra,
+Analysis), the class (the natural numbers contract), `Axioms.lean`,
+`Existence.lean` (the `LeanNat` certificate), and `GeneratedSet.lean`
+(`OrderTheory/ClosureSystem.lean`).
+
+**Opinion.**
+
+1. He is right that the general thing is not Peano systems. It already
+   has its own folder, `Aim/Induction/`, and it is named for what it is.
+   Dedekind's chain is `generatedFrom`.
+2. One correction to the picture. Peano's axioms are not a factory.
+   They build nothing; they are a list of demands checked against a
+   finished thing. The repository's own words fit: a factory is a
+   construction, Peano's axioms are a contract, and a certificate says a
+   construction meets the contract. The two real factories are the
+   generated set and Lean's `inductive`.
+3. Two different theorems are being run together. (a) The two wordings
+   of the contract agree: the same triples satisfy both, because the
+   induction axiom says the carrier is the generated set. That is
+   stronger than isomorphic. (b) Any two things that meet the contract
+   are isomorphic. That one is about different products and is not
+   written yet.
+4. So keep the name `PeanoSystem` for the contract (it is Feferman's
+   name for exactly this) and do not merge the two wordings into one:
+   the axiom wording is the easier one to certify, the generated wording
+   is the easier one to build from sets. Do not rename `IsPeanoSystem`.
+5. What is wrong is small and is mostly words:
+   - `IsPeanoSystem.lean` gives Feferman 3.1 as its source; its shape is
+     Dedekind 71 (Q489).
+   - No file says outright that induction is a field in one wording and
+     a theorem in the other.
+   - `GeneratedFrom.lean` does not say it is Dedekind's chain.
+   - The design file has no short section that names the roles in the
+     table above.
+6. Then, each when he says so: the author files as leaves (Q488), with
+   Dedekind stated against the triple and Landau and Feferman against
+   the class; the converse bridge (decision 6); the isomorphism.
+
+**Caution.** Nine proofs are open under these two folders
+(`GeneratedFrom.lean` five, `IsPeanoSystem.lean` four). Proving them is
+doing Dedekind's §IV; no restructure is needed first.
+
+### Q493. He sent a link: Joyce's notes on Dedekind's essay (17 December 2026)
+
+**What it is.** `dedekind.pdf` in his Drive:
+<https://drive.google.com/file/d/15dsS1-AC3UBBNnzEXDdkVJDKau6Z5KBV/view>.
+David E. Joyce, Clark University, "Notes on Richard Dedekind's *Was sind
+und was sollen die Zahlen?*", December 2005, 37 pages. It restates the
+essay paragraph by paragraph (¶1 to ¶172) in present-day words and
+notation: set for system, subset for part, union and intersection,
+one-to-one function for similar transformation.
+
+**Read.** Pages 2–17 and 22–25: sections I to VI, IX and X. Not read:
+VII, VIII, XI to XIV, and the two prefaces.
+
+**Dedekind's paragraphs beside the repository.**
+
+| ¶ | Dedekind, in Joyce's words | Here |
+|---|---|---|
+| 37 | a chain: a subset K with φ(K) ⊆ K | a set closed under the operator, `F S ⊆ S` |
+| 44 | the chain of A: the intersection of all chains that contain A | `generatedSet`, `generatedFrom`; `mem_generatedSet_iff` |
+| 45, 46, 47 | A is in its chain; the chain is a chain; it is inside every chain that contains A | `start_mem_generatedFrom`, `step_mem_generatedFrom`, `generatedSet_subset`; the three facts at the top of `OrderTheory/ClosureSystem.lean` |
+| 58 | the chain of A is A together with the image of the chain | `step_generatedSet_subset` and `generatedSet_subset_step` |
+| 59 | induction for a chain; the step is asked only of elements common to the chain and Σ | `generatedSet_induction`, whose hypothesis is `F (S ∩ generatedSet F) ⊆ S` |
+| 71 | simply infinite set, conditions α to δ | `IsPeanoSystem S f a` (Q489) |
+| 78 | N = {1} ∪ N′: every number other than 1 is the image of a number | `eq_base_or_exists_succ`, which he proved today |
+| 80 | induction on the numbers, from 59 | `IsPeanoSystem.induction`, open |
+| 126 | definition by induction: one function ψ with ψ(1) = ω and ψ(t′) = θ(ψ(t)) | `recursion` in `Theorems/Recursion.lean`, open |
+| 132 | all simply infinite sets are similar | not written (NAT-001) |
+
+**What Joyce adds.**
+
+1. At ¶38: the chains are the closed sets of a topology, and the chain
+   of A is the closure of A; 45, 47, 51 and 54 are the laws of a closure
+   operation. This is his lattice remark (Q490) made exact, and
+   `ClosureSystem.lean` already has the general form.
+2. At ¶130: N with 1 and φ is the initial object among sets with a
+   point and a self-map. That is his "api compatible" and "isomorphic
+   widgets" in one statement: there is exactly one structure-preserving
+   map from N to any other such thing.
+3. At ¶132: Joyce proves the isomorphism from 126 used twice, with no
+   further induction. So the isomorphism needs only the recursion
+   theorem.
+4. At ¶66: Dedekind's proof that an infinite set exists "should be an
+   axiom, not a theorem". The repository settled the same point on 16
+   December 2026: existence comes from a construction's certificate.
+5. At ¶78: Dedekind states "base or successor" as an equation of sets
+   and proves it from 58, with no separate induction. Neither an "or"
+   nor a `≠` (Q487).
+
+**One slip in the notes.** The summary at the head of section IV says a
+chain is a subset with φ(A) = A. Definition ¶37 on the same page has
+φ(K) ⊆ K, which is Dedekind's.
+
+**Bearing on Q488 and Q492.** A Dedekind author file would use these
+paragraph numbers, stated against `IsPeanoSystem` and the generated set.
+Most of §IV is already stated in `Aim/Induction/` under other names.
+Nothing is decided or written.
+
+**Status.** Read and mapped.
+
+### Q494. His proposal: "set -> order -> generated -> unductive -> pean ... start at the bottom and work up. Opinions?" (17 December 2026)
+
+**Status: Claude's opinion, asked for. Nothing decided, nothing
+changed.**
+
+**Counted today**, from the `import` lines and the `sorry` in each file
+(a text count, checked against `architecture/proof-order.md`):
+
+| Target | Files it imports | Open proofs in all of them | Where they are |
+|---|---:|---:|---|
+| `PeanoSystem/Theorems/Successor` | 1 | 2 | itself |
+| `PeanoSystem/Theorems/Recursion` | 1 | 1 | itself (`recursion`) |
+| `Induction/GeneratedFrom` | 7 | 5 | itself; `GeneratedSet`, `Set`, `Membership`, `Subset` are proved |
+| `PeanoSystem/Theorems/IsPeanoSystem` | 13 | 10 | `GeneratedFrom` 5, `Functions/Theorems/Graph` 1, itself 4 |
+| `OrderTheory/ClosureSystem` | 18 | 73 | itself 29, `Inclusion` 12, `Indexed` 28, `Complement` 4 |
+
+**Opinion.**
+
+1. Bottom up is right, and it is what `architecture/proof-order.md`
+   (made again today) already gives: in its order every lemma a proof
+   can cite is proved first.
+2. The bottom of this ladder is already built. The set lemmas that
+   generated sets use are proved, and `GeneratedSet.lean` is proved. The
+   whole climb from sets to the Peano triple is 10 proofs:
+   `GeneratedFrom` (5), `Graph` (1), `IsPeanoSystem` (4).
+3. Order is not a rung of this ladder in the code. `GeneratedSet` was
+   proved straight from membership and subset. `OrderTheory/Inclusion`
+   and `ClosureSystem` are the same idea said abstractly (Dedekind's
+   lattice, Q490), and they stand beside the ladder: nothing on the way
+   to the Peano system imports them. They cost 73 proofs.
+4. Today's spot was not wrong for dependency: `Successor.lean` imports
+   only the class and needs nothing. It is wrong only if the aim has
+   become the Dedekind route, where induction is proved and not assumed.
+5. Suggested order: finish the two open theorems in `Successor.lean`
+   (the plan for the first is in Q485); then `GeneratedFrom`, `Graph`,
+   `IsPeanoSystem`, which is Dedekind ¶44 to ¶80 (Q493); then
+   `recursion` (¶126). The order track (`Complement`, `Indexed`,
+   `Inclusion`, `ClosureSystem`) after that, as the general theory.
+6. The by-author files (Q488) and the wording fixes (Q492) wait until
+   those proofs are in, by his rule of prove before scaffolding.
+
+**Not checked.** `lake build` was not run for this count; the last
+build of `Successor` was earlier today. What each open proof will cite
+is a reading, since a `sorry` cites nothing.
+
+### Q495. "I do not know how to work with or use that IsPeanoStructure. Explain that to me the syntax" (17 December 2026)
+
+**His state.** In `IsPeanoSystem.start_mem` he wrote
+`have gg := h.generated` and stopped.
+
+**The reading of the declaration.**
+`structure IsPeanoSystem (S) (f) (a) : Prop where` followed by three
+named lines is three facts about `S`, `f` and `a` under one name. It is
+an "and" of three statements whose parts have names. The names in
+parentheses are what the facts are about; the indented lines are the
+facts (fields).
+
+**Syntax, each line compiled in a scratch file on a toy structure
+`IsNice n` with fields `pos`, `small`, `all_le`.**
+
+| To do this | Write | Result |
+|---|---|---|
+| take one fact out | `h.pos`, or `IsNice.pos h` | a proof of that field |
+| take all out at once | `obtain ⟨hpos, hsmall, hall⟩ := h` | three hypotheses, in the order of the fields |
+| use a field that begins with `∀` | `h.all_le 3 hk` | give it its arguments, like a lemma |
+| prove the structure | `constructor`, or `refine ⟨?_, ?_, ?_⟩` | one goal per field |
+
+For his structure: `h.generated : S = generatedFrom a (graph f)`;
+`h.start_not_step x hx : f x ≠ a` for `hx : x ∈ S`;
+`h.step_injective x y hx hy hxy : x = y`.
+
+**What was missing.** Not the structure: his line was right and gave
+`gg : S = generatedFrom a (graph f)` with the goal `a ∈ S`. The next
+step is the use of an equation: `rw [gg]` replaces `S` in the goal by
+the right side, and the goal becomes `a ∈ generatedFrom a (graph f)`
+(Lean's output). That goal is the statement of one of the five theorems
+in `Aim/Induction/GeneratedFrom.lean`. `rw [h.generated]` does the same
+without the `have`.
+
+**Told to him.** The syntax table, the two states, and that the last
+goal is a theorem of `GeneratedFrom.lean` for him to find. The theorem
+is one of his open stubs there; it can be cited before it is proved.
+The full proof was checked in the scratch file and not shown.
+
+**Status.** Answered; the proof is his to write.
+
+### Q496. "what is the purpose of this file" (17 December 2026)
+
+**Which file.** No file was open in the app, so the answer was given
+for the one he was proving in, `Aim/PeanoSystem/Theorems/IsPeanoSystem.lean`,
+and said so.
+
+**Answer.** The definition `IsPeanoSystem S f a` has three fields.
+Feferman's Definition 3.1 (and Dedekind's ¶71) lists more facts than
+that. The file proves the missing ones from the first field, and then
+joins the triple to the class.
+
+| Theorem | Says | Why it is needed |
+|---|---|---|
+| `start_mem` | the start is in `S` | not a field; Feferman's `1 ∈ P`, Dedekind ¶45 |
+| `step_mem` | `S` is closed under the step | not a field; Dedekind's α, ¶46 |
+| `induction` | induction over `S` | not a field; Feferman 3.1 (iii), Dedekind ¶59 and ¶80 |
+| `PeanoSystem.isPeanoSystem` | a type with the Peano axioms is one such triple, on the whole type | the bridge from the class to the triple |
+
+The purpose in one line: it shows that "`S` is the generated set" is
+enough, so that membership of the start, closure and induction are
+theorems and not assumptions. The only users today are the `LeanNat`
+certificate (`LeanNat.isPeanoSystem`, `LeanNat.exists_isPeanoSystem`)
+and `Existence.lean`, all through the last theorem.
+
+**Status.** Answered.
+
+### Q497. "The naming is getting in the way of the learning ... we need to start back at set generators" (17 December 2026)
+
+**His words.** "The naming is getting in the way of the learning. It is
+difficult to decipher ... I think we need to start back at set
+generators and monotone and indexced and prove forward and learn this. i
+feel like we are wasting our time. I also feel like the mathlib names
+are gettingin the was of learning."
+
+**His attempt at `IsPeanoSystem.step_mem`, and Lean's answer.**
+
+```lean
+have gg := start_mem_generatedFrom x (graph f)
+have hh := step_mem_generatedFrom gg (graph f)
+```
+
+1. The first line compiles and gives
+   `gg : x ∈ generatedFrom x (graph f)`: the set generated from `x`.
+   The set wanted is the one generated from `a`. The first argument of
+   `start_mem_generatedFrom` is the start. What he needs is already in
+   the context: `hx : x ∈ S`, and `S` is the generated set by
+   `h.generated`.
+2. The second line fails: "The argument `graph f` has type
+   `Relation X X` ... but is expected to have type
+   `(x, ?m.20) ∈ graph f`". The second thing to hand
+   `step_mem_generatedFrom` is a proof that a pair is in the relation,
+   not the relation.
+
+**The cause, as Claude reads it.** Two things, neither of them the
+names alone. He was at the top of the ladder (Q494), citing theorems of
+two files he has not worked through. And a name does not say what a
+theorem takes; the signature does: what is in braces Lean fills in, what
+is in parentheses or before an arrow he supplies in order, and what
+follows the last arrow he gets.
+
+**Signatures, from `#check`.**
+
+| Name | Hand it | Get |
+|---|---|---|
+| `mem_generatedSet_iff` | nothing | `x ∈ generatedSet F ↔ ∀ S, F S ⊆ S → x ∈ S` |
+| `generatedSet_subset` | `F S ⊆ S` | `generatedSet F ⊆ S` |
+| `step_generatedSet_subset` | `IsMonotoneOperator F` | `F (generatedSet F) ⊆ generatedSet F` |
+| `generatedSet_subset_step` | `IsMonotoneOperator F` | `generatedSet F ⊆ F (generatedSet F)` |
+| `generatedSet_induction` | `IsMonotoneOperator F`, then `F (S ∩ generatedSet F) ⊆ S` | `generatedSet F ⊆ S` |
+| `mem_stepFrom_iff` | nothing | `y ∈ stepFrom a R S ↔ y = a ∨ ∃ x, x ∈ S ∧ (x, y) ∈ R` |
+| `stepFrom_isMonotoneOperator` | `a`, `R` | `IsMonotoneOperator (stepFrom a R)` |
+| `start_mem_generatedFrom` | `a`, `R` | `a ∈ generatedFrom a R` |
+| `step_mem_generatedFrom` | `x ∈ generatedFrom a R`, then `(x, y) ∈ R` | `y ∈ generatedFrom a R` |
+| `generatedFrom_induction` | `P`, `P a`, the step | `∀ x, x ∈ generatedFrom a R → P x` |
+| `mem_graph_iff` | nothing | `(x, y) ∈ graph f ↔ y = f x` |
+
+**On going back.** Agreed, and it is the order of Q494: he went to
+`IsPeanoSystem` (the top) before `GeneratedFrom` (below it).
+`GeneratedSet.lean` is already proved, two definitions and five
+theorems; step through it in the InfoView first. Then the five of
+`GeneratedFrom.lean`, top to bottom. Monotone here is
+`IsMonotoneOperator`, in `GeneratedSet.lean`. `Indexed.lean` (28 open)
+is not imported by any of these files.
+
+**On the names.** They are not Mathlib's names; Mathlib has no
+`generatedFrom`. They are the project's, built on Mathlib's pattern:
+the name spells the conclusion from left to right
+(`start_mem_generatedFrom`: the start, `∈`, `generatedFrom`). No rename
+was made. Whether to rename is his decision; asked.
+
+**Checks.** His two lines were run in a scratch file; the error text is
+Lean's. A full proof of `step_mem` by the two lemmas was compiled there
+and not shown.
+
+**Status.** Answered. Rename: open, his decision.
+
+### Q498. "We start at sets. We will study our way forward. What is the topic in sets we start with" (17 December 2026)
+
+**His decision.** "We will approach this different and scale for
+learning. We start at sets. We will study our way forward." This
+replaces the order suggested in Q494 for now.
+
+**Answer: the first topic is what a set is.** Three primitives, and
+nothing else is assumed about a set:
+
+| Primitive | In Lean | File | Reading |
+|---|---|---|---|
+| membership | `x ∈ S` | `Constructions/TypedSet/TypedSet.lean` | Halmos §1 |
+| extensionality: sets with the same elements are equal | `Set.ext` | same | Halmos §1, "The Axiom of Extension" |
+| set-builder: the set of all `x` with a property | `{x \| p x}`, with `Set.mem_setOf_iff` | same | Halmos §2, the axiom of specification |
+
+Every operation in `Aim/SetTheory/Set.lean` (`⊆`, `∅`, `univ`, `∪`,
+`∩`, `\`, the unions and intersections of families) is defined by
+set-builder from these.
+
+**The topics after it, from the import lines and `READINGS.MD`.**
+
+| # | Topic | File | State |
+|---|---|---|---|
+| 1 | what a set is | `TypedSet.lean`, `Set.lean` | 3 of 3 and 7 of 7 proved |
+| 2 | membership: one lemma for each operation | `Theorems/Membership.lean` | 16 of 16 proved |
+| 3 | subset and equality | `Theorems/Subset.lean` | 15 of 15 proved |
+| 4 | union and intersection | `Theorems/Algebra.lean` | 20 of 20 proved |
+| 5 | complement, then difference | `Theorems/Complement.lean`, `Difference.lean` | 6 of 10, 4 open; 8 of 8 proved |
+| 6 | unions and intersections of families | `Theorems/Indexed.lean` | 0 of 28 |
+
+The first open proofs are in topic 5. Topic 6 is where `⋂₀` is studied,
+the operation `generatedSet` is built from. `Theorems/Predicates.lean`
+(2 open) stands apart and can be done at any time.
+
+**How to study a file that is already proved** (Claude's suggestion):
+read the book section, then step through the file in the InfoView line
+by line, saying before each line what it will do.
+
+**Sources.** Halmos, *Naive Set Theory*: section titles from the
+library's index (§1 "The Axiom of Extension", §3 "Unordered Pairs", §5
+"Complements and Powers"); the pages were not read today.
+
+**Status.** Answered. `architecture/proof-order.md` is unchanged.

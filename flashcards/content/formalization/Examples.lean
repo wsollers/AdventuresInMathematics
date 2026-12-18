@@ -47,6 +47,10 @@ example (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by
   refine ⟨hp, ?_⟩
   exact hq
 
+-- aim.formalization.basic-moves.trivial
+example (P : Prop) (hp : P) : True ∧ P := by
+  trivial
+
 -- aim.formalization.connectives.and-intro
 example (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by
   constructor
@@ -147,6 +151,10 @@ example (P Q : Prop) (hp : P) (hnp : ¬ P) : Q := by
 
 -- aim.formalization.negation.contradiction
 example (P Q : Prop) (hp : P) (hnp : ¬ P) : Q := by
+  contradiction
+
+-- aim.formalization.negation.contradiction-ne
+example (X : Type) (P : Prop) (a b : X) (h : a ≠ b) (heq : a = b) : P := by
   contradiction
 
 -- aim.formalization.negation.classical

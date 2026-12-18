@@ -155,5 +155,24 @@
       "goal": "P",
       "proof": "exact h"
     }
+  },
+  {
+    "id": "aim.formalization.proof-state.inaccessible",
+    "type": "definition",
+    "stage": -11,
+    "topic": "Reading a proof state",
+    "difficulty": "foundation",
+    "front": "In a proof state, what does the cross in h✝ : P mean?",
+    "back": "Lean made the name up because the proof gave none. A name with the cross cannot be typed.",
+    "explanation": "Give the names when you split: cases h with | inl hP => ..., or rcases h with hP | hQ. Or write rename_i hP afterwards. assumption and contradiction search the context and need no name. inst✝ is the same mark on an instance that was written without a name.",
+    "source": {
+      "note": "Original Formalization card for this repository; Lean 4.32.1. No Mathlib imports."
+    },
+    "prerequisites": [],
+    "tags": [
+      "formalization",
+      "proof-state"
+    ],
+    "format": "lean"
   }
 ]
