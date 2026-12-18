@@ -77,7 +77,10 @@ theorem compl_iInter {X : Type u} {I : Type v} (F : Family I X) :
 /-- Every member of a collection lies in its union. -/
 theorem subset_sUnion {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
     S ⊆ ⋃₀ C := by
-  sorry
+  intro x hx
+  have hand := And.intro hS hx
+  rw [mem_sUnion_iff]
+  exact ⟨S, hand⟩
 
 /-- A collection union lies in a set exactly when every member does. -/
 theorem sUnion_subset_iff {X : Type u} {C : Collection X} {T : Set X} :
