@@ -26879,3 +26879,68 @@ staged.
 
 **Status.** Done. 22 holes left in the file; next `sUnion_empty`
 (line 166).
+
+### Q530. His six collection proofs rewritten to cite lemmas; two statements added unproved (18 December 2026)
+
+**Asked.** "Can you rewrite my proofs in Indexed.lean to use these new
+sorried (or existing sorried) theorems correctly."
+
+No new unproved theorem was on disk, so he was asked which he meant.
+**His choice:** add the two lemmas of Q528 unproved, then use them.
+
+**Done, at his request in words** (Lean under `Aim/` written by
+Claude):
+
+1. `Aim/SetTheory/Theorems/Subset.lean`, after the `Trans` instance:
+   two statements, each `sorry`, his to prove.
+   - `mem_of_mem_of_subset (hx : x ∈ S) (hST : S ⊆ T) : x ∈ T`
+   - `mem_of_subset_of_mem (hST : S ⊆ T) (hx : x ∈ S) : x ∈ T`
+   Names and argument order are Mathlib's
+   (`Mathlib/Data/Set/Basic.lean` lines 189 and 254); Mathlib's second
+   one has the membership as an implication in the conclusion.
+2. `Aim/SetTheory/Theorems/Indexed.lean`: the six collection proofs
+   rewritten.
+
+| Theorem | Now cites |
+|---|---|
+| `subset_sUnion` | `subset_def`, `mem_sUnion_iff` |
+| `sUnion_subset_iff` | (⇒) `subset_sUnion`, `subset_trans`; (⇐) `mem_sUnion_iff`, `mem_of_mem_of_subset` |
+| `sInter_subset` | `subset_def`, `mem_sInter_iff` |
+| `subset_sInter_iff` | (⇒) `sInter_subset`, `subset_trans`; (⇐) `mem_sInter_iff`, `mem_of_mem_of_subset` |
+| `sUnion_mono` | `sUnion_subset_iff`, `mem_of_subset_of_mem`, `subset_sUnion` |
+| `sInter_anti` | `subset_sInter_iff`, `mem_of_subset_of_mem`, `sInter_subset` |
+
+**What changed in kind.**
+
+- An inclusion is no longer applied to an element as if it were a
+  function (`hCD hSX hh.1`, `gg hX`). Each such step is now a named
+  lemma. `subset_sUnion` now opens with `rw [subset_def]`, where
+  `intro x hx` had looked through the definition of ⊆.
+- The two monotonicity theorems no longer go down to elements: each is
+  the "exactly when" theorem above it read backwards, three lines.
+- In the two monotonicity proofs the "element" of
+  `mem_of_subset_of_mem` is a set S and the sets are the collections C
+  and D. A collection is a set of sets, so the lemma applies as stated.
+- Names follow the convention: sets are `S`, `T`; hypotheses are
+  `hS`, `hST`, `hxS`, `hall`. Each branch has a one-line comment.
+
+**Told to him.** Four of the six now rest on the two unproved lemmas
+(`#print axioms`: `sUnion_subset_iff`, `subset_sInter_iff`,
+`sUnion_mono`, `sInter_anti` show `sorryAx`; `subset_sUnion` and
+`sInter_subset` show `propext` only). Before the rewrite all six were
+free of holes. They are again once he proves the two lemmas, each two
+lines from `subset_def`. The file-level count does not show this:
+SetTheory is 110 without holes of 226 (two statements more), Total 859
+of 1408. `architecture/proof-order-listing.md` is a snapshot of
+17 December and does not list the two new holes; not regenerated.
+
+**Check.** Both statements proved on scratch (not shown).
+`lake build Aim.SetTheory.SetTheoryAggregator` completed (39 jobs).
+Conventions PASS (311 files, 7 rules).
+
+**Files.** `Aim/SetTheory/Theorems/Subset.lean`,
+`Aim/SetTheory/Theorems/Indexed.lean`. `ZFCSet.lean` has an uncommitted
+change of his (the axiom's variable renamed to φ); not staged.
+
+**Status.** Done. His next: the two lemmas in `Subset.lean` (lines 43
+and 49), then `sUnion_empty`.

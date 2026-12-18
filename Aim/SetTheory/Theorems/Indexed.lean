@@ -77,90 +77,68 @@ theorem compl_iInter {X : Type u} {I : Type v} (F : Family I X) :
 /-- Every member of a collection lies in its union. -/
 theorem subset_sUnion {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
     S ⊆ ⋃₀ C := by
+  rw [subset_def]
   intro x hx
-  have hand := And.intro hS hx
   rw [mem_sUnion_iff]
-  exact ⟨S, hand⟩
+  exact ⟨S, hS, hx⟩
 
 /-- A collection union lies in a set exactly when every member does. -/
 theorem sUnion_subset_iff {X : Type u} {C : Collection X} {T : Set X} :
     ⋃₀ C ⊆ T ↔ ∀ S, S ∈ C → S ⊆ T := by
   constructor
-  . --
-    intro hC hSX hxC
-    have gg := subset_sUnion hxC
+  . -- (⇒) a member lies in the union, and the union lies in T
+    intro hCT S hS
+    have hSC := subset_sUnion hS
+    exact subset_trans hSC hCT
+  . -- (⇐) an element of the union is in some member, and that member lies in T
+    intro hall
     rw [subset_def]
-    intro x hX
-    have ht := (hC (gg hX))
-    exact ht
-  . --
-    intro hW
-    intro x hC
-    rw [mem_sUnion_iff] at hC
-    obtain ⟨hX, hh⟩ := hC
-    have gg := ((hW hX) hh.1) hh.2
-    exact gg
+    intro x hx
+    rw [mem_sUnion_iff] at hx
+    obtain ⟨S, hS, hxS⟩ := hx
+    have hST := hall S hS
+    exact mem_of_mem_of_subset hxS hST
 
 /-- A collection intersection lies in each member. -/
 theorem sInter_subset {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
     ⋂₀ C ⊆ S := by
   rw [subset_def]
-  intro x hC
-  rw [mem_sInter_iff] at hC
-  have hans := (hC S) hS
-  exact hans
+  intro x hx
+  rw [mem_sInter_iff] at hx
+  exact hx S hS
 
 /-- A set lies in a collection intersection exactly when it lies in every member. -/
 theorem subset_sInter_iff {X : Type u} {C : Collection X} {S : Set X} :
     S ⊆ ⋂₀ C ↔ ∀ T, T ∈ C → S ⊆ T := by
   constructor
-  . --
-    intro hSC hX hC
+  . -- (⇒) S lies in the intersection, and the intersection lies in each member
+    intro hSC T hT
+    have hCT := sInter_subset hT
+    exact subset_trans hSC hCT
+  . -- (⇐) an element of S is in every member, because S lies in every member
+    intro hall
     rw [subset_def]
-    intro x hS
-    rw [subset_def] at hSC
-    have gg := ((hSC x) hS)
-    rw [mem_sInter_iff] at gg
-    have qq := (gg hX) hC
-    exact qq
-  . --
-    intro hTC
-    rw [subset_def]
-    intro x hS
+    intro x hx
     rw [mem_sInter_iff]
-    intro hSS hC
-
-    have gg := (hTC hSS) hC
-    rw [subset_def] at gg
-    have hans := gg x hS
-    exact hans
+    intro T hT
+    have hST := hall T hT
+    exact mem_of_mem_of_subset hx hST
 
 /-- Adding sets enlarges their union. -/
 theorem sUnion_mono {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
     ⋃₀ C ⊆ ⋃₀ D := by
-  rw [subset_def]
-  intro x hxUC
-  rw [mem_sUnion_iff] at hxUC
-  obtain ⟨hSX, hh⟩ := hxUC
-  rw [mem_sUnion_iff]
-  refine ⟨hSX, ?_⟩
-  rw [subset_def] at hCD
-  have gg := hCD hSX hh.1
-  have hans := And.intro gg hh.2
-  exact hans
+  rw [sUnion_subset_iff]
+  intro S hS
+  have hSD := mem_of_subset_of_mem hCD hS
+  exact subset_sUnion hSD
 
 /-- Adding sets shrinks their intersection. -/
 theorem sInter_anti {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
     ⋂₀ D ⊆ ⋂₀ C := by
-  rw [subset_def] at hCD
-  rw [subset_def]
-  intro x hID
-  rw [mem_sInter_iff]
-  rw [mem_sInter_iff] at hID
-  intro hS hSC
-  have ff := (hCD hS) hSC
-  have gg := (hID hS) ff
-  exact gg
+  rw [subset_sInter_iff]
+  intro S hS
+  have hSD := mem_of_subset_of_mem hCD hS
+  exact sInter_subset hSD
 
 /-- The union of the empty collection is empty. -/
 theorem sUnion_empty {X : Type u}  :

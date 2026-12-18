@@ -38,6 +38,18 @@ instance {X : Type u} :
     Trans (α := Set X) (· ⊆ ·) (· ⊆ ·) (· ⊆ ·) :=
   ⟨subset_trans⟩
 
+/-- An element of a set belongs to every set that includes it. The element
+comes first. -/
+theorem mem_of_mem_of_subset {X : Type u} {S T : Set X} {x : X}
+    (hx : x ∈ S) (hST : S ⊆ T) : x ∈ T := by
+  sorry
+
+/-- An element of a set belongs to every set that includes it. The inclusion
+comes first. -/
+theorem mem_of_subset_of_mem {X : Type u} {S T : Set X} {x : X}
+    (hST : S ⊆ T) (hx : x ∈ S) : x ∈ T := by
+  sorry
+
 /-- Mutual inclusion gives equality. -/
 theorem subset_antisymm {X : Type u} {S T : Set X} (hST : S ⊆ T) (hTS : T ⊆ S) :
     S = T := by
