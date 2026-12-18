@@ -25903,3 +25903,27 @@ of 223.
 
 **Status.** Open with him: which of the two keyword fixes. `Pair.lean`
 is uncommitted.
+
+### Q510. `Pair.lean`: the import for `lemma`, and the commit (18 December 2026)
+
+**Asked.** "add the import change to lemma and commit Pair.lean".
+
+**Done.** In `Aim/SetTheory/Theorems/Pair.lean`, by Claude, at his
+request in words: `import Aim.Common.Common` added as the first import,
+and the keyword on `pair_members_of_eq` set to `lemma` (he had changed
+it to `theorem` in the meantime). The proofs are his and are unchanged.
+The file is committed and pushed on `main`. This is the second fix of
+Q509 and closes its open question.
+
+**Check.** `lake env lean` on the file: exit 0.
+`lake build Aim.SetTheory.Constructions.KuratowskiPair.KuratowskiPair`
+(it imports `Pair.lean`): completed, 11 jobs; its two `sorry` warnings
+are its own stubs. `python scripts/check_conventions.py`: PASS, 311
+files. `python scripts/proof_status.py`: SetTheory 103 without holes of
+223.
+
+**TODO.** The entry in `TODO.md` that lists the three learner stubs of
+`Theorems/Pair.lean` now says they were proved on 18 December 2026.
+
+**Status.** Done. The three typed-set twins of the pairing axiom are
+proved. Next on the plan: A4, the union axiom (Enderton p. 18).

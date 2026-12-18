@@ -327,7 +327,10 @@ Listing an item does not authorize work on it in an unrelated task.
   [tests/Relations.lean](tests/Relations.lean). Also written: the pair
   `{a, b}` in [Pair.lean](Aim/SetTheory/Pair.lean),
   with three learner stubs in
-  [Theorems/Pair.lean](Aim/SetTheory/Theorems/Pair.lean); and the ordered
+  [Theorems/Pair.lean](Aim/SetTheory/Theorems/Pair.lean) (all three
+  proved by the learner on 18 December 2026, with the helper lemma
+  `pair_members_of_eq`; no `sorry` in the file, and `lake build` of the
+  Kuratowski pair, which imports it, passes); and the ordered
   pair contract
   ([OrderedPairInterface.lean](Aim/SetTheory/OrderedPairInterface.lean))
   with two constructions, each with a certificate: Lean's `(a, b)`
