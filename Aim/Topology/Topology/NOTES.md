@@ -26245,3 +26245,44 @@ changed nothing in the file.
 
 **Status.** Done. `Aim/SetTheory/Theorems/Indexed.lean` is still his
 uncommitted work and was left unstaged.
+
+### Q517. Is my proof of `subset_sUnion` correct? (18 December 2026)
+
+**Asked.** "So i am working on the previous set of thms you assigned. I
+did this one: […] want to verify that it is correct." The proof, in
+`Aim/SetTheory/Theorems/Indexed.lean` line 78:
+
+```lean
+theorem subset_sUnion {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
+    S ⊆ ⋃₀ C := by
+  rw [sUnion]
+  intro x hx
+  have hand := And.intro hS hx
+  rw [Set.mem_setOf_iff]
+  refine ⟨S, hand⟩
+```
+
+**Answer.** Correct. It proves the statement as written, with no hole.
+
+**The argument in English.** Let x ∈ S. The union ⋃₀ C is the set of
+all x that belong to some member of C. S is a member of C (`hS`) and
+x ∈ S (`hx`), so S is the witness.
+
+**Two points of form told to him** (not errors):
+
+1. `rw [sUnion]` opens the definition of the union. The rule in
+   `architecture/set-interfaces.md` is that proofs after
+   `Theorems/Membership.lean` cite the membership lemmas. The lemma here
+   is `mem_sUnion_iff` (`Theorems/Membership.lean:318`): one rewrite
+   with it, after the `intro`, does the work of his two rewrites.
+   Nothing checks this rule by machine; the conventions script passes.
+2. `refine ⟨S, hand⟩` has no `?_`, so it is `exact ⟨S, hand⟩`.
+
+**Check.** `lake env lean` on the file, exit 0;
+`lake build Aim.SetTheory.Theorems.Indexed` completed (10 jobs);
+`#print axioms Aim.Set.subset_sUnion`: `propext` only (from `rw`);
+`python scripts/check_conventions.py`: PASS. Proof status after it:
+SetTheory 105 without holes of 224, Total 854 of 1406. `Indexed.lean`
+has 27 holes left.
+
+**Status.** Answered. `Indexed.lean` is his uncommitted work; not staged.
