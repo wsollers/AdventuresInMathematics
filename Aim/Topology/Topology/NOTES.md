@@ -26335,3 +26335,18 @@ were read from `Theorems/Membership.lean` (16 theorems) and
 `python scripts/check_conventions.py`: PASS.
 
 **Status.** Done. `Indexed.lean` is not committed; that is his to say.
+
+### Q519. Commit Indexed.lean (18 December 2026)
+
+**Asked.** "Commit Indexed.lean"
+
+**Done.** `Aim/SetTheory/Theorems/Indexed.lean` committed alone on
+`main` and pushed, commit `d667638`. The change is one proof:
+`subset_sUnion` (line 78), his proof in the form of Q518, in place of
+`sorry` (4 lines added, 1 removed).
+
+**Check.** Before the commit: `lake env lean` on the file, exit 0;
+`python scripts/check_conventions.py`, PASS (311 files, 7 rules).
+
+**Status.** Done. The working tree is clean. `Indexed.lean` has 27
+holes left; the next is `sUnion_subset_iff` (line 87).
