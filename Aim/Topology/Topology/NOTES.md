@@ -26409,3 +26409,80 @@ has 26 holes left.
 finished piece: `Indexed.lean` alone, commit `49975ae`, pushed.
 
 **Status.** Done. Next hole: `sInter_subset` (line 104).
+
+### Q521. Separation is a schema: how to hold infinitely many axioms in Lean (18 December 2026)
+
+**Said.** "i am going to have a "clean up run this weekend to address
+the extra unfolding and variable names and branch comments. But lets
+talk about Seperation / schema etc..... i will need to talk this one out
+because this isn't just a axiom. this is in fact an infinite number of
+axioms. and I want to coral them. this is a set thta that has member
+from a predicate that ranges over a set. I would like to sort of model
+it that way"
+
+**The clean-up run (his plan, this weekend).** Items raised so far, so
+they are in one place:
+
+- `sUnion_subset_iff` (`Theorems/Indexed.lean:87`): names (`hSX` and
+  `hX` are sets, `hC` means two things), bullets written `. --` (Q520).
+- `ZFCSet.lean`: the docstring "5. Power set." sits on the `HasSubset`
+  instance (Q515); the axiom named `Union` hides Lean's class `Union`
+  (Q511); the unused `have hpair` and the unneeded ascription in the
+  pairing example (Q506).
+- `Theorems/Pair.lean`: `Or.symm (Or.symm hpair)` in `mem_pair_iff`;
+  membership used as an "or" without citing the lemma; `grind only`
+  hides the case analysis (Q509).
+
+The extra unfolding in `subset_sUnion` is already gone (Q518).
+
+**Book** (Enderton, *Elements of Set Theory*, read for this answer):
+
+| Point | Page |
+|---|---|
+| a class included in some set c must be a set; the axioms refer to the expression that defines the class, not to the class | p. 20 (PDF 30), lines 56–65 |
+| Subset Axioms: one axiom for each formula not containing B; ∀t₁…∀tₖ ∀c ∃B ∀x (x ∈ B ⇔ x ∈ c & _) | p. 21 (PDF 31), lines 5–14 |
+| B is a subset of c; B is unique and is named {x ∈ c \| _} | p. 21, lines 16–21 |
+| examples: c ∩ a (formula x ∈ a), A − B (formula t ∉ B) | p. 21, lines 22–41 |
+| Zermelo's name, Aussonderung | p. 21, lines 42–44 |
+| Theorem 2A: no set to which every set belongs, by B = {x ∈ A \| x ∉ x} | p. 22 (PDF 32), lines 5–30 |
+| what a formula is: built from a ∈ B and a = b with ∀, ∃, not, and, or, implies, iff | p. 22, lines 34–78 |
+
+**Answer.** His reading is right on both counts: it is one axiom per
+formula, and the set is "the members of c that satisfy a predicate".
+Lean holds the whole family in one declaration by making the formula a
+variable. A predicate on sets is a function of type `ZFCSet → Prop`. An
+axiom that takes such a P and a set C, and gives a B with
+x ∈ B ↔ x ∈ C ∧ P x, is one line in the file and stands for every
+instance. Each of Enderton's axioms is that one applied to one
+predicate. The parameters t₁…tₖ need nothing: a predicate written where
+`a` is in scope may mention `a`. "B does not occur in the formula" is
+automatic: B is introduced after P.
+
+**The honest difference.** Enderton's blank takes only formulas of the
+formal language (p. 22). `ZFCSet → Prop` takes every predicate Lean can
+state, a larger family, so the Lean axiom is stronger than the
+first-order schema. The faithful version needs a type of formulas (an
+inductive type with ∈, =, the connectives and the quantifiers) and a
+definition of "holds", which is a project of its own. Recommended to
+him: the predicate form now, with the difference stated in the notes
+document. His decision.
+
+**Tested on scratch** (a copy of his file plus the predicate form; not
+shown to him as Lean, he writes his own):
+
+- the axiom in predicate form compiles; `#print axioms` shows it adds
+  one axiom;
+- B ⊆ C follows; Enderton's intersection and relative complement are
+  the axiom applied to `fun x => x ∈ a` and `fun t => t ∉ B`;
+  Theorem 2A is proved from it;
+- an operation by `Classical.choose` and its membership theorem, in the
+  style of the pair, compile;
+- Lean has the class `Sep` but no notation for it: `{x ∈ C | x = x}`
+  fails with "unexpected token '|'" in a file that imports nothing. A
+  notation of our own must be a `macro`, because it binds `x`; a local
+  macro for `{x ∈ C | p}` works beside his `{A, B}`;
+- an axiom named `Sep` hides Lean's class `Sep` ("Application type
+  mismatch"). `Separation` is safe (also Q514).
+
+**Status.** Discussed. Waiting for his choice of form; nothing written
+in `ZFCSet.lean`.
