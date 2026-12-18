@@ -26286,3 +26286,52 @@ SetTheory 105 without holes of 224, Total 854 of 1406. `Indexed.lean`
 has 27 holes left.
 
 **Status.** Answered. `Indexed.lean` is his uncommitted work; not staged.
+
+### Q518. Change `subset_sUnion` to cite `mem_sUnion_iff`; finding a lemma in the list (18 December 2026)
+
+**Asked.** "Change it to the mem_sUnion. I looked for it and couldnt
+find it in the list (I am bad at picking thigns from a list) that's why
+i asked."
+
+**Done**, at his request, in `Aim/SetTheory/Theorems/Indexed.lean`
+line 78. The two rewrites (`rw [sUnion]` and `rw [Set.mem_setOf_iff]`)
+are replaced by one, `rw [mem_sUnion_iff]`, and the last line is
+`exact` in place of `refine`. His `intro` and his `have hand` are kept:
+
+```lean
+theorem subset_sUnion {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
+    S ⊆ ⋃₀ C := by
+  intro x hx
+  have hand := And.intro hS hx
+  rw [mem_sUnion_iff]
+  exact ⟨S, hand⟩
+```
+
+**His trouble: picking the lemma from a list.** No list is needed. The
+membership lemmas are named by one rule: `mem_` + the name of the
+operation + `_iff`. So the only thing to know is the name of the
+operation behind the symbol in the goal.
+
+| Symbol in the goal | Operation | Lemma |
+|---|---|---|
+| x ∈ S ∪ T | `union` | `mem_union_iff` |
+| x ∈ S ∩ T | `inter` | `mem_inter_iff` |
+| x ∈ S \ T | `sdiff` | `mem_sdiff_iff` |
+| x ∈ Sᶜ | `compl` | `mem_compl_iff` |
+| x ∈ {a} | `singleton` | `mem_singleton_iff` |
+| x ∈ ⋃ i, F i | `iUnion` | `mem_iUnion_iff` |
+| x ∈ ⋂ i, F i | `iInter` | `mem_iInter_iff` |
+| x ∈ ⋃₀ C | `sUnion` | `mem_sUnion_iff` |
+| x ∈ ⋂₀ C | `sInter` | `mem_sInter_iff` |
+| S ∈ 𝒫 T | `powerset` | `mem_powerset_iff` |
+
+Three do not follow the rule: `subset_def` for S ⊆ T, `notMem_empty`
+for x ∈ ∅, `mem_univ` for x ∈ univ. In `sUnion` the `s` says "of a set
+of sets"; in `iUnion` the `i` says "indexed". The names in the table
+were read from `Theorems/Membership.lean` (16 theorems) and
+`Theorems/Powerset.lean`.
+
+**Check.** `lake env lean` on the file, exit 0;
+`python scripts/check_conventions.py`: PASS.
+
+**Status.** Done. `Indexed.lean` is not committed; that is his to say.
