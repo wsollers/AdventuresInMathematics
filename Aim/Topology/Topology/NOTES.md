@@ -26402,7 +26402,8 @@ definition is opened.
 `lake build Aim.SetTheory.Theorems.Indexed` completed (10 jobs);
 `#print axioms Aim.Set.sUnion_subset_iff`: `propext` only;
 `python scripts/check_conventions.py`: PASS. Proof status:
-| Area | No sorry/admit | With sorry/admit | Total | No-hole % | | SetTheory | 106 | 118 | 224 | 47.3% | | Total | 855 | 551 | 1406 | 60.8% | 
+SetTheory 106 without holes of 224, Total 855 of 1406. `Indexed.lean`
+has 26 holes left.
 
 **Committed** under his standing instruction to commit and push at each
 finished piece: `Indexed.lean` alone, commit `49975ae`, pushed.
