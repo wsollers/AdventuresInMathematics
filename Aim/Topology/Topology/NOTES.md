@@ -26640,9 +26640,11 @@ bridges and the two hub theorems taken as given): `subset_sUnion` and
    intended.
 4. The direct proofs are practice in "there exists" goals and
    hypotheses, which he has said he wants.
-5. `Class` (`Aim/SetTheory/Class.lean`) is not part of this: it is a
-   predicate on a universe with ∈, made for proper classes, and has no
-   union theorems to collapse.
+5. `Class` and `Collection` are collapsed already. `Class X` is an
+   abbreviation of `Set X` (`Aim/SetTheory/Class.lean:27`) and
+   `Collection X` of `Set (Set X)` (`Aim/SetTheory/Collection.lean`),
+   so every set theorem applies to them as stated. The real triple is
+   ⋃ i, ⋃ i ∈ J and ⋃₀.
 
 **Recommended to him.** Treat it as a proving order, not a
 restructuring: prove the six bridges next (each is a real proof by
