@@ -26703,3 +26703,63 @@ no theorem is stated about it. The theorem count in the two files comes
 from having three unions (⋃ i, ⋃ i ∈ J, ⋃₀), not from this.
 
 **Status.** Answered. Nothing changed in the repository.
+
+### Q526. His picture of an indexed set: an ordered index that drives a set (18 December 2026)
+
+**Said.** "We are writing Enderton style in ZFC. I always thought that
+indexed sets worked like this.: There was a sequence (sort of like a
+peano system where a next was well defined) for N its dead simple
+N->Set element type. indexed my a set by order somehow. generically it
+is all a poset. so we have this set of ordered things that map to
+indivdual set/elments. so you can iterate through them. that means the
+set exists, and we are just using a different set to "drive it" ie we
+could have a set A, and it could be indexed by  f, g, h (f) etc. That's
+how i thought it worked."
+
+**Answer.** Two parts of the picture are right and one is not.
+
+Right:
+
+1. An indexing is a function from the index set to the things indexed.
+   Enderton, *Elements of Set Theory*, chapter 3, p. 51 (PDF 61), lines
+   46–49: I is a set, the index set, and F is a function whose domain
+   includes I.
+2. The collection exists on its own and the index only drives it. The
+   indexed union is defined as the union of the set of values
+   {F(i) | i ∈ I} (p. 51, lines 51–56), so it depends on that set
+   alone. Two functions f and g with the same set of values give the
+   same union. A collection can always be indexed by itself, with the
+   identity function (our `sUnion_eq_biUnion`).
+
+Not right:
+
+3. No order, no "next", no iteration. The index set is any set.
+   The union means "x ∈ F(i) for some i in I" and the intersection
+   "for every i in I" (p. 51, lines 54–56 and 72). These are "there
+   exists" and "for all". Nothing is visited in turn.
+
+The sequence is the special case where the index set is ω: p. 52
+(PDF 62), lines 39–41, a function from ω thought of as an infinite
+sequence; p. 160 (PDF 170), lines 16–22, a sequence in A is a function
+from some natural number into A. The same "let I be a set, the index
+set" opens the infinite Cartesian product (p. 54, PDF 64, lines 35–39),
+again with no order.
+
+**Also told to him.**
+
+- An indexing may repeat: F(i) = F(j) with i ≠ j is allowed. The set of
+  values holds the set once.
+- Mine, not the book's: an index set with no "next" is ℝ, with F(r)
+  the open interval from −r to r. Topology needs this: an arbitrary
+  union of open sets.
+- Order on the index matters only when the statement uses it: a
+  sequence, an increasing chain, a limit, recursion. Union and
+  intersection do not.
+- Where it sits in Enderton's order: p. 51 is the end of the section on
+  functions in chapter 3. Chapter 2 has only ⋃A and ⋂A. So
+  `ZFCSet.lean` cannot state an indexed union until ordered pairs and
+  functions are built, and then it is a definition, not an axiom.
+- The repository's `Family I X := I → Set X` takes any type `I`, with
+  no order, as Enderton does.
+
+**Status.** Answered. Nothing changed in the repository.
