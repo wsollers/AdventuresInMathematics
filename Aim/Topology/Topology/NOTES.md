@@ -26763,3 +26763,55 @@ again with no order.
   no order, as Enderton does.
 
 **Status.** Answered. Nothing changed in the repository.
+
+### Q527. Another assistant's text on index sets, order, and Sort against Type (18 December 2026)
+
+**Said.** "Consider:" followed by a pasted answer from another
+assistant. Its points: an indexed family is a function and the index
+set has no order; order and monotonicity are extra structure; Mathlib
+writes a family as `ι → Set α` with `ι : Sort v`; the union of a family
+is the union of its range; `Type u = Sort (u + 1)`, and `Sort` lets a
+proposition be an index.
+
+**Opinion given** (opinion only; no decision is made or recorded from
+pasted output).
+
+The text is correct, and it agrees with Q526 and with Enderton p. 51.
+Checked:
+
+- The colour example: {1,2,3} ∪ {2,4,6} = {1,2,3,4,6}. Right.
+- Mathlib, read from the copy under `validation/mathlib`:
+  `Mathlib/Order/SetNotation.lean` line 41 `{ι : Sort v}`, lines
+  164–170 `iUnion s := iSup s` and `iInter s := iInf s`, line 241
+  `mem_iUnion`; `Mathlib/Data/Set/Lattice.lean` line 948
+  `sUnion_range`, line 102 `iUnion_eq_if` (the union over a
+  proposition); `Mathlib/Order/Monotone/Defs.lean` line 62 `Monotone`
+  under `[Preorder α] [Preorder β]`. All as the text says.
+- `Prop = Sort 0`, `Type = Sort 1`, `Type u = Sort (u + 1)`. Right.
+
+Where it is loose or incomplete:
+
+1. The citation "University of Pennsylvania, Indexed Families,
+   Definition 2.5" could not be checked from here.
+2. It writes F : I → 𝒫(X), a family of subsets of one fixed X. That is
+   the typed picture. Enderton has no X: F is any function whose domain
+   includes I. `ZFCSet.lean` will follow Enderton.
+3. It gives `Mathlib.Data.Set.Defs` as the place where sets get their
+   order. That file has only the `LE` instance (line 89); the order
+   instance comes later in Mathlib.
+4. It does not say what the proposition index is for. In Mathlib
+   ⋃ i ∈ J, F i is not a definition of its own: it is the double union
+   ⋃ i, ⋃ (h : i ∈ J), F i, and the inner index is a proof. That is the
+   everyday use of `Sort`.
+
+**Against the repository.**
+
+- `Family (I : Type v) (X : Type u) := I → Set X`: any index type, no
+  order. Same as the text.
+- The repository has `Set.biUnion` as a definition of its own
+  (`Aim/SetTheory/Set.lean:94`, notation at lines 163–171), so it does
+  not need a proposition as an index, and `Type` is enough.
+- Order is already separate: `Monotone` is in
+  `Aim/OrderTheory/Monotone.lean:45`, over `[LE X] [LE Y]`.
+
+**Status.** Opinion given. Nothing changed in the repository.
