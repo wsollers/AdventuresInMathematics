@@ -26058,3 +26058,35 @@ in it was changed by Claude.
 
 **Status.** Open with him: which repair, and the namespace move. The
 notes document's part on power set waits for his file.
+
+### Q513. Typing styled letters in Lean, such as an italic B (18 December 2026)
+
+**Asked.** "how to get italic characters in lean like Italic B".
+
+**Answer.** In VS Code the Lean extension turns a backslash abbreviation
+into the character (type it, then a space or Tab). Looked up in the
+installed extension, `leanprover.lean4-0.0.246`, and each character
+tested as a variable name with `lake env lean`:
+
+| Typed | Character | Style | As a name |
+|---|---|---|---|
+| `\MiB` | 𝐵 | italic | rejected, "expected token" |
+| `\MIB` | 𝑩 | bold italic | not tested |
+| `\McB` | ℬ | script | accepted |
+| `\MCB` | 𝓑 | bold script | accepted |
+| `\MfB` | 𝔅 | fraktur | accepted |
+| `\bbB` | 𝔹 | double-struck | accepted |
+| `\McP` or `\powerset` | 𝒫 | script P | accepted |
+
+The pattern is `\M` plus a style letter plus the letter: `i` italic,
+`I` bold italic, `c` script, `C` bold script, `f` fraktur. Lower case
+works the same way (`\Mib` is 𝑏).
+
+**The catch.** The italic letter can be typed, but Lean does not accept
+it in a name: it is outside the ranges Lean treats as letters. It can
+appear in a comment, a docstring or the string of a `notation`. For a
+set named by a styled B, the script ℬ (`\McB`) is the one that works.
+`\B` is not a styled B: it gives the Greek capital beta, which looks
+like B and is a different character.
+
+**Status.** Answered.
