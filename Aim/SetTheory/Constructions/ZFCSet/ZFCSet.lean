@@ -176,8 +176,8 @@ For each first-order formula φ(x, p₁, …, pₖ) in the language of set theor
 the following is an axiom. For every set A and all set parameters p₁, …, pₖ,
 there exists a set B such that x belongs to B if and only if x belongs to A
 and φ(x, p₁, …, pₖ) holds. The variable B does not occur in φ. -/
-axiom Separation (property : Predicate) (A : ZFCSet) :
-  ∃ B : ZFCSet, ∀ x : ZFCSet, x ∈ B ↔ x ∈ A ∧ property x
+axiom Separation (φ : Predicate) (A : ZFCSet) :
+  ∃ B : ZFCSet, ∀ x : ZFCSet, x ∈ B ↔ x ∈ A ∧ φ x
 
 example (A : ZFCSet) :
     ∃ B : ZFCSet, ∀ x : ZFCSet,

@@ -143,7 +143,19 @@ theorem sInter_anti {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
 /-- The union of the empty collection is empty. -/
 theorem sUnion_empty {X : Type u}  :
     ⋃₀ (∅ : Collection X) = ∅ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hxU0
+    rw [mem_sUnion_iff] at hxU0
+    obtain ⟨hSX, hh⟩ := hxU0
+    have gg := hh.left
+    contradiction
+  . --
+    intro hx0
+    rw [mem_sUnion_iff]
+    contradiction -- ∃ S, S ∈ 0
 
 /-- The intersection of the empty collection is universal. -/
 theorem sInter_empty {X : Type u}  :

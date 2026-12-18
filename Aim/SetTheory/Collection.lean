@@ -27,6 +27,11 @@ abbrev unionAll {X : Type u} (C : Collection X) : Set X :=
 abbrev interAll {X : Type u} (C : Collection X) : Set X :=
   ⋂₀ C
 
+def IsAlgebra {X : Type u} (C : Collection X) : Prop :=
+  (∅ : Set X) ∈ C ∧
+  (∀ S ∈ C, Sᶜ ∈ C) ∧
+  (∀ S ∈ C, ∀ T ∈ C, S ∪ T ∈ C)
+
 end Collection
 
 end Aim

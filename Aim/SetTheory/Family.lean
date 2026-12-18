@@ -71,6 +71,12 @@ def range {I : Type v} {X : Type u}
     (F : Family I X) : Aim.Collection X :=
   {S | ∃ i, F i = S}
 
+/-- A set belongs to the range of a family exactly when it occurs at some index. -/
+theorem mem_range_iff {X : Type u} {I : Type v}
+    {F : Family I X} {S : Set X} :
+    S ∈ Family.range F ↔ ∃ i, F i = S := by
+  sorry
+
 /-- The union of all sets in an indexed family: readable name for `⋃ i, F i`. -/
 abbrev unionAll {I : Type v} {X : Type u} (F : Family I X) : Aim.Set X :=
   ⋃ i, F i
