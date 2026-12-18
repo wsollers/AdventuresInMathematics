@@ -85,7 +85,21 @@ theorem subset_sUnion {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C)
 /-- A collection union lies in a set exactly when every member does. -/
 theorem sUnion_subset_iff {X : Type u} {C : Collection X} {T : Set X} :
     ⋃₀ C ⊆ T ↔ ∀ S, S ∈ C → S ⊆ T := by
-  sorry
+  constructor
+  . --
+    intro hC hSX hxC
+    have gg := subset_sUnion hxC
+    rw [subset_def]
+    intro x hX
+    have ht := (hC (gg hX))
+    exact ht
+  . --
+    intro hW
+    intro x hC
+    rw [mem_sUnion_iff] at hC
+    obtain ⟨hX, hh⟩ := hC
+    have gg := ((hW hX) hh.1) hh.2
+    exact gg
 
 /-- A collection intersection lies in each member. -/
 theorem sInter_subset {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
