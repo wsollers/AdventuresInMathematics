@@ -26126,3 +26126,98 @@ his own): a structure `Shelf` with a list of books, an instance of
 second, and `s ⊆ s` proved. Compiled, exit 0.
 
 **Status.** Answered. His `ZFCSet.lean` is unchanged and uncommitted.
+
+### Q515. The power set part of the notes document (18 December 2026)
+
+**Asked.** "Ok I added the subset. The next part is Powerset. Given a
+set A 1. it's powerset exists. 2. the powerset of A is defined as the
+set containing all the subsets of A. Consider the powerset of A if it
+was empty to understand why the powerset exists. Examples are the
+powerset exists. and that a simple powerset is obtainable. In order for
+this to work in lean we had to regist an instance that mapped the subset
+on ZFCSet to the \subset symbol."
+
+**Done.** Part six, "The Power Set Axiom", written into
+[Set Theory Notes](https://docs.google.com/document/d/1dzv9gnV3_iMEgSnSw4dv1c7qMn7Vrh8CkOYj4eWR1bk/edit)
+after the union part. Sections: Subsets; The power set; The axiom of the
+power set (box "Axiom 5 — Power Set"); First example: the power set
+exists; Second example: the power set of a pair; The file so far. His
+Lean (the `HasSubset` instance, `axiom Powerset`, the two examples) is
+shown unchanged, except that the axiom is broken into two lines to fit
+the page, and the text says so.
+
+**Book checks** (Enderton, *Elements of Set Theory*):
+
+| Claim in the part | Page read |
+|---|---|
+| A ⊆ B means every member of A is a member of B | p. 3 (PDF 13), lines 35–39 |
+| member and subset are different questions; ∅ ⊆ ∅ but ∅ ∉ ∅ | p. 4 (PDF 14), lines 5–17 |
+| n members give 2ⁿ subsets | p. 4, lines 18–19 |
+| 𝒫∅ = {∅}, 𝒫{∅} = {∅, {∅}}, 𝒫{0, 1} has four members | p. 4, lines 22–24 |
+| Power Set Axiom, ∀a ∃B ∀x (x ∈ B ⇔ x ⊆ a) | p. 18 (PDF 28), lines 32–38 |
+| x ⊆ a written out as ∀t (t ∈ x ⇒ t ∈ a) | p. 18, lines 40–42 |
+| 𝒫a named as the set of all subsets; uniqueness by extensionality | p. 19 (PDF 29), lines 14–19 |
+| {x} is defined as {x, x} | p. 19, line 21 |
+| the subset axioms are named for the subset they give | p. 21 (PDF 31), lines 18–19 |
+
+**Departures from his outline.**
+
+1. "Consider the powerset of A if it was empty to understand why the
+   powerset exists." The case of the empty set does not explain why a
+   power set exists. Existence is what the axiom assumes. What the case
+   shows is that a power set is never empty: ∅ ⊆ A and A ⊆ A for every
+   A, and 𝒫∅ = {∅} has one member. The part says this under "The power
+   set is never empty" and then says that existence is the work of the
+   axiom.
+2. "the powerset of A is defined as…" His axiom says "there exists ℬ".
+   It gives no name to the set. The name 𝒫A is Enderton's definition on
+   p. 19, and in Lean it would be the `Classical.choose` step taken for
+   the pair. The part says the file does not take that step yet.
+3. "an instance that mapped the subset on ZFCSet to the ⊆ symbol." Written
+   as: Lean has the class `HasSubset`; our instance says what `⊆` means
+   for `ZFCSet`. Same pattern as `∈` and `∅`. A paragraph keeps the
+   relation ⊆ apart from the subset axioms (Q512, Q514).
+
+**Lean notes added** (four): Styled letters; Opening a proof of
+existence (`obtain`, and why it was not allowed inside the definition of
+the pair); Goals left for later (`⟨…⟩`, `refine`, `?_`, `all_goals`,
+`·`); simp only.
+
+**Points told to him about his file** (nothing changed by me):
+
+- The docstring "5. Power set." is attached to the `HasSubset` instance,
+  because a docstring belongs to the next declaration. The axiom has no
+  docstring.
+- The second example proves four memberships. It does not prove that P
+  has no other members, and it does not need `one ≠ two`.
+- `{one, one}` is the singleton {one}; there is no singleton notation in
+  the file yet.
+- Still open from Q511: the axiom named `Union` hides Lean's class
+  `Union`, which `∪` will need.
+
+**Typed-set twins.** `subset_refl` (`Theorems/Subset.lean:15`),
+`empty_subset` (`:79`), `mem_powerset_iff`
+(`Theorems/Powerset.lean:24`), `empty_mem_powerset` (`:40`),
+`mem_powerset_self` (`:45`), `powerset_subset_powerset_iff` (`:50`),
+`powerset_empty` (`:131`). All seven are proved; none has a `sorry`.
+
+**Check.** His `ZFCSet.lean` compiles (`lake env lean`, exit 0). The
+mirror `output/docs/set-theory-notes/Power.lean` holds every Lean line of
+the part plus checks, exit 0: `⊆` unfolds to the definition; ∅ ⊆ ∅ and
+∅ ∉ ∅; a set with the power set's rule has ∅ and A as members; such a
+set over ∅ has ∅ as its only member; two sets with the rule are equal by
+`Extensionality`; the goal states quoted in the text. Document: one
+insert batch (33 requests), three style batches (123), no errors; PDF
+exported three times and pages 17–21 viewed. First export: ∅ was drawn
+tiny, ℬ as a blackletter B, and 𝒫 and ⊢ undersized, all by fallback
+fonts. Fixed by giving the 61 signs the font Noto Sans Math
+(`fix_font.py`); this includes the 15 ∅ signs of the earlier parts.
+Second export: the wider ℬ pushed the one-line axiom past its box, so
+the line was broken in two in both places. Third export: correct, 21
+pages. `python scripts/check_conventions.py`: PASS.
+
+**Files.** Document as linked. Generator folder (git-ignored):
+`add_power.py`, `Power.lean`, `fix_font.py`, `SetTheoryNotes.pdf`.
+
+**Status.** Done. His `ZFCSet.lean` and `Indexed.lean` are his
+uncommitted work and were left unstaged.
