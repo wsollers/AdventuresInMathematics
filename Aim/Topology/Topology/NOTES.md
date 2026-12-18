@@ -26525,3 +26525,74 @@ local macro `{x in C | p}` that expands to a function applied to
 notation and the plain term are the same. Compiled, exit 0.
 
 **Status.** Decision recorded. Nothing written in `ZFCSet.lean` yet.
+
+### Q523. Separation written and verified; the Separation part of the notes document (18 December 2026)
+
+**Said.** "Ok. I think i got it verify it, and then while you are working
+on the notes I will prove"
+
+**His code** (`Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean`, lines
+146–185): `abbrev Predicate := ZFCSet → Prop`; six predicates
+(`isEmpty`, `isNonempty`, `containsEmpty`, `isSelfMember`,
+`isNotSelfMember`, `isTransitive`), each a `def … : Predicate :=
+fun x => …`; `axiom Separation (property : Predicate) (A : ZFCSet) :
+∃ B : ZFCSet, ∀ x : ZFCSet, x ∈ B ↔ x ∈ A ∧ property x`; an example
+that applies it to `isNotSelfMember`.
+
+**Verified.** Correct: it is the predicate form of Enderton's subset
+axioms (p. 21), as decided in Q522. `lake env lean`, exit 0;
+conventions PASS; `#check @Separation` shows no stray universe levels;
+`#print axioms` shows one new axiom. On a scratch copy the axiom
+gives: B ⊆ A; Enderton's intersection (`fun x => x ∈ a`) and relative
+complement (`fun t => t ∉ B`); Theorem 2A; uniqueness of B by
+`Extensionality`.
+
+**Points of form told to him** (not errors; for the clean-up run):
+
+1. Statements that are true or false are named `Is…` with a capital
+   elsewhere in the project (`IsCauchy`, `IsUpperBound`,
+   `IsSetDistance`; `IsHeaviest` in the notes document). His six
+   start with a lower-case letter.
+2. The docstring on the axiom still describes Enderton's first-order
+   schema ("for each first-order formula φ"). The Lean beneath it takes
+   any predicate. The docstring on `Predicate` says so, the one on the
+   axiom does not.
+3. None of the six predicates has a parameter. Enderton's own examples
+   (p. 21) need one, written `fun x => x ∈ a`.
+4. The axiom's second line is indented by two spaces; the other axioms
+   use four.
+
+**The notes document.** Part seven, "The Subset Axioms: Separation",
+written into
+[Set Theory Notes](https://docs.google.com/document/d/1dzv9gnV3_iMEgSnSw4dv1c7qMn7Vrh8CkOYj4eWR1bk/edit)
+after the power set part. Sections: Why not every condition gives a
+set; The axioms on paper (box "Axiom 6 — Subset Axioms (Separation)");
+A formula is a predicate; The axiom in Lean; What the Lean axiom adds;
+An example: the sets that are not members of themselves; The file so
+far. His Lean is shown unchanged; the two longer docstrings are left
+out of "The file so far", and the text says so. Lean notes added
+(three): Abbreviations; A definition that is a function; Seeing through
+a definition.
+
+**Not from his words.** He gave no outline for this part beyond the
+talk of Q521 ("an infinite number of axioms", "coral them", "a predicate
+that ranges over a set"). The motivation (p. 20), the three remarks
+under the box, the section on what the Lean axiom adds, and the
+statement of Theorem 2A are mine, from the pages read in Q521.
+
+**Check.** Mirror `output/docs/set-theory-notes/Separation.lean`
+(every Lean line of the part plus checks), exit 0. Document: one insert
+batch (26 requests), two style batches (88), no errors; `check_doc.py`
+`bad: 0`. PDF exported twice, pages 21–25 viewed. First export: ∉ and
+≠ drawn small by a fallback font; fixed with Noto Sans Math for all 21
+of them in the document (18 and 3), with the one new ∅. Second export:
+correct, 25 pages.
+
+**Committed** under his standing instruction: `ZFCSet.lean` alone,
+commit `f884f58`, pushed. The file was unchanged since the verification.
+
+**Files.** Document as linked. Generator folder (git-ignored):
+`add_separation.py`, `Separation.lean`, `SetTheoryNotes.pdf`.
+
+**Status.** Done. Still to write in the file, his: the operation with
+its membership theorem, the notation, Theorem 2A (Q522).
