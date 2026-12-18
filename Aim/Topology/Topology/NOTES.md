@@ -26815,3 +26815,39 @@ Where it is loose or incomplete:
   `Aim/OrderTheory/Monotone.lean:45`, over `[LE X] [LE Y]`.
 
 **Status.** Opinion given. Nothing changed in the repository.
+
+### Q528. Is there a transitive lemma for set membership? (18 December 2026)
+
+**Asked.** "Do we have a Set Membership transitive lemma?"
+
+**Answer.** Not under that name, because membership is not transitive:
+x ∈ S and S ∈ C do not give x ∈ C. With typed sets the conclusion
+cannot even be written (x : X, C : Set (Set X)). In ZFC the sets for
+which it does hold are called transitive, which is his own
+`isTransitive` in `ZFCSet.lean`.
+
+What exists, by what he may mean:
+
+| Wanted | Lemma | Where |
+|---|---|---|
+| S ⊆ T and T ⊆ U give S ⊆ U | `subset_trans` | `Theorems/Subset.lean:22` |
+| x ∈ S and S ⊆ T give x ∈ T | no lemma of its own; the forward direction of `subset_def` | `Theorems/Membership.lean:37` |
+| x ∈ S and S ∈ C give x ∈ ⋃₀ C | `mem_sUnion_iff`, or `subset_sUnion` | `Theorems/Membership.lean`, `Theorems/Indexed.lean:78` |
+
+For the middle row, either `rw [subset_def] at hST` then `hST x hx`,
+or in one step `subset_def.mp hST x hx`. Both tested on scratch
+(`Tr.lean`), exit 0. His `sUnion_mono` already does the first.
+
+Mathlib has the middle row as two named lemmas,
+`Set.mem_of_mem_of_subset` (element first) and
+`Set.mem_of_subset_of_mem` (inclusion first), in
+`Mathlib/Data/Set/Basic.lean` lines 189 and 254 of the copy under
+`validation/mathlib`. The repository has neither. Told to him as a
+fact; adding one is his decision.
+
+**Seen while looking.** `Theorems/Indexed.lean` has three new proofs of
+his, uncommitted: `sInter_subset`, `subset_sInter_iff`, `sUnion_mono`.
+The file compiles (`lake env lean`, no errors). Next hole:
+`sInter_anti`.
+
+**Status.** Answered. Nothing changed in the repository.
