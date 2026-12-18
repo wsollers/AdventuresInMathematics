@@ -142,12 +142,48 @@ example (one two : ZFCSet) :
     exact Or.inr hx
   · exact hx
 
+
+/-- A property of a set. We do not build a full formula with satisfaction like Enderton -/
+abbrev Predicate := ZFCSet → Prop
+
+/-- The set is empty. -/
+def isEmpty : Predicate :=
+  fun x => x = EmptySet
+
+/-- The set is nonempty. -/
+def isNonempty : Predicate :=
+  fun x => x ≠ EmptySet
+
+/-- The set contains the empty set. -/
+def containsEmpty : Predicate :=
+  fun x => EmptySet ∈ x
+
+/-- The set belongs to itself. -/
+def isSelfMember : Predicate :=
+  fun x => x ∈ x
+
+/-- The set does not belong to itself. -/
+def isNotSelfMember : Predicate :=
+  fun x => x ∉ x
+
+/-- The set is transitive. -/
+def isTransitive : Predicate :=
+  fun x => ∀ y : ZFCSet, y ∈ x → y ⊆ x
+
+
 /-- 6. Subset schema (Separation).
 For each first-order formula φ(x, p₁, …, pₖ) in the language of set theory,
 the following is an axiom. For every set A and all set parameters p₁, …, pₖ,
 there exists a set B such that x belongs to B if and only if x belongs to A
 and φ(x, p₁, …, pₖ) holds. The variable B does not occur in φ. -/
-private def zfcSeparationNote : Nat := 0
+axiom Separation (property : Predicate) (A : ZFCSet) :
+  ∃ B : ZFCSet, ∀ x : ZFCSet, x ∈ B ↔ x ∈ A ∧ property x
+
+example (A : ZFCSet) :
+    ∃ B : ZFCSet, ∀ x : ZFCSet,
+      x ∈ B ↔ x ∈ A ∧ x ∉ x := by
+  exact Separation isNotSelfMember A
+
 
 /-- 7. Infinity.
 There exists a set I such that ∅ belongs to I and, for every a in I,
