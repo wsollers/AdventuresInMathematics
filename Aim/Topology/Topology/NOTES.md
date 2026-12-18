@@ -26486,3 +26486,42 @@ shown to him as Lean, he writes his own):
 
 **Status.** Discussed. Waiting for his choice of form; nothing written
 in `ZFCSet.lean`.
+
+### Q522. Decision: Separation in the predicate form (18 December 2026)
+
+**Said.** "Predicate form"
+
+**Decided by him.** Axiom 6 is one Lean axiom whose formula is a
+variable of type `ZFCSet → Prop`. The formula-type version (a type of
+first-order formulas with a definition of "holds") is not built. The
+notes document is to state the difference: the Lean axiom admits every
+predicate Lean can state, Enderton's schema only formulas of the formal
+language (Q521).
+
+**Given to him** (he writes the Lean):
+
+- **Axiom 6 — Separation (Enderton p. 21).** Let P be a predicate on
+  sets and C a set. Then there exists a set B such that, for every set
+  x, x ∈ B if and only if x ∈ C and P x.
+- Order of work: the axiom; an example that applies it; Enderton's two
+  examples (p. 21: c ∩ a from "x ∈ a", A − B from "t ∉ B"); the
+  operation by `Classical.choose` with its membership theorem; the
+  notation {x ∈ C | P x}; then Theorem 2A.
+- **Theorem 2A (Enderton p. 22).** Let A be a set. Then there exists a
+  set B such that B ∉ A.
+- Name: `Separation`, not `Sep`.
+
+**Typed-set twin.** `setOf` (`Constructions/TypedSet/TypedSet.lean:31`)
+with `mem_setOf_iff` (`:93`), proved. The notation `{x ∈ A | p}` is
+already there for typed sets, as a macro (`:66`–`:68`), and is a model
+for his. The contrast told to him: a typed set is built from any
+predicate with no set to cut from, and has a universal set `univ`; in
+ZFC the predicate must cut from a set C, and Theorem 2A says there is no
+universal set.
+
+**Syntax shown to him** on a made-up type `Box` (not on `ZFCSet`): a
+local macro `{x in C | p}` that expands to a function applied to
+`fun x => p` and C, with an example and a proof by `rfl` that the
+notation and the plain term are the same. Compiled, exit 0.
+
+**Status.** Decision recorded. Nothing written in `ZFCSet.lean` yet.
