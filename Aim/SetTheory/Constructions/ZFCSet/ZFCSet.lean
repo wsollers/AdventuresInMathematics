@@ -1,3 +1,5 @@
+import Aim.SetTheory.UnaryUnion
+
 /-!
 # The ZFC set
 
@@ -21,12 +23,12 @@ axiom ZFCSet : Type u
 
 namespace ZFCSet
 
-  axiom Mem (x A : Aim.ZFCSet) : Prop
+  axiom Mem (x A : ZFCSet) : Prop
 
-  instance : Membership Aim.ZFCSet Aim.ZFCSet where
-    mem := Mem
+  instance : Membership ZFCSet ZFCSet where
+    mem := fun A x => Mem x A
 
-  example (a A : Aim.ZFCSet) (h : a ∈ A) : a ∈ A := by
+  example (a A : ZFCSet) (h : a ∈ A) : a ∈ A := by
     exact h
 
 end ZFCSet
@@ -36,24 +38,64 @@ end ZFCSet
 For any sets A and B, if every set x belongs to A if and only if it belongs
 to B, then A = B. -/
 axiom Extensionality (A B : ZFCSet) : (∀ x : ZFCSet, x ∈ A ↔ x ∈ B) → A = B
-private def zfcExtensionalityNote : Nat := 0
+
+example (A B : ZFCSet) :
+    (∀ x : ZFCSet, x ∈ A ↔ x ∈ B) → A = B := by
+  intro h
+  exact Extensionality A B h
+
+/-- The empty set has the same type as a zfcset -/
+axiom EmptySet : ZFCSet
 
 /-- 2. Empty set.
 There exists a set with no elements. By Extensionality it is unique,
 and we denote it by ∅. -/
-private def zfcEmptySetNote : Nat := 0
+axiom emptySetNoMembers (x : ZFCSet) : ¬ x ∈ EmptySet
+
+/-- The empty-collection notation for `ZFCSet` denotes the axiomatic empty set. -/
+noncomputable instance : EmptyCollection ZFCSet where
+  emptyCollection := EmptySet
+
+/-- No set belongs to the empty set. -/
+example (A : ZFCSet) : A ∉ EmptySet := by
+  intro h
+  have hcontra := emptySetNoMembers A
+  contradiction
+
+/-- The empty set is a subset of every set. -/
+example (A : ZFCSet) : ∀ x : ZFCSet, x ∈ EmptySet → x ∈ A := by
+  intro x hx
+  exact False.elim (emptySetNoMembers x hx)
 
 /-- 3. Pairing.
 For any sets a and b, there exists a set whose elements are exactly those
 sets x such that x = a or x = b. We denote this set by {a, b}.
 Taking b = a gives the singleton {a}. -/
-private def zfcPairingNote : Nat := 0
+axiom Pairing (A B : ZFCSet) : (∃ C : ZFCSet, ∀ x : ZFCSet, x ∈ C ↔ x = A ∨ x = B)
+
 
 /-- 4. Union.
 For every set A, there exists a set ⋃ A such that x belongs to ⋃ A if and
 only if there is some B in A such that x belongs to B. In particular,
 the binary union a ∪ b is the union of the pair {a, b}. -/
-private def zfcUnionNote : Nat := 0
+axiom Union (A : ZFCSet.{u}) :
+    ∃ C : ZFCSet.{u}, ∀ x : ZFCSet.{u}, x ∈ C ↔
+      ∃ B : ZFCSet.{u}, B ∈ A ∧ x ∈ B
+
+/-- A chosen set containing exactly the elements of the members of `A`. -/
+noncomputable def bigUnion (A : ZFCSet.{u}) : ZFCSet.{u} :=
+  Classical.choose (Union A)
+
+noncomputable instance : UnaryUnion ZFCSet.{u} where
+  unaryUnion := bigUnion
+
+theorem mem_bigUnion_iff (A x : ZFCSet.{u}) :
+    x ∈ ⋃ A ↔ ∃ B : ZFCSet.{u}, B ∈ A ∧ x ∈ B := by
+  exact Classical.choose_spec (Union A) x
+
+example (A x : ZFCSet.{u}) :
+    x ∈ ⋃ A ↔ ∃ B : ZFCSet.{u}, B ∈ A ∧ x ∈ B := by
+  exact mem_bigUnion_iff A x
 
 /-- 5. Power set.
 For every set A, there exists a set whose elements are exactly the subsets
