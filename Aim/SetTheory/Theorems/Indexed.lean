@@ -17,27 +17,82 @@ universe u v
 /-- Every member lies in the indexed union. -/
 theorem subset_iUnion {X : Type u} {I : Type v} (F : Family I X) (i : I) :
     F i ⊆ (⋃ j, F j) := by
-  sorry
+  rw [Set.subset_def]
+  intro x hxF
+  rw [mem_iUnion_iff]
+  refine ⟨i, ?_⟩
+  exact hxF
 
 /-- An indexed union lies in a set exactly when every member does. -/
 theorem iUnion_subset_iff {X : Type u} {I : Type v} {F : Family I X} {T : Set X} :
     (⋃ i, F i) ⊆ T ↔ ∀ i, F i ⊆ T := by
-  sorry
+  constructor
+  . --
+    intro hUT
+    intro i
+    rw [Set.subset_def]
+    intro x
+    intro xF
+    rw [Set.subset_def] at hUT
+    have gg := (hUT x)
+    rw [mem_iUnion_iff] at gg
+    exact gg ⟨i, xF⟩
+  . --
+    intro hall
+    rw [Set.subset_def]
+    intro x hx
+    rw [mem_iUnion_iff] at hx
+    obtain ⟨i, hxF⟩ := hx
+    have hFT := hall i
+    exact hFT hxF
 
 /-- The indexed intersection lies in each member. -/
 theorem iInter_subset {X : Type u} {I : Type v} (F : Family I X) (i : I) :
     (⋂ j, F j) ⊆ F i := by
-  sorry
+  rw [subset_def]
+  intro x hxJ
+  rw [mem_iInter_iff] at hxJ
+  have hF := hxJ i
+  exact hF
 
 /-- A set lies in an indexed intersection exactly when it lies in each member. -/
 theorem subset_iInter_iff {X : Type u} {I : Type v} {F : Family I X} {S : Set X} :
     S ⊆ (⋂ i, F i) ↔ ∀ i, S ⊆ F i := by
-  sorry
+  constructor
+  . --
+    intro hSF
+    intro i
+    rw [Set.subset_def]
+    intro x hxS
+    rw [Set.subset_def] at hSF
+    have gg := hSF x hxS
+    rw [mem_iInter_iff] at gg
+    have hh := gg i
+    exact hh
+  . --
+    intro hSF
+    rw [Set.subset_def]
+    intro x hxS
+    rw [mem_iInter_iff]
+    intro i
+    have gg := hSF i
+    rw [Set.subset_def] at gg
+    exact gg x hxS
+
 
 /-- Indexed union preserves pointwise inclusion. -/
 theorem iUnion_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : ∀ i, F i ⊆ G i) :
     (⋃ i, F i) ⊆ (⋃ i, G i) := by
-  sorry
+  rw [Set.subset_def]
+  intro x hxF
+  rw [mem_iUnion_iff] at hxF
+  rw [mem_iUnion_iff]
+  obtain ⟨fI, hxF⟩ := hxF
+  refine ⟨fI, ?_⟩
+  have f := hFG fI
+  rw [subset_def] at f
+  have fg := (f x) hxF
+  exact fg
 
 /-- Indexed intersection preserves pointwise inclusion. -/
 theorem iInter_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : ∀ i, F i ⊆ G i) :
