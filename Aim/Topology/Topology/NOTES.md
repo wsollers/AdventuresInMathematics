@@ -26653,3 +26653,53 @@ direct proof and a carried one. Move no files before the clean-up run.
 His decision; nothing changed in the repository.
 
 **Status.** Discussed. Waiting for his choice.
+
+### Q525. Bridges kept as they are; does an indexed family keep the set interface? (18 December 2026)
+
+**Said.** "we will keep them. But I would have thought that the indexed
+sets would have kept the general set interface and just gained some new
+indexed operations"
+
+**Decision (his).** The theorems of `Theorems/Indexed.lean` and
+`Theorems/IndexSets.lean` stay as stated and are proved directly. No
+collapse across the bridges of Q524.
+
+**Answer.** Half of what he expected is how the repository is built.
+
+1. The indexed operations are operations on sets. `Set.iUnion`,
+   `Set.iInter`, `Set.biUnion` and `Set.biInter` are defined in
+   `Aim/SetTheory/Set.lean` (lines 85–100) beside union and
+   intersection. Each gives a `Set X`, so every set theorem applies to
+   ⋃ i, F i as stated.
+2. The set of indices `J : Set I` is an ordinary set with the whole
+   interface. That is why `biUnion_union` and `biUnion_empty` can be
+   stated.
+3. The family itself is not a set. `Family I X` is the function type
+   `I → Set X` (`Aim/SetTheory/Family.lean:14`). Set theorems do not
+   apply to a family.
+4. The set interface reaches a family through `Family.range F`, the
+   collection of the sets F i. That is a set of sets, and the bridge
+   `sUnion_range` ties it to ⋃ i, F i.
+
+**The book.** Enderton, *Elements of Set Theory*, chapter 3, p. 51
+(PDF 61), lines 46–56: let I be a set, the index set, and F a function
+whose domain includes I; the indexed union is defined as
+⋃{F(i) | i ∈ I}. Two things follow. In ZFC a function is a set of
+ordered pairs, so there a family is a set, as he expected. But the
+definition goes through the set of values {F(i) | i ∈ I}, which is the
+range. Enderton's definition is our theorem `sUnion_range`. The set
+operations on F as a set of pairs are not the useful ones (the union of
+two functions as sets of pairs need not be a function), so in ZFC too
+the working interface is the range.
+
+**Tested on scratch** (`Fam.lean`): `Set.union_comm` applies to
+(⋃ i, F i) ∪ T and to `Family.range F ∪ Family.range G`; it does not
+apply to F ∪ G for two families (type mismatch).
+
+**Observation told to him, no change made.** `Family.lean` gives
+families a second, pointwise interface of their own: ∅, ⊆, ∪, ∩, \,
+`univ`, `compl`, `ext`. No other file under `Aim/` uses any of it and
+no theorem is stated about it. The theorem count in the two files comes
+from having three unions (⋃ i, ⋃ i ∈ J, ⋃₀), not from this.
+
+**Status.** Answered. Nothing changed in the repository.
