@@ -26200,6 +26200,14 @@ the pair); Goals left for later (`⟨…⟩`, `refine`, `?_`, `all_goals`,
 (`Theorems/Powerset.lean:24`), `empty_mem_powerset` (`:40`),
 `mem_powerset_self` (`:45`), `powerset_subset_powerset_iff` (`:50`),
 `powerset_empty` (`:131`). All seven are proved; none has a `sorry`.
+Ten theorems in `Theorems/Powerset.lean` still have a hole:
+`union_powerset_subset` (119), `powerset_sdiff_ne` (126),
+`powerset_singleton` (176), `sUnion_powerset` (181), `sInter_powerset`
+(186), `subset_powerset_sUnion` (191),
+`subset_powerset_iff_sUnion_subset` (196),
+`powerset_mem_powerset_powerset_sUnion` (202), `powerset_iInter` (207),
+`iUnion_powerset_subset` (212). The first three use only what the notes
+have covered so far.
 
 **Check.** His `ZFCSet.lean` compiles (`lake env lean`, exit 0). The
 mirror `output/docs/set-theory-notes/Power.lean` holds every Lean line of
