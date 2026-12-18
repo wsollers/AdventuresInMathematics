@@ -17,7 +17,7 @@ namespace Aim
 
 universe u
 
-axiom ZFCSet : Type u
+axiom ZFCSet : Type
 
 namespace ZFCSet
 
@@ -30,6 +30,7 @@ namespace ZFCSet
     exact h
 
 end ZFCSet
+
 /- ZFC Axioms -/
 
 /-- 1. Extensionality.
@@ -66,11 +67,27 @@ example (A : ZFCSet) : ∀ x : ZFCSet, x ∈ EmptySet → x ∈ A := by
   exact False.elim (emptySetNoMembers x hx)
 
 /-- 3. Pairing.
-For any sets a and b, there exists a set whose elements are exactly those
-sets x such that x = a or x = b. We denote this set by {a, b}.
+For any sets A and B, there exists a set whose elements are exactly those
+sets x such that X = A or X = B. We denote this set by {A, B}.
 Taking b = a gives the singleton {a}. -/
 axiom Pairing (A B : ZFCSet) : (∃ C : ZFCSet, ∀ x : ZFCSet, x ∈ C ↔ x = A ∨ x = B)
 
+/-- Notational sugar. -/
+noncomputable def ZFCSet.pair (A B : ZFCSet) : ZFCSet :=
+  Classical.choose (Pairing A B)
+
+local notation "{" A ", " B "}" => ZFCSet.pair A B
+
+@[simp]
+theorem mem_pair (x A B : ZFCSet) :
+    x ∈ {A, B} ↔ x = A ∨ x = B := by
+  exact Classical.choose_spec (Pairing A B) x
+
+example (x A B : ZFCSet) :
+    x ∈ ({A, B} : ZFCSet) ↔ x = A ∨ x = B := by
+  -- Given A, B make Pair
+  have hpair := Pairing A B
+  exact mem_pair x A B
 
 /-- 4. Union.
 For every set A, there exists a set ⋃ A such that x belongs to ⋃ A if and
@@ -82,18 +99,17 @@ class UnaryUnion (α : Type u) where
 
 scoped prefix:110 "⋃ " => UnaryUnion.unaryUnion
 
-axiom zfcUnaryUnion : UnaryUnion ZFCSet.{u}
+axiom zfcUnaryUnion : UnaryUnion ZFCSet
 
 attribute [instance] zfcUnaryUnion
 
 axiom Union :
-    ∀ A : ZFCSet.{u}, ∀ x : ZFCSet.{u},
-      x ∈ ⋃A ↔ ∃ B : ZFCSet.{u}, B ∈ A ∧ x ∈ B
+    ∀ A : ZFCSet, ∀ x : ZFCSet,
+      x ∈ ⋃A ↔ ∃ B : ZFCSet, B ∈ A ∧ x ∈ B
 
-
-example (A x : ZFCSet.{u}) :
-    x ∈ ⋃ A ↔ ∃ B : ZFCSet.{u}, B ∈ A ∧ x ∈ B := by
-  exact mem_bigUnion_iff A x
+example (A x : ZFCSet) :
+    x ∈ ⋃ A ↔ ∃ B : ZFCSet, B ∈ A ∧ x ∈ B := by
+  exact Union A x
 
 /-- 5. Power set.
 For every set A, there exists a set whose elements are exactly the subsets
@@ -131,5 +147,22 @@ For every set R of ordered pairs, there exists a function F with the same
 domain as R such that the graph of F is a subset of R. Thus for each x
 in the domain of R, the ordered pair (x, F(x)) belongs to R. -/
 private def zfcChoiceNote : Nat := 0
+
+
+
+
+
+
+set_option pp.universes true
+
+#print ZFCSet
+#check ZFCSet.Mem
+#check ZFCSet.instMembership
+#check Pairing
+#check ZFCSet.pair
+
+#print axioms Classical.choose
+#print axioms Classical.choose_spec
+#print axioms ZFCSet.pair
 
 end Aim

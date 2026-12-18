@@ -25821,3 +25821,27 @@ repair), `.{u}` once, "Universe annotations" not at all.
 
 **Status.** Done in the notes. His `ZFCSet.lean` still has `Type u` and
 the annotations until he edits it.
+
+### Q508. The `Type` edits made in `ZFCSet.lean` at his request (18 December 2026)
+
+**Asked.** "Please make the edits i am working on the TypedSet proofs
+you identified".
+
+**Done.** In `Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean`, by
+Claude, at his request in words, and only the two edits listed in Q507:
+1. Line 20: `axiom ZFCSet : Type u` is now `axiom ZFCSet : Type`.
+2. Every `ZFCSet.{u}` is now `ZFCSet` (lines 24, 26, 76, 102, 107, 108,
+   110, 111).
+
+Left as it was: `universe u` on line 18, which
+`class UnaryUnion (α : Type u)` on line 97 still uses, and everything
+else in the file, his union section and debug lines included.
+
+**Check.** `lake env lean` on the file: exit 0. `#check ZFCSet.Mem`
+prints no level; `#print axioms ZFCSet.pair` reports `Pairing`,
+`ZFCSet`, `Classical.choice`, `ZFCSet.Mem`.
+`python scripts/check_conventions.py`: PASS, 311 files.
+
+**Status.** Done. The file and the notes document now agree. His
+`Aim/SetTheory/Theorems/Pair.lean` is in progress and was not touched
+or committed.
