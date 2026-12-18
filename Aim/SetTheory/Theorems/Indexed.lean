@@ -104,22 +104,63 @@ theorem sUnion_subset_iff {X : Type u} {C : Collection X} {T : Set X} :
 /-- A collection intersection lies in each member. -/
 theorem sInter_subset {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
     ⋂₀ C ⊆ S := by
-  sorry
+  rw [subset_def]
+  intro x hC
+  rw [mem_sInter_iff] at hC
+  have hans := (hC S) hS
+  exact hans
 
 /-- A set lies in a collection intersection exactly when it lies in every member. -/
 theorem subset_sInter_iff {X : Type u} {C : Collection X} {S : Set X} :
     S ⊆ ⋂₀ C ↔ ∀ T, T ∈ C → S ⊆ T := by
-  sorry
+  constructor
+  . --
+    intro hSC hX hC
+    rw [subset_def]
+    intro x hS
+    rw [subset_def] at hSC
+    have gg := ((hSC x) hS)
+    rw [mem_sInter_iff] at gg
+    have qq := (gg hX) hC
+    exact qq
+  . --
+    intro hTC
+    rw [subset_def]
+    intro x hS
+    rw [mem_sInter_iff]
+    intro hSS hC
+
+    have gg := (hTC hSS) hC
+    rw [subset_def] at gg
+    have hans := gg x hS
+    exact hans
 
 /-- Adding sets enlarges their union. -/
 theorem sUnion_mono {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
     ⋃₀ C ⊆ ⋃₀ D := by
-  sorry
+  rw [subset_def]
+  intro x hxUC
+  rw [mem_sUnion_iff] at hxUC
+  obtain ⟨hSX, hh⟩ := hxUC
+  rw [mem_sUnion_iff]
+  refine ⟨hSX, ?_⟩
+  rw [subset_def] at hCD
+  have gg := hCD hSX hh.1
+  have hans := And.intro gg hh.2
+  exact hans
 
 /-- Adding sets shrinks their intersection. -/
 theorem sInter_anti {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
     ⋂₀ D ⊆ ⋂₀ C := by
-  sorry
+  rw [subset_def] at hCD
+  rw [subset_def]
+  intro x hID
+  rw [mem_sInter_iff]
+  rw [mem_sInter_iff] at hID
+  intro hS hSC
+  have ff := (hCD hS) hSC
+  have gg := (hID hS) ff
+  exact gg
 
 /-- The union of the empty collection is empty. -/
 theorem sUnion_empty {X : Type u}  :
