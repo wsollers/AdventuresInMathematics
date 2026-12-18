@@ -26229,3 +26229,19 @@ pages. `python scripts/check_conventions.py`: PASS.
 
 **Status.** Done. His `ZFCSet.lean` and `Indexed.lean` are his
 uncommitted work and were left unstaged.
+
+### Q516. Commit ZFCSet.lean with the power set section (18 December 2026)
+
+**Asked.** "Commit ZFCSet.lean"
+
+**Done.** His `Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean` committed
+alone on `main` and pushed, commit `5dd93e6`. The change is his: the
+placeholder `zfcPowerSetNote` is replaced by the `HasSubset` instance,
+`axiom Powerset` and the two examples (27 lines added, 1 removed). I
+changed nothing in the file.
+
+**Check.** Before the commit: `lake env lean` on the file, exit 0;
+`python scripts/check_conventions.py`, PASS (311 files, 7 rules).
+
+**Status.** Done. `Aim/SetTheory/Theorems/Indexed.lean` is still his
+uncommitted work and was left unstaged.
