@@ -25845,3 +25845,61 @@ prints no level; `#print axioms ZFCSet.pair` reports `Pairing`,
 **Status.** Done. The file and the notes document now agree. His
 `Aim/SetTheory/Theorems/Pair.lean` is in progress and was not touched
 or committed.
+
+### Q509. A helper for `pair_eq_pair_iff`, and why `lemma` was a syntax error (18 December 2026)
+
+**Asked.** "omg that last proof was killer because i have nothing in
+scope to work with it was starting to explode so i wrote a lemma except
+i cannot call it a lemma because syntax issue can you check: /-- If two
+pairs are equal, each element of the first pair is equal to an element
+of the second pair. -/ theorem pair_members_of_eq {X : Type u}
+{a b c d : X}?"
+
+**The file.** `Aim/SetTheory/Theorems/Pair.lean`, his, not changed by
+Claude. He has proved `mem_pair_iff`, `pair_comm` and `pair_eq_pair_iff`
+and added the helper `pair_members_of_eq`:
+`pair a b = pair c d → (a = c ∨ a = d) ∧ (b = c ∨ b = d)`.
+
+**The keyword.** As saved on disk, line 50 says `lemma`, and the file
+fails there ("unexpected identifier; expected ... 'theorem' ..."), which
+then makes line 66 fail with "Unknown identifier `pair_members_of_eq`".
+Core Lean has no `lemma`; it is Mathlib's. The project has its own, in
+`Aim/Common/Common.lean` (`lemma`, `proposition`, `corollary`,
+`named_exercise`, `exercise`, `counterexample`, each a synonym), but
+`Pair.lean` does not import that file. Two fixes, both compiled in
+scratch, exit 0:
+1. write `theorem` on line 50;
+2. keep `lemma` and add `import Aim.Common.Common` at the top.
+
+**The statement and proof.** The statement is true and the proof is
+right. With the first half traced, the goal goes
+`a = c ∨ a = d`, then `a ∈ pair c d` (`rw [← mem_pair_iff]`), then
+`a ∈ pair a b` (`rw [← h]`), then `a = a ∨ a = b` (`rw [mem_pair_iff]`),
+closed by `Or.inl rfl`. Using it twice, on `hpair` and on `hpair.symm`,
+gives the four "or" facts that the main proof needs.
+
+**Axioms.** `mem_pair_iff`: none. `pair_members_of_eq`: `propext`.
+`pair_eq_pair_iff`: `propext`, `Classical.choice`, `Quot.sound`, which
+come in through `grind`. No `sorryAx` in any of the three.
+
+**Points told to him, nothing changed.**
+1. Line 30, `Or.symm (Or.symm hpair)`: flipping twice gives back
+   `hpair`.
+2. `mem_pair_iff` and `pair_comm` use a membership hypothesis as if it
+   were already an "or". That compiles because the pair unfolds to one.
+   The project rule (AGENTS.md, Sets) is that proofs outside
+   `TypedSet.lean` cite the membership lemmas: `mem_insert_iff` and
+   `mem_singleton_iff` for the first, `mem_pair_iff` for the second.
+3. `grind only` on line 68 decides the sixteen cases of the four "or"
+   facts. It is where the explosion went; the case analysis is not
+   visible in the proof.
+4. Line 59 has a space before the docstring. Cosmetic.
+
+**Check.** `lake env lean` on the file as saved: exit 1 (the `lemma`
+line). On the two scratch copies: exit 0.
+`python scripts/check_conventions.py`: PASS, 311 files.
+`python scripts/proof_status.py`, as saved: SetTheory 103 without holes
+of 223.
+
+**Status.** Open with him: which of the two keyword fixes. `Pair.lean`
+is uncommitted.
