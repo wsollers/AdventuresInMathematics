@@ -26350,3 +26350,61 @@ were read from `Theorems/Membership.lean` (16 theorems) and
 
 **Status.** Done. The working tree is clean. `Indexed.lean` has 27
 holes left; the next is `sUnion_subset_iff` (line 87).
+
+### Q520. `sUnion_subset_iff` completed (18 December 2026)
+
+**Said.** "completed: sUnion_subset_iff"
+
+**Verified.** Correct, no hole. `Aim/SetTheory/Theorems/Indexed.lean`
+line 87:
+
+```lean
+theorem sUnion_subset_iff {X : Type u} {C : Collection X} {T : Set X} :
+    ⋃₀ C ⊆ T ↔ ∀ S, S ∈ C → S ⊆ T := by
+  constructor
+  . --
+    intro hC hSX hxC
+    have gg := subset_sUnion hxC
+    rw [subset_def]
+    intro x hX
+    have ht := (hC (gg hX))
+    exact ht
+  . --
+    intro hW
+    intro x hC
+    rw [mem_sUnion_iff] at hC
+    obtain ⟨hX, hh⟩ := hC
+    have gg := ((hW hX) hh.1) hh.2
+    exact gg
+```
+
+**The argument in English.** (⇒) Assume ⋃₀ C ⊆ T. Let S ∈ C and
+x ∈ S. By `subset_sUnion`, S ⊆ ⋃₀ C, so x ∈ ⋃₀ C, so x ∈ T. (⇐) Assume
+every member of C is a subset of T. Let x ∈ ⋃₀ C. By `mem_sUnion_iff`
+there is an S ∈ C with x ∈ S. S ⊆ T, so x ∈ T.
+
+**Good.** He used the theorem proved just before (`subset_sUnion`) for
+the first direction, and cited `mem_sUnion_iff` and `subset_def`; no
+definition is opened.
+
+**Points of form told to him** (not errors):
+
+1. The names say the wrong thing. In the first branch `hSX` is the set
+   S and `hxC` is the proof that S ∈ C. In the second branch `hX` is
+   the set S, and `hC` is x ∈ ⋃₀ C although in the first branch `hC`
+   was ⋃₀ C ⊆ T. The project rule is: a set is an uppercase letter, an
+   element a lowercase letter; `h…` is for a proof. The conventions
+   script does not catch names introduced by `intro`.
+2. The bullets are `.` followed by an empty comment `--`. Lean
+   accepts `.`; the file's other proofs use `·` (typed `\.`).
+
+**Check.** `lake env lean` on the file, exit 0;
+`lake build Aim.SetTheory.Theorems.Indexed` completed (10 jobs);
+`#print axioms Aim.Set.sUnion_subset_iff`: `propext` only;
+`python scripts/check_conventions.py`: PASS. Proof status:
+| Area | No sorry/admit | With sorry/admit | Total | No-hole % | | SetTheory | 106 | 118 | 224 | 47.3% | | Total | 855 | 551 | 1406 | 60.8% | 
+
+**Committed** under his standing instruction to commit and push at each
+finished piece: `Indexed.lean` alone, commit `49975ae`, pushed.
+
+**Status.** Done. Next hole: `sInter_subset` (line 104).
