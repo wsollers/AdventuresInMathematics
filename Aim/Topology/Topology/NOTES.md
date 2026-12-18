@@ -25661,3 +25661,112 @@ gained `box(role, title, text)` for the formal boxes of the style guide
 
 **Status.** Done. Next on the list of Q501: T1, uniqueness of the empty
 set, then A3 pairing (p. 18).
+
+### Q506. The fourth part of the notes: the pairing axiom, `Classical.choose`, and the universe trouble (18 December 2026)
+
+**Asked.** "During pairing i hit a mess of problems. I had to add
+universes to lines 24,26. The next axiom is pairing. And here we will
+meet invisible mathematics and some limitations in the lean system
+itself. The axiom of Pairing is Given two sets A and B there exists a
+set C that has A and B as members (exactly). In other words if X is an
+member of C then X = A or X = B. For this to work the way I have it we
+have to use classical choose facility in lean. On paper you could write
+that X is a member of C and that suffices a human would know the context
+and fill in the rest. In lean the invisible mathematics comes out. [...]
+do to a limitation in Lean or my understand we have to code a simple
+theorme that will resolve membership in a pair and register it with
+@simp it is the second half of the choose argument. [...] The syntactual
+sugar of sets as {A,B} is hooked up in a similar way as we have done
+previously. We conclude Pairing with an example of Pairing." Then, while
+the work was running: "Oh. I also added debug statements to the bottom
+regarding universse and axioms."
+
+**The universe trouble, and a correction to Q504.** Q504 point 2 called
+`axiom ZFCSet : Type u` harmless. It was not. With the type
+universe-polymorphic and no level written, each occurrence of `ZFCSet`
+gets its own level, even two names in one binder: the old line
+`axiom Mem (x A : ZFCSet) : Prop` gave
+`ZFCSet.Mem.{u_1, u_2} : ZFCSet.{u_1} → ZFCSet.{u_2} → Prop`, the
+instance was `Membership.{u_1, u_2} ZFCSet.{u_1} ZFCSet.{u_2}`, and
+`Pairing.{u_1, u_2}` put the set C in a different universe from A and B.
+The first thing to fail was `have hpair := Pairing A B` in his example:
+"failed to infer universe levels in `have` declaration type". Checked by
+compiling four variants of his file:
+
+| Variant | Result |
+|---|---|
+| lines 24, 26 without `.{u}` (as before) | error at `have hpair`; `Mem` has two levels |
+| lines 24, 26 with `.{u}`, `ZFCSet.pair` without | compiles; one level everywhere |
+| his file (all three annotated) | compiles |
+| `axiom ZFCSet : Type`, no `universe u`, no `.{u}` anywhere | compiles |
+
+So his fix is right, the annotation on `ZFCSet.pair` (line 76) is not
+needed once lines 24 and 26 have theirs, and declaring the type in
+`Type` removes the need for any annotation. Recommended to him:
+`axiom ZFCSet : Type`. Not decided; his file and the notes keep `Type u`
+with the annotations until he says.
+
+**Done.** The Google Doc "Set Theory Notes" has a fourth part, "The
+Pairing Axiom and the Pair {A, B}". Sections: first, a repair: one
+universe for both sides of ∈; the axiom of pairing (Axiom box 3); the
+invisible step: from "there exists" to a name; the notation {A, B}; the
+membership rule; an example; looking inside; the file so far. Five new
+Lean notes: Universe annotations, Classical.choose, Notation, The simp
+attribute, Inspection commands. The Lean shown is his.
+
+**Checked against the book** (Enderton, *Elements of Set Theory*).
+- Pairing Axiom, p. 18 (PDF 28), lines 13–22: an "iff", x ∈ B ⇔ x = u or
+  x = v.
+- Definition of the pair set and why a symbol needs existence and
+  uniqueness, p. 19 (PDF 29), lines 5–19; the singleton {x} = {x, x},
+  line 21.
+
+**Where the document departs from his outline.**
+1. "If X is a member of C then X = A or X = B" is one half. The axiom
+   and his Lean have "if and only if"; the half he wrote is also true of
+   the empty set. The document says so.
+2. "A limitation in Lean": the document calls it a difference in
+   bookkeeping. `Classical.choose` gives the object,
+   `Classical.choose_spec` its property; paper carries both in the name.
+   `mem_pair` fetches the property once and later proofs cite it.
+3. "Hooked up in a similar way as previously": not quite. `∈` and `∅`
+   went through classes; `{A, B}` is a `local notation`. Lean's own
+   braces go through `Singleton` and `Insert` (`{a, b}` is
+   `insert a (singleton b)`, checked), and inserting needs union.
+4. Lean's `Classical.choice` is not the ZFC axiom of choice. Said in the
+   document.
+
+**Points told to him, nothing changed in his file.**
+1. `have hpair := Pairing A B` in the example is not used by the proof;
+   the example restates `mem_pair`. A statement that would exercise the
+   pair: A ∈ {A, B}.
+2. The type ascription `({A, B} : ZFCSet)` in the example is not needed
+   there; the example compiles without it.
+3. Pairing uses "there exists" plus `Classical.choose`; the empty set
+   used a named constant and a second axiom. Both are sound; they are
+   two different styles in one file.
+4. `#print axioms ZFCSet.pair`: `Pairing`, `ZFCSet`, `ZFCSet.Mem`,
+   `Classical.choice`.
+5. Typed-set twins, all three still `sorry` in
+   `Aim/SetTheory/Theorems/Pair.lean`: `mem_pair_iff` (line 25),
+   `pair_comm` (line 30), `pair_eq_pair_iff` (line 36). These are the
+   ones to review and complete next, as he planned in Q500.
+
+**Check.** His `ZFCSet.lean` compiles (`lake env lean`, exit 0). Every
+Lean line shown is in `output/docs/set-theory-notes/Pairing.lean`, which
+compiles (exit 0) and also checks: `ZFCSet.pair A B` is the chosen set
+by `rfl`; A ∈ {A, B} by `simp`; a set with the pair's membership rule
+equals {A, B}, by `Extensionality` and `mem_pair`. A definition by
+`obtain` from `Pairing A B` fails with "recursor `Exists.casesOn` can
+only eliminate into `Prop`", which is the claim behind "a definition
+cannot open a proof of existence". `check_doc.py` gave `bad: 0` on the
+163 style requests; the insert batch and four style batches returned no
+errors. PDF export: thirteen pages; pages 10 and 12 were viewed.
+`python scripts/check_conventions.py`: PASS. No `lake build`: no Lean
+source under `Aim/` was changed by Claude.
+
+**Files** (git-ignored, `output/docs/set-theory-notes/`):
+`add_pairing.py`, `Pairing.lean`.
+
+**Status.** Done. Open with him: `Type` or `Type u` for `ZFCSet`. Next:
+the three typed-set pair theorems, then A4 union (p. 18).
