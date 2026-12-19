@@ -27762,3 +27762,52 @@ after the subtitle and writes both parts again.
 **Status.** Entered. Open, his: parallel arrows (what an arrow is
 besides its ends); the order of `Composition` and of the sign ∘; the
 condition dom g = cod f; the two axioms.
+
+### Q544. Does a Lean list remove duplicates? By hash, by value, by address? (19 December 2026)
+
+**Asked.** "Crap swap in the metacategory. I missed that. Other question
+are you saying that Leans internal list datastructure doesn't allow
+dupes? Does it dedup on hash, combined object values, address?"
+
+**On the first sentence.** Taken as: metacategory where his notes said
+metagraph. The document already has it so (part two and Definition 2.1,
+Q543). His Lean file still names the functions `Metagraph.Identity`,
+`Metagraph.Identities`, `Metagraph.Composition`, and has no
+`Metacategory`. Not changed; asked whether he wants them renamed.
+
+**Answer.** No. A `List` removes nothing. Q543 was worded badly if it
+read that way.
+
+- A list keeps every entry, in order. `[1, 1, 2].length = 3`, and
+  `([⟨Nat, Bool⟩, ⟨Nat, Bool⟩] : Arrows).length = 2`, both by `rfl`.
+  There is no hash, no comparison and no address involved, because
+  nothing is compared when a list is built.
+- What was meant in Q543: the two entries of that list are equal as
+  arrows (`(⟨Nat, Bool⟩ : Arrow) = ⟨Nat, Bool⟩` by `rfl`). They differ
+  only in their position in the list. So the list has two entries, and
+  the metagraph still has one arrow from `Nat` to `Bool`: nothing but
+  the position tells the entries apart, and an arrow of the file does
+  not carry its position.
+- Equality in Lean is by value. Two values of a structure are equal
+  when all their fields are equal. A value has no identity apart from
+  its fields: no address, no object id. The compiled program has
+  pointers, but nothing in the logic can see them.
+- Removing duplicates is a separate function that has to be called:
+  `[1, 1, 2].eraseDups` is `[1, 2]`. Its type is
+  `{α : Type u_1} → [BEq α] → List α → List α`: it needs a test for
+  equality on the members, and it compares them by that test, pair by
+  pair. Not by hash; hashing belongs to other structures (`HashSet`,
+  `HashMap`), which ask for `Hashable` as well.
+- For `Arrow` no such test can be had. The fields are types, and
+  whether two types are equal cannot be computed. Checked on a copy of
+  the structure: `deriving DecidableEq` fails with "failed to
+  synthesize instance of type class Decidable (a = b)", and
+  `eraseDups` on a list of arrows fails with "failed to synthesize
+  instance of type class BEq Arrow'".
+- "This list has no repeats" is a proposition, `List.Nodup`:
+  `[1, 2].Nodup` and `¬ [1, 1].Nodup`, both by `decide`.
+
+All checked in a scratch file, not in `Aim/`.
+
+**Status.** Answered. Open, his: whether the three functions are
+renamed to `Metacategory.…` in the Lean file.
