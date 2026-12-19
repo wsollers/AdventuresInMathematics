@@ -28000,3 +28000,55 @@ uncommitted, as his Lean has been in this conversation; asked.
 
 **Status.** Done. The regular `Category` namespace is not started; no
 declaration was written for it.
+
+### Q548. One object on two vertices: the identity arrow as an edge of a diagram (19 December 2026)
+
+**Asked.** With a picture of Mac Lane's diagram for the unit law (p. 8),
+in answer to "which commutative": "Commutative diagrams: Such a diagram
+is commutative when, for each pair of vertices c and c', any two paths
+formed from directed edges leading from c to c' yield, by composition
+of labels, equal arrows from c to c'. because the Unit law allows what
+you normally think of as a loop on b ->b to be a real "path/arrow" if
+you allow a node to be on the graph more than once: . It isn't noted in
+the book, but it is the logical outcome. identity and all for a node".
+So Q546's open question is answered: he meant commutative diagrams.
+
+**Answer.** He is right, with one attribution to straighten.
+
+- The book's words (p. 8, read again): diagrams consist "of vertices
+  (labelled by objects of a category) and edges (labelled by arrows of
+  the same category)". A vertex is a place in the picture; the object
+  is its label. Nothing asks that different vertices carry different
+  labels. The book does not say so in words, as he observes; its own
+  diagram for (2) does it, with b on two vertices.
+- Three things are at work, and each does one job. The Identity
+  operation gives the arrow 1_b : b → b; it exists before any axiom.
+  The definition of a diagram lets it be drawn as an edge between two
+  vertices labelled b. The unit law is what the commutativity of that
+  diagram says. So it is the labelling, not the unit law, that makes
+  the loop an ordinary edge.
+- The paths of the diagram (four vertices, five edges). From a to the
+  lower b: f, and f then 1_b; equal composites give 1_b ∘ f = f. From
+  the upper b to c: g, and 1_b then g; that is g ∘ 1_b = g. From a to
+  c: three paths, each g ∘ f by the two equations.
+- "identity and all for a node": every object has an identity arrow,
+  so the same can be drawn at any vertex.
+- Why two vertices and not a loop on one. With a loop, the paths from
+  b to b go round once, twice, and so on, and a commutative diagram
+  asks that all give the same arrow. For 1_b that holds by (2). For
+  another arrow e : b → b it would ask e ∘ e = e, which is false for
+  most arrows. Drawing b twice asks only for what is meant.
+
+**The document.** Entered in part three of "Category Theory Notes",
+section "Commutative diagrams", under Definition 3.3: the unit-law
+diagram as a picture in fixed-width type, "Reading the diagram", "A
+vertex is not an object", "Why not a loop". "Not the order of
+composing" is kept. Read back after the edit: 26 tables, 19 headings,
+the five paragraph labels bold and nothing else. Generator:
+`output/docs/category-theory-notes/add_part_3.py … 1 diagram-notes`.
+
+**Lean.** Nothing changed. His file has no paths and no diagrams.
+
+**Status.** Answered. Still open from Q546: whether he wants the two
+`_iff` forms of the unit law stated. The six changed files under `Aim/`
+are still uncommitted.
