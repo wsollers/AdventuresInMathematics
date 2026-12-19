@@ -27441,6 +27441,9 @@ Neither was changed: he did not ask for an edit.
 **Generator.** `output/docs/category-theory-notes/build.py` (git-ignored),
 a copy of the set theory one with the title and subtitle changed.
 
+**Decided by him, the same day.** Asked whether "Set Theory Notes"
+should be brought back in step with `ZFCSet.lean`, he answered "Leave
+it". The two places stay as they are.
+
 **Status.** Review given. Document created, empty. Open, his: the two
-questions of Q538; whether to bring "Set Theory Notes" back in step
-with the file; his first notes for the new document.
+questions of Q538; his first notes for the new document.
