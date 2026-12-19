@@ -28134,3 +28134,63 @@ the definition of a category: arrows that carry `dom` and `cod`
 (§8, p. 27). Not read again today; no declaration written.
 
 **Status.** Answered.
+
+### Q551. `id`, `dom`, `cod` on the in-house function and map interface (19 December 2026)
+
+**Asked.** "we will most likely use the in house function for the
+category theory stuff and leverage the map interface we were planning
+to build. so it may be worth while declaring thosse functions to work
+correctly with our internal function/map abstractions". A thought on
+design, not a request to write Lean; nothing was written under `Aim/`.
+
+**Answer: the design already declares them.** Read today in
+`architecture/relations-functions-maps.md` (backlog item SET-001).
+
+| Wanted | Bare function `f : X → Y` (level 2) | Map `φ : Map A B` (level 3) |
+| --- | --- | --- |
+| identity | Lean's `id` | `Map.id A : Map A A` |
+| composition | Lean's `g ∘ f` | `ψ.comp φ : Map B C → Map A B → Map A C` |
+| domain | `Set.univ`; "the types say it" | `φ.domain`, which is `A` |
+| codomain | `Set.univ` | `φ.codomain`, which is `B` |
+
+- The design takes `id` and `g ∘ f` from Lean and does not redefine
+  them (its section on what is taken from Lean).
+- In `Map A B` the domain and codomain are parameters of the type. So
+  composition typechecks exactly when the ends meet, with no proof
+  passed, and the design states that the identity and associativity
+  laws hold by `rfl`. Checked again today in a scratch file against the
+  present `Aim.SetTheory.Set`: the structure, `Map.id`, `Map.comp`,
+  `domain`, `codomain`, the two identity laws and associativity all
+  compile, the laws by `rfl`.
+- The design lists under "Not planned": domain and codomain as fields
+  of a map, because composition would need a proof and a cast. That is
+  the `Fn` structure of Q550, already weighed and set aside there.
+
+**State.** None of level 3 is written: no `Map` exists under `Aim/`.
+Maps are stage 5 of the design and identity and composition are stage
+6. The design says it does not authorize implementation, and that a
+stage starts when most of the stage before it is proved. Written so
+far for functions: `graph`, `range`, `image`, `preimage`.
+
+**What this means for the category, said to him.**
+
+- The definition of a category does not need functions. Mac Lane's
+  axioms speak of arrows only, and he said himself in Q541 that the
+  arrows of the book are not functions. `Map` is needed for an example,
+  the category of sets (p. 8), not for the definition.
+- `Map A B` is the hom-set form: one type of arrows for each pair of
+  ends. A category whose arrows are maps would have
+  `Hom A B := Map A B`, `Map.id` and `Map.comp`, and its three laws
+  would be the `rfl` statements above. So his own map design points to
+  the hom-set form for tomorrow's definition; Mac Lane's `dom` and
+  `cod` are then read off the type, as `φ.domain` and `φ.codomain` are.
+- One thing to settle when the example is built, not before: `Map A B`
+  has `A : Set X` and `B : Set Y` in possibly different types, so the
+  objects are either the sets of one fixed type or pairs of a type and
+  a set of it.
+
+**Not done.** No TODO entry and no file: he has not asked for the map
+stage to start, and nothing is agreed.
+
+**Status.** Answered. His to decide tomorrow: the form of the
+definition, and whether the map stage is started for the example.
