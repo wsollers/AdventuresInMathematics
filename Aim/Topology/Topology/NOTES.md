@@ -28052,3 +28052,39 @@ the five paragraph labels bold and nothing else. Generator:
 **Status.** Answered. Still open from Q546: whether he wants the two
 `_iff` forms of the unit law stated. The six changed files under `Aim/`
 are still uncommitted.
+
+### Q549. The category theory files committed; his three proofs (19 December 2026)
+
+**Asked.** "Commit them", in answer to the question whether the six
+changed files under `Aim/` should be committed on `main`.
+
+**What was found first.** Between the two turns he had written the
+three proofs in `Aim/CategoryTheory/MetaCategory.lean` himself:
+`composition_assoc` by `rw [Composition]` four times, and
+`composition_identity` and `identity_composition` each by
+`rw [Composition, Identity]`. The module builds with no warning, and
+`scripts/proof_status.py` gives CategoryTheory 3 of 3 without a hole.
+Claude did not write, suggest or change these proofs.
+
+**What was committed.** Commit `23e8a77` on `main`, pushed:
+`MetaCategory.lean` (new, with his proofs), `CategoryTheory.lean`,
+`CategoryTheoryAggregator.lean`, `READINGS.MD`,
+`Aim/Common/conventions.json`, `Aim/Common/Notation.tex`. One line of
+`READINGS.MD` was corrected before the commit: it said the three proofs
+were open. `scripts/check_conventions.py`: PASS, 321 files. His edits to
+`Successor.lean` and `Indexed.lean` were not staged; a modified
+`Aim/Common/Notation.pdf` appeared after the commit and was left alone.
+
+**The document.** It still showed `sorry` in two places, so it was
+brought into line with his file: the six `sorry` lines replaced by his
+proofs, the sentence "The three proofs are open." replaced by one that
+says what the proofs do, and the Lean note "Proofs not yet written"
+replaced by a Lean note "Rewriting" on `rw`. Read back: both code
+tables equal his file line for line; no `sorry` left.
+
+**To him, as his teacher.** The proofs are right, and the first one
+shows the point of Q546 from his own hand: associativity went through
+with no hypothesis about the arrows meeting.
+
+**Status.** Done. Open from Q546: whether he wants the two `_iff` forms
+of the unit law stated.
