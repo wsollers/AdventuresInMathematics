@@ -203,9 +203,12 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
 21. **Lie Theory** (placeholder)
    - [`Aim/LieTheory/LieTheory.lean`](Aim/LieTheory/LieTheory.lean) — Placeholder; no declarations yet. Source book: John Stillwell, *Naive Lie Theory*.
    - [`Aim/LieTheory/LieTheoryAggregator.lean`](Aim/LieTheory/LieTheoryAggregator.lean) — Aggregator.
-22. **Formal Concept Analysis** (parked; not part of the build)
+22. **Category Theory** (placeholder)
+   - [`Aim/CategoryTheory/CategoryTheory.lean`](Aim/CategoryTheory/CategoryTheory.lean) — Placeholder; no declarations yet. No source book chosen.
+   - [`Aim/CategoryTheory/CategoryTheoryAggregator.lean`](Aim/CategoryTheory/CategoryTheoryAggregator.lean) — Aggregator.
+23. **Formal Concept Analysis** (parked; not part of the build)
    - [`Parked/`](Parked/README.md) — Parked on 16 December 2026: complete lattices, antitone Galois connections, formal contexts and concepts, and context reduction, after Ganter and Wille through §1.2. `lake build Parked` checks them. Definitions come back under `Aim/` one section at a time as it is read (FCA-001 in `TODO.md`).
-23. **Borrowed** (declarations directly in `namespace Aim`)
+24. **Borrowed** (declarations directly in `namespace Aim`)
    - Functions used before the project can construct them. Each file says what is borrowed and what repays it. No `axiom`.
    - [`Aim/Borrowed/SquareRoot.lean`](Aim/Borrowed/SquareRoot.lean) — `sqrtNonneg`, chosen from the open statement `exists_nonneg_square_root`, and its two properties `sqrtNonneg_spec`.
    - [`Aim/Borrowed/Power.lean`](Aim/Borrowed/Power.lean) — `x ^ n` with the exponent in Lean's `Nat`, so that `x ^ 2` can be written; `pow_zero`, `pow_succ` and `pow_two`, all proved.

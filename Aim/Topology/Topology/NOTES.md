@@ -27104,3 +27104,53 @@ What else belongs under `UniversalAlgebra/` he has not said.
 
 **Recorded in.** `README.md` (the line moved from Relations to Algebra);
 `architecture/relations-functions-maps.md`; `TODO.md` (SET-001).
+
+### Q535. A CategoryTheory stub, wired in (18 December 2026)
+
+**Asked.** "Add a CategoryTheory stub and wirte it in"
+
+**Done, at his request in words.** A top-level folder, as `LieTheory` is:
+
+- `Aim/CategoryTheory/CategoryTheory.lean`: a module docstring and an
+  empty `namespace Aim`. No declaration, no import, no `sorry`.
+- `Aim/CategoryTheory/CategoryTheoryAggregator.lean`: imports it.
+- `Aim.lean`: imports the aggregator, after `LieTheory`.
+- `README.md`: a new section 22, "Category Theory (placeholder)". Formal
+  Concept Analysis is now section 23 and Borrowed section 24; earlier
+  notes that cite README sections 22 and 23 mean those two.
+
+**Choices made by Claude, his to change.** Top level, not under
+`Aim/Algebra`. No source book is named in the placeholder: he named
+none. No `TODO.md` entry: a stub folder is not an agreed work item, and
+`LieTheory` has none either.
+
+**Check.** `lake build Aim.CategoryTheory.CategoryTheoryAggregator`
+completed. Conventions PASS (320 files, 7 rules).
+
+**Error met: the root build fails, and not from this change.**
+`lake build` stops at one file:
+
+```
+error: Aim/PeanoSystem/Theorems/Successor.lean:163:43: Application type mismatch: The argument
+  hs
+has type
+  ∀ (m : N), succ m ≠ n
+of sort `Prop` but is expected to have type
+  ?m.17
+of sort `Type ?u.13` in the application
+  base_not_succ hs
+```
+
+The file is committed and unchanged in the working tree (last commits
+`ef63f06`, "Peano system: the base case of succ_ne_self", and the merge
+`7e4a366`). It does not import the new folder, and it fails the same way
+with the `Aim.lean` edit taken out. So the root module `Aim` does not
+build today, with or without the stub; every other module built. Cause
+(read from the statement, `Interface/PeanoSystem.lean` line 25):
+`base_not_succ : ∀ n : N, base ≠ succ n` takes an element of `N`. In
+`eq_base_iff_forall_succ_ne`, line 163 gives it `hs`, which is a proof of
+`∀ m : N, succ m ≠ n` and not an element, so Lean reports that a `Prop`
+was given where a member of a type was expected. Not fixed: it is his
+proof, in progress (the next line is `sorry`).
+
+**Status.** Stub done. Open: line 163 of `Successor.lean`, his.

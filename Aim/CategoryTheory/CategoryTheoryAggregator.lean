@@ -1,0 +1,13 @@
+/-
+Copyright (c) 2026 William Sollers. All rights reserved.
+-/
+import Aim.CategoryTheory.CategoryTheory
+
+/-!
+# Category Theory Module Aggregator
+
+Exports the files of `Aim/CategoryTheory`. The folder holds one placeholder
+file, `CategoryTheory.lean`, and no implemented mathematics.
+
+The folder was added on 18 December 2026 at the user's word.
+-/
