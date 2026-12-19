@@ -83,7 +83,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Relations/Theorems/Relation.lean`](Aim/Relations/Theorems/Relation.lean) — Membership in the domain and the range; a relation lies in the product of its domain and range; the converse; membership in an image and a preimage. Learner theorem stubs.
    - [`Aim/Relations/Equivalence/Equivalence.lean`](Aim/Relations/Equivalence/Equivalence.lean) — Placeholder for equivalence relations. No declarations yet.
    - [`Aim/Relations/Congruence/Congruence.lean`](Aim/Relations/Congruence/Congruence.lean) — Placeholder for congruence relations. No declarations yet.
-   - [`Aim/Relations/Product/Product.lean`](Aim/Relations/Product/Product.lean) — Placeholder for products, the Cartesian product of two sets first. No declarations yet; `A ×ˢ B` itself is in `Aim/SetTheory/Product.lean`.
+   - [`Aim/Relations/Product/Product.lean`](Aim/Relations/Product/Product.lean) — Placeholder for the products, which are to be kept together in this folder; the Cartesian product of two sets first. No declarations yet; `A ×ˢ B` itself is in `Aim/SetTheory/Product.lean`.
    - [`Aim/Relations/RelationsAggregator.lean`](Aim/Relations/RelationsAggregator.lean) — Aggregator.
    - [`Aim/Relations/READINGS.MD`](Aim/Relations/READINGS.MD) — Reading guide: Feferman, Enderton, Jech, Suppes, Tarski and Givant, with page references and the points where they differ.
    - Design, planned files and stage order: [`architecture/relations-functions-maps.md`](architecture/relations-functions-maps.md).

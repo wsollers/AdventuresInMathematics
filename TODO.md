@@ -535,8 +535,11 @@ Listing an item does not authorize work on it in an unrelated task.
   **Decision (18 December 2026), by the user:** `Product/` holds
   "Initially the Cartesian product." `Set.prod` and `×ˢ` stay in
   [SetTheory/Product.lean](Aim/SetTheory/Product.lean); nothing was moved.
-  Not decided: whether that definition and its two lemmas move to
-  `Product/`. Notes Q532.
+  He added: "we will put others in there. and possibly move some things
+  but I think Products should be together." So `Product/` is the one
+  place for products. Which other products go there, and which existing
+  files move, he has not listed; no move is authorized yet. Notes Q532
+  and Q533.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 

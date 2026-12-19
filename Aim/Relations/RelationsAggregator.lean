@@ -19,7 +19,8 @@ declarations (added on 18 December 2026 at the user's word):
 
 * `Equivalence/`: equivalence relations.
 * `Congruence/`: congruence relations.
-* `Product/`: products, the Cartesian product of two sets first.
+* `Product/`: the products, kept together; the Cartesian product of two
+  sets first.
 
 The design, the planned files and the stage order are in
 `architecture/relations-functions-maps.md`.

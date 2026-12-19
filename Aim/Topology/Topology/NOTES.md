@@ -27024,4 +27024,40 @@ his word.
 `RelationsAggregator.lean` (docstrings only); `README.md`;
 `architecture/relations-functions-maps.md`; `TODO.md` (SET-001).
 
-**Status.** Settled for the folder's purpose. Open: move or stay.
+**Status.** Settled for the folder's purpose. Move or stay: see Q533.
+
+### Q533. His remark: other products go in `Product` too; products should be together (18 December 2026)
+
+**His words.** "we will put others in there. and possibly move some
+things but I think Products should be together."
+
+**What it settles.** `Aim/Relations/Product` is the one place for
+products, not only the Cartesian product of two sets. Things written
+elsewhere may be moved into it.
+
+**What it does not settle.** He did not list the other products or say
+which files move. "Possibly move some things" is not a request to move,
+so nothing was moved. The candidates on disk and in the design:
+
+| Product | Where it is now |
+|---|---|
+| `Set.prod`, `A ×ˢ B` | `Aim/SetTheory/Product.lean`, written |
+| `mem_prod_iff`, `prod_mono` | `Aim/SetTheory/Theorems/Product.lean`, written |
+| `Set.iProd`, `∏ˢ i, A i` (indexed family) | design only, planned for `Aim/SetTheory/Product.lean` |
+| relative product (composition), `Q.comp R` | design only |
+
+That these four are the candidates is Claude's reading of the design and
+the reading guide; he named none of them.
+
+**If the Cartesian product moves.** `Relation.lean` imports
+`Aim.SetTheory.Product`, so the import becomes
+`Aim.Relations.Product.Product` and stays inside `Aim/Relations`.
+`Theorems/Relation.lean` and `SetTheoryAggregator.lean` change their
+imports too, and `architecture/set-interfaces.md` drops `Product.lean`
+from the set interface files.
+
+**Recorded in.** `Product.lean`, `ProductAggregator.lean`,
+`RelationsAggregator.lean` (docstrings only); `README.md`;
+`architecture/relations-functions-maps.md`; `TODO.md` (SET-001).
+
+**Status.** Direction recorded. Waiting on his word for any move.

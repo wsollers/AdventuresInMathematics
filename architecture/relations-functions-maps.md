@@ -1234,10 +1234,12 @@ congruence is stated with an operation.
 
 `Product/` holds, initially, the Cartesian product of two sets (decided by
 the user on 18 December 2026). `Set.prod` and `×ˢ` are in
-`Aim/SetTheory/Product.lean` and were not moved. Not decided: whether they
-move to `Product/`, or stay where they are with `Product/` holding what is
-stated about the product next. The indexed product and composition (the
-relative product) are not assigned to the folder.
+`Aim/SetTheory/Product.lean` and were not moved. The user added the same
+day that other products will be put in the folder, that some things may be
+moved, and that the products should be together. So `Product/` is the one
+place for products. Which products, and which existing files move, he has
+not listed; the file list above still shows `Aim/SetTheory/Product.lean`
+as it is on disk.
 
 `Laws/Operation.lean` exists since 30 November 2026 and holds the mixin
 classes; the operation types and general laws of this design are added to it
