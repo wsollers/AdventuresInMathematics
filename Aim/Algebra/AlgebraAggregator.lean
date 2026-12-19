@@ -26,6 +26,7 @@ import Aim.Algebra.Sums.Finite
 import Aim.Algebra.Archimedean
 import Aim.Algebra.FiniteVectorSpaces.FiniteVectorSpacesAggregator
 import Aim.Algebra.CoordinateSpace.CoordinateSpaceAggregator
+import Aim.Algebra.UniversalAlgebra.UniversalAlgebraAggregator
 
 /-!
 # Algebra
@@ -85,6 +86,9 @@ Outside the three folders:
   entries, the standard basis vectors, the dot product and the cross
   product. It holds what works over any field; lengths and angles are in
   `Aim/Analysis/Euclidean`.
+* `UniversalAlgebra/`: added on 18 December 2026 at the user's word. It
+  holds one subfolder, `CongruenceRelations/`, whose one file is a
+  placeholder with no declarations.
 
 Vector spaces (added 10 December 2026): the class is
 `Structures/VectorSpace.lean`. The operations on vectors and their laws are

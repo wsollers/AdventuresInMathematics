@@ -532,6 +532,14 @@ Listing an item does not authorize work on it in an unrelated task.
   jobs) and the conventions check passes (317 files). Not decided: whether
   the design's `Interface/Equivalence.lean` becomes the `Equivalence/`
   folder, and what `Congruence/` may import. Notes Q531.
+  **Moved (18 December 2026), by the user's word:** "Lets move Congruence
+  to Algebra/UniversalAlgebra/CongruenceRelations". The placeholder is now
+  [CongruenceRelations.lean](Aim/Algebra/UniversalAlgebra/CongruenceRelations/CongruenceRelations.lean),
+  with its aggregator and a new `UniversalAlgebraAggregator.lean`, which
+  the [algebra aggregator](Aim/Algebra/AlgebraAggregator.lean) imports.
+  `Aim/Relations/Congruence/` no longer exists and the relations
+  aggregator imports two folders, not three. The link "Congruence" above
+  is to the old path. Notes Q534.
   **Decision (18 December 2026), by the user:** `Product/` holds
   "Initially the Cartesian product." `Set.prod` and `×ˢ` stay in
   [SetTheory/Product.lean](Aim/SetTheory/Product.lean); nothing was moved.

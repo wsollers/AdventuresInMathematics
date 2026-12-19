@@ -27061,3 +27061,44 @@ from the set interface files.
 `architecture/relations-functions-maps.md`; `TODO.md` (SET-001).
 
 **Status.** Direction recorded. Waiting on his word for any move.
+
+### Q534. Congruence moved to `Aim/Algebra/UniversalAlgebra/CongruenceRelations` (18 December 2026)
+
+**Asked.** "Lets move Congruence to
+Algebra/UniversalAlgebra/CongruenceRelations"
+
+**Done, at his request in words.** Moved with `git mv`, so the history
+follows the files:
+
+| Was | Is |
+|---|---|
+| `Aim/Relations/Congruence/Congruence.lean` | `Aim/Algebra/UniversalAlgebra/CongruenceRelations/CongruenceRelations.lean` |
+| `Aim/Relations/Congruence/CongruenceAggregator.lean` | `Aim/Algebra/UniversalAlgebra/CongruenceRelations/CongruenceRelationsAggregator.lean` |
+
+New: `Aim/Algebra/UniversalAlgebra/UniversalAlgebraAggregator.lean`, which
+imports the one subfolder. `AlgebraAggregator.lean` imports it and its
+docstring has a line for the folder. `RelationsAggregator.lean` no longer
+imports Congruence. `Aim/Relations/Congruence/` is gone.
+
+**Choices made by Claude, his to change.**
+
+- `CongruenceRelations` was read as a folder, like the other stubs, and
+  not as a file `UniversalAlgebra/CongruenceRelations.lean`.
+- The placeholder was renamed to match its folder
+  (`CongruenceRelations.lean`). It still has no import, for the reason in
+  Q531.
+- The three files carry the copyright header, as the files under
+  `Aim/Algebra` do.
+
+**What the move settles.** Q531 left open what a congruence folder under
+`Aim/Relations` could import, since a congruence needs an operation.
+Under `Aim/Algebra` it can import `Laws/Operation.lean` directly. It can
+also import `Aim/Relations` for the equivalence relation: no file under
+`Aim/Relations` or `Aim/SetTheory` imports `Aim/Algebra` (checked with a
+search), so there is no cycle.
+
+**Still open.** No definition of a congruence and no source for one.
+What else belongs under `UniversalAlgebra/` he has not said.
+
+**Recorded in.** `README.md` (the line moved from Relations to Algebra);
+`architecture/relations-functions-maps.md`; `TODO.md` (SET-001).

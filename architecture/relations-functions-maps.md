@@ -1209,7 +1209,6 @@ Aim/Relations/Interface/Relation.lean    the type, views, operations
 Aim/Relations/Interface/FunctionGraph.lean
 Aim/Relations/Theorems/...
 Aim/Relations/Equivalence/               placeholder, no declarations
-Aim/Relations/Congruence/                placeholder, no declarations
 Aim/Relations/Product/                   placeholder, no declarations
 Aim/Relations/RelationsAggregator.lean
 Aim/Functions/Interface/Function.lean    graph, range, image, preimage, fiber
@@ -1225,12 +1224,18 @@ Aim/Algebra/Laws/Operation.lean          the operation types and their whole-typ
 Relations do not import functions. Functions import relations. Maps stay in
 `Aim/Functions`; a separate folder is not needed.
 
-The three folders `Equivalence/`, `Congruence/` and `Product/` under
-`Aim/Relations` were added on 18 December 2026 at the user's word. Each
-holds one placeholder file and its aggregator. Not decided: whether the
-equivalence material planned above for `Interface/Equivalence.lean` goes
-into `Equivalence/` instead; and what `Congruence/` may import, since a
-congruence is stated with an operation.
+The two folders `Equivalence/` and `Product/` under `Aim/Relations` were
+added on 18 December 2026 at the user's word. Each holds one placeholder
+file and its aggregator. Not decided: whether the equivalence material
+planned above for `Interface/Equivalence.lean` goes into `Equivalence/`
+instead.
+
+A third folder, `Congruence/`, was added with them and moved the same day,
+at the user's word, to `Aim/Algebra/UniversalAlgebra/CongruenceRelations/`.
+Congruence relations are therefore outside this package. That folder can
+import `Aim/Algebra/Laws/Operation.lean` for the operation and
+`Aim/Relations` for the equivalence relation: no file under `Aim/Relations`
+imports `Aim/Algebra`.
 
 `Product/` holds, initially, the Cartesian product of two sets (decided by
 the user on 18 December 2026). `Set.prod` and `×ˢ` are in
