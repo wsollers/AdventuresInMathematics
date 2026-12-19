@@ -28088,3 +28088,49 @@ with no hypothesis about the arrows meeting.
 
 **Status.** Done. Open from Q546: whether he wants the two `_iff` forms
 of the unit law stated.
+
+### Q550. How are `id`, `dom` and `cod` defined generically in Lean? (19 December 2026)
+
+**Asked.** "I do not know how to in lean, define in Algebra certain
+generic meta functions on functions: id, dom, cod and i imagine more. I
+do think we can maybe define Category, but that is tomorrow."
+
+**Answer.** "Generic" in Lean means that the type is an argument,
+usually an implicit one. Checked in a scratch file outside the
+repository; nothing was written under `Aim/`.
+
+- `id`. One definition gives a function for every type:
+  `def identity {X : Type u} : X → X := fun x => x`. Then
+  `(identity : Nat → Nat)` and `@identity Bool` are its instances. Lean
+  has this already as `id`, with `{α : Sort u}`.
+- `dom` and `cod` of a Lean function. They can be written:
+  `def dom {X : Type u} {Y : Type v} (_f : X → Y) : Type u := X`, and
+  `cod` likewise with `Y`. `dom Nat.succ = Nat` holds by `rfl`. They
+  only read back what the type of `f` already says, which is why they
+  are seldom written. The project's `Aim/Functions/Interface/Function.lean`
+  takes the same line: the codomain of `f : X → Y` is `Y`.
+- `dom` and `cod` as Mac Lane means them, operations on one collection
+  of arrows. Functions of different types have no common type in Lean,
+  so there is no type "all functions" for `dom` to be defined on. The
+  function has to carry its ends as data:
+  `structure Fn where dom : Type u; cod : Type u; map : dom → cod`.
+  Then `Fn.dom` and `Fn.cod` are fields. This is Mac Lane's own account
+  (p. 8): a function `f : X → Y` consists of a set `X`, its domain, a
+  set `Y`, its codomain, and a rule. His `Arrow` is this structure
+  without the rule: `source` and `target` are dom and cod.
+- The cost of the bundled form is composition:
+  `Fn.compose (f g : Fn) (h : f.cod = g.dom)` needs the proof `h` and a
+  cast `h ▸ f.map x` inside. Even stating
+  `(Fn.compose succFn succFn rfl).map 3 = 5` needs the numerals typed
+  as `Nat`. With the ends in the type, composition
+  `(X → Y) → (Y → Z) → (X → Z)` needs neither.
+- "More": composition is `Function.comp`, written `g ∘ f`, in the same
+  order as the book. The project already has `graph`, `range`, `image`
+  and `preimage` of a function.
+
+**For tomorrow, not decided.** This is the choice already noted for
+the definition of a category: arrows that carry `dom` and `cod`
+(Mac Lane §1 and §2) or arrows sorted by their ends, the hom-set form
+(§8, p. 27). Not read again today; no declaration written.
+
+**Status.** Answered.
