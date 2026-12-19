@@ -27067,8 +27067,10 @@ from the set interface files.
 **Asked.** "Lets move Congruence to
 Algebra/UniversalAlgebra/CongruenceRelations"
 
-**Done, at his request in words.** Moved with `git mv`, so the history
-follows the files:
+**Done, at his request in words.** The two files were moved and their
+docstrings rewritten for the new place. Git records the commit as two
+deletions and two additions, not as renames, so `git log --follow` on the
+new files stops at this commit:
 
 | Was | Is |
 |---|---|
