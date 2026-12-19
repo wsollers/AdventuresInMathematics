@@ -27278,3 +27278,73 @@ completed. Conventions PASS.
 
 **Status.** Done. The study itself continues in the new conversation;
 its questions are to be recorded here, after this entry.
+
+### Q538. Category theory, opening: a ladder for chapter I and the first concept (18 December 2026)
+
+**His words** (from Q537; this entry opens the conversation he asked
+for there). "I'd like to learn a small concept per unit time so when I
+hit abstract algebra i am not lost."
+
+**Read on the page.** All of chapter I of Mac Lane, pp. 7–30, in the
+library's first copy ("Categories for the working mathematician"). New
+today beyond Q536: pp. 11–20 and 23–26, 28–30. What each section says,
+with pages, is in `Aim/CategoryTheory/READINGS.MD`; no entry of chapter I
+is marked **verify** any more. Three things the table of contents did
+not show:
+
+- §2 runs to p. 12 and is mostly examples. P. 11 has the ones nearest to
+  algebra and order: a monoid is a category with one object; a group is
+  a category with one object in which every arrow is invertible; a
+  preorder is a category with at most one arrow between two objects.
+- A paragraph headed "Large Categories" on p. 12, inside §2, already
+  assumes the universe `U` and lists `Set`, `Grp`, `Ab`, `Rng` and the
+  rest. §7, p. 24, has the same heading and goes through the examples
+  again with their monics and epis.
+- §5, exercise 8, p. 21: in the category of triples `⟨X, e, t⟩` (a set, an
+  element, a function from the set to itself), the natural numbers with
+  `0` and successor are an initial object. Read by Claude as the
+  recursion theorem for a Peano system said in arrows; not checked
+  against his `recursion` statement today.
+
+**Proposed, not agreed.** A ladder of 24 rungs for chapter I, in Mac
+Lane's order, each with its printed pages, one rung meant for one
+sitting. It is in `READINGS.MD`, "A proposed ladder for chapter I". The
+cuts are Claude's. Rungs by section: §1 three, §2 four, §3 four, §4
+three, §5 four, §6 two, §7 two, §8 two. Some examples (homology,
+homotopy, character groups, modules, the tensor product) use
+mathematics the project does not have; on those rungs the definition is
+the concept.
+
+**Presented: rung 1, the metagraph and the metacategory** (§1, pp. 7–8).
+
+- Metagraph: objects, arrows, and the operations Domain and Codomain,
+  each assigning an object to an arrow.
+- Metacategory: a metagraph with Identity (an arrow `id a : a → a` for
+  each object `a`) and Composition (an arrow `g ∘ f : dom f → cod g` for
+  each pair with `dom g = cod f`), subject to associativity,
+  `k ∘ (g ∘ f) = (k ∘ g) ∘ f`, and the unit law, `1_b ∘ f = f` and
+  `g ∘ 1_b = g`.
+- Examples given from the book: the two finite graphs drawn on p. 7; the
+  metacategory of sets, p. 8, where a function has a specified domain
+  and a specified codomain.
+- One question was left with him: what must be added to the graph
+  `• → • → •` (three objects, two arrows) to make it a metacategory.
+
+**Asked of him, both open.**
+
+1. How large a concept is, and what the unit of time is (a day, a
+   sitting). The ladder assumes one rung to a sitting.
+2. Which form of the definition he writes first in Lean: Mac Lane's of
+   §1 and §2 (one type of arrows, `dom` and `cod`, composition taking a
+   proof that `dom g = cod f`), or the hom-set form of §8, p. 27 (a type
+   of arrows for each pair of objects). Claude's recommendation, his to
+   overrule: the hom-set form for the Lean, with §1 still read first on
+   the page. Reason: the book's first example, sets with functions, is
+   direct in the hom-set form, and in the other form composing two
+   functions needs one of them carried along an equality of types.
+
+**Not done.** Nothing written under `Aim/` but `READINGS.MD`. No
+declaration. No `TODO.md` entry: the ladder is not agreed and has no
+completion condition yet.
+
+**Status.** Opened. Waiting on his two answers and on rung 1.
