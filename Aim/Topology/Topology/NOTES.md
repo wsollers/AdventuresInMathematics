@@ -27655,3 +27655,110 @@ left uncommitted, with the change in it.
 
 **Status.** Done as far as it can go without changing what an object
 is. Open, his: objects as a field of the class, or as types.
+
+### Q543. Parallel arrows; Arrow as a structure; Identity and Composition: parts one and two of "Category Theory Notes" (19 December 2026)
+
+**His words.** With the line of p. 7 as a picture ("A finite graph may
+be readily exhibited: Thus · → · → · or · ⇉ ·."): "parallel arrows are
+allowed. Add/update to the notes: we define Arrow to be a structure
+that serves to associate a source object with a target object. In
+addition a metagraph has two other operations Identity (denoted id)
+which assigns to each object an arrow that has itself itself as both
+the source and target. As well as Composition. Composition creats a new
+arrow. Given two arrows f and g the composition of the arrows denoted
+f \circ g creates a new arrow that has it's source as f's domain and
+it's target as g's codomain."
+
+**His Lean, as it stood** (uncommitted, his; not changed by Claude).
+Since Q542: `Domain` and `Codomain` are no longer fields of the class
+but two functions, `Metagraph.Domain (O : Object) (a : Arrow) : Arrow`
+and `Metagraph.Codomain`, each with a doc comment. New:
+`Metagraph.Identity (O : Object) : Arrow := { source := O, target := O }`,
+`Metagraph.Identities (objects : Objects) : Arrows`, and
+`Metagraph.Composition (f g : Arrow) : Arrow :=
+{ source := f.source, target := g.target }`, whose doc comment says it
+"does not check that `f.target = g.source`". Compiles, no warning.
+
+**Read on the page for this entry.** Mac Lane pp. 7, 8 and 11.
+
+**Entered in the document.** The part of Q540 was deleted and written
+again for the file as it now stands, and a second part was added.
+[Category Theory Notes](https://docs.google.com/document/d/11HCdOpqa_L1FYRJI96hRhptu0r_lHIobgsjLYXJZCUo/edit).
+
+- Part one, "The Metagraph: Objects and Arrows". Definition 1.1 as
+  before. New: both pictures of p. 7 and the paragraph "Parallel arrows
+  are allowed" (the name is on p. 11). The Lean sections are now
+  Objects in Lean, Arrows in Lean (his sentence on the structure is the
+  opening line), The metagraph as a class, Two functions named Domain
+  and Codomain.
+- Part two, "The Metacategory: Identity and Composition".
+  Definition 2.1, Metacategory, in a Definition box with the cite under
+  it (p. 7). Then Identity in Lean, Composition in Lean, The file so
+  far.
+- Lean notes in the document now: Universes, Abbreviations, Declaring
+  a structure, Lists, Declaring a class, Doc comments, Changing one
+  field. The note on dependent pairs went out with the `Σ`.
+
+**Where his notes and the book part ways** (said to him, and written
+in the document).
+
+1. The name. Identity and Composition are not operations of a
+   metagraph. A metagraph with these two operations is a metacategory
+   (p. 7). The part is titled so and the box is Definition 2.1,
+   Metacategory.
+2. The order. His note: f ∘ g has f's domain as its source and g's
+   codomain as its target. The book: for dom g = cod f the composite is
+   written g ∘ f, and g ∘ f : dom f → cod g (p. 7). The arrow his note
+   describes is the book's g ∘ f. His `Metagraph.Composition f g` is
+   that same arrow, so it is g ∘ f and not f ∘ g.
+3. The condition. The book composes only a pair with dom g = cod f. His
+   note has no condition and his function composes any two arrows:
+   `Metagraph.Composition ⟨Nat, Bool⟩ ⟨String, Int⟩ = ⟨Nat, Int⟩` by
+   `rfl`.
+4. The axioms. The definition of a metacategory ends with two axioms,
+   associativity and the unit law (pp. 7–8). His notes have not reached
+   them. The box names them and the text says they are entered later.
+
+**Where his Lean and the book part ways.**
+
+1. Parallel arrows. He wrote that they are allowed, and in the book
+   they are. In his file they are not possible: an `Arrow` is its
+   source and its target, so two arrows that agree in both are equal.
+   Checked in a scratch file:
+
+```lean
+example (f g : Arrow) (hs : f.source = g.source)
+    (ht : f.target = g.target) : f = g := by
+  cases f; cases g; cases hs; cases ht; rfl
+```
+
+   The list `arrows` may hold the same arrow twice, but that is one
+   arrow written twice. From one object to another the file has at most
+   one arrow; a category with that property is what Mac Lane calls a
+   preorder (p. 11). For `· ⇉ ·` an arrow needs something besides its
+   two ends.
+2. `Metagraph.Domain` and `Metagraph.Codomain` replace an end of an
+   arrow. The book's Domain and Codomain are `Arrow.source` and
+   `Arrow.target`.
+3. The functions are named `Metagraph.…` but take no metagraph. The
+   class still has only the two lists, and nothing ties a listed arrow
+   to the listed objects (`{ objects := [], arrows := [⟨Nat, Bool⟩] }`
+   is accepted).
+
+**Choices made by Claude, his to change.** A second part, and its
+title. In the box the identity is written "id a : a → a, also written
+1ₐ". The pictures are typed as text (`• ⇉ •`). The sentence on the
+header `: Type (u + 1)` in "Arrows in Lean" (from Q542).
+
+**Checked.** After the insert, every style range against the document
+as read back (`bad: 0`). After the six style batches, read back again:
+17 tables, 13 headings, both Definition boxes with the blue fill. Not
+checked: the look in a PDF export.
+
+**Files.** `output/docs/category-theory-notes/add_parts_1_2.py` and the
+mirror `Metagraph.lean` (git-ignored). The script deletes everything
+after the subtitle and writes both parts again.
+
+**Status.** Entered. Open, his: parallel arrows (what an arrow is
+besides its ends); the order of `Composition` and of the sign ∘; the
+condition dom g = cod f; the two axioms.
