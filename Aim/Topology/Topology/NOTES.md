@@ -27589,3 +27589,69 @@ the type of the arrow, one type of arrows for each pair of objects
 it fixes too early is that the arrows are functions.
 
 **Status.** Answered. The Lean is his.
+
+### Q542. "Fix the Type u + 1 slop in the CategoryTheory file" (18 December 2026)
+
+**Asked.** "Fix the Type u + 1 slop in the CategoryTHeory file". A
+request in words to change his file, so Claude edited it.
+
+**The file as he had it.** Since Q540 he had changed it: `Arrow` is now
+a `structure` with fields `source : Source` and `target : Target`,
+`Arrows` is `List Arrow`, and `Metagraph` has two more fields, `Domain`
+and `Codomain`, of type `Object → Arrow → Arrow`, with default values.
+`: Type (u + 1)` stood on seven declarations. It compiled with no
+warning.
+
+**What was changed.** The annotation was taken off the five
+abbreviations `Object`, `Source`, `Target`, `Objects`, `Arrows`. Nothing
+else. Checked with `set_option pp.universes true` and `#print` on every
+declaration, before and after, in a scratch copy: the output is the
+same line for line except that the level of `Source`, `Target`,
+`Objects` and `Arrows` is now printed `u_1` where it was `u`. The file
+compiles with no warning; `scripts/check_conventions.py` passes.
+
+**What was left, and why.** `: Type (u + 1)` stays on `structure Arrow`
+and on `class Metagraph`. It is not redundant there. With it removed
+Lean gives no error and no warning, and puts the level at 0:
+
+```
+structure Arrow : Type 1
+class Metagraph : Type 1
+```
+
+So an arrow could then only run between types of `Type`, whatever `u`
+is. Cause: in a field `source : Source` no level is written after
+`Source`. In an `abbrev` Lean turns such an unwritten level into a
+level parameter (`u_1`); in a `structure` it sets it to 0. The header
+`: Type (u + 1)` is what forces it to `u`. The other way to force it is
+`Source.{u}` on every field, ten places in all, which is worse.
+
+**Where the `+ 1` comes from.** From `abbrev Object := Type u`. `Type u`
+is a member of `Type (u + 1)`, so a structure with a field that holds
+an object must sit at `u + 1`, and Lean cannot work out which `u` on its
+own because `Object` hides it. If the objects were a field of the class
+(`Obj : Type u`, as `Book` in the `Library` of Q541), the level `u`
+would be written in the field, Lean would infer `Type (u + 1)` for the
+class by itself, and no annotation would be needed anywhere. That is a
+change to the mathematics of the file and was not made. His to decide.
+
+**Seen in the file, not changed** (the book against the Lean).
+
+1. `Arrow` is the pair (source, target). Two arrows with the same
+   source and target are then the same arrow, so there are no parallel
+   arrows (Q541).
+2. `Domain : Object → Arrow → Arrow` takes an object and an arrow and
+   returns the arrow with its source replaced. Mac Lane's Domain takes
+   an arrow and returns an object (p. 7); in this file that is the
+   field `Arrow.source`. It is also a field with a default, so each
+   instance may replace it with any other function of that type.
+
+**The document.** Part one of "Category Theory Notes" shows the file of
+Q540 (`Arrow S T := S → T`, the `Σ` list, the warning). It no longer
+matches the file. Not revised: his notes come first.
+
+**Not committed.** `CategoryTheory.lean` is his work in progress and is
+left uncommitted, with the change in it.
+
+**Status.** Done as far as it can go without changing what an object
+is. Open, his: objects as a field of the class, or as types.
