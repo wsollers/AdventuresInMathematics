@@ -27154,3 +27154,86 @@ was given where a member of a type was expected. Not fixed: it is his
 proof, in progress (the next line is `sorry`).
 
 **Status.** Stub done. Open: line 163 of `Successor.lean`, his.
+
+### Q536. Mac Lane's metacategories: pedagogy, or to be defined rigorously? Signature or theory? (18 December 2026)
+
+**Asked.** "Consider Categories for the working mathematician - mac
+lane. He starts off with the axioms of meta category theory. Objects
+arrows, domain codomains. Is this just for pedagogical purpose or should
+i rigorously define them ?"
+
+**And, while the pages were being read.** "It reminds me of a
+signature/l-structure of model theory so i wonder if it is part of the
+theory propery or just the languge to talk about the theory"
+
+**Read on the page** (Mac Lane, *Categories for the Working
+Mathematician*, 2nd edition, chapter I; the library's copy):
+
+- §1, "Axioms for Categories", pp. 7–9. A metagraph: objects, arrows,
+  and the operations Domain and Codomain. A metacategory: a metagraph
+  with Identity and Composition, composition being given for pairs with
+  dom g = cod f, subject to two axioms, associativity (1) and the unit
+  law (2). They are stated with no set theory. P. 8: "A metacategory is
+  to be any interpretation which satisfies all these axioms." Examples,
+  pp. 8–9: all sets with all functions; all groups; all topological
+  spaces. P. 9: the arrows-only form, with three axioms, equivalent to
+  the first (proof left as an exercise).
+- §2, "Categories", p. 10. A category, as distinguished from a
+  metacategory, is an interpretation of the same axioms within set
+  theory: a set O of objects, a set A of arrows, functions dom and cod,
+  then id and composition on the composable pairs. He says he does not
+  start from hom-sets because he puts the emphasis on axioms and arrows.
+- §6, "Foundations", pp. 21–22. Why the two words: "the set of all
+  groups" needs unrestricted comprehension. He assumes one universe U,
+  calls its elements small sets, and defines Set and Grp as the
+  categories of small sets and small groups. Page 23 was not read.
+- §8, "Hom-Sets", p. 27. The definition by hom-sets, with a
+  disjointness axiom (v), stated to be equivalent to that of §2.
+
+**Answer.** His comparison is the right one, and it settles the first
+question.
+
+| Model theory | Mac Lane, §1 and §2 | Lean |
+|---|---|---|
+| signature | objects, arrows; dom, cod, id, composition | the data fields of a `structure` or `class` |
+| theory (axioms in that signature) | associativity (1), unit law (2) | the proof fields |
+| structure that satisfies the theory | a metacategory: any interpretation | (no counterpart needed) |
+| a model whose carriers are sets | a category, §2 | an instance, or a term of the structure |
+
+- The list of objects, arrows and operations is the language. The two
+  axioms are the theory. The categories are its models. So §1 is the
+  theory itself, not talk about it, and it is not only pedagogy: it is
+  the definition. It has to be written rigorously, and in Lean that is
+  one declaration, as `PeanoSystem` is one class with its operations
+  and axioms.
+- What does not need writing: "metacategory" and "category" as two
+  things. The difference is where the interpretation lives (anywhere,
+  or inside set theory) and how large it is. Lean does not interpret
+  the axioms in set theory, and universe levels do the work of Mac
+  Lane's universe U: the types of one universe with their functions are
+  an instance whose objects live one universe up.
+- "Meta" here is read by Claude as "not required to be a set", not as
+  "metalanguage". Mac Lane's own words on p. 7 are that the axioms are
+  given without using any set theory.
+- One way the comparison is not exact: composition is defined only when
+  dom g = cod f, so it is not an ordinary function symbol of a
+  first-order signature, and there are two sorts. This is the one
+  design choice the section leaves him:
+
+| Form | Composition | Cost |
+|---|---|---|
+| Mac Lane §1 and §2: one type of arrows, `dom` and `cod` as functions | takes a proof that dom g = cod f | every composite carries a proof; equal objects that are not the same expression get in the way |
+| §8: a type of arrows for each pair of objects | total on the two hom-types | further from the page; it is the form Mathlib uses (not checked against Mathlib today) |
+
+  Mac Lane states the two equivalent (p. 27). In Lean the disjointness
+  axiom (v) is not needed for the second form: an arrow's type names its
+  domain and codomain.
+
+**Not done.** Nothing was written under `Aim/`. The placeholder
+`Aim/CategoryTheory/CategoryTheory.lean` still says no source book is
+chosen; he has not said Mac Lane is the book for the folder.
+`Aim/ModelTheory/Language.lean` and `Structure.lean` are placeholders,
+so a category cannot be stated in the project as a structure of a
+first-order language today.
+
+**Status.** Answered. Open, his: which of the two forms to write first.
