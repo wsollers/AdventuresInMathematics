@@ -217,5 +217,13 @@ structure of model theory, are in the working notes, Q536.
 
 ## Lean
 
+`Aim/CategoryTheory/MetaCategory.lean` holds the metagraph and the
+metacategory of §1 (pp. 7–8), written by the user, in the namespace
+`Aim.MetaCategory`: objects, arrows, `Metagraph`, `Identity`,
+`Composition`, and the two axioms stated as theorems
+(`composition_assoc`, `composition_identity`, `identity_composition`),
+proved by him on 19 December 2026. He closed the metacategory on 19 December 2026 and set
+it apart from the category theory proper (working notes, Q546).
+
 `Aim/CategoryTheory/CategoryTheory.lean` is a placeholder with no
-declarations. Nothing from the book is written yet.
+declarations, for §2 onward.
