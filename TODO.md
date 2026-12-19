@@ -4148,6 +4148,60 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Relation to ANA-001:** this is the linear part of the ODE sequence
   listed there. It does not change that sequence or its order.
 
+## CAT-001 — Category theory after Mac Lane, one concept at a time
+
+- **Status:** deferred (paused by the user on 19 December 2026; started
+  18 December 2026).
+- **Requested by the user.** 18 December 2026: "Mac Lane is the book for
+  CategoryTheory add it to the reading list." and "I'd like to learn a
+  small concept per unit time so when I hit abstract algebra i am not
+  lost." 19 December 2026, on pausing: "I want to pause this while I
+  finish proving out things (and reading the mac lane stuff) I don't want
+  to rush." and "Add a todo like other things and add the info."
+- **Scope:** Saunders Mac Lane, *Categories for the Working
+  Mathematician*, 2nd edition, read one small concept at a time, ahead of
+  abstract algebra and beside the main line of work. He gives the notes;
+  they are entered in the Google Doc "Category Theory Notes". He writes
+  the Lean under `Aim/CategoryTheory/` and its proofs.
+- **Done so far** (chapter I, §1, pp. 7–8):
+  - [MetaCategory.lean](Aim/CategoryTheory/MetaCategory.lean), namespace
+    `Aim.MetaCategory`: `Object`, `Arrow`, `Metagraph`, `Identity`,
+    `Identities`, `Composition`, and the theorems `composition_assoc`,
+    `composition_identity`, `identity_composition`, written and proved by
+    him. Commit `23e8a77`.
+  - The notes document, three parts: the metagraph; the metacategory; the
+    axioms, with commutative diagrams.
+  - He closed the metacategory on 19 December 2026: "That effectively
+    ends the meta-category and we transition to regular category theory."
+- **Where it stands:** the table in the
+  [reading guide](Aim/CategoryTheory/READINGS.MD#where-the-reading-stands).
+  Next is the definition of a category (§2, p. 10), in a namespace apart
+  from `Aim.MetaCategory`.
+  [CategoryTheory.lean](Aim/CategoryTheory/CategoryTheory.lean) is empty
+  and waits for it. Nothing is written for it.
+- **Decisions that are his and are open:**
+  1. The form of the definition: arrows with `dom` and `cod` (§2), or a
+     type of arrows for each pair of objects (§8, p. 27).
+  2. Whether sets and maps become an example by way of the map level of
+     [the relations and functions design](architecture/relations-functions-maps.md#level-3-maps)
+     (SET-001, stages 5 and 6, not written). His words, 19 December 2026:
+     "we will most likely use the in house function for the category
+     theory stuff and leverage the map interface we were planning to
+     build." This entry does not authorize starting that stage.
+  3. The size of a concept and the unit of time, and whether the ladder
+     of 24 rungs in the reading guide is the plan.
+- **Completion condition:** to be set by him on resuming. The ladder in
+  the reading guide is a proposal and is not agreed.
+- **Revisit trigger:** he says he has finished the proofs and the reading
+  he paused for, or he pastes the
+  [continuation prompt](Aim/CategoryTheory/CONTINUE.md) into a new
+  session.
+- **Evidence (19 December 2026):**
+  `lake build Aim.CategoryTheory.CategoryTheoryAggregator` succeeds with
+  no warning; `python scripts/check_conventions.py` passes;
+  `python scripts/proof_status.py` gives CategoryTheory 3 of 3 without a
+  hole. Working notes Q536 to Q552.
+
 ## BOR-001 — Borrowed functions: the ledger
 
 - **Status:** active (the user, 10 December 2026: "Lets make a folder
@@ -4306,6 +4360,8 @@ Listing an item does not authorize work on it in an unrelated task.
 - [Set theory reading and proof sequence](Aim/SetTheory/READINGS.MD).
 - [Relations reading guide and proof sequence](Aim/Relations/READINGS.MD).
 - [Order theory readings and deferred lattice/completeness work](Aim/OrderTheory/READINGS.MD).
+- [Category theory reading guide, state and continuation prompt](Aim/CategoryTheory/READINGS.MD)
+  (CAT-001).
 - [Natural-number architecture and deferred laws](architecture/natural-numbers.md).
 - [Algebra statement worklist](Aim/Algebra/OrderedField_Lemmas.md).
 - [Linear ODE scope and design, deferred](architecture/linear-ode-notes.md).

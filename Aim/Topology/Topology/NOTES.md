@@ -28194,3 +28194,70 @@ stage to start, and nothing is agreed.
 
 **Status.** Answered. His to decide tomorrow: the form of the
 definition, and whether the map stage is started for the example.
+
+### Q552. Category theory paused: bibliography, reading list, backlog entry, continuation prompt (19 December 2026)
+
+**Asked.** "I want to pause this while I finish proving out things (and
+reading the mac lane stuff) I don't want to rush. But I would like to
+try something new. And have you update the bib, the reading list for
+the Category theory folder. Add a todo like other things and add the
+info. But additionally write a continuation prompt so we can continue
+from this spot. That way I can pursue side projects and not lose track
+of state. Opinions to make this better process?"
+
+**What was done.**
+
+- **Bibliography**, `all-repos.bib`, key
+  `MacLaneCategoriesWorkingMathematician2`. The ISBN there,
+  978-0387984037, has a wrong check digit. The copyright page of his
+  copy (second library entry, PDF page 4, read today) prints ISBN
+  978-1-4419-3123-8 (softcover reprint), 978-1-4757-4721-8 (eBook) and
+  DOI 10.1007/978-1-4757-4721-8. The entry now has the softcover ISBN,
+  the DOI, the link and a note. `all-repos.bib` is merged from the
+  `.bib` files of other repositories; the old ISBN is still in
+  `Learning-Real-Analysis`, `lra-common` and `lra-volume-iv`, which were
+  not touched, so a new merge would bring it back.
+- **Reading list**, `Aim/CategoryTheory/READINGS.MD`: a new first
+  section "Where the reading stands" (the pause in his words, a table of
+  what was read, entered and written, what is next, the three open
+  decisions); a paragraph on the bibliography entry and on the two other
+  category theory titles in the bibliography (Agore; Shulman), neither
+  chosen nor read; the section "Lean" brought up to date.
+- **Backlog**, `TODO.md`: entry CAT-001, status deferred, with his
+  words, the scope, what is done, the open decisions, the revisit
+  trigger and the evidence. The completion condition is left to him to
+  set on resuming, as FCA-001 does: the ladder is a proposal and he has
+  not agreed to it. A line was added under "Existing subject plans".
+- **Continuation prompt**, `Aim/CategoryTheory/CONTINUE.md`: what to
+  read first, the role and its rules, where the work stopped, the open
+  decisions, and what exists on this machine only.
+- `README.md`: the Category Theory lines now list `MetaCategory.lean`
+  and `CONTINUE.md` and say that the subject is paused.
+
+**Opinions he asked for, as given.**
+
+1. The prompt should hold little state. State goes stale; he proved the
+   three theorems between two turns today and the document was wrong
+   within the hour. So the prompt tells the new session to read the
+   files and the log first and treats itself as possibly out of date.
+   The state lives in two places only, CAT-001 and the first section of
+   the reading guide.
+2. Pin the prompt to a commit, so the new session can ask git what
+   changed since. Done (`23e8a77`).
+3. One sentence from him on resuming (what he read, proved, decided) is
+   worth more than anything the prompt can carry.
+4. Part of this conversation's working state is outside git: the
+   generators for the notes document are under `output/`, which is
+   ignored, and the memory notes are on this machine. A session on
+   another machine would have neither. Moving the generators to a
+   tracked folder would close that.
+5. If the trial works, make it a rule: the same file name, `CONTINUE.md`,
+   in each subject folder, and a paragraph in `AGENTS.md` on what
+   pausing a subject consists of. Not done; his to decide.
+
+**Not committed by Claude, not Claude's.** `TODO.md` held another
+session's uncommitted additions (REL-001, PROD-001) when CAT-001 was
+added; only the CAT-001 lines were staged.
+
+**Status.** Paused. Nothing further is to be done on category theory
+until he resumes.

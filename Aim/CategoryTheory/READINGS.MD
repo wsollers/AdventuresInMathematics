@@ -6,6 +6,46 @@ Page and section numbers are the printed ones. An entry marked **verify**
 was taken from the table of contents and has not been read on the page; it
 must be settled there before it is cited in notes.
 
+## Where the reading stands
+
+**Paused by the user on 19 December 2026.** His words: "I want to pause
+this while I finish proving out things (and reading the mac lane stuff) I
+don't want to rush." The backlog item is CAT-001 in the root `TODO.md`.
+To take the work up again, paste [CONTINUE.md](CONTINUE.md) into a new
+session.
+
+| Part of the book | Read with him | Notes document | Lean |
+|---|---|---|---|
+| §1, p. 7: metagraph | 18 December 2026 | part one, Definition 1.1 | `MetaCategory.lean`: `Object`, `Arrow`, `Metagraph` |
+| §1, p. 7: metacategory, Identity, Composition | 19 December 2026 | part two, Definition 2.1 | `Identity`, `Identities`, `Composition` |
+| §1, pp. 7–8: associativity (1), unit law (2) | 19 December 2026 | part three, Axioms 3.1 and 3.2 | `composition_assoc`, `composition_identity`, `identity_composition`, proved by him |
+| §1, p. 8: commutative diagram | 19 December 2026 | part three, Definition 3.3 and his note on one object at two vertices | none |
+| §1, pp. 8–9: the metacategories of sets and of groups; the arrows-only form | not yet | none | none |
+| §2, p. 10 onward | not yet | none | `CategoryTheory.lean`, empty |
+
+On the ladder below this is rung 1 and the first item of rung 2. He
+called §1 "just MacLanes way of introducing the mechanics of category
+theory" and closed it: "That effectively ends the meta-category and we
+transition to regular category theory."
+
+**Next, in his words:** "I do think we can maybe define Category, but
+that is tomorrow." It goes in a namespace apart from `Aim.MetaCategory`,
+which he called `Category`.
+
+**Open, his to decide:**
+
+1. The form of the definition: arrows with `dom` and `cod` (§2, p. 10) or
+   one type of arrows for each pair of objects (§8, p. 27). Claude's
+   advice was the second. Working notes Q536, Q550, Q551.
+2. Whether the map stage of `architecture/relations-functions-maps.md`
+   (level 3, stages 5 and 6; not written) is started so that sets and
+   maps can be an example. His words: "we will most likely use the in
+   house function for the category theory stuff and leverage the map
+   interface we were planning to build." The definition of a category
+   does not need it; the example does. Q551.
+3. The size of a concept and the unit of time, and whether the ladder
+   below is the plan.
+
 ## The book
 
 **Saunders Mac Lane — *Categories for the Working Mathematician*, 2nd
@@ -17,6 +57,23 @@ mathematician" (Mac Lane) and "Category Theory for the Working
 Mathematician" (Saunders Mac Lane). The printed pages agree; the PDF pages
 differ by two (printed p. 7 is PDF page 15 in the first and 17 in the
 second). The pages below were read in the first.
+
+In the bibliography, [`all-repos.bib`](../../all-repos.bib), the key is
+`MacLaneCategoriesWorkingMathematician2`. The copyright page of the second
+library entry (PDF page 4) gives Graduate Texts in Mathematics 5, ISBN
+978-1-4419-3123-8 for the softcover reprint, ISBN 978-1-4757-4721-8 for
+the eBook, and DOI 10.1007/978-1-4757-4721-8; the bibliography entry was
+corrected to these on 19 December 2026. `all-repos.bib` is merged from the
+`.bib` files of the other repositories, so a new merge will bring back
+the old ISBN unless it is corrected in them too.
+
+Two other titles on categories are in the bibliography. Neither is
+chosen and neither has been read for this folder:
+
+- Ana Agore, *A First Course in Category Theory*, Springer, 2021 (key
+  `AgoreFirstCourseCategoryTheory`).
+- Michael A. Shulman, "Set Theory for Category Theory", arXiv:0810.1368,
+  2008 (key `ShulmanSetTheoryCategoryTheory`).
 
 ## How it is to be read
 
@@ -217,13 +274,18 @@ structure of model theory, are in the working notes, Q536.
 
 ## Lean
 
-`Aim/CategoryTheory/MetaCategory.lean` holds the metagraph and the
+[`MetaCategory.lean`](MetaCategory.lean) holds the metagraph and the
 metacategory of §1 (pp. 7–8), written by the user, in the namespace
-`Aim.MetaCategory`: objects, arrows, `Metagraph`, `Identity`,
-`Composition`, and the two axioms stated as theorems
+`Aim.MetaCategory`: `Object`, `Arrow`, `Metagraph`, `Identity`,
+`Identities`, `Composition`, and the two axioms as three theorems
 (`composition_assoc`, `composition_identity`, `identity_composition`),
-proved by him on 19 December 2026. He closed the metacategory on 19 December 2026 and set
-it apart from the category theory proper (working notes, Q546).
+which he proved on 19 December 2026. The file is an exception to the
+`flat-namespace` rule, recorded in `Aim/Common/conventions.json`.
 
-`Aim/CategoryTheory/CategoryTheory.lean` is a placeholder with no
-declarations, for §2 onward.
+In that file an arrow is a pair of a source and a target. So there is at
+most one arrow between two objects, composition is defined for any two
+arrows, and associativity holds with no condition (working notes Q543,
+Q546). The book's metagraph allows parallel arrows (p. 7 and p. 11).
+
+[`CategoryTheory.lean`](CategoryTheory.lean) has no declarations. It is
+for §2 onward.
