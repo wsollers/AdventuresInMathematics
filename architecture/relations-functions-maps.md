@@ -1208,6 +1208,9 @@ Aim/Relations/Interface/Standard.lean    the standard relations
 Aim/Relations/Interface/Relation.lean    the type, views, operations
 Aim/Relations/Interface/FunctionGraph.lean
 Aim/Relations/Theorems/...
+Aim/Relations/Equivalence/               placeholder, no declarations
+Aim/Relations/Congruence/                placeholder, no declarations
+Aim/Relations/Product/                   placeholder, no declarations
 Aim/Relations/RelationsAggregator.lean
 Aim/Functions/Interface/Function.lean    graph, range, image, preimage, fiber
 Aim/Functions/Interface/Properties.lean  Injective, MapsTo, InjOn, inverses
@@ -1221,6 +1224,14 @@ Aim/Algebra/Laws/Operation.lean          the operation types and their whole-typ
 
 Relations do not import functions. Functions import relations. Maps stay in
 `Aim/Functions`; a separate folder is not needed.
+
+The three folders `Equivalence/`, `Congruence/` and `Product/` under
+`Aim/Relations` were added on 18 December 2026 at the user's word. Each
+holds one placeholder file and its aggregator. Not decided: whether the
+equivalence material planned above for `Interface/Equivalence.lean` goes
+into `Equivalence/` instead; what `Product/` holds, given that the products
+of sets are planned for `Aim/SetTheory/Product.lean`; and what `Congruence/`
+may import, since a congruence is stated with an operation.
 
 `Laws/Operation.lean` exists since 30 November 2026 and holds the mixin
 classes; the operation types and general laws of this design are added to it

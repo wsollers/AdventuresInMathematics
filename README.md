@@ -81,6 +81,9 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Relations/Interface/Relation.lean`](Aim/Relations/Interface/Relation.lean) — A relation is a set of ordered pairs, so the set operations and set theorems apply to it. The domain, the range and the converse of a relation; the image and the preimage of a set under a relation.
    - [`Aim/Relations/Interface/FunctionGraph.lean`](Aim/Relations/Interface/FunctionGraph.lean) — Single-valued relations (no input has two outputs) and total relations (every input has an output).
    - [`Aim/Relations/Theorems/Relation.lean`](Aim/Relations/Theorems/Relation.lean) — Membership in the domain and the range; a relation lies in the product of its domain and range; the converse; membership in an image and a preimage. Learner theorem stubs.
+   - [`Aim/Relations/Equivalence/Equivalence.lean`](Aim/Relations/Equivalence/Equivalence.lean) — Placeholder for equivalence relations. No declarations yet.
+   - [`Aim/Relations/Congruence/Congruence.lean`](Aim/Relations/Congruence/Congruence.lean) — Placeholder for congruence relations. No declarations yet.
+   - [`Aim/Relations/Product/Product.lean`](Aim/Relations/Product/Product.lean) — Placeholder for products. No declarations yet.
    - [`Aim/Relations/RelationsAggregator.lean`](Aim/Relations/RelationsAggregator.lean) — Aggregator.
    - [`Aim/Relations/READINGS.MD`](Aim/Relations/READINGS.MD) — Reading guide: Feferman, Enderton, Jech, Suppes, Tarski and Givant, with page references and the points where they differ.
    - Design, planned files and stage order: [`architecture/relations-functions-maps.md`](architecture/relations-functions-maps.md).

@@ -26944,3 +26944,54 @@ change of his (the axiom's variable renamed to φ); not staged.
 
 **Status.** Done. His next: the two lemmas in `Subset.lean` (lines 43
 and 49), then `sUnion_empty`.
+
+### Q531. Stub folders for Equivalence, Congruence and Product under Relations (18 December 2026)
+
+**Asked.** "please add stub folders in Relations for Equivalence,
+Congruence, and Product and wire them in"
+
+**Done, at his request in words.** Three folders under `Aim/Relations`,
+each with one placeholder file and its aggregator:
+
+| Folder | Placeholder | Aggregator |
+|---|---|---|
+| `Equivalence/` | `Equivalence.lean` | `EquivalenceAggregator.lean` |
+| `Congruence/` | `Congruence.lean` | `CongruenceAggregator.lean` |
+| `Product/` | `Product.lean` | `ProductAggregator.lean` |
+
+Each placeholder has a module docstring and an empty `namespace Aim`. No
+declaration, no statement, no `sorry`. `RelationsAggregator.lean` imports
+the three aggregators, and `Aim.lean` already imports
+`RelationsAggregator`, so the three are in `lake build`.
+
+**Why the placeholders have no import.** The conventions check
+(`aggregator-naming`) reads a file named after its folder that has an
+import and no declaration as a file that only re-exports, and asks for it
+to be renamed. So `import Aim.Relations.Interface.Relation` goes in with
+the first declaration, not before it.
+
+**Left open, and written in the placeholders.**
+
+- *Equivalence.* The design (`architecture/relations-functions-maps.md`)
+  planned this material for `Interface/Equivalence.lean`. Whether it goes
+  into the new folder instead is not decided. The laws of a relation on
+  one set (reflexive, symmetric, transitive) are not written; in
+  `READINGS.MD` they are rank 9 and equivalence is rank 12.
+- *Congruence.* No definition and no source in the project. A congruence
+  is stated with an operation; the operation types are in
+  `Aim/Algebra/Laws/Operation.lean` and the design says relations do not
+  import functions. What the folder may import is not decided.
+- *Product.* He did not say which product. The product of two sets is in
+  `Aim/SetTheory/Product.lean`; the relative product of Suppes and Tarski
+  is composition, planned as `Q.comp R`. Neither is assigned to the
+  folder.
+
+**Check.** `lake build Aim.Relations.RelationsAggregator` completed (18
+jobs). Conventions PASS (317 files, 7 rules). `Notation.tex` up to date.
+
+**Files.** The six new files; `Aim/Relations/RelationsAggregator.lean`;
+`README.md`; `architecture/relations-functions-maps.md` (file list);
+`TODO.md` (SET-001). His uncommitted change to
+`Aim/SetTheory/Theorems/Indexed.lean` was not staged.
+
+**Status.** Done. Open: which product he means.

@@ -520,6 +520,19 @@ Listing an item does not authorize work on it in an unrelated task.
   succeeds with no `sorry` warning, the conventions check passes, and
   `python scripts/proof_status.py` gives Relations 20 of 20. Notes Q227
   to Q229. Not committed at the time of writing.
+- **Layout (18 December 2026), at the user's request:** three placeholder
+  folders under `Aim/Relations`, each with one file that has no
+  declarations and its aggregator:
+  [Equivalence](Aim/Relations/Equivalence/Equivalence.lean),
+  [Congruence](Aim/Relations/Congruence/Congruence.lean) and
+  [Product](Aim/Relations/Product/Product.lean). The
+  [relations aggregator](Aim/Relations/RelationsAggregator.lean) imports
+  the three. No statement was added, so the proof count is unchanged.
+  Evidence: `lake build Aim.Relations.RelationsAggregator` succeeds (18
+  jobs) and the conventions check passes (317 files). Not decided: whether
+  the design's `Interface/Equivalence.lean` becomes the `Equivalence/`
+  folder, what `Product/` holds, and what `Congruence/` may import. Notes
+  Q531.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
