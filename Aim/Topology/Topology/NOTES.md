@@ -27536,3 +27536,56 @@ Definition box.
 stay types and functions or become fields of the class (then the part
 gets a repair section, as "Set Theory Notes" did for `Type u`); the
 warning; the two questions of Q538.
+
+### Q541. Are Mac Lane's arrows tuples and not functions? How is a tuple modelled in Lean? (18 December 2026)
+
+**Asked.** "Question. These Arrows in the book are not functions. They are
+more a tuple. How do I model a tuple or am i off base?"
+
+**Answer.** Half right.
+
+- Not functions: right. In the definition (p. 7) an arrow is a
+  primitive thing. All that is said of it is that it has a domain and a
+  codomain. The book's own examples include arrows that are not
+  functions: a matrix (`Mat_K`, p. 11), a pair `⟨p, p'⟩` with `p ≤ p'`
+  in a preorder (p. 11), a homotopy class in `Toph`, where Mac Lane
+  says an arrow "need not be the same thing as a function" (p. 25).
+- A tuple: not the arrow. An arrow is not the pair (domain, codomain),
+  because two different arrows may have the same domain and the same
+  codomain: the graph with two parallel arrows on p. 7, named parallel
+  arrows on p. 11. As a tuple an arrow would need a third part to tell
+  such arrows apart, and the definition does not say what that part is.
+  In particular examples it is given: a function is a domain, a
+  codomain and a rule (p. 8), the triple `⟨u, G_f, v⟩` of p. 22.
+- What is a tuple is the metagraph: objects, arrows, Domain, Codomain,
+  four things given together. P. 10 writes it so for a graph: a set `O`,
+  a set `A`, and two functions `dom`, `cod` from `A` to `O`.
+
+**Tuples in Lean** (compiled in a scratch file, not in `Aim/`).
+
+1. `A × B`, the pair `(a, b)`, with parts `p.1` and `p.2`.
+2. A `structure`: a tuple whose parts have names.
+3. A structure whose parts are types, with a function between them:
+
+```lean
+structure Library where
+  Book : Type u
+  Reader : Type u
+  borrower : Book → Reader
+```
+
+   `Library.{u} : Type (u + 1)`. For `L : Library`, `L.Book` is a type
+   and `L.borrower` a function from `L.Book` to `L.Reader`. Nothing
+   says what a book is; whoever gives a `Library` says it. This is the
+   sense in which a field is opaque.
+
+Shown on a different statement on purpose: the metagraph is his to
+write. A `class` is declared the same way as a `structure`.
+
+**Linked.** The two forms of Q536 are two ways to place the domain and
+the codomain: as functions on one type of arrows (pp. 7 and 10), or in
+the type of the arrow, one type of arrows for each pair of objects
+(p. 27). His `Arrow (S T : Object)` has the second shape already; what
+it fixes too early is that the arrows are functions.
+
+**Status.** Answered. The Lean is his.
