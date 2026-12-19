@@ -27,6 +27,13 @@ So the reading is one small concept at a time, ahead of abstract algebra.
 The size of a concept and the unit of time are not fixed here. A ladder
 for chapter I is proposed below; he has not agreed to it.
 
+The notes are kept in the Google Doc "Category Theory Notes", in the
+Drive folder AdvancedMath beside "Set Theory Notes":
+<https://docs.google.com/document/d/11HCdOpqa_L1FYRJI96hRhptu0r_lHIobgsjLYXJZCUo/edit>.
+His words, 18 December 2026: "I provide the notes and you enter them into
+the doc. and answer questions as if you wer a professor". Its form is
+that of the "LRA Google Docs Style Guide" in the same folder.
+
 ## Chapter I, "Categories, Functors, and Natural Transformations"
 
 All of chapter I, pp. 7–30, was read on the page on 18 December 2026

@@ -27348,3 +27348,99 @@ declaration. No `TODO.md` entry: the ladder is not agreed and has no
 completion condition yet.
 
 **Status.** Opened. Waiting on his two answers and on rung 1.
+
+### Q539. Review of "Set Theory Notes"; the same kind of notes for category theory (18 December 2026)
+
+**His words.** "review this document: (the link to Set Theory Notes) it
+is where I am keeping notes on my construction of a zfcset. I want to do
+the same thing with category theory". And while the review was being
+made: "There is a style guide in the AdvancedMathematics for this work
+that we should obey to. I provide the notes and you enter them into the
+doc. and answer questions as if you wer a professor".
+
+**What was read.** The whole of "Set Theory Notes" (seven parts, from
+"Lean Format" to "The Subset Axioms: Separation"); `ZFCSet.lean` as
+committed; Enderton pp. 18, 21 and 24 on the page; the "LRA Google Docs
+Style Guide".
+
+**What the document does, part by part.** An opening paragraph that says
+what the part is for; the mathematics in English with Enderton's page;
+the axiom in a box, in words and in symbols; his Lean unchanged, with a
+reading of it line by line; each Lean feature in a Lean note, once, where
+it is first needed; examples with the English statement and proof beside
+the Lean; "The file so far". Where the Lean departs from the book it
+says so ("First, a repair", "What the Lean axiom adds").
+
+**Checked and found in step with the book.** Every claim the document
+cites to pp. 18, 21 and 24: the empty set, pairing, the preliminary
+union and the power set axioms and the remark that some axioms are
+redundant (p. 18); the subset axioms, their two examples and
+*Aussonderung* (p. 21); the union axiom, the "melting pot", and
+`⋃{a, b} = a ∪ b`, `⋃{a} = a`, `⋃∅ = ∅` (p. 24). The citations to pp. 2,
+3, 4, 11, 17, 19, 20 and 22 were not checked again today.
+
+**Found out of step with `ZFCSet.lean`.**
+
+1. Separation. The document shows
+   `axiom Separation (property : Predicate) (A : ZFCSet)` and explains
+   "`property` is a variable". The file now has `(φ : Predicate)` and
+   `φ x`. Four places in the part: the code, its reading, the sentence
+   on the variable, and "The file so far".
+2. "Starting Out" shows `Aim.ZFCSet` in `Mem`, the instance and the
+   example. The file now writes `ZFCSet` in those three lines. The next
+   part says the two mean the same, so nothing is wrong, only older.
+
+Neither was changed: he did not ask for an edit.
+
+**Observations, his to weigh.**
+
+- The first part ends by saying that the project usually lists axioms
+  as the fields of a class. The ZFC parts then use `axiom`, and no
+  sentence says why ZFC is the exception.
+- A set whose existence an axiom gives is named in three ways: by a
+  second axiom (`EmptySet`, `⋃`), by `Classical.choose` (the pair), or
+  not at all (power set, separation). Each part says which it does;
+  no one place compares them, and `𝒫A` and `{x ∈ A | φ(x)}` will each
+  need the choice.
+- Statements the text calls "not in the file yet" (the empty set is
+  unique; the three unions of p. 24; Theorem 2A) are scattered through
+  the prose and have no list.
+- The boxes number the axioms 1 to 6 by the file. Enderton does not
+  number them, and after the subset axioms his list (p. 18) runs
+  infinity, choice, replacement, regularity; the file's comments run
+  infinity, replacement, regularity, choice.
+
+**For category theory.**
+
+- Done: the Google Doc "Category Theory Notes", in the Drive folder
+  AdvancedMath beside "Set Theory Notes", id
+  `11HCdOpqa_L1FYRJI96hRhptu0r_lHIobgsjLYXJZCUo`:
+  <https://docs.google.com/document/d/11HCdOpqa_L1FYRJI96hRhptu0r_lHIobgsjLYXJZCUo/edit>.
+  Title, the subtitle "Working notes on Mac Lane, Categories for the
+  Working Mathematician" (Claude's wording), one empty paragraph. The
+  named styles were read back and are the style guide's (Arial 10 pt
+  body; title 36 pt bold; subtitle 24 pt italic #666666; headings 20,
+  15 and 12 pt in #1A365D, #2B6CB0, #2D3748). No PDF export was made.
+- The style guide. He placed it in AdvancedMathematics. A search of his
+  Drive found one, "LRA Google Docs Style Guide", in AdvancedMath, where
+  "Set Theory Notes" also is; AdvancedMathematics holds a folder "Set
+  Theory Foundations" and PDFs. The new document follows that guide and
+  sits in AdvancedMath.
+- Roles, as he set them: he gives the notes; Claude enters them in the
+  document in the guide's form and answers his questions as a professor
+  would. Nothing is entered ahead of his notes.
+- What differs from the set theory document. A category is not a list
+  of `axiom` lines: it is one `structure` or `class` with the operations
+  as data fields and the two laws as proof fields (Q536), the shape of
+  the last section of "Lean Format". So the main block is the guide's
+  Definition block. Most of Mac Lane's examples (groups, topological
+  spaces, modules) cannot be Lean instances yet and stay in English.
+  The 21 Lean notes already written are in the other document; whether
+  the new one repeats a note or refers across was not decided.
+
+**Generator.** `output/docs/category-theory-notes/build.py` (git-ignored),
+a copy of the set theory one with the title and subtitle changed.
+
+**Status.** Review given. Document created, empty. Open, his: the two
+questions of Q538; whether to bring "Set Theory Notes" back in step
+with the file; his first notes for the new document.
