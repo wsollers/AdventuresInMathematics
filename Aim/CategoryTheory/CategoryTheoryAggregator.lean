@@ -9,5 +9,7 @@ import Aim.CategoryTheory.CategoryTheory
 Exports the files of `Aim/CategoryTheory`. The folder holds one placeholder
 file, `CategoryTheory.lean`, and no implemented mathematics.
 
-The folder was added on 18 December 2026 at the user's word.
+The folder was added on 18 December 2026 at the user's word. Its source
+book is Mac Lane, *Categories for the Working Mathematician*; the reading
+guide is `READINGS.MD` in this folder.
 -/

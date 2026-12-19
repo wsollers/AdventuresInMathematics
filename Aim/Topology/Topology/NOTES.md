@@ -27231,9 +27231,50 @@ question.
 
 **Not done.** Nothing was written under `Aim/`. The placeholder
 `Aim/CategoryTheory/CategoryTheory.lean` still says no source book is
-chosen; he has not said Mac Lane is the book for the folder.
+chosen; he has not said Mac Lane is the book for the folder (he said
+so next: Q537).
 `Aim/ModelTheory/Language.lean` and `Structure.lean` are placeholders,
 so a category cannot be stated in the project as a structure of a
 first-order language today.
 
 **Status.** Answered. Open, his: which of the two forms to write first.
+
+### Q537. Mac Lane is the book for CategoryTheory; a separate conversation for it (18 December 2026)
+
+**His words.** "Mac Lane is the book for CategoryTheory add it to the
+reading list. Then start a new chat conversation to focus on category
+theory in general and that book in particular. I'd like to learn a small
+concept per unit time so when I hit abstract algebra i am not lost."
+
+**Decided by him.**
+
+- The book for `Aim/CategoryTheory` is Mac Lane, *Categories for the
+  Working Mathematician* (2nd edition in the library).
+- Category theory is studied in its own conversation, one small concept
+  at a time, ahead of abstract algebra. He did not fix the size of a
+  concept or the unit of time.
+
+**Done.**
+
+- New: `Aim/CategoryTheory/READINGS.MD`. "The reading list" was read as
+  the folder's own guide, as Relations, SetTheory, OrderTheory, Logic
+  and NumberSystems each have one. It holds the sections of chapter I
+  with their pages, what pp. 7–10, 21–22 and 27 say (read today, Q536),
+  the later chapters from the table of contents marked **verify**, and
+  the table of where the book and Lean differ.
+- `CategoryTheory.lean` (docstring only) names the book and the guide.
+  Still no declaration. `CategoryTheoryAggregator.lean` and `README.md`
+  name them too.
+- No `TODO.md` entry: no plan with a completion condition is agreed yet.
+  If the new conversation settles a ladder of concepts, that is where an
+  entry would come from.
+
+**Library.** The book is there twice, as "Categories for the working
+mathematician" and "Category Theory for the Working Mathematician". The
+printed pages agree; the PDF pages differ by two.
+
+**Check.** `lake build Aim.CategoryTheory.CategoryTheoryAggregator`
+completed. Conventions PASS.
+
+**Status.** Done. The study itself continues in the new conversation;
+its questions are to be recorded here, after this entry.

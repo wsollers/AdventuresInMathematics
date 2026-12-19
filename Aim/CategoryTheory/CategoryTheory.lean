@@ -8,9 +8,14 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 Placeholder for category theory. This file has no declarations and no
 imports yet. What goes here is to be written in by the user.
 
-No source book has been chosen. The prerequisites and the order of topics
-are not recorded here yet; they are to be written in from the book when the
-work starts.
+Source book: Saunders Mac Lane, *Categories for the Working Mathematician*,
+2nd edition (chosen by the user on 18 December 2026). The reading guide is
+`Aim/CategoryTheory/READINGS.MD`.
+
+The book opens with the axioms: chapter I, §1, "Axioms for Categories",
+pp. 7–9, and §2, "Categories", p. 10. Which form of the definition is
+written first, Mac Lane's with `dom` and `cod` or the form by hom-sets of
+§8, p. 27, is not decided.
 -/
 
 namespace Aim
