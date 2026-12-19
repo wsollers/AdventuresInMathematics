@@ -27811,3 +27811,41 @@ All checked in a scratch file, not in `Aim/`.
 
 **Status.** Answered. Open, his: whether the three functions are
 renamed to `Metacategory.…` in the Lean file.
+
+### Q545. The three functions renamed to `Metacategory.…` (19 December 2026)
+
+**Asked.** "You rename them", in answer to the question of Q544. A
+request in words to change his file, so Claude edited it.
+
+**What was changed** in `Aim/CategoryTheory/CategoryTheory.lean`: the
+names only.
+
+- `Metagraph.Identity` is now `Metacategory.Identity`.
+- `Metagraph.Identities` is now `Metacategory.Identities`, and the call
+  inside it is `objects.map Metacategory.Identity`.
+- `Metagraph.Composition` is now `Metacategory.Composition`.
+
+`Metagraph.Domain` and `Metagraph.Codomain` keep their names: Domain
+and Codomain belong to the metagraph (p. 7). No other file in the
+repository used the three names. The file compiles with no warning and
+`scripts/check_conventions.py` passes.
+
+**Not done, his to decide.** The file declares no `Metacategory`. A
+dotted name does not need one in Lean: `Metacategory.Identity` is a
+function whose name begins with `Metacategory.`, nothing more. The
+project convention is that a sub-namespace is the name of a type and
+holds that type's own operations (`AGENTS.md`); the check does not test
+dotted names, so it passes, but the convention is not yet met for
+`Metacategory`, and it was not met for `Metagraph.Identity` either,
+since those functions take no metagraph.
+
+**The document.** The same three names were replaced in "Category
+Theory Notes": 8 occurrences of `Metagraph.Identit…` and 6 of
+`Metagraph.Composition`, the numbers counted in the document
+beforehand. The local mirror and the generator `add_parts_1_2.py` were
+changed to match.
+
+**Not committed.** `CategoryTheory.lean` is his work in progress and is
+left uncommitted, with the change in it.
+
+**Status.** Done.
