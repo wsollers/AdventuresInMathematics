@@ -100,10 +100,13 @@ and ask what I want to do first. Do not start anything on your own.
 Do not raise again unless I do: the two `_iff` forms of the unit law for
 `MetaCategory.lean`.
 
-## Things on this machine only
+## The tools for the notes document
 
-The generators for the notes document are in
-`output/docs/category-theory-notes/` and
-`output/docs/set-theory-notes/docgen.py`. That folder is not in git. If
-it is missing, the document can still be edited by reading it and
-sending requests by hand; say so and go on.
+The generators are in `scripts/google-docs/`; its `README.md` gives the
+routine for an edit. Before any edit, read the document and run
+`python scripts/google-docs/category-theory-notes/verify.py <read result>`:
+it says whether the generators and the document still agree.
+
+Your memory notes are on the machine where they were written. If you
+have none, this prompt, `AGENTS.md`, CAT-001 and the working notes are
+enough.

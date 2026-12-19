@@ -28261,3 +28261,48 @@ added; only the CAT-001 lines were staged.
 
 **Status.** Paused. Nothing further is to be done on category theory
 until he resumes.
+
+### Q553. The generators for the notes document moved into git (19 December 2026)
+
+**Asked.** "Move them", in answer to the question whether the
+notes-document generators should be moved from the ignored `output`
+folder into git (opinion 4 of Q552).
+
+**What was moved.** To a new tracked folder `scripts/google-docs/`:
+
+- `docgen.py` and `check_doc.py`, the shared library and the checker,
+  from `output/docs/set-theory-notes/`. Unchanged.
+- `category-theory-notes/add_parts_1_2.py`, `add_part_3.py` and
+  `build.py`, from `output/docs/category-theory-notes/`. Changed only in
+  where they read and write: batches go to
+  `output/docs/category-theory-notes/` as before, and the Lean shown in
+  the document is read from `Aim/CategoryTheory/MetaCategory.lean`. The
+  mirror `Metagraph.lean` is gone; there is no second copy to keep.
+- New: `category-theory-notes/paths.py` (those paths),
+  `category-theory-notes/verify.py`, and a `README.md` with the routine
+  for an edit, which until now was only in Claude's memory notes.
+
+**The check that the move lost nothing.** `verify.py <read_doc result>`
+runs both generators with placeholder indices and compares their text
+with the document, paragraph by paragraph. On its first run it found
+three differences, all in `add_parts_1_2.py`: two sentences that had
+been changed in the document by a replace and not in the generator, and
+a section "The file so far" that part three had taken over. The
+generator was corrected. Second run, against the document read today:
+214 paragraphs on each side, the texts agree. Formatting is not
+compared by this check.
+
+**Left where it was.** The generators for "Set Theory Notes" (seven
+`add_*.py` scripts, their Lean snippets, three repair scripts) stay in
+`output/docs/set-theory-notes/`, untracked: they belong to the set
+theory work, which another session may have in hand. So that they keep
+running, `docgen.py` and `check_doc.py` in that folder are now two
+small files that forward to the tracked ones; both were tried. The
+older `add_metagraph.py`, replaced by `add_parts_1_2.py`, was left in
+`output/` and not moved. The HTML builders of the other guides under
+`output/docs/` were not part of the question.
+
+**Pointers changed.** `Aim/CategoryTheory/CONTINUE.md` now names the
+tracked folder and tells a new session to run `verify.py` first.
+
+**Status.** Done.
