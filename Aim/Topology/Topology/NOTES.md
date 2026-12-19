@@ -27447,3 +27447,92 @@ it". The two places stay as they are.
 
 **Status.** Review given. Document created, empty. Open, his: the two
 questions of Q538; his first notes for the new document.
+
+### Q540. His first notes for category theory: the metagraph, entered as part one of "Category Theory Notes" (18 December 2026)
+
+**His words.** "So we are going to define meta categories etc... and work
+through like the book. Here are the note blurbs that you will flesh out.
+when we hit a def or axion or theorem/lemma etc... Put it in a real
+format with a cite under it. Category theory here is built from first
+principles. The language to talk about category theory starts with the
+definition of a Metagraph. It consists of Objects and Arrows. These are
+opaque structures in the same way Element in Set Theory is an opaque
+structure. We model this in lean by begining with the declaration of a
+universe as is standard. Then we loosely define these objects in the
+meta language of category theory. In lean we simply abbrev a type to
+serve as Object and arrow. We define the Metagraph as a class that
+consists of the objects under discourse and arrows."
+
+**His Lean, as it stood** (`Aim/CategoryTheory/CategoryTheory.lean`,
+uncommitted, his): `universe u`; `abbrev Object : Type (u + 1) := Type u`;
+`Source`, `Target`, `Domain`, `Codomain` as four more abbreviations of
+it; `abbrev Arrow (S T : Object) := S → T`;
+`abbrev Objects : Type (u + 1) := List Object`;
+`abbrev Arrows := List (Σ S T : Object, Arrow S T)`; and
+`class Metagraph : Type (u + 1)` with the fields `objects : Objects` and
+`arrows : Arrows`. Not changed by Claude.
+
+**Entered in the document.** Part one, "The Metagraph: Objects and
+Arrows", in
+[Category Theory Notes](https://docs.google.com/document/d/11HCdOpqa_L1FYRJI96hRhptu0r_lHIobgsjLYXJZCUo/edit).
+Sections: Two primitive notions; The definition; A universe; Objects and
+arrows in Lean; The metagraph as a class; The file so far.
+
+- Definition 1.1, Metagraph, in a Definition box, with the cite on its
+  own line under it: Mac Lane, chapter I, §1, p. 7. The box states the
+  two operations Domain and Codomain. His blurb names only objects and
+  arrows; the operations were added from the page.
+- His comparison with set theory is kept and cited: Enderton's two
+  primitive notions, set and member (p. 11, read today).
+- His Lean is shown unchanged, each block with a reading of it.
+- Five Lean notes, first use in this document: Universes,
+  Abbreviations, Lists, Dependent pairs, Declaring a class.
+
+**Where his notes and his Lean part ways** (said to him, and written in
+the document under "Compare with the definition").
+
+1. Opaque against `abbrev`. The notes call objects and arrows opaque,
+   as an element is in set theory. `abbrev Object := Type u` is the
+   opposite of opaque: it tells Lean that an object is a type, and
+   `Arrow S T := S → T` that an arrow is a function. That is one
+   interpretation of the definition, Mac Lane's metacategory of sets
+   (p. 8), and not the definition. In `ZFCSet.lean` the primitive notion
+   was `axiom ZFCSet : Type`, about which Lean knows nothing.
+2. `Source`, `Target`, `Domain`, `Codomain` are four names for the type
+   of objects. They are not the operations of the definition, which
+   take an arrow and return an object.
+3. The class. A `List` is finite, and the definition sets no limit.
+   Nothing ties the arrows to the objects: Lean accepts a `Metagraph`
+   whose `objects` is `[]` and whose `arrows` holds `⟨Nat, Nat, id⟩`
+   (checked in a scratch file, not in `Aim/`).
+
+**Error met: a warning on `Arrows`.**
+
+```
+warning: `Arrows`: universes `u_1`, `u_2` only occur together. This
+usually means there is a `max` expression in the type where none of
+these universes appear on their own.
+```
+
+Cause: in `Σ S T : Object, Arrow S T` no level is written after
+`Object`, so Lean gives `S` and `T` a level each. `#print` shows
+`(S : Object.{u_2}) × (T : Object.{u_1}) × Arrow.{u_2, u_1} S T`. It is
+the trouble of Q508 again (`ZFCSet : Type u` with `Mem` at two levels).
+`Arrow` has the two levels as well, without a warning. The class itself
+comes out at one level: `Metagraph.arrows.{u} : Arrows.{u, u}`.
+
+**Choices made by Claude, his to change.** The Definition box: fill
+#EEF4FB, left rule and label #2B6CB0; the style guide allows a light
+blue fill and a left rule for a definition and names no colours. The
+cite as an italic line under the box. The number 1.1 (part, item). The
+part title. Not checked: the look in a PDF export.
+
+**Files.** `output/docs/category-theory-notes/add_metagraph.py` and
+`Metagraph.lean` (git-ignored; the mirror compiles with the same
+warning and matches his file line for line). `docgen.py` now has a
+Definition box.
+
+**Status.** Part one entered. Open, his: whether objects and arrows
+stay types and functions or become fields of the class (then the part
+gets a repair section, as "Set Theory Notes" did for `Type u`); the
+warning; the two questions of Q538.
