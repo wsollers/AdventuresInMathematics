@@ -28306,3 +28306,63 @@ older `add_metagraph.py`, replaced by `add_parts_1_2.py`, was left in
 tracked folder and tells a new session to run `verify.py` first.
 
 **Status.** Done.
+
+### Q554. The generators for "Set Theory Notes" moved into git as well (19 December 2026)
+
+**Asked.** "Move them too", in answer to the question left by Q553:
+whether the generators for "Set Theory Notes" should go into git as
+well.
+
+**What was moved.** From `output/docs/set-theory-notes/` to the tracked
+folder `scripts/google-docs/set-theory-notes/`:
+
+- the seven generators, one for each part of the document
+  (`add_lean_format.py`, `add_starting_out.py`, `add_first_axioms.py`,
+  `add_pairing.py`, `add_union.py`, `add_power.py`,
+  `add_separation.py`);
+- the seven Lean files that hold the code shown in each part
+  (`LeanFormat.lean` to `Separation.lean`);
+- `build.py`, `fix_font.py`, `fix_union.py`, `retype.py`.
+
+The scripts were changed only in where they write: batches still go to
+`output/docs/set-theory-notes/`, which git ignores. The two forwarding
+files left there by Q553 were removed, since nothing needs them now.
+The PDF copy, the Word file and the old batches stayed in `output/`.
+
+**Checks.**
+
+- Each of the seven generators runs from the new folder.
+- Each of the seven Lean files compiles (`lake env lean`), with no
+  error and no warning. They are outside `Aim/` and not part of the
+  library; `python scripts/check_conventions.py` passes as before
+  (321 files).
+- A new `verify.py` in the folder compares the text of the seven
+  generators with the document as read today. The comparison itself is
+  now one shared file, `scripts/google-docs/verify_text.py`, used for
+  both documents.
+
+**What the comparison found.** Two generators lagged the document:
+`add_starting_out.py` and `add_pairing.py` still had the text and the
+code from before his decision "Use Type" (18 December 2026). That
+revision had been made in the document by `retype.py`, and in the two
+Lean files, but not in the generators. Eight places differed: the
+opening sentence of "Starting Out", the section "A universe" and its
+Lean note, `axiom ZFCSet : Type u` in two code blocks, the whole
+section "First, a repair" of the pairing part with its Lean note
+"Universe annotations", the two `ZFCSet.{u}` in `ZFCSet.pair`, and the
+sentence about `#check ZFCSet.Mem`. The generators were corrected from
+the document's own text. After that: 548 paragraphs on each side, the
+texts agree. Nothing in the document was changed. Formatting is not
+compared by this check.
+
+**A fault in the check, found on the way.** The first run reported 129
+differing lines. Most were false: the library fills the cells of a
+table from the last cell to the first, and the check read them in that
+order. The check was corrected to put the cells of each table back in
+order; the category theory comparison still agrees (214 paragraphs).
+
+**Not moved.** The builders of the HTML guides (bounds, intervals,
+proof-session refresher) under `output/docs/`. They make a document
+once and do not edit one in place; they were not in the question.
+
+**Status.** Done.
