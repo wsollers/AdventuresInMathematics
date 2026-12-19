@@ -1229,9 +1229,15 @@ The three folders `Equivalence/`, `Congruence/` and `Product/` under
 `Aim/Relations` were added on 18 December 2026 at the user's word. Each
 holds one placeholder file and its aggregator. Not decided: whether the
 equivalence material planned above for `Interface/Equivalence.lean` goes
-into `Equivalence/` instead; what `Product/` holds, given that the products
-of sets are planned for `Aim/SetTheory/Product.lean`; and what `Congruence/`
-may import, since a congruence is stated with an operation.
+into `Equivalence/` instead; and what `Congruence/` may import, since a
+congruence is stated with an operation.
+
+`Product/` holds, initially, the Cartesian product of two sets (decided by
+the user on 18 December 2026). `Set.prod` and `×ˢ` are in
+`Aim/SetTheory/Product.lean` and were not moved. Not decided: whether they
+move to `Product/`, or stay where they are with `Product/` holding what is
+stated about the product next. The indexed product and composition (the
+relative product) are not assigned to the folder.
 
 `Laws/Operation.lean` exists since 30 November 2026 and holds the mixin
 classes; the operation types and general laws of this design are added to it

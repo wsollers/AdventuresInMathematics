@@ -26994,4 +26994,34 @@ jobs). Conventions PASS (317 files, 7 rules). `Notation.tex` up to date.
 `TODO.md` (SET-001). His uncommitted change to
 `Aim/SetTheory/Theorems/Indexed.lean` was not staged.
 
-**Status.** Done. Open: which product he means.
+**Status.** Done. Which product he means: answered in Q532.
+
+### Q532. Which product the `Product` folder holds (18 December 2026)
+
+**Asked of him.** Which product should the Product folder hold?
+
+**His answer.** "Initially the Cartesian product."
+
+**Recorded.** `Aim/Relations/Product/Product.lean` now says so, with the
+reading from `READINGS.MD`: Enderton p. 37 (the product and Lemma 3B),
+Feferman (2:3-8) and (2:3-9), p. 38, and (2:3-14), p. 40, Jech (1.6),
+p. 10. Still no declaration in the file.
+
+**What exists already.** `Set.prod A B`, written `A ×ˢ B`, is in
+`Aim/SetTheory/Product.lean`; `mem_prod_iff` and `prod_mono` are in
+`Aim/SetTheory/Theorems/Product.lean`. `Relation.lean` imports the
+definition. Nothing was moved.
+
+**Left open.** Whether the definition and its two lemmas move into
+`Aim/Relations/Product`, or stay under `Aim/SetTheory` with the new
+folder holding what is stated about the product next. A move changes the
+imports of `Relation.lean`, `Theorems/Relation.lean` and
+`SetTheoryAggregator.lean`, and `architecture/set-interfaces.md` lists
+`Product.lean` among the set interface files (line 80). Not done without
+his word.
+
+**Files.** `Product.lean`, `ProductAggregator.lean`,
+`RelationsAggregator.lean` (docstrings only); `README.md`;
+`architecture/relations-functions-maps.md`; `TODO.md` (SET-001).
+
+**Status.** Settled for the folder's purpose. Open: move or stay.

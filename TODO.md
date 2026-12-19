@@ -531,8 +531,12 @@ Listing an item does not authorize work on it in an unrelated task.
   Evidence: `lake build Aim.Relations.RelationsAggregator` succeeds (18
   jobs) and the conventions check passes (317 files). Not decided: whether
   the design's `Interface/Equivalence.lean` becomes the `Equivalence/`
-  folder, what `Product/` holds, and what `Congruence/` may import. Notes
-  Q531.
+  folder, and what `Congruence/` may import. Notes Q531.
+  **Decision (18 December 2026), by the user:** `Product/` holds
+  "Initially the Cartesian product." `Set.prod` and `×ˢ` stay in
+  [SetTheory/Product.lean](Aim/SetTheory/Product.lean); nothing was moved.
+  Not decided: whether that definition and its two lemmas move to
+  `Product/`. Notes Q532.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
