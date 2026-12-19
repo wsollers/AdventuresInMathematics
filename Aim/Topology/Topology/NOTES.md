@@ -27849,3 +27849,154 @@ changed to match.
 left uncommitted, with the change in it.
 
 **Status.** Done.
+
+### Q546. The axioms of a metacategory, as theorems; is there an `Associative_Iff`? (19 December 2026)
+
+**Asked.** "It's fine for now. This is just MacLanes way of introducing
+the mechanics of category theory. The next part is interesting because
+associativity is not always available to certain node constructions.
+This should be a theorem or something Associative_Iff. Same for
+commutative. Unit law is simple add it and the others to the lean and
+the notes". "It's fine for now" answers Q545 (no `Metacategory` type
+declared). The rest is a request in words to add to his Lean file, so
+Claude added the statements. The proofs are his and are left open.
+
+**What the book says** (Mac Lane, ch. I, §1; read on the page).
+
+- Associativity, p. 7, equation (1): for objects and arrows in the
+  configuration a → b → c → d, with f : a → b, g : b → c, k : c → d,
+  k ∘ (g ∘ f) = (k ∘ g) ∘ f. On p. 8 he adds that the law holds
+  whenever the composites on either side of (1) are defined.
+- Unit law, p. 8, equation (2): for all arrows f : a → b and
+  g : b → c, 1_b ∘ f = f and g ∘ 1_b = g. The identity arrow of an
+  object is uniquely determined by (2).
+- Commutative diagram, p. 8: vertices labelled by objects, edges by
+  arrows; the diagram is commutative when any two paths between the
+  same two vertices give equal arrows by composing the labels. Each
+  axiom is restated as a commutative diagram.
+
+**What was added** (now in `Aim/CategoryTheory/MetaCategory.lean`, see
+Q547). Three statements, each with `by sorry`:
+
+- `composition_assoc (f g k : Arrow)`:
+  `Composition (Composition f g) k = Composition f (Composition g k)`.
+- `composition_identity (f : Arrow)`:
+  `Composition f (Identity f.target) = f`.
+- `identity_composition (g : Arrow)`:
+  `Composition (Identity g.source) g = g`.
+
+The names follow the project rule: snake_case, `Composition` becomes
+`composition` inside a theorem name, and no `_iff` because none of the
+three is an `↔`. The order of words follows the order of the arguments,
+as Mathlib's `comp_id` and `id_comp` do. Since `Composition f g` is the
+book's g ∘ f, the first is (1) and the other two are the two equations
+of (2). A scratch copy with the holes filled compiles, so the three
+statements are true; that copy is not in the repository and was not
+shown to him.
+
+**Why they are theorems here and axioms in the book.** In the book a
+metacategory is anything that satisfies the axioms. In his file
+`Identity` and `Composition` are two particular functions, so each law
+is a statement about them that is true or false.
+
+**Is there an `Associative_Iff`? Not a truthful one in this file.**
+
+- In the book the condition is on composition being defined, not on
+  associativity. The law has the form "if the three arrows meet head to
+  tail, then the two composites are equal". The other direction is not
+  claimed and does not make sense: where the arrows do not meet there
+  are no composites to compare.
+- In his file `Composition` composes any two arrows and keeps only the
+  source of the first and the target of the second. So both sides of
+  (1) are defined for every `f`, `g`, `k`, and they are equal for every
+  `f`, `g`, `k`. The statement was therefore written with no
+  hypotheses. With the book's two hypotheses (`f.target = g.source`,
+  `g.target = k.source`) added, Lean's linter reports both as unused in
+  the scratch proof, which is the same fact seen from Lean.
+- His point that associativity is not always available is right for
+  compositions in general. It fails in his model to show up because the
+  model has at most one arrow between two objects (Q543), and with one
+  arrow per pair every diagram commutes. It becomes a real condition
+  when there are parallel arrows and composition is extra data.
+- The `↔` in this file belongs to the unit law. Checked in scratch:
+  `Composition f (Identity b) = f ↔ f.target = b`, and
+  `Composition (Identity b) g = g ↔ g.source = b`. Example:
+  `Composition ⟨Nat, Bool⟩ (Identity Int) = ⟨Nat, Int⟩`. These two
+  `_iff` statements were not added to his file; offered.
+
+**"Same for commutative."** Which sense he means is open; asked.
+
+- In Mac Lane pp. 7–8 the word is about diagrams (above). That
+  definition was entered in the notes as Definition 3.3. No Lean
+  definition of a diagram was written: his file has no paths.
+- If he meant g ∘ f = f ∘ g: no axiom asks it, and in the book usually
+  only one of the two composites is defined. In his file, checked in
+  scratch, `Composition f g = Composition g f ↔ f = g`. Not added.
+
+**The document.** A third part was added to "Category Theory Notes",
+"The Axioms: Associativity and the Unit Law": Axiom 3.1 (cite p. 7,
+equation (1)), Axiom 3.2 (cite p. 8, equation (2)), Definition 3.3
+Commutative diagram (cite p. 8), "The axioms in Lean" with the three
+statements, their readings, and "Compare with the axioms" (no condition
+on associativity in this file; the condition is in the unit law). Lean
+notes added: Theorems, Proofs not yet written. The sentence in part two
+that said the axioms would be entered later now points to this part.
+
+**Status.** Statements added, proofs open (his). Open questions to him:
+which "commutative"; whether he wants the two `_iff` forms of the unit
+law stated.
+
+### Q547. The metacategory moved to `MetaCategory.lean` and `namespace Aim.MetaCategory` (19 December 2026)
+
+**Asked.** "That effectively ends the meta-category and we transition
+to regular category theory. so please namespace the meta stuff into a
+MetaCategory namespace which is seperate from our regular Category
+namespace. In fact make a MetaCategory file and put the meta Category
+stuff in there." A request in words, so Claude made the change.
+
+**What was changed.**
+
+- New file `Aim/CategoryTheory/MetaCategory.lean`, with
+  `namespace Aim.MetaCategory` … `end Aim.MetaCategory`. It holds every
+  declaration that was in `CategoryTheory.lean`, his text unchanged
+  apart from one prefix (compared with `diff`), and the three theorems
+  of Q546.
+- Names. Inside the namespace the three functions of Q545 are
+  `Identity`, `Identities`, `Composition`; their full names are
+  `Aim.MetaCategory.Identity` and so on. The prefix `Metacategory.`
+  was dropped, since the namespace now says it; otherwise the name
+  would read `Aim.MetaCategory.Metacategory.Identity`.
+  `Metagraph.Domain` and `Metagraph.Codomain` keep their prefix:
+  `Metagraph` is a type declared in the file. The namespace is spelled
+  `MetaCategory`, as he wrote it.
+- `Aim/CategoryTheory/CategoryTheory.lean` is again a file with no
+  declarations, `namespace Aim` … `end Aim`, with its docstring saying
+  that it starts at §2, p. 10. Nothing of his was dropped: the old
+  file held only its header, the declarations that moved, and the two
+  namespace lines.
+- `CategoryTheoryAggregator.lean` imports the new file.
+- `Aim/Common/conventions.json`: the rule `flat-namespace` says a
+  sub-namespace is the name of a type, and the check enforces it per
+  file. `MetaCategory` is not a type, so the file is entered as an
+  exception to that rule, with the reason and the date of his decision.
+  `Notation.tex` was regenerated by `scripts/build_notation.py`.
+- `Aim/CategoryTheory/READINGS.MD`, section "Lean": says where the
+  metacategory is and that the three proofs are open.
+
+**Checks.** `lake build Aim.CategoryTheory.CategoryTheoryAggregator`
+succeeds; the only warnings are the three `sorry`.
+`scripts/check_conventions.py`: PASS, 321 files.
+`scripts/proof_status.py`: CategoryTheory 0 of 3 without a hole.
+
+**The document.** The names and the path were replaced throughout
+(`Metacategory.Identit…` 8, `Metacategory.Composition` 6, the file path
+1). Part three ends with "A file and a namespace of its own" (Lean
+note: Namespaces) and a new "The file so far" showing the whole file
+below its opening comment. Read back after the edit: 19 headings, 25
+tables, two Axiom boxes, three Definition boxes, no old name left.
+
+**Not committed.** The six changed files under `Aim/` are left
+uncommitted, as his Lean has been in this conversation; asked.
+
+**Status.** Done. The regular `Category` namespace is not started; no
+declaration was written for it.
