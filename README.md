@@ -194,6 +194,8 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Analysis/Discrete/Discrete.lean`](Aim/Analysis/Discrete/Discrete.lean) — Discrete analysis scaffold.
    - [`Aim/Analysis/Discrete/DiscreteAggregator.lean`](Aim/Analysis/Discrete/DiscreteAggregator.lean) — Discrete analysis aggregator.
    - [`Aim/Analysis/Euclidean/Euclidean.lean`](Aim/Analysis/Euclidean/Euclidean.lean) — The Euclidean norm, metric and space on the vectors with `n` entries; the proofs are open. The square root comes from `Aim/Borrowed/SquareRoot.lean`.
+   - [`Aim/Analysis/ComplexPlane/ComplexPlane.lean`](Aim/Analysis/ComplexPlane/ComplexPlane.lean) — Complex plane scaffold. No declarations yet.
+   - [`Aim/Analysis/ComplexPlane/ComplexPlaneAggregator.lean`](Aim/Analysis/ComplexPlane/ComplexPlaneAggregator.lean) — Complex plane aggregator.
    - [`Aim/Analysis/AnalysisAggregator.lean`](Aim/Analysis/AnalysisAggregator.lean) — Aggregator.
 20. **Differential Equations** (placeholders)
    - A sibling of analysis, because it depends on both analysis and linear algebra. Each theorem has one home: Picard's theorem lives here and cites the contraction mapping theorem in analysis.

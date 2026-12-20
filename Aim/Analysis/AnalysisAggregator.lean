@@ -10,10 +10,11 @@ import Aim.Analysis.Integral
 import Aim.Analysis.Discrete.DiscreteAggregator
 import Aim.Analysis.Calculus.CalculusAggregator
 import Aim.Analysis.Euclidean.EuclideanAggregator
+import Aim.Analysis.ComplexPlane.ComplexPlaneAggregator
 
 /-!
 # Real Analysis Module Aggregator
 
 Exports the real line (bounds, balls, open sets), sequences, series, functional limits, continuity, differentiation, integration,
-discrete analysis, the calculus scaffold, and the Euclidean-space scaffold.
+discrete analysis, the calculus scaffold, the Euclidean-space scaffold, and the complex plane scaffold.
 -/
