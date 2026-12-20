@@ -10,9 +10,10 @@ lemmas for `⋃`, `⋂`, `⋃₀` and `⋂₀` are in `Theorems/Membership.lean`
 -/
 
 namespace Aim
-namespace Set
 
 universe u v
+
+namespace Set
 
 /-- Every member lies in the indexed union. -/
 theorem subset_iUnion {X : Type u} {I : Type v} (F : Family I X) (i : I) :
@@ -415,13 +416,36 @@ theorem sUnion_range {X : Type u} {I : Type v} (F : Family I X) :
     rw [fI]
     exact xE
   . --
-
-    sorry
+    intro xUF
+    rw [mem_sUnion_iff]
+    rw [mem_iUnion_iff] at xUF
+    obtain ⟨i, hI⟩ := xUF
+    refine ⟨F i, ?_, ?_⟩
+    . -- F i ∈ Family.range F
+      rw [Family.mem_range_iff]
+      exact ⟨i, rfl⟩ -- F i_1 = F i -> use rfl
+    . -- x ∈ F i
+      exact hI
 
 /-- Forgetting the indices preserves the intersection. -/
 theorem sInter_range {X : Type u} {I : Type v} (F : Family I X) :
     ⋂₀ (Family.range F) = (⋂ i, F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro xIF
+
+    sorry
+  . --
+    intro xiFi
+    rw [mem_sInter_iff]
+    intro S hSF
+    rw [Family.mem_range_iff] at hSF
+    obtain ⟨i, fiS⟩ := hSF
+    rw [mem_iInter_iff] at xiFi
+    rw [← fiS]
+    exact xiFi i
 
 -- ## Two collections (Enderton, chapter 2, exercises 21 and 22, p. 32)
 
@@ -455,4 +479,100 @@ theorem iUnion_iInter_subset {X : Type u} {I J : Type v} (F : I → J → Set X)
   sorry
 
 end Set
+
+/-! ## Unions and intersections by namespace
+
+Use the notation in these statements so that `rw` matches it directly.
+Each name refers back to the corresponding set theorem above.
+-/
+
+namespace Collection
+
+theorem subset_unionAll {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
+    S ⊆ ⋃₀ C := by
+  exact Set.subset_sUnion hS
+
+theorem unionAll_subset_iff {X : Type u} {C : Collection X} {T : Set X} :
+    ⋃₀ C ⊆ T ↔ ∀ S, S ∈ C → S ⊆ T := by
+  exact Set.sUnion_subset_iff
+
+theorem interAll_subset {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
+    ⋂₀ C ⊆ S := by
+  exact Set.sInter_subset hS
+
+theorem subset_interAll_iff {X : Type u} {C : Collection X} {T : Set X} :
+    T ⊆ ⋂₀ C ↔ ∀ S, S ∈ C → T ⊆ S := by
+  exact Set.subset_sInter_iff
+
+theorem unionAll_mono {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
+    ⋃₀ C ⊆ ⋃₀ D := by
+  exact Set.sUnion_mono hCD
+
+theorem interAll_anti {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
+    ⋂₀ D ⊆ ⋂₀ C := by
+  exact Set.sInter_anti hCD
+
+theorem unionAll_empty {X : Type u} : ⋃₀ (∅ : Collection X) = ∅ := by
+  exact Set.sUnion_empty
+
+theorem interAll_empty {X : Type u} : ⋂₀ (∅ : Collection X) = Set.univ := by
+  exact Set.sInter_empty
+
+theorem interAll_pair {X : Type u} (S T : Set X) : ⋂₀ ({S, T} : Collection X) = S ∩ T := by
+  exact Set.sInter_pair S T
+
+theorem unionAll_union {X : Type u} (C D : Collection X) :
+    ⋃₀ (C ∪ D) = ⋃₀ C ∪ ⋃₀ D := by
+  exact Set.sUnion_union C D
+
+theorem interAll_union {X : Type u} (C D : Collection X) :
+    ⋂₀ (C ∪ D) = ⋂₀ C ∩ ⋂₀ D := by
+  exact Set.sInter_union C D
+
+end Collection
+
+namespace Family
+
+theorem subset_unionAll {X : Type u} {I : Type v} (F : Family I X) (i : I) :
+    F i ⊆ (⋃ j, F j) := by
+  exact Set.subset_iUnion F i
+
+theorem unionAll_subset_iff {X : Type u} {I : Type v} {F : Family I X} {T : Set X} :
+    (⋃ i, F i) ⊆ T ↔ ∀ i, F i ⊆ T := by
+  exact Set.iUnion_subset_iff
+
+theorem interAll_subset {X : Type u} {I : Type v} (F : Family I X) (i : I) :
+    (⋂ j, F j) ⊆ F i := by
+  exact Set.iInter_subset F i
+
+theorem subset_interAll_iff {X : Type u} {I : Type v} {F : Family I X} {S : Set X} :
+    S ⊆ (⋂ i, F i) ↔ ∀ i, S ⊆ F i := by
+  exact Set.subset_iInter_iff
+
+theorem unionAll_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : F ⊆ G) :
+    (⋃ i, F i) ⊆ (⋃ i, G i) := by
+  exact Set.iUnion_mono hFG
+
+theorem interAll_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : F ⊆ G) :
+    (⋂ i, F i) ⊆ (⋂ i, G i) := by
+  exact Set.iInter_mono hFG
+
+theorem compl_unionAll {X : Type u} {I : Type v} (F : Family I X) :
+    (⋃ i, F i)ᶜ = (⋂ i, (F i)ᶜ) := by
+  exact Set.compl_iUnion F
+
+theorem compl_interAll {X : Type u} {I : Type v} (F : Family I X) :
+    (⋂ i, F i)ᶜ = (⋃ i, (F i)ᶜ) := by
+  exact Set.compl_iInter F
+
+theorem unionAll_range {X : Type u} {I : Type v} (F : Family I X) :
+    ⋃₀ (Family.range F) = (⋃ i, F i) := by
+  exact Set.sUnion_range F
+
+theorem interAll_range {X : Type u} {I : Type v} (F : Family I X) :
+    ⋂₀ (Family.range F) = (⋂ i, F i) := by
+  exact Set.sInter_range F
+
+end Family
+
 end Aim

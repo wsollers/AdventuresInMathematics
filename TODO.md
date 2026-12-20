@@ -777,6 +777,19 @@ Listing an item does not authorize work on it in an unrelated task.
   `mem_graph_iff`, `graph_total` and `graph_singleValued`, which are
   proved.
 
+## SET-007 — Discover set laws and specialized operations by namespace
+
+- **Status:** done (20 December 2026).
+- **Completion condition:** Ctrl+Space after `Set.`, `Class.`, `Collection.`
+  and `Family.` exposes common set laws with the appropriate types and the
+  specialized operations for each namespace. Existing exercises stay in place.
+- **Evidence:** Checked completion through the Lean language server and
+  tested rewriting with the [documented imports](architecture/set-interfaces.md#finding-a-lemma-in-the-editor).
+  [Class](Aim/SetTheory/Class.lean), [Collection](Aim/SetTheory/Collection.lean)
+  and [Family](Aim/SetTheory/Family.lean) reuse the set laws. The
+  [indexed theorems](Aim/SetTheory/Theorems/Indexed.lean) also expose the
+  collection and family laws under their own names.
+
 ## CARD-001 — Finite sets, equinumerosity, counting and countable sets
 
 - **Status:** active since 15 December 2026, when layer 0 was written

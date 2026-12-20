@@ -127,6 +127,41 @@ There is no `Universe` type. In the typed construction the universe of a set
 is its element type `X`, with `Set.univ` as its set form. Following Enderton,
 a universe in ZFC is always relative to a containing set.
 
+### Finding a lemma in the editor
+
+These imports give access to all four namespaces, including the laws for
+unions and intersections of ranges.
+
+```lean
+import Aim.SetTheory.Class
+import Aim.SetTheory.Theorems.Indexed
+
+open Aim
+```
+
+Type a prefix such as `Collection.mem_` and press Ctrl+Space. The type of
+the member tells you which operation you are using.
+
+| Name | Membership test | Condition |
+|---|---|---|
+| `Set.mem_union_iff` | `x ∈ S ∪ T` | `x ∈ S ∨ x ∈ T` |
+| `Class.mem_union_iff` | `x ∈ C ∪ D` | `x ∈ C ∨ x ∈ D` |
+| `Collection.mem_union_iff` | `S ∈ C ∪ D` | `S ∈ C ∨ S ∈ D` |
+| `Collection.mem_unionAll_iff` | `x ∈ ⋃₀ C` | `∃ S, S ∈ C ∧ x ∈ S` |
+| `Family.mem_union_iff` | `x ∈ (F ∪ G) i` | `x ∈ F i ∨ x ∈ G i` |
+| `Family.mem_unionAll_iff` | `x ∈ (⋃ i, F i)` | `∃ i, x ∈ F i` |
+
+The common laws cite the original `Set` theorems. The family versions apply
+them at each index. Any learner proof holes in the originals still apply.
+Specialized names include `Class.mem_extension_iff`, `Collection.interAll_pair`
+and `Family.unionAll_range`. For `f : J → I`, `F.reindex f` selects `F (f j)`
+at index `j`. The map can skip sets, so its range can be smaller.
+
+For a goal containing `⋃₀ (Family.range F)`, use `rw [Family.unionAll_range]`.
+For the same expression written as `F.range.unionAll`, expand the abbreviation
+first with `rw [Collection.unionAll, Family.unionAll_range]`. For the equality
+`F.range.unionAll = F.unionAll` itself, `exact F.unionAll_range` works directly.
+
 ## Constructions
 
 ### Typed set (built)
