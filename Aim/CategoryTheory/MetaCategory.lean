@@ -10,8 +10,21 @@ its two axioms, from *Categories for the Working Mathematician*, 2nd
 edition, chapter I, §1, pp. 7–8.
 
 An arrow records its source and target. A metagraph lists objects and arrows.
-Identity and composition are functions on those arrows, and the two axioms
-of a metacategory are stated about them as theorems.
+Identity and composition are functions on those arrows, and the axioms of a
+metacategory are stated about them as theorems.
+
+Mac Lane names two axioms, Associativity (1) and the Unit law (2). Three
+more conditions stand in his description of Identity and Composition on
+p. 7 without a label; §2, p. 10, display (3), states two of them outright
+for a category. All five are stated in this file:
+
+| Axiom | Source | Here |
+|---|---|---|
+| `dom (id a) = a = cod (id a)` | p. 7, unlabelled | `identity_source`, `identity_target` |
+| `g ∘ f` is given for `dom g = cod f` | p. 7, unlabelled | `Composable` |
+| `dom (g ∘ f) = dom f`, `cod (g ∘ f) = cod g` | p. 7, unlabelled | `composition_source`, `composition_target` |
+| Associativity | p. 7, (1) | `composition_assoc` |
+| Unit law | p. 8, (2) | `composition_identity`, `identity_composition` |
 
 Everything here is in the namespace `Aim.MetaCategory`, apart from the
 category theory proper, which begins with §2 of the book and gets a
@@ -61,6 +74,41 @@ def Identities (objects : Objects) : Arrows :=
 This operation does not check that `f.target = g.source`. -/
 def Composition (f g : Arrow) : Arrow :=
   { source := f.source, target := g.target }
+
+/-- The source of an identity arrow, Mac Lane p. 7: `id a : a → a`, so
+`dom (id a) = a`. Not labelled as an axiom in §1; it is the first equation
+of §2, p. 10, display (3). -/
+theorem identity_source (a : Object) :
+    (Identity a).source = a := by
+  sorry
+
+/-- The target of an identity arrow, Mac Lane p. 7: `id a : a → a`, so
+`cod (id a) = a`. Not labelled as an axiom in §1; it is the first equation
+of §2, p. 10, display (3). -/
+theorem identity_target (a : Object) :
+    (Identity a).target = a := by
+  sorry
+
+/-- The pairs that the book composes, Mac Lane p. 7: `g ∘ f` is given for
+the pairs with `dom g = cod f`. Here `f` comes first, so the condition is
+that the target of `f` is the source of `g`. `Composition` itself accepts
+every pair and does not ask for this. -/
+def Composable (f g : Arrow) : Prop :=
+  f.target = g.source
+
+/-- The source of a composite, Mac Lane p. 7: `g ∘ f : dom f → cod g`, so
+`dom (g ∘ f) = dom f`. Not labelled as an axiom in §1; it is in §2, p. 10,
+display (3). -/
+theorem composition_source (f g : Arrow) :
+    (Composition f g).source = f.source := by
+  sorry
+
+/-- The target of a composite, Mac Lane p. 7: `g ∘ f : dom f → cod g`, so
+`cod (g ∘ f) = cod g`. Not labelled as an axiom in §1; it is in §2, p. 10,
+display (3). -/
+theorem composition_target (f g : Arrow) :
+    (Composition f g).target = g.target := by
+  sorry
 
 /-- Associativity, Mac Lane (1), p. 7: `k ∘ (g ∘ f) = (k ∘ g) ∘ f`. -/
 theorem composition_assoc (f g k : Arrow) :

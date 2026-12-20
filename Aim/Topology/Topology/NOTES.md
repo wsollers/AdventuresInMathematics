@@ -28366,3 +28366,112 @@ proof-session refresher) under `output/docs/`. They make a document
 once and do not edit one in place; they were not in the question.
 
 **Status.** Done.
+
+### Q555. The axioms of a metacategory and of a category, stated formally (19 December 2026)
+
+**Asked.** Typed in the main session and passed on to this one:
+"Add to the meta category section of the code and notes the formal
+"axioms" as Mac lane calls them. He never mentions them directly as
+such but codify and state them. In category theory and in the notse add
+them to Category theory as the axioms as interpreted through Set
+theoretic formalisms. I want to make sure they aer correct."
+
+**Read on the page first.** Mac Lane, chapter I, §1, pp. 7–9, and §2,
+p. 10.
+
+**What the page has.** Two conditions are named axioms: Associativity
+(1), p. 7, and the Unit law (2), p. 8. Three more stand in the
+description of the two operations on p. 7, without a label:
+`id a : a → a`; composition is given for the pairs with
+`dom g = cod f`; and `g ∘ f : dom f → cod g`. On p. 10 two of the three
+are written out as conditions on a category, display (3):
+`dom (id a) = a = cod (id a)`, `dom (g ∘ f) = dom f`,
+`cod (g ∘ f) = cod g`, "and such that the associativity and unit axioms
+(1.1) and (1.2) hold".
+
+**Lean, `Aim/CategoryTheory/MetaCategory.lean`.** Four theorems stated
+with `sorry` and one definition, placed before `composition_assoc`:
+`identity_source`, `identity_target`, `Composable`,
+`composition_source`, `composition_target`. The module comment has a
+table of the five axioms, with page and Lean name. His three proved
+theorems are untouched. Each new statement was checked true on a
+scratch copy; no proof was put in his file. The build passes with four
+`sorry` warnings; the conventions check passes; `proof_status.py` shows
+CategoryTheory 3 of 7.
+
+**Notes document.** A new section "The axioms that are not labelled" in
+part three: Axioms 3.4 (the ends of an identity arrow), 3.5 (the pairs
+that are composed), 3.6 (the ends of a composite), each with its
+citation and a paragraph saying where it stands in the book and that
+the label "axiom" is ours; why the three are needed; a table of all
+five with what the book calls each and its Lean name; a check against
+the arrows-only axioms of p. 9; the Lean; a Lean note on `sorry`. A new
+part four, "Categories: The Axioms in Set Theory": Definitions 4.1
+(directed graph), 4.2 (composable pairs), 4.3 (category); Axioms 4.4 to
+4.7; what is the book's and what is ours (the quantifiers of 4.6 and
+4.7 are ours); why 4.4 and 4.5 must come first; a table from §1 to §2.
+"The file so far" shows the file as it is now.
+
+**One thing the Lean model does not meet.** `Composition` composes
+every pair, so the model does not satisfy the words "and only then" of
+Axiom 3.5. The notes say so.
+
+**Not done.** `CategoryTheory.lean` is still empty. How the sets O and
+A are written in Lean (types; the project's `Set` with the planned
+map interface; his `ZFCSet`) is his choice and has not been made.
+
+**State of the document.** The text is all in and agrees with the
+generators (371 paragraphs). Formatting was applied to the new section
+of part three. It was not yet applied to "The file so far" and to part
+four when he stopped the work with the question of Q556.
+
+**Generators.** `add_part_3.py` now has a head and a tail and the modes
+`tail` and `tail+4`; `add_part_4.py` is new; `verify.py` runs all
+three. Restructuring `add_part_3.py` twice damaged the indentation of
+code blocks (the unit-law diagram; the four new statements). Both were
+caught by comparing with the document and the Lean file before
+anything was sent, and repaired.
+
+**Status.** Open: formatting of part four; the Lean for §2.
+
+### Q556. Are those the axioms Mac Lane speaks of? (19 December 2026)
+
+**Asked.** "are you sure those are the axioms he speaks of ? I thought
+these were it:", followed by a pasted list: one metagraph axiom (every
+arrow has a unique domain and a unique codomain) and four metacategory
+axioms (identity existence; composition existence with its typing;
+associativity; unit law).
+
+**Answer.** The same conditions, counted differently.
+
+| Pasted list | These notes | Mac Lane |
+|---|---|---|
+| each arrow has one domain and one codomain | Definition 1.1, as data | p. 7, the operations Domain and Codomain |
+| identity exists, `dom (id A) = A = cod (id A)` | Definition 2.1 and Axiom 3.4 | p. 7, `id a : a → a` |
+| a composite exists when `cod f = dom g`, with its ends | Axiom 3.5, first half, and Axiom 3.6 | p. 7 |
+| associativity | Axiom 3.1 | p. 7, (1) |
+| unit law | Axiom 3.2 | p. 8, (2) |
+
+Mac Lane himself calls only the last two axioms. Both lists add the
+others from his prose.
+
+**Where the two differ.**
+
+1. The notes' Axiom 3.5 adds "and only then". The pasted list does not,
+   and p. 7 does not say it in a sentence. It is a reading, supported
+   by p. 8 ("whenever the composites ... are defined"), p. 9
+   (composable pairs) and p. 10 (the domain of ∘ is A ×_O A). It could
+   be moved out of the box into a remark.
+2. The pasted list says "there exists an arrow" for the identity and
+   for the composite. Mac Lane says an operation assigns one. With bare
+   existence `g ∘ f` would not name one arrow and the associativity
+   equation would have no meaning. The notes keep the operation.
+3. The pasted unit law uses one arrow `f : A → B` and both of its
+   identities. Mac Lane uses two arrows `f : a → b`, `g : b → c` and
+   the one object b. The two are equivalent. His Lean theorems are
+   already in the one-arrow form.
+
+The pasted list is treated as an opinion to compare with; no decision
+was taken from it.
+
+**Status.** Answered. Whether to regroup the boxes is his to say.
