@@ -4198,6 +4198,11 @@ Listing an item does not authorize work on it in an unrelated task.
      "we will most likely use the in house function for the category
      theory stuff and leverage the map interface we were planning to
      build." This entry does not authorize starting that stage.
+     Decided by him on 19 December 2026, asked how the sets O and A of
+     §2, p. 10 are to be written in Lean ("Wait for maps"): the Lean for
+     §2 is not written until the map interface exists. Then O and A are
+     sets of the project and `dom`, `cod`, `id` and `∘` are maps between
+     them. When to write the map interface is still his to say. Q557.
   3. The size of a concept and the unit of time, and whether the ladder
      of 24 rungs in the reading guide is the plan.
 - **Completion condition:** to be set by him on resuming. The ladder in
@@ -4205,12 +4210,15 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Revisit trigger:** he says he has finished the proofs and the reading
   he paused for, or he pastes the
   [continuation prompt](Aim/CategoryTheory/CONTINUE.md) into a new
-  session.
+  session. For the Lean of §2 in particular: the map level of SET-001
+  (stages 5 and 6) is written.
 - **Evidence (19 December 2026):**
   `lake build Aim.CategoryTheory.CategoryTheoryAggregator` succeeds with
   no warning; `python scripts/check_conventions.py` passes;
   `python scripts/proof_status.py` gives CategoryTheory 3 of 3 without a
-  hole. Working notes Q536 to Q552.
+  hole. Working notes Q536 to Q552. After the axioms were stated the same
+  day: the build succeeds with four `sorry` warnings and `proof_status.py`
+  gives CategoryTheory 3 of 7. Working notes Q555 to Q557.
 
 ## BOR-001 — Borrowed functions: the ledger
 

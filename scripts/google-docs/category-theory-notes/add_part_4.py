@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Part four of "Category Theory Notes": the axioms of a category as an
 interpretation within set theory (Mac Lane, chapter I, §2, p. 10), entered
-on 19 December 2026. It has no Lean yet: how the sets O and A are written
-in Lean was not decided when it was entered.
+on 19 December 2026. It has no Lean yet: the user chose that day to wait
+for the project's map interface ("Wait for maps").
 Run:  python add_part_4.py <index where the part starts> <index of the final newline> [N]
       What stands between the two indices is deleted first. To add the part
       at the end of the document give the index of the final newline twice.
@@ -108,9 +108,10 @@ def part4(b):
         "it said is now part of the data: the function ∘ is given with its domain, and that domain "
         "is the set of composable pairs. A pair outside that set has no composite because a "
         "function has no value outside its domain.")
-    b.p("**In Lean.** This part has no Lean yet, and `CategoryTheory.lean` is still empty. One "
-        "choice comes first: how the sets O and A, and the functions between them, are to be "
-        "written in Lean.")
+    b.p("**In Lean.** This part has no Lean yet, and `CategoryTheory.lean` is still empty. It "
+        "waits for the project's map interface, which is planned and not yet written. With it, O "
+        "and A will be sets of the project, and dom, cod, id and ∘ will be maps between them, as in "
+        "the definitions above.")
 
 
 if __name__ == "__main__":

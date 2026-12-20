@@ -28480,3 +28480,32 @@ The pasted list is treated as an opinion to compare with; no decision
 was taken from it.
 
 **Status.** Answered. Whether to regroup the boxes is his to say.
+
+### Q557. The Lean for §2 waits for the map interface (19 December 2026)
+
+**Asked of him.** How the sets O and A of a category (Mac Lane §2,
+p. 10) should be written in Lean. Three ways were put: as types now,
+which is how the project writes a structure on a set elsewhere; as the
+project's `Set`, which needs the map interface of
+`architecture/relations-functions-maps.md` (level 3, not written); as
+his `ZFCSet`, which has no ordered pairs or functions yet.
+
+**His answer.** "Wait for maps".
+
+**What follows.** Nothing is declared in `CategoryTheory.lean` until
+the map interface exists. Then O and A are sets of the project, and
+`dom`, `cod`, `id` and `∘` are maps between them, as Definitions 4.1 to
+4.3 of the notes say. Until then the axioms of a category stand in the
+notes in English only. This agrees with what he said in Q551.
+
+**Not decided by this.** When the map interface is written. That is
+SET-001, stages 5 and 6, and this answer does not start it. Whether the
+definition takes the form of §2 or the form by hom-sets of §8 is also
+still open, though the notes now state the form of §2.
+
+**Recorded in.** The last paragraph of the notes document (one sentence
+replaced; text agrees with the generators, 371 paragraphs);
+`CategoryTheory.lean` (module comment only); `READINGS.MD`;
+`CONTINUE.md`; CAT-001.
+
+**Status.** Decided.

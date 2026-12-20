@@ -100,7 +100,11 @@ and ask what I want to do first. Do not start anything on your own.
 2. Whether to start the map stage of that design (level 3, stages 5 and
    6, not written, not authorized) so that sets and maps can be an
    example. I said we will most likely use the in-house function and the
-   map interface. The definition of a category does not need it.
+   map interface. On 19 December 2026 I decided, for the Lean of §2
+   ("Wait for maps"): nothing is written in `CategoryTheory.lean` until
+   the map interface exists; then O and A are sets of the project and
+   `dom`, `cod`, `id` and `∘` are maps between them. When the map
+   interface is written is still mine to say. Notes Q557.
 3. The size of a concept and the unit of time, and whether the ladder of
    24 rungs in `READINGS.MD` is the plan.
 

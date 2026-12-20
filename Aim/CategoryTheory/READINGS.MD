@@ -41,7 +41,9 @@ which he called `Category`.
    advice was the second. Working notes Q536, Q550, Q551. With it goes
    how “a set O of objects, a set A of arrows” is written in Lean: as
    types, as the project's `Set` with the planned maps, or as his
-   `ZFCSet`. Q555.
+   `ZFCSet`. Q555. **Decided 19 December 2026, "Wait for maps":** the
+   project's sets and maps; no Lean for §2 until the map interface is
+   written. Q557.
 2. Whether the map stage of `architecture/relations-functions-maps.md`
    (level 3, stages 5 and 6; not written) is started so that sets and
    maps can be an example. His words: "we will most likely use the in
