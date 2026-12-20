@@ -28581,3 +28581,37 @@ proof progress". Counts in earlier entries of these notes and in
 `TODO.md` are by the old rule and were left as written.
 
 **Status.** Decided and done.
+
+### Q560. What file comes after `Indexed.lean`? (20 December 2026)
+
+**Asked.** "I'm down to 7 sorries in Indexed.lean what is the next file
+once i complete these".
+
+**The count.** The file as saved has 5 open, not 7: `sUnion_union`,
+`sInter_union`, `iUnion_comm`, `iInter_comm` and `iUnion_iInter_subset`,
+the last two sections. The other two may be unsaved in his editor.
+
+**Answer.** [IndexSets.lean](../../SetTheory/Theorems/IndexSets.lean), 28
+open. It is step 6 of the proof sequence in
+[READINGS.MD](../../SetTheory/READINGS.MD): the same laws as `Indexed`,
+for a union or intersection over a set of indices. Enderton, chapter 2,
+pp. 30-31; Halmos, section 5, p. 20.
+
+**The two documents differ.** `architecture/proof-order.md` puts
+`SymmetricDifference` (17 open) straight after `Indexed`, then `Finite`,
+then `IndexSets`. Nothing forces either order: `SymmetricDifference`
+needs only `Complement`, and `IndexSets`, `Powerset` and `Cover` need
+only `Indexed`. `IndexSets` is put first here because it continues the
+subject he is in.
+
+**Still open underneath.** Nine holes in files that come before
+`Indexed` in the sequence.
+
+| File | Open | Which |
+|---|---:|---|
+| `Theorems/Predicates.lean` | 2 | `PartiallyOverlaps.symm`, `disjoint_iff_not_overlaps` |
+| `Theorems/Subset.lean` | 2 | `mem_of_mem_of_subset`, `mem_of_subset_of_mem` |
+| `Theorems/Complement.lean` | 4 | `subset_iff_compl_subset_compl`, `compl_eq_compl_iff`, `inter_compl_self`, `union_compl_self` |
+| `Family.lean` | 1 | `mem_range_iff` |
+
+**Status.** Answered. Which of the two orders to follow is his to say.
