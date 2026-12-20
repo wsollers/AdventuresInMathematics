@@ -28423,7 +28423,12 @@ map interface; his `ZFCSet`) is his choice and has not been made.
 **State of the document.** The text is all in and agrees with the
 generators (371 paragraphs). Formatting was applied to the new section
 of part three. It was not yet applied to "The file so far" and to part
-four when he stopped the work with the question of Q556.
+four when he stopped the work with the question of Q556. On his word
+"Finish formatting" the last two batches were sent. Read back
+afterwards: the text still agrees (371 paragraphs); each of the 154
+text, paragraph and cell requests of the style batch shows in the
+document as asked; no bold outside the asked ranges; 26 headings, 40
+tables. The PDF look was not checked.
 
 **Generators.** `add_part_3.py` now has a head and a tail and the modes
 `tail` and `tail+4`; `add_part_4.py` is new; `verify.py` runs all
@@ -28432,7 +28437,7 @@ code blocks (the unit-law diagram; the four new statements). Both were
 caught by comparing with the document and the Lean file before
 anything was sent, and repaired.
 
-**Status.** Open: formatting of part four; the Lean for §2.
+**Status.** Open: the Lean for §2, which waits on his choice.
 
 ### Q556. Are those the axioms Mac Lane speaks of? (19 December 2026)
 

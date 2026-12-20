@@ -23,8 +23,9 @@ In `category-theory-notes/`:
 | File | What it is |
 |---|---|
 | `add_parts_1_2.py` | Parts one and two: the metagraph; the metacategory. |
-| `add_part_3.py` | Part three: the axioms, commutative diagrams, the file and its namespace, "The file so far". With the fourth argument `diagram-notes` it rebuilds only the paragraphs under Definition 3.3. |
-| `verify.py` | `verify.py <read result>`: checks that the two generators say what the document says, paragraph by paragraph. |
+| `add_part_3.py` | Part three: the axioms, commutative diagrams, the axioms that the book does not label, the file and its namespace, "The file so far". With the fourth argument `diagram-notes` it rebuilds only the paragraphs under Definition 3.3; with `tail` it rebuilds the part from "The axioms that are not labelled" on; with `tail+4` it writes part four after that as well. |
+| `add_part_4.py` | Part four: the axioms of a category in set theory. |
+| `verify.py` | `verify.py <read result>`: checks that the three generators say what the document says, paragraph by paragraph. |
 | `build.py` | Builds the Word file that the document was first made from. It carries the named styles of the style guide. |
 | `paths.py` | Where the generators read and write. The Lean shown in the document is read from `Aim/CategoryTheory/MetaCategory.lean`, so there is no second copy to keep. |
 
@@ -62,6 +63,9 @@ running `verify.py` first.
 Three things that went wrong and are worth knowing:
 
 - A code line over 74 characters wraps in a code block.
+- The check of code lines against the Lean file ignores indentation.
+  After moving a `b.code` block in a generator, compare its lines with
+  the Lean file, indentation included.
 - Text inserted where a bold run stood comes out bold. Clear `bold` on
   the new range before the style batch.
 - Print with `PYTHONIOENCODING=utf-8`; the Windows console cannot show

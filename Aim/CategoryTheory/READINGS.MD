@@ -19,9 +19,11 @@ session.
 | §1, p. 7: metagraph | 18 December 2026 | part one, Definition 1.1 | `MetaCategory.lean`: `Object`, `Arrow`, `Metagraph` |
 | §1, p. 7: metacategory, Identity, Composition | 19 December 2026 | part two, Definition 2.1 | `Identity`, `Identities`, `Composition` |
 | §1, pp. 7–8: associativity (1), unit law (2) | 19 December 2026 | part three, Axioms 3.1 and 3.2 | `composition_assoc`, `composition_identity`, `identity_composition`, proved by him |
+| §1, p. 7: the three conditions that the book does not label as axioms | 19 December 2026, at his request; read on the page by Claude | part three, Axioms 3.4 to 3.6 and the table of all five | `identity_source`, `identity_target`, `Composable`, `composition_source`, `composition_target`; the four theorems are stated and open |
 | §1, p. 8: commutative diagram | 19 December 2026 | part three, Definition 3.3 and his note on one object at two vertices | none |
 | §1, pp. 8–9: the metacategories of sets and of groups; the arrows-only form | not yet | none | none |
-| §2, p. 10 onward | not yet | none | `CategoryTheory.lean`, empty |
+| §2, p. 10, to display (3): directed graph, composable pairs, category and its axioms | entered 19 December 2026 at his request; not yet read together | part four, Definitions 4.1 to 4.3, Axioms 4.4 to 4.7 | `CategoryTheory.lean`, empty |
+| §2, p. 10 after display (3): hom-sets, the examples | not yet | none | none |
 
 On the ladder below this is rung 1 and the first item of rung 2. He
 called §1 "just MacLanes way of introducing the mechanics of category
@@ -36,7 +38,10 @@ which he called `Category`.
 
 1. The form of the definition: arrows with `dom` and `cod` (§2, p. 10) or
    one type of arrows for each pair of objects (§8, p. 27). Claude's
-   advice was the second. Working notes Q536, Q550, Q551.
+   advice was the second. Working notes Q536, Q550, Q551. With it goes
+   how “a set O of objects, a set A of arrows” is written in Lean: as
+   types, as the project's `Set` with the planned maps, or as his
+   `ZFCSet`. Q555.
 2. Whether the map stage of `architecture/relations-functions-maps.md`
    (level 3, stages 5 and 6; not written) is started so that sets and
    maps can be an example. His words: "we will most likely use the in

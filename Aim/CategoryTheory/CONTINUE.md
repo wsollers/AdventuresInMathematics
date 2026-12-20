@@ -69,13 +69,20 @@ and ask what I want to do first. Do not start anything on your own.
 - **Read and entered:** chapter I, §1, pp. 7–8. Metagraph (Definition
   1.1), metacategory (2.1), associativity (Axiom 3.1), the unit law
   (3.2), commutative diagram (3.3) with my note that one object may
-  label two vertices. The notes document has three parts and ends with
-  "The file so far".
+  label two vertices. On 19 December 2026 I asked for every axiom to be
+  stated: Axioms 3.4 to 3.6 are the three conditions of p. 7 that the
+  book does not label, and part four of the notes has the axioms of a
+  category in set theory from §2, p. 10 (Definitions 4.1 to 4.3, Axioms
+  4.4 to 4.7). The notes document has four parts. Working notes Q555,
+  Q556.
 - **Lean:** `MetaCategory.lean`, namespace `Aim.MetaCategory`. An arrow
   is a pair of a source and a target, so there are no parallel arrows
   and composition is defined for any two arrows. `Composition f g` is
   the book's `g ∘ f`. The three theorems `composition_assoc`,
   `composition_identity` and `identity_composition` are proved, by me.
+  `identity_source`, `identity_target`, `composition_source` and
+  `composition_target` are stated with `sorry`; their proofs are mine.
+  `Composable` is the condition `dom g = cod f` as a proposition.
   I have closed the metacategory; do not spend my time on it.
 - **Not read together yet:** the examples on pp. 8–9 (sets, groups), the
   arrows-only form on p. 9, and everything from §2, p. 10.

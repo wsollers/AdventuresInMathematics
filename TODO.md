@@ -4171,6 +4171,16 @@ Listing an item does not authorize work on it in an unrelated task.
     him. Commit `23e8a77`.
   - The notes document, three parts: the metagraph; the metacategory; the
     axioms, with commutative diagrams.
+  - 19 December 2026, at his request during the pause ("Add to the meta
+    category section of the code and notes the formal "axioms" as Mac lane
+    calls them ... I want to make sure they aer correct."): the three
+    conditions of p. 7 that the book does not label are stated in
+    `MetaCategory.lean` (`identity_source`, `identity_target`,
+    `Composable`, `composition_source`, `composition_target`; four proofs
+    open, his) and in the notes as Axioms 3.4 to 3.6; the notes have a
+    part four with the axioms of a category in set theory (§2, p. 10).
+    `CategoryTheory.lean` is still empty. Commit `c7f2696`; working notes
+    Q555, Q556.
   - He closed the metacategory on 19 December 2026: "That effectively
     ends the meta-category and we transition to regular category theory."
 - **Where it stands:** the table in the
