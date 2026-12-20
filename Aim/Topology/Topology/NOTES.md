@@ -28509,3 +28509,75 @@ replaced; text agrees with the generators, 371 paragraphs);
 `CONTINUE.md`; CAT-001.
 
 **Status.** Decided.
+
+### Q558. The complex plane: a folder, and the complex number with three operations (20 December 2026)
+
+**Asked.** "please add ComplexPlane under Anaylsis with boiler plate and
+hook it up", then "add the definition of a complex number along with the
+definition of scalar multiplication and addition and multiplication fo
+complex numbers".
+
+**Done.** `Aim/Analysis/ComplexPlane/` with
+[ComplexPlane.lean](../../Analysis/ComplexPlane/ComplexPlane.lean) and its
+aggregator, imported by `AnalysisAggregator`. The file has the structure
+`Complex F` with the parts `re` and `im`, and three instances.
+
+| Operation | Written | Value for `z = a + bi`, `w = c + di`, real `r` | Asks of `F` |
+|---|---|---|---|
+| addition | `z + w` | `(a + c) + (b + d)i` | `[Add F]` |
+| multiplication | `z * w` | `(a * c - b * d) + (a * d + b * c)i` | `[Field F]` |
+| scalar multiplication | `r • z` | `(r * a) + (r * b)i` | `[Mul F]` |
+
+**Choices made by Claude, not decided by him.** `F` is a parameter that
+stands for the real numbers, as in `Vector F n`. Each operation asks only
+for what it uses, as in `VectorOperations.lean`. The operations are
+anonymous instances, so there is no `Complex.add` to cite. No book is
+cited.
+
+**Not written.** Zero, one, negation, `i`, the lemmas for the parts of a
+sum or product, and every law. No TODO item: no scope was agreed.
+
+**Checked.** `lake build Aim.Analysis.AnalysisAggregator` (104 jobs) and
+`check_conventions.py` pass; each value in the table holds by `rfl`.
+Commits `9444411` and `931c1cd`.
+
+**Status.** Done as asked. The four choices are his to change.
+
+### Q559. Should the proof count leave out instances? (20 December 2026)
+
+**Asked.** After the count by top-level folder: "Should we exclude
+instances?" The answer recommended it, and he said "Change the script".
+
+**The trouble.** `proof_status.py` counted every instance as a proof. Of
+1,641 counted declarations 126 were instances and 124 of those had no
+`sorry`. 79 of the 124 supply an operation or bundle a structure (`Add`,
+`Mul`, `SMul`, `Membership`, `AddCommGroup`) and prove nothing; 45 are of
+a law class (`Is...`), most of them one line. The three instances of Q558
+had counted as three proofs. A text scan cannot tell the two kinds apart.
+
+**The rule now.** An instance with `sorry` or `admit` is a hole and is in
+the counts (two today: one `Identity`, one `NormedSpace`). An instance
+without one is in a last column of its own, outside the total and the
+percentage. A count recorded before today had every instance in the
+total: it is the count of today plus the last column.
+
+**The count by the new rule** (the working tree, source scan, no full
+build run): 937 without a hole, 580 with one, 1,517 in all, 61.8%; 124
+instances apart. By the old rule the same tree gives 1,061 of 1,641,
+64.7%.
+
+| Folder | Old % | New % | Instances apart |
+|---|---:|---:|---:|
+| Algebra | 64.6% | 61.8% | 47 |
+| NumberSystems | 68.0% | 58.5% | 28 |
+| SetTheory | 75.1% | 73.8% | 20 |
+| OrderTheory | 59.6% | 56.9% | 14 |
+| MetaLanguage | 22.6% | 0.0% | 7 |
+| Analysis | 52.9% | 48.4% | 3 |
+
+**Recorded in.** `scripts/proof_status.py` (the rule is in its docstring
+and in the second line it prints) and the README, section "Planning and
+proof progress". Counts in earlier entries of these notes and in
+`TODO.md` are by the old rule and were left as written.
+
+**Status.** Decided and done.

@@ -274,10 +274,17 @@ python scripts/proof_status.py --folder SetTheory --files
 python scripts/proof_status.py --build              # build first, then count
 ```
 
-Counts include named proof declarations and instances. A declaration without
+Counts are of named proof declarations. A declaration without
 `sorry` or `admit` is only a source-level completion candidate: compilation and
 transitive dependencies are separate questions. No background TODO monitoring
 is scheduled.
+
+Instances are counted apart, since 20 December 2026. An instance with `sorry`
+or `admit` is a hole and is in the counts. An instance without one is in the
+last column only, outside the total and the percentage: most instances supply
+an operation or bundle a structure and prove nothing. A count recorded before
+that date had every instance in the total; it is the count of today plus the
+last column.
 
 The transitive question is answered from the compiled project:
 
