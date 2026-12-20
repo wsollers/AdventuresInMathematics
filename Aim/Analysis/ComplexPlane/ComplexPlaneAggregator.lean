@@ -6,5 +6,6 @@ import Aim.Analysis.ComplexPlane.ComplexPlane
 /-!
 # Complex Plane Module Aggregator
 
-Exports the complex plane scaffold.
+Exports the complex numbers `Complex F` with their addition, multiplication
+and scalar multiplication.
 -/
