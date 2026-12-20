@@ -80,14 +80,14 @@ def Composition (f g : Arrow) : Arrow :=
 of §2, p. 10, display (3). -/
 theorem identity_source (a : Object) :
     (Identity a).source = a := by
-  sorry
+  trivial
 
 /-- The target of an identity arrow, Mac Lane p. 7: `id a : a → a`, so
 `cod (id a) = a`. Not labelled as an axiom in §1; it is the first equation
 of §2, p. 10, display (3). -/
 theorem identity_target (a : Object) :
     (Identity a).target = a := by
-  sorry
+  trivial
 
 /-- The pairs that the book composes, Mac Lane p. 7: `g ∘ f` is given for
 the pairs with `dom g = cod f`. Here `f` comes first, so the condition is
@@ -101,14 +101,14 @@ def Composable (f g : Arrow) : Prop :=
 display (3). -/
 theorem composition_source (f g : Arrow) :
     (Composition f g).source = f.source := by
-  sorry
+  trivial
 
 /-- The target of a composite, Mac Lane p. 7: `g ∘ f : dom f → cod g`, so
 `cod (g ∘ f) = cod g`. Not labelled as an axiom in §1; it is in §2, p. 10,
 display (3). -/
 theorem composition_target (f g : Arrow) :
     (Composition f g).target = g.target := by
-  sorry
+  trivial
 
 /-- Associativity, Mac Lane (1), p. 7: `k ∘ (g ∘ f) = (k ∘ g) ∘ f`. -/
 theorem composition_assoc (f g k : Arrow) :

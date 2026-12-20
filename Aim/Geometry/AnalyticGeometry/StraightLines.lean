@@ -82,7 +82,15 @@ def AreParallelLines (L M : Set (Vector F 2)) : Prop :=
 
 theorem mem_generalLine_iff (a b c : F) (hab : a ≠ 0 ∨ b ≠ 0) (p : Vector F 2) :
     p ∈ generalLine a b c hab ↔ a * p 0 + b * p 1 + c = 0 := by
-  sorry
+  constructor
+  . --
+    intro hGeneralLine
+    rw [generalLine] at hGeneralLine
+    trivial
+  . --
+    intro hRaw
+    rw [generalLine]
+    trivial
 
 theorem mem_slopeInterceptLine_iff (m b : F) (p : Vector F 2) :
     p ∈ slopeInterceptLine m b ↔ p 1 = m * p 0 + b := by

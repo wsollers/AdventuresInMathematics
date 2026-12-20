@@ -433,11 +433,15 @@ theorem sInter_range {X : Type u} {I : Type v} (F : Family I X) :
   apply Set.ext
   intro x
   constructor
-  . --
+  . -- (⇒) x belongs to every indexed set
     intro xIF
-
-    sorry
-  . --
+    rw [mem_sInter_iff] at xIF
+    rw [mem_iInter_iff]
+    intro i
+    apply xIF (F i)
+    rw [Family.mem_range_iff]
+    exact ⟨i, rfl⟩
+  . -- (⇐) x belongs to every set in the range
     intro xiFi
     rw [mem_sInter_iff]
     intro S hSF
