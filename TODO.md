@@ -545,9 +545,30 @@ Listing an item does not authorize work on it in an unrelated task.
   [SetTheory/Product.lean](Aim/SetTheory/Product.lean); nothing was moved.
   He added: "we will put others in there. and possibly move some things
   but I think Products should be together." So `Product/` is the one
-  place for products. Which other products go there, and which existing
-  files move, he has not listed; no move is authorized yet. Notes Q532
-  and Q533.
+  place for products. The list below was agreed on 19 December 2026.
+  No file move has been requested. Notes Q532 and Q533.
+
+### REL-001 — Relations / Diagonal relation
+
+- **Status** — planned (19 December 2026).
+- **Completion condition** — the [relations interface](Aim/Relations/Interface/Relation.lean)
+  and [theorems](Aim/Relations/Theorems/Relation.lean) compile with the
+  diagonal Δ_A and its membership statement `(x, y) ∈ Relation.id A ↔ x ∈ A ∧ x = y`.
+  Use the [planned identity relation](architecture/relations-functions-maps.md#standard-relations)
+  for both names.
+
+### PROD-001 — Relations/Product
+
+- **Status** — planned (19 December 2026).
+- **First** — Cartesian product of two sets. Build on the existing
+  [definition](Aim/SetTheory/Product.lean) and [lemmas](Aim/SetTheory/Theorems/Product.lean).
+- **Later** — indexed product, fiber product, relative product of relations,
+  componentwise product of relations and Cartesian power. See the
+  [product plan](architecture/relations-functions-maps.md#products) for each construction.
+- **Completion condition** — [Relations/Product](Aim/Relations/Product/)
+  exports all six constructions and their membership statements, and the
+  [product aggregator](Aim/Relations/Product/ProductAggregator.lean) builds.
+  Reuse existing definitions and leave learner proofs open.
 
 ## SET-002 — ZFC and NBG constructions with certificates
 
@@ -3303,6 +3324,39 @@ Listing an item does not authorize work on it in an unrelated task.
   lemmas are partly open; `natCast` in
   [Archimedean.lean](Aim/Algebra/Archimedean.lean), which rests on the
   open theorem `recursion`.
+
+## GEO-001 — Parabolas
+
+- **Status:** planned.
+- **Scope:** define parabolas as sets of points in the coordinate plane.
+- **Completion condition:** the definition and membership statement are
+  exported by [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
+  and build. Learner proofs may remain open.
+
+## GEO-002 — Hyperbolas
+
+- **Status:** planned.
+- **Scope:** define hyperbolas as sets of points in the coordinate plane.
+- **Completion condition:** the definition and membership statement are
+  exported by [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
+  and build. Learner proofs may remain open.
+
+## GEO-003 — Circles
+
+- **Status:** planned.
+- **Scope:** define circles in the coordinate plane using a center and radius.
+- **Completion condition:** the definition and membership statement are
+  exported by [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
+  and build. Learner proofs may remain open.
+
+## GEO-004 — Planes and hyperplanes
+
+- **Status:** planned.
+- **Scope:** define planes in three dimensions and hyperplanes in finite
+  dimensions using the project's [coordinate spaces](Aim/Algebra/CoordinateSpace/CoordinateSpace.lean).
+- **Completion condition:** [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
+  exports both definitions and their membership statements, and builds.
+  The definitions agree in dimension three. Learner proofs may remain open.
 
 ## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 

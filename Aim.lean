@@ -13,6 +13,7 @@ import Aim.TypeTheory.TypeTheoryAggregator
 import Aim.LambdaCalculus.LambdaCalculusAggregator
 import Aim.OrderTheory.OrderTheoryAggregator
 import Aim.Algebra.AlgebraAggregator
+import Aim.Geometry.GeometryAggregator
 import Aim.Borrowed.BorrowedAggregator
 import Aim.PeanoSystem.PeanoSystemAggregator
 import Aim.NumberSystems.NumberSystemsAggregator

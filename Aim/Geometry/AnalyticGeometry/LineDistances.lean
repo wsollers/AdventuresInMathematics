@@ -1,0 +1,90 @@
+/-
+Copyright (c) 2026 William Sollers. All rights reserved.
+-/
+import Aim.Geometry.AnalyticGeometry.StraightLines
+import Aim.Analysis.Euclidean.Euclidean
+import Aim.MetricSpaces.Spaces.MetricSubsets
+import Aim.Algebra.Numerals
+
+/-!
+# Euclidean distance between lines and the perpendicular bisector
+
+The distance between two sets is the infimum of the distances between their
+points. For two straight lines in the plane this infimum is attained.
+The Euclidean metric is chosen locally so other metrics on the plane remain
+available.
+-/
+
+namespace Aim
+
+universe u
+
+variable {R : Type u} [CompleteOrderedField R]
+
+-- ## Minimum distance between two lines
+
+/-- The Euclidean distance between the lines `L` and `M`. -/
+noncomputable def lineDistance (L M : Set (R2 R)) (hL : IsStraightLine L)
+    (hM : IsStraightLine M) : R :=
+  letI : MetricSpace (R2 R) R := (euclideanSpace R 2).toMetricSpace
+  MetricSpace.setDistance L M hL.nonempty hM.nonempty
+
+/-- Some pair of points realizes the distance, and no pair is closer. -/
+theorem lineDistance_isMinimum (L M : Set (R2 R)) (hL : IsStraightLine L)
+    (hM : IsStraightLine M) :
+    letI : MetricSpace (R2 R) R := (euclideanSpace R 2).toMetricSpace
+    IsMinimum (MetricSpace.pairDistances L M) (lineDistance L M hL hM) := by
+  sorry
+
+/-- Intersecting and coincident lines have distance zero. -/
+theorem lineDistance_eq_zero_iff (L M : Set (R2 R)) (hL : IsStraightLine L)
+    (hM : IsStraightLine M) :
+    lineDistance L M hL hM = 0 ↔ L.Overlaps M := by
+  sorry
+
+/-- With the same normal `(a, b)`, the distance is `|c - f| / √(a² + b²)`. -/
+theorem lineDistance_generalLine (a b c f : R) (hab : a ≠ 0 ∨ b ≠ 0) :
+    lineDistance (generalLine a b c hab) (generalLine a b f hab)
+      (isStraightLine_generalLine a b c hab) (isStraightLine_generalLine a b f hab) =
+      abs (c - f) / Vector.euclideanNorm (R2.mk a b) := by
+  sorry
+
+theorem lineDistance_verticalLine (a b : R) :
+    lineDistance (verticalLine a) (verticalLine b)
+      (isStraightLine_verticalLine a) (isStraightLine_verticalLine b) = abs (a - b) := by
+  sorry
+
+-- ## The line of points equidistant from two points
+
+/-- The point halfway from `p` to `q`. -/
+def midpoint (p q : R2 R) : R2 R :=
+  R2.mk ((p 0 + q 0) / 2) ((p 1 + q 1) / 2)
+
+/-- The perpendicular bisector of the segment from `p` to `q` consists of
+the points equally far from its two endpoints. -/
+def perpendicularBisector (p q : R2 R) (_hpq : p ≠ q) : Set (R2 R) :=
+  {r | (euclideanSpace R 2).dist r p = (euclideanSpace R 2).dist r q}
+
+theorem mem_perpendicularBisector_iff (p q : R2 R) (hpq : p ≠ q) (r : R2 R) :
+    r ∈ perpendicularBisector p q hpq ↔
+      (euclideanSpace R 2).dist r p = (euclideanSpace R 2).dist r q := by
+  sorry
+
+/-- The segment gives a normal vector to the bisector at its midpoint. -/
+theorem mem_perpendicularBisector_iff_dot_eq_zero (p q : R2 R) (hpq : p ≠ q) (r : R2 R) :
+    r ∈ perpendicularBisector p q hpq ↔ Vector.dot (r - midpoint p q) (q - p) = 0 := by
+  sorry
+
+theorem midpoint_mem_perpendicularBisector (p q : R2 R) (hpq : p ≠ q) :
+    midpoint p q ∈ perpendicularBisector p q hpq := by
+  sorry
+
+theorem isStraightLine_perpendicularBisector (p q : R2 R) (hpq : p ≠ q) :
+    IsStraightLine (perpendicularBisector p q hpq) := by
+  sorry
+
+theorem arePerpendicularLines_perpendicularBisector_twoPointLine (p q : R2 R) (hpq : p ≠ q) :
+    ArePerpendicularLines (perpendicularBisector p q hpq) (twoPointLine p q hpq) := by
+  sorry
+
+end Aim

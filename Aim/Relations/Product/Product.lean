@@ -23,12 +23,11 @@ Theory*, chapter 3, p. 37, the Cartesian product `A × B` and Lemma 3B;
 Feferman, *The Number Systems*, §2.3, (2:3-8) and (2:3-9), p. 38, and
 (2:3-14), p. 40; Jech, *Set Theory*, 3rd edition, (1.6), p. 10.
 
-Which other products come here has not been listed by the user. Two are
-named in the project and not written: the product of an indexed family,
-designed in `architecture/relations-functions-maps.md` under "Products";
-and the relative product of two relations (Suppes, *Axiomatic Set Theory*,
-Definition 7, p. 63; Tarski, *Introduction to Logic*, §28, p. 86), which is
-composition and is planned as `Q.comp R`.
+The remaining products are listed under "Products" in
+`architecture/relations-functions-maps.md` (PROD-001 in `TODO.md`).
+The relative product of two relations (Suppes, *Axiomatic Set Theory*,
+Definition 7, p. 63; Tarski, *Introduction to Logic*, §28, p. 86) is
+composition, planned as `Q.comp R`.
 -/
 
 namespace Aim

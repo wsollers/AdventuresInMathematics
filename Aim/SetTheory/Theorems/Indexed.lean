@@ -97,37 +97,167 @@ theorem iUnion_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : ∀ i, F
 /-- Indexed intersection preserves pointwise inclusion. -/
 theorem iInter_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : ∀ i, F i ⊆ G i) :
     (⋂ i, F i) ⊆ (⋂ i, G i) := by
-  sorry
+  rw [Set.subset_def]
+  intro x hxF
+  rw [mem_iInter_iff]
+  intro i
+  rw [mem_iInter_iff] at hxF
+  have hxFI := hxF i
+  have gg := hFG i
+  rw [Set.subset_def] at gg
+  have gg := gg x hxFI
+  exact gg
 
 /-- A union over an empty index type is empty. -/
 theorem iUnion_eq_empty_of_isEmpty {X : Type u} {I : Type v} (F : Family I X) (hI : ∀ i : I, False) :
     (⋃ i, F i) = ∅ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hxF
+    rw [mem_iUnion_iff] at hxF
+    obtain ⟨i, _⟩ := hxF
+    exact False.elim (hI i)
+  . --
+    intro hx0
+    contradiction -- x / hx0 having a witness and the witness being an element of 0
+
 
 /-- An intersection over an empty index type is universal. -/
 theorem iInter_eq_univ_of_isEmpty {X : Type u} {I : Type v} (F : Family I X) (hI : ∀ i : I, False) :
     (⋂ i, F i) = univ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hxFI
+    trivial
+  . --
+    intro x
+    rw [mem_iInter_iff]
+    intro i
+    have hcontra := hI i
+    contradiction
 
 /-- Intersection distributes over arbitrary union. -/
 theorem inter_iUnion {X : Type u} {I : Type v} (S : Set X) (F : Family I X) :
     S ∩ (⋃ i, F i) = (⋃ i, S ∩ F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hSUF
+    rw [mem_inter_iff] at hSUF
+    obtain ⟨hxS, hxUF⟩ := hSUF
+    rw [mem_iUnion_iff] at hxUF
+    obtain ⟨i, hxF⟩ := hxUF
+    rw [mem_iUnion_iff]
+    refine ⟨i, ?_⟩
+    have hans := And.intro hxS hxF
+    exact hans -- omfg lost too many brain cells trying to remember this identity
+  . --
+    intro hxSIF
+    rw [mem_iUnion_iff] at hxSIF
+    obtain ⟨i, hxSF⟩ := hxSIF
+    rw [mem_inter_iff] at hxSF
+    obtain ⟨hxS, hxF⟩ := hxSF
+    rw [mem_inter_iff]
+    constructor
+    . --
+      exact hxS
+    . --
+      rw [mem_iUnion_iff]
+      refine ⟨i, ?_⟩
+      exact hxF
 
 /-- Union distributes over arbitrary intersection (classical). -/
 theorem union_iInter {X : Type u} {I : Type v} (S : Set X) (F : Family I X) :
     S ∪ (⋂ i, F i) = (⋂ i, S ∪ F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hSUF
+    rw [mem_union_iff] at hSUF
+    rw [mem_iInter_iff]
+    intro i
+    rw [Set.mem_union_iff]
+    rcases hSUF with xS | xF
+    . --
+      left
+      exact xS
+    . --
+      rw [mem_iInter_iff] at xF
+      have gg := xF i
+      right
+      exact gg
+  . --
+    intro hxSF
+    rw [mem_union_iff]
+    by_cases hxS : x ∈ S
+    .
+      left
+      exact hxS
+    .
+      right
+      rw [mem_iInter_iff]
+      intro i
+      rw [mem_iInter_iff] at hxSF
+      have gg := hxSF i
+      rw [Set.mem_union_iff] at gg
+      rcases gg with hL | hR
+      . contradiction
+      . exact hR
+
 
 /-- Indexed De Morgan: complement of a union is the intersection of complements. -/
 theorem compl_iUnion {X : Type u} {I : Type v} (F : Family I X) :
     (⋃ i, F i)ᶜ = (⋂ i, (F i)ᶜ) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hxC
+    rw [mem_iInter_iff]
+    intro i
+    rw [mem_compl_iff]
+    rw [mem_compl_iff] at hxC
+    rw [mem_iUnion_iff] at hxC
+    intro hx -- ¬ allows you to intro
+    exact hxC ⟨i, hx⟩ --pass in the pair to gen the contra
+  . --
+    intro hIF
+    rw [mem_compl_iff]
+    rw [mem_iInter_iff] at hIF
+    intro hxUI
+    rw [mem_iUnion_iff] at hxUI
+    obtain ⟨i, hi⟩ := hxUI
+    have gg := hIF i
+    contradiction
 
 /-- Indexed De Morgan: complement of an intersection is the union of complements (classical). -/
 theorem compl_iInter {X : Type u} {I : Type v} (F : Family I X) :
     (⋂ i, F i)ᶜ = (⋃ i, (F i)ᶜ) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hxInComplement
+    rw [Set.mem_iUnion_iff]
+    rw [mem_compl_iff] at hxInComplement
+    rw [mem_iInter_iff] at hxInComplement
+    exact Classical.not_forall.mp hxInComplement
+  . --
+    intro hxIF
+    rw [mem_compl_iff]
+    intro xIF
+    rw [mem_iUnion_iff] at hxIF
+    obtain ⟨i, xIFC⟩ := hxIF
+    rw [mem_compl_iff] at xIFC
+    rw [mem_iInter_iff] at xIF
+    have gg := xIF i
+    contradiction
 
 /-- Every member of a collection lies in its union. -/
 theorem subset_sUnion {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
@@ -215,18 +345,78 @@ theorem sUnion_empty {X : Type u}  :
 /-- The intersection of the empty collection is universal. -/
 theorem sInter_empty {X : Type u}  :
     ⋂₀ (∅ : Collection X) = univ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx0
+    trivial -- x in univ guaranteed
+  . --
+    intro hxU
+    rw [mem_sInter_iff]
+    intro S hS0
+    contradiction
 
 /-- The intersection of the collection whose members are `S` and `T` is
 `S ∩ T`. -/
 theorem sInter_pair {X : Type u} (S T : Set X) :
     ⋂₀ ({S, T} : Collection X) = S ∩ T := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro xIn
+    rw [mem_sInter_iff] at xIn
+    have hs := xIn S
+    have ht := xIn T
+    rw [Set.mem_inter_iff]
+    constructor
+    . -- x ∈ S
+      apply_assumption
+      rw [mem_insert_iff]
+      left
+      trivial
+    . -- x ∈ T
+      apply_assumption
+      rw [mem_insert_iff]
+      right
+      trivial
+  . --
+    intro hxST
+    rw [mem_sInter_iff]
+    rw [mem_inter_iff] at hxST
+    intro hS
+    intro hhS
+    rw [mem_insert_iff] at hhS
+    rcases hhS with lhs | rhs
+    . --
+      rw [lhs]
+      exact hxST.1
+    . --
+      rw [rhs]
+      exact hxST.2
+
 
 /-- Forgetting the indices preserves the union. -/
 theorem sUnion_range {X : Type u} {I : Type v} (F : Family I X) :
     ⋃₀ (Family.range F) = (⋃ i, F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro xRan
+    rw [mem_sUnion_iff] at xRan
+    rw [mem_iUnion_iff]
+    obtain ⟨xS, hRanE⟩ := xRan
+    obtain ⟨xRan, xE⟩ := hRanE
+    rw [Family.mem_range_iff] at xRan
+    obtain ⟨i, fI⟩ := xRan
+    refine ⟨i, ?_⟩
+    rw [fI]
+    exact xE
+  . --
+
+    sorry
 
 /-- Forgetting the indices preserves the intersection. -/
 theorem sInter_range {X : Type u} {I : Type v} (F : Family I X) :

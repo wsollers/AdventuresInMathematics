@@ -346,6 +346,11 @@ statement can refer to them and the relation laws can be stated of them.
 | `C.toRelation` | `Relation X X` | `(a, b)` lying in one member of `C` | an equivalence on `A` when `C` partitions `A` |
 | `Collection.refinement X` | `Relation (Collection X) (Collection X)` | `(C, D)` with `C` refining `D` | a preorder; a partial order on the partitions of one set |
 
+The **diagonal relation** Δ_A is the identity relation `Relation.id A`
+(REL-001). A pair `(x, y)` lies on the diagonal exactly when `x ∈ A` and
+`x = y`. For the [fiber product](#products), the two images must form a
+pair on the diagonal of their common codomain.
+
 The Cartesian product is the universal relation. "`R` is a relation from `A`
 to `B`" is the statement `R ⊆ A ×ˢ B`, and it holds exactly when
 `R.domain ⊆ A` and `R.range ⊆ B`. A function graph and an equivalence are
@@ -665,6 +670,19 @@ Notes on what this does and does not give.
   Zorn's lemma, is deferred until such an argument is first needed.
 
 ## Products
+
+The [Relations/Product backlog](../TODO.md#prod-001--relationsproduct)
+starts with the Cartesian product. The other five products can follow in
+any order. Each entry calls for a definition and a membership statement.
+
+| ID | Status | Product | Membership |
+| --- | --- | --- | --- |
+| PROD-001a | planned | Cartesian product | `(x, y) ∈ A ×ˢ B ↔ x ∈ A ∧ y ∈ B`. Reuse `Set.prod` and `Set.mem_prod_iff`. |
+| PROD-001b | planned | Indexed product | A function belongs when its value at each index belongs to the corresponding set. |
+| PROD-001c | planned | Fiber product | For `p : A → C` and `q : B → C`, keep the pairs `(a, b)` in `A × B` with `p a = q b`. Taking `p = cod` and `q = dom` gives the composable pairs of arrows. |
+| PROD-001d | planned | Relative product of relations | `(x, z) ∈ Q.comp R` when some `y` satisfies `(x, y) ∈ R` and `(y, z) ∈ Q`. This is relation composition. |
+| PROD-001e | planned | Componentwise product of relations | The pair `((x, u), (y, v))` belongs exactly when `(x, y) ∈ R` and `(u, v) ∈ S`. |
+| PROD-001f | planned | Cartesian power | An `n`-tuple belongs to `Aⁿ` when each entry belongs to `A`. This is the indexed product of a constant family over `n` indices. |
 
 ### Two sets
 
@@ -1242,9 +1260,8 @@ the user on 18 December 2026). `Set.prod` and `×ˢ` are in
 `Aim/SetTheory/Product.lean` and were not moved. The user added the same
 day that other products will be put in the folder, that some things may be
 moved, and that the products should be together. So `Product/` is the one
-place for products. Which products, and which existing files move, he has
-not listed; the file list above still shows `Aim/SetTheory/Product.lean`
-as it is on disk.
+place for products. The [product plan](#products) lists the six products
+agreed on 19 December 2026. File moves remain undecided.
 
 `Laws/Operation.lean` exists since 30 November 2026 and holds the mixin
 classes; the operation types and general laws of this design are added to it

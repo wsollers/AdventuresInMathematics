@@ -160,7 +160,7 @@ theorem eq_base_iff_forall_succ_ne {N : Type u} [PeanoSystem N] (n : N) :
     sorry
   . --
     intro hs
-    have hans := PeanoSystem.base_not_succ hs
+    --have hans := PeanoSystem.base_not_succ hs
     sorry
 
 end PeanoSystem
