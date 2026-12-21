@@ -85,6 +85,11 @@ A straight chain.
 | 10 | [SetTheory/Theorems/Cover](../Aim/SetTheory/Theorems/Cover.lean) | 10 | 5 |
 | 11 | [Functions/Theorems/Image](../Aim/Functions/Theorems/Image.lean) | 4 | `Graph` |
 
+Decided 21 December 2026: `IndexSets` (8) is done straight after `Indexed`
+(5), ahead of `SymmetricDifference` (6) and `Finite` (7). This is the order
+of `Aim/SetTheory/READINGS.MD`. `Indexed` was finished the same day. The
+numbers in the table are kept. Notes Q579 and Q580.
+
 ### Order theory
 
 | # | File | Open | Needs first |

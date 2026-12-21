@@ -30909,3 +30909,35 @@ and was not written for ZFC.
 
 **Status.** Obligation decided. Form proposed and compiled in scratch.
 No file under `Aim/` changed.
+
+### Q580. Decided: `IndexSets` before `SymmetricDifference` (21 December 2026)
+
+**Asked.** The question left open in Q560 and Q579. His answer:
+"IndexSets first".
+
+**Decided.** After `Indexed`, the next file is
+[IndexSets.lean](../../SetTheory/Theorems/IndexSets.lean), then
+`SymmetricDifference`. This is the order of `READINGS.MD`.
+
+**Recorded in.** `architecture/proof-order.md`, a line under the table
+for sets. The rows and their numbers were left as they are, because other
+rows cite them.
+
+**What is new in the file.** The two membership lemmas carry a condition
+on the index.
+
+| Lemma | Says |
+|---|---|
+| `mem_biUnion_iff` | `x ∈ ⋃ i ∈ J, F i ↔ ∃ i, i ∈ J ∧ x ∈ F i` |
+| `mem_biInter_iff` | `x ∈ ⋂ i ∈ J, F i ↔ ∀ i, i ∈ J → x ∈ F i` |
+
+So an `obtain` has three parts, `⟨i, hiJ, hx⟩`, and so has a `refine`. A
+"for every" takes two `intro`s, the index and the fact that it is in `J`,
+and as a hypothesis it is given both: `h i hiJ`.
+
+**Where to start.** `subset_biUnion`, the first statement, line 35. It is
+`subset_iUnion`, the first proof of `Indexed.lean`, with `hi : i ∈ J`
+added.
+
+**Status.** Decided. `Family.mem_range_iff` is open in his working copy
+(Q579).
