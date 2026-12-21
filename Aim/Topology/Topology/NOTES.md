@@ -28984,3 +28984,53 @@ gives languages and structures to `Aim/Logic`. The note and
 
 **Status.** Done as asked. Definition 1.1.3 (embeddings) and what follows
 are not started.
+
+### Q567. `sUnion_union`, third attempt: (⇒) done, (⇐) leaves the `D` case open (20 December 2026)
+
+**Asked.** He pasted the whole proof with no question. Both directions
+are written.
+
+**(⇒).** Compiles. Nothing to change.
+
+**(⇐).** One error, reported on the bullet that opens the direction:
+
+```lean
+error: unsolved goals
+case mpr.inr
+h✝ : x ∈ ⋃₀ D
+⊢ ∃ S, S ∈ C ∪ D ∧ x ∈ S
+```
+
+**The cause.** After `rw [mem_union_iff] at xUCuUD` the hypothesis is
+`x ∈ ⋃₀ C ∨ x ∈ ⋃₀ D`, an "or". `obtain ⟨hUC, hUD⟩ := xUCuUD` is the
+pattern for "and" and "there exists". Lean does not refuse it. It does
+two things without saying so:
+
+1. It splits the "or" into two goals.
+2. In the first goal it looks through the definition of `⋃₀` and takes
+   `x ∈ ⋃₀ C` apart as `∃ S, S ∈ C ∧ x ∈ S`, giving `hUC : Set X` and
+   `hUD : hUC ∈ C ∧ x ∈ hUC`. In the second goal the pattern is used up,
+   and the hypothesis is left whole and without a name (`h✝`).
+
+The lines after the `obtain` prove the first goal. The second is never
+touched.
+
+**What the step should be.** A case split with `|`, as in (⇒):
+`rcases xUCuUD with hC | hD`. Then each case opens its own hypothesis
+with `rw [mem_sUnion_iff] at ...` and an `obtain` with `⟨ ⟩`. The lines
+he has are the `C` case. The `D` case is the same with `right`.
+
+**Smaller points.**
+
+1. Point 2 above goes around `mem_sUnion_iff`. The rule of the project is
+   that a proof cites the membership lemma.
+2. `rw [mem_union_iff]` on `hUC ∈ C ∪ D` resolves to `Set.mem_union_iff`
+   and works because a collection is a set of sets. (⇒) wrote
+   `Collection.mem_union_iff` for the same step.
+3. `hUC` and `hUD` name a set and a hypothesis about that one set; `hUD`
+   says nothing about `D`.
+
+**Checked.** Compiled in a scratch file. No proof was written into the
+repository.
+
+**Status.** Answered. One case of (⇐) is open.
