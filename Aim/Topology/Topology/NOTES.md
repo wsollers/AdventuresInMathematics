@@ -28660,3 +28660,61 @@ that named `ProofTheory/Syntax.lean` as a stub to fold in.
 
 **Status.** Done. No backlog item was added: no plan for proof theory
 has been agreed.
+
+### Q562. Axiom schemes and sequents: what each is, and how they are related (20 December 2026)
+
+**Asked.** "I am confused about the axiom schemes, and sequents. It seems
+like the axioms schemes define different approaches to logic. AAND that
+they are the basis for Sequents. Please explain".
+
+**The trouble.** Two separate choices were read as one. Which logic
+(classical or intuitionistic) is one choice. Which style of formal system
+(Hilbert-style or sequent) is another. Page references are to Ono,
+*Proof Theory and Algebra in Logic*.
+
+| | Hilbert-style | Sequent system |
+|---|---|---|
+| Classical logic | HK | LK, LK* |
+| Intuitionistic logic | HJ | LJ |
+
+Systems in one row prove the same formulas. Systems in one column are
+built the same way.
+
+**Axiom scheme.** A pattern such as `α → (β → α)`. Every formula of that
+shape is an axiom (p. 4). A Hilbert-style system proves formulas: HK has
+twelve schemes and one rule, modus ponens.
+
+**Sequent.** An expression `α₁, …, αₘ ⇒ β₁, …, βₙ`, read "from all of the
+`α` together, at least one of the `β` follows" (p. 7). A sequent system
+proves sequents. LK has one form of initial sequent, `α ⇒ α`, and many
+rules.
+
+**"Different approaches to logic".** Half right. The list of schemes
+fixes which logic: HK without scheme 12 is HJ, a different logic (p. 20).
+But HK and LK are not different logics. They are two systems for the same
+logic.
+
+**"The basis for sequents".** No. A sequent is not made from axiom
+schemes, and LK does not use HK. The two are related by a theorem. Each
+sequent has a corresponding formula,
+`(α₁ ∧ … ∧ αₘ) → (β₁ ∨ … ∨ βₙ)` (p. 12), and a sequent is provable in LK
+if and only if its corresponding formula is provable in HK (Corollary
+1.12, p. 18). The book's proof of the "if" direction goes through
+completeness, not through the syntax.
+
+**Why it looked that way.** Ono says he chose the list for HK "to make it
+easy to see a connection with the sequent system LK" (p. 4), and his
+names for schemes 1 to 3 (weakening, contraction, exchange) are the names
+of LK's structural rules (p. 8). The matching below for the other schemes
+is Claude's reading, not a statement in the book.
+
+| HK | LK |
+|---|---|
+| schemes 1, 2, 3 | weakening, contraction, exchange |
+| scheme 6 | `(∨ ⇒)` |
+| schemes 7, 8 | `(⇒ ∨1)`, `(⇒ ∨2)` |
+| scheme 9 | `(⇒ ∧)` |
+| schemes 10, 11 | `(∧1 ⇒)`, `(∧2 ⇒)` |
+| scheme 12 dropped (HJ) | at most one formula on the right (LJ) |
+
+**Status.** Answered. Not yet confirmed by him that it is clear.
