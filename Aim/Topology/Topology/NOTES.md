@@ -30271,3 +30271,91 @@ because of `Prop`. An axiomatic construction pays for each with an
 axiom or a universe. This is the same split as the two layers of Q582.
 
 **Status.** Answered. No file other than these notes changed.
+
+### Q588. "How do set theorist handle absolute complements or universes. I cant imagine I am doing something unique" (21 December 2026)
+
+**Asked** after Q587.
+
+**Short answer.** He is not doing something unique. There are four
+standard ways, and each part of his design (Q583 to Q585) is one of
+them. Pages read in his library before writing this.
+
+**1. No absolute complement at all; only the relative one.** The
+Zermelo–Fraenkel mainstream.
+
+- *Elements of Set Theory* — Enderton, ch. 2 › Algebra of Sets, p. 27
+  ([PDF 37](file:///D:/Readings/Sources/Foundations/Set%20Theory/Elements%20of%20Set%20Theory%20-%20Enderton.pdf#page=37)),
+  lines 10–31. `A − B` is defined by a subset axiom. The absolute
+  complement `{x | x ∉ B}` cannot be formed as a set: its union with `B`
+  would be the class of all sets. He adds that it would not be worth
+  studying anyway; for sets of reals the complement wanted is `ℝ − B`.
+
+**2. Fix one set for the discussion and complement inside it.** The
+working convention of analysis, topology and measure theory.
+
+- *Naive Set Theory* — Halmos, §5 Complements and Powers, p. 17
+  ([PDF 25](file:///D:/Readings/Sources/Foundations/Set%20Theory/Naive%20Set%20Theory%20-%20Halmos.pdf#page=25)),
+  lines 9–29. All sets are taken to be subsets of one set `E`; `A'` is
+  the complement in `E`, which he calls temporarily absolute. Then
+  `∅' = E`, `(A')' = A` and the De Morgan laws hold in the simple form.
+- Same book, §2 The Axiom of Specification, p. 7
+  ([PDF 15](file:///D:/Readings/Sources/Foundations/Set%20Theory/Naive%20Set%20Theory%20-%20Halmos.pdf#page=15)),
+  lines 9–19: "there is no universe", in the sense of a set containing
+  every object of the discussion once and for all. A set is specified
+  only inside a set already at hand.
+
+**3. Classes.** Speak of the collection of all sets without making it a
+set.
+
+- Enderton, ch. 1 › Classes, p. 10
+  ([PDF 20](file:///D:/Readings/Sources/Foundations/Set%20Theory/Elements%20of%20Set%20Theory%20-%20Enderton.pdf#page=20)),
+  lines 7–36. Two alternatives. Zermelo–Fraenkel: the collection of all
+  sets has no status, and statements are rephrased to avoid it. Von
+  Neumann–Bernays: any collection of sets is a class, every set is a
+  class, and some classes are too large to be sets. Enderton adopts the
+  first officially and uses classes in the commentary, in sans-serif
+  letters.
+
+  With classes as objects (NBG), the class `V` of all sets exists and the
+  complement of a class is a class. The absolute complement is then a
+  class and never a set. (General knowledge; the NBG axioms were not read
+  today.)
+
+**4. A universe: a set large enough to do ordinary mathematics in.**
+
+- *Categories for the Working Mathematician* — Mac Lane, ch. I ›
+  6 Foundations, pp. 22–23
+  ([PDF 30](file:///D:/Readings/Sources/Foundations/Category%20Theory/Categories%20for%20the%20working%20mathematician%20-%20Mac%20Lane.pdf#page=30)),
+  p. 22 lines 9–25 and p. 23 lines 6–31. He assumes the
+  Zermelo–Fraenkel axioms and one set `U` that is a universe: transitive,
+  closed under pair, ordered pair, product, power set and union, contains
+  `ω`, and closed under images of its members. A set is small when it is
+  a member of `U`. The small sets satisfy the Zermelo–Fraenkel axioms. A
+  class is defined as a subset of `U`, and the small sets with the
+  classes satisfy the Gödel–Bernays axioms. `U` is not small, by
+  regularity.
+
+  So way 4 contains way 3: with a universe, "class" is no longer a new
+  kind of object, only a subset of `U`. Mac Lane assumes one universe.
+  The stronger axiom, that every set is a member of some universe, is
+  Grothendieck's and Tarski's and is the "TG" of his scaffold. (General
+  knowledge; not on the pages read.)
+
+**Outside the mainstream.** There are set theories with a universal set
+and absolute complements, Quine's New Foundations the best known. They
+pay by restricting comprehension in another way. Nothing in the project
+points there. (General knowledge; not looked up.)
+
+**His design, placed.**
+
+| His part | The standard way it is |
+|---|---|
+| External interface with `univ` and `ᶜ` on `Set X` | way 2, Halmos's `E`, with the type `X` as `E` |
+| Internal interface: `∅`, `∪`, separation, relative complement | way 1, Enderton's algebra of sets |
+| `univ` for an axiomatic construction from a universe of TG (Q585) | way 4, Mac Lane's foundation |
+| Mathlib's `Class := Set ZFSet` (Q586) | way 3, classes |
+
+Halmos's "temporarily absolute" is the exact description of `Sᶜ` in the
+typed set: absolute in the notation, relative to `X` in fact.
+
+**Status.** Answered. No file other than these notes changed.
