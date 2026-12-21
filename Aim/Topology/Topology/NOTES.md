@@ -31207,3 +31207,71 @@ ignores. The prompt says so. A session on another machine would not have
 those files.
 
 **Status.** Written and linked from SET-008.
+
+### Q602. Review of the current set theory architecture.
+
+**His words (21 December 2026).** "Review current set theory architecture"
+
+**What was reviewed.** The working tree, not the last commit. The redesign
+(`SetModel.lean`, the typed and ZFC certificates, `tests/SetModel.lean`
+and changes to about 40 files) is uncommitted on top of `ae4b40b`. It was
+not written in this session.
+
+**The design.** `SetInterface X S` is the contract (three fields).
+`SetModel X` selects a carrier, a membership relation and a certificate.
+`Set X` is the carrier of the selected model. The typed set is the
+low-priority default; `open scoped Aim.ZFCSet` selects ZFC subsets for
+types with a `ZFCSet.Space`. Set theorems are stated over `[SetModel X]`.
+
+**Corrections to earlier answers.** Q598 said `Set X` has to stay the
+concrete typed set, and Q599 that a switch on the name `Set` does not
+work. Both hold for an alias. They do not hold here: `Set X` takes the
+model as an instance argument and the theorems are generic in it, so the
+name does switch. The way in for ZFC is `Members A`, a type.
+
+**Checked.**
+
+- `lake build`: success (305 jobs). `validation/mathlib`: exit 0.
+  `tests/SetModel.lean`, `tests/SetNotation.lean`: exit 0. Conventions:
+  337 files, pass.
+- No declaration of the set layer refers to the typed default
+  (`TypedSet.model`), by a search of the compiled constants. So the
+  theorems use the certificate only. This answers Q581 and Q600.
+- `ZFCSet.certificate` and `productSpace` rest on ZFC axioms and Lean's
+  `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`.
+- 375 theorems before, 383 after; holes 95 before, 94 after (the one
+  filled is `Family.mem_range_iff`). No hole was opened. The proof text of
+  43 theorems differs, among them the 16 membership lemmas but
+  `subset_def`, which now cite `mem_setOf_iff`.
+
+**Findings** (`tmp/ReviewModel.lean`, `tmp/ReviewModel2.lean`).
+
+1. *The switch ends at the set layer.* `Aim.image`, `Relation.domain` and
+   the rest of Functions and Relations are fixed at the typed set, so they
+   reject sets of a ZFC section (type mismatch). 22 files outside import
+   the set layer; none mentions `SetModel`. The earlier design listed
+   making other subjects generic as not planned; the rewritten document
+   dropped that section.
+2. *A forgotten model is silent.* `theorem (C : Collection X) : C ⊆ C`
+   with only `[SetModel X]` compiles, fixed at `TypedSet (Set X)`, and
+   then fails in a ZFC section. The layer is clean today, but no test or
+   CI step checks it. With `attribute [-instance] Aim.TypedSet.model` the
+   omission is an error.
+3. *ZFC axioms sit in `namespace Aim`.* `Aim.Union`, `Pairing`,
+   `Separation`, `EmptySet`, `Predicate`. Inside `namespace Aim`, with ZFC
+   imported, `Union (Set X)` means the axiom and not Lean's class (error
+   compiled). TG and NBG will need the same names.
+4. *Reach of the ZFC spaces.* Members of a set, power spaces, products.
+   `Nat`, function types, families and `Nat × Members A` fall back to the
+   typed set without a message.
+5. *Exercises.* The ZFC pair certificate proves for ZFC objects the
+   argument that `Set.kuratowskiPair_eq_iff` leaves to him.
+6. *Records.* These notes had no entry for the redesign. The scratch
+   files of Q595 to Q600 describe the earlier design.
+   `ZFCSet.lean` ends with `#print` and `#check` lines, there before.
+
+**Recommendation (Claude's).** Keep the design. Commit it. Then add the
+check of finding 2 to `tests/`, move the ZFC axioms into
+`namespace Aim.ZFCSet` before TG starts, and decide finding 1.
+
+**Status.** Reviewed. No Lean file changed; nothing decided.
