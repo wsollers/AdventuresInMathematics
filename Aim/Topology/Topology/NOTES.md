@@ -29400,3 +29400,53 @@ state; the second `rw` gives the error quoted. Nothing was written into
 the repository.
 
 **Status.** Answered.
+
+### Q577. `iInter_comm`: "Do i need to choose an I" (21 December 2026)
+
+**Asked.** "Do i need to choose an I", with the state
+
+```lean
+hU : ∀ (i : I), x ∈ ⋂ j, F i j
+⊢ x ∈ ⋂ j, ⋂ i, F i j
+```
+
+and the error from `Classical.choose I`: "The argument `I` has type
+`Type v` ... but is expected to have type `∃ x, ?m.39 x`".
+
+**Answer.** No. Nothing is chosen in this proof.
+
+An intersection over an index is "for every index"
+(`mem_iInter_iff`). The goal says "for every `j` and every `i`,
+`x ∈ F i j`". A "for every" in the goal is proved with `intro`: Lean
+hands over an arbitrary `j` and an arbitrary `i`, and he proves the
+statement for those. He does not pick them and could not: `I` may be
+empty, and then the statement is true with nothing to check.
+
+`hU` is also "for every". A "for every" in a hypothesis is used by
+giving it an index: `hU i` is `x ∈ ⋂ j, F i j` for the `i` in hand.
+
+**The order is the reverse of `iUnion_comm`** (Q576). There the
+hypothesis was opened first, because it supplied the indices. Here the
+goal supplies them, so the goal is opened first.
+
+1. Open the outer intersection in the goal, `intro j`. Open the inner
+   one, `intro i`. The goal is `x ∈ F i j`.
+2. Give `hU` the `i`. The result is an intersection over `j`; open it
+   and give it the `j`.
+
+**About the error.** `Classical.choose` takes a proof of "there exists"
+and returns a witness. `I` is a type, not a proof, which is all the
+message says. `Classical.choose` is not needed in any proof in this
+file: where a "there exists" is in a hypothesis, `obtain` does the job.
+
+**The table of Q569, with the index sets added.**
+
+| Shape | In a hypothesis | In the goal |
+|---|---|---|
+| `x ∈ ⋃ i, F i`, after `mem_iUnion_iff`: `∃ i, ...` | `obtain ⟨i, h⟩` | `refine ⟨i, ?_⟩` |
+| `x ∈ ⋂ i, F i`, after `mem_iInter_iff`: `∀ i, ...` | `h i` | `intro i` |
+
+**Checked.** The two steps were carried out in a scratch file and close
+this state. Nothing was written into the repository.
+
+**Status.** Answered.
