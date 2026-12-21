@@ -29356,7 +29356,7 @@ left as it is.
 
 **Status.** Recorded. No Lean was changed.
 
-### Q570. `iUnion_comm`: how to approach a union of unions (20 December 2026)
+### Q576. `iUnion_comm`: how to approach a union of unions (20 December 2026)
 
 **Asked.** "never done one of these. how do i approach it", with the
 state
