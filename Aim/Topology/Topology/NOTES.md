@@ -30023,3 +30023,75 @@ SET-003 carries his restatement.
 
 **Status.** The reading of the third part is settled: validation. Open:
 the strength of "drop-in", and the points listed under SET-008.
+
+### Q585. His remark: the universe axiom of TG supplies the set interface (21 December 2026)
+
+**Said**, to the point of Q584 that `univ` and `ᶜ` cannot come from
+`ZFCSet`: "With to universes and zfc we will have tgsets that will have
+an axiom of universe that we use for the set interface."
+
+**It works. In what form.** Tarski's axiom says every set is a member of
+a universe: a set `U` that is transitive and closed under pairs, power
+sets and unions. Fix one universe `U`.
+
+| In the interface | In TG, for the universe `U` |
+|---|---|
+| an element, `x : X` | a member of `U` |
+| a set, `S : Set X` | a subset of `U` |
+| `{x | p x}` | `{x ∈ U | p x}`, by Separation |
+| `univ` | `U` |
+| `Sᶜ` | `U \ S` |
+
+So the full contract, comprehension included, has a model for each
+universe. `tmp/SetLayers.lean` already proves this instance for the
+subsets of an arbitrary ZFC set `A` (Q582); `A := U` is a case of it.
+
+**Three things to keep straight.**
+
+1. *`TGSet` as a whole still has no universal set.* Russell's argument
+   holds in TG as in ZFC, and `U ∉ U`. The type `TGSet` meets the
+   internal interface only. It is each universe that meets the full one.
+   `univ` is always "all of `U`", never "all sets".
+
+2. *`univ` and `ᶜ` do not need the axiom.* Any fixed set `A` gives them:
+   ZFC already has the instance. What the universe adds is closure. A
+   subset of an arbitrary `A` can have members outside `A`, so the
+   members of `A` are not themselves a model of set theory. The members
+   of a universe are: `∅`, `{a, b}`, `⋃`, `𝒫` and Separation all stay
+   inside `U`. So the members of `U`, as one type, meet the internal
+   interface, and the pair, `⋃₀` and `𝒫` that Q582 left untested have a
+   home.
+
+3. *The next level needs the next universe.* A subset of `U` need not be
+   a member of `U`, and `U` itself is not. A collection of sets, the
+   `Set (Set X)` of the typed construction, is a set of subsets of `U`.
+   The axiom applied to `U` gives a universe `U'` with `U ∈ U'`, and
+   every subset of `U` is a member of `U'`. The tower `U ∈ U' ∈ U'' ...`
+   is what Lean's `Type u`, `Type (u+1)` are on the typed side.
+
+**The correspondence this gives.**
+
+| Typed construction | TG |
+|---|---|
+| a type `X : Type u` | a set `A` that is a member of the universe `U` |
+| `Set X` | `𝒫 A`, also a member of `U` |
+| `univ : Set X` | `A` |
+| `Type u` | `U` |
+| `Type (u+1)` | the next universe `U'` |
+
+Two pictures are possible and he has not chosen: elements are all the
+members of `U` (the first table), or elements are the members of one set
+`A` in `U` with `U` in the role of `Type u` (the second). The second is
+the closer match to `Set X`.
+
+**State of the files.** [TGSet.lean](../../SetTheory/Constructions/TGSet/TGSet.lean)
+declares the type and `Mem` and no axiom. Nothing about universes is
+written or compiled for `TGSet`. Still open from 21 December: whether TG
+restates the Zermelo–Fraenkel axioms on its own type or is built on
+`ZFCSet`; his "with universes and zfc" leans to the second but does not
+say it.
+
+**Backlog.** His sentence and this reading are under SET-008, "Open".
+
+**Status.** His intent, recorded. The reading above is Claude's and not
+confirmed. No Lean file changed.

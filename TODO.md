@@ -849,6 +849,15 @@ Listing an item does not authorize work on it in an unrelated task.
   the unions over an index type come from, since they need a set from an
   arbitrary predicate and `ZFCSet` has none. Whether to trial one theorem
   file before the rest. Who writes it.
+- **The user on that point (21 December 2026):** "With to universes and
+  zfc we will have tgsets that will have an axiom of universe that we use
+  for the set interface." So the universal set, for an axiomatic
+  construction, is to come from a universe of TG. Claude's reading, not
+  confirmed (working notes Q585): for a universe `U`, the members of `U`
+  are the elements and the subsets of `U` are the sets, with `univ` the
+  set `U`; the instance compiled in scratch for the subsets of an
+  arbitrary ZFC set, and nothing is written for `TGSet`, which has no
+  axioms yet (SET-002).
 - **Context:** working notes Q580 to Q584 in
   [NOTES.md](Aim/Topology/Topology/NOTES.md). The design document still
   describes the layout of 29 November 2026 and is updated when this is
