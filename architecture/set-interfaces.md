@@ -231,17 +231,44 @@ exactly the members of either is a theorem of ZFC, from Pairing and Union. No
 theorem about `Aim.Set` is formalized a second time: the general theory stays
 on `Aim.Set`, and a construction proves what its certificate needs.
 
-Two points are settled only when that work starts:
+How far the contract reaches was settled with the user on 21 December 2026
+(working notes Q580 to Q593):
 
-- **How far the contract reaches.** `SetInterface` asks for comprehension
-  over every Lean predicate. For ZFC the certificate is per set: the subsets
-  of a set `A` satisfy the contract, with Separation as comprehension, if
-  Separation is stated over Lean predicates. If ZFC is built on the
-  first-order syntax of LOGIC-001, Separation covers definable predicates
-  only, and the subsets of `A` embed into the typed sets without filling
-  them. NBG's predicative class comprehension has the same split. A weaker
-  contract (extensionality and each operation with its membership lemma) is
-  the likely answer for the first-order case.
+- **A type `X` of the contract corresponds to one set `A` of the
+  construction,** not to the type of all its sets. For a ZFC set `A` the
+  elements are the members of `A` and the sets are the subsets of `A`.
+
+  | Contract | Typed set | ZFC |
+  |---|---|---|
+  | the space | a type `X` | a set `A` |
+  | a set | `S : Set X` | `B ⊆ A` |
+  | `univ` | all of `X` | `A` |
+  | `Sᶜ` | the elements of `X` not in `S` | `A \ B` |
+  | `{x \| p x}` | a predicate on `X` | `{x ∈ A \| p x}`, by Separation |
+
+  So `univ` and `ᶜ` are relative to the space, as in Halmos, *Naive Set
+  Theory*, section 5, and ZFC provides both. ZFC certifies against
+  `SetInterface` once for each set `A`, as the typed set does once for
+  each type `X`. `ZFCSet.lean` states Separation over Lean predicates, so
+  the certificate has full comprehension. The instance compiled in a
+  scratch file; it is not yet in `Satisfies/SetInterface.lean`.
+- **The type `ZFCSet` as a whole is a different thing.** There an element
+  of a set is a set, and it is where sets are built: pairs, `a ∪ {a}`,
+  power sets. It has no universal set and no absolute complement
+  (Enderton, Theorem 2A, p. 22), and no subject asks it for one. It is
+  the universe of a first-order structure (`Language.Structure`), and its
+  subsets are the classes of `Class.lean`.
+- **Classes and universes are outside the contract.** A class is for
+  speaking about the model. A universe is met in category theory, where
+  Lean's levels serve. The axiom of universes belongs to TG as a theory.
+- **If Separation is restated over first-order formulas** (LOGIC-001), it
+  covers definable predicates only, the subsets of `A` embed into the
+  typed sets without filling them, and this point reopens. NBG's
+  predicative class comprehension has the same split.
+
+Not settled: whether the set theorems are restated over the contract so
+that both certificates are used (SET-008).
+
 - **Transfer.** Lean transfers nothing automatically. A theorem wanted in a
   construction is restated there and proved through the certificate.
 

@@ -30661,3 +30661,43 @@ interface. (How Mathlib writes its categories was not read today.)
 
 **Status.** Answered. The reading in part 4 waits for his word. No file
 under `Aim/` changed.
+
+### Q593. Decided: a type `X` of the interface is one ZFC set `A` (21 December 2026)
+
+**Asked by Claude** at the end of Q592: "Do you agree that a type `X` in
+the interface corresponds to one ZFC set `A`, not to all of `ZFCSet`".
+
+**His answer.** "Yes, agreed".
+
+**What is now settled.**
+
+- The space of the contract is a type `X` in the typed construction and
+  a set `A` in ZFC. `univ` is `A`, `Sᶜ` is `A \ S`, comprehension is
+  Separation inside `A`.
+- ZFC certifies against the contract once for each set `A`, as the typed
+  set does once for each type `X`.
+- The external interface keeps `univ` and `ᶜ`.
+
+**What follows, in Claude's wording.** The contract an implementation
+satisfies can be today's `SetInterface`, unchanged. The seven-field core
+of Q582 is not needed as the shared contract; it describes `ZFCSet` as a
+whole, which is a different thing. Classes and universes are outside the
+contract.
+
+**Where it is recorded.** `architecture/set-interfaces.md`, "ZFC, NBG and
+TG (later)": the paragraph "How far the contract reaches" is rewritten as
+settled, with the table. SET-008 carries the decision and what is still
+open.
+
+**Still open.**
+
+1. The complaint that started this (Q581): nothing consumes the
+   certificates. Two models of one contract now exist on paper. Whether
+   the set theorems are restated over the contract, and whether one file
+   is tried first, is not decided.
+2. The ZFC certificate is in a scratch file only. The module comment of
+   `Constructions/ZFCSet/Satisfies/SetInterface.lean` still says the
+   question is not settled. Claude did not edit it: it is under `Aim/`.
+3. What "drop in" means for the Mathlib comparison (Q584).
+
+**Status.** Decided, recorded. No file under `Aim/` changed.

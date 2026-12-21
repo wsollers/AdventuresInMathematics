@@ -887,6 +887,18 @@ Listing an item does not authorize work on it in an unrelated task.
   Lean's levels serve there. Claude's reading, not confirmed: the
   external interface needs nothing ZFC lacks; the counterpart of a type
   `X` is a ZFC set `A`; classes and universes are outside the interface.
+- **Decided (21 December 2026).** Asked "Do you agree that a type `X` in
+  the interface corresponds to one ZFC set `A`, not to all of `ZFCSet`",
+  the user answered "Yes, agreed". Recorded in
+  [the design](architecture/set-interfaces.md#zfc-nbg-and-tg-later). It
+  follows that the contract an implementation satisfies can be today's
+  `SetInterface`: the typed set for each type, ZFC for each set. Still
+  open: whether the set theorems are restated over the contract so that
+  the certificates are used (the original complaint), with a trial on one
+  file first or not; who writes the ZFC certificate into
+  `Constructions/ZFCSet/Satisfies/SetInterface.lean`, whose module
+  comment still says the question is not settled; and what "drop in"
+  means for SET-003.
 - **Context:** working notes Q580 to Q584 in
   [NOTES.md](Aim/Topology/Topology/NOTES.md). The design document still
   describes the layout of 29 November 2026 and is updated when this is
