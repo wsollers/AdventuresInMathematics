@@ -30095,3 +30095,98 @@ say it.
 
 **Status.** His intent, recorded. The reading above is Claude's and not
 confirmed. No Lean file changed.
+
+### Q586. "How does mathlib zfset handle universes?" (21 December 2026)
+
+**Asked** after Q585, where the universal set was to come from a universe
+of TG.
+
+**Read.** The Mathlib in `validation/mathlib/.lake/packages/mathlib`,
+files `Mathlib/SetTheory/ZFC/PSet.lean`, `Basic.lean`, `Class.lean`,
+`VonNeumann.lean`, and `Mathlib/SetTheory/Cardinal/Regular.lean`.
+
+**Short answer.** Mathlib has no axiom of universes and no Grothendieck
+universe for `ZFSet`. It uses Lean's own universe levels: there is one
+type of ZFC sets for each level, `ZFSet.{u}`, and the universal
+collection is a class, which is Lean's typed `Set` over that type.
+
+**1. `ZFSet` is constructed, not axiomatized, once for each level.**
+
+```lean
+inductive PSet : Type (u + 1)
+  | mk (α : Type u) (A : α → PSet) : PSet
+
+def ZFSet : Type (u + 1) :=
+  Quotient PSet.setoid.{u}
+```
+
+A pre-set is a family of pre-sets indexed by a type `α : Type u`. A ZFC
+set is a pre-set up to having the same members. The axioms are theorems:
+`ZFSet.ext`, `notMem_empty`, `mem_pair`, `mem_sUnion`, `mem_powerset`,
+`mem_sep`, `omega_zero`, `regularity`. Separation is over a Lean
+predicate, `p : ZFSet.{u} → Prop`, as in his axiom 6.
+
+So the level `u` is a parameter of the whole theory. `ZFSet.{0}`,
+`ZFSet.{1}`, ... are separate types, each a model of ZFC.
+
+**2. Size is said with `Small`.** The members of any `x : ZFSet.{u}`
+form a type that is `Small.{u}` (`ZFSet.small_coe`). In the other
+direction, a family `f : α → ZFSet.{u}` with `α` small has a set of
+values, `ZFSet.range f`, and a union, `⋃ i, f i`. "Small enough to be a
+set" is a statement about Lean types.
+
+**3. The universal set is a class, and a class is a typed set.**
+
+```lean
+def Class := Set ZFSet
+def Class.univ : Class := Set.univ
+theorem Class.univ_notMem_univ : univ ∉ univ   -- "There is no universal set."
+```
+
+`Class` derives `Union`, `Inter`, `Compl` and `SDiff` from `Set`. So
+`univ` and `ᶜ` live on `Set ZFSet`, the typed set whose element type is
+the type of all ZFC sets, and not on `ZFSet`. A set is coerced to a class
+by `Class.ofSet`. A class lives one level up, in `Type (u + 1)`.
+
+**4. Between levels: almost nothing.** `PSet.lean` has
+
+```lean
+protected def Lift : PSet.{u} → PSet.{max u v}
+def embed : PSet.{max (u + 1) v}
+theorem lift_mem_embed : ∀ x : PSet.{u}, PSet.Lift x ∈ embed
+```
+
+`embed` is the whole of level `u` as one pre-set of a higher level, which
+is what a universe of TG would be. It stops there: no version for
+`ZFSet`, no theorem that `embed` is closed under the set operations, and
+no use of `Lift` or `embed` anywhere else in Mathlib (searched).
+
+**5. What stands in for universes inside one level.** The von Neumann
+hierarchy `V_ o`, for `o : Ordinal.{u}`, with `⋃ o, V_ o = Class.univ`
+(`VonNeumann.lean`). And `Cardinal.IsInaccessible.univ`: the cardinal of
+level `u`, seen from a higher level, is strongly inaccessible. That is
+the fact behind "a Lean universe is a Grothendieck universe", stated for
+cardinals and not for sets. Nothing named Grothendieck or Tarski occurs
+under `Mathlib/SetTheory` in this sense.
+
+**Against his plan (Q585).**
+
+| | Mathlib | His `ZFCSet` and `TGSet` |
+|---|---|---|
+| The sets | constructed from Lean types | `axiom ZFCSet : Type`, axioms stated |
+| A universe | a Lean level `u`, outside the theory | a set `U`, inside the theory, from Tarski's axiom |
+| `univ`, `ᶜ` | on `Class = Set ZFSet` | on the subsets of `U` (Q585) |
+| A bigger universe | `ZFSet.{u+1}`; the step is `PSet.embed`, undeveloped | the axiom applied to `U` |
+
+Two things follow for SET-008; both are Claude's observations.
+
+1. Mathlib's `Class` is the full set contract for ZFC with no universe
+   at all: elements are all the sets, a "set" of the contract is a
+   class. With his names that is `Aim.Set ZFCSet`, and its certificate
+   is the typed one he already has. The cost is that a set of the
+   contract is then a class and not a `ZFCSet`.
+2. Mathlib gives no model for the axiom of universes to copy. On his
+   axiomatic route the universe is one more axiom on `TGSet`, stated in
+   the theory.
+
+**Status.** Answered. No file other than these notes changed.
