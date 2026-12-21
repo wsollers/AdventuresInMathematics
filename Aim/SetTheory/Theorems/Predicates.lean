@@ -6,14 +6,16 @@ namespace Aim.Set
 
 universe u
 
+variable {X : Type u} [SetModel X]
+
 /-- The chosen element of a nonempty set belongs to that set. -/
-theorem Nonempty.some_mem {X : Type u} {S : Set X}
+theorem Nonempty.some_mem {S : Set X}
     (hS : S.Nonempty) : hS.some ∈ S := by
   have chosen := Classical.choose_spec hS
   exact chosen
 
 /-- Disjointness is symmetric. -/
-theorem Disjoint.symm {X : Type u} {S T : Set X}
+theorem Disjoint.symm {S T : Set X}
     (h : Disjoint S T) : Disjoint T S := by
   intro x
   intro hit
@@ -21,7 +23,7 @@ theorem Disjoint.symm {X : Type u} {S T : Set X}
   exact (h x his) hit
 
 /-- Overlap is symmetric. -/
-theorem Overlaps.symm {X : Type u} {S T : Set X}
+theorem Overlaps.symm {S T : Set X}
     (h : Overlaps S T) : Overlaps T S := by
   unfold Overlaps
   unfold Overlaps at h
@@ -29,7 +31,7 @@ theorem Overlaps.symm {X : Type u} {S T : Set X}
   exact ⟨x, ht, hs⟩
 
 /-- Partial overlap is symmetric. -/
-theorem PartiallyOverlaps.symm {X : Type u} {S T : Set X}
+theorem PartiallyOverlaps.symm {S T : Set X}
     (h : PartiallyOverlaps S T) : PartiallyOverlaps T S := by
   obtain ⟨hov, hS, hT⟩ := h
   constructor
@@ -40,7 +42,7 @@ theorem PartiallyOverlaps.symm {X : Type u} {S T : Set X}
     sorry
 
 /-- Disjointness is the absence of overlap. -/
-theorem disjoint_iff_not_overlaps {X : Type u} (S T : Set X) :
+theorem disjoint_iff_not_overlaps (S T : Set X) :
     Disjoint S T ↔ ¬ Overlaps S T := by
   sorry
 

@@ -11,8 +11,10 @@ namespace Set
 
 universe u v
 
+variable {X : Type u} [SetModel X]
+
 /-- Union is commutative. -/
-theorem union_comm {X : Type u} (S T : Set X) :
+theorem union_comm (S T : Set X) :
     S ∪ T = T ∪ S := by
   apply Set.ext
   intro x
@@ -41,7 +43,7 @@ theorem union_comm {X : Type u} (S T : Set X) :
       exact hxS
 
 /-- Union is associative. -/
-theorem union_assoc {X : Type u} (S T U : Set X) :
+theorem union_assoc (S T U : Set X) :
     (S ∪ T) ∪ U = S ∪ (T ∪ U) := by
   apply Set.ext
   intro x
@@ -71,7 +73,7 @@ theorem union_assoc {X : Type u} (S T U : Set X) :
     . exact Or.inr hxU
 
 /-- Union is idempotent. -/
-theorem union_self {X : Type u} (S : Set X) :
+theorem union_self (S : Set X) :
     S ∪ S = S := by
   apply Set.ext
   intro x
@@ -91,7 +93,7 @@ theorem union_self {X : Type u} (S : Set X) :
     exact hxS
 
 /-- Inter is commutative. -/
-theorem inter_comm {X : Type u} (S T : Set X) :
+theorem inter_comm (S T : Set X) :
     S ∩ T = T ∩ S := by
   apply Set.ext
   intro x
@@ -112,7 +114,7 @@ theorem inter_comm {X : Type u} (S T : Set X) :
     exact hxST
 
 /-- Inter is associative. -/
-theorem inter_assoc {X : Type u} (S T U : Set X) :
+theorem inter_assoc (S T U : Set X) :
     (S ∩ T) ∩ U = S ∩ (T ∩ U) := by
   apply Set.ext
   intro x
@@ -135,7 +137,7 @@ theorem inter_assoc {X : Type u} (S T U : Set X) :
     exact hgoal
 
 /-- Inter is idempotent. -/
-theorem inter_self {X : Type u} (S : Set X) :
+theorem inter_self (S : Set X) :
     S ∩ S = S := by
   apply Set.ext
   intro x
@@ -155,7 +157,7 @@ theorem inter_self {X : Type u} (S : Set X) :
       exact hxS
 
 /-- Empty is a right identity for union. -/
-theorem union_empty {X : Type u} (S : Set X) :
+theorem union_empty (S : Set X) :
     S ∪ ∅ = S := by
   apply Set.ext
   intro x
@@ -167,7 +169,7 @@ theorem union_empty {X : Type u} (S : Set X) :
     . -- case x ∈ S
       exact hxS
     . -- case x ∈ ∅: impossible
-      contradiction
+      exact False.elim (notMem_empty hxEmpty)
   . -- (⇐) an element of S is in S ∪ ∅
     intro hxS
     rewrite [mem_union_iff]
@@ -175,7 +177,7 @@ theorem union_empty {X : Type u} (S : Set X) :
     exact hxS
 
 /-- Empty is a left identity for union. -/
-theorem empty_union {X : Type u} (S : Set X) :
+theorem empty_union (S : Set X) :
     ∅ ∪ S = S := by
   apply Set.ext
   intro x
@@ -185,7 +187,7 @@ theorem empty_union {X : Type u} (S : Set X) :
     rw [mem_union_iff] at hx
     rcases hx with hxEmpty | hxS
     . -- case x ∈ ∅: impossible
-      contradiction
+      exact False.elim (notMem_empty hxEmpty)
     . -- case x ∈ S
       exact hxS
   . -- (⇐) an element of S is in ∅ ∪ S
@@ -195,13 +197,14 @@ theorem empty_union {X : Type u} (S : Set X) :
     exact hxS
 
 /-- Universal is a right identity for intersection. -/
-theorem inter_univ {X : Type u} (S : Set X) :
+theorem inter_univ (S : Set X) :
     S ∩ univ = S := by
   apply Set.ext
   intro x
   constructor
   . -- (⇒) take the first membership
     intro hx
+    rw [mem_inter_iff] at hx
     obtain ⟨hxS, hxUniv⟩ := hx
     exact hxS
   . -- (⇐) every element is in univ
@@ -215,7 +218,7 @@ theorem inter_univ {X : Type u} (S : Set X) :
       apply mem_univ
 
 /-- Universal is a left identity for intersection. -/
-theorem univ_inter {X : Type u} (S : Set X) :
+theorem univ_inter (S : Set X) :
     univ ∩ S = S := by
   apply Set.ext
   intro x
@@ -228,19 +231,19 @@ theorem univ_inter {X : Type u} (S : Set X) :
   . -- (⇐) every element is in univ
     intro hxS
     rw [mem_inter_iff]
-    have hxUniv : x ∈ univ := trivial
+    have hxUniv : x ∈ univ := mem_univ
     have hgoal := And.intro hxUniv hxS
     exact hgoal
 
 /-- Union with universal is universal. -/
-theorem union_univ {X : Type u} (S : Set X) :
+theorem union_univ (S : Set X) :
     S ∪ univ = univ := by
   apply Set.ext
   intro x
   constructor
   . -- (⇒) every element is in univ
     intro hx
-    trivial
+    exact mem_univ
   . -- (⇐) x ∈ univ is the right-hand part
     intro hxUniv
     rw [mem_union_iff]
@@ -248,7 +251,7 @@ theorem union_univ {X : Type u} (S : Set X) :
     exact hxUniv
 
 /-- Universal union a set is universal. -/
-theorem univ_union {X : Type u} (S : Set X) :
+theorem univ_union (S : Set X) :
     univ ∪ S = univ := by
   apply Set.ext
   intro x
@@ -256,7 +259,7 @@ theorem univ_union {X : Type u} (S : Set X) :
   constructor
   . -- (⇒) every element is in univ
     intro hx
-    have hxUniv : x ∈ univ := trivial
+    have hxUniv : x ∈ univ := mem_univ
     exact hxUniv
   . -- (⇐) x ∈ univ is the left-hand part
     intro hxUniv
@@ -264,7 +267,7 @@ theorem univ_union {X : Type u} (S : Set X) :
     exact hxUniv
 
 /-- Intersection with empty is empty. -/
-theorem inter_empty {X : Type u} (S : Set X) :
+theorem inter_empty (S : Set X) :
     S ∩ ∅ = ∅ := by
   apply Set.ext
   intro x
@@ -277,16 +280,17 @@ theorem inter_empty {X : Type u} (S : Set X) :
   . -- (⇐) nothing is in ∅
     intro hxEmpty
     rw [mem_inter_iff]
-    contradiction
+    exact False.elim (notMem_empty hxEmpty)
 
 /-- Empty intersect a set is empty. -/
-theorem empty_inter {X : Type u} (S : Set X) :
+theorem empty_inter (S : Set X) :
     ∅ ∩ S = ∅ := by
   apply Set.ext
   intro x
   constructor
   . -- (⇒) take the membership in ∅
     intro hx
+    rw [mem_inter_iff] at hx
     obtain ⟨hxEmpty, hxS⟩ := hx
 
     exact hxEmpty
@@ -297,10 +301,10 @@ theorem empty_inter {X : Type u} (S : Set X) :
     . -- x ∈ ∅
       exact hxEmpty
     . -- x ∈ S: nothing is in ∅
-      contradiction
+      exact False.elim (notMem_empty hxEmpty)
 
 /-- Union absorbs intersection. -/
-theorem union_inter_self {X : Type u} (S T : Set X) :
+theorem union_inter_self (S T : Set X) :
     S ∪ (S ∩ T) = S := by
     apply Set.ext
     intro x
@@ -322,7 +326,7 @@ theorem union_inter_self {X : Type u} (S T : Set X) :
         exact hxS
 
 /-- Intersection absorbs union. -/
-theorem inter_union_self {X : Type u} (S T : Set X) :
+theorem inter_union_self (S T : Set X) :
     S ∩ (S ∪ T) = S := by
   apply Set.ext
   intro x
@@ -343,7 +347,7 @@ theorem inter_union_self {X : Type u} (S T : Set X) :
       exact hxS
 
 /-- Intersection distributes over union on the left. -/
-theorem inter_union_distrib_left {X : Type u} (S T U : Set X) :
+theorem inter_union_distrib_left (S T U : Set X) :
     S ∩ (T ∪ U) = (S ∩ T) ∪ (S ∩ U) := by
   apply Set.ext
   intro x
@@ -375,7 +379,7 @@ theorem inter_union_distrib_left {X : Type u} (S T U : Set X) :
       exact And.intro hxS (Or.inr hxU)
 
 /-- Intersection distributes over union on the right. -/
-theorem inter_union_distrib_right {X : Type u} (S T U : Set X) :
+theorem inter_union_distrib_right (S T U : Set X) :
     (S ∪ T) ∩ U = (S ∩ U) ∪ (T ∩ U) := by
   apply Set.ext
   intro x
@@ -407,7 +411,7 @@ theorem inter_union_distrib_right {X : Type u} (S T U : Set X) :
       exact And.intro (Or.inr hxT) hxU
 
 /-- Union distributes over intersection on the left. -/
-theorem union_inter_distrib_left {X : Type u} (S T U : Set X) :
+theorem union_inter_distrib_left (S T U : Set X) :
     S ∪ (T ∩ U) = (S ∪ T) ∩ (S ∪ U) := by
   apply Set.ext
   intro x
@@ -427,7 +431,7 @@ theorem union_inter_distrib_left {X : Type u} (S T U : Set X) :
       · exact Or.inr (And.intro hxT hxU)
 
 /-- Union distributes over intersection on the right. -/
-theorem union_inter_distrib_right {X : Type u} (S T U : Set X) :
+theorem union_inter_distrib_right (S T U : Set X) :
     (S ∩ T) ∪ U = (S ∪ U) ∩ (T ∪ U) := by
   rw [union_comm (S ∩ T) U]
   rw [union_inter_distrib_left]

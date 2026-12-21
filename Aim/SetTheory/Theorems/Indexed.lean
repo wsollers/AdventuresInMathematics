@@ -13,10 +13,12 @@ namespace Aim
 
 universe u v
 
+variable {X : Type u} [SetModel X]
+
 namespace Set
 
 /-- Every member lies in the indexed union. -/
-theorem subset_iUnion {X : Type u} {I : Type v} (F : Family I X) (i : I) :
+theorem subset_iUnion {I : Type v} (F : Family I X) (i : I) :
     F i ⊆ (⋃ j, F j) := by
   rw [Set.subset_def]
   intro x hxF
@@ -25,7 +27,7 @@ theorem subset_iUnion {X : Type u} {I : Type v} (F : Family I X) (i : I) :
   exact hxF
 
 /-- An indexed union lies in a set exactly when every member does. -/
-theorem iUnion_subset_iff {X : Type u} {I : Type v} {F : Family I X} {T : Set X} :
+theorem iUnion_subset_iff {I : Type v} {F : Family I X} {T : Set X} :
     (⋃ i, F i) ⊆ T ↔ ∀ i, F i ⊆ T := by
   constructor
   . --
@@ -48,7 +50,7 @@ theorem iUnion_subset_iff {X : Type u} {I : Type v} {F : Family I X} {T : Set X}
     exact hFT hxF
 
 /-- The indexed intersection lies in each member. -/
-theorem iInter_subset {X : Type u} {I : Type v} (F : Family I X) (i : I) :
+theorem iInter_subset {I : Type v} (F : Family I X) (i : I) :
     (⋂ j, F j) ⊆ F i := by
   rw [subset_def]
   intro x hxJ
@@ -57,7 +59,7 @@ theorem iInter_subset {X : Type u} {I : Type v} (F : Family I X) (i : I) :
   exact hF
 
 /-- A set lies in an indexed intersection exactly when it lies in each member. -/
-theorem subset_iInter_iff {X : Type u} {I : Type v} {F : Family I X} {S : Set X} :
+theorem subset_iInter_iff {I : Type v} {F : Family I X} {S : Set X} :
     S ⊆ (⋂ i, F i) ↔ ∀ i, S ⊆ F i := by
   constructor
   . --
@@ -82,7 +84,7 @@ theorem subset_iInter_iff {X : Type u} {I : Type v} {F : Family I X} {S : Set X}
 
 
 /-- Indexed union preserves pointwise inclusion. -/
-theorem iUnion_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : ∀ i, F i ⊆ G i) :
+theorem iUnion_mono {I : Type v} {F G : Family I X} (hFG : ∀ i, F i ⊆ G i) :
     (⋃ i, F i) ⊆ (⋃ i, G i) := by
   rw [Set.subset_def]
   intro x hxF
@@ -96,7 +98,7 @@ theorem iUnion_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : ∀ i, F
   exact fg
 
 /-- Indexed intersection preserves pointwise inclusion. -/
-theorem iInter_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : ∀ i, F i ⊆ G i) :
+theorem iInter_mono {I : Type v} {F G : Family I X} (hFG : ∀ i, F i ⊆ G i) :
     (⋂ i, F i) ⊆ (⋂ i, G i) := by
   rw [Set.subset_def]
   intro x hxF
@@ -110,7 +112,7 @@ theorem iInter_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : ∀ i, F
   exact gg
 
 /-- A union over an empty index type is empty. -/
-theorem iUnion_eq_empty_of_isEmpty {X : Type u} {I : Type v} (F : Family I X) (hI : ∀ i : I, False) :
+theorem iUnion_eq_empty_of_isEmpty {I : Type v} (F : Family I X) (hI : ∀ _i : I, False) :
     (⋃ i, F i) = ∅ := by
   apply Set.ext
   intro x
@@ -122,18 +124,18 @@ theorem iUnion_eq_empty_of_isEmpty {X : Type u} {I : Type v} (F : Family I X) (h
     exact False.elim (hI i)
   . --
     intro hx0
-    contradiction -- x / hx0 having a witness and the witness being an element of 0
+    exact False.elim (notMem_empty hx0)
 
 
 /-- An intersection over an empty index type is universal. -/
-theorem iInter_eq_univ_of_isEmpty {X : Type u} {I : Type v} (F : Family I X) (hI : ∀ i : I, False) :
+theorem iInter_eq_univ_of_isEmpty {I : Type v} (F : Family I X) (hI : ∀ _i : I, False) :
     (⋂ i, F i) = univ := by
   apply Set.ext
   intro x
   constructor
   . --
     intro hxFI
-    trivial
+    exact mem_univ
   . --
     intro x
     rw [mem_iInter_iff]
@@ -142,7 +144,7 @@ theorem iInter_eq_univ_of_isEmpty {X : Type u} {I : Type v} (F : Family I X) (hI
     contradiction
 
 /-- Intersection distributes over arbitrary union. -/
-theorem inter_iUnion {X : Type u} {I : Type v} (S : Set X) (F : Family I X) :
+theorem inter_iUnion {I : Type v} (S : Set X) (F : Family I X) :
     S ∩ (⋃ i, F i) = (⋃ i, S ∩ F i) := by
   apply Set.ext
   intro x
@@ -156,7 +158,7 @@ theorem inter_iUnion {X : Type u} {I : Type v} (S : Set X) (F : Family I X) :
     rw [mem_iUnion_iff]
     refine ⟨i, ?_⟩
     have hans := And.intro hxS hxF
-    exact hans -- omfg lost too many brain cells trying to remember this identity
+    exact mem_inter_iff.mpr hans -- omfg lost too many brain cells trying to remember this identity
   . --
     intro hxSIF
     rw [mem_iUnion_iff] at hxSIF
@@ -173,7 +175,7 @@ theorem inter_iUnion {X : Type u} {I : Type v} (S : Set X) (F : Family I X) :
       exact hxF
 
 /-- Union distributes over arbitrary intersection (classical). -/
-theorem union_iInter {X : Type u} {I : Type v} (S : Set X) (F : Family I X) :
+theorem union_iInter {I : Type v} (S : Set X) (F : Family I X) :
     S ∪ (⋂ i, F i) = (⋂ i, S ∪ F i) := by
   apply Set.ext
   intro x
@@ -213,7 +215,7 @@ theorem union_iInter {X : Type u} {I : Type v} (S : Set X) (F : Family I X) :
 
 
 /-- Indexed De Morgan: complement of a union is the intersection of complements. -/
-theorem compl_iUnion {X : Type u} {I : Type v} (F : Family I X) :
+theorem compl_iUnion {I : Type v} (F : Family I X) :
     (⋃ i, F i)ᶜ = (⋂ i, (F i)ᶜ) := by
   apply Set.ext
   intro x
@@ -234,11 +236,10 @@ theorem compl_iUnion {X : Type u} {I : Type v} (F : Family I X) :
     intro hxUI
     rw [mem_iUnion_iff] at hxUI
     obtain ⟨i, hi⟩ := hxUI
-    have gg := hIF i
-    contradiction
+    exact mem_compl_iff.mp (hIF i) hi
 
 /-- Indexed De Morgan: complement of an intersection is the union of complements (classical). -/
-theorem compl_iInter {X : Type u} {I : Type v} (F : Family I X) :
+theorem compl_iInter {I : Type v} (F : Family I X) :
     (⋂ i, F i)ᶜ = (⋃ i, (F i)ᶜ) := by
   apply Set.ext
   intro x
@@ -248,7 +249,8 @@ theorem compl_iInter {X : Type u} {I : Type v} (F : Family I X) :
     rw [Set.mem_iUnion_iff]
     rw [mem_compl_iff] at hxInComplement
     rw [mem_iInter_iff] at hxInComplement
-    exact Classical.not_forall.mp hxInComplement
+    obtain ⟨i, hx⟩ := Classical.not_forall.mp hxInComplement
+    exact ⟨i, mem_compl_iff.mpr hx⟩
   . --
     intro hxIF
     rw [mem_compl_iff]
@@ -261,7 +263,7 @@ theorem compl_iInter {X : Type u} {I : Type v} (F : Family I X) :
     contradiction
 
 /-- Every member of a collection lies in its union. -/
-theorem subset_sUnion {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
+theorem subset_sUnion [SetModel (Set X)] {C : Collection X} {S : Set X} (hS : S ∈ C) :
     S ⊆ ⋃₀ C := by
   rw [subset_def]
   intro x hx
@@ -269,7 +271,7 @@ theorem subset_sUnion {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C)
   exact ⟨S, hS, hx⟩
 
 /-- A collection union lies in a set exactly when every member does. -/
-theorem sUnion_subset_iff {X : Type u} {C : Collection X} {T : Set X} :
+theorem sUnion_subset_iff [SetModel (Set X)] {C : Collection X} {T : Set X} :
     ⋃₀ C ⊆ T ↔ ∀ S, S ∈ C → S ⊆ T := by
   constructor
   . -- (⇒) a member lies in the union, and the union lies in T
@@ -286,7 +288,7 @@ theorem sUnion_subset_iff {X : Type u} {C : Collection X} {T : Set X} :
     exact mem_of_mem_of_subset hxS hST
 
 /-- A collection intersection lies in each member. -/
-theorem sInter_subset {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
+theorem sInter_subset [SetModel (Set X)] {C : Collection X} {S : Set X} (hS : S ∈ C) :
     ⋂₀ C ⊆ S := by
   rw [subset_def]
   intro x hx
@@ -294,7 +296,7 @@ theorem sInter_subset {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C)
   exact hx S hS
 
 /-- A set lies in a collection intersection exactly when it lies in every member. -/
-theorem subset_sInter_iff {X : Type u} {C : Collection X} {S : Set X} :
+theorem subset_sInter_iff [SetModel (Set X)] {C : Collection X} {S : Set X} :
     S ⊆ ⋂₀ C ↔ ∀ T, T ∈ C → S ⊆ T := by
   constructor
   . -- (⇒) S lies in the intersection, and the intersection lies in each member
@@ -311,7 +313,7 @@ theorem subset_sInter_iff {X : Type u} {C : Collection X} {S : Set X} :
     exact mem_of_mem_of_subset hx hST
 
 /-- Adding sets enlarges their union. -/
-theorem sUnion_mono {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
+theorem sUnion_mono [SetModel (Set X)] {C D : Collection X} (hCD : C ⊆ D) :
     ⋃₀ C ⊆ ⋃₀ D := by
   rw [sUnion_subset_iff]
   intro S hS
@@ -319,7 +321,7 @@ theorem sUnion_mono {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
   exact subset_sUnion hSD
 
 /-- Adding sets shrinks their intersection. -/
-theorem sInter_anti {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
+theorem sInter_anti [SetModel (Set X)] {C D : Collection X} (hCD : C ⊆ D) :
     ⋂₀ D ⊆ ⋂₀ C := by
   rw [subset_sInter_iff]
   intro S hS
@@ -327,7 +329,7 @@ theorem sInter_anti {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
   exact sInter_subset hSD
 
 /-- The union of the empty collection is empty. -/
-theorem sUnion_empty {X : Type u}  :
+theorem sUnion_empty [SetModel (Set X)] :
     ⋃₀ (∅ : Collection X) = ∅ := by
   apply Set.ext
   intro x
@@ -336,31 +338,30 @@ theorem sUnion_empty {X : Type u}  :
     intro hxU0
     rw [mem_sUnion_iff] at hxU0
     obtain ⟨hSX, hh⟩ := hxU0
-    have gg := hh.left
-    contradiction
+    exact False.elim (notMem_empty hh.left)
   . --
     intro hx0
     rw [mem_sUnion_iff]
-    contradiction -- ∃ S, S ∈ 0
+    exact False.elim (notMem_empty hx0)
 
 /-- The intersection of the empty collection is universal. -/
-theorem sInter_empty {X : Type u}  :
+theorem sInter_empty [SetModel (Set X)] :
     ⋂₀ (∅ : Collection X) = univ := by
   apply Set.ext
   intro x
   constructor
   . --
     intro hx0
-    trivial -- x in univ guaranteed
+    exact mem_univ
   . --
     intro hxU
     rw [mem_sInter_iff]
     intro S hS0
-    contradiction
+    exact False.elim (notMem_empty hS0)
 
 /-- The intersection of the collection whose members are `S` and `T` is
 `S ∩ T`. -/
-theorem sInter_pair {X : Type u} (S T : Set X) :
+theorem sInter_pair [SetModel (Set X)] (S T : Set X) :
     ⋂₀ ({S, T} : Collection X) = S ∩ T := by
   apply Set.ext
   intro x
@@ -381,7 +382,7 @@ theorem sInter_pair {X : Type u} (S T : Set X) :
       apply_assumption
       rw [mem_insert_iff]
       right
-      trivial
+      rw [mem_singleton_iff]
   . --
     intro hxST
     rw [mem_sInter_iff]
@@ -394,12 +395,13 @@ theorem sInter_pair {X : Type u} (S T : Set X) :
       rw [lhs]
       exact hxST.1
     . --
+      rw [mem_singleton_iff] at rhs
       rw [rhs]
       exact hxST.2
 
 
 /-- Forgetting the indices preserves the union. -/
-theorem sUnion_range {X : Type u} {I : Type v} (F : Family I X) :
+theorem sUnion_range [SetModel (Set X)] {I : Type v} (F : Family I X) :
     ⋃₀ (Family.range F) = (⋃ i, F i) := by
   apply Set.ext
   intro x
@@ -428,7 +430,7 @@ theorem sUnion_range {X : Type u} {I : Type v} (F : Family I X) :
       exact hI
 
 /-- Forgetting the indices preserves the intersection. -/
-theorem sInter_range {X : Type u} {I : Type v} (F : Family I X) :
+theorem sInter_range [SetModel (Set X)] {I : Type v} (F : Family I X) :
     ⋂₀ (Family.range F) = (⋂ i, F i) := by
   apply Set.ext
   intro x
@@ -454,7 +456,7 @@ theorem sInter_range {X : Type u} {I : Type v} (F : Family I X) :
 -- ## Two collections (Enderton, chapter 2, exercises 21 and 22, p. 32)
 
 /-- The union of two collections taken together is the union of their unions. -/
-theorem sUnion_union {X : Type u} (C D : Collection X) :
+theorem sUnion_union [SetModel (Set X)] (C D : Collection X) :
     ⋃₀ (C ∪ D) = ⋃₀ C ∪ ⋃₀ D := by
   apply Set.ext
   intro x
@@ -496,7 +498,7 @@ theorem sUnion_union {X : Type u} (C D : Collection X) :
 
 /-- The intersection of two collections taken together is the intersection of
 their intersections. -/
-theorem sInter_union {X : Type u} (C D : Collection X) :
+theorem sInter_union [SetModel (Set X)] (C D : Collection X) :
     ⋂₀ (C ∪ D) = ⋂₀ C ∩ ⋂₀ D := by
   apply Set.ext
   intro x
@@ -541,7 +543,7 @@ theorem sInter_union {X : Type u} (C D : Collection X) :
 -- ## Two indices
 
 /-- Two indexed unions can be taken in either order. -/
-theorem iUnion_comm {X : Type u} {I J : Type v} (F : I → J → Set X) :
+theorem iUnion_comm {I J : Type v} (F : I → J → Set X) :
     (⋃ i, ⋃ j, F i j) = (⋃ j, ⋃ i, F i j) := by
   apply Set.ext
   intro x
@@ -570,7 +572,7 @@ theorem iUnion_comm {X : Type u} {I J : Type v} (F : I → J → Set X) :
     exact hF
 
 /-- Two indexed intersections can be taken in either order. -/
-theorem iInter_comm {X : Type u} {I J : Type v} (F : I → J → Set X) :
+theorem iInter_comm {I J : Type v} (F : I → J → Set X) :
     (⋂ i, ⋂ j, F i j) = (⋂ j, ⋂ i, F i j) := by
   apply Set.ext
   intro x
@@ -600,7 +602,7 @@ theorem iInter_comm {X : Type u} {I J : Type v} (F : I → J → Set X) :
 
 /-- A union of intersections lies in the intersection of the unions. The
 reverse inclusion fails in general. -/
-theorem iUnion_iInter_subset {X : Type u} {I J : Type v} (F : I → J → Set X) :
+theorem iUnion_iInter_subset {I J : Type v} (F : I → J → Set X) :
     (⋃ i, ⋂ j, F i j) ⊆ (⋂ j, ⋃ i, F i j) := by
   intro x
   intro h
@@ -624,44 +626,44 @@ Each name refers back to the corresponding set theorem above.
 
 namespace Collection
 
-theorem subset_unionAll {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
+theorem subset_unionAll [SetModel (Set X)] {C : Collection X} {S : Set X} (hS : S ∈ C) :
     S ⊆ ⋃₀ C := by
   exact Set.subset_sUnion hS
 
-theorem unionAll_subset_iff {X : Type u} {C : Collection X} {T : Set X} :
+theorem unionAll_subset_iff [SetModel (Set X)] {C : Collection X} {T : Set X} :
     ⋃₀ C ⊆ T ↔ ∀ S, S ∈ C → S ⊆ T := by
   exact Set.sUnion_subset_iff
 
-theorem interAll_subset {X : Type u} {C : Collection X} {S : Set X} (hS : S ∈ C) :
+theorem interAll_subset [SetModel (Set X)] {C : Collection X} {S : Set X} (hS : S ∈ C) :
     ⋂₀ C ⊆ S := by
   exact Set.sInter_subset hS
 
-theorem subset_interAll_iff {X : Type u} {C : Collection X} {T : Set X} :
+theorem subset_interAll_iff [SetModel (Set X)] {C : Collection X} {T : Set X} :
     T ⊆ ⋂₀ C ↔ ∀ S, S ∈ C → T ⊆ S := by
   exact Set.subset_sInter_iff
 
-theorem unionAll_mono {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
+theorem unionAll_mono [SetModel (Set X)] {C D : Collection X} (hCD : C ⊆ D) :
     ⋃₀ C ⊆ ⋃₀ D := by
   exact Set.sUnion_mono hCD
 
-theorem interAll_anti {X : Type u} {C D : Collection X} (hCD : C ⊆ D) :
+theorem interAll_anti [SetModel (Set X)] {C D : Collection X} (hCD : C ⊆ D) :
     ⋂₀ D ⊆ ⋂₀ C := by
   exact Set.sInter_anti hCD
 
-theorem unionAll_empty {X : Type u} : ⋃₀ (∅ : Collection X) = ∅ := by
+theorem unionAll_empty [SetModel (Set X)] : ⋃₀ (∅ : Collection X) = ∅ := by
   exact Set.sUnion_empty
 
-theorem interAll_empty {X : Type u} : ⋂₀ (∅ : Collection X) = Set.univ := by
+theorem interAll_empty [SetModel (Set X)] : ⋂₀ (∅ : Collection X) = Set.univ := by
   exact Set.sInter_empty
 
-theorem interAll_pair {X : Type u} (S T : Set X) : ⋂₀ ({S, T} : Collection X) = S ∩ T := by
+theorem interAll_pair [SetModel (Set X)] (S T : Set X) : ⋂₀ ({S, T} : Collection X) = S ∩ T := by
   exact Set.sInter_pair S T
 
-theorem unionAll_union {X : Type u} (C D : Collection X) :
+theorem unionAll_union [SetModel (Set X)] (C D : Collection X) :
     ⋃₀ (C ∪ D) = ⋃₀ C ∪ ⋃₀ D := by
   exact Set.sUnion_union C D
 
-theorem interAll_union {X : Type u} (C D : Collection X) :
+theorem interAll_union [SetModel (Set X)] (C D : Collection X) :
     ⋂₀ (C ∪ D) = ⋂₀ C ∩ ⋂₀ D := by
   exact Set.sInter_union C D
 
@@ -669,43 +671,43 @@ end Collection
 
 namespace Family
 
-theorem subset_unionAll {X : Type u} {I : Type v} (F : Family I X) (i : I) :
+theorem subset_unionAll {I : Type v} (F : Family I X) (i : I) :
     F i ⊆ (⋃ j, F j) := by
   exact Set.subset_iUnion F i
 
-theorem unionAll_subset_iff {X : Type u} {I : Type v} {F : Family I X} {T : Set X} :
+theorem unionAll_subset_iff {I : Type v} {F : Family I X} {T : Set X} :
     (⋃ i, F i) ⊆ T ↔ ∀ i, F i ⊆ T := by
   exact Set.iUnion_subset_iff
 
-theorem interAll_subset {X : Type u} {I : Type v} (F : Family I X) (i : I) :
+theorem interAll_subset {I : Type v} (F : Family I X) (i : I) :
     (⋂ j, F j) ⊆ F i := by
   exact Set.iInter_subset F i
 
-theorem subset_interAll_iff {X : Type u} {I : Type v} {F : Family I X} {S : Set X} :
+theorem subset_interAll_iff {I : Type v} {F : Family I X} {S : Set X} :
     S ⊆ (⋂ i, F i) ↔ ∀ i, S ⊆ F i := by
   exact Set.subset_iInter_iff
 
-theorem unionAll_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : F ⊆ G) :
+theorem unionAll_mono {I : Type v} {F G : Family I X} (hFG : F ⊆ G) :
     (⋃ i, F i) ⊆ (⋃ i, G i) := by
   exact Set.iUnion_mono hFG
 
-theorem interAll_mono {X : Type u} {I : Type v} {F G : Family I X} (hFG : F ⊆ G) :
+theorem interAll_mono {I : Type v} {F G : Family I X} (hFG : F ⊆ G) :
     (⋂ i, F i) ⊆ (⋂ i, G i) := by
   exact Set.iInter_mono hFG
 
-theorem compl_unionAll {X : Type u} {I : Type v} (F : Family I X) :
+theorem compl_unionAll {I : Type v} (F : Family I X) :
     (⋃ i, F i)ᶜ = (⋂ i, (F i)ᶜ) := by
   exact Set.compl_iUnion F
 
-theorem compl_interAll {X : Type u} {I : Type v} (F : Family I X) :
+theorem compl_interAll {I : Type v} (F : Family I X) :
     (⋂ i, F i)ᶜ = (⋃ i, (F i)ᶜ) := by
   exact Set.compl_iInter F
 
-theorem unionAll_range {X : Type u} {I : Type v} (F : Family I X) :
+theorem unionAll_range [SetModel (Set X)] {I : Type v} (F : Family I X) :
     ⋃₀ (Family.range F) = (⋃ i, F i) := by
   exact Set.sUnion_range F
 
-theorem interAll_range {X : Type u} {I : Type v} (F : Family I X) :
+theorem interAll_range [SetModel (Set X)] {I : Type v} (F : Family I X) :
     ⋂₀ (Family.range F) = (⋂ i, F i) := by
   exact Set.sInter_range F
 

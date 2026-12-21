@@ -163,12 +163,12 @@ theorem prime_dvd_prime_iff_eq {N : Type u} [NaturalNumbers N] {p q : N}
 
 /-- Every natural number greater than `1` has a least divisor greater
 than `1`. -/
-theorem exists_isLeast_one_lt_dvd {N : Type u} [NaturalNumbers N] {n : N}
+theorem exists_isLeast_one_lt_dvd {N : Type u} [SetModel N] [NaturalNumbers N] {n : N}
     (h : 1 < n) : ∃ p : N, IsLeast {m : N | 1 < m ∧ m ∣ n} p := by
   sorry
 
 /-- The least divisor greater than `1` is prime. -/
-theorem prime_of_isLeast_one_lt_dvd {N : Type u} [NaturalNumbers N] {n p : N}
+theorem prime_of_isLeast_one_lt_dvd {N : Type u} [SetModel N] [NaturalNumbers N] {n p : N}
     (h : IsLeast {m : N | 1 < m ∧ m ∣ n} p) : Prime p := by
   sorry
 

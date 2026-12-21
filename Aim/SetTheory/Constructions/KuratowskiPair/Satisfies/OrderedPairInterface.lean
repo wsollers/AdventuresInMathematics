@@ -13,8 +13,10 @@ namespace Aim
 
 universe u
 
+variable {X : Type u} [SetModel X] [SetModel (Set X)]
+
 /-- The Kuratowski pair supplies the ordered pair contract. -/
-instance {X : Type u} : OrderedPairInterface X X (Collection X) where
+instance : OrderedPairInterface X X (Collection X) where
   pair := Set.kuratowskiPair
   pair_eq_pair_iff := by
     intro a c b d

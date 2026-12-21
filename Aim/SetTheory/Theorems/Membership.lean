@@ -8,8 +8,7 @@ result. Together they are the contract for `Set`: a proof that cites these
 lemmas never needs to know that a set is represented as a predicate.
 
 The lemma for set-builder, `mem_setOf_iff`, is the law of comprehension. It
-is a primitive of the typed construction and is proved there, in
-`Aim/SetTheory/Constructions/TypedSet/TypedSet.lean`.
+is supplied by the certificate of the selected model.
 
 Each statement below is given in English and in quantified form, followed
 by its Lean statement and proof.
@@ -24,6 +23,8 @@ namespace Set
 
 universe u v
 
+variable {X : Type u} [SetModel X]
+
 -- ## Subset
 
 /-
@@ -34,8 +35,8 @@ of `T`.
 
   ∀ S T : Set X,  S ⊆ T ↔ ∀ x : X, x ∈ S → x ∈ T
 -/
-theorem subset_def {X : Type u}
-  {S T : Set X}: S ⊆ T ↔ ∀ x : X, x ∈ S → x ∈ T := by
+theorem subset_def
+  {S T : Set X} : S ⊆ T ↔ ∀ x : X, x ∈ S → x ∈ T := by
   constructor
   . -- (⇒) a subset carries each of its elements across
     intro hST
@@ -55,11 +56,9 @@ No element belongs to the empty set.
 
   ∀ x : X,  x ∉ ∅
 -/
-theorem notMem_empty {X : Type u}
+theorem notMem_empty
   {x : X} : x ∉ (∅ : Set X) := by
-  intro hn
-  change False at hn
-  exact hn
+  exact (mem_setOf_iff (p := fun _ : X => False) (x := x)).mp
 
 /-
 `mem_univ`
@@ -68,12 +67,9 @@ Every element belongs to the universal set.
 
   ∀ x : X,  x ∈ univ
 -/
-theorem mem_univ {X : Type u}
+theorem mem_univ
   {x : X} : x ∈ univ := by
-  unfold univ
-  trivial
-
--- ## Singleton and insertion
+  exact (mem_setOf_iff (p := fun _ : X => True) (x := x)).mpr True.intro
 
 /-
 `mem_singleton_iff`
@@ -82,17 +78,9 @@ An element `x` belongs to the singleton `{a}` if and only if `x` equals `a`.
 
   ∀ a x : X,  x ∈ {a} ↔ x = a
 -/
-theorem mem_singleton_iff {X : Type u}
+theorem mem_singleton_iff
   {a x : X} : x ∈ ({a} : Set X) ↔ x = a := by
-  constructor
-  . -- (⇒) unfold membership in {a}
-    intro hxa
-    conv at hxa => whnf -- unfolds everything till it reaches a plain logical statement
-    change x = a at hxa
-    exact hxa
-  . -- (⇐) x = a is membership in {a}
-    intro hxa
-    exact hxa
+  exact mem_setOf_iff
 
 /-
 `mem_insert_iff`
@@ -102,18 +90,9 @@ only if `x` equals `a` or `x` belongs to `S`.
 
   ∀ a x : X, ∀ S : Set X,  x ∈ insert a S ↔ x = a ∨ x ∈ S
 -/
-theorem mem_insert_iff {X : Type u}
+theorem mem_insert_iff
   {a x : X} {S : Set X} : x ∈ insert a S ↔ x = a ∨ x ∈ S := by
-  constructor
-  . -- (⇒) unfold membership in insert a S
-    intro hins
-    conv at hins => whnf
-    exact hins
-  . -- (⇐) the condition is membership in insert a S
-    intro hins
-    exact hins
-
--- ## Binary operations
+  exact mem_setOf_iff
 
 /-
 `mem_union_iff`
@@ -123,17 +102,9 @@ An element belongs to the union of `S` and `T` if and only if it belongs to
 
   ∀ S T : Set X, ∀ x : X,  x ∈ S ∪ T ↔ x ∈ S ∨ x ∈ T
 -/
-theorem mem_union_iff {X : Type u}
+theorem mem_union_iff
   {S T : Set X} {x : X} : x ∈ S ∪ T ↔ x ∈ S ∨ x ∈ T := by
-  constructor
-  . -- (⇒) unfold membership in the union
-    intro hinu
-    rw [Union.union] at hinu
-    conv at hinu => whnf
-    exact hinu
-  . -- (⇐) the condition is membership in the union
-    intro hxin
-    exact hxin
+  exact mem_setOf_iff
 
 /-
 `mem_inter_iff`
@@ -143,16 +114,9 @@ belongs to `S` and it belongs to `T`.
 
   ∀ S T : Set X, ∀ x : X,  x ∈ S ∩ T ↔ x ∈ S ∧ x ∈ T
 -/
-theorem mem_inter_iff {X : Type u}
+theorem mem_inter_iff
   {S T : Set X} {x : X} : x ∈ S ∩ T ↔ x ∈ S ∧ x ∈ T := by
-  constructor
-  . -- (⇒) unfold membership in the intersection
-    intro hx
-    conv at hx => whnf
-    exact hx
-  . -- (⇐) the condition is membership in the intersection
-    intro hxin
-    exact hxin
+  exact mem_setOf_iff
 
 /-
 `mem_sdiff_iff`
@@ -162,16 +126,9 @@ An element belongs to the difference `S \ T` if and only if it belongs to
 
   ∀ S T : Set X, ∀ x : X,  x ∈ S \ T ↔ x ∈ S ∧ x ∉ T
 -/
-theorem mem_sdiff_iff {X : Type u}
+theorem mem_sdiff_iff
   {S T : Set X} {x : X} : x ∈ S \ T ↔ x ∈ S ∧ x ∉ T := by
-  constructor
-  . -- (⇒) unfold membership in the difference
-    intro h
-    conv at h => whnf
-    exact h
-  . -- (⇐) the condition is membership in the difference
-    intro h
-    exact h
+  exact mem_setOf_iff
 
 /-
 `mem_symmDiff_iff`
@@ -184,16 +141,9 @@ to `S`.
 
 The notation `S ∆ T` denotes `Set.symmDiff S T`.
 -/
-theorem mem_symmDiff_iff {X : Type u}
+theorem mem_symmDiff_iff
   {S T : Set X} {x : X} : x ∈ S ∆ T ↔ (x ∈ S ∧ x ∉ T) ∨ (x ∈ T ∧ x ∉ S) := by
-  unfold Set.symmDiff
-  constructor
-  . -- (⇒) membership in the symmetric difference is the condition
-    intro hx
-    exact hx
-  . -- (⇐) the condition is membership in the symmetric difference
-    intro hx
-    exact hx
+  exact mem_setOf_iff
 
 /-
 `mem_compl_iff`
@@ -205,16 +155,9 @@ belong to `S`.
 
 The notation `Sᶜ` denotes `Set.compl S`.
 -/
-theorem mem_compl_iff {X : Type u}
+theorem mem_compl_iff
   {S : Set X} {x : X} : x ∈ Sᶜ ↔ x ∉ S := by
-  constructor
-  · intro h
-    change x ∉ S at h
-    exact h
-  · intro h
-    exact h
-
--- ## Indexed and unindexed families
+  exact mem_setOf_iff
 
 /-
 `mem_iUnion_iff`
@@ -227,14 +170,9 @@ element belongs to the union of the family if and only if it belongs to
 
 The notation `⋃ i, S i` denotes `Set.iUnion S`.
 -/
-theorem mem_iUnion_iff {X : Type u} {I : Type v}
+theorem mem_iUnion_iff {I : Type v}
   {S : I → Set X} {x : X} : x ∈ Set.iUnion S ↔ ∃ i : I, x ∈ S i := by
-  constructor
-  · intro h
-    change ∃ i : I, x ∈ S i at h
-    exact h
-  · intro h
-    exact h
+  exact mem_setOf_iff
 
 /-
 `mem_iInter_iff`
@@ -247,14 +185,9 @@ to `S i` for every index `i`.
 
 The notation `⋂ i, S i` denotes `Set.iInter S`.
 -/
-theorem mem_iInter_iff {X : Type u} {I : Type v}
+theorem mem_iInter_iff {I : Type v}
   {S : I → Set X} {x : X} : x ∈ Set.iInter S ↔ ∀ i : I, x ∈ S i := by
-  constructor
-  · intro h
-    change ∀ i : I, x ∈ S i at h
-    exact h
-  · intro h
-    exact h
+  exact mem_setOf_iff
 
 /-
 `mem_biUnion_iff`
@@ -268,16 +201,10 @@ over `J` if and only if it belongs to `S i` for at least one index `i` in `J`.
 
 The notation `⋃ i ∈ J, S i` denotes `Set.biUnion J S`.
 -/
-theorem mem_biUnion_iff {X : Type u} {I : Type v}
+theorem mem_biUnion_iff {I : Type v} [SetModel I]
   {J : Set I} {S : I → Set X} {x : X} :
   x ∈ Set.biUnion J S ↔ ∃ i : I, i ∈ J ∧ x ∈ S i := by
-  constructor
-  . -- (⇒) membership in the union over J is the condition
-    intro hx
-    exact hx
-  . -- (⇐) the condition is membership in the union over J
-    intro h
-    exact h
+  exact mem_setOf_iff
 
 /-
 `mem_biInter_iff`
@@ -291,19 +218,10 @@ family over `J` if and only if it belongs to `S i` for every index `i` in `J`.
 
 The notation `⋂ i ∈ J, S i` denotes `Set.biInter J S`.
 -/
-theorem mem_biInter_iff {X : Type u} {I : Type v}
+theorem mem_biInter_iff {I : Type v} [SetModel I]
   {J : Set I} {S : I → Set X} {x : X} :
   x ∈ Set.biInter J S ↔ ∀ i : I, i ∈ J → x ∈ S i := by
-  constructor
-  . -- (⇒) an element of the intersection over J is in each S i
-    intro hx
-    intro i hi
-    have hxSi := hx i  hi
-    exact hxSi
-  . -- (⇐) an element of each S i is in the intersection over J
-    intro hall i hiJ
-    have hxSi := hall i hiJ
-    exact hxSi
+  exact mem_setOf_iff
 
 /-
 `mem_sUnion_iff`
@@ -315,14 +233,9 @@ of `C` if and only if it belongs to at least one member of `C`.
 
 The notation `⋃₀ C` denotes `Set.sUnion C`.
 -/
-theorem mem_sUnion_iff {X : Type u}
+theorem mem_sUnion_iff [SetModel (Set X)]
   {C : Set (Set X)} {x : X} : x ∈ ⋃₀ C ↔ ∃ S : Set X, S ∈ C ∧ x ∈ S := by
-  constructor
-  · intro h
-    change ∃ S : Set X, S ∈ C ∧ x ∈ S at h
-    exact h
-  · intro h
-    exact h
+  exact mem_setOf_iff
 
 /-
 `mem_sInter_iff`
@@ -334,18 +247,9 @@ intersection of `C` if and only if it belongs to every member of `C`.
 
 The notation `⋂₀ C` denotes `Set.sInter C`.
 -/
-theorem mem_sInter_iff {X : Type u}
+theorem mem_sInter_iff [SetModel (Set X)]
   {C : Set (Set X)} {x : X} : x ∈ ⋂₀ C ↔ ∀ S : Set X, S ∈ C → x ∈ S := by
-  constructor
-  . -- (⇒) an element of ⋂₀ C is in each member of C
-    intro hx
-    intro S hSC
-    have hxS := hx S hSC
-    exact hxS
-  . -- (⇐) an element of each member of C is in ⋂₀ C
-    intro hall S hSC
-    have hxS := hall S hSC
-    exact hxS
+  exact mem_setOf_iff
 
 end Set
 

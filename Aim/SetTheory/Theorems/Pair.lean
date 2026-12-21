@@ -21,34 +21,25 @@ namespace Set
 
 universe u
 
+variable {X : Type u} [SetModel X]
+
 /-- An element belongs to the pair of `a` and `b` exactly when it is `a` or
 it is `b`. -/
-theorem mem_pair_iff {X : Type u} {a b x : X} :
+theorem mem_pair_iff {a b x : X} :
     x ∈ pair a b ↔ x = a ∨ x = b := by
-  constructor
-  . --
-    intro hpair
-    exact Or.symm (Or.symm hpair)
-  . --
-    intro hx
-    exact hx
+  rw [pair, mem_insert_iff, mem_singleton_iff]
 
 /-- A pair has no order. -/
-theorem pair_comm {X : Type u} (a b : X) :
+theorem pair_comm (a b : X) :
     pair a b = pair b a := by
   apply Set.ext
   intro x
-  constructor
-  . --
-    intro hpair
-    exact Or.symm (hpair)
-  . --
-    intro hpair
-    exact Or.symm (hpair)
+  rw [mem_pair_iff, mem_pair_iff]
+  exact Or.comm
 
 /-- If two pairs are equal, each element of the first pair is
 equal to an element of the second pair. -/
-lemma pair_members_of_eq {X : Type u} {a b c d : X}
+lemma pair_members_of_eq {a b c d : X}
     (h : pair a b = pair c d) :
     (a = c ∨ a = d) ∧ (b = c ∨ b = d) := by
   constructor
@@ -59,7 +50,7 @@ lemma pair_members_of_eq {X : Type u} {a b c d : X}
 
  /-- Two pairs are equal exactly when their elements match in one order or
 in the other. The elements need not be distinct. -/
-theorem pair_eq_pair_iff {X : Type u} {a b c d : X} :
+theorem pair_eq_pair_iff {a b c d : X} :
     pair a b = pair c d ↔ (a = c ∧ b = d) ∨ (a = d ∧ b = c) := by
   constructor
   · -- (⇒)

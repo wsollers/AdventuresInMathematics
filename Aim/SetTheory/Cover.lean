@@ -31,12 +31,14 @@ namespace Aim
 
 universe u
 
+variable {X : Type u} [SetModel X] [SetModel (Set X)]
+
 namespace Collection
 
 /-- `C` covers `S`: every element of `S` belongs to some member of `C`.
 
   C.Covers S  :⟺  S ⊆ ⋃₀ C -/
-def Covers {X : Type u} (C : Collection X) (S : Set X) : Prop :=
+def Covers (C : Collection X) (S : Set X) : Prop :=
   S ⊆ ⋃₀ C
 
 end Collection

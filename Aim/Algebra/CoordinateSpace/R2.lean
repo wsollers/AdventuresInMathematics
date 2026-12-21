@@ -32,22 +32,22 @@ universe u
 
 -- ## Addition on `R2`: an abelian group
 
-instance {F : Type u} [CompleteOrderedField F] : IsAddComm (R2 F) := ⟨Vector.add_comm⟩
+instance {F : Type u} [SetModel F] [CompleteOrderedField F] : IsAddComm (R2 F) := ⟨Vector.add_comm⟩
 
-instance {F : Type u} [CompleteOrderedField F] : IsAddAssoc (R2 F) := ⟨Vector.add_assoc⟩
+instance {F : Type u} [SetModel F] [CompleteOrderedField F] : IsAddAssoc (R2 F) := ⟨Vector.add_assoc⟩
 
-instance {F : Type u} [CompleteOrderedField F] : IsZeroAdd (R2 F) := ⟨Vector.zero_add⟩
+instance {F : Type u} [SetModel F] [CompleteOrderedField F] : IsZeroAdd (R2 F) := ⟨Vector.zero_add⟩
 
-instance {F : Type u} [CompleteOrderedField F] : IsAddNegCancel (R2 F) := ⟨Vector.add_neg⟩
+instance {F : Type u} [SetModel F] [CompleteOrderedField F] : IsAddNegCancel (R2 F) := ⟨Vector.add_neg⟩
 
 /-- `R2` is an abelian group under addition of vectors. -/
-instance R2.addCommGroup {F : Type u} [CompleteOrderedField F] : AddCommGroup (R2 F) :=
+instance R2.addCommGroup {F : Type u} [SetModel F] [CompleteOrderedField F] : AddCommGroup (R2 F) :=
   { }
 
 -- ## The vector space
 
 /-- `R2` is a vector space over its field of scalars. -/
-instance VectorSpaces.R2 {F : Type u} [CompleteOrderedField F] : VectorSpace F (R2 F) where
+instance VectorSpaces.R2 {F : Type u} [SetModel F] [CompleteOrderedField F] : VectorSpace F (R2 F) where
   smul_add := Vector.smul_add
   add_smul := Vector.add_smul
   mul_smul := Vector.mul_smul

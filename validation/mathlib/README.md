@@ -6,8 +6,11 @@ imports this package or Mathlib.
 
 What is checked now:
 
-- **Typed sets.** A smoke test: `Aim.Set` and Mathlib's `Set` share the
-  predicate representation.
+- **Typed sets.** The [set comparison](AimMathlibValidation/Set.lean) checks
+  round trips between the certified default and Mathlib, membership,
+  inclusion, empty and universal sets, binary union and intersection,
+  difference, complement, and indexed, bounded and collection unions and
+  intersections.
 - **Natural numbers.** `AimMathlibValidation/NaturalNumbers.lean` shows that
   the `0`, `1`, successor, `+`, `*`, `≤` and `<` of the project's contract,
   read on `Aim.LeanNat`, are the ones Mathlib uses on `ℕ`. It then states

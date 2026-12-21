@@ -1,23 +1,19 @@
 import Aim.SetTheory.Constructions.TypedSet.TypedSet
-import Aim.SetTheory.SetInterface
+import Aim.SetTheory.SetModel
 
-/-! # The Typed Set Satisfies the Set Interface
-
-The three primitives of the typed construction are the three fields of the
-contract: set-builder, its membership law, and extensionality. -/
+/-! # Certificate and default selection for the typed set -/
 
 namespace Aim
 
 universe u
 
-/-- The typed set supplies the common contract. -/
-instance {X : Type u} : SetInterface X (Set X) where
-  ofPredicate := setOf
-  mem_ofPredicate := by
-    intro p x
-    exact Set.mem_setOf_iff
-  ext := by
-    intro S T h
-    exact Set.ext h
+instance {X : Type u} : SetInterface X (TypedSet X) where
+  ofPredicate := TypedSet.ofPredicate
+  mem_ofPredicate := TypedSet.mem_ofPredicate
+  ext := TypedSet.ext
+
+/-- Scoped selections take precedence over the default. -/
+instance (priority := low) TypedSet.model (X : Type u) : SetModel X :=
+  ⟨TypedSet X, inferInstance, inferInstance⟩
 
 end Aim

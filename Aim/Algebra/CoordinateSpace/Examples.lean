@@ -60,7 +60,7 @@ universe u
 
 section R3Examples
 
-variable {F : Type u} [CompleteOrderedField F] (v w : R3 F) (a b : F)
+variable {F : Type u} [SetModel F] [CompleteOrderedField F] (v w : R3 F) (a b : F)
 
 /-- `vec3 a b c` is the vector of `R3 F` with the entries `a`, `b` and `c`,
 for the field `F` of this section. It is `R3.mk` with `F` filled in, so that

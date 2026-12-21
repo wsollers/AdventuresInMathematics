@@ -20,34 +20,27 @@ namespace Set
 
 universe u v
 
+variable {X : Type u} [SetModel X] [SetModel (Set X)]
+
 /-- A set belongs to the power set of `T` exactly when it is a subset of `T`. -/
-theorem mem_powerset_iff {X : Type u} {S T : Set X} :
+theorem mem_powerset_iff {S T : Set X} :
     S ∈ 𝒫 T ↔ S ⊆ T := by
-  rw [subset_def]
-  constructor
-  . -- (⇒) a member of 𝒫 T has its elements in T
-    intro hST
-    intro x
-    intro hxS
-    rw [powerset] at hST
-    have hxT : x ∈ T := hST hxS
-    exact hxT
-  . -- (⇐) a set with its elements in T is a member of 𝒫 T
-    intro hall x hxS
-    exact hall x hxS
+  exact mem_setOf_iff
 
 /-- The empty set belongs to every power set. -/
-theorem empty_mem_powerset {X : Type u} (S : Set X) :
+theorem empty_mem_powerset (S : Set X) :
     ∅ ∈ 𝒫 S := by
+  rw [mem_powerset_iff]
   apply empty_subset
 
 /-- Every set belongs to its own power set. -/
-theorem mem_powerset_self {X : Type u} (S : Set X) :
+theorem mem_powerset_self (S : Set X) :
     S ∈ 𝒫 S := by
+  rw [mem_powerset_iff]
   apply subset_refl
 
 /-- Power set preserves and reflects inclusion. -/
-theorem powerset_subset_powerset_iff {X : Type u} {S T : Set X} :
+theorem powerset_subset_powerset_iff {S T : Set X} :
     𝒫 S ⊆ 𝒫 T ↔ S ⊆ T := by
   rw [subset_def]
   rw [subset_def]
@@ -78,7 +71,7 @@ theorem powerset_subset_powerset_iff {X : Type u} {S T : Set X} :
     exact hSTx hxS
 
 /-- The power set of an intersection is the intersection of the power sets. -/
-theorem powerset_inter {X : Type u} (S T : Set X) :
+theorem powerset_inter (S T : Set X) :
     𝒫 (S ∩ T) = 𝒫 S ∩ 𝒫 T := by
   apply Set.ext
   intro A
@@ -116,19 +109,19 @@ theorem powerset_inter {X : Type u} (S T : Set X) :
     exact hgoal
 
 /-- The union of two power sets lies in the power set of the union. -/
-theorem union_powerset_subset {X : Type u} (S T : Set X) :
+theorem union_powerset_subset (S T : Set X) :
     𝒫 S ∪ 𝒫 T ⊆ 𝒫 (S ∪ T) := by
 
   sorry
 
 /-- The power set of a difference is never the difference of the power sets:
 the empty set belongs to the first and not to the second. -/
-theorem powerset_sdiff_ne {X : Type u} (S T : Set X) :
+theorem powerset_sdiff_ne (S T : Set X) :
     𝒫 (S \ T) ≠ 𝒫 S \ 𝒫 T := by
   sorry
 
 /-- The only subset of the empty set is the empty set. -/
-theorem powerset_empty {X : Type u} :
+theorem powerset_empty :
     𝒫 (∅ : Set X) = {∅} := by
   apply Set.ext
   intro A
@@ -146,7 +139,7 @@ theorem powerset_empty {X : Type u} :
       exact himp
     . -- nothing is in ∅
       intro hxEmpty
-      contradiction
+      exact False.elim (notMem_empty hxEmpty)
   . -- (⇐) ∅ is a subset of ∅
     rw [mem_powerset_iff]
     rw [subset_def]
@@ -156,7 +149,7 @@ theorem powerset_empty {X : Type u} :
     exact hxA
 
 /-- Every set is a subset of the universal set. -/
-theorem powerset_univ {X : Type u} :
+theorem powerset_univ :
     𝒫 (Set.univ : Set X) = univ := by
   apply Set.ext
   rw [powerset]
@@ -173,43 +166,43 @@ theorem powerset_univ {X : Type u} :
     apply mem_univ
 
 /-- A singleton has two subsets (classical). -/
-theorem powerset_singleton {X : Type u} (a : X) :
+theorem powerset_singleton (a : X) :
     𝒫 ({a} : Set X) = {∅, {a}} := by
   sorry
 
 /-- The union of a power set is the set. -/
-theorem sUnion_powerset {X : Type u} (S : Set X) :
+theorem sUnion_powerset (S : Set X) :
     ⋃₀ 𝒫 S = S := by
   sorry
 
 /-- The intersection of a power set is empty. -/
-theorem sInter_powerset {X : Type u} (S : Set X) :
+theorem sInter_powerset (S : Set X) :
     ⋂₀ 𝒫 S = ∅ := by
   sorry
 
 /-- Every collection lies in the power set of its union. -/
-theorem subset_powerset_sUnion {X : Type u} (C : Collection X) :
+theorem subset_powerset_sUnion (C : Collection X) :
     C ⊆ 𝒫 ⋃₀ C := by
   sorry
 
 /-- A collection consists of subsets of `S` exactly when its union lies in `S`. -/
-theorem subset_powerset_iff_sUnion_subset {X : Type u} {C : Collection X} {S : Set X} :
+theorem subset_powerset_iff_sUnion_subset {C : Collection X} {S : Set X} :
     C ⊆ 𝒫 S ↔ ⋃₀ C ⊆ S := by
   sorry
 
 /-- The power set of a member of `C` belongs to the power set of the power
 set of the union of `C`. -/
-theorem powerset_mem_powerset_powerset_sUnion {X : Type u} {C : Collection X} {S : Set X}
+theorem powerset_mem_powerset_powerset_sUnion [SetModel (Set (Set X))] {C : Collection X} {S : Set X}
     (hS : S ∈ C) : 𝒫 S ∈ 𝒫 𝒫 ⋃₀ C := by
   sorry
 
 /-- The power set of an indexed intersection is the intersection of the power sets. -/
-theorem powerset_iInter {X : Type u} {I : Type v} (F : Family I X) :
+theorem powerset_iInter {I : Type v} (F : Family I X) :
     𝒫 (⋂ i, F i) = (⋂ i, 𝒫 (F i)) := by
   sorry
 
 /-- The union of the power sets lies in the power set of the indexed union. -/
-theorem iUnion_powerset_subset {X : Type u} {I : Type v} (F : Family I X) :
+theorem iUnion_powerset_subset {I : Type v} (F : Family I X) :
     (⋃ i, 𝒫 (F i)) ⊆ 𝒫 (⋃ i, F i) := by
   sorry
 

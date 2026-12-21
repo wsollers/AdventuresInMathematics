@@ -1,4 +1,4 @@
-import Aim.SetTheory.Constructions.TypedSet.TypedSet
+import Aim.SetTheory.Constructions.TypedSet.Satisfies.SetInterface
 
 /-!
 # Sets
@@ -6,7 +6,7 @@ import Aim.SetTheory.Constructions.TypedSet.TypedSet
 `Aim.Set X` is the project's set of elements of `X`. This is the file that
 orders, number systems and analysis import.
 
-A set is known through three primitives, supplied by the typed construction:
+A set is known through three primitives, supplied by the selected certificate:
 membership, extensionality (`Set.ext`), and set-builder (`{x | p x}`, with
 `Set.mem_setOf_iff`). Every operation below is defined from membership by
 set-builder, so nothing here depends on how a set is represented. The
@@ -20,91 +20,144 @@ namespace Aim
 
 universe u v
 
+/-- The sets of elements of `X`. The default is the certified typed set. -/
+def Set (X : Type u) [m : SetModel X] : Type u := m.carrier
+
+variable {X : Type u} [m : SetModel X]
+
+/-- Membership in the selected representation. -/
+protected def Set.Mem (S : Set X) (x : X) : Prop :=
+  m.membership.mem S x
+
+instance Set.instMembership : Membership X (Set X) := ⟨Set.Mem⟩
+
+instance : SetInterface X (Set X) := m.cert
+
+/-- Comprehension in the selected representation. -/
+def setOf (p : X → Prop) : Set X := SetInterface.ofPredicate p
+
+/-- Set-builder notation: `{x | p x}` is the set of all `x` satisfying `p`.
+
+The notation is scoped: it is available inside `namespace Aim` and after
+`open scoped Aim`, so it does not collide with other libraries' set notation. -/
+scoped syntax "{" ident " | " term "}" : term
+
+/-- Set-builder notation with the type of the variable written out:
+`{x : X | p x}`. -/
+scoped syntax "{" ident " : " term " | " term "}" : term
+
+/-- Separation: `{x ∈ A | p x}` is the set of all `x` in `A` satisfying `p`.
+It abbreviates `{x | x ∈ A ∧ p x}`. -/
+scoped syntax "{" ident " ∈ " term " | " term "}" : term
+
+scoped macro_rules
+  | `({ $x:ident | $p }) => `(setOf fun $x:ident => $p)
+  | `({ $x:ident : $t | $p }) => `(setOf fun ($x:ident : $t) => $p)
+  | `({ $x:ident ∈ $A | $p }) => `(setOf fun $x:ident => $x ∈ $A ∧ $p)
+
+/-- Display `setOf fun x => p x` as `{x | p x}` in the InfoView, and
+`setOf fun x => x ∈ A ∧ p x` as `{x ∈ A | p x}`. -/
+@[app_unexpander setOf] def setOf.unexpander : Lean.PrettyPrinter.Unexpander
+  | `($_ fun $x:ident => $y:ident ∈ $A ∧ $p) =>
+    if x.getId == y.getId then `({ $x:ident ∈ $A | $p })
+    else `({ $x:ident | $y:ident ∈ $A ∧ $p })
+  | `($_ fun $x:ident => $p) => `({ $x:ident | $p })
+  | `($_ fun ($x:ident : $t) => $p) => `({ $x:ident : $t | $p })
+  | _ => throw ()
+
 namespace Set
 
+/-- Sets with the same members are equal. -/
+theorem ext {S T : Set X} (h : ∀ x, x ∈ S ↔ x ∈ T) : S = T := by
+  exact SetInterface.ext h
+
+/-- The membership law of comprehension. -/
+theorem mem_setOf_iff {x : X} {p : X → Prop} : x ∈ {y | p y} ↔ p x := by
+  exact SetInterface.mem_ofPredicate p x
+
 /-- Every element of a subset belongs to its superset. -/
-protected def Subset {X : Type u} (S T : Set X) : Prop :=
+protected def Subset (S T : Set X) : Prop :=
   ∀ ⦃x⦄, x ∈ S → x ∈ T
 
-instance {X : Type u} : HasSubset (Set X) :=
+instance : HasSubset (Set X) :=
   ⟨Set.Subset⟩
 
 /-- The empty set contains no elements. -/
-instance {X : Type u} : EmptyCollection (Set X) :=
+instance : EmptyCollection (Set X) :=
   ⟨{_x | False}⟩
 
 /-- The universal set contains every element of `X`. -/
-def univ {X : Type u} : Set X :=
+def univ : Set X :=
   {_x | True}
 
 /-- Insert an element into a set. -/
-protected def insert {X : Type u} (a : X) (S : Set X) : Set X :=
+protected def insert (a : X) (S : Set X) : Set X :=
   {x | x = a ∨ x ∈ S}
 
-instance {X : Type u} : Insert X (Set X) :=
+instance : Insert X (Set X) :=
   ⟨Set.insert⟩
 
 /-- The singleton set containing `a`. -/
-protected def singleton {X : Type u} (a : X) : Set X :=
+protected def singleton (a : X) : Set X :=
   {x | x = a}
 
-instance {X : Type u} : Singleton X (Set X) :=
+instance : Singleton X (Set X) :=
   ⟨Set.singleton⟩
 
 /-- The union contains the elements belonging to either set. -/
-protected def union {X : Type u} (S T : Set X) : Set X :=
+protected def union (S T : Set X) : Set X :=
   {x | x ∈ S ∨ x ∈ T}
 
-instance {X : Type u} : Union (Set X) :=
+instance : Union (Set X) :=
   ⟨Set.union⟩
 
 /-- The intersection contains the elements belonging to both sets. -/
-protected def inter {X : Type u} (S T : Set X) : Set X :=
+protected def inter (S T : Set X) : Set X :=
   {x | x ∈ S ∧ x ∈ T}
 
-instance {X : Type u} : Inter (Set X) :=
+instance : Inter (Set X) :=
   ⟨Set.inter⟩
 
 /-- Set difference contains the elements of `S` that do not belong to `T`. -/
-protected def diff {X : Type u} (S T : Set X) : Set X :=
+protected def diff (S T : Set X) : Set X :=
   {x | x ∈ S ∧ x ∉ T}
 
-instance {X : Type u} : SDiff (Set X) :=
+instance : SDiff (Set X) :=
   ⟨Set.diff⟩
 
 /-- The symmetric difference contains the elements belonging to exactly one
 of the two sets. -/
-protected def symmDiff {X : Type u} (S T : Set X) : Set X :=
+protected def symmDiff (S T : Set X) : Set X :=
   {x | (x ∈ S ∧ x ∉ T) ∨ (x ∈ T ∧ x ∉ S)}
 
 /-- The complement contains exactly the elements outside `S`. -/
-protected def compl {X : Type u} (S : Set X) : Set X :=
+protected def compl (S : Set X) : Set X :=
   {x | x ∉ S}
 
 /-- The union of an indexed family of sets. -/
-def iUnion {I : Type v} {X : Type u} (S : I → Set X) : Set X :=
+def iUnion {I : Type v} (S : I → Set X) : Set X :=
   {x | ∃ i, x ∈ S i}
 
 /-- The intersection of an indexed family of sets. -/
-def iInter {I : Type v} {X : Type u} (S : I → Set X) : Set X :=
+def iInter {I : Type v} (S : I → Set X) : Set X :=
   {x | ∀ i, x ∈ S i}
 
 /-- The union of the sets `S i` for `i` in the set of indices `J`. The `b` is
 for bounded: the index is bounded by a set. -/
-def biUnion {I : Type v} {X : Type u} (J : Set I) (S : I → Set X) : Set X :=
+def biUnion {I : Type v} [SetModel I] (J : Set I) (S : I → Set X) : Set X :=
   {x | ∃ i, i ∈ J ∧ x ∈ S i}
 
 /-- The intersection of the sets `S i` for `i` in the set of indices `J`; the
 empty set of indices gives `univ`. -/
-def biInter {I : Type v} {X : Type u} (J : Set I) (S : I → Set X) : Set X :=
+def biInter {I : Type v} [SetModel I] (J : Set I) (S : I → Set X) : Set X :=
   {x | ∀ i, i ∈ J → x ∈ S i}
 
 /-- The union of a set of sets. -/
-def sUnion {X : Type u} (C : Set (Set X)) : Set X :=
+def sUnion [SetModel (Set X)] (C : Set (Set X)) : Set X :=
   {x | ∃ S, S ∈ C ∧ x ∈ S}
 
 /-- The intersection of a set of sets; the empty collection gives `univ`. -/
-def sInter {X : Type u} (C : Set (Set X)) : Set X :=
+def sInter [SetModel (Set X)] (C : Set (Set X)) : Set X :=
   {x | ∀ S, S ∈ C → x ∈ S}
 
 end Set

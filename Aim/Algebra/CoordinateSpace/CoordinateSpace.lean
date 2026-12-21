@@ -35,10 +35,10 @@ namespace Aim
 universe u v w
 
 abbrev Vector (F : Type u) (n : Nat) := Fin n → F
-abbrev Rn (F : Type u) [CompleteOrderedField F] (n : Nat) := Vector F n
-abbrev R1 (F : Type u) [CompleteOrderedField F] := Rn F 1
-abbrev R2 (F : Type u) [CompleteOrderedField F] := Rn F 2
-abbrev R3 (F : Type u) [CompleteOrderedField F] := Rn F 3
+abbrev Rn (F : Type u) [SetModel F] [CompleteOrderedField F] (n : Nat) := Vector F n
+abbrev R1 (F : Type u) [SetModel F] [CompleteOrderedField F] := Rn F 1
+abbrev R2 (F : Type u) [SetModel F] [CompleteOrderedField F] := Rn F 2
+abbrev R3 (F : Type u) [SetModel F] [CompleteOrderedField F] := Rn F 3
 
 -- ## The entry at a position, written `v[i]`
 
@@ -67,20 +67,20 @@ def dot {F : Type u} [Field F] {n : Nat} (v w : Vector F n) : F :=
 
 end Vector
 
-abbrev R1.mk {F : Type u} [CompleteOrderedField F] (a : F) : R1 F := Vector.mk1 a
-abbrev R2.mk {F : Type u} [CompleteOrderedField F] (a b : F) : R2 F := Vector.mk2 a b
-abbrev R3.mk {F : Type u} [CompleteOrderedField F] (a b c : F) : R3 F := Vector.mk3 a b c
+abbrev R1.mk {F : Type u} [SetModel F] [CompleteOrderedField F] (a : F) : R1 F := Vector.mk1 a
+abbrev R2.mk {F : Type u} [SetModel F] [CompleteOrderedField F] (a b : F) : R2 F := Vector.mk2 a b
+abbrev R3.mk {F : Type u} [SetModel F] [CompleteOrderedField F] (a b c : F) : R3 F := Vector.mk3 a b c
 
 abbrev Vector.e {F : Type u} [Field F] {n : Nat} (i : Fin n) : Vector F n := Vector.basis i
 
-abbrev R2.i {F : Type u} [CompleteOrderedField F] : R2 F := Vector.e 0
-abbrev R2.j {F : Type u} [CompleteOrderedField F] : R2 F := Vector.e 1
-abbrev R3.i {F : Type u} [CompleteOrderedField F] : R3 F := Vector.e 0
-abbrev R3.j {F : Type u} [CompleteOrderedField F] : R3 F := Vector.e 1
-abbrev R3.k {F : Type u} [CompleteOrderedField F] : R3 F := Vector.e 2
+abbrev R2.i {F : Type u} [SetModel F] [CompleteOrderedField F] : R2 F := Vector.e 0
+abbrev R2.j {F : Type u} [SetModel F] [CompleteOrderedField F] : R2 F := Vector.e 1
+abbrev R3.i {F : Type u} [SetModel F] [CompleteOrderedField F] : R3 F := Vector.e 0
+abbrev R3.j {F : Type u} [SetModel F] [CompleteOrderedField F] : R3 F := Vector.e 1
+abbrev R3.k {F : Type u} [SetModel F] [CompleteOrderedField F] : R3 F := Vector.e 2
 
 def Vector.cross {F : Type u} [Field F] (v w : Vector F 3) : Vector F 3 :=
   mk3 (v 1 * w 2 - v 2 * w 1) (v 2 * w 0 - v 0 * w 2) (v 0 * w 1 - v 1 * w 0)
 
-abbrev R3.cross {F : Type u} [CompleteOrderedField F] (v w : R3 F) := Vector.cross v w
+abbrev R3.cross {F : Type u} [SetModel F] [CompleteOrderedField F] (v w : R3 F) := Vector.cross v w
 end Aim

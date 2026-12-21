@@ -37,12 +37,12 @@ universe u
 namespace BinaryOperation
 
 /-- Every binary operation is total: each pair has an answer. -/
-theorem toRelation_total {X : Type u} (op : BinaryOperation X) :
+theorem toRelation_total {X : Type u} [SetModel ((X × X) × X)] (op : BinaryOperation X) :
     op.toRelation.Total := by
   exact graph_total (fun p : X × X => op p.1 p.2)
 
 /-- Every binary operation is single-valued: each pair has one answer. -/
-theorem toRelation_singleValued {X : Type u} (op : BinaryOperation X) :
+theorem toRelation_singleValued {X : Type u} [SetModel ((X × X) × X)] (op : BinaryOperation X) :
     op.toRelation.SingleValued := by
   exact graph_singleValued (fun p : X × X => op p.1 p.2)
 

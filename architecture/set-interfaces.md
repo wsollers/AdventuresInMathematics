@@ -1,139 +1,128 @@
-# Set Interfaces
+# Set interfaces
 
-The project's set terminology is based on Herbert B. Enderton's *Elements of
-Set Theory*. This file records how the set layer is laid out: one contract,
-constructions that certify against it, and one set, `Aim.Set`, that the rest
-of the project uses. The layout was settled with the user on 29 November 2026.
-On 7 December 2026, the interface files were moved directly under
-`Aim/SetTheory/` to shorten imports, for example `Aim.SetTheory.Collection`.
-The separation between interfaces, constructions and certificates is unchanged.
+Other subjects use `Aim.Set X`. The typed set is the default. A section can
+select the bounded ZFC representation for types that have a ZFC encoding.
+The common operations and laws use the selected certificate.
 
-## The three roles
+## How to use the switch
 
-| Role | What it is | Where |
-|---|---|---|
-| Contract | the class `SetInterface`: membership, extensionality, comprehension | `Aim/SetTheory/SetInterface.lean` |
-| Construction | one way of building sets that meets the contract | `Aim/SetTheory/Constructions/<Name>/` |
-| Certificate | the proof that a construction meets the contract | `Constructions/<Name>/Satisfies/` |
+```lean
+import Aim.SetTheory.SetTheoryAggregator
 
-This is the pattern used for the natural numbers: an interface, constructions,
-and a certificate owned by each construction.
+open Aim
 
-A set is known through three primitives:
+example {X : Type} (S T : Set X) : S ∪ T = T ∪ S := by
+  exact Set.union_comm S T
 
-- **membership**, `x ∈ S`;
-- **extensionality**: two sets with the same elements are equal;
-- **comprehension**: every property of elements determines a set, written
-  `{x | p x}`.
+section
+open scoped Aim.ZFCSet
+variable (A : ZFCSet)
 
-Membership alone gives the predicates (`⊆`, `Nonempty`, `Disjoint`). Equality
-of sets needs extensionality, and every new set needs comprehension.
-Everything else is built from the three: `S ∪ T` is `{x | x ∈ S ∨ x ∈ T}`,
-and so on.
+example (S T : Set (ZFCSet.Members A)) : S ∪ T = T ∪ S := by
+  exact Set.union_comm S T
 
-## The set everything uses
-
-`Aim.Set X` is the project's set. Orders, number systems and analysis are
-stated with it. It is a concrete type, not a class: no theorem carries a
-parameter for the implementation of sets.
-
-It is concrete for two reasons.
-
-- Downstream mathematics needs sets over many element types at once
-  (`Set X`, `Set Y`, `Set (X × Y)`, `Set (Set X)`). A generic version would
-  carry a whole family of set types on every theorem.
-- Over a fixed element type the contract has one model up to isomorphism.
-  Sending a set to its membership predicate is injective by extensionality
-  and surjective by comprehension. A generic version would have one instance.
-
-The cost is one import direction: the file that defines the operations on
-`Aim.Set` imports the typed construction, because a concrete type has to be
-defined as something. The typed construction is the reference construction.
-
-### Layout
-
+end
 ```
-Aim/SetTheory/
-  SetInterface.lean     the contract
-  Constructions/TypedSet/
-    TypedSet.lean                 the type, ∈, Set.ext, set-builder, mem_setOf_iff
-    Satisfies/SetInterface.lean   the certificate
-  Constructions/ZFCSet/
-    ZFCSet.lean                   in progress: the type, ∈, the first axioms
-    Satisfies/SetInterface.lean   scaffold for its certificate
-  Constructions/NBGSet/
-    NBGSet.lean                   scaffold: the type and ∈, no axioms yet
-    Satisfies/SetInterface.lean   scaffold for its certificate
-  Constructions/TGSet/
-    TGSet.lean                    scaffold: the type and ∈, no axioms yet
-    Satisfies/SetInterface.lean   scaffold for its certificate
-  OrderedPairInterface.lean   the ordered pair contract
-  Constructions/LeanPair/
-    LeanPair.lean                 Lean's (a, b) and its law
-    Satisfies/OrderedPairInterface.lean   the certificate
-  Constructions/KuratowskiPair/
-    KuratowskiPair.lean           { {a}, {a, b} } and its law
-    Satisfies/OrderedPairInterface.lean   the certificate
-  Set.lean              ⊆ ∅ univ ∪ ∩ \ ∆ ᶜ, ⋃ and ⋂ over an index
-                                  type, over a set of indices, and over a
-                                  collection (⋃₀ ⋂₀), defined by set-builder
-  Predicates.lean       Nonempty, Disjoint, Overlaps
-  Class.lean            classes
-  Collection.lean       sets of sets
-  Family.lean           indexed families
-  Powerset.lean         the power set 𝒫
-  Pair.lean             the pair {a, b}
-  Product.lean          the product of two sets ×ˢ
-  Finite.lean           finite and infinite sets
-  Theorems/                       Membership, Predicates, Subset, Algebra,
-                                  Complement, Difference, SymmetricDifference,
-                                  Indexed, IndexSets, Powerset, Pair,
-                                  Product, Cover, Finite
-```
+
+Lean chooses the model when it elaborates a declaration. Closing the section
+restores the previous defaults. A declaration already specialized to the
+typed set keeps that meaning. To write a reusable theorem, introduce
+`variable {X : Type u} [SetModel X]` before its statement. Introduce the
+additional models below when the statement uses other spaces.
+
+Ordinary consumers import the particular public files directly under
+`Aim/SetTheory/`. The aggregator above makes all the optional constructions
+available for the example. Importing the aggregator alone leaves the typed
+default in effect. See [the switch tests](../tests/SetModel.lean).
+
+## Contract, selection and public API
+
+| File under `Aim/SetTheory/` | Responsibility |
+|---|---|
+| [SetInterface.lean](../Aim/SetTheory/SetInterface.lean) | Given membership on a carrier, provide comprehension, its membership law and extensionality. |
+| [SetModel.lean](../Aim/SetTheory/SetModel.lean) | Select a carrier in the element type's universe, membership and its certificate. |
+| [Set.lean](../Aim/SetTheory/Set.lean) | Define `Set X`, `setOf`, notation, instances, operations, `Set.ext` and `Set.mem_setOf_iff`. |
+| [Theorems/Membership.lean](../Aim/SetTheory/Theorems/Membership.lean) | Derive membership laws from comprehension. Inclusion is defined directly by membership. |
+| [Theorems/Algebra.lean](../Aim/SetTheory/Theorems/Algebra.lean) | Prove set algebra once using the public laws. |
 
 ### Rules
 
-- **Other subjects import the interface files directly under `Aim/SetTheory/`, never `Constructions/`.**
-- **Only `TypedSet.lean` may use the fact that a set is a predicate.** Every
-  operation in `Set.lean` is defined by set-builder. The lemmas in
-  `Theorems/Membership.lean` say what it means to belong to each operation;
-  with `Set.ext` and `mem_setOf_iff` they are the contract for `Set`, and
-  every later proof cites them.
-- **Relations, functions and order are outside this folder.** They are
-  separate developments that consume sets. Products and partitions are inside
-  it: a product is a set of pairs, and a partition is a property of a
-  collection.
+Each construction owns its certificate under `Constructions/<Name>/Satisfies/`.
+The public `Set` module imports the typed certificate for the low-priority
+default. It does not import ZFC. Only `Constructions/TypedSet/TypedSet.lean`
+uses the representation of a typed set as a predicate. Consumers use
+set-builder and the membership lemmas. A proof that relies on reducing
+membership in the empty set to `False`, for example, should cite
+`Set.notMem_empty` instead.
+
+## Which models a declaration needs
+
+| Surface | Additional assumptions beyond `[SetModel X]` |
+|---|---|
+| Subset, empty, universal, insert, singleton, unordered pair, algebra, predicates and finiteness | None |
+| `Class X`, `Family I X`, reindexing, `⋃ i, F i` and `⋂ i, F i` | None |
+| Bounded union and intersection over `J : Set I` | `[SetModel I]` |
+| `Collection X`, ranges, covers, power sets, `⋃₀` and `⋂₀` | `[SetModel (Set X)]` |
+| Power set of a power set | Also `[SetModel (Set (Set X))]` |
+| `S ×ˢ T` for `T : Set Y` | `[SetModel Y] [SetModel (X × Y)]` |
+
+A model for one element type does not determine models for arbitrary other
+types. The typed default can fill any missing selection. When adding a
+construction, check the selected carrier by definitional equality for the
+base, power and product spaces. A theorem that works for every model cannot
+by itself detect accidental fallback.
+
+## Consumers of the selected model
+
+Declare the models when defining a generic consumer. Lean resolves omitted
+instances when checking a declaration. Opening a scope later cannot change
+the selection inside a previously checked definition.
+
+* [Relations and graphs](relations-functions-maps.md#level-1-relations)
+  use the selected product model. Factor models enter when an operation
+  takes or returns a set on a factor.
+* Bounds, chains, intervals and the inclusion order on `Set X` use
+  `[SetModel X]`. Bounds on collections, closure systems and generated
+  sets also use `[SetModel (Set X)]`.
+* [Order completeness](../Aim/OrderTheory/Bounds/Completeness.lean)
+  quantifies over the selected sets. [CompleteOrderedField](../Aim/Algebra/Structures/Field.lean)
+  takes the same model parameter so its completeness law applies to those sets.
+  Generic callers must put `[SetModel F]` before `[CompleteOrderedField F]`,
+  including callers that only use coordinates such as `R2 F`.
+* [Generated sets along a relation](../Aim/Induction/GeneratedFrom.lean)
+  and [Peano triples](../Aim/PeanoSystem/Interface/IsPeanoSystem.lean)
+  use models on `X`, `X × X` and `Set X`. Induction on membership in an
+  arbitrary set of natural numbers needs only the model on the numbers.
+* A topology is a collection. Both `TopologicalSpace X` and
+  `MetricSpace X R` use models on `X` and `Set X`. Sets of distances also
+  use the model on `R`. The underlying distance laws in `Metric X R` are
+  independent of the selection.
+* A line in a coordinate plane uses the model on `Vector F 2`. Its
+  translation also uses the product model for the graph of the translation.
+  When the points already have a known type, use `Metric.toMetricSpace`
+  on the metric directly. For a bundled space `M`, the corresponding
+  selection is on `M.carrier`. Lean can choose the typed default for that
+  projection even when the underlying vector type has a local model.
+
+The [consumer tests](../tests/SetModelConsumers.lean) exercise abstract and
+scoped selections. After a build, `lake env lean scripts/CheckSetModels.lean`
+checks compiled declaration types and bodies in the import graph of `Aim`
+for direct references to `TypedSet` or its namespace. CI runs both checks.
+The typed construction supplies the default. The only consumer exception is
+[`MetaSet`](../Aim/MetaLanguage/Set.lean), whose metalanguage semantics must
+remain independent of the object theory.
 
 ## Class, Collection, Family
 
-| Notion | Meaning | In Lean |
-|---|---|---|
-| Class | the things satisfying a predicate | `abbrev Class X := Set X` |
-| Collection | an unindexed set of sets | `abbrev Collection X := Set (Set X)` |
-| Family | an indexed assignment of sets | `def Family I X := I → Set X` |
+`Class X` abbreviates `Set X` and `Collection X` abbreviates `Set (Set X)`.
+`Family I X` is an assignment `I → Set X` with pointwise operations. These
+families use Lean functions. Their use does not assert that every Lean
+function is a function object of the foundational theory.
 
-`Class` and `Collection` are abbreviations, so every set operation and every
-set theorem applies to them as stated. `Family` is a definition, because its
-`⊆`, `∪` and `∩` are pointwise and so are new operations.
-
-A class is what comprehension produces. Whether a class is a set depends on
-the construction:
-
-- **Typed construction.** Every class is a set.
-- **ZFC.** A class is a property of sets. It is a set when some set has
-  exactly its members. There is no set of all sets.
-- **NBG.** The classes are the objects. A set is a class that is a member of
-  some class.
-- **TG.** As in ZFC: every object is a set and a class is a property of sets.
-  Tarski's axiom puts every set inside a universe, which is itself a set.
-
-`Class.extension`, `Class.IsRepresented` and `Class.IsProper` state this for
-a universe `V` with membership between its own elements. They have no content
-for an ordinary type `X`.
-
-There is no `Universe` type. In the typed construction the universe of a set
-is its element type `X`, with `Set.univ` as its set form. Following Enderton,
-a universe in ZFC is always relative to a containing set.
+`Class.extension`, `Class.IsRepresented` and `Class.IsProper` additionally
+use membership between objects of the same type. In particular,
+`Class ZFCSet` describes an external predicate on the whole domain.
+`Set (ZFCSet.Members A)` in the ZFC scope describes a subset of one set.
 
 ### Finding a lemma in the editor
 
@@ -172,129 +161,60 @@ first with `rw [Collection.unionAll, Family.unionAll_range]`. For the equality
 
 ## Constructions
 
-### Typed set (built)
+### Typed set
 
-A set of elements of `X` is a predicate on `X`. It certifies against
-`SetInterface`.
+[TypedSet](../Aim/SetTheory/Constructions/TypedSet/TypedSet.lean) supplies the
+predicate representation. Its [certificate](../Aim/SetTheory/Constructions/TypedSet/Satisfies/SetInterface.lean)
+installs the default selector. [Validation](../validation/mathlib/AimMathlibValidation/Set.lean)
+checks the round trips, membership, inclusion, basic operations and the
+indexed, bounded and collection unions and intersections against Mathlib.
+It checks correspondence of operations. The project retains its own lemma
+names and imports no Mathlib in the core.
 
-It is shaped like Mathlib's `Set`. Lean's core library has no set type, so
-that agreement can only be stated against Mathlib, and it lives in the
-separate package `validation/mathlib`. Today that file proves the two round
-trips only; the full comparison is SET-003.
+### Ordered pairs
 
-### Ordered pairs (built)
-
-The ordered pair has a contract of its own, `OrderedPairInterface`: a
-pairing with one law, that two pairs are equal exactly when their first
-terms are equal and their second terms are equal. Two constructions
-certify against it.
-
-- `LeanPair` is Lean's `(a, b)` of the type `X × Y`. It is core Lean, not
-  Mathlib, so its certificate is in the project, as the certificates of
-  `LeanNat` and `LeanEquality` are. Its terms may have different types. It
-  is the ordered pair that the product of two sets and relations use.
-- `KuratowskiPair` is the collection `{ {a}, {a, b} }`. Both terms have one
-  type. It belongs with the axiomatic set theories, where every object is a
-  set; the ZFC construction gets its own Kuratowski pair and certificate
-  when SET-002 starts.
-
-Other subjects write `(a, b)` directly and never assume the contract, in
-the same way that they use `Aim.Set` and never assume `SetInterface`. The
-contract does not say that every element of the pair type is a pair; that
-property is not stated yet.
+[OrderedPairInterface](../Aim/SetTheory/OrderedPairInterface.lean) requires
+that equality of encoded pairs is equivalent to equality of both components.
+It does not require every object of the target type to be a pair. Lean pairs
+and the collection-valued Kuratowski construction have their own certificates
+and learner exercises. The ZFC encoding below has its own proof on ZFC objects.
 
 ### ZFC, NBG and TG (later)
 
-The folder `Constructions/ZFCSet/` holds the ZFC development, started on
-17 December 2026: `ZFCSet.lean` has the type of sets, membership and the
-first axioms, and `Satisfies/SetInterface.lean` is a scaffold with no
-declarations.
+The [ZFC certificate](../Aim/SetTheory/Constructions/ZFCSet/Satisfies/SetInterface.lean)
+uses `ZFCSet.Space X` to give a bijection between a Lean type and the members
+of an ambient set. This lets the same subset construction handle nested
+power spaces and products. The ZFC axioms are currently declared over
+`ZFCSet : Type`, so these encodings live in that universe.
 
-The folders `Constructions/NBGSet/` (von Neumann–Bernays–Gödel) and
-`Constructions/TGSet/` (Tarski–Grothendieck: Zermelo–Fraenkel set theory
-with Tarski's axiom that every set is a member of a universe) were added as
-scaffolds on 21 December 2026, imported by the aggregator. Each
-construction file declares its primitives, as `ZFCSet.lean` does: the type
-of objects (`NBGSet`, `TGSet`), the relation `Mem`, and the instance that
-gives `x ∈ A`. Neither states an axiom of its theory, and each
-`Satisfies/SetInterface.lean` has no declarations. In `NBGSet` the objects
-are classes; no predicate for "is a set" is declared yet. Not settled for TG: whether it restates the Zermelo–Fraenkel
-axioms on its own type or is built on `ZFCSet`.
+| Type in the ZFC scope | Interpretation |
+|---|---|
+| `ZFCSet.Members A` | The members of A |
+| `Set (ZFCSet.Members A)` | ZFC subsets of A |
+| `Set.univ` and `Sᶜ` on that space | A and the complement of S relative to A |
+| `Collection (ZFCSet.Members A)` | Subsets of the power set of A |
+| `Set (ZFCSet.Members A × ZFCSet.Members B)` | Subsets of the Cartesian product of A and B |
 
-Each is a separate axiomatic development: primitives, axioms, theorems. Its
-assumptions are set up in sections, so they stay local to its own files. It
-never replaces `Aim.Set`; analysis stays on the typed set.
+The [ordered-pair certificate](../Aim/SetTheory/Constructions/ZFCSet/Satisfies/OrderedPairInterface.lean)
+encodes a pair by {{a}, {a, b}}. Separation inside the double power set of
+the union of A and B yields the set of these codes. The public type still
+uses Lean pairs, so projections and notation work unchanged. The scoped
+instance applies only where `ZFCSet.Space` is available. Unrelated types
+and the domain `ZFCSet` itself keep the typed default.
 
-Each construction proves, as its own theorems, that its operations behave as
-the set operations do. For example, that the ZFC union of two sets has
-exactly the members of either is a theorem of ZFC, from Pairing and Union. No
-theorem about `Aim.Set` is formalized a second time: the general theory stays
-on `Aim.Set`, and a construction proves what its certificate needs.
+The certificate uses the axioms already available in the ZFC construction.
+It establishes the bounded interface, without claiming a completed ZFC
+development or the existence of a model of ZFC. NBG and TG remain
+scaffolds under SET-002. TG's axiom of universes belongs to that theory.
+NBG will need to account for its distinction between sets and classes.
 
-How far the contract reaches was settled with the user on 21 December 2026
-(working notes Q580 to Q593):
+## Model theory follow-up
 
-- **A type `X` of the contract corresponds to one set `A` of the
-  construction,** not to the type of all its sets. For a ZFC set `A` the
-  elements are the members of `A` and the sets are the subsets of `A`.
-
-  | Contract | Typed set | ZFC |
-  |---|---|---|
-  | the space | a type `X` | a set `A` |
-  | a set | `S : Set X` | `B ⊆ A` |
-  | `univ` | all of `X` | `A` |
-  | `Sᶜ` | the elements of `X` not in `S` | `A \ B` |
-  | `{x \| p x}` | a predicate on `X` | `{x ∈ A \| p x}`, by Separation |
-
-  So `univ` and `ᶜ` are relative to the space, as in Halmos, *Naive Set
-  Theory*, section 5, and ZFC provides both. ZFC certifies against
-  `SetInterface` once for each set `A`, as the typed set does once for
-  each type `X`. `ZFCSet.lean` states Separation over Lean predicates, so
-  the certificate has full comprehension. The instance compiled in a
-  scratch file; it is not yet in `Satisfies/SetInterface.lean`.
-- **A construction also owes a power space and a product space**
-  (decided by the user on 21 December 2026, working notes Q595 and Q596;
-  the form below is Claude's and is not confirmed). `SetInterface X S`
-  covers what speaks of one space. A collection, `⋃₀`, `⋂₀`, `𝒫` and a
-  cover speak of sets of sets, and a product speaks of sets of pairs. The
-  form proposed: the construction certifies `SetInterface` again, with no
-  new class.
-
-  | Obligation | Certificate | Typed set | ZFC over `A` |
-  |---|---|---|---|
-  | the space | `SetInterface X S` | `Set X` | subsets of `A` |
-  | power space | `SetInterface S C` | `Set (Set X)`, nothing to prove | sets whose members are subsets of `A`; Separation inside the power set of `A` |
-  | product space | `OrderedPairInterface X Y P` and `SetInterface P R` | `X × Y` and `Set (X × Y)`, nothing to prove | Kuratowski pairs; not written |
-
-  `𝒫`, `⋃₀` and `×ˢ` are then defined once from the certificates. A
-  scratch file compiled the first two rows for both constructions and the
-  third for the typed set. The ZFC product certificate needs the ordered
-  pair theorem (Enderton, Theorem 3A) in ZFC, which `ZFCSet.lean` does not
-  have. `⋃ i ∈ J` uses two unrelated spaces and adds no obligation.
-- **The type `ZFCSet` as a whole is a different thing.** There an element
-  of a set is a set, and it is where sets are built: pairs, `a ∪ {a}`,
-  power sets. It has no universal set and no absolute complement
-  (Enderton, Theorem 2A, p. 22), and no subject asks it for one. It is
-  the universe of a first-order structure (`Language.Structure`), and its
-  subsets are the classes of `Class.lean`.
-- **Classes and universes are outside the contract.** A class is for
-  speaking about the model. A universe is met in category theory, where
-  Lean's levels serve. The axiom of universes belongs to TG as a theory.
-- **If Separation is restated over first-order formulas** (LOGIC-001), it
-  covers definable predicates only, the subsets of `A` embed into the
-  typed sets without filling them, and this point reopens. NBG's
-  predicative class comprehension has the same split.
-
-Not settled: whether the set theorems are restated over the contract so
-that both certificates are used (SET-008).
-
-- **Transfer.** Lean transfers nothing automatically. A theorem wanted in a
-  construction is restated there and proved through the certificate.
-
-Indexed families in ZFC are functions, and functions are outside the set
-layer, so that part of a ZFC certificate follows ZFC relations and functions.
-
-## Not planned
-
-Making order theory and analysis generic over the set type, as `lra-lean`
-did. That put the set-interface assumptions on every theorem.
+`SetModel` currently selects a certified representation. Once formal
+satisfaction for the language of set theory is available, revisit how to
+connect this selection to a structure satisfying the theory (SET-009).
+In particular, current Separation accepts arbitrary Lean predicates.
+First-order Separation covers definable predicates, so a first-order model
+alone would not justify the present comprehension field for every Lean
+predicate. Keep the satisfaction statement and this additional obligation
+explicit when the connection is designed.

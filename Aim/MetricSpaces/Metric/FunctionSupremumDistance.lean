@@ -22,28 +22,28 @@ universe v
 /--
 The closed unit interval [0,1] as a type of inputs.
 -/
-def UnitInterval (F : Type v) [OrderedField F] : Type v :=
+def UnitInterval (F : Type v) [SetModel F] [OrderedField F] : Type v :=
   {x : F // x ∈ Set.Icc (0 : F) 1}
 
 /--
 Functions on the closed unit interval whose set of absolute values is
 bounded above.
 -/
-def BoundedUnitIntervalFunction (F : Type v) [OrderedField F] : Type v :=
+def BoundedUnitIntervalFunction (F : Type v) [SetModel F] [OrderedField F] : Type v :=
   {f : UnitInterval F → F //
     BddAbove {d | ∃ x : UnitInterval F, d = abs (f x)}}
 
 /--
 The set of pointwise absolute differences of two bounded functions.
 -/
-def function_distance_values {F : Type v} [OrderedField F]
+def function_distance_values {F : Type v} [SetModel F] [OrderedField F]
     (f g : BoundedUnitIntervalFunction F) : Set F :=
   {d | ∃ x : UnitInterval F, d = abs (f.val x - g.val x)}
 
 /--
 The pointwise absolute differences have a least upper bound.
 -/
-theorem function_distance_values_has_lub {F : Type v} [CompleteOrderedField F]
+theorem function_distance_values_has_lub {F : Type v} [SetModel F] [CompleteOrderedField F]
     (f g : BoundedUnitIntervalFunction F) :
     ∃ d : F, IsLUB (function_distance_values f g) d := by
   /-
@@ -56,14 +56,14 @@ theorem function_distance_values_has_lub {F : Type v} [CompleteOrderedField F]
 Distance between bounded functions on `[0, 1]`, given by the supremum
 of their pointwise absolute differences.
 -/
-noncomputable def function_supremum_distance {F : Type v} [CompleteOrderedField F]
+noncomputable def function_supremum_distance {F : Type v} [SetModel F] [CompleteOrderedField F]
     (f g : BoundedUnitIntervalFunction F) : F :=
   Classical.choose (function_distance_values_has_lub f g)
 
 /--
 The chosen distance is the least upper bound of the absolute differences.
 -/
-theorem function_supremum_distance_isLUB {F : Type v} [CompleteOrderedField F]
+theorem function_supremum_distance_isLUB {F : Type v} [SetModel F] [CompleteOrderedField F]
     (f g : BoundedUnitIntervalFunction F) :
     IsLUB (function_distance_values f g) (function_supremum_distance f g) :=
   Classical.choose_spec (function_distance_values_has_lub f g)
@@ -72,7 +72,7 @@ theorem function_supremum_distance_isLUB {F : Type v} [CompleteOrderedField F]
 The supremum metric on bounded functions on the closed unit interval.
 -/
 noncomputable def function_supremum_distance_metric
-    {F : Type v} [CompleteOrderedField F] :
+    {F : Type v} [SetModel F] [CompleteOrderedField F] :
     Metric (BoundedUnitIntervalFunction F) F where
   dist := function_supremum_distance
   dist_self := by

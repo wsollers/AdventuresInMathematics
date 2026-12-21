@@ -33,21 +33,29 @@ structure BundledMetricSpace (F : Type v) [OrderedField F] where
   carrier : Type u
   metric : Metric carrier F
 
+/-- Give a metric on a known type its induced topology using the models
+selected for that type and its sets. -/
+@[reducible] def Metric.toMetricSpace {X : Type u} {F : Type v}
+    [SetModel X] [SetModel (Set X)] [OrderedField F] (d : Metric X F) : MetricSpace X F where
+  dist := d.dist
+  dist_self := d.dist_self
+  dist_nonneg := d.dist_nonneg
+  eq_of_dist_eq_zero := d.eq_of_dist_eq_zero
+  dist_triangle := d.dist_triangle
+  dist_comm := d.dist_comm
+
 namespace BundledMetricSpace
 
 variable {F : Type v} [OrderedField F] (M : BundledMetricSpace.{u} F)
 
 abbrev dist := M.metric.dist
 
+variable [SetModel M.carrier] [SetModel (Set M.carrier)]
+
 /-- The pair as a metric space in the sense of the class. Its topology is
 the one the distance gives. -/
-@[reducible] def toMetricSpace : MetricSpace M.carrier F where
-  dist := M.dist
-  dist_self := M.metric.dist_self
-  dist_nonneg := M.metric.dist_nonneg
-  eq_of_dist_eq_zero := M.metric.eq_of_dist_eq_zero
-  dist_triangle := M.metric.dist_triangle
-  dist_comm := M.metric.dist_comm
+@[reducible] def toMetricSpace : MetricSpace M.carrier F :=
+  M.metric.toMetricSpace
 
 /-- The carrier of a pair is a metric space. -/
 instance instMetricSpace : MetricSpace M.carrier F := M.toMetricSpace

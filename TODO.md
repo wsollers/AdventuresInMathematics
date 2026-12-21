@@ -249,6 +249,12 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## SET-001 — General relations and functions interfaces
 
+- **Set model integration:** [relations](Aim/Relations/Interface/Relation.lean)
+  and [function graphs](Aim/Functions/Interface/Function.lean) use the
+  selected product model. Domain, range, image, preimage and converse
+  select the models their results need. The [consumer tests](tests/SetModelConsumers.lean)
+  check typed and ZFC carriers. Functions still use Lean arrows. SET-006
+  covers the function contract and constructions.
 - **Layout maintenance (7 December 2026):** the set interface files now live
   directly under `Aim/SetTheory/`, so consumers import, for example,
   `Aim.SetTheory.Collection`. Imports and documentation follow the new paths;
@@ -572,6 +578,12 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## SET-002 — ZFC, NBG and TG constructions with certificates
 
+- **Progress (21 December 2026).** The [ZFC subset certificate](Aim/SetTheory/Constructions/ZFCSet/Satisfies/SetInterface.lean)
+  and [ordered-pair certificate](Aim/SetTheory/Constructions/ZFCSet/Satisfies/OrderedPairInterface.lean)
+  now support the scoped switch, power spaces and products (SET-008).
+  The underlying axiomatic development remains active. Replacement,
+  Regularity and Choice are still placeholders. NBG and TG remain deferred.
+
 - **Status:** active for ZFC since 17 December 2026, on the user's
   instruction (the revisit trigger below was met); NBG and TG stay
   deferred (scaffolds only, 21 December 2026).
@@ -652,15 +664,17 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## SET-003 — Certificate that `Aim.Set` agrees with Mathlib's `Set`
 
-- **Status:** planned.
+- **Status:** done (21 December 2026).
 - **Scope:** in the separate `validation/mathlib` package only, show that the
   map between `Aim.Set` and Mathlib's `Set` preserves membership, inclusion,
   union, intersection, difference, complement, and the indexed and collection
   unions and intersections.
 - **Completion condition:** those statements are proved and the validation
   package builds.
-- **Files:** [validation set comparison](validation/mathlib/AimMathlibValidation/Set.lean),
-  which today proves the two round trips only.
+- **Evidence:** [validation set comparison](validation/mathlib/AimMathlibValidation/Set.lean)
+  proves both round trips and all the operations in scope, including the
+  bounded forms. The full validation package builds. The comparison is
+  semantic. Aim keeps its own lemma names.
 - **Restated by the user (21 December 2026):** "the interface we show
   externally should be a drop in replacement for leans typed set. This
   would most likely be in the validation code not the main code". Lean's
@@ -670,9 +684,7 @@ Listing an item does not authorize work on it in an unrelated task.
   Mathlib under the same name and 9 do not (Mathlib writes `mem_union`,
   `mem_diff`, `mem_iUnion`, `mem_sUnion` where the project writes
   `mem_union_iff`, `mem_sdiff_iff`, `mem_iUnion_iff`, `mem_sUnion_iff`).
-  Not settled: whether "drop in" means the same sets and operations (the
-  scope above) or also the same names, which meets the project's naming
-  rule. Working notes Q584. See SET-008 for the internal interface.
+  The name differences remain outside this comparison. Working notes Q584. See SET-008 for the internal interface.
 
 ## SET-004 — Set-builder by a named predicate, and a library of predicates
 
@@ -716,8 +728,15 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## SET-005 — `Relation.lean`: rework the lines that close by unfolding
 
-- **Status:** planned (the user, 12 December 2026: "add reworking these to
-  the todo"). Nothing is reworked yet.
+- **Status:** done.
+- **Evidence:** [Relation.lean](Aim/Relations/Theorems/Relation.lean) builds
+  for arbitrary set models without `sorry`. A copy with the local
+  irreducibility attribute below compiled via `lake env lean --stdin`.
+  The full build and `python scripts/check_conventions.py` passed.
+
+<details>
+<summary>Original audit and acceptance check</summary>
+
 - **Scope:** in
   [Relation.lean](Aim/Relations/Theorems/Relation.lean), every proof
   compiles, and ten theorems have lines that close because Lean looks
@@ -756,6 +775,8 @@ Listing an item does not authorize work on it in an unrelated task.
   writes the Lean under `Aim/` unless he asks otherwise in words. Whether
   the locked-copy check becomes a script is also not decided.
 - **Not in scope:** other files. No other file has been checked this way.
+
+</details>
 
 ## SET-006 — Functions: a contract, Lean's function as an `abbrev`, and the function built from sets as a second construction
 
@@ -822,7 +843,33 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## SET-008 — An internal set interface that every construction satisfies
 
-- **Status:** planned (the user, 21 December 2026, on finding that nothing
+- **Status:** done (21 December 2026).
+- **Completion condition:** `Set` uses the selected certificate, the typed
+  implementation is the default, and the same operations and theorems are
+  available for ZFC subsets, collections and products in a section.
+  Existing learner exercises remain open.
+- **Evidence:** [SetModel](Aim/SetTheory/SetModel.lean), [Set](Aim/SetTheory/Set.lean),
+  [typed certificate](Aim/SetTheory/Constructions/TypedSet/Satisfies/SetInterface.lean),
+  [ZFC certificate](Aim/SetTheory/Constructions/ZFCSet/Satisfies/SetInterface.lean),
+  [switch tests](tests/SetModel.lean) and [architecture](architecture/set-interfaces.md).
+  The project builds and all 26 test files compile. SET-003 covers Mathlib.
+  A compiled dependency check found no reference to the typed selector
+  in the common operations or theorems. The ZFC base, power and product
+  certificates have no dependency on `sorryAx`.
+- **Consumer integration:** [consumer tests](tests/SetModelConsumers.lean)
+  cover the selected models in induction, Peano triples, natural numbers,
+  algebra, geometry, topology, metric spaces and analysis. CI runs the
+  [compiled dependency audit](scripts/CheckSetModels.lean). The only direct
+  use of the typed selector outside its construction in the import graph
+  of `Aim` is [MetaSet](Aim/MetaLanguage/Set.lean), by design.
+- **Decision:** the user approved the selector design. The section switch
+  uses `open scoped Aim.ZFCSet` with `Set (ZFCSet.Members A)`. SET-009
+  records the model theory follow-up.
+
+<details>
+<summary>Earlier design discussion, superseded by the implementation above</summary>
+
+- **Original request** (the user, 21 December 2026, on finding that nothing
   consumes the typed set's certificate: "We are using a concrete set
   instead of a set interface. It makes the whole proving satisfaction
   worthless. We should fix that"). The design is not settled and nothing
@@ -836,7 +883,7 @@ Listing an item does not authorize work on it in an unrelated task.
   that follow from that contract are proved from it, so the certificates
   are used. That the external surface is a drop-in for Mathlib's `Set` is
   SET-003, in the validation package.
-- **Completion condition (Claude's wording, not confirmed):** the
+- **Original proposed completion condition:** the
   internal contract is stated; the typed set and `ZFCSet` each have a
   proved instance; the set theorems that follow from the contract are
   proved from it once and reach `Aim.Set` through its instance, with the
@@ -938,6 +985,21 @@ Listing an item does not authorize work on it in an unrelated task.
   [NOTES.md](Aim/Topology/Topology/NOTES.md). The design document still
   describes the layout of 29 November 2026 and is updated when this is
   settled.
+
+</details>
+
+## SET-009 — Connect SetModel to formal models of set theory
+
+- **Status:** deferred.
+- **Requested by the user (21 December 2026):** "We will need rework when
+  we bring more of model theory online to have SetModel be an actual set model."
+- **Revisit trigger:** model theory can express structures and satisfaction
+  for the language and axioms of set theory.
+- **Completion condition:** the [selector](Aim/SetTheory/SetModel.lean)
+  is connected to a formal model with explicit satisfaction obligations,
+  and the [design](architecture/set-interfaces.md#model-theory-follow-up)
+  accounts for the difference between definable subsets and the current
+  comprehension over all Lean predicates.
 
 ## CARD-001 — Finite sets, equinumerosity, counting and countable sets
 
@@ -1058,6 +1120,12 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ORD-002 — Sets ordered by inclusion, closure systems and covers
 
+- **Set model integration:** [inclusion](Aim/OrderTheory/Inclusion.lean)
+  uses the selected model on `X`. Bounds on collections and
+  [closure systems](Aim/OrderTheory/ClosureSystem.lean) also use the model
+  on `Set X`, shared with [generated sets](Aim/Induction/GeneratedSet.lean).
+  The [consumer tests](tests/SetModelConsumers.lean) exercise the ZFC
+  selection. Existing exercises remain open.
 - **Status:** active (the user, 10 December 2026: "Yes, both", to making
   the two order files right and adding the cover vocabulary as statements
   with holes).
@@ -3553,8 +3621,8 @@ Listing an item does not authorize work on it in an unrelated task.
   [Spaces/MetricCoordinateSpaces.lean](Aim/MetricSpaces/Spaces/MetricCoordinateSpaces.lean).
   `Aim/MetricSpaces` states nothing about sequences, convergence or
   continuity: `ConvergesTo`, `IsCauchy` and their two statements are in
-  [CantorBaire.lean](CantorBaire.lean), which stays outside the root imports,
-  as does `Aim/NumberSystems/RealNumbers/`.
+  [CantorBaire.lean](CantorBaire.lean), which stays outside the root imports.
+  `Aim/NumberSystems/RealNumbers/` was outside them too until 21 December 2026.
 - **Folders for normed spaces and Banach spaces (10 December 2026), at the
   user's word** ("Vector Spaces, and metrics. -> Add folders under Aim/ for
   NormedSpaces and BanachSpaces. Add folders under NormedSpaces call Norms
@@ -4178,8 +4246,10 @@ Listing an item does not authorize work on it in an unrelated task.
   forward declaration"): `Aim/NumberSystems/RealNumbers/RealNumbers.lean`
   holds `class RealNumbers (R) extends CompleteOrderedField R` and nothing
   else, with its aggregator. On 10 December the user said to leave the
-  files that the project does not import as they are, so nothing imports
-  it. Open, for the user: whether statements about the real numbers take
+  files that the project does not import as they are, so nothing imported
+  it. Since 21 December 2026, at the user's word, the class takes
+  `[SetModel R]` and `NumberSystemsAggregator.lean` imports it, so the
+  build and `scripts/CheckSetModels.lean` cover it (notes Q605). Open, for the user: whether statements about the real numbers take
   `[RealNumbers R]` or keep `[CompleteOrderedField F]`; `Rn` takes the
   second. Notes Q96.
 - **Linear algebra sequence:** vectors and vector operations; lengths,

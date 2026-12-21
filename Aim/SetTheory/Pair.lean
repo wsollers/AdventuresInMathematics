@@ -23,10 +23,12 @@ namespace Aim
 
 universe u
 
+variable {X : Type u} [SetModel X]
+
 namespace Set
 
 /-- The pair of `a` and `b`: the set `{a, b}`. It has no order. -/
-abbrev pair {X : Type u} (a b : X) : Set X :=
+abbrev pair (a b : X) : Set X :=
   {a, b}
 
 end Set

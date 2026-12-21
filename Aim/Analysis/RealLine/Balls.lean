@@ -47,7 +47,7 @@ is defined for a real number `a` and `ε > 0`.
   EpsilonNeighborhood a ε hε  :=  {x : R | |x - a| < ε}
 
 The third argument is a proof that `ε` is positive, as the book requires. -/
-def EpsilonNeighborhood {R : Type u} [OrderedField R]
+def EpsilonNeighborhood {R : Type u} [SetModel R] [OrderedField R]
     (a ε : R) (_hε : 0 < ε) : Set R :=
   {x : R | abs (x - a) < ε}
 
@@ -56,7 +56,7 @@ that `ε` is positive is looked for among the hypotheses. -/
 notation "V(" ε ", " a ")" => EpsilonNeighborhood a ε
 
 /-- Example, not in the book: the ε-neighborhood of `1`. -/
-def EpsilonNeighborhoodAtOne {R : Type u} [OrderedField R]
+def EpsilonNeighborhoodAtOne {R : Type u} [SetModel R] [OrderedField R]
     (ε : R) (hε : 0 < ε) : Set R :=
   EpsilonNeighborhood (1 : R) ε hε
 
@@ -64,16 +64,11 @@ def EpsilonNeighborhoodAtOne {R : Type u} [OrderedField R]
 from `x` to `a` is less than `ε`. This is the definition, unfolded.
 
   ∀ a ε x : R,  0 < ε → (x ∈ V_ε(a) ↔ |x - a| < ε) -/
-theorem mem_epsilonNeighborhood_iff {R : Type u} [OrderedField R]
+theorem mem_epsilonNeighborhood_iff {R : Type u} [SetModel R] [OrderedField R]
     {a ε x : R} (hε : 0 < ε) :
     x ∈ EpsilonNeighborhood a ε hε ↔ abs (x - a) < ε := by
-  constructor
-  . --
-    intro hx
-    exact hx
-  . --
-    intro habs
-    exact habs
+  unfold EpsilonNeighborhood
+  exact Set.mem_setOf_iff
 
 -- ## The remark after 2.2.7
 
@@ -81,35 +76,19 @@ theorem mem_epsilonNeighborhood_iff {R : Type u} [OrderedField R]
 strictly between `-ε` and `ε`. Bartle, after Definition 2.2.7.
 
   ∀ a ε x : R,  0 < ε → (x ∈ V_ε(a) ↔ -ε < x - a ∧ x - a < ε) -/
-theorem mem_epsilonNeighborhood_iff_sub {R : Type u} [OrderedField R]
+theorem mem_epsilonNeighborhood_iff_sub {R : Type u} [SetModel R] [OrderedField R]
     {a ε x : R} (hε : 0 < ε) :
     x ∈ EpsilonNeighborhood a ε hε ↔ -ε < x - a ∧ x - a < ε := by
-  constructor
-  . --
-    intro hneigh
-    rw [← abs_lt]
-    exact hneigh
-  . --
-    intro hball
-    rw [← abs_lt] at hball
-    exact hball
+  rw [mem_epsilonNeighborhood_iff hε, abs_lt]
 
 /-- `x` belongs to the ε-neighborhood of `a` if and only if `x` lies strictly
 between `a - ε` and `a + ε`. Bartle, after Definition 2.2.7.
 
   ∀ a ε x : R,  0 < ε → (x ∈ V_ε(a) ↔ a - ε < x ∧ x < a + ε) -/
-theorem mem_epsilonNeighborhood_iff_lt_and_lt {R : Type u} [OrderedField R]
+theorem mem_epsilonNeighborhood_iff_lt_and_lt {R : Type u} [SetModel R] [OrderedField R]
     {a ε x : R} (hε : 0 < ε) :
     x ∈ EpsilonNeighborhood a ε hε ↔ a - ε < x ∧ x < a + ε := by
-  constructor
-  . --
-    intro hneigh
-    rw [← abs_sub_lt_iff]
-    exact hneigh
-  . --
-    intro habs
-    rw [← abs_sub_lt_iff] at habs
-    exact habs
+  rw [mem_epsilonNeighborhood_iff hε, abs_sub_lt_iff]
 
 
 -- ## The centre
@@ -118,7 +97,7 @@ theorem mem_epsilonNeighborhood_iff_lt_and_lt {R : Type u} [OrderedField R]
 Not in the book.
 
   ∀ a ε : R,  0 < ε → a ∈ V_ε(a) -/
-theorem self_mem_epsilonNeighborhood {R : Type u} [OrderedField R]
+theorem self_mem_epsilonNeighborhood {R : Type u} [SetModel R] [OrderedField R]
     (a ε : R) (hε : 0 < ε) :
     a ∈ EpsilonNeighborhood a ε hε := by
   rw [mem_epsilonNeighborhood_iff hε]
@@ -135,9 +114,11 @@ Theorem 2.2.8.
 
 The book's proof cites its Theorem 2.1.9. In the project the same statement
 written with `abs` is `eq_of_forall_pos_abs_sub_lt`. -/
-theorem eq_of_forall_mem_epsilonNeighborhood {R : Type u} [OrderedField R]
+theorem eq_of_forall_mem_epsilonNeighborhood {R : Type u} [SetModel R] [OrderedField R]
     {a x : R} (h : ∀ (ε : R) (hε : 0 < ε), x ∈ EpsilonNeighborhood a ε hε) :
     x = a := by
-  exact eq_of_forall_pos_abs_sub_lt h
+  apply eq_of_forall_pos_abs_sub_lt
+  intro ε hε
+  exact (mem_epsilonNeighborhood_iff hε).mp (h ε hε)
 
 end Aim

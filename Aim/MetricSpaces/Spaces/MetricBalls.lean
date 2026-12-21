@@ -34,11 +34,13 @@ namespace Aim
 
 universe u v
 
-def openBall {X : Type u} {R : Type v} [OrderedField R]
+variable {X : Type u} {R : Type v} [SetModel X] [SetModel (Set X)]
+
+def openBall [OrderedField R]
     [M : MetricSpace X R] (location : X) (radius : R) : Set X :=
   {x : X | dist location x < radius}
 
-def closedBall {X : Type u} {R : Type v} [OrderedField R]
+def closedBall [OrderedField R]
     [M : MetricSpace X R] (location : X) (radius : R) : Set X :=
   {x : X | dist location x ≤ radius}
 
@@ -55,36 +57,18 @@ brackets mark the closed ball, as they mark the closed interval.
   B[x, ε]  :=  closedBall x ε -/
 notation "B[" x ", " ε "]" => closedBall x ε
 
-lemma mem_openBall{X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
+lemma mem_openBall [OrderedField R] [M : MetricSpace X R]
     {x y : X} {ε : R} :
     y ∈ openBall x ε ↔ dist y x < ε := by
-  constructor
-  . -- (⇒) unfold the ball and swap the two points
-    intro hy
-    rw [openBall] at hy
-    rw [Set.mem_setOf_iff] at hy
-    rw [M.dist_comm]
-    exact hy
-  . -- (⇐) swap the two points and fold the ball
-    intro hdist
-    rw [openBall]
-    rw [M.dist_comm] at hdist
-    exact hdist
+  rw [openBall, Set.mem_setOf_iff, M.dist_comm]
 
-lemma mem_openBall' {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
+lemma mem_openBall' [OrderedField R] [M : MetricSpace X R]
     {x y : X} {ε : R} :
     y ∈ openBall x ε ↔ dist x y < ε := by
-  constructor
-  . -- (⇒) unfold the ball
-    intro hy
-    rw [openBall] at hy
-    exact hy
-  . -- (⇐) fold the ball
-    intro hdist
-    rw [openBall]
-    exact hdist
+  unfold openBall
+  exact Set.mem_setOf_iff
 
-lemma center_mem_openBall {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
+lemma center_mem_openBall [OrderedField R] [M : MetricSpace X R]
     {x : X} {ε : R} :
     x ∈ openBall x ε ↔ 0 < ε := by
   constructor
@@ -99,7 +83,7 @@ lemma center_mem_openBall {X : Type u} {R : Type v} [OrderedField R] [M : Metric
     rw [M.dist_self]
     exact heps
 
-lemma openBall_eq_empty {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
+lemma openBall_eq_empty [OrderedField R] [M : MetricSpace X R]
     {x : X} {ε : R} :
     openBall x ε = ∅ ↔ ε ≤ 0 := by
   constructor
@@ -111,34 +95,19 @@ lemma openBall_eq_empty {X : Type u} {R : Type v} [OrderedField R] [M : MetricSp
     -- next step is cool
     -- it subst the openBall = 0, for the regular open ball
     rw [hopen] at hx
-    exact hx
+    exact Set.notMem_empty hx
   . -- (⇐) no distance is below ε when ε ≤ 0
     intro heps
-    --have hx : x ≠ ∅ :=
-    have hsplit := lt_or_eq_of_le heps
-    cases hsplit with
-    | inl hneg =>
-      apply Set.ext
-      intro y
-      constructor
-      . intro hy
-        rw [mem_openBall] at hy
-        have hzero : dist y x < 0 := lt_trans hy hneg
-        exact (not_lt_of_ge (M.dist_nonneg y x)) hzero
-      . intro hy
-        exact False.elim (Set.notMem_empty hy)
-    | inr heq =>
-      apply Set.ext
-      intro y
-      constructor
-      . intro hy
-        rw [mem_openBall] at hy
-        rw [heq] at hy
-        exact (not_lt_of_ge (M.dist_nonneg y x)) hy
-      . intro hy
-        exact False.elim (Set.notMem_empty hy)
+    apply Set.ext
+    intro y
+    constructor
+    · intro hy
+      rw [mem_openBall] at hy
+      exact False.elim (not_lt_of_ge (le_trans heps (M.dist_nonneg y x)) hy)
+    · intro hy
+      exact False.elim (Set.notMem_empty hy)
 
-lemma nonempty_openBall {X : Type u} {R : Type v} [OrderedField R] [M : MetricSpace X R]
+lemma nonempty_openBall [OrderedField R] [M : MetricSpace X R]
     {x : X} {ε : R} :
     (openBall x ε).Nonempty ↔ 0 < ε := by
   constructor

@@ -1,7 +1,9 @@
 import Aim.SetTheory.SetInterface
+import Aim.SetTheory.SetModel
 import Aim.SetTheory.Constructions.TypedSet.TypedSet
 import Aim.SetTheory.Constructions.TypedSet.Satisfies.SetInterface
 import Aim.SetTheory.Constructions.ZFCSet.ZFCSet
+import Aim.SetTheory.Constructions.ZFCSet.Satisfies.OrderedPairInterface
 import Aim.SetTheory.Constructions.ZFCSet.Satisfies.SetInterface
 import Aim.SetTheory.Constructions.NBGSet.NBGSet
 import Aim.SetTheory.Constructions.NBGSet.Satisfies.SetInterface
@@ -40,15 +42,8 @@ import Aim.SetTheory.Theorems.Finite
 /-!
 # Set Theory Module Aggregator
 
-Exports the set contract, the typed construction and its certificate, the
-ZFC construction in progress with the scaffold of its certificate, the
-scaffolds of the NBG and Tarski–Grothendieck constructions (the type of
-objects and membership only) and of their certificates (no declarations
-yet), the ordered pair contract with its two constructions and their certificates
-(Lean's ordered pair and the Kuratowski pair), the set interface that other subjects import (sets, predicates on sets, classes,
-collections, families, covers, power sets, pairs, the product of two sets,
-finite and infinite sets), and the
-membership, inclusion, set algebra, complement, difference,
-symmetric-difference, indexed-operation, index-set, power-set, pair,
-product, cover and finite-set lemmas.
+Exports the public set operations and laws, the two contracts, the typed
+default, the bounded ZFC model and the NBG and TG scaffolds. Use
+`open scoped Aim.ZFCSet` to select ZFC subsets for encoded spaces.
+Ordinary consumers can import individual interface files instead.
 -/

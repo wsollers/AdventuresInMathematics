@@ -20,180 +20,122 @@ namespace Aim.Set
 
 universe u
 
+variable {X : Type u} [SetModel X]
+
 /-- The closed interval from `a` to `b`. -/
-def Icc {X : Type u} [LE X] (a b : X) : Set X :=
+def Icc [LE X] (a b : X) : Set X :=
   {x | a ≤ x ∧ x ≤ b}
 
 /-- Readable name for `Icc`. -/
-abbrev closedInterval {X : Type u} [LE X] (a b : X) : Set X :=
+abbrev closedInterval [LE X] (a b : X) : Set X :=
   Icc a b
 
 /-- Membership in `Icc` is exactly its endpoint comparison condition. -/
-theorem mem_Icc_iff {X : Type u} [LE X] {a b x : X} :
+theorem mem_Icc_iff [LE X] {a b x : X} :
     x ∈ Icc a b ↔ a ≤ x ∧ x ≤ b := by
-  constructor
-  . -- (⇒) membership in Icc a b gives both bounds
-    intro hxIcc
-    rw [Icc] at hxIcc
-    rw [Set.mem_setOf_iff] at hxIcc   -- hxIcc : a ≤ x ∧ x ≤ b
-    have hax : a ≤ x := hxIcc.1
-    have hxb : x ≤ b := hxIcc.2
-    constructor
-    . -- a ≤ x
-      exact hax
-    . -- x ≤ b
-      exact hxb
-  . -- (⇐) both bounds give membership in Icc a b
-    intro hbounds
-    exact hbounds
+  unfold Icc
+  exact Set.mem_setOf_iff
 
 /-- The interval including `a` and excluding `b`. -/
-def Ico {X : Type u} [LE X] [LT X] (a b : X) : Set X :=
+def Ico [LE X] [LT X] (a b : X) : Set X :=
   {x | a ≤ x ∧ x < b}
 
 /-- Readable name for `Ico`. -/
-abbrev closedOpenInterval {X : Type u} [LE X] [LT X] (a b : X) : Set X :=
+abbrev closedOpenInterval [LE X] [LT X] (a b : X) : Set X :=
   Ico a b
 
 /-- Membership in `Ico` is exactly its endpoint comparison condition. -/
-theorem mem_Ico_iff {X : Type u} [LE X] [LT X] {a b x : X} :
+theorem mem_Ico_iff [LE X] [LT X] {a b x : X} :
     x ∈ Ico a b ↔ a ≤ x ∧ x < b := by
-  constructor
-  . --
-    intro hico
-    rw [Ico] at hico
-    exact hico
-  . --
-    intro hcond
-    rw [Ico]
-    exact hcond
+  unfold Ico
+  exact Set.mem_setOf_iff
 
 /-- The interval excluding `a` and including `b`. -/
-def Ioc {X : Type u} [LE X] [LT X] (a b : X) : Set X :=
+def Ioc [LE X] [LT X] (a b : X) : Set X :=
   {x | a < x ∧ x ≤ b}
 
 /-- Readable name for `Ioc`. -/
-abbrev openClosedInterval {X : Type u} [LE X] [LT X] (a b : X) : Set X :=
+abbrev openClosedInterval [LE X] [LT X] (a b : X) : Set X :=
   Ioc a b
 
 /-- Membership in `Ioc` is exactly its endpoint comparison condition. -/
-theorem mem_Ioc_iff {X : Type u} [LE X] [LT X] {a b x : X} :
+theorem mem_Ioc_iff [LE X] [LT X] {a b x : X} :
     x ∈ Ioc a b ↔ a < x ∧ x ≤ b := by
-    constructor
-    . --
-      intro hint
-      rw [Ioc] at hint
-      exact hint
-    . --
-      intro hran
-      rw [Ioc]
-      exact hran
+  unfold Ioc
+  exact Set.mem_setOf_iff
 
 /-- The open interval from `a` to `b`. -/
-def Ioo {X : Type u} [LT X] (a b : X) : Set X :=
+def Ioo [LT X] (a b : X) : Set X :=
   {x | a < x ∧ x < b}
 
 /-- Readable name for `Ioo`. -/
-abbrev openInterval {X : Type u} [LT X] (a b : X) : Set X :=
+abbrev openInterval [LT X] (a b : X) : Set X :=
   Ioo a b
 
 /-- Membership in `Ioo` is exactly its endpoint comparison condition. -/
-theorem mem_Ioo_iff {X : Type u} [LT X] {a b x : X} :
+theorem mem_Ioo_iff [LT X] {a b x : X} :
     x ∈ Ioo a b ↔ a < x ∧ x < b := by
-  constructor
-  . --
-    intro hint
-    rw [Ioo] at hint
-    exact hint
-  . --
-    intro hran
-    rw [Ioo]
-    exact hran
+  unfold Ioo
+  exact Set.mem_setOf_iff
 
 /-- The upper ray including `a`. -/
-def Ici {X : Type u} [LE X] (a : X) : Set X :=
+def Ici [LE X] (a : X) : Set X :=
   {x | a ≤ x}
 
 /-- Readable name for `Ici`. -/
-abbrev closedUpperRay {X : Type u} [LE X] (a : X) : Set X :=
+abbrev closedUpperRay [LE X] (a : X) : Set X :=
   Ici a
 
 /-- Membership in `Ici` is exactly its endpoint comparison condition. -/
-theorem mem_Ici_iff {X : Type u} [LE X] {a x : X} :
+theorem mem_Ici_iff [LE X] {a x : X} :
     x ∈ Ici a ↔ a ≤ x := by
-  constructor
-  . -- (⇒) membership in Ici a gives a ≤ x
-    intro hmem
-    exact hmem
-  . -- (⇐) a ≤ x gives membership in Ici a
-    intro hle
-    exact hle
+  unfold Ici
+  exact Set.mem_setOf_iff
 
 /-- The upper ray excluding `a`. -/
-def Ioi {X : Type u} [LT X] (a : X) : Set X :=
+def Ioi [LT X] (a : X) : Set X :=
   {x | a < x}
 
 /-- Readable name for `Ioi`. -/
-abbrev openUpperRay {X : Type u} [LT X] (a : X) : Set X :=
+abbrev openUpperRay [LT X] (a : X) : Set X :=
   Ioi a
 
 /-- Membership in `Ioi` is exactly its endpoint comparison condition. -/
-theorem mem_Ioi_iff {X : Type u} [LT X] {a x : X} :
+theorem mem_Ioi_iff [LT X] {a x : X} :
     x ∈ Ioi a ↔ a < x := by
-  constructor
-  . --
-    intro hint
-    rw [Ioi] at hint
-    exact hint
-  . --
-    intro hran
-    rw [Ioi]
-    exact hran
+  unfold Ioi
+  exact Set.mem_setOf_iff
 
 /-- The lower ray including `b`. -/
-def Iic {X : Type u} [LE X] (b : X) : Set X :=
+def Iic [LE X] (b : X) : Set X :=
   {x | x ≤ b}
 
 /-- Readable name for `Iic`. -/
-abbrev closedLowerRay {X : Type u} [LE X] (b : X) : Set X :=
+abbrev closedLowerRay [LE X] (b : X) : Set X :=
   Iic b
 
 /-- Membership in `Iic` is exactly its endpoint comparison condition. -/
-theorem mem_Iic_iff {X : Type u} [LE X] {b x : X} :
+theorem mem_Iic_iff [LE X] {b x : X} :
     x ∈ Iic b ↔ x ≤ b := by
-  constructor
-  . --
-    intro hint
-    rw [Iic] at hint
-    exact hint
-  . --
-    intro hran
-    rw [Iic]
-    exact hran
+  unfold Iic
+  exact Set.mem_setOf_iff
 
 /-- The lower ray excluding `b`. -/
-def Iio {X : Type u} [LT X] (b : X) : Set X :=
+def Iio [LT X] (b : X) : Set X :=
   {x | x < b}
 
 /-- Readable name for `Iio`. -/
-abbrev openLowerRay {X : Type u} [LT X] (b : X) : Set X :=
+abbrev openLowerRay [LT X] (b : X) : Set X :=
   Iio b
 
 /-- Membership in `Iio` is exactly its endpoint comparison condition. -/
-theorem mem_Iio_iff {X : Type u} [LT X] {b x : X} :
+theorem mem_Iio_iff [LT X] {b x : X} :
     x ∈ Iio b ↔ x < b := by
-  constructor
-  . --
-    intro hint
-    rw [Iio] at hint
-    exact hint
-  . --
-    intro hran
-    rw [Iio]
-    exact hran
+  unfold Iio
+  exact Set.mem_setOf_iff
 
 /-- A closed interval is nonempty exactly when its endpoints are ordered. -/
-theorem nonempty_Icc_iff {X : Type u} [Preorder X] (a b : X) :
+theorem nonempty_Icc_iff [Preorder X] (a b : X) :
     Nonempty (Icc a b) ↔ a ≤ b := by
     constructor
     . --
@@ -223,7 +165,7 @@ element it gives strictly between `a` and `b` is the member. Without density
 the statement is false: in the integers `Ioo 0 1` is empty and `0 < 1`.
 
 Mathlib's name for this is `Set.nonempty_Ioo`, without `_iff`. -/
-theorem nonempty_Ioo_iff {X : Type u} [Preorder X] [DenselyOrdered X] (a b : X) :
+theorem nonempty_Ioo_iff [Preorder X] [DenselyOrdered X] (a b : X) :
     Nonempty (Ioo a b) ↔ a < b := by
   sorry
 
@@ -233,7 +175,7 @@ are ordered.
   ∀ a b : X,  a ≤ b → a ∈ Icc a b
 
 Mathlib's `Set.left_mem_Icc` is the two-way statement `a ∈ Icc a b ↔ a ≤ b`. -/
-lemma left_mem_Icc {X : Type u} [LE X] [IsLERefl X] {a b : X}
+lemma left_mem_Icc [LE X] [IsLERefl X] {a b : X}
     (hab : a ≤ b) : a ∈ Icc a b := by
   rw [mem_Icc_iff]
   have haa := le_refl a
@@ -245,14 +187,14 @@ are ordered.
   ∀ a b : X,  a ≤ b → b ∈ Icc a b
 
 Mathlib's `Set.right_mem_Icc` is the two-way statement `b ∈ Icc a b ↔ a ≤ b`. -/
-lemma right_mem_Icc {X : Type u} [LE X] [IsLERefl X] {a b : X}
+lemma right_mem_Icc [LE X] [IsLERefl X] {a b : X}
     (hab : a ≤ b) : b ∈ Icc a b := by
   rw [mem_Icc_iff]
   have hbb := le_refl b
   exact ⟨hab, hbb⟩
 
 /-- Containment of a nonempty closed interval is determined by its endpoints. -/
-theorem Icc_subset_Icc_iff {X : Type u} [Preorder X] {a b c d : X}
+theorem Icc_subset_Icc_iff [Preorder X] {a b c d : X}
     (hab : a ≤ b) : Icc a b ⊆ Icc c d ↔ c ≤ a ∧ b ≤ d := by
 
   constructor
@@ -283,7 +225,7 @@ theorem Icc_subset_Icc_iff {X : Type u} [Preorder X] {a b c d : X}
       exact le_trans hxInLeft.2 hand.2
 
 /-- Nonempty closed intervals are separated exactly when the inner endpoints are ordered. -/
-theorem setBelow_Icc_iff {X : Type u} [Preorder X] {a b c d : X}
+theorem setBelow_Icc_iff [Preorder X] {a b c d : X}
     (hab : a ≤ b) (hcd : c ≤ d) :
     SetBelow (Icc a b) (Icc c d) ↔ b ≤ c := by
   constructor
@@ -299,7 +241,7 @@ theorem setBelow_Icc_iff {X : Type u} [Preorder X] {a b c d : X}
 
 
 /-- Strict separation of nonempty closed intervals compares the inner endpoints strictly. -/
-theorem setStrictlyBelow_Icc_iff {X : Type u} [Preorder X] {a b c d : X}
+theorem setStrictlyBelow_Icc_iff [Preorder X] {a b c d : X}
     (hab : a ≤ b) (hcd : c ≤ d) :
     SetStrictlyBelow (Icc a b) (Icc c d) ↔ b < c := by
   constructor
@@ -315,7 +257,7 @@ theorem setStrictlyBelow_Icc_iff {X : Type u} [Preorder X] {a b c d : X}
 
 
 /-- Egli–Milner comparison of nonempty closed intervals compares corresponding endpoints. -/
-theorem egliMilner_Icc_iff {X : Type u} [Preorder X] {a b c d : X}
+theorem egliMilner_Icc_iff [Preorder X] {a b c d : X}
     (hab : a ≤ b) (hcd : c ≤ d) :
     EgliMilner (Icc a b) (Icc c d) ↔ a ≤ c ∧ b ≤ d := by
   sorry

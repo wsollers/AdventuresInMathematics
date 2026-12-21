@@ -93,12 +93,14 @@ theorem addition_hasIdentity {N : Type u} [NaturalNumberAddition N] :
 -- ## The operation certificate
 
 /-- Every pair of natural numbers has a sum. -/
-theorem addition_toRelation_total {N : Type u} [NaturalNumberAddition N] :
+theorem addition_toRelation_total {N : Type u}
+    [SetModel ((N × N) × N)] [NaturalNumberAddition N] :
     (addition N).toRelation.Total := by
   exact (addition N).toRelation_total
 
 /-- A pair of natural numbers has only one sum. -/
-theorem addition_toRelation_singleValued {N : Type u} [NaturalNumberAddition N] :
+theorem addition_toRelation_singleValued {N : Type u}
+    [SetModel ((N × N) × N)] [NaturalNumberAddition N] :
     (addition N).toRelation.SingleValued := by
   exact (addition N).toRelation_singleValued
 

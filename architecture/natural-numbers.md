@@ -758,6 +758,13 @@ written.
 **Written on 16 December 2026**, on the user's instruction that the Peano
 certificate of a construction is the triple. The names below were kept.
 
+The triple uses the selected models on `X` for the carrier, `X × X` for
+the graph and `Set X` for the collection of closed sets. The two
+`exists_isPeanoSystem` theorems exhibit a type `X` that works for every
+such selection. After obtaining the type, specialize the witness to the
+desired models to obtain `S`, `f`, `a` and their certificate. The design
+sketches below omit the model parameters.
+
 | What | File | State |
 | --- | --- | --- |
 | `stepFrom`, `generatedFrom` and five theorems (layer A, without forward and backward induction as named instances) | `Aim/Induction/GeneratedFrom.lean` | definitions written; the five theorems are learner stubs |

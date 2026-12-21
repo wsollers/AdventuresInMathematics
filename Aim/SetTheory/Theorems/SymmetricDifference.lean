@@ -22,89 +22,91 @@ namespace Set
 
 universe u
 
+variable {X : Type u} [SetModel X]
+
 /-- Symmetric difference is the union of the two differences. -/
-theorem symmDiff_eq_sdiff_union_sdiff {X : Type u} (S T : Set X) :
+theorem symmDiff_eq_sdiff_union_sdiff (S T : Set X) :
     S ∆ T = (S \ T) ∪ (T \ S) := by
   sorry
 
 /-- Symmetric difference is the union with the intersection removed. -/
-theorem symmDiff_eq_union_sdiff_inter {X : Type u} (S T : Set X) :
+theorem symmDiff_eq_union_sdiff_inter (S T : Set X) :
     S ∆ T = (S ∪ T) \ (S ∩ T) := by
   sorry
 
 /-- Symmetric difference lies in the union. -/
-theorem symmDiff_subset_union {X : Type u} (S T : Set X) :
+theorem symmDiff_subset_union (S T : Set X) :
     S ∆ T ⊆ S ∪ T := by
   sorry
 
 /-- Symmetric difference is commutative. -/
-theorem symmDiff_comm {X : Type u} (S T : Set X) :
+theorem symmDiff_comm (S T : Set X) :
     S ∆ T = T ∆ S := by
   sorry
 
 /-- Empty is a right identity for symmetric difference. -/
-theorem symmDiff_empty {X : Type u} (S : Set X) :
+theorem symmDiff_empty (S : Set X) :
     S ∆ ∅ = S := by
   sorry
 
 /-- Empty is a left identity for symmetric difference. -/
-theorem empty_symmDiff {X : Type u} (S : Set X) :
+theorem empty_symmDiff (S : Set X) :
     ∅ ∆ S = S := by
   sorry
 
 /-- Every set is its own inverse for symmetric difference. -/
-theorem symmDiff_self {X : Type u} (S : Set X) :
+theorem symmDiff_self (S : Set X) :
     S ∆ S = ∅ := by
   sorry
 
 /-- Symmetric difference with universal is the complement. -/
-theorem symmDiff_univ {X : Type u} (S : Set X) :
+theorem symmDiff_univ (S : Set X) :
     S ∆ univ = Sᶜ := by
   sorry
 
 /-- Universal symmetric difference a set is the complement. -/
-theorem univ_symmDiff {X : Type u} (S : Set X) :
+theorem univ_symmDiff (S : Set X) :
     univ ∆ S = Sᶜ := by
   sorry
 
 /-- A set and its complement have universal symmetric difference (classical). -/
-theorem symmDiff_compl_self {X : Type u} (S : Set X) :
+theorem symmDiff_compl_self (S : Set X) :
     S ∆ Sᶜ = univ := by
   sorry
 
 /-- Complementing both sets leaves the symmetric difference unchanged (classical). -/
-theorem compl_symmDiff_compl {X : Type u} (S T : Set X) :
+theorem compl_symmDiff_compl (S T : Set X) :
     Sᶜ ∆ Tᶜ = S ∆ T := by
   sorry
 
 /-- Intersection distributes over symmetric difference on the left. -/
-theorem inter_symmDiff_distrib_left {X : Type u} (S T U : Set X) :
+theorem inter_symmDiff_distrib_left (S T U : Set X) :
     S ∩ (T ∆ U) = (S ∩ T) ∆ (S ∩ U) := by
   sorry
 
 /-- Intersection distributes over symmetric difference on the right. -/
-theorem inter_symmDiff_distrib_right {X : Type u} (S T U : Set X) :
+theorem inter_symmDiff_distrib_right (S T U : Set X) :
     (S ∆ T) ∩ U = (S ∩ U) ∆ (T ∩ U) := by
   sorry
 
 /-- Symmetric difference is associative (classical). -/
-theorem symmDiff_assoc {X : Type u} (S T U : Set X) :
+theorem symmDiff_assoc (S T U : Set X) :
     (S ∆ T) ∆ U = S ∆ (T ∆ U) := by
   sorry
 
 /-- Two sets have empty symmetric difference exactly when they are equal (classical). -/
-theorem symmDiff_eq_empty_iff {X : Type u} {S T : Set X} :
+theorem symmDiff_eq_empty_iff {S T : Set X} :
     S ∆ T = ∅ ↔ S = T := by
   sorry
 
 /-- Taking the symmetric difference with `S` twice returns the set (classical). -/
-theorem symmDiff_symmDiff_cancel_left {X : Type u} (S T : Set X) :
+theorem symmDiff_symmDiff_cancel_left (S T : Set X) :
     S ∆ (S ∆ T) = T := by
   sorry
 
 /-- The triangle inclusion: a difference between `S` and `U` shows up between
 `S` and `T` or between `T` and `U` (classical). -/
-theorem symmDiff_subset_symmDiff_union_symmDiff {X : Type u} (S T U : Set X) :
+theorem symmDiff_subset_symmDiff_union_symmDiff (S T U : Set X) :
     S ∆ U ⊆ (S ∆ T) ∪ (T ∆ U) := by
   sorry
 

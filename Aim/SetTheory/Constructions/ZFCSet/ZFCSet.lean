@@ -1,12 +1,10 @@
 /-!
 # The ZFC set
 
-Scaffold for the axiomatic construction of sets by the Zermelo–Fraenkel axioms
-with Choice. The primitives, the axioms and the theorems of ZFC go here when
-that development starts (SET-002).
-
-This construction sits beside the typed set and never replaces `Aim.Set`.
-Other subjects import `Aim/SetTheory/`, never this file.
+The axiomatic construction is in progress (SET-002). The bounded model
+selects subsets of an ambient set inside a section with
+`open scoped Aim.ZFCSet`. The default elsewhere remains the typed set.
+Other subjects import the public set files.
 
 The certificate against the set contract is in `Satisfies/SetInterface.lean`.
 The design is in `architecture/set-interfaces.md`. The private natural-number
@@ -170,7 +168,6 @@ def isNotSelfMember : Predicate :=
 def isTransitive : Predicate :=
   fun x => ∀ y : ZFCSet, y ∈ x → y ⊆ x
 
-
 /-- 6. Subset schema (Separation).
 For each first-order formula φ(x, p₁, …, pₖ) in the language of set theory,
 the following is an axiom. For every set A and all set parameters p₁, …, pₖ,
@@ -184,11 +181,26 @@ example (A : ZFCSet) :
       x ∈ B ↔ x ∈ A ∧ x ∉ x := by
   exact Separation isNotSelfMember A
 
-
 /-- 7. Infinity.
 There exists a set I such that ∅ belongs to I and, for every a in I,
 the successor a ∪ {a} also belongs to I. -/
-private def zfcInfinityNote : Nat := 0
+axiom Infinity : ∃ I : ZFCSet, ∅ ∈ I ∧ ∀ a : ZFCSet, a ∈ I → ⋃ {a, {a, a}} ∈ I
+
+/-- The singleton `{a}`, defined to be the pair `{a, a}` (Enderton, p. 19). -/
+noncomputable def ZFCSet.singleton (a : ZFCSet) : ZFCSet :=
+  {a, a}
+
+/-- The notation `{a}` for a `ZFCSet` denotes `ZFCSet.singleton a`. -/
+noncomputable instance : Singleton ZFCSet ZFCSet where
+  singleton := ZFCSet.singleton
+
+/-- The successor of a set: `a⁺ = a ∪ {a}` (Enderton, p. 68). The singleton
+`{a}` is the pair `{a, a}`, and the union of two sets is the union of
+their pair. -/
+noncomputable def ZFCSet.succ (a : ZFCSet) : ZFCSet :=
+  ⋃ {a, {a, a}}
+
+local postfix:max "⁺" => ZFCSet.succ
 
 /-- 8. Replacement schema.
 For each first-order formula φ(x, y, p₁, …, pₖ) in the language of set

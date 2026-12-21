@@ -9,7 +9,7 @@ def build(group, rows):
 c:three-primitives | In this project, through what is a set of elements of $X$ known? | Three primitives: membership $x\in S$, extensionality, and set-builder $\{x\mid p(x)\}$. Every operation is defined from them by set-builder. | Set | Only the typed construction may use the fact that a set is a predicate.
 ext | State extensionality for sets. | If $\forall x,\ x\in S\iff x\in T$, then $S=T$. | Set.ext
 setof | When does $a$ belong to $\{x\mid p(x)\}$? | Exactly when $p(a)$ holds: $a\in\{x\mid p(x)\}\iff p(a)$. | Set.mem_setOf_iff
-''', S + 'Constructions/TypedSet/TypedSet.lean')
+''', S + 'Set.lean')
     rows(r'''
 subset | Define $S\subseteq T$. | $\forall x,\ x\in S\Rightarrow x\in T$. | Set.Subset | A proof rewrites with subset_def.
 empty | Define the empty set $\varnothing$ by set-builder. | $\varnothing=\{x\mid\mathrm{False}\}$. No element belongs to it. | - | Membership lemma: notMem_empty.

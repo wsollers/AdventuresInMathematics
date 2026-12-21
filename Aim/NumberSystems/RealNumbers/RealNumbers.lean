@@ -26,7 +26,8 @@ namespace Aim
 
 universe u
 
-/-- The real numbers: a complete ordered field. -/
-class RealNumbers (R : Type u) extends CompleteOrderedField R
+/-- The real numbers: a complete ordered field. Completeness speaks of the
+sets of the selected model on `R`. -/
+class RealNumbers (R : Type u) [SetModel R] extends CompleteOrderedField R
 
 end Aim

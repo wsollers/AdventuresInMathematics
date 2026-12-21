@@ -1,9 +1,9 @@
 # Relations, Functions, Operations, and Maps
 
-This is the design for backlog item SET-001. It describes one API with three
-levels: relations, bare Lean functions, and maps with a declared domain and
-codomain. It does not authorize implementation; work starts when the set
-foundations are finished and the stage is resumed.
+This is the design for backlog item SET-001. It covers relations, bare Lean
+functions and maps with a declared domain and codomain. The current library
+implements relations and function graphs over the selected set model.
+Maps and the separate function contract in SET-006 remain planned.
 
 The core definitions below were typechecked against `Aim.Set` in a scratch
 file on 29 November 2026, as were a representative operation law of each
@@ -15,19 +15,19 @@ Implementation started on 1 December 2026, in the order of Feferman §2.3.
 Written so far: `Set.prod` with `×ˢ` in
 `Aim/SetTheory/Product.lean`, and the type `Relation` with
 `domain` and `range` in `Aim/Relations/Interface/Relation.lean`. Their
-statements are learner stubs in the two `Theorems` files.
+statements started as learner exercises in the two `Theorems` files.
 
 Added on 11 December 2026, on the user's instruction: `Relation.image` and
 `Relation.preimage` in the same interface file, and `range`, `image` and
 `preimage` of a function in `Aim/Functions/Interface/Function.lean`, each
-the relation's definition applied to `graph f`. Their membership lemmas
-are learner stubs in `Aim/Relations/Theorems/Relation.lean` and
-`Aim/Functions/Theorems/Image.lean`. The set argument is named `A` for a
+the relation's definition applied to `graph f`. The relation membership
+lemmas are proved in `Aim/Relations/Theorems/Relation.lean`. The function
+exercises remain in `Aim/Functions/Theorems/Image.lean`. The set argument is named `A` for a
 set of inputs and `B` for a set of outputs, as in the theorem files; the
 tables below write `S` and `T` for the same arguments.
 
 Also written before that date: the converse, `SingleValued`, `Total`,
-`TotalOn` and `graph`. Nothing else in this document is written yet. See
+`TotalOn` and `graph`. Binary operations also expose their graphs. See
 [Interface, contract and certificates](#interface-contract-and-certificates)
 for why the folder has no contract class and no `Constructions` folder.
 
@@ -180,9 +180,19 @@ in the project. The file was renamed from `Relations.lean` on 29 November
 ## Level 1: relations
 
 ```lean
-abbrev Relation (X : Type u) (Y : Type v) : Type (max u v) :=
+abbrev Relation (X : Type u) (Y : Type v) [SetModel (X × Y)] : Type (max u v) :=
   Set (X × Y)
 ```
+
+The product model suffices for `graph f`, `Total` and `SingleValued`.
+`domain` and `TotalOn` additionally use `[SetModel X]`, and `range` uses
+`[SetModel Y]`. Images and preimages use both factor models. The converse
+uses the reversed product model `[SetModel (Y × X)]`. A binary operation's
+graph uses `[SetModel ((X × X) × X)]`.
+
+The [consumer tests](../tests/SetModelConsumers.lean) check that
+`open scoped Aim.ZFCSet` selects ZFC subsets for relations between two
+member types. The rule `f : X → Y` remains a Lean function throughout.
 
 `Relation` is an abbreviation, as `Collection` and `Class` are. The reason
 is requirement 4: because Lean sees

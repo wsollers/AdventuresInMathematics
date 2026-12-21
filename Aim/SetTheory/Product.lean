@@ -20,11 +20,13 @@ namespace Aim
 
 universe u v
 
+variable {X : Type u} [SetModel X] {Y : Type v} [SetModel Y] [SetModel (X × Y)]
+
 namespace Set
 
 /-- The product of `A` and `B`: the set of ordered pairs `(x, y)` with
 `x ∈ A` and `y ∈ B`. -/
-def prod {X : Type u} {Y : Type v} (A : Set X) (B : Set Y) : Set (X × Y) :=
+def prod (A : Set X) (B : Set Y) : Set (X × Y) :=
   {p | p.1 ∈ A ∧ p.2 ∈ B}
 
 end Set

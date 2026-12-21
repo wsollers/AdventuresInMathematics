@@ -46,7 +46,7 @@ universe u
 
 /-- **The well-ordering principle.** Every non-empty set of natural numbers
 has a least element. -/
-theorem exists_isLeast_of_nonempty {N : Type u} [NaturalNumbers N]
+theorem exists_isLeast_of_nonempty {N : Type u} [SetModel N] [NaturalNumbers N]
     (S : Set N) (h : S.Nonempty) : ∃ a : N, IsLeast S a := by
   sorry
 

@@ -11,8 +11,10 @@ namespace Set
 
 universe u v
 
+variable {X : Type u} [SetModel X]
+
 /-- Difference is intersection with a complement. -/
-theorem sdiff_eq_inter_compl {X : Type u} (S T : Set X) :
+theorem sdiff_eq_inter_compl (S T : Set X) :
     S \ T = S ∩ Tᶜ := by
   apply Set.ext
   intro x
@@ -21,7 +23,7 @@ theorem sdiff_eq_inter_compl {X : Type u} (S T : Set X) :
   rw [mem_compl_iff]
 
 /-- Removing a set from itself leaves empty. -/
-theorem sdiff_self {X : Type u} (S : Set X) :
+theorem sdiff_self (S : Set X) :
     S \ S = ∅ := by
   apply Set.ext
   intro x
@@ -33,13 +35,11 @@ theorem sdiff_self {X : Type u} (S : Set X) :
     contradiction
   . -- (⇐) nothing is in ∅
     intro hxEmpty
-    rw [mem_sdiff_iff]
-    rw [and_not_self_iff]
-    contradiction
+    exact False.elim (notMem_empty hxEmpty)
 
 
 /-- Removing empty leaves a set unchanged. -/
-theorem sdiff_empty {X : Type u} (S : Set X) :
+theorem sdiff_empty (S : Set X) :
     S \ ∅ = S := by
   apply Set.ext
   intro x
@@ -58,7 +58,7 @@ theorem sdiff_empty {X : Type u} (S : Set X) :
       apply notMem_empty
 
 /-- Removing a set from empty leaves empty. -/
-theorem empty_sdiff {X : Type u} (S : Set X) :
+theorem empty_sdiff (S : Set X) :
     ∅ \ S = ∅ := by
   apply Set.ext
   intro x
@@ -73,10 +73,10 @@ theorem empty_sdiff {X : Type u} (S : Set X) :
     . -- x ∈ ∅
       trivial
     . -- x ∉ S: nothing is in ∅
-      contradiction
+      exact False.elim (notMem_empty hxEmpty)
 
 /-- Removing universal leaves empty. -/
-theorem sdiff_univ {X : Type u} (S : Set X) :
+theorem sdiff_univ (S : Set X) :
     S \ univ = ∅ := by
   apply Set.ext
   intro x
@@ -86,18 +86,18 @@ theorem sdiff_univ {X : Type u} (S : Set X) :
     intro hx
     have hxS := hx.1
     have hxnUniv := hx.2
-    exact hxnUniv mem_univ
+    exact False.elim (hxnUniv mem_univ)
   . -- (⇐) nothing is in ∅
     intro hxEmpty
     constructor
     . -- x ∈ S
-      contradiction
+      exact False.elim (notMem_empty hxEmpty)
     . -- x ∉ univ
       intro hxUniv
-      contradiction
+      exact False.elim (notMem_empty hxEmpty)
 
 /-- Removing a set from universal gives its complement. -/
-theorem univ_sdiff {X : Type u} (S : Set X) :
+theorem univ_sdiff (S : Set X) :
     univ \ S = Sᶜ := by
   apply Set.ext
   intro x
@@ -112,7 +112,7 @@ theorem univ_sdiff {X : Type u} (S : Set X) :
     exact And.intro mem_univ hxnS
 
 /-- Difference lies in its first set. -/
-theorem sdiff_subset {X : Type u} (S T : Set X) :
+theorem sdiff_subset (S T : Set X) :
     S \ T ⊆ S := by
   rw [subset_def]
   intro x
@@ -121,7 +121,7 @@ theorem sdiff_subset {X : Type u} (S T : Set X) :
   exact lhs.1
 
 /-- Difference preserves inclusion in its first argument and reverses it in the second. -/
-theorem sdiff_mono {X : Type u} {S T U V : Set X} (hSU : S ⊆ U) (hVT : V ⊆ T) :
+theorem sdiff_mono {S T U V : Set X} (hSU : S ⊆ U) (hVT : V ⊆ T) :
     S \ T ⊆ U \ V := by
   rw [subset_def]
   intro x

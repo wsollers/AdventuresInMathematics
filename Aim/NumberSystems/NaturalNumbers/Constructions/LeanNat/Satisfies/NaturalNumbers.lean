@@ -141,15 +141,17 @@ instance : NaturalNumbers LeanNat where
 /-- **The Peano certificate of `LeanNat`, as a triple.** All of `LeanNat`,
 with `Nat.succ` as the step and `Nat.zero` as the start, is a Peano
 system. -/
-theorem LeanNat.isPeanoSystem :
+theorem LeanNat.isPeanoSystem
+    [SetModel LeanNat] [SetModel (LeanNat × LeanNat)] [SetModel (Set LeanNat)] :
     IsPeanoSystem (Set.univ : Set LeanNat) Nat.succ Nat.zero := by
   exact PeanoSystem.isPeanoSystem (N := LeanNat)
 
 /-- **Feferman's Axiom 3.2, as a theorem, for triples.** There exists at
 least one Peano system: the triple of `LeanNat.isPeanoSystem`. -/
 theorem LeanNat.exists_isPeanoSystem :
-    ∃ (X : Type) (S : Set X) (f : X → X) (a : X), IsPeanoSystem S f a := by
-  exact ⟨LeanNat, Set.univ, Nat.succ, Nat.zero, LeanNat.isPeanoSystem⟩
+    ∃ X : Type, ∀ [SetModel X] [SetModel (X × X)] [SetModel (Set X)],
+      ∃ (S : Set X) (f : X → X) (a : X), IsPeanoSystem S f a := by
+  exact PeanoSystem.exists_isPeanoSystem LeanNat
 
 /-- **Feferman's Axiom 3.2, as a theorem, for the class.** There exists at
 least one Peano system: `LeanNat` is one, by the certificate above. -/

@@ -36,7 +36,7 @@ universe u
 
 /-- **Axiom 5, in Landau's form.** A set that contains the base and
 contains the successor of each of its elements contains every element. -/
-theorem mem_of_base_mem_of_succ_mem {N : Type u} [PeanoSystem N] (S : Set N)
+theorem mem_of_base_mem_of_succ_mem {N : Type u} [SetModel N] [PeanoSystem N] (S : Set N)
     (hbase : (base : N) ∈ S) (hsucc : ∀ n : N, n ∈ S → succ n ∈ S) :
     ∀ n : N, n ∈ S := by
   intro n

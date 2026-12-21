@@ -13,6 +13,7 @@ on:
       - "lake-manifest.json"
       - "lean-toolchain"
       - "scripts/check_conventions.py"
+      - "scripts/CheckSetModels.lean"
       - "scripts/build_notation.py"
       - ".github/workflows/lean-build.yml"
   pull_request:
@@ -26,6 +27,7 @@ on:
       - "lake-manifest.json"
       - "lean-toolchain"
       - "scripts/check_conventions.py"
+      - "scripts/CheckSetModels.lean"
       - "scripts/build_notation.py"
       - ".github/workflows/lean-build.yml"
 
@@ -61,6 +63,13 @@ jobs:
       # the goals that must fail and the messages `help?` must print.
       - name: Compile the tactic examples in tests/PlainAlgebra.lean
         run: lake env lean tests/PlainAlgebra.lean
+
+      - name: Check set notation and scoped model selection
+        run: |
+          lake env lean scripts/CheckSetModels.lean
+          lake env lean tests/SetNotation.lean
+          lake env lean tests/SetModel.lean
+          lake env lean tests/SetModelConsumers.lean
 
   validation:
     name: lake build (validation against Mathlib)

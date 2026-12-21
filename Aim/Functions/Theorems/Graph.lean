@@ -36,70 +36,43 @@ namespace Aim
 
 universe u v
 
+variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
+
 /-- A pair `(x, y)` belongs to the graph of `f` exactly when `y = f x`.
 
 For a pair `p` that is not written out, use `x := p.1` and `y := p.2`. -/
-theorem mem_graph_iff {X : Type u} {Y : Type v} {f : X → Y} {x : X} {y : Y} :
+theorem mem_graph_iff {f : X → Y} {x : X} {y : Y} :
     (x, y) ∈ graph f ↔ y = f x := by
-    constructor
-    . -- (⇒) unfold the graph
-      unfold graph
-      intro hxy
-      rw [Set.mem_setOf_iff] at hxy
-      change y = f x at hxy
-      exact hxy
-    . -- (⇐) substitute y = f x and unfold the graph
-      intro hy
-      rw [hy]
-      unfold graph
-      rw [Set.mem_setOf_iff]
+  unfold graph
+  exact Set.mem_setOf_iff
 
 /-- The graph of a function is single-valued. -/
-theorem graph_singleValued {X : Type u} {Y : Type v} (f : X → Y) :
+theorem graph_singleValued (f : X → Y) :
     (graph f).SingleValued := by
-  rw [Relation.SingleValued]
-  rw [graph]
-  intro x y1 y2
-  intro hpair1 hpair2
-  rw [Set.mem_setOf_iff] at hpair1
-  rw [Set.mem_setOf_iff] at hpair2
-  have hfx := f x
-  change y1 = f x at hpair1
-  change y2 = f x at hpair2
-  have hpair2 := hpair2.symm
-  exact Eq.trans hpair1 hpair2
-
+  intro x y₁ y₂ h₁ h₂
+  rw [mem_graph_iff] at h₁ h₂
+  exact h₁.trans h₂.symm
 
 /-- The graph of a function is total. -/
-theorem graph_total {X : Type u} {Y : Type v} (f : X → Y) :
+theorem graph_total (f : X → Y) :
     (graph f).Total := by
-  rw [Relation.Total]
-  rw [graph]
   intro x
-  refine ⟨f x, ?_⟩
-  rw [Set.mem_setOf_iff]
+  exact ⟨f x, mem_graph_iff.mpr rfl⟩
 
 /-- **Uniqueness.** Two functions with the same graph are equal. -/
-theorem graph_injective {X : Type u} {Y : Type v} {f g : X → Y}
+theorem graph_injective {f g : X → Y}
     (h : graph f = graph g) :
     f = g := by
-  rw [graph] at h
-  rw [graph] at h
   funext x
-  have hx : (x, f x) ∈ {p | p.snd = f p.fst} := by
-    rw [Set.mem_setOf_iff]
+  have hx : (x, f x) ∈ graph f := mem_graph_iff.mpr rfl
   rw [h] at hx
-  rw [Set.mem_setOf_iff] at hx
-  exact hx
-
+  exact mem_graph_iff.mp hx
 
 namespace Relation
 
-
-
 /-- A relation is total and single-valued exactly when it is the graph of a
 function. -/
-theorem total_and_singleValued_iff {X : Type u} {Y : Type v} {R : Relation X Y} :
+theorem total_and_singleValued_iff {R : Relation X Y} :
     R.Total ∧ R.SingleValued ↔ ∃ f : X → Y, graph f = R := by
   --rw [Total, SingleValued]
   constructor
@@ -122,7 +95,7 @@ choice: a value is produced from a proof that exactly one exists, and no
 selection among alternatives is made. In Lean, `Classical.choose h` is a
 witness of `h : ∃ y, p y`, and `Classical.choose_spec h` is the proof that
 the witness satisfies `p`. -/
-theorem exists_graph_eq {X : Type u} {Y : Type v} {R : Relation X Y}
+theorem exists_graph_eq {R : Relation X Y}
     (hT : R.Total) (hS : R.SingleValued) :
     ∃ f : X → Y, graph f = R := by
   have f := total_and_singleValued_iff.mp (And.intro hT hS)

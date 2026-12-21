@@ -38,7 +38,7 @@ universe u
 
 /-- `a` is less than `b` in the order defined by `P` exactly when `b - a` is
 in `P`. -/
-lemma coneLT_iff {F : Type u} [Field F]
+lemma coneLT_iff {F : Type u} [SetModel F] [Field F]
     {P : Set F} {a b : F} :
     ConeLT P a b ↔ b - a ∈ P := by
   constructor
@@ -51,7 +51,7 @@ lemma coneLT_iff {F : Type u} [Field F]
 
 /-- `a` is at most `b` in the order defined by `P` exactly when `a` is less
 than `b` or equal to it. -/
-lemma coneLE_iff {F : Type u} [Field F]
+lemma coneLE_iff {F : Type u} [SetModel F] [Field F]
     {P : Set F} {a b : F} :
     ConeLE P a b ↔ ConeLT P a b ∨ a = b := by
   constructor
@@ -64,7 +64,7 @@ lemma coneLE_iff {F : Type u} [Field F]
 
 /-- An element is in the set of positive elements exactly when it is greater
 than zero. -/
-lemma mem_positiveCone_iff {X : Type u} [Zero X] [LT X]
+lemma mem_positiveCone_iff {X : Type u} [SetModel X] [Zero X] [LT X]
     {x : X} :
     x ∈ positiveCone X ↔ 0 < x := by
   exact Set.mem_setOf_iff
@@ -76,7 +76,7 @@ namespace IsPositiveCone
 
 /-- Trichotomy: every element is exactly one of positive, zero, or the
 negative of a positive element. -/
-theorem trichotomy {F : Type u} [Field F]
+theorem trichotomy {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) (a : F) :
     (a ∈ P ∧ a ≠ 0 ∧ -a ∉ P) ∨ (a ∉ P ∧ a = 0 ∧ -a ∉ P) ∨ (a ∉ P ∧ a ≠ 0 ∧ -a ∈ P) := by
   have hzero_notMem := hP.zero_notMem
@@ -102,7 +102,7 @@ theorem trichotomy {F : Type u} [Field F]
       exact hneg_notMem haP hnaP
 
 /-- An element of a positive cone is not zero. -/
-lemma ne_zero {F : Type u} [Field F]
+lemma ne_zero {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a : F} (ha : a ∈ P) :
     a ≠ 0 := by
   intro ha0 --because negation we intro and get the negation and False as goal
@@ -111,7 +111,7 @@ lemma ne_zero {F : Type u} [Field F]
   exact hzero_notMem ha
 
 /-- The product of two negatives of positive elements is positive. -/
-proposition mul_mem_of_neg_mem {F : Type u} [Field F]
+proposition mul_mem_of_neg_mem {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F} (ha : -a ∈ P) (hb : -b ∈ P) :
     a * b ∈ P := by
   have hab := hP.mul_mem (-a) (-b)
@@ -121,7 +121,7 @@ proposition mul_mem_of_neg_mem {F : Type u} [Field F]
 
 /-- The product of a positive element and the negative of a positive element
 is the negative of a positive element. -/
-proposition neg_mul_mem {F : Type u} [Field F]
+proposition neg_mul_mem {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F} (ha : a ∈ P) (hb : -b ∈ P) :
     -(a * b) ∈ P := by
   have hab := hP.mul_mem a (-b)
@@ -130,7 +130,7 @@ proposition neg_mul_mem {F : Type u} [Field F]
   exact hmul
 
 /-- The square of a nonzero element is positive. -/
-proposition mul_self_mem {F : Type u} [Field F]
+proposition mul_self_mem {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a : F} (ha : a ≠ 0) :
     a * a ∈ P := by
   have hmem_or_neg_mem := hP.mem_or_neg_mem a
@@ -147,7 +147,7 @@ proposition mul_self_mem {F : Type u} [Field F]
     exact hmem
 
 /-- One is positive. -/
-corollary one_mem {F : Type u} [Field F]
+corollary one_mem {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) :
     (1 : F) ∈ P := by
   have hmem_or_neg_mem := hP.mem_or_neg_mem (1 : F)
@@ -165,7 +165,7 @@ corollary one_mem {F : Type u} [Field F]
 
 
 /-- Minus one is not positive. -/
-corollary neg_one_notMem {F : Type u} [Field F]
+corollary neg_one_notMem {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) :
     -(1 : F) ∉ P := by
   intro hneg
@@ -176,7 +176,7 @@ corollary neg_one_notMem {F : Type u} [Field F]
 
 
 /-- The inverse of a positive element is positive. -/
-proposition inv_mem {F : Type u} [Field F]
+proposition inv_mem {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a : F} (ha : a ∈ P) :
     a⁻¹ ∈ P := by
   have ha0 : a ≠ 0 := hP.ne_zero ha
@@ -194,7 +194,7 @@ end IsPositiveCone
 
 /-- The elements greater than zero in the order defined by `P` are the
 elements of `P`. This holds for any set `P`. -/
-lemma coneLT_zero_iff {F : Type u} [Field F]
+lemma coneLT_zero_iff {F : Type u} [SetModel F] [Field F]
     {P : Set F} {a : F} :
     ConeLT P 0 a ↔ a ∈ P := by
   constructor
@@ -214,7 +214,7 @@ lemma coneLT_zero_iff {F : Type u} [Field F]
     exact ha
 
 /-- The set of elements greater than zero in the order defined by `P` is `P`. -/
-corollary setOf_coneLT_zero {F : Type u} [Field F]
+corollary setOf_coneLT_zero {F : Type u} [SetModel F] [Field F]
     (P : Set F) :
     {x | ConeLT P 0 x} = P := by
   apply Set.ext
@@ -223,7 +223,7 @@ corollary setOf_coneLT_zero {F : Type u} [Field F]
   exact coneLT_zero_iff
 
 /-- No element is less than itself. -/
-proposition coneLT_irrefl {F : Type u} [Field F]
+proposition coneLT_irrefl {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) (a : F) :
     ¬ ConeLT P a a := by
   intro haa
@@ -231,7 +231,7 @@ proposition coneLT_irrefl {F : Type u} [Field F]
   exact hP.zero_notMem haa
 
 /-- The strict order is transitive. -/
-proposition coneLT_trans {F : Type u} [Field F]
+proposition coneLT_trans {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b c : F}
     (hab : ConeLT P a b) (hbc : ConeLT P b c) :
     ConeLT P a c := by
@@ -250,7 +250,7 @@ proposition coneLT_trans {F : Type u} [Field F]
   exact hsum
 
 /-- If `a` is less than `b` then `b` is not less than `a`. -/
-corollary coneLT_asymm {F : Type u} [Field F]
+corollary coneLT_asymm {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F} (hab : ConeLT P a b) :
     ¬ ConeLT P b a := by
   intro hba
@@ -258,7 +258,7 @@ corollary coneLT_asymm {F : Type u} [Field F]
 
 /-- Trichotomy of the order: of any two elements, one is less than the other
 or they are equal. -/
-theorem coneLT_trichotomy {F : Type u} [Field F]
+theorem coneLT_trichotomy {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) (a b : F) :
     ConeLT P a b ∨ a = b ∨ ConeLT P b a := by
   by_cases hab : a = b
@@ -275,14 +275,14 @@ theorem coneLT_trichotomy {F : Type u} [Field F]
       exact (coneLT_iff).mpr hneg
 
 /-- Every element is at most itself. This holds for any set `P`. -/
-lemma coneLE_refl {F : Type u} [Field F]
+lemma coneLE_refl {F : Type u} [SetModel F] [Field F]
     (P : Set F) (a : F) :
     ConeLE P a a := by
   rw [coneLE_iff]
   exact Or.inr rfl
 
 /-- The order is transitive. -/
-proposition coneLE_trans {F : Type u} [Field F]
+proposition coneLE_trans {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b c : F}
     (hab : ConeLE P a b) (hbc : ConeLE P b c) :
     ConeLE P a c := by
@@ -294,7 +294,7 @@ proposition coneLE_trans {F : Type u} [Field F]
   · exact hbc
 
 /-- The order is antisymmetric. -/
-proposition coneLE_antisymm {F : Type u} [Field F]
+proposition coneLE_antisymm {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F}
     (hab : ConeLE P a b) (hba : ConeLE P b a) :
     a = b := by
@@ -306,7 +306,7 @@ proposition coneLE_antisymm {F : Type u} [Field F]
   · exact hab_eq
 
 /-- The order is total. -/
-proposition coneLE_total {F : Type u} [Field F]
+proposition coneLE_total {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) (a b : F) :
     ConeLE P a b ∨ ConeLE P b a := by
   rcases coneLT_trichotomy hP a b with hab_lt | hab_eq | hba_lt
@@ -321,7 +321,7 @@ proposition coneLE_total {F : Type u} [Field F]
     exact Or.inl hba_lt
 
 /-- The strict order is the order without its reverse. -/
-proposition coneLT_iff_coneLE_not_coneLE {F : Type u} [Field F]
+proposition coneLT_iff_coneLE_not_coneLE {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F} :
     ConeLT P a b ↔ ConeLE P a b ∧ ¬ ConeLE P b a := by
   constructor
@@ -344,7 +344,7 @@ proposition coneLT_iff_coneLE_not_coneLE {F : Type u} [Field F]
 
 /-- Adding the same element on the right preserves the order. This holds for
 any set `P`. -/
-proposition coneLE_add_right {F : Type u} [Field F]
+proposition coneLE_add_right {F : Type u} [SetModel F] [Field F]
     {P : Set F} {a b : F} (hab : ConeLE P a b) (c : F) :
     ConeLE P (a + c) (b + c) := by
   rw [coneLE_iff] at hab ⊢
@@ -366,7 +366,7 @@ proposition coneLE_add_right {F : Type u} [Field F]
     rfl
 
 /-- The product of two elements greater than zero is greater than zero. -/
-proposition coneLT_mul_pos {F : Type u} [Field F]
+proposition coneLT_mul_pos {F : Type u} [SetModel F] [Field F]
     {P : Set F} (hP : IsPositiveCone P) {a b : F}
     (ha : ConeLT P 0 a) (hb : ConeLT P 0 b) :
     ConeLT P 0 (a * b) := by
@@ -376,7 +376,7 @@ proposition coneLT_mul_pos {F : Type u} [Field F]
 -- ## 4. The cone of an ordered field
 
 /-- The positive elements of an ordered field form a positive cone. -/
-theorem isPositiveCone_positiveCone (F : Type u) [OrderedField F] :
+theorem isPositiveCone_positiveCone (F : Type u) [SetModel F] [OrderedField F] :
     IsPositiveCone (positiveCone F) := by
   refine
     { add_mem := fun a b ha hb => ?_
@@ -403,7 +403,7 @@ theorem isPositiveCone_positiveCone (F : Type u) [OrderedField F] :
 
 /-- The strict order defined by the positive elements of an ordered field is
 the strict order of the field. -/
-theorem coneLT_positiveCone_iff {F : Type u} [OrderedField F]
+theorem coneLT_positiveCone_iff {F : Type u} [SetModel F] [OrderedField F]
     {a b : F} :
     ConeLT (positiveCone F) a b ↔ a < b := by
   rw [coneLT_iff, mem_positiveCone_iff]
@@ -419,7 +419,7 @@ theorem coneLT_positiveCone_iff {F : Type u} [OrderedField F]
 
 /-- The order defined by the positive elements of an ordered field is the
 order of the field. -/
-theorem coneLE_positiveCone_iff {F : Type u} [OrderedField F]
+theorem coneLE_positiveCone_iff {F : Type u} [SetModel F] [OrderedField F]
     {a b : F} :
     ConeLE (positiveCone F) a b ↔ a ≤ b := by
   rw [coneLE_iff, coneLT_positiveCone_iff, le_iff_lt_or_eq]

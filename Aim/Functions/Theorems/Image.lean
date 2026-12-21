@@ -31,9 +31,11 @@ namespace Aim
 
 universe u v
 
+variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
+
 /-- An element `y` belongs to the range of `f` exactly when `y` is a value
 of `f`. -/
-theorem mem_range_iff {X : Type u} {Y : Type v} {f : X → Y} {y : Y} :
+theorem mem_range_iff [SetModel Y] {f : X → Y} {y : Y} :
     y ∈ range f ↔ ∃ x : X, f x = y := by
   constructor
   . -- (⇒) an element of the range is a value of f
@@ -47,7 +49,7 @@ theorem mem_range_iff {X : Type u} {Y : Type v} {f : X → Y} {y : Y} :
 
 /-- An element `y` belongs to the image of `A` under `f` exactly when `y`
 is the value of `f` at some element of `A`. -/
-theorem mem_image_iff {X : Type u} {Y : Type v} {f : X → Y} {A : Set X} {y : Y} :
+theorem mem_image_iff [SetModel X] [SetModel Y] {f : X → Y} {A : Set X} {y : Y} :
     y ∈ image f A ↔ ∃ x : X, x ∈ A ∧ f x = y := by
   sorry
 
@@ -56,12 +58,12 @@ theorem mem_image_iff {X : Type u} {Y : Type v} {f : X → Y} {A : Set X} {y : Y
 
 For a relation the preimage says "some output lies in `B`". A function has
 one output, so the "some" disappears. -/
-theorem mem_preimage_iff {X : Type u} {Y : Type v} {f : X → Y} {B : Set Y} {x : X} :
+theorem mem_preimage_iff [SetModel X] [SetModel Y] {f : X → Y} {B : Set Y} {x : X} :
     x ∈ preimage f B ↔ f x ∈ B := by
   sorry
 
 /-- The range of `f` is the image of the whole of `X`. -/
-theorem range_eq_image_univ {X : Type u} {Y : Type v} (f : X → Y) :
+theorem range_eq_image_univ [SetModel X] [SetModel Y] (f : X → Y) :
     range f = image f Set.univ := by
   sorry
 

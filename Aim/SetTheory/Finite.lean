@@ -50,18 +50,20 @@ namespace Aim
 
 universe u
 
+variable {X : Type u} [SetModel X]
+
 namespace Set
 
 /-- `S` is finite: it can be built from the empty set by adding one element
 at a time. -/
-inductive Finite {X : Type u} : Set X → Prop
+inductive Finite : Set X → Prop
   /-- The empty set is finite. -/
   | protected empty : Finite ∅
   /-- A finite set with one element added is finite. -/
   | protected insert (a : X) {S : Set X} (h : Finite S) : Finite (insert a S)
 
 /-- `S` is infinite: it is not finite. -/
-def Infinite {X : Type u} (S : Set X) : Prop :=
+def Infinite (S : Set X) : Prop :=
   ¬ S.Finite
 
 end Set

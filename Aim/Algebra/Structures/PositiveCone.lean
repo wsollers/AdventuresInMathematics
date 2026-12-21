@@ -39,7 +39,7 @@ positive element.
 The last condition is split into three small laws. Together they say that,
 for every `a`, exactly one of `a ∈ P`, `a = 0`, `-a ∈ P` holds; that
 statement is `IsPositiveCone.trichotomy`. -/
-structure IsPositiveCone {X : Type u} [Zero X] [Add X] [Mul X] [Neg X]
+structure IsPositiveCone {X : Type u} [SetModel X] [Zero X] [Add X] [Mul X] [Neg X]
     (P : Set X) : Prop where
   /-- The sum of two elements of `P` is in `P`. -/
   add_mem : ∀ a b : X, a ∈ P → b ∈ P → a + b ∈ P
@@ -57,7 +57,7 @@ structure IsPositiveCone {X : Type u} [Zero X] [Add X] [Mul X] [Neg X]
 /-- The strict order defined by `P`: `a` is less than `b` when `b - a` is in `P`.
 
   ConeLT P a b  :⟺  b - a ∈ P -/
-def ConeLT {F : Type u} [Field F]
+def ConeLT {F : Type u} [SetModel F] [Field F]
     (P : Set F) (a b : F) : Prop :=
   b - a ∈ P
 
@@ -65,7 +65,7 @@ def ConeLT {F : Type u} [Field F]
 equal to it.
 
   ConeLE P a b  :⟺  ConeLT P a b ∨ a = b -/
-def ConeLE {F : Type u} [Field F]
+def ConeLE {F : Type u} [SetModel F] [Field F]
     (P : Set F) (a b : F) : Prop :=
   ConeLT P a b ∨ a = b
 
@@ -74,7 +74,7 @@ def ConeLE {F : Type u} [Field F]
 /-- The set of positive elements.
 
   positiveCone X  :=  { x : X | 0 < x } -/
-def positiveCone (X : Type u) [Zero X] [LT X] : Set X :=
+def positiveCone (X : Type u) [SetModel X] [Zero X] [LT X] : Set X :=
   {x | 0 < x}
 
 end Aim

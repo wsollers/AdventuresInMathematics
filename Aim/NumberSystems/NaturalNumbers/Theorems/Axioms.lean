@@ -43,7 +43,7 @@ universe u
 /-- **Axiom 5, in Landau's form, with `0`.** A set that contains `0` and
 contains the successor of each of its elements contains every natural
 number. This is `PeanoSystem.mem_of_base_mem_of_succ_mem`. -/
-theorem mem_of_zero_mem_of_succ_mem {N : Type u} [NaturalNumbers N] (S : Set N)
+theorem mem_of_zero_mem_of_succ_mem {N : Type u} [SetModel N] [NaturalNumbers N] (S : Set N)
     (hzero : (0 : N) ∈ S) (hsucc : ∀ n : N, n ∈ S → succ n ∈ S) :
     ∀ n : N, n ∈ S := by
   exact PeanoSystem.mem_of_base_mem_of_succ_mem S hzero hsucc

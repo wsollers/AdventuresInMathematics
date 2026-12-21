@@ -42,35 +42,39 @@ namespace Aim
 
 universe u
 
+variable {X : Type u} [SetModel X] [SetModel (X × X)]
+
 /-- One step from `S`: the start `a`, and every `y` that `R` relates to an
 element of `S`. -/
-def stepFrom {X : Type u} (a : X) (R : Relation X X) (S : Set X) : Set X :=
+def stepFrom (a : X) (R : Relation X X) (S : Set X) : Set X :=
   {y | y = a ∨ ∃ x : X, x ∈ S ∧ (x, y) ∈ R}
 
 /-- The set generated from the start `a` along the step relation `R`: the
 smallest set that contains `a` and contains `y` whenever it contains an
 `x` with `(x, y) ∈ R`. -/
-def generatedFrom {X : Type u} (a : X) (R : Relation X X) : Set X :=
+def generatedFrom [SetModel (Set X)] (a : X) (R : Relation X X) : Set X :=
   generatedSet (stepFrom a R)
 
 /-- An element `y` is one step from `S` exactly when it is the start or `R`
 relates an element of `S` to it. -/
-theorem mem_stepFrom_iff {X : Type u} {a : X} {R : Relation X X} {S : Set X} {y : X} :
+theorem mem_stepFrom_iff {a : X} {R : Relation X X} {S : Set X} {y : X} :
     y ∈ stepFrom a R S ↔ y = a ∨ ∃ x : X, x ∈ S ∧ (x, y) ∈ R := by
   sorry
 
 /-- One step from a larger set is a larger set. -/
-theorem stepFrom_isMonotoneOperator {X : Type u} (a : X) (R : Relation X X) :
+theorem stepFrom_isMonotoneOperator (a : X) (R : Relation X X) :
     IsMonotoneOperator (stepFrom a R) := by
   sorry
 
+variable [SetModel (Set X)]
+
 /-- The start is generated. -/
-theorem start_mem_generatedFrom {X : Type u} (a : X) (R : Relation X X) :
+theorem start_mem_generatedFrom (a : X) (R : Relation X X) :
     a ∈ generatedFrom a R := by
   sorry
 
 /-- One step from a generated element is generated. -/
-theorem step_mem_generatedFrom {X : Type u} {a : X} {R : Relation X X} {x y : X}
+theorem step_mem_generatedFrom {a : X} {R : Relation X X} {x y : X}
     (hx : x ∈ generatedFrom a R) (hxy : (x, y) ∈ R) :
     y ∈ generatedFrom a R := by
   sorry
@@ -78,7 +82,7 @@ theorem step_mem_generatedFrom {X : Type u} {a : X} {R : Relation X X} {x y : X}
 /-- **Induction along a step relation.** If `P` holds at the start, and `P`
 passes from each generated `x` to every `y` with `(x, y) ∈ R`, then `P`
 holds for every generated element. -/
-theorem generatedFrom_induction {X : Type u} {a : X} {R : Relation X X} (P : X → Prop)
+theorem generatedFrom_induction {a : X} {R : Relation X X} (P : X → Prop)
     (start : P a)
     (step : ∀ x y : X, x ∈ generatedFrom a R → P x → (x, y) ∈ R → P y) :
     ∀ x : X, x ∈ generatedFrom a R → P x := by

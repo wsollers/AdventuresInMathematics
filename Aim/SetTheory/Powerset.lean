@@ -14,10 +14,12 @@ namespace Aim
 
 universe u
 
+variable {X : Type u} [SetModel X] [SetModel (Set X)]
+
 namespace Set
 
 /-- The power set of `S`: the collection of all subsets of `S`. -/
-def powerset {X : Type u} (S : Set X) : Collection X :=
+def powerset (S : Set X) : Collection X :=
   {T | T ⊆ S}
 
 end Set

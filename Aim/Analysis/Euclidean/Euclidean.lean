@@ -18,17 +18,17 @@ theorem dot_self_nonneg {F : Type u} [OrderedField F] {n : Nat} (v : Vector F n)
 
 end Vector
 
-noncomputable def Vector.euclideanNorm {F : Type u} [CompleteOrderedField F] {n : Nat}
+noncomputable def Vector.euclideanNorm {F : Type u} [SetModel F] [CompleteOrderedField F] {n : Nat}
     (v : Vector F n) : F :=
   sqrtNonneg (Vector.dot v v) (Vector.dot_self_nonneg v)
 
 /-- The two properties that specify the principal root used in calculations. -/
-theorem Vector.euclideanNorm_spec {F : Type u} [CompleteOrderedField F] {n : Nat}
+theorem Vector.euclideanNorm_spec {F : Type u} [SetModel F] [CompleteOrderedField F] {n : Nat}
     (v : Vector F n) :
     0 ≤ euclideanNorm v ∧ euclideanNorm v * euclideanNorm v = dot v v := by
   exact sqrtNonneg_spec (dot v v) (dot_self_nonneg v)
 
-noncomputable def Vector.euclideanMetric {F : Type u} [CompleteOrderedField F] (n : Nat) :
+noncomputable def Vector.euclideanMetric {F : Type u} [SetModel F] [CompleteOrderedField F] (n : Nat) :
     Metric (Vector F n) F where
   dist v w := euclideanNorm (displacement v w)
   dist_self := by sorry
@@ -38,13 +38,13 @@ noncomputable def Vector.euclideanMetric {F : Type u} [CompleteOrderedField F] (
   dist_comm := by sorry
 
 /-- Real coordinate space equipped with the Euclidean distance. -/
-noncomputable def euclideanSpace (F : Type u) [CompleteOrderedField F] (n : Nat) :
+noncomputable def euclideanSpace (F : Type u) [SetModel F] [CompleteOrderedField F] (n : Nat) :
     BundledMetricSpace F := ⟨Rn F n, Vector.euclideanMetric n⟩
 
-theorem euclideanNorm_three_four {F : Type u} [CompleteOrderedField F] :
+theorem euclideanNorm_three_four {F : Type u} [SetModel F] [CompleteOrderedField F] :
     Vector.euclideanNorm (R2.mk (3 : F) 4) = 5 := by sorry
 
-theorem realLine_dist_eq_euclidean_one {F : Type u} [CompleteOrderedField F] (x y : F) :
+theorem realLine_dist_eq_euclidean_one {F : Type u} [SetModel F] [CompleteOrderedField F] (x y : F) :
     (BundledMetricSpace.realLine F).dist x y =
       (euclideanSpace F 1).dist (R1.mk x) (R1.mk y) := by sorry
 

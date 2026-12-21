@@ -51,7 +51,7 @@ supremum of `S` and `ε` is positive, some element of `S` is greater than
   ∀ S : Set R, ∀ a ε : R,  IsSup S a → 0 < ε → ∃ x : R, x ∈ S ∧ a - ε < x
 
 From `h : IsSup S a` and `hε : 0 < ε` it is written `h.exists_mem_sub_lt hε`. -/
-theorem IsSup.exists_mem_sub_lt {R : Type u} [OrderedField R]
+theorem IsSup.exists_mem_sub_lt {R : Type u} [SetModel R] [OrderedField R]
     {S : Set R} {a ε : R} (h : IsSup S a) (hε : 0 < ε) :
     ∃ x : R, x ∈ S ∧ a - ε < x := by
   rw [IsSup, IsLUB] at h
@@ -63,7 +63,7 @@ of `S` and `ε` is positive, some element of `S` is less than `a + ε`.
   ∀ S : Set R, ∀ a ε : R,  IsInf S a → 0 < ε → ∃ x : R, x ∈ S ∧ x < a + ε
 
 From `h : IsInf S a` and `hε : 0 < ε` it is written `h.exists_mem_lt_add hε`. -/
-theorem IsInf.exists_mem_lt_add {R : Type u} [OrderedField R]
+theorem IsInf.exists_mem_lt_add {R : Type u} [SetModel R] [OrderedField R]
     {S : Set R} {a ε : R} (h : IsInf S a) (hε : 0 < ε) :
     ∃ x : R, x ∈ S ∧ x < a + ε := by
   sorry
@@ -79,7 +79,7 @@ Bartle, Lemma 2.3.4, page 38.
 The book supposes that `a` is an upper bound and states the rest as the
 equivalence. Here "`a` is an upper bound" is the first half of the right
 side, as in `isSup_iff_forall_lt_exists_mem_gt`. -/
-theorem isSup_iff_forall_pos_exists_mem_sub_lt {R : Type u} [OrderedField R]
+theorem isSup_iff_forall_pos_exists_mem_sub_lt {R : Type u} [SetModel R] [OrderedField R]
     {S : Set R} {a : R} :
     IsSup S a ↔
       a ∈ upperBounds S ∧ ∀ ε : R, 0 < ε → ∃ x : R, x ∈ S ∧ a - ε < x := by
@@ -92,7 +92,7 @@ statement of Lemma 2.3.4 for the infimum.
   ∀ S : Set R, ∀ a : R,
     IsInf S a ↔
       a ∈ lowerBounds S ∧ ∀ ε : R, 0 < ε → ∃ x : R, x ∈ S ∧ x < a + ε -/
-theorem isInf_iff_forall_pos_exists_mem_lt_add {R : Type u} [OrderedField R]
+theorem isInf_iff_forall_pos_exists_mem_lt_add {R : Type u} [SetModel R] [OrderedField R]
     {S : Set R} {a : R} :
     IsInf S a ↔
       a ∈ lowerBounds S ∧ ∀ ε : R, 0 < ε → ∃ x : R, x ∈ S ∧ x < a + ε := by

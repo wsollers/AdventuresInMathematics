@@ -11,8 +11,10 @@ namespace Set
 
 universe u v
 
+variable {X : Type u} [SetModel X]
+
 /-- The complement of empty is universal. -/
-theorem compl_empty {X : Type u}  :
+theorem compl_empty :
     (∅ : Set X)ᶜ = univ := by
   apply Set.ext
   intro x
@@ -27,7 +29,7 @@ theorem compl_empty {X : Type u}  :
     exact notMem_empty
 
 /-- The complement of universal is empty. -/
-theorem compl_univ {X : Type u}  :
+theorem compl_univ :
     (Set.univ : Set X)ᶜ = ∅ := by
   apply Set.ext
   intro x
@@ -39,11 +41,10 @@ theorem compl_univ {X : Type u}  :
     contradiction
   . -- (⇐) nothing is in ∅
     intro hxEmpty
-    change False at hxEmpty
-    contradiction
+    exact False.elim (notMem_empty hxEmpty)
 
 /-- Complement is an involution (classical). -/
-theorem compl_compl {X : Type u} (S : Set X) :
+theorem compl_compl (S : Set X) :
     Sᶜᶜ = S := by
   apply Set.ext
   intro x
@@ -60,7 +61,7 @@ theorem compl_compl {X : Type u} (S : Set X) :
     exact hxS
 
 /-- De Morgan: complement exchanges union with intersection. -/
-theorem compl_union {X : Type u} (S T : Set X) :
+theorem compl_union (S T : Set X) :
     (S ∪ T)ᶜ = Sᶜ ∩ Tᶜ := by
   apply Set.ext
   intro x
@@ -81,7 +82,7 @@ theorem compl_union {X : Type u} (S T : Set X) :
     exact hboth
 
 /-- De Morgan: complement exchanges intersection with union (classical). -/
-theorem compl_inter {X : Type u} (S T : Set X) :
+theorem compl_inter (S T : Set X) :
     (S ∩ T)ᶜ = Sᶜ ∪ Tᶜ := by
   apply Set.ext
   intro x
@@ -111,7 +112,7 @@ theorem compl_inter {X : Type u} (S T : Set X) :
       cases hContra
 
 /-- Complement reverses inclusion. -/
-theorem compl_subset_compl {X : Type u} {S T : Set X} (hST : S ⊆ T) :
+theorem compl_subset_compl {S T : Set X} (hST : S ⊆ T) :
     Tᶜ ⊆ Sᶜ := by
   rw [subset_def]
   intro x hxnT
@@ -123,22 +124,22 @@ theorem compl_subset_compl {X : Type u} {S T : Set X} (hST : S ⊆ T) :
   exact hcontra hxnT
 
 /-- Complement transfers inclusion to the reversed inclusion (classical). -/
-theorem subset_iff_compl_subset_compl {X : Type u} {S T : Set X} :
+theorem subset_iff_compl_subset_compl {S T : Set X} :
     S ⊆ T ↔ Tᶜ ⊆ Sᶜ := by
   sorry
 
 /-- Complement reflects equality (classical). -/
-theorem compl_eq_compl_iff {X : Type u} {S T : Set X} :
+theorem compl_eq_compl_iff {S T : Set X} :
     Sᶜ = Tᶜ ↔ S = T := by
   sorry
 
 /-- A set and its complement have empty intersection. -/
-theorem inter_compl_self {X : Type u} (S : Set X) :
+theorem inter_compl_self (S : Set X) :
     S ∩ Sᶜ = ∅ := by
   sorry
 
 /-- A set and its complement cover the ambient type (classical). -/
-theorem union_compl_self {X : Type u} (S : Set X) :
+theorem union_compl_self (S : Set X) :
     S ∪ Sᶜ = univ := by
   sorry
 

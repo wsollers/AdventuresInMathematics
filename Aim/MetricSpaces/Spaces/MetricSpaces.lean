@@ -40,7 +40,7 @@ in `U`.
 
 It is stated for a bare distance function, with no metric space, so that the
 class `MetricSpace` below can use it in its own fields. -/
-def TopologicalSpace.BallOpen {X : Type u} {R : Type v} [OrderedField R]
+def TopologicalSpace.BallOpen {X : Type u} {R : Type v} [SetModel X] [OrderedField R]
     (d : X → X → R) (U : Set X) : Prop :=
   ∀ x : X, x ∈ U → ∃ r : R, 0 < r ∧ {y | d x y < r} ⊆ U
 
@@ -49,7 +49,7 @@ balls.
 
 The field `isTopology` is a theorem: the sets open by balls of a metric form
 a topology. It is open. -/
-@[reducible] def TopologicalSpace.ofDist {X : Type u} {R : Type v} [OrderedField R]
+@[reducible] def TopologicalSpace.ofDist {X : Type u} {R : Type v} [SetModel X] [SetModel (Set X)] [OrderedField R]
     (d : X → X → R) : TopologicalSpace X where
   opens := {U | TopologicalSpace.BallOpen d U}
   isTopology := by
@@ -65,7 +65,8 @@ and the distance from `x` to `y` is `dist x y`.
 
 `R` is an `outParam`: the set `X` fixes the field of values. Without it
 `dist x y = 0` does not say where `0` lives. -/
-class MetricSpace (X : Type u) (R : outParam (Type v)) [OrderedField R] where
+class MetricSpace (X : Type u) (R : outParam (Type v))
+    [SetModel X] [SetModel (Set X)] [OrderedField R] where
   /-- The distance function: `dist x y` is the distance from `x` to `y`. -/
   dist : X → X → R
   /-- The distance from an element to itself is zero. -/
@@ -110,7 +111,7 @@ contain an open interval about each of their elements. Because it is given,
 `isOpen_iff_ballOpen` has to be proved: a set contains an open interval about
 each of its elements if and only if it contains a ball about each of its
 elements. -/
-instance MetricSpaces.RealLine {R : Type u} [OrderedField R] : MetricSpace R R where
+instance MetricSpaces.RealLine {R : Type u} [SetModel R] [SetModel (Set R)] [OrderedField R] : MetricSpace R R where
   dist := absolute_value_metric.dist
   dist_self := absolute_value_metric.dist_self
   dist_nonneg := absolute_value_metric.dist_nonneg
@@ -129,7 +130,8 @@ instance MetricSpaces.RealLine {R : Type u} [OrderedField R] : MetricSpace R R w
       obtain ⟨a, b, ⟨hax, hxb⟩, hI⟩ := hU x hx
       refine ⟨min (x - a) (b - x), lt_min (sub_pos.mpr hax) (sub_pos.mpr hxb), ?_⟩
       intro y hy
-      have hdist : abs (x - y) < min (x - a) (b - x) := Set.mem_setOf_iff.mp hy
+      rw [Set.mem_setOf_iff] at hy
+      have hdist : abs (x - y) < min (x - a) (b - x) := hy
       rw [abs_sub_comm x y, lt_min_iff] at hdist
       apply hI
       apply Set.mem_Ioo_iff.mpr

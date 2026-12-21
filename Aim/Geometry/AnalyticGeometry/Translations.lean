@@ -15,7 +15,8 @@ namespace Aim
 
 universe u
 
-variable {F : Type u} [Field F]
+variable {F : Type u} [Field F] [SetModel (Vector F 2)]
+variable [SetModel (Vector F 2 × Vector F 2)]
 
 /-- Move each point of `S` by the vector `d`. -/
 def translateBy (d : Vector F 2) (S : Set (Vector F 2)) : Set (Vector F 2) :=

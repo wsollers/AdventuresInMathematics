@@ -35,6 +35,8 @@ namespace Aim
 
 universe u
 
+variable {X : Type u} [SetModel X]
+
 -- # Part 1. Definitions
 
 -- ## 1. Bounds of a set
@@ -42,23 +44,23 @@ universe u
 /-- `a` is an upper bound of `S`: every element of `S` is at most `a`.
 
   IsUpperBound S a  :⟺  ∀ x : X, x ∈ S → x ≤ a -/
-def IsUpperBound {X : Type u} [LE X]
+def IsUpperBound [LE X]
   (S : Set X) (a : X) : Prop :=
   ∀ x : X, x ∈ S → x ≤ a
 
 /-- `a` is a lower bound of `S`: `a` is at most every element of `S`.
 
   IsLowerBound S a  :⟺  ∀ x : X, x ∈ S → a ≤ x -/
-def IsLowerBound {X : Type u} [LE X]
+def IsLowerBound [LE X]
   (S : Set X) (a : X) : Prop :=
   ∀ x : X, x ∈ S → a ≤ x
 
 /-- Dieudonné's majorant: an upper bound of a set. -/
-abbrev IsMajorant {X : Type u} [LE X] (S : Set X) (a : X) : Prop :=
+abbrev IsMajorant [LE X] (S : Set X) (a : X) : Prop :=
   IsUpperBound S a
 
 /-- Dieudonné's minorant: a lower bound of a set. -/
-abbrev IsMinorant {X : Type u} [LE X] (S : Set X) (a : X) : Prop :=
+abbrev IsMinorant [LE X] (S : Set X) (a : X) : Prop :=
   IsLowerBound S a
 
 -- ## 2. The sets of bounds
@@ -66,14 +68,14 @@ abbrev IsMinorant {X : Type u} [LE X] (S : Set X) (a : X) : Prop :=
 /-- The set of all upper bounds of `S`.
 
   upperBounds S  :=  { b : X | IsUpperBound S b } -/
-def upperBounds {X : Type u} [LE X]
+def upperBounds [LE X]
   (S : Set X) : Set X :=
   {b | IsUpperBound S b}
 
 /-- The set of all lower bounds of `S`.
 
   lowerBounds S  :=  { b : X | IsLowerBound S b } -/
-def lowerBounds {X : Type u} [LE X]
+def lowerBounds [LE X]
   (S : Set X) : Set X :=
   {b | IsLowerBound S b}
 
@@ -82,31 +84,31 @@ def lowerBounds {X : Type u} [LE X]
 /-- `S` is bounded above: it has at least one upper bound.
 
   BddAbove S  :⟺  ∃ b : X, b ∈ upperBounds S -/
-def BddAbove {X : Type u} [LE X]
+def BddAbove [LE X]
   (S : Set X) : Prop :=
   ∃ b : X, b ∈ upperBounds S
 
 /-- Readable name for `BddAbove`. -/
-abbrev BoundedAbove {X : Type u} [LE X]
+abbrev BoundedAbove [LE X]
   (S : Set X) : Prop :=
   BddAbove S
 
 /-- `S` is bounded below: it has at least one lower bound.
 
   BddBelow S  :⟺  ∃ b : X, b ∈ lowerBounds S -/
-def BddBelow {X : Type u} [LE X]
+def BddBelow [LE X]
   (S : Set X) : Prop :=
   ∃ b : X, b ∈ lowerBounds S
 
 /-- Readable name for `BddBelow`. -/
-abbrev BoundedBelow {X : Type u} [LE X]
+abbrev BoundedBelow [LE X]
   (S : Set X) : Prop :=
   BddBelow S
 
 /-- `S` is bounded: it is bounded above and bounded below.
 
   Bounded S  :⟺  BddAbove S ∧ BddBelow S -/
-def Bounded {X : Type u} [LE X]
+def Bounded [LE X]
   (S : Set X) : Prop :=
   BddAbove S ∧ BddBelow S
 
@@ -116,12 +118,12 @@ def Bounded {X : Type u} [LE X]
 an upper bound of `S`.
 
   IsGreatest S a  :⟺  a ∈ S ∧ a ∈ upperBounds S -/
-def IsGreatest {X : Type u} [LE X]
+def IsGreatest [LE X]
   (S : Set X) (a : X) : Prop :=
   a ∈ S ∧ a ∈ upperBounds S
 
 /-- Readable name for `IsGreatest`. -/
-abbrev IsMaximum {X : Type u} [LE X]
+abbrev IsMaximum [LE X]
   (S : Set X) (a : X) : Prop :=
   IsGreatest S a
 
@@ -129,12 +131,12 @@ abbrev IsMaximum {X : Type u} [LE X]
 lower bound of `S`.
 
   IsLeast S a  :⟺  a ∈ S ∧ a ∈ lowerBounds S -/
-def IsLeast {X : Type u} [LE X]
+def IsLeast [LE X]
   (S : Set X) (a : X) : Prop :=
   a ∈ S ∧ a ∈ lowerBounds S
 
 /-- Readable name for `IsLeast`. -/
-abbrev IsMinimum {X : Type u} [LE X]
+abbrev IsMinimum [LE X]
   (S : Set X) (a : X) : Prop :=
   IsLeast S a
 
@@ -147,12 +149,12 @@ of the set of upper bounds of `S`.
 
 Unfolded, this says that `a` is an upper bound of `S` and that `a ≤ b` for
 every upper bound `b` of `S`. -/
-def IsLUB {X : Type u} [LE X]
+def IsLUB [LE X]
   (S : Set X) (a : X) : Prop :=
   IsLeast (upperBounds S) a
 
 /-- Readable name for `IsLUB`. -/
-abbrev IsLeastUpperBound {X : Type u} [LE X]
+abbrev IsLeastUpperBound [LE X]
   (S : Set X) (a : X) : Prop :=
   IsLUB S a
 
@@ -163,12 +165,12 @@ element of the set of lower bounds of `S`.
 
 Unfolded, this says that `a` is a lower bound of `S` and that `b ≤ a` for
 every lower bound `b` of `S`. -/
-def IsGLB {X : Type u} [LE X]
+def IsGLB [LE X]
   (S : Set X) (a : X) : Prop :=
   IsGreatest (lowerBounds S) a
 
 /-- Readable name for `IsGLB`. -/
-abbrev IsGreatestLowerBound {X : Type u} [LE X]
+abbrev IsGreatestLowerBound [LE X]
   (S : Set X) (a : X) : Prop :=
   IsGLB S a
 
@@ -182,7 +184,7 @@ of `S` is above it.
 A greatest element is above every element of `S`. A maximal element only
 has nothing of `S` above it, so a set can have several, or none.
 Davey and Priestley, 1.23. -/
-def IsMaximal {X : Type u} [LE X]
+def IsMaximal [LE X]
   (S : Set X) (a : X) : Prop :=
   a ∈ S ∧ ∀ x : X, x ∈ S → a ≤ x → a = x
 
@@ -190,7 +192,7 @@ def IsMaximal {X : Type u} [LE X]
 of `S` is below it.
 
   IsMinimal S a  :⟺  a ∈ S ∧ ∀ x : X, x ∈ S → x ≤ a → a = x -/
-def IsMinimal {X : Type u} [LE X]
+def IsMinimal [LE X]
   (S : Set X) (a : X) : Prop :=
   a ∈ S ∧ ∀ x : X, x ∈ S → x ≤ a → a = x
 
@@ -202,43 +204,33 @@ def IsMinimal {X : Type u} [LE X]
 an upper bound of `S`.
 
   ∀ S : Set X, ∀ a : X,  a ∈ upperBounds S ↔ IsUpperBound S a -/
-lemma mem_upperBounds_iff {X : Type u} [LE X]
+lemma mem_upperBounds_iff [LE X]
   {S : Set X} {a : X} : a ∈ upperBounds S ↔ IsUpperBound S a := by
-  constructor
-  . -- (⇒) membership in upperBounds S is the definition
-    intro haub
-    exact haub
-  . -- (⇐) an upper bound of S belongs to upperBounds S
-    intro hub
-    exact hub
+  unfold upperBounds
+  exact Set.mem_setOf_iff
 
 /-- An element belongs to the set of lower bounds of `S` if and only if it is
 a lower bound of `S`.
 
   ∀ S : Set X, ∀ a : X,  a ∈ lowerBounds S ↔ IsLowerBound S a -/
-lemma mem_lowerBounds_iff {X : Type u} [LE X]
+lemma mem_lowerBounds_iff [LE X]
   {S : Set X} {a : X} : a ∈ lowerBounds S ↔ IsLowerBound S a := by
-  constructor
-  . -- (⇒) membership in lowerBounds S is the definition
-    intro halb
-    exact halb
-  . -- (⇐) a lower bound of S belongs to lowerBounds S
-    intro hlb
-    exact hlb
+  unfold lowerBounds
+  exact Set.mem_setOf_iff
 
 -- ## 8. The upper side: bounded above ⟸ supremum ⟸ maximum
 
 /-- A set that has an upper bound is bounded above.
 
   ∀ S : Set X, ∀ a : X,  a ∈ upperBounds S → BddAbove S -/
-lemma bddAbove_of_mem_upperBounds {X : Type u} [LE X]
+lemma bddAbove_of_mem_upperBounds [LE X]
   {S : Set X} {a : X} (h : a ∈ upperBounds S) : BddAbove S := by
   exact ⟨a, h⟩
 
 /-- A least upper bound of `S` is an upper bound of `S`.
 
   ∀ S : Set X, ∀ a : X,  IsLUB S a → a ∈ upperBounds S -/
-lemma IsLUB.mem_upperBounds {X : Type u} [LE X]
+lemma IsLUB.mem_upperBounds [LE X]
   {S : Set X} {a : X} (h : IsLUB S a) : a ∈ upperBounds S := by
   unfold IsLUB at h
   unfold IsLeast at h
@@ -247,22 +239,16 @@ lemma IsLUB.mem_upperBounds {X : Type u} [LE X]
 /-- A least upper bound of `S` is at most every upper bound of `S`.
 
   ∀ S : Set X, ∀ a b : X,  IsLUB S a → b ∈ upperBounds S → a ≤ b -/
-lemma IsLUB.le_of_mem_upperBounds {X : Type u} [LE X]
+lemma IsLUB.le_of_mem_upperBounds [LE X]
   {S : Set X} {a b : X} (h : IsLUB S a) (hb : b ∈ upperBounds S) : a ≤ b := by
   unfold IsLUB at h
   unfold IsLeast at h
-  unfold upperBounds at hb h
-  have halower := h.2
-  unfold lowerBounds at halower
-  unfold IsLowerBound at halower
-  rw [Set.mem_setOf_iff] at halower
-  have hans := (halower b) hb
-  exact hans
+  exact mem_lowerBounds_iff.mp h.2 b hb
 
 /-- A set that has a least upper bound is bounded above.
 
   ∀ S : Set X, ∀ a : X,  IsLUB S a → BddAbove S -/
-corollary IsLUB.bddAbove {X : Type u} [LE X]
+corollary IsLUB.bddAbove [LE X]
   {S : Set X} {a : X} (h : IsLUB S a) : BddAbove S := by
   have ha : a ∈ upperBounds S := IsLUB.mem_upperBounds h
   exact bddAbove_of_mem_upperBounds ha
@@ -271,12 +257,13 @@ corollary IsLUB.bddAbove {X : Type u} [LE X]
 bound of `S`.
 
   ∀ S : Set X, ∀ a : X,  IsGreatest S a → IsLUB S a -/
-proposition IsGreatest.isLUB {X : Type u} [LE X]
+proposition IsGreatest.isLUB [LE X]
   {S : Set X} {a : X} (h : IsGreatest S a) : IsLUB S a := by
   constructor
   · -- `a` is an upper bound of `S`
     exact h.2
   · -- `a` is at most every upper bound `b` of `S`, because `a ∈ S`
+    rw [mem_lowerBounds_iff]
     intro b hb
     rw [mem_upperBounds_iff] at hb
     exact hb a h.1
@@ -286,7 +273,7 @@ upper bound of `S` and `a` belongs to `S`, then `a` is the greatest element
 of `S`.
 
   ∀ S : Set X, ∀ a : X,  IsLUB S a → a ∈ S → IsGreatest S a -/
-proposition IsLUB.isGreatest_of_mem {X : Type u} [LE X]
+proposition IsLUB.isGreatest_of_mem [LE X]
   {S : Set X} {a : X} (h : IsLUB S a) (ha : a ∈ S) : IsGreatest S a := by
   rw [IsGreatest]
   have hub := h.mem_upperBounds
@@ -298,14 +285,14 @@ proposition IsLUB.isGreatest_of_mem {X : Type u} [LE X]
 /-- A set that has a lower bound is bounded below.
 
   ∀ S : Set X, ∀ a : X,  a ∈ lowerBounds S → BddBelow S -/
-lemma bddBelow_of_mem_lowerBounds {X : Type u} [LE X]
+lemma bddBelow_of_mem_lowerBounds [LE X]
   {S : Set X} {a : X} (h : a ∈ lowerBounds S) : BddBelow S := by
   exact ⟨a, h⟩
 
 /-- A greatest lower bound of `S` is a lower bound of `S`.
 
   ∀ S : Set X, ∀ a : X,  IsGLB S a → a ∈ lowerBounds S -/
-lemma IsGLB.mem_lowerBounds {X : Type u} [LE X]
+lemma IsGLB.mem_lowerBounds [LE X]
   {S : Set X} {a : X} (h : IsGLB S a) : a ∈ lowerBounds S := by
   unfold IsGLB at h
   have h_aInLowerBounds := h.1
@@ -314,17 +301,16 @@ lemma IsGLB.mem_lowerBounds {X : Type u} [LE X]
 /-- A greatest lower bound of `S` is at least every lower bound of `S`.
 
   ∀ S : Set X, ∀ a b : X,  IsGLB S a → b ∈ lowerBounds S → b ≤ a -/
-lemma IsGLB.ge_of_mem_lowerBounds {X : Type u} [LE X]
+lemma IsGLB.ge_of_mem_lowerBounds [LE X]
   {S : Set X} {a b : X} (h : IsGLB S a) (hb : b ∈ lowerBounds S) : b ≤ a := by
   unfold IsGLB at h
   unfold IsGreatest at h
-  have h_aUpperofLower := (h.2 b) hb
-  exact h_aUpperofLower
+  exact mem_upperBounds_iff.mp h.2 b hb
 
 /-- A set that has a greatest lower bound is bounded below.
 
   ∀ S : Set X, ∀ a : X,  IsGLB S a → BddBelow S -/
-corollary IsGLB.bddBelow {X : Type u} [LE X]
+corollary IsGLB.bddBelow [LE X]
   {S : Set X} {a : X} (h : IsGLB S a) : BddBelow S := by
   have glbIsLowerBD := bddBelow_of_mem_lowerBounds (IsGLB.mem_lowerBounds h)
   exact glbIsLowerBD
@@ -333,12 +319,13 @@ corollary IsGLB.bddBelow {X : Type u} [LE X]
 bound of `S`.
 
   ∀ S : Set X, ∀ a : X,  IsLeast S a → IsGLB S a -/
-proposition IsLeast.isGLB {X : Type u} [LE X]
+proposition IsLeast.isGLB [LE X]
   {S : Set X} {a : X} (h : IsLeast S a) : IsGLB S a := by
   constructor
   . -- A minimum is in the lower bounds of S
     exact h.2
   . -- a is in the upperbounds of the lower bounds
+    rw [mem_upperBounds_iff]
     intro x hlb
     rw [mem_lowerBounds_iff] at hlb
     exact hlb a h.1
@@ -348,7 +335,7 @@ lower bound of `S` and `a` belongs to `S`, then `a` is the least element of
 `S`.
 
   ∀ S : Set X, ∀ a : X,  IsGLB S a → a ∈ S → IsLeast S a -/
-proposition IsGLB.isLeast_of_mem {X : Type u} [LE X]
+proposition IsGLB.isLeast_of_mem [LE X]
   {S : Set X} {a : X} (h : IsGLB S a) (ha : a ∈ S) : IsLeast S a := by
   unfold IsGLB at h
   unfold IsLeast
@@ -365,38 +352,34 @@ proposition IsGLB.isLeast_of_mem {X : Type u} [LE X]
 /-- A set has at most one greatest element.
 
   ∀ S : Set X, ∀ a b : X,  IsGreatest S a → IsGreatest S b → a = b -/
-theorem IsGreatest.unique {X : Type u} [LE X] [IsLEAntisymm X]
+theorem IsGreatest.unique [LE X] [IsLEAntisymm X]
   {S : Set X} {a b : X} (ha : IsGreatest S a) (hb : IsGreatest S b) : a = b := by
-  have hab : a ≤ b := hb.2 a ha.1
-  have hba : b ≤ a := ha.2 b hb.1
+  have hab : a ≤ b := mem_upperBounds_iff.mp hb.2 a ha.1
+  have hba : b ≤ a := mem_upperBounds_iff.mp ha.2 b hb.1
   exact le_antisymm hab hba
 
 /-- A set has at most one least element.
 
   ∀ S : Set X, ∀ a b : X,  IsLeast S a → IsLeast S b → a = b -/
-theorem IsLeast.unique {X : Type u} [LE X] [IsLEAntisymm X]
+theorem IsLeast.unique [LE X] [IsLEAntisymm X]
   {S : Set X} {a b : X} (ha : IsLeast S a) (hb : IsLeast S b) : a = b := by
-  have hab : a ≤ b := ha.2 b hb.1
-  have hba : b ≤ a := hb.2 a ha.1
+  have hab : a ≤ b := mem_lowerBounds_iff.mp ha.2 b hb.1
+  have hba : b ≤ a := mem_lowerBounds_iff.mp hb.2 a ha.1
   exact le_antisymm hab hba
 
 /-- A set has at most one least upper bound.
 
   ∀ S : Set X, ∀ a b : X,  IsLUB S a → IsLUB S b → a = b -/
-corollary IsLUB.unique {X : Type u} [LE X] [IsLEAntisymm X]
+corollary IsLUB.unique [LE X] [IsLEAntisymm X]
   {S : Set X} {a b : X} (ha : IsLUB S a) (hb : IsLUB S b) : a = b := by
-  have hab : a ≤ b := ha.2 b hb.1
-  have hba : b ≤ a := hb.2 a ha.1
-  exact le_antisymm hab hba
+  exact IsLeast.unique ha hb
 
 /-- A set has at most one greatest lower bound.
 
   ∀ S : Set X, ∀ a b : X,  IsGLB S a → IsGLB S b → a = b -/
-corollary IsGLB.unique {X : Type u} [LE X] [IsLEAntisymm X]
+corollary IsGLB.unique [LE X] [IsLEAntisymm X]
   {S : Set X} {a b : X} (ha : IsGLB S a) (hb : IsGLB S b) : a = b := by
-  have hab : a ≤ b := hb.2 a ha.1
-  have hba : b ≤ a := ha.2 b hb.1
-  exact le_antisymm hab hba
+  exact IsGreatest.unique ha hb
 
 -- ## 11. Maximal and minimal elements
 --
@@ -407,7 +390,7 @@ corollary IsGLB.unique {X : Type u} [LE X] [IsLEAntisymm X]
 /-- A greatest element is a maximal element.
 
   ∀ S : Set X, ∀ a : X,  IsGreatest S a → IsMaximal S a -/
-proposition IsGreatest.isMaximal {X : Type u} [LE X] [IsLEAntisymm X]
+proposition IsGreatest.isMaximal [LE X] [IsLEAntisymm X]
   {S : Set X} {a : X} (h : IsGreatest S a) : IsMaximal S a := by
   unfold IsMaximal
   constructor
@@ -416,16 +399,14 @@ proposition IsGreatest.isMaximal {X : Type u} [LE X] [IsLEAntisymm X]
   . -- an element of S above a equals a
     intro x hx
     unfold IsGreatest at h
-    unfold upperBounds at h
-    unfold IsUpperBound at h
-    have hxa := (h.2 x) hx
+    have hxa := mem_upperBounds_iff.mp h.2 x hx
     intro hax
     exact le_antisymm hax hxa
 
 /-- A least element is a minimal element.
 
   ∀ S : Set X, ∀ a : X,  IsLeast S a → IsMinimal S a -/
-proposition IsLeast.isMinimal {X : Type u} [LE X] [IsLEAntisymm X]
+proposition IsLeast.isMinimal [LE X] [IsLEAntisymm X]
   {S : Set X} {a : X} (h : IsLeast S a) : IsMinimal S a := by
   unfold IsMinimal
   constructor
@@ -434,35 +415,29 @@ proposition IsLeast.isMinimal {X : Type u} [LE X] [IsLEAntisymm X]
   . -- an element of S below a equals a
     intro x hx
     unfold IsLeast at h
-    unfold lowerBounds at h
-    unfold IsLowerBound at h
-    have hax := (h.2 x) hx
+    have hax := mem_lowerBounds_iff.mp h.2 x hx
     intro hxa
     exact le_antisymm hax hxa
 
 /-- If `S` has a greatest element, it is the only maximal element of `S`.
 
   ∀ S : Set X, ∀ a b : X,  IsMaximal S b → IsGreatest S a → b = a -/
-lemma IsMaximal.eq_of_isGreatest {X : Type u} [LE X]
+lemma IsMaximal.eq_of_isGreatest [LE X]
   {S : Set X} {a b : X} (hb : IsMaximal S b) (ha : IsGreatest S a) : b = a := by
   unfold IsMaximal at hb
   unfold IsGreatest at ha
-  unfold upperBounds at ha
-  unfold IsUpperBound at ha
-  have hba := (ha.2 b) hb.1
+  have hba := mem_upperBounds_iff.mp ha.2 b hb.1
   have hmax := (hb.2 a) ha.1
   exact (hmax hba)
 
 /-- If `S` has a least element, it is the only minimal element of `S`.
 
   ∀ S : Set X, ∀ a b : X,  IsMinimal S b → IsLeast S a → b = a -/
-lemma IsMinimal.eq_of_isLeast {X : Type u} [LE X]
+lemma IsMinimal.eq_of_isLeast [LE X]
   {S : Set X} {a b : X} (hb : IsMinimal S b) (ha : IsLeast S a) : b = a := by
   unfold IsMinimal at hb
   unfold IsLeast at ha
-  unfold lowerBounds at ha
-  unfold IsLowerBound at ha
-  have hab := (ha.2 b) hb.1
+  have hab := mem_lowerBounds_iff.mp ha.2 b hb.1
   have hmin := (hb.2 a) ha.1
   exact (hmin hab)
 

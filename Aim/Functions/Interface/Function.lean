@@ -35,8 +35,10 @@ namespace Aim
 
 universe u v
 
+variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
+
 /-- The graph of `f`: the set of pairs `(x, y)` with `y = f x`. -/
-def graph {X : Type u} {Y : Type v} (f : X → Y) : Relation X Y :=
+def graph (f : X → Y) : Relation X Y :=
   {p | p.2 = f p.1}
 
 /-- The range of `f`: the set of all values `f x`. It is the range of the
@@ -44,17 +46,17 @@ graph of `f`.
 
 A sequence is a function, so `range a` is the set of terms of the sequence
 `a`. -/
-def range {X : Type u} {Y : Type v} (f : X → Y) : Set Y :=
+def range [SetModel Y] (f : X → Y) : Set Y :=
   (graph f).range
 
 /-- The image of `A` under `f`: the set of all values `f x` with `x ∈ A`.
 It is the image of `A` under the graph of `f`. -/
-def image {X : Type u} {Y : Type v} (f : X → Y) (A : Set X) : Set Y :=
+def image [SetModel X] [SetModel Y] (f : X → Y) (A : Set X) : Set Y :=
   (graph f).image A
 
 /-- The preimage of `B` under `f`: the set of all `x` with `f x ∈ B`. It is
 the preimage of `B` under the graph of `f`. -/
-def preimage {X : Type u} {Y : Type v} (f : X → Y) (B : Set Y) : Set X :=
+def preimage [SetModel X] [SetModel Y] (f : X → Y) (B : Set Y) : Set X :=
   (graph f).preimage B
 
 end Aim

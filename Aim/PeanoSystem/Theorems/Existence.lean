@@ -40,10 +40,13 @@ theorem exists_of_instance (N : Type u) [h : PeanoSystem N] :
 /-- **Feferman's Axiom 3.2, for triples.** If `N` is a Peano system, then
 there exist a type `X`, a set `S` of elements of `X`, a function `f` from
 `X` to `X` and an element `a` of `X` such that `(S, f, a)` is a Peano
-system. -/
+system. The same type works for every selection of set models. -/
 theorem exists_isPeanoSystem (N : Type u) [PeanoSystem N] :
-    ∃ (X : Type u) (S : Set X) (f : X → X) (a : X), IsPeanoSystem S f a := by
-  exact ⟨N, Set.univ, succ, PeanoSystem.base, PeanoSystem.isPeanoSystem⟩
+    ∃ X : Type u, ∀ [SetModel X] [SetModel (X × X)] [SetModel (Set X)],
+      ∃ (S : Set X) (f : X → X) (a : X), IsPeanoSystem S f a := by
+  refine ⟨N, ?_⟩
+  intro _ _ _
+  exact ⟨Set.univ, succ, PeanoSystem.base, PeanoSystem.isPeanoSystem⟩
 
 end PeanoSystem
 end Aim

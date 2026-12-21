@@ -11,15 +11,17 @@ namespace Set
 
 universe u v
 
+variable {X : Type u} [SetModel X]
+
 /-- Every set is a subset of itself. -/
-theorem subset_refl {X : Type u} (S : Set X) :
+theorem subset_refl (S : Set X) :
     S ⊆ S := by
   change ∀ x : X, x ∈ S → x ∈ S
   intro x hx
   exact hx
 
 /-- Inclusion is transitive. -/
-theorem subset_trans {X : Type u} {S T U : Set X} (hST : S ⊆ T) (hTU : T ⊆ U) :
+theorem subset_trans {S T U : Set X} (hST : S ⊆ T) (hTU : T ⊆ U) :
     S ⊆ U := by
   change ∀ x : X, x ∈ S → x ∈ U
   intro x hx
@@ -34,24 +36,24 @@ theorem subset_trans {X : Type u} {S T U : Set X} (hST : S ⊆ T) (hTU : T ⊆ U
 --     _ ⊆ U := hTU
 
 /-- A step `S ⊆ T` followed by a step `T ⊆ U` gives `S ⊆ U`. For `calc`. -/
-instance {X : Type u} :
+instance :
     Trans (α := Set X) (· ⊆ ·) (· ⊆ ·) (· ⊆ ·) :=
   ⟨subset_trans⟩
 
 /-- An element of a set belongs to every set that includes it. The element
 comes first. -/
-theorem mem_of_mem_of_subset {X : Type u} {S T : Set X} {x : X}
+theorem mem_of_mem_of_subset {S T : Set X} {x : X}
     (hx : x ∈ S) (hST : S ⊆ T) : x ∈ T := by
   sorry
 
 /-- An element of a set belongs to every set that includes it. The inclusion
 comes first. -/
-theorem mem_of_subset_of_mem {X : Type u} {S T : Set X} {x : X}
+theorem mem_of_subset_of_mem {S T : Set X} {x : X}
     (hST : S ⊆ T) (hx : x ∈ S) : x ∈ T := by
   sorry
 
 /-- Mutual inclusion gives equality. -/
-theorem subset_antisymm {X : Type u} {S T : Set X} (hST : S ⊆ T) (hTS : T ⊆ S) :
+theorem subset_antisymm {S T : Set X} (hST : S ⊆ T) (hTS : T ⊆ S) :
     S = T := by
   apply Set.ext
   intro x
@@ -64,7 +66,7 @@ theorem subset_antisymm {X : Type u} {S T : Set X} (hST : S ⊆ T) (hTS : T ⊆ 
     exact hTS hxT
 
 /-- Equality is equivalent to mutual inclusion. -/
-theorem eq_iff_subset_and_subset {X : Type u} {S T : Set X} :
+theorem eq_iff_subset_and_subset {S T : Set X} :
     S = T ↔ S ⊆ T ∧ T ⊆ S := by
   constructor
   . -- (⇒) equal sets are subsets of each other
@@ -88,22 +90,21 @@ theorem eq_iff_subset_and_subset {X : Type u} {S T : Set X} :
     exact heq
 
 /-- The empty set is a subset of every set. -/
-theorem empty_subset {X : Type u} (S : Set X) :
+theorem empty_subset (S : Set X) :
     (∅ : Set X) ⊆ S := by
   rw [subset_def]
   intro x hxin0
-  change False at hxin0
-  contradiction
+  exact False.elim (notMem_empty hxin0)
 
 /-- Every set is a subset of the universal set. -/
-theorem subset_univ {X : Type u} (S : Set X) :
+theorem subset_univ (S : Set X) :
     S ⊆ univ := by
   rw [subset_def]
   intro x hinS
   apply mem_univ
 
 /-- The first set lies in the union. -/
-theorem subset_union_left {X : Type u} (S T : Set X) :
+theorem subset_union_left (S T : Set X) :
     S ⊆ S ∪ T := by
   rw [subset_def]
   intro x hxinS
@@ -113,7 +114,7 @@ theorem subset_union_left {X : Type u} (S T : Set X) :
 
 
 /-- The second set lies in the union. -/
-theorem subset_union_right {X : Type u} (S T : Set X) :
+theorem subset_union_right (S T : Set X) :
     T ⊆ S ∪ T := by
   rw [subset_def]
   intro x hxinT
@@ -122,7 +123,7 @@ theorem subset_union_right {X : Type u} (S T : Set X) :
   exact hxinT
 
 /-- A union lies in a set exactly when both members do. -/
-theorem union_subset_iff {X : Type u} {S T U : Set X} :
+theorem union_subset_iff {S T U : Set X} :
     S ∪ T ⊆ U ↔ S ⊆ U ∧ T ⊆ U := by
   rw [subset_def]
   constructor
@@ -165,7 +166,7 @@ theorem union_subset_iff {X : Type u} {S T U : Set X} :
       exact hxU
 
 /-- An intersection lies in its first set. -/
-theorem inter_subset_left {X : Type u} (S T : Set X) :
+theorem inter_subset_left (S T : Set X) :
     S ∩ T ⊆ S := by
   rw [subset_def]
   intro x hx
@@ -174,7 +175,7 @@ theorem inter_subset_left {X : Type u} (S T : Set X) :
   exact hxS
 
 /-- An intersection lies in its second set. -/
-theorem inter_subset_right {X : Type u} (S T : Set X) :
+theorem inter_subset_right (S T : Set X) :
     S ∩ T ⊆ T := by
   rw [subset_def]
   intro x hx
@@ -183,7 +184,7 @@ theorem inter_subset_right {X : Type u} (S T : Set X) :
   exact hxT
 
 /-- A set lies in an intersection exactly when it lies in both sets. -/
-theorem subset_inter_iff {X : Type u} {S T U : Set X} :
+theorem subset_inter_iff {S T U : Set X} :
     S ⊆ T ∩ U ↔ S ⊆ T ∧ S ⊆ U := by
   constructor
   · intro h
@@ -198,7 +199,7 @@ theorem subset_inter_iff {X : Type u} {S T U : Set X} :
     exact ⟨hST hxS, hSU hxS⟩
 
 /-- Union preserves inclusion in both arguments. -/
-theorem union_mono {X : Type u} {S T U V : Set X} (hSU : S ⊆ U) (hTV : T ⊆ V) :
+theorem union_mono {S T U V : Set X} (hSU : S ⊆ U) (hTV : T ⊆ V) :
     S ∪ T ⊆ U ∪ V := by
   rw [subset_def]
   intro x hxST
@@ -220,7 +221,7 @@ theorem union_mono {X : Type u} {S T U V : Set X} (hSU : S ⊆ U) (hTV : T ⊆ V
     exact hxV
 
 /-- Intersection preserves inclusion in both arguments. -/
-theorem inter_mono {X : Type u} {S T U V : Set X} (hSU : S ⊆ U) (hTV : T ⊆ V) :
+theorem inter_mono {S T U V : Set X} (hSU : S ⊆ U) (hTV : T ⊆ V) :
     S ∩ T ⊆ U ∩ V := by
   rw [subset_def]
   intro x hx

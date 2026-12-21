@@ -33,7 +33,7 @@ universe u
 
 /-- `R2` with the Euclidean norm is a normed space over its field of
 scalars. -/
-noncomputable instance NormedSpaces.R2 {F : Type u} [CompleteOrderedField F] :
+noncomputable instance NormedSpaces.R2 {F : Type u} [SetModel F] [CompleteOrderedField F] :
     NormedSpace (R2 F) F where
   norm := Vector.euclideanNorm
   norm_nonneg := by sorry

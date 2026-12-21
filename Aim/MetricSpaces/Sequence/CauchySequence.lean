@@ -41,7 +41,7 @@ namespace MetricSpace
 /-- The sequence `a` in the metric space `X` is a Cauchy sequence: for every
 `ε > 0` there is an index `k` such that `dist (a m) (a n) < ε` whenever
 `k ≤ m` and `k ≤ n`. -/
-def IsCauchy {N : Type w} [NaturalNumbers N] {X : Type u} {R : Type v} [OrderedField R]
+def IsCauchy {N : Type w} [NaturalNumbers N] {X : Type u} [SetModel X] [SetModel (Set X)] {R : Type v} [OrderedField R]
     [M : MetricSpace X R] (a : Sequence N X) : Prop :=
   ∀ ε : R, 0 < ε → ∃ k : N, ∀ m n : N, k ≤ m → k ≤ n → dist (a m) (a n) < ε
 

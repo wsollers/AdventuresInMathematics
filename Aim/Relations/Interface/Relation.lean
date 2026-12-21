@@ -39,19 +39,21 @@ universe u v
 
 /-- A relation between elements of `X` and elements of `Y` is a set of
 ordered pairs. -/
-abbrev Relation (X : Type u) (Y : Type v) : Type (max u v) :=
+abbrev Relation (X : Type u) (Y : Type v) [SetModel (X × Y)] : Type (max u v) :=
   Set (X × Y)
 
 namespace Relation
 
+variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
+
 /-- The domain of `R`: the set of all `x` such that `(x, y) ∈ R` for some
 `y`. Feferman (2:3-15). -/
-def domain {X : Type u} {Y : Type v} (R : Relation X Y) : Set X :=
+def domain [SetModel X] (R : Relation X Y) : Set X :=
   {x | ∃ y : Y, (x, y) ∈ R}
 
 /-- The range of `R`: the set of all `y` such that `(x, y) ∈ R` for some
 `x`. Feferman (2:3-16). -/
-def range {X : Type u} {Y : Type v} (R : Relation X Y) : Set Y :=
+def range [SetModel Y] (R : Relation X Y) : Set Y :=
   {y | ∃ x : X, (x, y) ∈ R}
 
 /-- The converse of `R`: the pairs of `R` with their entries exchanged. The
@@ -60,14 +62,14 @@ pair `(y, x)` belongs to the converse exactly when `(x, y) ∈ R`.
 The converse of a relation between elements of `X` and elements of `Y` is a
 relation between elements of `Y` and elements of `X`. Textbooks write it
 `R⁻¹`; here `⁻¹` is kept for the inverse in a field. -/
-def converse {X : Type u} {Y : Type v} (R : Relation X Y) : Relation Y X :=
+def converse [SetModel (Y × X)] (R : Relation X Y) : Relation Y X :=
   {p | (p.2, p.1) ∈ R}
 
 /-- The image of `A` under `R`: the set of all `y` such that `(x, y) ∈ R`
 for some `x ∈ A`. Suppes writes it `R″A` (Definition 9, p. 65).
 
 The image takes a set. The set of all second terms of `R` is `R.range`. -/
-def image {X : Type u} {Y : Type v} (R : Relation X Y) (A : Set X) : Set Y :=
+def image [SetModel X] [SetModel Y] (R : Relation X Y) (A : Set X) : Set Y :=
   {y | ∃ x : X, x ∈ A ∧ (x, y) ∈ R}
 
 /-- The preimage of `B` under `R`: the set of all `x` such that `(x, y) ∈ R`
@@ -78,7 +80,7 @@ the preimage of a union is the union of the preimages, but the preimage of
 an intersection is only contained in the intersection of the preimages,
 and the preimage of a complement need not be the complement of the
 preimage. -/
-def preimage {X : Type u} {Y : Type v} (R : Relation X Y) (B : Set Y) : Set X :=
+def preimage [SetModel X] [SetModel Y] (R : Relation X Y) (B : Set Y) : Set X :=
   {x | ∃ y : Y, y ∈ B ∧ (x, y) ∈ R}
 
 end Relation

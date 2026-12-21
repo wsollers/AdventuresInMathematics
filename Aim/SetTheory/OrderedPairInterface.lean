@@ -9,13 +9,15 @@ that obeys this law will do.
 The contract is that law. `P` is the type the pairs belong to, `X` is the
 type of the first term and `Y` is the type of the second term.
 
-Two constructions certify against it, each in its own folder under
+Three constructions certify against it, each in its own folder under
 `Aim/SetTheory/Constructions/`:
 
 - `LeanPair`: Lean's ordered pair `(a, b)` of the type `X × Y`. Its two
   terms may have different types. This is the ordered pair the project uses.
 - `KuratowskiPair`: the collection `{{a}, {a, b}}`. It shows that an ordered
   pair can be built from sets alone. Both terms have one type.
+- `ZFCSet.orderedPair` encodes two ZFC objects by the same formula inside
+  ZFC. Its certificate supplies injectivity for the product space.
 
 Other subjects write `(a, b)` directly. No theorem outside the set-theory
 folder carries an `[OrderedPairInterface X Y P]` assumption.

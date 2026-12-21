@@ -20,7 +20,7 @@ namespace Aim
 
 universe u
 
-variable {F : Type u} [Field F]
+variable {F : Type u} [Field F] [SetModel (Vector F 2)]
 
 -- ## General form
 
@@ -82,19 +82,20 @@ def AreParallelLines (L M : Set (Vector F 2)) : Prop :=
 
 theorem mem_generalLine_iff (a b c : F) (hab : a ≠ 0 ∨ b ≠ 0) (p : Vector F 2) :
     p ∈ generalLine a b c hab ↔ a * p 0 + b * p 1 + c = 0 := by
-  constructor
-  . --
-    intro hGeneralLine
-    rw [generalLine] at hGeneralLine
-    trivial
-  . --
-    intro hRaw
-    rw [generalLine]
-    trivial
+  unfold generalLine
+  exact Set.mem_setOf_iff
 
 theorem mem_slopeInterceptLine_iff (m b : F) (p : Vector F 2) :
     p ∈ slopeInterceptLine m b ↔ p 1 = m * p 0 + b := by
-  sorry
+  constructor
+  . --
+    intro hLine
+    rw [slopeInterceptLine] at hLine
+
+    sorry
+  . --
+
+    sorry
 
 theorem mem_pointSlopeLine_iff (p : Vector F 2) (m : F) (q : Vector F 2) :
     q ∈ pointSlopeLine p m ↔ q 1 - p 1 = m * (q 0 - p 0) := by
@@ -211,6 +212,9 @@ theorem areParallelLines_generalLine_iff (a b c d e f : F)
 
 -- ## Translations of lines
 
+section
+variable [SetModel (Vector F 2 × Vector F 2)]
+
 theorem horizontalTranslation_generalLine (a b c h : F) (hab : a ≠ 0 ∨ b ≠ 0) :
     horizontalTranslation h (generalLine a b c hab) = generalLine a b (c - a * h) hab := by
   sorry
@@ -227,9 +231,11 @@ theorem verticalTranslation_slopeInterceptLine (m b k : F) :
     verticalTranslation k (slopeInterceptLine m b) = slopeInterceptLine m (b + k) := by
   sorry
 
+end
+
 -- ## Perpendicular lines
 
-variable {R : Type u} [OrderedField R]
+variable {R : Type u} [OrderedField R] [SetModel (Vector R 2)]
 
 /-- Perpendicular lines meet at a point and have orthogonal directions. -/
 def ArePerpendicularLines (L M : Set (Vector R 2)) : Prop :=

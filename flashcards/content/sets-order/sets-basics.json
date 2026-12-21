@@ -11,7 +11,7 @@
     "explanation": "Lean name: Set. Only the typed construction may use the fact that a set is a predicate.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/SetTheory/Constructions/TypedSet/TypedSet.lean",
+      "lean": "Aim/SetTheory/Set.lean",
       "declaration": "Set"
     },
     "prerequisites": [],
@@ -32,7 +32,7 @@
     "explanation": "Lean name: Set.ext.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/SetTheory/Constructions/TypedSet/TypedSet.lean",
+      "lean": "Aim/SetTheory/Set.lean",
       "declaration": "Set.ext"
     },
     "prerequisites": [],
@@ -53,7 +53,7 @@
     "explanation": "Lean name: Set.mem_setOf_iff.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/SetTheory/Constructions/TypedSet/TypedSet.lean",
+      "lean": "Aim/SetTheory/Set.lean",
       "declaration": "Set.mem_setOf_iff"
     },
     "prerequisites": [],

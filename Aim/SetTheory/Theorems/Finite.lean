@@ -43,12 +43,14 @@ namespace Aim
 
 universe u
 
+variable {X : Type u} [SetModel X]
+
 namespace Set
 
 -- ## 1. A fact about sets that this file uses
 
 /-- Adding `a` to the empty set gives the singleton `{a}`. -/
-theorem insert_empty_eq {X : Type u} (a : X) :
+theorem insert_empty_eq (a : X) :
     insert a (∅ : Set X) = {a} := by
   sorry
 
@@ -56,12 +58,12 @@ theorem insert_empty_eq {X : Type u} (a : X) :
 
 /-- The empty set is finite. This is the first rule of the definition,
 under the name Mathlib gives it. -/
-theorem finite_empty {X : Type u} :
+theorem finite_empty :
     (∅ : Set X).Finite := by
   sorry
 
 /-- A singleton is finite. -/
-theorem finite_singleton {X : Type u} (a : X) :
+theorem finite_singleton (a : X) :
     ({a} : Set X).Finite := by
   sorry
 
@@ -74,7 +76,7 @@ every finite set.
 The tactic `induction hS` gives the same two goals without `a ∉ T`. Here
 the element added is new, which is what a proof that counts needs
 (classical: the proof asks whether `a ∈ T`). -/
-theorem Finite.induction_on {X : Type u} {P : Set X → Prop} {S : Set X}
+theorem Finite.induction_on {P : Set X → Prop} {S : Set X}
     (hS : S.Finite) (hempty : P ∅)
     (hinsert : ∀ (a : X) (T : Set X), a ∉ T → T.Finite → P T → P (insert a T)) :
     P S := by
@@ -83,7 +85,7 @@ theorem Finite.induction_on {X : Type u} {P : Set X → Prop} {S : Set X}
 -- ## 4. Unions
 
 /-- The union of two finite sets is finite. -/
-theorem Finite.union {X : Type u} {S T : Set X}
+theorem Finite.union {S T : Set X}
     (hS : S.Finite) (hT : T.Finite) : (S ∪ T).Finite := by
   sorry
 
@@ -93,32 +95,32 @@ theorem Finite.union {X : Type u} {S T : Set X}
 
 By induction on `T`, for every `S` at once: start with
 `induction hT generalizing S`. -/
-theorem Finite.subset {X : Type u} {S T : Set X}
+theorem Finite.subset {S T : Set X}
     (hT : T.Finite) (hST : S ⊆ T) : S.Finite := by
   sorry
 
 /-- The intersection of a finite set with any set is finite. -/
-theorem Finite.inter_of_left {X : Type u} {S : Set X}
+theorem Finite.inter_of_left {S : Set X}
     (hS : S.Finite) (T : Set X) : (S ∩ T).Finite := by
   sorry
 
 /-- The intersection of any set with a finite set is finite. -/
-theorem Finite.inter_of_right {X : Type u} {S : Set X}
+theorem Finite.inter_of_right {S : Set X}
     (hS : S.Finite) (T : Set X) : (T ∩ S).Finite := by
   sorry
 
 /-- The difference of a finite set and any set is finite. -/
-theorem Finite.sdiff {X : Type u} {S T : Set X}
+theorem Finite.sdiff {S T : Set X}
     (hS : S.Finite) : (S \ T).Finite := by
   sorry
 
 /-- A set with one element added is finite exactly when the set is. -/
-theorem finite_insert_iff {X : Type u} {a : X} {S : Set X} :
+theorem finite_insert_iff {a : X} {S : Set X} :
     (insert a S).Finite ↔ S.Finite := by
   sorry
 
 /-- A union of two sets is finite exactly when both sets are. -/
-theorem finite_union_iff {X : Type u} {S T : Set X} :
+theorem finite_union_iff {S T : Set X} :
     (S ∪ T).Finite ↔ S.Finite ∧ T.Finite := by
   sorry
 
@@ -127,40 +129,40 @@ theorem finite_union_iff {X : Type u} {S T : Set X} :
 /-- The union of a finite collection of finite sets is finite.
 
 By induction on the collection `C`. -/
-theorem Finite.sUnion {X : Type u} {C : Collection X}
+theorem Finite.sUnion [SetModel (Set X)] {C : Collection X}
     (hC : C.Finite) (h : ∀ S, S ∈ C → S.Finite) : (⋃₀ C).Finite := by
   sorry
 
 -- ## 7. Infinite sets
 
 /-- A set is not infinite exactly when it is finite (classical). -/
-theorem not_infinite_iff {X : Type u} {S : Set X} :
+theorem not_infinite_iff {S : Set X} :
     ¬ S.Infinite ↔ S.Finite := by
   sorry
 
 /-- Every set is finite or infinite (classical). -/
-theorem finite_or_infinite {X : Type u} (S : Set X) :
+theorem finite_or_infinite (S : Set X) :
     S.Finite ∨ S.Infinite := by
   sorry
 
 /-- A set that contains an infinite set is infinite. -/
-theorem Infinite.mono {X : Type u} {S T : Set X}
+theorem Infinite.mono {S T : Set X}
     (hST : S ⊆ T) (hS : S.Infinite) : T.Infinite := by
   sorry
 
 /-- An infinite set has an element (classical). -/
-theorem Infinite.nonempty {X : Type u} {S : Set X}
+theorem Infinite.nonempty {S : Set X}
     (hS : S.Infinite) : S.Nonempty := by
   sorry
 
 /-- An infinite set with a finite set taken away is infinite (classical). -/
-theorem Infinite.sdiff {X : Type u} {S T : Set X}
+theorem Infinite.sdiff {S T : Set X}
     (hS : S.Infinite) (hT : T.Finite) : (S \ T).Infinite := by
   sorry
 
 /-- A union of two sets is infinite exactly when one of them is
 (classical). -/
-theorem infinite_union_iff {X : Type u} {S T : Set X} :
+theorem infinite_union_iff {S T : Set X} :
     (S ∪ T).Infinite ↔ S.Infinite ∨ T.Infinite := by
   sorry
 

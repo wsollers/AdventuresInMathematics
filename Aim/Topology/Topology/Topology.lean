@@ -19,19 +19,19 @@ namespace Aim
 universe u
 
 /-- `T` is a topology on `X`. -/
-structure IsTopology {X : Type u} (T : Collection X) : Prop where
+structure IsTopology {X : Type u} [SetModel X] [SetModel (Set X)] (T : Collection X) : Prop where
   empty_mem : ∅ ∈ T
   univ_mem : Set.univ ∈ T
   sUnion_mem : ∀ C : Collection X, C ⊆ T → ⋃₀ C ∈ T
   inter_mem : ∀ U V : Set X, U ∈ T → V ∈ T → U ∩ V ∈ T -- This needs to be set to the finite intersection
 
-def IndiscreteTopology {X : Type u} : Collection X :=
+def IndiscreteTopology {X : Type u} [SetModel X] [SetModel (Set X)] : Collection X :=
   { U : Set X | U = ∅ ∨ U = Set.univ }
 
-abbrev TrivialTopology {X : Type u} : Collection X :=
+abbrev TrivialTopology {X : Type u} [SetModel X] [SetModel (Set X)] : Collection X :=
   IndiscreteTopology
 
-def IsOpen {X : Type u} (T : Collection X) (S : Set X) : Prop :=
+def IsOpen {X : Type u} [SetModel X] [SetModel (Set X)] (T : Collection X) (S : Set X) : Prop :=
   S ∈ T
 
 

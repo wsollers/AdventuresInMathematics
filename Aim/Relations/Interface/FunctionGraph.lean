@@ -42,19 +42,21 @@ namespace Aim
 
 universe u v
 
+variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
+
 namespace Relation
 
 /-- `R` is single-valued: no `x` has two outputs. -/
-def SingleValued {X : Type u} {Y : Type v} (R : Relation X Y) : Prop :=
+def SingleValued (R : Relation X Y) : Prop :=
   ∀ x : X, ∀ y₁ y₂ : Y, (x, y₁) ∈ R → (x, y₂) ∈ R → y₁ = y₂
 
 /-- `R` is total: every `x` has at least one output. -/
-def Total {X : Type u} {Y : Type v} (R : Relation X Y) : Prop :=
+def Total (R : Relation X Y) : Prop :=
   ∀ x : X, ∃ y : Y, (x, y) ∈ R
 
 /-- `R` is total on `A`: every `x ∈ A` has at least one output. Nothing is
 said about the elements outside `A`. -/
-def TotalOn {X : Type u} {Y : Type v} (R : Relation X Y) (A : Set X) : Prop :=
+def TotalOn [SetModel X] (R : Relation X Y) (A : Set X) : Prop :=
   ∀ x : X, x ∈ A → ∃ y : Y, (x, y) ∈ R
 
 end Relation

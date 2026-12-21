@@ -34,17 +34,17 @@ universe u
 
 /-- Existence of the principal square root in a complete ordered field.
 This is the borrowed statement. -/
-theorem exists_nonneg_square_root {F : Type u} [CompleteOrderedField F] (a : F) (ha : 0 ≤ a) :
+theorem exists_nonneg_square_root {F : Type u} [SetModel F] [CompleteOrderedField F] (a : F) (ha : 0 ≤ a) :
     ∃ r : F, 0 ≤ r ∧ r * r = a := by
   sorry
 
 /-- The principal root of a nonnegative scalar. -/
-noncomputable def sqrtNonneg {F : Type u} [CompleteOrderedField F] (a : F) (ha : 0 ≤ a) : F :=
+noncomputable def sqrtNonneg {F : Type u} [SetModel F] [CompleteOrderedField F] (a : F) (ha : 0 ≤ a) : F :=
   Classical.choose (exists_nonneg_square_root a ha)
 
 /-- The two properties of the square root: it is not negative, and its
 square is `a`. -/
-theorem sqrtNonneg_spec {F : Type u} [CompleteOrderedField F] (a : F) (ha : 0 ≤ a) :
+theorem sqrtNonneg_spec {F : Type u} [SetModel F] [CompleteOrderedField F] (a : F) (ha : 0 ≤ a) :
     0 ≤ sqrtNonneg a ha ∧ sqrtNonneg a ha * sqrtNonneg a ha = a := by
   exact Classical.choose_spec (exists_nonneg_square_root a ha)
 

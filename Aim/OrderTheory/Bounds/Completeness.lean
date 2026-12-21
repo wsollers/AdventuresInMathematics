@@ -7,7 +7,7 @@ import Aim.OrderTheory.Between
 /-!
 # Order Completeness
 
-A property an ordered type may have, stated with the order alone.
+Completeness quantifies over the sets provided by the selected model on the ordered type.
 
 * **Order completeness**, the least-upper-bound property: every nonempty set
   that is bounded above has a least upper bound.
@@ -40,25 +40,12 @@ has a least upper bound.
   ∀ S : Set X,
     (∃ x : X, x ∈ S) → (∃ b : X, IsUpperBound S b) →
     ∃ a : X, IsLeastUpperBound S a -/
-class IsOrderComplete (X : Type u) [LE X] : Prop where
+class IsOrderComplete (X : Type u) [SetModel X] [LE X] : Prop where
   exists_isLeastUpperBound :
     ∀ S : Set X,
       (∃ x : X, x ∈ S) →
       (∃ b : X, IsUpperBound S b) →
       ∃ a : X, IsLeastUpperBound S a
-
-/-
-`Set.Nonempty`  (definition, not yet written; belongs with the set interface)
-
-`S` is nonempty when it has at least one element.
-
-  S.Nonempty  :⟺  ∃ x : X, x ∈ S
-
-`IsOrderComplete` spells out nonemptiness and boundedness. Once
-`Set.Nonempty` exists it can be restated as
-
-  ∀ S : Set X,  S.Nonempty → BddAbove S → ∃ a : X, IsLUB S a
--/
 
 -- ## 2. Consequences of completeness
 
@@ -68,7 +55,7 @@ class IsOrderComplete (X : Type u) [LE X] : Prop where
 
 This is a theorem, not an axiom: it follows from the least-upper-bound
 property applied to the set of lower bounds of `S`. -/
-theorem exists_isGLB {X : Type u} [LE X] [IsOrderComplete X]
+theorem exists_isGLB {X : Type u} [SetModel X] [LE X] [IsOrderComplete X]
   {S : Set X} (hne : ∃ x : X, x ∈ S) (hbdd : BddBelow S) : ∃ a : X, IsGLB S a := by
   -- must be bounded below
   -- get an x
@@ -114,7 +101,7 @@ the least upper bound of `S` and `b` is less than `a`, then some element of
 `S` is greater than `b`.
 
   ∀ S : Set X, ∀ a b : X,  b < a → IsLUB S a → ∃ x : X, x ∈ S ∧ b < x -/
-proposition exists_mem_gt_of_lt_isLUB {X : Type u} [TotalOrder X]
+proposition exists_mem_gt_of_lt_isLUB {X : Type u} [SetModel X] [TotalOrder X]
   {S : Set X} {a b : X} (hb : b < a) (h : IsLUB S a) : ∃ x : X, x ∈ S ∧ b < x := by
   apply Classical.byContradiction
   intro h_no

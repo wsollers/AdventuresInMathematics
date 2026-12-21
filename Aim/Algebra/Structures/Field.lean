@@ -111,7 +111,7 @@ def abs {F : Type u} [OrderedField F] (x : F) : F :=
 -- ## The complete-ordered-field bundle
 
 /-- A complete ordered field. -/
-class CompleteOrderedField (F : Type u)
+class CompleteOrderedField (F : Type u) [SetModel F]
     extends OrderedField F, IsOrderComplete F
 
 end Aim

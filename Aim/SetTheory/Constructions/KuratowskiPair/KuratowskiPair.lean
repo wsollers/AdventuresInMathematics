@@ -16,8 +16,8 @@ Both terms must be elements of one type, because `{a, b}` is a set of
 elements of one type, and the pair is a collection, not an element. That is
 why the product of two sets and relations use Lean's ordered pair `(a, b)`
 and not this one. The construction belongs with the axiomatic set theories,
-where every object is a set; `Constructions/ZFCSet/` will have its own
-Kuratowski pair when that development starts.
+where every object is a set; `Constructions/ZFCSet/` uses its own
+Kuratowski pair to encode the members of product spaces.
 
 Other subjects import `Aim/SetTheory/`, never this file.
 
@@ -36,23 +36,25 @@ namespace Aim
 
 universe u
 
+variable {X : Type u} [SetModel X] [SetModel (Set X)]
+
 namespace Set
 
 /-- The Kuratowski pair of `a` and `b`: the collection `{{a}, {a, b}}`. It
 is an ordered pair, with first term `a` and second term `b`. -/
-abbrev kuratowskiPair {X : Type u} (a b : X) : Collection X :=
+abbrev kuratowskiPair (a b : X) : Collection X :=
   {{a}, {a, b}}
 
 /-- A set belongs to the Kuratowski pair of `a` and `b` exactly when it is
 `{a}` or it is `{a, b}`. -/
-theorem mem_kuratowskiPair_iff {X : Type u} {a b : X} {S : Set X} :
+theorem mem_kuratowskiPair_iff {a b : X} {S : Set X} :
     S ∈ kuratowskiPair a b ↔ S = {a} ∨ S = pair a b := by
   sorry
 
 /-- Two Kuratowski pairs are equal exactly when their first terms are equal
 and their second terms are equal. Feferman, exercise 1(b); this is the law
 (2:3-5) of the ordered pair. -/
-theorem kuratowskiPair_eq_iff {X : Type u} {a b c d : X} :
+theorem kuratowskiPair_eq_iff {a b c d : X} :
     kuratowskiPair a b = kuratowskiPair c d ↔ a = c ∧ b = d := by
   sorry
 

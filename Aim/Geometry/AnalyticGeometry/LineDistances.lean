@@ -19,20 +19,23 @@ namespace Aim
 
 universe u
 
-variable {R : Type u} [CompleteOrderedField R]
+variable {R : Type u} [SetModel R] [CompleteOrderedField R] [SetModel (R2 R)]
+
+section
+variable [SetModel (Set (R2 R))]
 
 -- ## Minimum distance between two lines
 
 /-- The Euclidean distance between the lines `L` and `M`. -/
 noncomputable def lineDistance (L M : Set (R2 R)) (hL : IsStraightLine L)
     (hM : IsStraightLine M) : R :=
-  letI : MetricSpace (R2 R) R := (euclideanSpace R 2).toMetricSpace
+  letI : MetricSpace (R2 R) R := (Vector.euclideanMetric (F := R) 2).toMetricSpace
   MetricSpace.setDistance L M hL.nonempty hM.nonempty
 
 /-- Some pair of points realizes the distance, and no pair is closer. -/
 theorem lineDistance_isMinimum (L M : Set (R2 R)) (hL : IsStraightLine L)
     (hM : IsStraightLine M) :
-    letI : MetricSpace (R2 R) R := (euclideanSpace R 2).toMetricSpace
+    letI : MetricSpace (R2 R) R := (Vector.euclideanMetric (F := R) 2).toMetricSpace
     IsMinimum (MetricSpace.pairDistances L M) (lineDistance L M hL hM) := by
   sorry
 
@@ -53,6 +56,8 @@ theorem lineDistance_verticalLine (a b : R) :
     lineDistance (verticalLine a) (verticalLine b)
       (isStraightLine_verticalLine a) (isStraightLine_verticalLine b) = abs (a - b) := by
   sorry
+
+end
 
 -- ## The line of points equidistant from two points
 

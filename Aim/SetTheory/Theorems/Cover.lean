@@ -21,6 +21,8 @@ namespace Aim
 
 universe u v
 
+variable {X : Type u} [SetModel X] [SetModel (Set X)]
+
 namespace Collection
 
 -- ## 1. The definition, with elements
@@ -30,30 +32,30 @@ to some member of the collection.
 
   ∀ C : Collection X, ∀ S : Set X,
     C.Covers S ↔ ∀ x, x ∈ S → ∃ T, T ∈ C ∧ x ∈ T -/
-theorem covers_iff {X : Type u} {C : Collection X} {S : Set X} :
+theorem covers_iff {C : Collection X} {S : Set X} :
     C.Covers S ↔ ∀ x, x ∈ S → ∃ T, T ∈ C ∧ x ∈ T := by
   sorry
 
 -- ## 2. What every collection covers
 
 /-- A collection covers its own union. -/
-theorem covers_sUnion {X : Type u} (C : Collection X) :
+theorem covers_sUnion (C : Collection X) :
     C.Covers (⋃₀ C) := by
   sorry
 
 /-- A collection covers each of its members. -/
-theorem covers_of_mem {X : Type u} {C : Collection X} {S : Set X}
+theorem covers_of_mem {C : Collection X} {S : Set X}
     (hS : S ∈ C) : C.Covers S := by
   sorry
 
 /-- Every collection covers the empty set. -/
-theorem covers_empty {X : Type u} (C : Collection X) :
+theorem covers_empty (C : Collection X) :
     C.Covers ∅ := by
   sorry
 
 /-- A collection covers the whole type exactly when its union is the
 universal set. -/
-theorem covers_univ_iff {X : Type u} {C : Collection X} :
+theorem covers_univ_iff {C : Collection X} :
     C.Covers Set.univ ↔ ⋃₀ C = Set.univ := by
   sorry
 
@@ -61,25 +63,25 @@ theorem covers_univ_iff {X : Type u} {C : Collection X} :
 
 /-- A larger collection covers what a smaller one covers. In particular a
 collection covers what any of its subcovers covers. -/
-theorem Covers.mono {X : Type u} {C D : Collection X} {S : Set X}
+theorem Covers.mono {C D : Collection X} {S : Set X}
     (hC : C.Covers S) (hCD : C ⊆ D) : D.Covers S := by
   sorry
 
 /-- A collection that covers a set covers each of its subsets. -/
-theorem Covers.subset {X : Type u} {C : Collection X} {S T : Set X}
+theorem Covers.subset {C : Collection X} {S T : Set X}
     (hT : C.Covers T) (hST : S ⊆ T) : C.Covers S := by
   sorry
 
 -- ## 4. Putting covers together
 
 /-- Two covers taken together cover the union of the two sets. -/
-theorem Covers.union {X : Type u} {C D : Collection X} {S T : Set X}
+theorem Covers.union {C D : Collection X} {S T : Set X}
     (hS : C.Covers S) (hT : D.Covers T) : (C ∪ D).Covers (S ∪ T) := by
   sorry
 
 /-- If `C` covers `S` and `D` covers every member of `C`, then `D` covers
 `S`. -/
-theorem Covers.trans {X : Type u} {C D : Collection X} {S : Set X}
+theorem Covers.trans {C D : Collection X} {S : Set X}
     (hC : C.Covers S) (hD : ∀ T, T ∈ C → D.Covers T) : D.Covers S := by
   sorry
 
@@ -87,7 +89,7 @@ theorem Covers.trans {X : Type u} {C D : Collection X} {S : Set X}
 
 /-- The sets of a family cover `S` exactly when `S` lies in the union of the
 family. -/
-theorem covers_range_iff {X : Type u} {I : Type v} (F : Family I X) {S : Set X} :
+theorem covers_range_iff {I : Type v} (F : Family I X) {S : Set X} :
     (Family.range F).Covers S ↔ S ⊆ (⋃ i, F i) := by
   sorry
 

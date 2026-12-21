@@ -34,7 +34,7 @@ namespace BinaryOperation
 /-- The operation as a relation from pairs to elements: the pair `(a, b)` is
 related to `op a b`. It is the graph of the operation read as a function of
 one pair. -/
-def toRelation {X : Type u} (op : BinaryOperation X) : Relation (X × X) X :=
+def toRelation {X : Type u} [SetModel ((X × X) × X)] (op : BinaryOperation X) : Relation (X × X) X :=
   graph (fun p : X × X => op p.1 p.2)
 
 end BinaryOperation
