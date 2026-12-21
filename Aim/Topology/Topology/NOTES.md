@@ -29817,3 +29817,96 @@ what happens to his finished proofs, before the other 31 files are
 touched. Not C.
 
 **Status.** Open. The choice is his.
+
+### Q582. One generic `Set` with the typed set and `ZFCSet` both satisfying it: what would each state? (21 December 2026)
+
+**Asked**, in place of choosing among the ways of Q581: "How would we
+have everything use Set (as an interface) and have typed set and zfcset
+satisfy it? Would would the constructions have to state they implemented?
+would it be every theorem or would generic set prove that given the
+primitievs membership etc.... everything else?"
+
+**Short answer.** Not every theorem. A construction states the
+primitives and their laws, a handful, and the generic layer proves the
+rest once. The catch is which primitives: the typed set and `ZFCSet`
+cannot share the ones in today's contract.
+
+**Why today's contract cannot be the shared one.** `SetInterface` asks
+for a set from every predicate. In `ZFCSet` the predicate `x ∉ x` has no
+set (Russell); his axiom 6 gives a set only inside a set `A`. So
+`ZFCSet` as a whole can never give `ofPredicate`. The same goes for
+`univ` and the complement.
+
+**The contract both can meet** (`SetCore` in the scratch file; the name
+is a placeholder). Comprehension is replaced by separation, and the
+empty set and the union are stated, because separation alone cannot
+build them:
+
+```lean
+class SetCore (X : Type u) (S : Type v) [Membership X S] where
+  ext : ∀ {A B : S}, (∀ x : X, x ∈ A ↔ x ∈ B) → A = B
+  empty : S
+  notMem_empty : ∀ x : X, x ∉ empty
+  sep : (X → Prop) → S → S
+  mem_sep : ∀ (p : X → Prop) (A : S) (x : X), x ∈ sep p A ↔ x ∈ A ∧ p x
+  union : S → S → S
+  mem_union : ∀ (A B : S) (x : X), x ∈ union A B ↔ x ∈ A ∨ x ∈ B
+```
+
+For the typed set `X` is the element type and `S` is `Set X`. For ZFC
+both are `ZFCSet`: an element of a set is a set.
+
+**What each construction states.**
+
+| Construction | What it supplies | From what |
+|---|---|---|
+| Typed set | nothing new: the three fields it has today | one generic instance derives `SetCore` from `SetInterface`: `sep p A` is `{x | x ∈ A ∧ p x}`, and so on |
+| `ZFCSet` | the seven fields above | `Extensionality`, `EmptySet` and `emptySetNoMembers`, `Separation` with `Classical.choose`, and `⋃ {A, B}` with `Union` and `mem_pair` |
+
+**What the generic layer then proves once.** `∩` and `\` are defined by
+separation (`A ∩ B` is `{x ∈ A | x ∈ B}`), with their membership lemmas.
+In the scratch file `union_comm`, `inter_comm` and the relative De Morgan
+law `C \ (A ∪ B) = (C \ A) ∩ (C \ B)` are each proved once and then used,
+with no further proof, for `Aim.Set X` and for `ZFCSet`. This is
+Enderton's algebra of sets, pp. 27-31, the part he is doing twice now.
+
+**What cannot be shared.** Anything that needs a set from an arbitrary
+predicate: `univ`, the complement `Sᶜ`, the absolute De Morgan laws, the
+union of a family indexed by a type. Those stay typed-only, on the
+stronger contract. So there are two layers:
+
+| Layer | Primitives | Models | Theorems |
+|---|---|---|---|
+| Core | `∈`, ext, `∅`, separation, `∪` | typed set; `ZFCSet`; later NBG's sets, TG | `⊆`, `∩`, `\`, `∆`, disjoint, the algebra of sets with relative complements |
+| Full | `∈`, ext, comprehension | typed set; the subsets of one ZFC set | the core, and `univ`, `ᶜ`, unions and intersections over an index type |
+
+Not in either yet: `⋃₀`, `⋂₀` and `𝒫`. They relate two levels (sets and
+collections). In ZFC the two levels are one type; in the typed set they
+are `Set X` and `Set (Set X)`. The pair `{a, b}` is also a primitive in
+ZFC and needs a field if the core is to have it. Not tested.
+
+**ZFC meets the full contract in a second way.** For a fixed ZFC set
+`A`, take the members of `A` as elements and the subsets of `A` as sets.
+Separation gives comprehension, because every predicate is cut down to
+`A`. The scratch file proves this instance of today's `SetInterface`.
+That is the route by which analysis over the full contract could later
+run on ZFC: once `ℝ` is a ZFC set, "a set of reals" is a subset of it.
+
+**"Everything uses `Set` as an interface".** Two readings.
+
+1. The set layer is generic and other subjects keep writing `Set X`,
+   which gets every theorem through its instance (Q581, way B, item 3).
+   Nothing outside `SetTheory` changes.
+2. Every theorem of order, relations and analysis carries
+   `{S} [Membership X S] [SetInterface X S]`, one set type for each
+   element type in the statement (Q581, way C).
+
+**Checked.** `tmp/SetLayers.lean` (ignored by git; also `tmp/SetGeneric.lean`
+from Q581) compiles against the project with his `ZFCSet.lean` as it
+stands, no `sorry`, no error: the class, the generic instance from
+`SetInterface`, the `ZFCSet` instance, the three laws, their use at both
+constructions, and the subsets-of-`A` instance. Nothing was written under
+`Aim/`.
+
+**Status.** Answered. Which way to go (Q581) is still his to say; the
+two-layer contract is Claude's sketch, not a decision.
