@@ -4287,6 +4287,50 @@ Listing an item does not authorize work on it in an unrelated task.
   day: the build succeeds with four `sorry` warnings and `proof_status.py`
   gives CategoryTheory 3 of 7. Working notes Q555 to Q557.
 
+## PROOF-001 — Ono, chapter 1: the systems HK and LK
+
+- **Status:** active (20 December 2026).
+- **Requested by the user (20 December 2026):** "My goal is to do through
+  1.2 that gets HK and LK established. So lets focus on getting 1.1 defined
+  and into Lean properly. We won't worry about what is in the future. just
+  get HK and it's structure in and the ability to do the axamples an prove
+  lemma 1.1".
+- **Source:** Hiroakira Ono, *Proof Theory and Algebra in Logic* (Springer,
+  2019), sections 1.1 and 1.2.
+- **Scope:** section 1.1: formulas, the Hilbert-style system HK, truth
+  values and tautologies, Example 1.1 and Lemma 1.1. Section 1.2: the
+  sequent system LK. Sections 1.3 and 1.4, and the systems LK* and LJ, are
+  outside this item; their two files are placeholders.
+- **Completion condition (Claude's wording of the request; his to change):**
+  HK and LK are declared, and the statements of sections 1.1 and 1.2 that
+  are entered in Lean are proved by him.
+- **Section 1.1, written 20 December 2026:**
+  [Formula.lean](Aim/ProofTheory/Formula.lean),
+  [Tautology.lean](Aim/ProofTheory/Tautology.lean),
+  [HKAxiomSchemes.lean](Aim/ProofTheory/HKAxiomSchemes.lean) (the twelve
+  schemes as functions, `HKAxiom`, `HKProvable`) and
+  [HKTheorems.lean](Aim/ProofTheory/HKTheorems.lean): eleven learner stubs,
+  Example 1.1 in eight statements and Lemma 1.1 in three. Each of the
+  eleven was proved in a scratch file against these definitions before the
+  stubs were written. Checks of the definitions are in
+  [tests/ProofTheory.lean](tests/ProofTheory.lean).
+- **Evidence:** `lake build`, `lake env lean tests/ProofTheory.lean` and
+  `python scripts/check_conventions.py` pass.
+  `python scripts/proof_status.py` counts ProofTheory at 0 of 11.
+- **Not written from section 1.1:** subformulas, the length of a formula
+  and formula occurrences (pp. 3–4), and the substitution rule (p. 5).
+  Example 1.1 and Lemma 1.1 do not use them.
+- **Choices made by Claude, not decided by the user:** variables numbered
+  by `Nat`; `∼α` an abbreviation of `α ⟶ 0` and not a constructor, as
+  section 1.1 reads it; truth values in `Bool`; the symbols `⟶`, `⋎`, `⋏`,
+  `∼`; the names of schemes 4 to 11; the names of the eleven statements;
+  `Formula` a new type, not the `SententialFormula` of
+  [the logic design](architecture/logic-foundations.md), which has no `∨`
+  or `∧`.
+- **Open before section 1.2:** LK has rules for `¬` and no constant `0`.
+  How negation is treated there is his to decide. Notes Q563 lists this
+  and the other open choices for the sequent files.
+
 ## BOR-001 — Borrowed functions: the ledger
 
 - **Status:** active (the user, 10 December 2026: "Lets make a folder

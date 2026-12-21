@@ -45,6 +45,8 @@ f, g & a function &  \\
 op & a binary operation & \texttt{mul} and \texttt{add} when two operations are compared \\
 e, f & an identity element of an operation & \texttt{f} is a second identity only in a statement about \texttt{op}, where no function is named \\
 z, w & an absorbing element of an operation & elements, so lowercase \\
+$\alpha$, $\beta$, $\gamma$, $\delta$, $\varphi$ & a formula of propositional logic & in \texttt{Aim/ProofTheory}, as Ono writes them; \texttt{$\varepsilon$} is not used there \\
+g & an assignment of truth values & in \texttt{Aim/ProofTheory}; a function from the numbers of the propositional variables to the truth values \\
 h, hab, hx & a hypothesis & names of proofs begin with h \\
 \bottomrule
 \end{longtable}
@@ -75,6 +77,8 @@ $\mathbb{N} = \{1, 2, 3, \dots\}$ & \texttt{0} & the natural numbers here start 
 $v_i,\ 1 \le i \le n$ & \texttt{v[i], v i} & a vector with n entries is a function on the positions 0 to n - 1, so positions start at 0; v[i] takes the position as a natural number and is refused when it is out of range, v i takes a position of Fin n; the two are equal by rfl, and the theorems are stated with v i \\
 $V_\varepsilon(a)$ & \texttt{V($\varepsilon$, a) h$\varepsilon$} & a subscript cannot be typed as part of a name, so the radius is written first, inside the brackets; h$\varepsilon$ is the proof that $\varepsilon$ is positive, which the book's definition requires \\
 $B_r(x),\ \overline{B}_r(x)$ & \texttt{B(x, $\varepsilon$), B[x, $\varepsilon$]} & a subscript cannot be typed as part of a name, so the radius goes inside the brackets: the center first, the radius second, the order of the arguments of openBall; round brackets for the open ball and square brackets for the closed ball; a ball takes no proof that $\varepsilon$ is positive \\
+$\alpha \to \beta,\ \alpha \lor \beta,\ \alpha \land \beta$ & \texttt{$\alpha$ $\longrightarrow$ $\beta$, $\alpha$ $\curlyvee$ $\beta$, $\alpha$ $\curlywedge$ $\beta$} & $\to$, $\lor$ and $\land$ are the connectives of Lean's own propositions; the connectives of the formulas of propositional logic, which are data, have their own symbols \\
+$\neg \alpha$ & \texttt{$\sim$$\alpha$} & $\lnot$ is the negation of Lean's own propositions; $\sim$$\alpha$ abbreviates $\alpha$ $\longrightarrow$ 0, as Ono reads $\lnot$$\alpha$ in section 1.1 \\
 \bottomrule
 \end{longtable}
 

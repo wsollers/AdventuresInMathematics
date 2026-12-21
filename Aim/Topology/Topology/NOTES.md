@@ -28785,3 +28785,59 @@ letter is needed for `Π`.
    proof needs (p. 12), or provability only (`Prop`).
 
 **Status.** Recommendation given. None of the six is decided.
+
+### Q564. Section 1.1 of Ono in Lean: formulas, HK, tautologies (20 December 2026)
+
+**Asked.** "My goal is to do through 1.2 that gets HK and LK established.
+So lets focus on getting 1.1 defined and into Lean properly. We won't
+worry about what is in the future. just get HK and it's structure in and
+the ability to do the axamples an prove lemma 1.1".
+
+**Read as.** A request in words to write the definitions of section 1.1
+under `Aim/`, and to state Example 1.1 and Lemma 1.1 for him to prove.
+The definitions are written; every theorem is a `sorry`.
+
+**Written.**
+
+| File | Holds |
+|---|---|
+| [Formula.lean](../../ProofTheory/Formula.lean) | `Formula`: `var n`, the constant `0`, `α ⋎ β`, `α ⋏ β`, `α ⟶ β`; `∼α` abbreviates `α ⟶ 0` |
+| [Tautology.lean](../../ProofTheory/Tautology.lean) | `Assignment`, `Formula.truthValue g φ`, `Formula.IsTautology φ` |
+| [HKAxiomSchemes.lean](../../ProofTheory/HKAxiomSchemes.lean) | the twelve schemes as functions, `HKAxiom φ`, `HKProvable φ` |
+| [HKTheorems.lean](../../ProofTheory/HKTheorems.lean) | eleven stubs: Example 1.1 (eight) and Lemma 1.1 (three) |
+| [tests/ProofTheory.lean](../../../tests/ProofTheory.lean) | checks of the notation and the truth tables, and a proof of `α ⟶ α` in HK as a sample |
+
+**How a proof in HK is written.** An axiom is
+`HKProvable.ofAxiom (HKAxiom.leftWeakening α β)`. Modus ponens is
+`HKProvable.modusPonens hα hαβ`, the proof of `α` first and the proof of
+`α ⟶ β` second.
+
+**Typing the symbols.** `⟶` is `\hom`, `⋎` is `\curlyvee`, `⋏` is
+`\curlywedge`, `∼` is `\sim`. `∼` is not the keyboard tilde `~`.
+
+**The order to prove them in.** As in the file: `trans`, `imp_trans`,
+`contraposition`, `not_em_imp_not_not`, `not_em_imp`, `not_em_imp_em`,
+`not_imp_self`, `excluded_middle`; then `HKAxiom.isTautology`,
+`Formula.IsTautology.modusPonens`, `HKProvable.isTautology`. `trans` is
+not stated in the book; Example 1.1 uses it without a name.
+
+**Choices that are Claude's.** Variables numbered by `Nat`. `∼` not a
+constructor. Truth values in `Bool`. The four symbols. The names of
+schemes 4 to 11 (`exFalso`, `composition`, `orElim`, `orIntroLeft`,
+`orIntroRight`, `andIntro`, `andElimLeft`, `andElimRight`) and of the
+eleven statements. A new type `Formula`, apart from the logic design's
+`SententialFormula`.
+
+**Left out of section 1.1.** Subformulas, the length of a formula,
+formula occurrences (pp. 3-4) and the substitution rule (p. 5).
+
+**Checked.** `lake build`, `lake env lean tests/ProofTheory.lean` and
+`python scripts/check_conventions.py` pass. All eleven statements were
+proved in a scratch file against the real definitions; the proofs are not
+in the repository. `proof_status.py`: ProofTheory 0 of 11.
+
+**Recorded in.** Backlog item PROOF-001; `conventions.json` (the letters
+for formulas and the four symbols) and the regenerated `Notation.tex`.
+
+**Status.** Section 1.1 is declared and ready for him to prove. Open
+before section 1.2: how LK's `¬` is treated (Q563, point 1).

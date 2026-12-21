@@ -28,6 +28,8 @@ UNICODE = {
     "×ˢ": r"$\times^{s}$", "×": r"$\times$", "↑": r"$\uparrow$",
     "⊔": r"$\sqcup$", "⊓": r"$\sqcap$", "⨆": r"$\bigsqcup$", "⨅": r"{\large$\sqcap$}",
     "⊥": r"$\bot$", "⊤": r"$\top$", "α": r"$\alpha$", "β": r"$\beta$", "…": r"\dots{}",
+    "γ": r"$\gamma$", "δ": r"$\delta$", "φ": r"$\varphi$",
+    "⟶": r"$\longrightarrow$", "⋎": r"$\curlyvee$", "⋏": r"$\curlywedge$", "∼": r"$\sim$",
 }
 SPECIAL = {
     "\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "_": r"\_", "&": r"\&",

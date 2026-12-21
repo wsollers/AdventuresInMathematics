@@ -103,6 +103,16 @@
       "note": "elements, so lowercase"
     },
     {
+      "letters": "α, β, γ, δ, φ",
+      "stands_for": "a formula of propositional logic",
+      "note": "in `Aim/ProofTheory`, as Ono writes them; `ε` is not used there"
+    },
+    {
+      "letters": "g",
+      "stands_for": "an assignment of truth values",
+      "note": "in `Aim/ProofTheory`; a function from the numbers of the propositional variables to the truth values"
+    },
+    {
       "letters": "h, hab, hx",
       "stands_for": "a hypothesis",
       "note": "names of proofs begin with h"
@@ -216,6 +226,18 @@
       "lean": "B(x, ε), B[x, ε]",
       "why": "a subscript cannot be typed as part of a name, so the radius goes inside the brackets: the center first, the radius second, the order of the arguments of openBall; round brackets for the open ball and square brackets for the closed ball; a ball takes no proof that ε is positive",
       "source": "Aim/MetricSpaces/Spaces/MetricBalls.lean"
+    },
+    {
+      "standard": "\\alpha \\to \\beta,\\ \\alpha \\lor \\beta,\\ \\alpha \\land \\beta",
+      "lean": "α ⟶ β, α ⋎ β, α ⋏ β",
+      "why": "→, ∨ and ∧ are the connectives of Lean's own propositions; the connectives of the formulas of propositional logic, which are data, have their own symbols",
+      "source": "Aim/ProofTheory/Formula.lean"
+    },
+    {
+      "standard": "\\neg \\alpha",
+      "lean": "∼α",
+      "why": "¬ is the negation of Lean's own propositions; ∼α abbreviates α ⟶ 0, as Ono reads ¬α in section 1.1",
+      "source": "Aim/ProofTheory/Formula.lean"
     }
   ],
   "names": [
