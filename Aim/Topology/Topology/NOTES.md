@@ -28718,3 +28718,70 @@ is Claude's reading, not a statement in the book.
 | scheme 12 dropped (HJ) | at most one formula on the right (LJ) |
 
 **Status.** Answered. Not yet confirmed by him that it is clear.
+
+### Q563. How to organize the formal systems and their schemes in Lean (20 December 2026)
+
+**Asked.** "So how would you recomend organizing the notes -wrt- formal
+system and schemes etc. For the axioms we can use just plain old functions
+in lean name : fun alpha->beta etc... but how would you organize it?"
+
+**Read as.** A question about the Lean files under `Aim/ProofTheory`. That
+reading is Claude's.
+
+**Answer: three layers, in this order.**
+
+| Layer | What it is in Lean | Where |
+|---|---|---|
+| Language | one type `Formula`, shared by HK, LK, LK* and LJ | a new file `Formula.lean` |
+| Schemes | plain functions from formulas to a formula, as he proposed | `HKAxiomSchemes.lean` |
+| System | an inductive predicate: which formulas (or sequents) are provable | the same file as its schemes or rules |
+
+Theorems about a system (Example 1.1, Lemma 1.1) go in a separate file,
+so the definition files hold no proof holes.
+
+**His idea is right for schemes.** A scheme is a function
+`Formula → Formula → Formula`, and "an instance of the scheme" is "a value
+of the function". The function alone does not say the value is an axiom.
+That takes a predicate `HKAxiom : Formula → Prop` with one constructor per
+scheme, and `HKProvable` with two constructors: an axiom is provable, and
+modus ponens.
+
+**Rules are not functions.** A rule of LK relates upper sequents to a
+lower one. In Lean it is a constructor of the inductive family of proofs,
+taking proofs of the upper sequents to a proof of the lower one. The
+initial sequent `α ⇒ α` is the one part of a sequent system that is a
+plain function.
+
+**Sequents differ by system.** LK: two `MetaList Formula`. LK*: two
+`MetaMultiset Formula` (already in `Aim/MetaLanguage/Collections`). LJ: a
+list on the left and at most one formula on the right.
+
+**Checked.** A sketch with `Formula`, two schemes, `HKAxiom`,
+`HKProvable`, an `LKSequent`, an `LKProof` with two constructors and a
+`length` function typechecks in a scratch file. Nothing was written under
+`Aim/`.
+
+**A Lean trouble met on the way.** `Π` cannot be a variable name: Lean
+reserves the token, and `{Γ Π : MetaList Formula}` fails with "expected
+token". Ono writes `Π` and `Λ` for the right side of a sequent; another
+letter is needed for `Π`.
+
+**Open, and his to decide.**
+
+1. `¬`. In section 1.1 Ono reads `¬α` as `α → 0`; LK has `¬` with its own
+   two rules and no `0`. Either `Formula` has both `0` and `¬`, with
+   footnote 9 (p. 18) as a translation function, or one of them is
+   defined from the other.
+2. Atoms: `Nat`, or a type parameter `A` as in `SententialFormula A` of
+   `architecture/logic-foundations.md`.
+3. Whether this `Formula` is that design's `SententialFormula` (which has
+   only `atom`, `falsum`, `imp`) or a second type for Ono's chapter. Ono's
+   schemes 6 to 11 need `∨` and `∧`.
+4. Names. The project rule allows a sub-namespace only for a type, so
+   `HK.weakening` needs `HK` to be a type. `Formula.weakening`,
+   `HKAxiom`, `HKProvable` fit the rule as it stands.
+5. Notation for the object-language arrow; Lean's `→` is taken.
+6. For LK, proofs as data (`LKProof S : Type`), which the length of a
+   proof needs (p. 12), or provability only (`Prop`).
+
+**Status.** Recommendation given. None of the six is decided.
