@@ -29961,3 +29961,65 @@ collections: one type in ZFC, two in the typed set.
 
 **Status.** His design, stated. Claude's reading of the third part is not
 confirmed. No file under `Aim/` and no design document changed.
+
+### Q584. The third part of Q583: the external interface is a drop-in for Lean's typed set, checked in validation (21 December 2026)
+
+**Said**, to the two readings of Q583: "I meant the interface we show
+externally should be a drop in replacement for leans typed set. This
+would most likely be in the validation code not the main code".
+
+**So the design has two contracts and one check.** Reading 2 of Q583.
+
+| Part | What it is | Where |
+|---|---|---|
+| External interface | `Set X` and its surface, as today | `Aim/SetTheory/`, used by every other subject |
+| Internal interface | the contract each implementation satisfies | `Aim/SetTheory/`, with one certificate per construction |
+| Drop-in check | the external interface can stand in for Lean's typed set | `validation/mathlib`, the only place Mathlib may be imported |
+
+Lean's typed set is Mathlib's `Set`. Core Lean has none.
+
+**What the validation package proves today.**
+[Set.lean](../../../validation/mathlib/AimMathlibValidation/Set.lean)
+has the two round trips between `Aim.Set X` and Mathlib's `Set X`, both
+by `rfl`, and nothing about any operation. The comparison of the
+operations is SET-003, planned.
+
+**"Drop-in" has two strengths.**
+
+1. *The same sets and operations.* Under the identity map, `∈`, `⊆`,
+   `∪`, `∩`, `\`, `ᶜ`, `⋃` and `⋂` agree. This is the scope of SET-003.
+2. *The same names*, so that a proof written against one compiles
+   against the other. Measured today in the validation package for the 16
+   lemmas of [Membership.lean](../../SetTheory/Theorems/Membership.lean):
+
+   | Same name in Mathlib (7) | Different (9) | Mathlib's name |
+   |---|---|---|
+   | `subset_def`, `notMem_empty`, `mem_univ`, `mem_singleton_iff`, `mem_insert_iff`, `mem_inter_iff`, `mem_compl_iff` | `mem_union_iff` | `mem_union` |
+   | | `mem_sdiff_iff` | `mem_diff` |
+   | | `mem_iUnion_iff`, `mem_iInter_iff` | `mem_iUnion`, `mem_iInter` |
+   | | `mem_biUnion_iff`, `mem_biInter_iff` | `mem_iUnion₂`, `mem_iInter₂` |
+   | | `mem_sUnion_iff`, `mem_sInter_iff` | `mem_sUnion`, `mem_sInter` |
+   | | `mem_symmDiff_iff` | not looked up |
+
+   Also `Set.mem_setOf_iff` is not a Mathlib name (`Set.mem_setOf_eq`
+   is). The proof of `S ∪ T = T ∪ S` compiles against both libraries
+   with the one lemma name changed.
+
+   The different names are deliberate: his rule is the name computed by
+   rule first, Mathlib's name where Mathlib obeys the rule. So strength 2
+   and the naming rule pull against each other. A table of pairs in the
+   validation package would state the correspondence without renaming
+   anything. Which strength he means is not settled.
+
+**What this leaves in the main code.** The external surface contains
+`univ`, `ᶜ` and unions over an index type. They need a set from an
+arbitrary predicate, so they cannot come from an internal interface that
+`ZFCSet` meets (Q582). Something in `Aim/` still has to supply
+comprehension for the typed set. That is a fact about the mathematics and
+not a fourth part of his design; where it sits is open under SET-008.
+
+**Backlog.** SET-008 added, planned, with his words and the open points.
+SET-003 carries his restatement.
+
+**Status.** The reading of the third part is settled: validation. Open:
+the strength of "drop-in", and the points listed under SET-008.

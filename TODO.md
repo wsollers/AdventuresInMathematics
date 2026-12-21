@@ -661,6 +661,18 @@ Listing an item does not authorize work on it in an unrelated task.
   package builds.
 - **Files:** [validation set comparison](validation/mathlib/AimMathlibValidation/Set.lean),
   which today proves the two round trips only.
+- **Restated by the user (21 December 2026):** "the interface we show
+  externally should be a drop in replacement for leans typed set. This
+  would most likely be in the validation code not the main code". Lean's
+  typed set is Mathlib's `Set`; core Lean has none. Measured that day in
+  the validation package: of the 16 lemma names in
+  [Membership.lean](Aim/SetTheory/Theorems/Membership.lean), 7 exist in
+  Mathlib under the same name and 9 do not (Mathlib writes `mem_union`,
+  `mem_diff`, `mem_iUnion`, `mem_sUnion` where the project writes
+  `mem_union_iff`, `mem_sdiff_iff`, `mem_iUnion_iff`, `mem_sUnion_iff`).
+  Not settled: whether "drop in" means the same sets and operations (the
+  scope above) or also the same names, which meets the project's naming
+  rule. Working notes Q584. See SET-008 for the internal interface.
 
 ## SET-004 — Set-builder by a named predicate, and a library of predicates
 
@@ -807,6 +819,40 @@ Listing an item does not authorize work on it in an unrelated task.
   and [Family](Aim/SetTheory/Family.lean) reuse the set laws. The
   [indexed theorems](Aim/SetTheory/Theorems/Indexed.lean) also expose the
   collection and family laws under their own names.
+
+## SET-008 — An internal set interface that every construction satisfies
+
+- **Status:** planned (the user, 21 December 2026, on finding that nothing
+  consumes the typed set's certificate: "We are using a concrete set
+  instead of a set interface. It makes the whole proving satisfaction
+  worthless. We should fix that"). The design is not settled and nothing
+  is written under `Aim/`.
+- **Scope, in the user's words (21 December 2026):** "Dont take the
+  current SetInterface as gospel. The new external facing set interface
+  will be identical to what we have. We then have an internal set
+  interface that impls must satisfy". So: other subjects keep `Set X`, its
+  operations and its theorem names unchanged; the typed set, `ZFCSet` and
+  later NBG and TG each satisfy one internal contract; the set theorems
+  that follow from that contract are proved from it, so the certificates
+  are used. That the external surface is a drop-in for Mathlib's `Set` is
+  SET-003, in the validation package.
+- **Completion condition (Claude's wording, not confirmed):** the
+  internal contract is stated; the typed set and `ZFCSet` each have a
+  proved instance; the set theorems that follow from the contract are
+  proved from it once and reach `Aim.Set` through its instance, with the
+  external names unchanged; [the design](architecture/set-interfaces.md)
+  records the result.
+- **Open.** The fields of the contract. A sketch with `∈`,
+  extensionality, `∅`, separation and `∪` compiled in a scratch file with
+  an instance for each construction (`tmp/SetLayers.lean`, ignored by
+  git); the pair, `⋃₀`, `⋂₀` and `𝒫` are not in it. Where `univ`, `ᶜ` and
+  the unions over an index type come from, since they need a set from an
+  arbitrary predicate and `ZFCSet` has none. Whether to trial one theorem
+  file before the rest. Who writes it.
+- **Context:** working notes Q580 to Q584 in
+  [NOTES.md](Aim/Topology/Topology/NOTES.md). The design document still
+  describes the layout of 29 November 2026 and is updated when this is
+  settled.
 
 ## CARD-001 — Finite sets, equinumerosity, counting and countable sets
 
