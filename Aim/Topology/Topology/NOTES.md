@@ -28615,3 +28615,45 @@ subject he is in.
 | `Family.lean` | 1 | `mem_range_iff` |
 
 **Status.** Answered. Which of the two orders to follow is his to say.
+
+### Q561. `Aim/ProofTheory` cleared and set up for HK, LK, LK* and LJ (20 December 2026)
+
+**Asked.** "Clear out the files in ProofTheory. replace them with an
+aggregator and a Set of files : HKAxiomSchemes, LKAxiomSchemes,
+LKStarAxiomSchems and IJAxiomsSchemes .lean".
+
+**Removed.** `Syntax.lean`, `Hilbert.lean`, `NaturalDeduction.lean` and
+`SequentCalculus.lean`. Each held a docstring and an empty
+`namespace Aim.ProofTheory`; no declaration was lost.
+
+**Written.** Four placeholders and the aggregator, in
+[Aim/ProofTheory](../../ProofTheory/ProofTheoryAggregator.lean). Each
+placeholder has a docstring and an empty `namespace Aim`, and no
+declaration: the Lean is his to write.
+
+| File | System | Ono, *Proof Theory and Algebra in Logic* |
+|---|---|---|
+| `HKAxiomSchemes.lean` | HK, Hilbert-style, classical | section 1.1, pp. 4-5 |
+| `LKAxiomSchemes.lean` | LK, sequent system, classical | section 1.2, pp. 7-8 |
+| `LKStarAxiomSchemes.lean` | LK*, invertible sequent system | section 1.2, pp. 14-15 |
+| `LJAxiomSchemes.lean` | LJ, sequent system, intuitionistic | section 1.4, p. 20 |
+
+**Readings of his words that are Claude's.** The source was not named;
+the four names together are those of Ono's chapter 1, which is in the
+library. "IJ" was read as LJ: the book has no system IJ. If he meant HJ
+(HK without the law of double negation, p. 20), the file is to be
+renamed. "Schems" and "AxiomsSchemes" were written `AxiomSchemes`.
+
+**A point about the names.** Only HK has axiom schemes. LK, LK* and LJ
+have initial sequents and rules; the book says the initial sequents
+correspond to the axiom schemes of a Hilbert-style system (p. 7). The
+three docstrings say so.
+
+**Also changed.** The README list for Proof Theory, and the two lines
+(in `Aim/Logic/logic-todo.md` and `architecture/logic-foundations.md`)
+that named `ProofTheory/Syntax.lean` as a stub to fold in.
+
+**Checked.** `lake build` and `python scripts/check_conventions.py` pass.
+
+**Status.** Done. No backlog item was added: no plan for proof theory
+has been agreed.

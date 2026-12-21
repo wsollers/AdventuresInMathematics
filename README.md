@@ -139,11 +139,11 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/NumberSystems/READINGS.MD`](Aim/NumberSystems/READINGS.MD) — Reading guide: Landau for the natural numbers, Feferman for the number systems.
    - Design: [`architecture/natural-numbers.md`](architecture/natural-numbers.md). $\mathbb{Z}$, $\mathbb{Q}$ and $\mathbb{R}$ are not started.
    - Planned real-number developments: Dedekind cuts, interval arithmetic, Cauchy sequences, Cantor nested intervals, and dyads. These are deferred; their precise representations and comparison isomorphisms will be developed later against the shared complete-ordered-field interface.
-13. **Proof Theory** (`namespace Aim.ProofTheory`)
-   - [`Aim/ProofTheory/Syntax.lean`](Aim/ProofTheory/Syntax.lean) — First-order terms, formulas, and capture-avoiding substitution.
-   - [`Aim/ProofTheory/Hilbert.lean`](Aim/ProofTheory/Hilbert.lean) — Hilbert-style axiomatic calculus and the Deduction Theorem.
-   - [`Aim/ProofTheory/NaturalDeduction.lean`](Aim/ProofTheory/NaturalDeduction.lean) — Gentzen's Natural Deduction ($\mathsf{NJ} / \mathsf{NK}$).
-   - [`Aim/ProofTheory/SequentCalculus.lean`](Aim/ProofTheory/SequentCalculus.lean) — Gentzen's Sequent Calculus ($\mathsf{LJ} / \mathsf{LK}$) and Cut-Elimination.
+13. **Proof Theory** (declarations directly in `namespace Aim`; placeholders after Ono, *Proof Theory and Algebra in Logic*, chapter 1, with no declarations yet)
+   - [`Aim/ProofTheory/HKAxiomSchemes.lean`](Aim/ProofTheory/HKAxiomSchemes.lean) — The Hilbert-style system $\mathsf{HK}$ for classical logic: modus ponens and twelve axiom schemes.
+   - [`Aim/ProofTheory/LKAxiomSchemes.lean`](Aim/ProofTheory/LKAxiomSchemes.lean) — The sequent system $\mathsf{LK}$ for classical logic: initial sequents and rules.
+   - [`Aim/ProofTheory/LKStarAxiomSchemes.lean`](Aim/ProofTheory/LKStarAxiomSchemes.lean) — The invertible sequent system $\mathsf{LK}^*$: initial sequents and rules.
+   - [`Aim/ProofTheory/LJAxiomSchemes.lean`](Aim/ProofTheory/LJAxiomSchemes.lean) — The sequent system $\mathsf{LJ}$ for intuitionistic logic: initial sequents and rules.
    - [`Aim/ProofTheory/ProofTheoryAggregator.lean`](Aim/ProofTheory/ProofTheoryAggregator.lean) — Aggregator.
 14. **Model Theory** (`namespace Aim.ModelTheory`)
    - [`Aim/ModelTheory/Language.lean`](Aim/ModelTheory/Language.lean) — First-order signatures and languages $\mathcal{L}$.
