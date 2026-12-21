@@ -30497,3 +30497,88 @@ nature, and the shared contract can be the common part only.
 
 **Status.** His remark, recorded. No decision taken; no file under
 `Aim/` changed.
+
+### Q591. His remark, corrected: a model has a universe already (21 December 2026)
+
+**Said**, correcting Claude's reading of Q590: "I meant we are operating
+in a model of set theory based on fol and models require the universe to
+be defined".
+
+**Claude misread Q590.** It answered about how the paradox is blocked.
+His point was about semantics: the universe does not have to be found,
+because a model cannot exist without one.
+
+**He is right, and both of his books say so.**
+
+- *A Mathematical Introduction to Logic* — Enderton, ch. 2 › 2.2 Truth
+  and Models, p. 81
+  ([PDF 94](file:///D:/Readings/Sources/Foundations/Mathematical%20Logic/A%20Mathematical%20Introduction%20to%20Logic%20-%20Enderton.pdf#page=94)),
+  lines 7–21. A structure assigns to `∀` a nonempty set, the universe or
+  domain, and the universe is required to be nonempty. His example on
+  the same page is the language of set theory, with `∈` as its one
+  parameter.
+- Marker, Definition 1.1.2, as already written in
+  [LanguageStructure.lean](../../ModelTheory/LanguageStructure.lean):
+  `Universe : Type v` with `universe_nonempty`.
+
+**In the project's terms.**
+
+| Model theory | In `ZFCSet.lean` |
+|---|---|
+| the universe `M` of the structure | the type `ZFCSet` |
+| the interpretation of `∈` | `ZFCSet.Mem` |
+| "the structure is a model of the axioms" | the axioms `Extensionality`, `Pairing`, ... |
+| `∀ x` | `∀ x : ZFCSet` |
+| a subset of `M` | `MetaSet ZFCSet`, which is `Set ZFCSet`, which is `Class ZFCSet` |
+| `M` as a subset of itself | `Class.univ` |
+
+**Checked** in `tmp/ZFCStructure.lean` (ignored by git), no `sorry`, no
+error: with the language that has one relation symbol of two places,
+`ZFCSet` and its membership form a term of his own `Language.Structure`,
+with `Universe := ZFCSet` and `universe_nonempty` from `EmptySet`.
+
+**So the universe was there from the first line,** `axiom ZFCSet : Type`.
+The classes of Q589 are not a device added to get `univ`: a class is a
+subset of the universe of the model, and the universal class is the
+universe. What looked silly is silly. Asking the theory for a universal
+set is asking for the universe of the model to be one of its own
+elements.
+
+**Inside and outside.** Two things are called "set", and they are his
+two names already (Q575):
+
+| | Outside: the metalanguage | Inside: the model |
+|---|---|---|
+| A set is | a `MetaSet`, a Lean predicate | an element of `ZFCSet` |
+| The universe `M` | a set | not an element. Theorem 2A: no element has every element as a member |
+| `Mᶜ`-style complement of a subset | a set | an element only when some element has exactly those members (`IsRepresented`) |
+
+No conflict: the universe is a set outside and a proper class inside.
+
+**One caveat on "based on fol".** His axiom 6 is stated for every
+`Predicate`, that is every Lean predicate on `ZFCSet`, so every subset of
+the universe. First-order Separation asks only for the subsets given by
+formulas. So his model satisfies first-order ZFC and more. The point
+about the universe is not affected; the difference is the one recorded
+under SET-002 and LOGIC-001.
+
+**What a universe of TG is, in these terms.** A set `U` inside the model
+such that `U` with `∈` is again a model: the outside picture repeated
+inside. It is wanted when the theory itself has to speak of a universe.
+The interface does not need it.
+
+**For SET-008 (Claude's reading, not confirmed).** The choice left open
+in Q589 goes to classes. For an axiomatic construction with universe
+`V`:
+
+- the internal interface is met by `V` (its elements are the sets);
+- the full interface, with `univ` and `ᶜ`, is met by `Class V`, the
+  subsets of the universe of the model, through the typed instance that
+  exists today;
+- `Class.extension` relates the two.
+
+The axiom of universes stays part of TG as a theory (SET-002) and is not
+part of the set interface.
+
+**Status.** His remark, recorded, and Claude's earlier reading withdrawn.
+The reading for SET-008 waits for his word. No file under `Aim/` changed.

@@ -867,6 +867,15 @@ Listing an item does not authorize work on it in an unrelated task.
   is one-to-one and carries the ZFC union to the class union. Open:
   whether the full contract for an axiomatic construction is met by its
   classes, by the subsets of a universe, or by both (working notes Q589).
+- **The user on that choice (21 December 2026):** "we are operating in a
+  model of set theory based on fol and models require the universe to be
+  defined". So the universe is the universe of the model, the type
+  `ZFCSet`, and its subsets are the classes. Checked in scratch
+  (`tmp/ZFCStructure.lean`): `ZFCSet` with its membership is a term of
+  the project's own `Language.Structure` with `Universe := ZFCSet`.
+  Claude's reading, not confirmed: this settles the choice for classes,
+  and the axiom of universes is not needed for the interface (working
+  notes Q591).
 - **Context:** working notes Q580 to Q584 in
   [NOTES.md](Aim/Topology/Topology/NOTES.md). The design document still
   describes the layout of 29 November 2026 and is updated when this is
