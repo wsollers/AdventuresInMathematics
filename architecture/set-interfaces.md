@@ -62,10 +62,10 @@ Aim/SetTheory/
     ZFCSet.lean                   in progress: the type, ∈, the first axioms
     Satisfies/SetInterface.lean   scaffold for its certificate
   Constructions/NBGSet/
-    NBGSet.lean                   scaffold, no declarations yet
+    NBGSet.lean                   scaffold: the type and ∈, no axioms yet
     Satisfies/SetInterface.lean   scaffold for its certificate
   Constructions/TGSet/
-    TGSet.lean                    scaffold, no declarations yet
+    TGSet.lean                    scaffold: the type and ∈, no axioms yet
     Satisfies/SetInterface.lean   scaffold for its certificate
   OrderedPairInterface.lean   the ordered pair contract
   Constructions/LeanPair/
@@ -213,9 +213,12 @@ declarations.
 The folders `Constructions/NBGSet/` (von Neumann–Bernays–Gödel) and
 `Constructions/TGSet/` (Tarski–Grothendieck: Zermelo–Fraenkel set theory
 with Tarski's axiom that every set is a member of a universe) were added as
-scaffolds on 21 December 2026. Each has its construction file and
-`Satisfies/SetInterface.lean`, imported by the aggregator, with no
-declarations. Not settled for TG: whether it restates the Zermelo–Fraenkel
+scaffolds on 21 December 2026, imported by the aggregator. Each
+construction file declares its primitives, as `ZFCSet.lean` does: the type
+of objects (`NBGSet`, `TGSet`), the relation `Mem`, and the instance that
+gives `x ∈ A`. Neither states an axiom of its theory, and each
+`Satisfies/SetInterface.lean` has no declarations. In `NBGSet` the objects
+are classes; no predicate for "is a set" is declared yet. Not settled for TG: whether it restates the Zermelo–Fraenkel
 axioms on its own type or is built on `ZFCSet`.
 
 Each is a separate axiomatic development: primitives, axioms, theorems. Its

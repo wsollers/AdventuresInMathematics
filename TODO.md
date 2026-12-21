@@ -635,7 +635,11 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Scaffolds for NBG and TG (21 December 2026),** on the user's
   instruction ("Add NBGSet, and TGSet as constructions in set theory. Hook
   them up with their boiler plate and wire them in"). Each has its folder
-  and two files, imported by the aggregator, with no declarations:
+  and two files, imported by the aggregator. The construction file
+  declares the primitives only, as `ZFCSet.lean` does (the type, `Mem`
+  and the `∈` instance; added the same day at the user's word, "Add the
+  primitives"), with no axiom of the theory; the certificate file has no
+  declarations:
   [NBGSet.lean](Aim/SetTheory/Constructions/NBGSet/NBGSet.lean) with
   [Satisfies/SetInterface.lean](Aim/SetTheory/Constructions/NBGSet/Satisfies/SetInterface.lean),
   and [TGSet.lean](Aim/SetTheory/Constructions/TGSet/TGSet.lean) with

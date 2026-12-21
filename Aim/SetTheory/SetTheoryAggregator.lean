@@ -42,8 +42,9 @@ import Aim.SetTheory.Theorems.Finite
 
 Exports the set contract, the typed construction and its certificate, the
 ZFC construction in progress with the scaffold of its certificate, the
-scaffolds of the NBG and Tarski–Grothendieck constructions and their
-certificates (no declarations yet), the ordered pair contract with its two constructions and their certificates
+scaffolds of the NBG and Tarski–Grothendieck constructions (the type of
+objects and membership only) and of their certificates (no declarations
+yet), the ordered pair contract with its two constructions and their certificates
 (Lean's ordered pair and the Kuratowski pair), the set interface that other subjects import (sets, predicates on sets, classes,
 collections, families, covers, power sets, pairs, the product of two sets,
 finite and infinite sets), and the
