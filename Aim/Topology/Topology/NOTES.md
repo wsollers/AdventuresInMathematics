@@ -29065,3 +29065,47 @@ do both jobs; which job depends on the side of `⊢`.
 was written into the repository.
 
 **Status.** Answered.
+
+### Q569. `sInter_union`: "how do i rcase an implication" (20 December 2026)
+
+**Asked.** "how do i rcase and implication", with the state
+
+```lean
+hSC : S ∈ C
+gg : S ∈ C ∨ S ∈ D → x ∈ S
+⊢ x ∈ S
+```
+
+**Answer.** An implication is not taken apart. It is used: give it its
+premise and it returns its conclusion. `rcases gg with a | b` fails with
+"`gg` is not an inductive datatype".
+
+`gg` is not an "or". It is an "if ... then ..." whose premise happens to
+be an "or". The `∨` sits to the left of the arrow, and that side is the
+one he has to supply, so the "or" is something to prove here, and it is
+proved with `left` or `right`.
+
+1. `apply gg`. The conclusion of `gg` is the goal, so the goal becomes
+   the premise: `S ∈ C ∨ S ∈ D`.
+2. `left`.
+3. `exact hSC`.
+
+**The table.**
+
+| Shape | In a hypothesis | In the goal |
+|---|---|---|
+| `P ∧ Q`, `∃ x, P x` | `obtain ⟨ ⟩` | `refine ⟨ ⟩` or `constructor` |
+| `P ∨ Q` | `rcases ... with h \| h` | `left` or `right` |
+| `P → Q`, `∀ x, P x` | `apply h`, or `h` given its premise | `intro` |
+
+**The other messages in the paste.** "unsolved goals, case mpr" is the
+(⇐) direction, not written yet. "declaration uses `sorry`" is the open
+holes below. "Variable name `i` is not explicitly referenced" is a
+warning from another theorem in the file, and nothing is wrong with the
+proof it is on.
+
+**Checked.** The three steps close this state in a scratch file, and
+`rcases` on `gg` gives the error quoted. Nothing was written into the
+repository.
+
+**Status.** Answered.
