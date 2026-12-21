@@ -876,6 +876,17 @@ Listing an item does not authorize work on it in an unrelated task.
   Claude's reading, not confirmed: this settles the choice for classes,
   and the axiom of universes is not needed for the interface (working
   notes Q591).
+- **The user's question (21 December 2026):** "since math itself is
+  formalized on zfc does my external interface need those bits zfc cant
+  provide? What math will we hit that requires absolute complement and
+  universes?" Answer recorded in working notes Q592: the external `univ`
+  and `ᶜ` are relative to the element type `X`, not absolute, and ZFC
+  provides both for an ambient set `A` (the subsets of `A` meet today's
+  `SetInterface`, `tmp/SetLayers.lean`). No subject in the project uses
+  an absolute complement. Universes are met in category theory only, and
+  Lean's levels serve there. Claude's reading, not confirmed: the
+  external interface needs nothing ZFC lacks; the counterpart of a type
+  `X` is a ZFC set `A`; classes and universes are outside the interface.
 - **Context:** working notes Q580 to Q584 in
   [NOTES.md](Aim/Topology/Topology/NOTES.md). The design document still
   describes the layout of 29 November 2026 and is updated when this is
