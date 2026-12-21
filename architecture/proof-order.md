@@ -88,7 +88,7 @@ A straight chain.
 Decided 21 December 2026: `IndexSets` (8) is done straight after `Indexed`
 (5), ahead of `SymmetricDifference` (6) and `Finite` (7). This is the order
 of `Aim/SetTheory/READINGS.MD`. `Indexed` was finished the same day. The
-numbers in the table are kept. Notes Q579 and Q580.
+numbers in the table are kept. Notes Q579 and Q597.
 
 ### Order theory
 

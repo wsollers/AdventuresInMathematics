@@ -30910,7 +30910,7 @@ and was not written for ZFC.
 **Status.** Obligation decided. Form proposed and compiled in scratch.
 No file under `Aim/` changed.
 
-### Q580. Decided: `IndexSets` before `SymmetricDifference` (21 December 2026)
+### Q597. Decided: `IndexSets` before `SymmetricDifference` (21 December 2026)
 
 **Asked.** The question left open in Q560 and Q579. His answer:
 "IndexSets first".
