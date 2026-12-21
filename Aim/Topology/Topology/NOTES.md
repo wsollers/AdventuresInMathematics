@@ -31056,3 +31056,63 @@ theorems, none open) and look at the statements before committing the
 other files.
 
 **Status.** Opinion given. Not confirmed by him.
+
+### Q599. Why not a switch that defaults `Set` to the typed set and is changed in a section?
+
+**His words (21 December 2026).** "Why can't we have a switch that
+defaults Set to the TypeSet impl, then changeable in a section?"
+
+**Answer.** We can, and it needs no switch to operate: the type of the
+sets handed to a theorem selects the construction. What cannot be had is
+a switch that makes theorems already proved for one construction hold
+for another.
+
+Compiled in `tmp/SetSwitch.lean`.
+
+1. **What works.** The theorem is written in a section whose variables
+   are the implementation:
+
+       section
+       variable {X : Type u} {S : Type v} [Membership X S] [SetInterface X S]
+       theorem union_comm (A B : S) : union A B = union B A
+       end
+
+   - Default: with `A B : Aim.Set X`, `union_comm A B` is accepted and
+     Lean finds the typed certificate by itself. Nothing is written to
+     choose it. The generic union equals `A ∪ B` by `rfl`.
+   - In a ZFC section (`variable (Z : ZFCSet)`), with `A B : Subsets Z`,
+     the same `union_comm A B` is accepted and Lean finds the ZFC
+     certificate.
+
+   This is "default typed, changeable in a section". It is the restated
+   form of Q597: the switch is the pair of `variable` lines.
+
+   Side result for Q598, remark 4: the statements needed no element type
+   named by hand. Only `apply SetInterface.ext` inside the proof did.
+
+2. **What does not work: a switch on the name.** An alias
+   `abbrev PublicSet X := Aim.Set X`, rebound in a section by a local
+   notation. Lean elaborates a theorem once, where it is declared, with
+   the meaning the name has there. A theorem proved for `PublicSet`
+   before the section is a theorem about `Aim.Set`. Rebinding the name
+   afterwards changes later statements only. Lean's error on applying it
+   to ZFC sets in the section: "The argument `A` has type `PublicSet' Z`
+   but is expected to have type `PublicSet ?m`". Lean 4 has no module
+   that takes another module as a parameter and is re-checked for each
+   choice; type classes and section variables are its form of that.
+
+3. **A second limit on the alias.** The replacement must have the shape
+   of `Set`: a type in, a type out. The typed set has it. ZFC does not:
+   its sets are over a set `Z`, not over a type. `lra-lean` had this
+   switch (`Interop/Switch.lean`, `abbrev LRA_Set α := _root_.Set α`); it
+   could choose between predicate sets only (Q594).
+
+**Consequence (Claude's reading).** `Set X` stays the name for the typed
+set in other subjects. The set theorems are written once in sections
+over `SetInterface`. A subject that wants a result for ZFC sets states
+it for `Subsets Z`, in its own section, and the same theorems apply. A
+subject whose own theorems should hold for both must itself be written
+over the section variables; that is the `lra-lean` arrangement, listed
+as not planned in the design document.
+
+**Status.** Answered. Nothing decided.
