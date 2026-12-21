@@ -930,6 +930,10 @@ Listing an item does not authorize work on it in an unrelated task.
   set and not a type; the minimum is the present three fields as long as
   `univ` and `ᶜ` stay; the outward lemma names are kept as citations of
   the generic theorems. Not confirmed by the user.
+- **Prompt.** [Aim/SetTheory/CONTINUE.md](Aim/SetTheory/CONTINUE.md),
+  written 21 December 2026 at the user's request, states what he wants,
+  what is decided, Claude's unconfirmed findings and the open decisions,
+  for starting a new session.
 - **Context:** working notes Q580 to Q584 in
   [NOTES.md](Aim/Topology/Topology/NOTES.md). The design document still
   describes the layout of 29 November 2026 and is updated when this is

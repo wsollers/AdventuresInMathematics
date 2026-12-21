@@ -31175,3 +31175,35 @@ does not open the representation, so those are unaffected. Not checked
 file by file.
 
 **Status.** Answered. No file under `Aim/` changed.
+
+### Q601. A prompt that explains what he wants to do.
+
+**His words (21 December 2026).** "Write a prompt that explains what I
+want to do."
+
+**Done.** `Aim/SetTheory/CONTINUE.md`, in the form of the category theory
+prompt (Q552): pasted into a new session, it states the aim in his words,
+then what is decided, then Claude's findings marked as unconfirmed, then
+the nine decisions still his, the files to read, and the rules.
+
+**His aim as the prompt states it.**
+
+1. Outward: `Set`, identical to what other subjects use today, a drop-in
+   replacement for Lean's typed set, checked in the validation code.
+2. Inward: `SetInterface`, the minimum a construction provides to prove
+   the theorems `Set` uses.
+3. Constructions certify against it: typed set and ZFC now, NBG and TG
+   later.
+4. The interface has the indexed operations, collections, families,
+   classes and the algebraic laws.
+5. A switch: typed set by default, changeable in a section.
+
+**Not done.** He did not say he is pausing the subject, so the other
+steps of a pause (bibliography, reading list, deferred backlog entry)
+were not carried out. SET-008 stays planned and links the prompt.
+
+**Limit.** The compiled evidence for the findings is in `tmp/`, which git
+ignores. The prompt says so. A session on another machine would not have
+those files.
+
+**Status.** Written and linked from SET-008.
