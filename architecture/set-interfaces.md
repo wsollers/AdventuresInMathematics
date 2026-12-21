@@ -59,7 +59,13 @@ Aim/SetTheory/
     TypedSet.lean                 the type, ∈, Set.ext, set-builder, mem_setOf_iff
     Satisfies/SetInterface.lean   the certificate
   Constructions/ZFCSet/
-    ZFCSet.lean                   scaffold, no declarations yet
+    ZFCSet.lean                   in progress: the type, ∈, the first axioms
+    Satisfies/SetInterface.lean   scaffold for its certificate
+  Constructions/NBGSet/
+    NBGSet.lean                   scaffold, no declarations yet
+    Satisfies/SetInterface.lean   scaffold for its certificate
+  Constructions/TGSet/
+    TGSet.lean                    scaffold, no declarations yet
     Satisfies/SetInterface.lean   scaffold for its certificate
   OrderedPairInterface.lean   the ordered pair contract
   Constructions/LeanPair/
@@ -118,6 +124,8 @@ the construction:
   exactly its members. There is no set of all sets.
 - **NBG.** The classes are the objects. A set is a class that is a member of
   some class.
+- **TG.** As in ZFC: every object is a set and a class is a property of sets.
+  Tarski's axiom puts every set inside a universe, which is itself a set.
 
 `Class.extension`, `Class.IsRepresented` and `Class.IsProper` state this for
 a universe `V` with membership between its own elements. They have no content
@@ -195,11 +203,20 @@ the same way that they use `Aim.Set` and never assume `SetInterface`. The
 contract does not say that every element of the pair type is a pair; that
 property is not stated yet.
 
-### ZFC and NBG (later)
+### ZFC, NBG and TG (later)
 
-The folder `Constructions/ZFCSet/` exists as a scaffold: `ZFCSet.lean` and
-`Satisfies/SetInterface.lean` are imported by the aggregator and hold no
-declarations. NBG has no folder yet.
+The folder `Constructions/ZFCSet/` holds the ZFC development, started on
+17 December 2026: `ZFCSet.lean` has the type of sets, membership and the
+first axioms, and `Satisfies/SetInterface.lean` is a scaffold with no
+declarations.
+
+The folders `Constructions/NBGSet/` (von Neumann–Bernays–Gödel) and
+`Constructions/TGSet/` (Tarski–Grothendieck: Zermelo–Fraenkel set theory
+with Tarski's axiom that every set is a member of a universe) were added as
+scaffolds on 21 December 2026. Each has its construction file and
+`Satisfies/SetInterface.lean`, imported by the aggregator, with no
+declarations. Not settled for TG: whether it restates the Zermelo–Fraenkel
+axioms on its own type or is built on `ZFCSet`.
 
 Each is a separate axiomatic development: primitives, axioms, theorems. Its
 assumptions are set up in sections, so they stay local to its own files. It

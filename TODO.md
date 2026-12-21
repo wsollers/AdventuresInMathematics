@@ -570,10 +570,11 @@ Listing an item does not authorize work on it in an unrelated task.
   [product aggregator](Aim/Relations/Product/ProductAggregator.lean) builds.
   Reuse existing definitions and leave learner proofs open.
 
-## SET-002 — ZFC and NBG constructions with certificates
+## SET-002 — ZFC, NBG and TG constructions with certificates
 
 - **Status:** active for ZFC since 17 December 2026, on the user's
-  instruction (the revisit trigger below was met); NBG stays deferred.
+  instruction (the revisit trigger below was met); NBG and TG stay
+  deferred (scaffolds only, 21 December 2026).
 - **Started (17 December 2026).** The user's words: "Let's work through
   the construction of zfc set based on Enderton. That way we start at
   zero ... by the end of the weekend we will have notes and tex and lean
@@ -631,6 +632,19 @@ Listing an item does not authorize work on it in an unrelated task.
   [Satisfies/SetInterface.lean](Aim/SetTheory/Constructions/ZFCSet/Satisfies/SetInterface.lean).
   This does not start the development; the status stays deferred. NBG has no
   folder.
+- **Scaffolds for NBG and TG (21 December 2026),** on the user's
+  instruction ("Add NBGSet, and TGSet as constructions in set theory. Hook
+  them up with their boiler plate and wire them in"). Each has its folder
+  and two files, imported by the aggregator, with no declarations:
+  [NBGSet.lean](Aim/SetTheory/Constructions/NBGSet/NBGSet.lean) with
+  [Satisfies/SetInterface.lean](Aim/SetTheory/Constructions/NBGSet/Satisfies/SetInterface.lean),
+  and [TGSet.lean](Aim/SetTheory/Constructions/TGSet/TGSet.lean) with
+  [Satisfies/SetInterface.lean](Aim/SetTheory/Constructions/TGSet/Satisfies/SetInterface.lean).
+  TG is read as Tarski–Grothendieck set theory; this adds it to the scope
+  of this item beside ZFC and NBG. The scaffolds do not start either
+  development: both stay deferred, with the revisit trigger above. Not
+  settled for TG: its own type with the Zermelo–Fraenkel axioms restated,
+  or built on `ZFCSet`.
 
 ## SET-003 — Certificate that `Aim.Set` agrees with Mathlib's `Set`
 

@@ -3,6 +3,10 @@ import Aim.SetTheory.Constructions.TypedSet.TypedSet
 import Aim.SetTheory.Constructions.TypedSet.Satisfies.SetInterface
 import Aim.SetTheory.Constructions.ZFCSet.ZFCSet
 import Aim.SetTheory.Constructions.ZFCSet.Satisfies.SetInterface
+import Aim.SetTheory.Constructions.NBGSet.NBGSet
+import Aim.SetTheory.Constructions.NBGSet.Satisfies.SetInterface
+import Aim.SetTheory.Constructions.TGSet.TGSet
+import Aim.SetTheory.Constructions.TGSet.Satisfies.SetInterface
 import Aim.SetTheory.OrderedPairInterface
 import Aim.SetTheory.Constructions.LeanPair.LeanPair
 import Aim.SetTheory.Constructions.LeanPair.Satisfies.OrderedPairInterface
@@ -37,8 +41,9 @@ import Aim.SetTheory.Theorems.Finite
 # Set Theory Module Aggregator
 
 Exports the set contract, the typed construction and its certificate, the
-scaffold of the ZFC construction and its certificate (no declarations yet),
-the ordered pair contract with its two constructions and their certificates
+ZFC construction in progress with the scaffold of its certificate, the
+scaffolds of the NBG and Tarski–Grothendieck constructions and their
+certificates (no declarations yet), the ordered pair contract with its two constructions and their certificates
 (Lean's ordered pair and the Kuratowski pair), the set interface that other subjects import (sets, predicates on sets, classes,
 collections, families, covers, power sets, pairs, the product of two sets,
 finite and infinite sets), and the

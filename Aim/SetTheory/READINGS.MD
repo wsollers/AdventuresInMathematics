@@ -50,7 +50,7 @@ untyped universe satisfying the axioms of set theory. Translate each reading
 into that setting explicitly; do not assume every foundational construction
 in the books is already represented here.
 
-The layout of this folder, and how ZFC and NBG will later fit beside the
+The layout of this folder, and how ZFC, NBG and TG fit beside the
 typed construction, is in
 [architecture/set-interfaces.md](../../architecture/set-interfaces.md).
 
