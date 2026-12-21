@@ -858,6 +858,15 @@ Listing an item does not authorize work on it in an unrelated task.
   set `U`; the instance compiled in scratch for the subsets of an
   arbitrary ZFC set, and nothing is written for `TGSet`, which has no
   axioms yet (SET-002).
+- **The user, later that day:** "I have classes." So the project already
+  has a second source of `univ` and `ᶜ` for an axiomatic construction:
+  [Class.lean](Aim/SetTheory/Class.lean), where `Class V` is `Set V`,
+  with `extension`, `IsRepresented` and `IsProper`. Checked in scratch
+  (`tmp/ClassBridge.lean`): `Class ZFCSet` meets today's `SetInterface`
+  through the typed instance, with nothing added, and `Class.extension`
+  is one-to-one and carries the ZFC union to the class union. Open:
+  whether the full contract for an axiomatic construction is met by its
+  classes, by the subsets of a universe, or by both (working notes Q589).
 - **Context:** working notes Q580 to Q584 in
   [NOTES.md](Aim/Topology/Topology/NOTES.md). The design document still
   describes the layout of 29 November 2026 and is updated when this is

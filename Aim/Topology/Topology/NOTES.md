@@ -30359,3 +30359,92 @@ Halmos's "temporarily absolute" is the exact description of `Sᶜ` in the
 typed set: absolute in the notation, relative to `X` in fact.
 
 **Status.** Answered. No file other than these notes changed.
+
+### Q589. His remark: "I have classes." (21 December 2026)
+
+**Said** after Q588, where classes were the third standard way to handle
+the absolute complement.
+
+**He does.** [Class.lean](../../SetTheory/Class.lean):
+
+```lean
+abbrev Class (X : Type u) : Type u := Set X
+def Class.extension {V : Type u} [Membership V V] (a : V) : Class V := {x | x ∈ a}
+def Class.IsRepresented {V : Type u} [Membership V V] (C : Class V) : Prop :=
+  ∃ a : V, extension a = C
+def Class.IsProper {V : Type u} [Membership V V] (C : Class V) : Prop :=
+  ¬IsRepresented C
+```
+
+with `Class.univ`, `Class.compl` and the set laws under `Class.`. It is
+the same construction as Mathlib's `Class := Set ZFSet` (Q586, point 3):
+his `extension` is Mathlib's `Class.ofSet`, and his `IsRepresented` is
+Mathlib's `A ∈ univ`.
+
+**What that settles.** The open point of Q584 was where `univ` and `ᶜ`
+come from for an axiomatic construction. With classes the answer is
+already in the repo, and it needs no universe:
+
+| Level | Type | Contract it meets | Has |
+|---|---|---|---|
+| sets | `ZFCSet` | the internal one (Q582) | `∅`, `∪`, separation, `A \ B` |
+| classes | `Class ZFCSet` | the full one, today's `SetInterface` | `univ`, `ᶜ`, a class from every predicate |
+
+The second row is not new work. `Class ZFCSet` is `Set ZFCSet`, so its
+certificate is the typed set's, the instance of Q580.
+
+**The bridge between the rows is `Class.extension`.** A set is sent to
+the class of its members. Saying that ZFC's operations "behave as the
+set operations do" (the wording of SET-002) then has an exact form:
+`extension` is one-to-one and carries each ZFC operation to the class
+operation.
+
+**Checked** in `tmp/ClassBridge.lean` (ignored by git), against his
+files as they stand, no `sorry`, no error:
+
+- `SetInterface ZFCSet (Class ZFCSet)` is found by instance search;
+- `Class.univ`, `Cᶜ` and `Class.compl_union` apply to classes of ZFC
+  sets as written;
+- `(Class.univ : Class ZFCSet).IsProper` is a well-formed statement. It
+  is Enderton's Theorem 2A (p. 22 by his numbering of chapter 2; cited on
+  p. 10). Not proved here;
+- `extension` is one-to-one, from `Extensionality`;
+- `extension (⋃ {A, B}) = extension A ∪ extension B`, from `Union` and
+  `mem_pair`;
+- `Set (Class ZFCSet)`, a collection of classes, is a type with no
+  further assumption.
+
+**What a universe is still for.** Classes give `univ` and `ᶜ` as
+classes. Two things they do not give:
+
+1. *A universal set.* `univ` and `Cᶜ` (for a set `C`) are proper
+   classes. They cannot be members of anything in the theory, and the
+   ZFC operations (`𝒫`, `⋃`, pairing) do not apply to them. If `univ`
+   must be a set of the construction, it has to be a universe `U`
+   (Q585).
+2. *A statement inside the theory.* A class here is a Lean predicate on
+   `ZFCSet`. It is outside the axioms, like Enderton's sans-serif
+   letters. In NBG a class is an object of the theory. In TG a class is
+   a subset of `U`, a set.
+
+Lean supplies what Mac Lane needed a universe for at the next level: a
+collection of classes is `Set (Class ZFCSet)`, by `Prop` (Q587, point 2).
+
+**So there are now two candidates for the full contract** on an
+axiomatic construction, and both can stand:
+
+| | Classes | Subsets of a universe |
+|---|---|---|
+| Elements | all the sets | the members of `U` |
+| A "set" of the contract | a Lean predicate on sets | a set, a subset of `U` |
+| `univ` | the class of all sets, proper | `U`, a set |
+| Needs | nothing new | Tarski's axiom, on `TGSet` |
+| State | compiles today | nothing written |
+
+**Enderton page not checked:** the page number of Theorem 2A itself was
+not read today; p. 10 says only that the theorem is 2A.
+
+**Backlog.** SET-008, "Open", carries his sentence and this choice.
+
+**Status.** His remark, recorded. Which candidate, or both, is his to
+say. No file under `Aim/` changed.
