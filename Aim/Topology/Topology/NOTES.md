@@ -29662,3 +29662,66 @@ without a hole, 75.1%.
 
 **Status.** Answered. The order of `IndexSets` and `SymmetricDifference`
 is his to say.
+
+### Q580. Why the typed set's certificate is so small (21 December 2026)
+
+**Asked.** "Why is the satisfies for our Typed Set so small? it feels like
+it is missing things", with the instance from
+[Satisfies/SetInterface.lean](../../SetTheory/Constructions/TypedSet/Satisfies/SetInterface.lean)
+pasted: three fields, `ofPredicate`, `mem_ofPredicate`, `ext`.
+
+**Answer.** The certificate is the size of the contract, and the contract
+has three fields. [SetInterface.lean](../../SetTheory/SetInterface.lean)
+asks for comprehension (`ofPredicate`), its one law (`mem_ofPredicate`),
+and extensionality (`ext`). An instance of a class supplies the fields of
+the class and nothing else. Lean rejects an instance with a field missing,
+so the file compiling is the evidence that nothing the contract asks for
+is left out.
+
+**The fourth thing, which is not in the instance.** Membership. The class
+is declared `class SetInterface (X) (S) [Membership X S]`, so `∈` has to
+exist before the instance can be stated. It comes from
+`instance : Membership X (Set X)` in
+[TypedSet.lean](../../SetTheory/Constructions/TypedSet/TypedSet.lean),
+line 40.
+
+**Why union, intersection, the empty set and the rest are not fields.**
+They are not independent of the three. `S ∪ T` is `{x | x ∈ S ∨ x ∈ T}`,
+a use of comprehension, and `mem_union_iff` follows from
+`mem_setOf_iff`. The sixteen lemmas in
+[Membership.lean](../../SetTheory/Theorems/Membership.lean) are
+consequences of the contract, so a construction does not have to supply
+them.
+
+**Why three is enough.** Over a fixed `X` the contract has one model up
+to isomorphism (`architecture/set-interfaces.md`, "The set everything
+uses"). Send a set to the predicate `fun x => x ∈ S`. Extensionality
+makes that map injective and comprehension makes it surjective. So any
+`S` meeting the contract is a copy of `X → Prop`, and there is no further
+property of sets, stated with `∈`, left for a fourth field to settle.
+
+**Why each proof is one line.** The typed set is the reference
+construction: `Set X` is defined as `X → Prop`, and the three primitives
+of `TypedSet.lean` are the three fields word for word. For ZFC the same
+certificate is not one line and may not exist in this form; that is the
+open point in `architecture/set-interfaces.md`, "How far the contract
+reaches".
+
+**What is true in the feeling.** Three things are not in the repo, none
+of them a missing field:
+
+1. The "one model up to isomorphism" claim is written in the architecture
+   document and is not a Lean theorem.
+2. `SetInterface` derives four operations of its own (`subset`, `univ`,
+   `iInter`, `interAll`) and has no lemmas about them. Nothing states
+   that, at the typed instance, they are the `⊆`, `univ`, `⋂` and `⋂₀` of
+   [Set.lean](../../SetTheory/Set.lean).
+3. Nothing imports the instance to use it. `SetInterface` is named only
+   in the contract, the four certificates and the aggregator. By design
+   the rest of the project uses `Aim.Set` directly, so the certificate is
+   a check and not a dependency.
+
+None of the three is planned work; they are Claude's observations, not
+TODO entries.
+
+**Status.** Answered.
