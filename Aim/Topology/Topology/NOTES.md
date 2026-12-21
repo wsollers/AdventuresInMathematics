@@ -29034,3 +29034,34 @@ he has are the `C` case. The `D` case is the same with `right`.
 repository.
 
 **Status.** Answered. One case of (⇐) is open.
+
+### Q568. `sUnion_union`: closing `∃ S, S ∈ C ∪ D ∧ x ∈ S` from `hC` (20 December 2026)
+
+**Asked.** "help: how do i close this", with the state
+
+```lean
+hC : ∃ S, S ∈ C ∧ x ∈ S
+⊢ ∃ S, S ∈ C ∪ D ∧ x ∈ S
+```
+
+**Answer.** The hypothesis and the goal are both "there exists". The
+hypothesis hands over a set; the goal asks for one. Use the same set.
+
+1. Take the hypothesis apart: `obtain ⟨S, hSC, hxS⟩ := hC`. This gives
+   `S : Set X`, `hSC : S ∈ C` and `hxS : x ∈ S`.
+2. Give `S` to the goal, with the fact already in hand:
+   `refine ⟨S, ?_, hxS⟩`. What is left is `S ∈ C ∪ D`.
+3. Open the union: `rw [Collection.mem_union_iff]`. The goal is
+   `S ∈ C ∨ S ∈ D`.
+4. `left`, then `exact hSC`.
+
+**The rule behind it.** An `∃` in a hypothesis is taken apart with
+`obtain ⟨ ⟩`. An `∃` in the goal is built with `⟨ ⟩`. The same brackets
+do both jobs; which job depends on the side of `⊢`.
+
+**The `D` case.** The same four steps with `right`. Left for him.
+
+**Checked.** The four steps close this state in a scratch file. Nothing
+was written into the repository.
+
+**Status.** Answered.
