@@ -28644,6 +28644,9 @@ library. "IJ" was read as LJ: the book has no system IJ. If he meant HJ
 (HK without the law of double negation, p. 20), the file is to be
 renamed. "Schems" and "AxiomsSchemes" were written `AxiomSchemes`.
 
+**His answer, the same day.** "Keep LJ". The file name
+`LJAxiomSchemes.lean` is settled.
+
 **A point about the names.** Only HK has axiom schemes. LK, LK* and LJ
 have initial sequents and rules; the book says the initial sequents
 correspond to the axiom schemes of a Hilbert-style system (p. 7). The
