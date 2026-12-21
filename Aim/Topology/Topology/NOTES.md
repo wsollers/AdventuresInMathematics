@@ -31116,3 +31116,62 @@ over the section variables; that is the `lra-lean` arrangement, listed
 as not planned in the design document.
 
 **Status.** Answered. Nothing decided.
+
+### Q600. "Our mem_union_iff isn't based on predicates."
+
+**His words (21 December 2026).** "Our mem_union_iff isn't based on
+predicates." With the proof from `Theorems/Membership.lean`:
+
+    theorem mem_union_iff {X : Type u}
+      {S T : Set X} {x : X} : x ∈ S ∪ T ↔ x ∈ S ∨ x ∈ T := by
+      constructor
+      . intro hinu
+        rw [Union.union] at hinu
+        conv at hinu => whnf
+        exact hinu
+      . intro hxin
+        exact hxin
+
+**Answer.** The statement is not: it speaks of `∈`, `∪` and `∨` only, and
+it is the same statement for any construction. The proof is, in two
+steps, without naming a predicate.
+
+- `conv at hinu => whnf` asks Lean to compute `x ∈ S ∪ T` down to its
+  normal form. Lean opens `∪` to `{x | x ∈ S ∨ x ∈ T}`, opens `{ | }`
+  (`setOf p` is `p`), and opens `∈` (`S.Mem x` is `S x`). The last two
+  are the fact that a set is a predicate.
+- `exact hxin` in the second half gives a proof of `x ∈ S ∨ x ∈ T` where
+  `x ∈ S ∪ T` is wanted. Lean accepts it because it makes the same three
+  openings itself to see that the two are one proposition.
+
+**Checked** in `tmp/MemUnionCheck.lean`.
+
+1. The proof as written compiles.
+2. With `setOf` and `Set.Mem` marked so that Lean may not open them
+   (`attribute [local irreducible]`), the same proof fails at both
+   `exact` steps: "`hinu` has type `(Set.instUnion.1 S T).Mem x` but is
+   expected to have type `x ∈ S ∨ x ∈ T`", and "`hxin` has type
+   `x ∈ S ∨ x ∈ T` but is expected to have type `x ∈ S ∪ T`".
+3. Still sealed, the lemma follows from the definition of `∪` and the
+   comprehension law `Set.mem_setOf_iff` alone.
+
+So the lemma needs two things only: that `S ∪ T` is defined as
+`{x | x ∈ S ∨ x ∈ T}`, and the law of comprehension. The present proof
+reaches the second by opening the representation; the law itself is
+never cited.
+
+**The same holds for the file.** `Theorems/Membership.lean` names
+`mem_setOf_iff` once, in its header comment, and uses `whnf` five times.
+Its lemmas are proved by opening the representation. The rule in
+`AGENTS.md` is that only `TypedSet.lean` may use the fact that a set is a
+predicate; these proofs use it through Lean's computation. They are his
+proofs and were left as they are.
+
+**For the contract.** The 16 membership lemmas are the one place where
+the proofs change if the theorems are restated over `SetInterface`: each
+becomes a citation of `mem_ofPredicate` (compiled for union in
+`tmp/SetSwitch.lean`, Q599). Every later proof cites these lemmas and
+does not open the representation, so those are unaffected. Not checked
+file by file.
+
+**Status.** Answered. No file under `Aim/` changed.
