@@ -29488,9 +29488,13 @@ the first.
 `∅ ∈ I` is accepted, because line 55 gives `ZFCSet` the empty set as an
 instance of `EmptyCollection`.
 
-**Both sets are already available from his axioms** (Enderton, p. 19 and
-p. 21: the singleton is the pair of `a` with itself, and `a ∪ b` is the
-union of the pair `{a, b}`).
+**Both sets are already available from his axioms.** Enderton, p. 19
+(PDF 29), lines 20–21: the singleton `{x}` "is defined to be `{x, x}`".
+Enderton, p. 24 (PDF 34), lines 42–51: `⋃{a, b} = a ∪ b`, so the set
+`a ∪ b` "can also be obtained from pairing and the revised form of the
+union axiom". The successor `a⁺ = a ∪ {a}` and the infinity axiom are on
+p. 68 (PDF 78), lines 8–12 and 37–40. The three pages were read on
+21 December 2026.
 
 | Wanted | From the axioms | In his notation |
 |---|---|---|
