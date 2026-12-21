@@ -252,6 +252,25 @@ How far the contract reaches was settled with the user on 21 December 2026
   each type `X`. `ZFCSet.lean` states Separation over Lean predicates, so
   the certificate has full comprehension. The instance compiled in a
   scratch file; it is not yet in `Satisfies/SetInterface.lean`.
+- **A construction also owes a power space and a product space**
+  (decided by the user on 21 December 2026, working notes Q595 and Q596;
+  the form below is Claude's and is not confirmed). `SetInterface X S`
+  covers what speaks of one space. A collection, `⋃₀`, `⋂₀`, `𝒫` and a
+  cover speak of sets of sets, and a product speaks of sets of pairs. The
+  form proposed: the construction certifies `SetInterface` again, with no
+  new class.
+
+  | Obligation | Certificate | Typed set | ZFC over `A` |
+  |---|---|---|---|
+  | the space | `SetInterface X S` | `Set X` | subsets of `A` |
+  | power space | `SetInterface S C` | `Set (Set X)`, nothing to prove | sets whose members are subsets of `A`; Separation inside the power set of `A` |
+  | product space | `OrderedPairInterface X Y P` and `SetInterface P R` | `X × Y` and `Set (X × Y)`, nothing to prove | Kuratowski pairs; not written |
+
+  `𝒫`, `⋃₀` and `×ˢ` are then defined once from the certificates. A
+  scratch file compiled the first two rows for both constructions and the
+  third for the typed set. The ZFC product certificate needs the ordered
+  pair theorem (Enderton, Theorem 3A) in ZFC, which `ZFCSet.lean` does not
+  have. `⋃ i ∈ J` uses two unrelated spaces and adds no obligation.
 - **The type `ZFCSet` as a whole is a different thing.** There an element
   of a set is a set, and it is where sets are built: pairs, `a ∪ {a}`,
   power sets. It has no universal set and no absolute complement

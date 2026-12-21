@@ -30847,3 +30847,65 @@ design of 7 December 2026) has no declaration yet.
 7, `Disjoint` 3, `×ˢ` 3, `𝒫` 2, `⋃ i` 2, `Family` 1, `∆` 0, `Covers` 0.
 
 **Status.** Inventory given. Nothing decided. Recorded under SET-008.
+
+### Q596. The contract gains a power-space and a product-space obligation.
+
+**His words (21 December 2026).** "Add the obligation", in answer to
+"Should the contract gain a power-space and product-space obligation, or
+stay with one space only?"
+
+**Decided.** A construction owes more than `SetInterface X S` for one
+space. It owes a power space and a product space.
+
+**The form (Claude's proposal, not confirmed).** No new class. The
+construction certifies the existing contracts again.
+
+| Obligation | What the construction supplies |
+|---|---|
+| the space | `SetInterface X S` |
+| power space | a type `C` with `S ∈`-membership and `SetInterface S C` |
+| product space | a type `P` with `OrderedPairInterface X Y P`, and a type `R` with `SetInterface P R` |
+
+The operations are then defined once, from the certificates:
+
+- `𝒫 A` is `ofPredicate (fun B => ∀ x, x ∈ B → x ∈ A)`, a term of `C`;
+- `⋃₀ D` is `ofPredicate (fun x => ∃ B, B ∈ D ∧ x ∈ B)`, a term of `S`;
+- `A ×ˢ B` is `ofPredicate (fun p => ∃ a b, a ∈ A ∧ b ∈ B ∧ p = pair a b)`.
+
+**Correction to Q595.** Q595 said the construction owes the
+correspondence between the members of the power set of `A` and the
+subsets of `A`. That correspondence does not have to appear in the
+interface. In ZFC the collection type is taken to be the sets whose
+members are subsets of `A`, with `B ∈ D` meaning the underlying
+membership, so its elements are the type `Subsets A` itself. The Powerset
+axiom is used inside the certificate, where comprehension is Separation
+inside the power set of `A`. Also, `⋃ i ∈ J` uses two unrelated spaces
+(elements and indices) and adds no obligation.
+
+**Checked.** `tmp/SetPower.lean` compiles with no error and no `sorry` of
+its own (`lake env lean`, exit 0):
+
+- the generic `powerset`, `mem_powerset`, `sUnion`, `mem_sUnion`, `prod`,
+  `mem_prod`, and one law proved once, `sUnion (powerset A) = A`;
+- typed set: both further certificates by `infer_instance`; the generic
+  power set equals `𝒫 A` by `rfl`; the generic product equals `A ×ˢ B`;
+- ZFC over `A`: `SetInterface (Members A) (Subsets A)` and
+  `SetInterface (Subsets A) (Collections A)`; the law
+  `sUnion (powerset B) = B` then holds there by the one generic proof.
+
+**Not checked.** The ZFC product certificate. It needs the ordered pair
+theorem for the Kuratowski pair in ZFC (Enderton, Theorem 3A) and the
+product as a set; `ZFCSet.lean` has neither. A third level
+(collections of collections) is a further certificate of the same shape
+and was not written for ZFC.
+
+**Open.**
+
+1. His confirmation of the form.
+2. Written generically, `𝒫 A` does not determine its collection type `C`
+   from `S`; the scratch file passes `C` by name. Notation would need `C`
+   to be found from `S`.
+3. As before: whether the set theorems are restated over the contracts.
+
+**Status.** Obligation decided. Form proposed and compiled in scratch.
+No file under `Aim/` changed.

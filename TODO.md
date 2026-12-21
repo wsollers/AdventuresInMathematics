@@ -909,6 +909,19 @@ Listing an item does not authorize work on it in an unrelated task.
   spaces (collection, power set, union over a set of indices, product),
   for which a construction owes one fact that `SetInterface` does not
   state. Nothing decided.
+- **Decided (21 December 2026): the obligation is added.** Asked "Should
+  the contract gain a power-space and product-space obligation, or stay
+  with one space only?", the user answered "Add the obligation". The
+  form is Claude's proposal and is not confirmed: no new class; a
+  construction certifies `SetInterface` again with its sets as the
+  elements (power space), and supplies `OrderedPairInterface` with
+  `SetInterface` on the pairs (product space). Recorded in
+  [the design](architecture/set-interfaces.md#zfc-nbg-and-tg-later) and
+  working notes Q596. Compiled in the scratch file `tmp/SetPower.lean`
+  for the typed set (all three) and for ZFC over a set (space and power
+  space). Still open: the user's confirmation of the form; the ZFC
+  product certificate, which needs the ordered pair theorem in ZFC; how
+  `𝒫` finds its collection type when written generically.
 - **Context:** working notes Q580 to Q584 in
   [NOTES.md](Aim/Topology/Topology/NOTES.md). The design document still
   describes the layout of 29 November 2026 and is updated when this is
