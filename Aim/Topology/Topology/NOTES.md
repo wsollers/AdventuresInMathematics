@@ -29585,4 +29585,43 @@ the notation and the axiom compile; `a⁺ = ⋃ {a, {a, a}}` holds by `rfl`;
 and `x ∈ a⁺ ↔ x ∈ a ∨ x = a` is provable from his axiom `Union` and
 `mem_pair` (the proof was not given to him).
 
-**Status.** Answered. He chose way 2.
+**What he wrote.** The axiom in the form of way 1,
+`⋃ {a, {a, a}} ∈ I`, and after it `ZFCSet.succ` with the notation `⁺`.
+The file compiles (`lake env lean`, no error). The axiom does not use
+`succ`, since `succ` comes after it; the two agree by `rfl`.
+
+**Asked next, the same day.** "now singleton set"
+
+**Given, in the chat; he writes it.** Its place is after `mem_pair` and
+before "4. Union", where Enderton has it (p. 19).
+
+```lean
+/-- The singleton `{a}`, defined to be the pair `{a, a}` (Enderton, p. 19). -/
+noncomputable def ZFCSet.singleton (a : ZFCSet) : ZFCSet :=
+  {a, a}
+
+/-- The notation `{a}` for a `ZFCSet` denotes `ZFCSet.singleton a`. -/
+noncomputable instance : Singleton ZFCSet ZFCSet where
+  singleton := ZFCSet.singleton
+```
+
+1. The definition is the set. The instance is what makes Lean's braces
+   `{a}` mean it; without the instance he writes `a.singleton` or
+   `{a, a}`.
+2. `Singleton ZFCSet ZFCSet`: the first type is that of the element, the
+   second that of the set. In ZFC both are `ZFCSet`.
+3. `x ∈ {a}` alone fails with "typeclass instance problem is stuck,
+   `Singleton ZFCSet ?m`": from `∈` Lean does not know the type of the
+   set. Write `x ∈ ({a} : ZFCSet)`. Where the type is known from the
+   context no ascription is needed: `{a} = ZFCSet.singleton a`, and
+   `⋃ {a, {a}}` inside `succ`.
+4. His pair notation `{A, B}` is not disturbed: Lean's own `{a, b}`
+   would need an instance of `Insert`, and there is none.
+
+**Checked.** In a scratch copy of his file: the definition and the
+instance compile; `({a} : ZFCSet) = {a, a}` holds by `rfl`;
+`x ∈ ({a} : ZFCSet) ↔ x = a` is provable from `mem_pair` (proof not
+given); `succ` rewritten as `⋃ {a, {a}}` compiles and equals the present
+form by `rfl`; his examples with `{one, two}` still compile.
+
+**Status.** Answered.
