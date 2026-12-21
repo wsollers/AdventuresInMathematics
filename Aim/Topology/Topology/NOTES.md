@@ -30190,3 +30190,84 @@ Two things follow for SET-008; both are Claude's observations.
    the theory.
 
 **Status.** Answered. No file other than these notes changed.
+
+### Q587. "How does leans type set handle universes" (21 December 2026)
+
+**Asked** after Q586. Lean's typed set is Mathlib's `Set`; core Lean has
+none.
+
+**Read and checked.** `Mathlib/Data/Set/Defs.lean` and
+`Mathlib/Order/SetNotation.lean`, and a scratch file in the validation
+package that prints each level with `pp.universes`.
+
+**Short answer.** It has nothing to handle. A set is a predicate on a
+type, so the type does the work of the universe, and forming a set of
+sets does not raise the level.
+
+**1. The definition is the same as his.**
+
+```lean
+universe u
+def Set (α : Type u) := α → Prop          -- Mathlib
+def Set (X : Type u) : Type u := X → Prop -- Aim
+```
+
+Lean prints `Set.{u} : Type u → Type u` for both, and
+`Aim.Set α = Set α` holds by `rfl`.
+
+**2. A set of sets stays at the same level.**
+
+| Type | Level |
+|---|---|
+| `Set α`, for `α : Type u` | `Type u` |
+| `Set (Set α)` | `Type u` |
+| `Set (Set (Set α))` | `Type u` |
+| `Set (α × β)`, `β : Type v` | `Type (max u v)` |
+| `Set (Type u)` | `Type (u + 1)` |
+
+The reason is `Prop`. A function type into `Prop` lives at the level of
+its domain, whatever is said inside the proposition. So the power set
+costs nothing: `powerset (s : Set α) : Set (Set α)`, still in `Type u`.
+In ZFC and TG the same step is an axiom, and in TG a collection of
+subsets of `U` needs the next universe (Q585, point 3). The level rises
+only when the elements are themselves types, as in `Set (Type u)`.
+
+**3. The universal set is relative to the type.**
+`Set.univ : Set α := {_a | True}` is all of `α`. There is one for each
+type, including `Set.univ : Set (Type u)`, all the types of level `u`.
+There is no set of all sets, because "all sets" is not one type: `Set α`
+is a different type for each `α`.
+
+**4. Russell's paradox is a type error.** `s ∈ s` for `s : Set α` does
+not compile: Lean looks for `Membership (Set α) (Set α)` and finds none.
+Membership is between an element of `α` and a set of `α`, two different
+types. So comprehension over every predicate is safe, with no
+restriction to a set `A` as in Separation.
+
+**5. No size condition on unions.**
+`iUnion (s : ι → Set α) : Set α` takes any `ι : Sort v`, of any level,
+and the result is still in `Type u`. Mathlib's `ZFSet.iUnion` needs the
+index type to be `Small.{u}` (Q586, point 2); that is Replacement. The
+typed union is only `{x | ∃ i, x ∈ s i}`, a proposition.
+
+**6. Moving between levels.** `Set` itself has no lift. A set over a
+type of another level is reached through the element type, with
+`ULift α`, or through a function: `Set.image (f : α → β)` takes
+`Set α` to `Set β` with `α` and `β` at different levels.
+
+**The three side by side.**
+
+| | Typed set (Mathlib `Set`, `Aim.Set`) | Mathlib `ZFSet.{u}` | TG, his plan |
+|---|---|---|---|
+| What bounds a set | its element type `α` | the level `u` | a universe `U` |
+| `univ` | all of `α` | none; `Class.univ` on `Set ZFSet` | `U`, on the subsets of `U` |
+| Set of sets | same level | same type | next universe for subsets of `U` |
+| Russell | does not typecheck | `univ ∉ univ` proved | Separation only inside a set |
+| Union over an index | any index type | index type small | index a member of `U` |
+
+**For SET-008.** The external interface inherits all of this: `univ`,
+`ᶜ` and unions over an arbitrary index type are free in the typed set
+because of `Prop`. An axiomatic construction pays for each with an
+axiom or a universe. This is the same split as the two layers of Q582.
+
+**Status.** Answered. No file other than these notes changed.
