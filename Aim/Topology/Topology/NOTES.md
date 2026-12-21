@@ -31275,3 +31275,64 @@ check of finding 2 to `tests/`, move the ZFC axioms into
 `namespace Aim.ZFCSet` before TG starts, and decide finding 1.
 
 **Status.** Reviewed. No Lean file changed; nothing decided.
+
+### Q603. "Please rereview."
+
+**What changed since Q602.** The switch was extended to every consumer:
+Relations, Functions, order, induction, Peano systems, the natural
+numbers, fields, coordinate spaces, geometry, metric spaces and topology.
+New: `tests/SetModelConsumers.lean`, `scripts/CheckSetModels.lean`, both in
+CI. SET-005 is marked done. All of it is uncommitted.
+
+**The findings of Q602 now.**
+
+1. *The switch ends at the set layer.* Fixed, but for the real numbers (below).
+2. *A forgotten model is silent.* Fixed. The audit reads the compiled
+   declarations. A planted `theorem {X : Type} [SetModel X] (C : Collection X)`
+   was detected.
+3. *ZFC axioms in `namespace Aim`.* Open. `Union (Set X)` inside
+   `namespace Aim` still gives the error.
+4. *Reach of the ZFC spaces.* Unchanged; now stated in the design document.
+5. *The pair exercise.* Unchanged.
+
+**Checked.** `lake build` (305 jobs), `validation/mathlib` (475 jobs), the
+audit, all 26 files in `tests/`, the conventions (338 files): all pass.
+Against the last commit: no hole opened, one filled
+(`Family.mem_range_iff`), 103 proof bodies differ. Two statements changed
+beyond the added model and binder edits: `PeanoSystem.exists_isPeanoSystem` and
+`LeanNat.exists_isPeanoSystem` now hold for every choice of models. The
+locked copy of `Relation.lean` that SET-005 asks for compiles.
+
+**New findings.**
+
+1. *The real numbers are fixed at the typed set.*
+   `class RealNumbers (R : Type u) extends CompleteOrderedField R` has no
+   `[SetModel R]`, so its parent is
+   `@CompleteOrderedField R (TypedSet.model R)`. The audit misses it: it
+   covers what `Aim.lean` imports, and `Aim.lean` does not import
+   `Aim/NumberSystems/RealNumbers`. `lake build` does not reach it either.
+2. *Results do not carry from one model to another.* Completeness proved
+   with typed sets is a different proposition from completeness in a ZFC
+   section, and Lean rejects one for the other. Mathematically they are
+   equivalent. Any two models of the same `X` have the same sets, because
+   both allow comprehension by every Lean predicate. Proved in
+   `tmp/Rereview.lean`: the conversion between two models, its round trip,
+   and the transfer of `IsOrderComplete`. The project has no such lemma.
+   The same fact means `[SetModel X]` changes the representation, never
+   the mathematics; that is the point SET-009 defers.
+3. *Before Replacement is added.* `ZFCSet : Type`, and the axioms take
+   every Lean predicate. With Replacement in the same form, `ZFCSet` would
+   have the size of an inaccessible cardinal inside `Type`, which Lean does
+   not provide. Mathlib's `ZFSet.{0}` is in `Type 1`. From reasoning, not
+   compiled.
+4. *A dead link.* `TODO.md` (SET-008) links `Aim/SetTheory/CONTINUE.md`,
+   which is deleted in the working tree.
+
+**Status.** Reviewed. No Lean file under `Aim/` changed; nothing decided.
+
+### Q604. "give proof, sorry, theorem counts, and pct complete for all top level folders under AIM"
+
+Answered from `python scripts/proof_status.py` on the uncommitted working
+tree of 21 December 2026, with a successful `lake build`: 1536 theorems,
+951 without `sorry`, 585 with, 61.9%. The count is of the source: a proof
+without `sorry` may use a theorem that has one.
