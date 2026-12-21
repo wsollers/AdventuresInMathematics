@@ -456,7 +456,43 @@ theorem sInter_range {X : Type u} {I : Type v} (F : Family I X) :
 /-- The union of two collections taken together is the union of their unions. -/
 theorem sUnion_union {X : Type u} (C D : Collection X) :
     ⋃₀ (C ∪ D) = ⋃₀ C ∪ ⋃₀ D := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro xCuD
+    rw [mem_sUnion_iff] at xCuD
+    obtain ⟨hS, hSU⟩ := xCuD
+    rw [Collection.mem_union_iff] at hSU
+    rw [Set.mem_union_iff]
+    rcases hSU.1 with lhs | rhs
+    .
+      left
+      rw [mem_sUnion_iff]
+      refine ⟨hS, lhs, hSU.2⟩
+    .
+      right
+      rw [mem_sUnion_iff]
+      refine ⟨hS, rhs, hSU.2⟩
+  . --
+    intro xUCuUD
+    rw [mem_sUnion_iff]
+    rw [mem_union_iff] at xUCuUD
+    rcases xUCuUD with hC | hD
+    . --
+      rw [mem_sUnion_iff] at hC
+      obtain ⟨S, hSC, hxS⟩ := hC
+      refine ⟨S, ?_, hxS⟩
+      rw [Collection.mem_union_iff]
+      left
+      exact hSC
+    . --
+      rw [mem_sUnion_iff] at hD
+      obtain ⟨S, hSD, hxS⟩ := hD
+      refine ⟨S, ?_, hxS⟩
+      rw [Collection.mem_union_iff]
+      right
+      exact hSD
 
 /-- The intersection of two collections taken together is the intersection of
 their intersections. -/

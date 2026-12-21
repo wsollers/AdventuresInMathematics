@@ -29101,8 +29101,12 @@ proved with `left` or `right`.
 **The other messages in the paste.** "unsolved goals, case mpr" is the
 (⇐) direction, not written yet. "declaration uses `sorry`" is the open
 holes below. "Variable name `i` is not explicitly referenced" is a
-warning from another theorem in the file, and nothing is wrong with the
-proof it is on.
+warning on lines 113 and 129, the `i` in `hI : ∀ i : I, False` of
+`iUnion_eq_empty_of_isEmpty` and `iInter_eq_univ_of_isEmpty`. It is about
+the statement, and nothing is wrong with either proof.
+
+**`sUnion_union`.** The saved file has it finished, both directions,
+with the case split of Q567 and the steps of Q568. It compiles.
 
 **Checked.** The three steps close this state in a scratch file, and
 `rcases` on `gg` gives the error quoted. Nothing was written into the
