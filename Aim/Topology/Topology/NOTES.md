@@ -29355,3 +29355,48 @@ it is the regular one, with all its lemmas. `LanguageStructure.lean` is
 left as it is.
 
 **Status.** Recorded. No Lean was changed.
+
+### Q570. `iUnion_comm`: how to approach a union of unions (20 December 2026)
+
+**Asked.** "never done one of these. how do i approach it", with the
+state
+
+```lean
+hU : x ∈ ⋃ i, ⋃ j, F i j
+⊢ x ∈ ⋃ j, ⋃ i, F i j
+```
+
+**In English.** `x` is in the union over `i` of the sets `⋃ j, F i j`,
+so there is an index `i` with `x ∈ ⋃ j, F i j`. That set is again a
+union, so there is an index `j` with `x ∈ F i j`. The goal asks for an
+index `j` and then an index `i` with `x ∈ F i j`: the same two indices
+and the same fact, asked for in the other order.
+
+**The approach.** Nothing new. A union over an index is "there exists an
+index", by `mem_iUnion_iff`, and "there exists" is handled as in Q568.
+There are two layers, and each is opened on its own.
+
+1. Take the hypothesis apart down to the bottom, before touching the
+   goal: open the outer union in `hU`, `obtain` the index `i`; the
+   hypothesis that comes out is a union over `j`; open it and `obtain`
+   `j`. The context then holds `i : I`, `j : J` and `x ∈ F i j`, and no
+   `⋃`.
+2. Build the goal from the outside in: open the outer union, give it
+   `j`; what is left is a union over `i`; open it, give it `i` and the
+   fact.
+
+**The one thing that goes wrong.** After the first
+`rw [mem_iUnion_iff] at hU` the hypothesis is `∃ i, x ∈ ⋃ j, F i j`. A
+second `rw [mem_iUnion_iff] at hU` fails with "Did not find an occurrence
+of the pattern". The inner union is there, but it mentions the `i` bound
+by `∃`, and `rw` does not rewrite a term that depends on a bound
+variable. `obtain` the `i` first; the inner union is then a statement
+about a fixed `i`, and the rewrite applies.
+
+**(⇐).** The same proof with the two letters exchanged.
+
+**Checked.** The plan was carried out in a scratch file and closes this
+state; the second `rw` gives the error quoted. Nothing was written into
+the repository.
+
+**Status.** Answered.
