@@ -29555,4 +29555,34 @@ rename axiom 4. Renaming is his call; `mem_pair`'s neighbours and the
 Google Doc scripts under `scripts/google-docs/set-theory-notes/` use the
 present names.
 
-**Status.** Answered. His to choose: way 1, 2 or 3.
+**Asked next, the same day.** "give def", quoting way 2. He chose the
+named successor.
+
+**Given, in the chat; he writes it into the file.** The definition goes
+above the comment "7. Infinity", because that comment belongs to the
+declaration that follows it.
+
+```lean
+/-- The successor of a set: `a⁺ = a ∪ {a}` (Enderton, p. 68). The singleton
+`{a}` is the pair `{a, a}`, and the union of two sets is the union of
+their pair. -/
+noncomputable def ZFCSet.succ (a : ZFCSet) : ZFCSet :=
+  ⋃ {a, {a, a}}
+
+axiom Infinity : ∃ I : ZFCSet, ∅ ∈ I ∧ ∀ a : ZFCSet, a ∈ I → a.succ ∈ I
+```
+
+1. `noncomputable`, because `ZFCSet.pair` is: the pair is taken from the
+   pairing axiom by `Classical.choose`.
+2. `a.succ` is `ZFCSet.succ a`: `a` has type `ZFCSet`, so Lean looks for
+   `succ` in the namespace `ZFCSet`.
+3. Optional, for Enderton's `a⁺`: the line
+   `local postfix:max "⁺" => ZFCSet.succ` after the definition; the
+   axiom can then end `a⁺ ∈ I`.
+
+**Checked.** In a scratch copy of his file as it stood: the definition,
+the notation and the axiom compile; `a⁺ = ⋃ {a, {a, a}}` holds by `rfl`;
+and `x ∈ a⁺ ↔ x ∈ a ∨ x = a` is provable from his axiom `Union` and
+`mem_pair` (the proof was not given to him).
+
+**Status.** Answered. He chose way 2.
