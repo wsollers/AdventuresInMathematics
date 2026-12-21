@@ -31336,3 +31336,21 @@ Answered from `python scripts/proof_status.py` on the uncommitted working
 tree of 21 December 2026, with a successful `lake build`: 1536 theorems,
 951 without `sorry`, 585 with, 61.9%. The count is of the source: a proof
 without `sorry` may use a theorem that has one.
+
+### Q605. "Fix it" (the real-number contract).
+
+**Done.** `class RealNumbers (R : Type u) [SetModel R] extends
+CompleteOrderedField R`, and `NumberSystemsAggregator.lean` imports the
+folder, so `Aim.lean` reaches it. This replaces his word of 10 December to
+leave the files that the project does not import as they are, for this
+folder only.
+
+**Checked.** `lake build` (307 jobs, 305 before), the audit
+`scripts/CheckSetModels.lean`, which now covers the class, the 26 test
+files, `CantorBaire.lean`, `validation/mathlib` and the conventions pass.
+In a ZFC section, with `[RealNumbers (ZFCSet.Members A)]`, completeness
+gives least upper bounds of ZFC sets (`tmp/RealCheck.lean`).
+
+**Status.** Done, and uncommitted: the class needs `SetModel`, which is
+part of the uncommitted redesign. Still open: whether statements about the
+real numbers take `[RealNumbers R]` or `[CompleteOrderedField F]`.
