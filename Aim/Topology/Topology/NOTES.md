@@ -28841,3 +28841,42 @@ for formulas and the four symbols) and the regenerated `Notation.tex`.
 
 **Status.** Section 1.1 is declared and ready for him to prove. Open
 before section 1.2: how LK's `¬` is treated (Q563, point 1).
+
+### Q565. `sUnion_union`: stuck in the second case of (⇒) (20 December 2026)
+
+**Asked.** He pasted his proof of `⋃₀ (C ∪ D) = ⋃₀ C ∪ ⋃₀ D`
+([Indexed.lean](../../SetTheory/Theorems/Indexed.lean)) with no question.
+It stops at the second bullet after `rcases hSU with lhs | rhs`.
+
+**The state where it stops.**
+
+```lean
+hS : Set X
+right✝ : x ∈ hS
+rhs : hS ∈ D
+⊢ hS ∈ C
+```
+
+This goal is false in general: a set in `D` need not be in `C`.
+
+**The cause.** `left` was written before the case split. `left` chooses
+`x ∈ ⋃₀ C`, and that choice is right only when the set is in `C`. Which
+side to choose depends on which case holds, so the split on
+`hS ∈ C ∨ hS ∈ D` has to come first, and `left` or `right` goes inside
+each case.
+
+**Two smaller points.**
+
+1. `rcases hSU with lhs | rhs` is applied to a conjunction,
+   `(hS ∈ C ∨ hS ∈ D) ∧ x ∈ hS`. Lean splits the first part and leaves
+   the second without a name (`right✝`). Naming both parts at the
+   `obtain`, as `⟨S, hSU, hxS⟩`, keeps `x ∈ S` in reach.
+2. `trivial` closes the first case by `assumption` (the goal is `lhs`
+   itself). No transitivity of `∈` is used, and there is none.
+   `hS` names a set; the convention is an uppercase letter, `S`.
+
+**Checked.** The pasted text was compiled in a scratch file to read the
+state. The same proof with the split moved ahead of `left` and `right`
+goes through for (⇒). No proof was written into the repository.
+
+**Status.** Answered. (⇐) is not started.
