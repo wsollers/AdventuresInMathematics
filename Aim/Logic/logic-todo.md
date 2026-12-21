@@ -65,7 +65,10 @@ Source: Enderton ch. 2.
       `ProofTheory/Syntax.lean`. Since that day
       `ModelTheory/LanguageStructure.lean` defines `Language` and
       `Language.Structure` after Marker, Definitions 1.1.1 and 1.1.2.
-      Whether this stage uses those two or its own is not decided.
+      The user, 20 December 2026: "There will be similar structures in
+      logic for prop, fol, sol, as well as in proof theory. once they are
+      all defined we will do some rework. but right now everything is
+      independent." So this stage defines its own, and the rework waits.
 - [ ] `Semantics.lean`: structures, assignments, satisfaction. (The stub
       `ModelTheory/Satisfaction.lean` was removed on 20 December 2026.)
 - [ ] `Proof.lean`: one calculus first (Enderton's Hilbert system). The other

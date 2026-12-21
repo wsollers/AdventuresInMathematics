@@ -257,9 +257,12 @@ The stubs `ModelTheory/Language.lean`, `ModelTheory/Structure.lean`,
 removed on 20 December 2026 at the user's request, and
 `ModelTheory/LanguageStructure.lean` was added with `Language` and
 `Language.Structure` after Marker's *Model Theory*, Definitions 1.1.1 and
-1.1.2. The table above gives languages and structures to `Aim/Logic`;
-whether the logic layer uses Marker's two definitions or its own is not
-decided. A further stub,
+1.1.2. The table above gives languages and structures to `Aim/Logic`.
+The user, 20 December 2026: "There will be similar structures in logic for
+prop, fol, sol, as well as in proof theory. once they are all defined we
+will do some rework. but right now everything is independent." So each
+subject defines its own for now, and the table is revisited in that rework.
+A further stub,
 `ProofTheory/Syntax.lean`, was removed on 20 December 2026, when the
 `Aim/ProofTheory` stubs were replaced by placeholders for the systems HK, LK,
 LK* and LJ of Ono's *Proof Theory and Algebra in Logic*. Files are created only when they have a first definition, and

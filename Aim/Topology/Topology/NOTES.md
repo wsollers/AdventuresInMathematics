@@ -29113,3 +29113,67 @@ with the case split of Q567 and the steps of Q568. It compiles.
 repository.
 
 **Status.** Answered.
+
+### Q568. Is model theory done in regular mathematics? (20 December 2026)
+
+**Said first.** "There will be similar structures in logic for prop, fol,
+sol, as well as in proof theory. once they are all defined we will do some
+rework. but right now everything is independent." Recorded as his decision
+in `architecture/logic-foundations.md` and `Aim/Logic/logic-todo.md`: each
+subject defines its own languages and structures, and the rework waits
+until all are defined.
+
+**Asked.** "Is Model Theory done in regular mathematics? IE. Does it
+suffer from the same limitations as fol? IE Do we have access to the full
+gamut of math structures. like can we use regular set, regular tuple
+etc...?"
+
+**Answer.** Yes, model theory is regular mathematics, and it has all of
+it.
+
+There are two languages in play. The object language is the first-order
+language `L`: its sentences are what is restricted. The metalanguage is
+the mathematics in which the structures are described and the theorems
+about them are proved: for Marker that is ordinary set theory, and here it
+is Lean.
+
+The limits of first-order logic are limits on what a sentence of `L` can
+say about a structure. No sentence of `L` says "the universe is finite",
+and no set of sentences fixes the natural numbers up to isomorphism. The
+person doing model theory is not bound by this: "`M` is finite" is a plain
+statement of mathematics about the set `M`.
+
+Definition 1.1.2 already shows it. It speaks of an arbitrary nonempty set,
+an arbitrary function `Mⁿ → M` and an arbitrary subset of `Mⁿ`. None of
+those is a first-order notion. The rest of Marker's chapter 1 goes on the
+same way: maps between universes, images, isomorphism, the cardinality of
+`M`. Later chapters use cardinals and ordinals, Zorn's lemma,
+ultrafilters, topology and field theory.
+
+The theorems that state the limits of first-order logic (compactness,
+Löwenheim–Skolem) are themselves theorems of regular mathematics, proved
+with sets and cardinals.
+
+One qualification: a theorem of model theory holds as far as the
+mathematics it is proved in. Compactness for an arbitrary language uses a
+form of the axiom of choice, and a few results depend on set-theoretic
+hypotheses beyond the usual axioms.
+
+**In this repository.** `LanguageStructure.lean` uses `MetaSet` and
+`MetaTuple`. `MetaSet X` is the project's regular `Set X` under a second
+name, so every set lemma applies to it. `MetaTuple X k` is `Fin k → X`;
+the project has ordered pairs and products of two sets, and no other
+tuple of length `n`.
+
+The reason for the `Meta` names is in `Aim/MetaLanguage/Set.lean`: logic
+describes sets, so it should not be built from the set theory it later
+describes. That reason is about the logic layer that comes before set
+theory. Model theory comes after it and uses it, with relations,
+functions and cardinality besides. The same file names exactly that need
+as the trigger for changing `MetaSet`.
+
+**My opinion, not a decision.** Model theory may import the regular set,
+relation and function files directly. Whether `LanguageStructure.lean`
+keeps the `Meta` names or writes `Set` is his to say; nothing was changed.
+
+**Status.** Answered. No Lean was changed.
