@@ -30761,3 +30761,89 @@ compares a type with one ZFC set `A`, so ZFC supplies `𝒰 = A` and the
 contract stays whole.
 
 **Status.** Answered. Nothing decided or changed.
+
+### Q595. What exactly is in the generic set interface, and what is missing from the list?
+
+**His words (21 December 2026).** "Lets determine exactly what the generic
+set interface will be. It should have the index, collection, families,
+class as well as the algebraic laws. Anything else I am missing?"
+
+**Claude's reading of the question.** "Generic set interface" is the
+contract of SET-008 that every construction satisfies, together with what
+is stated over it. The design document of 29 November 2026 says `Aim.Set`
+is concrete and that making other subjects generic is not planned; this
+question concerns the set layer only.
+
+**The present surface** (counted from `Aim/SetTheory/` today).
+
+| Part | File | In his list |
+|---|---|---|
+| `∈`, extensionality, set-builder `{x \| p x}` | `SetInterface`, `TypedSet` | no, the three primitives |
+| `⊆ ∅ univ {a} insert ∪ ∩ \ ∆ ᶜ` | `Set.lean` | no, the operations the laws are about |
+| 16 membership lemmas | `Theorems/Membership` | no |
+| subset laws (16) | `Theorems/Subset` | no, order laws |
+| algebraic laws (20), complement (10), difference (8), symmetric difference (17) | `Theorems/Algebra` and three more | yes |
+| `⋃ i`, `⋂ i` over an index type, 49 laws | `Set.lean`, `Theorems/Indexed` | yes |
+| `⋃ i ∈ J`, `⋂ i ∈ J` over a set of indices, 28 laws | `Set.lean`, `Theorems/IndexSets` | yes |
+| `Collection`, `⋃₀`, `⋂₀`, `IsAlgebra` | `Collection.lean` | yes |
+| `Family`, pointwise operations, `range`, `reindex` | `Family.lean` | yes |
+| `Class`, `extension`, `IsRepresented`, `IsProper` | `Class.lean` | yes |
+| `Nonempty`, `Disjoint`, `Overlaps`, `PartiallyOverlaps` | `Predicates.lean` | no |
+| power set `𝒫` (17) | `Powerset.lean` | no |
+| pair `{a, b}` (3) | `Pair.lean` | no |
+| product `×ˢ` (2), with `OrderedPairInterface` | `Product.lean` | no |
+| `Finite`, `Infinite` (18) | `Finite.lean` | no |
+| `Covers` (10) | `Cover.lean` | no |
+| notation: `{x \| p x}`, `⋃ i, S i`, `⋃ i ∈ J, S i`, `⋃₀`, `𝒫`, `×ˢ`, `ᶜ`, `∆` | several | no |
+
+**Missing from the list: nine parts of the present surface.** The three
+primitives and the operations, the membership lemmas, the subset laws,
+the four predicates, the power set, the pair, the product, finite and
+infinite, covers. Notation is a tenth if "drop in" (Q584) includes it.
+
+**The structural point (Claude's finding, not confirmed).** The surface
+divides by how many spaces it speaks of.
+
+1. *One space `X`.* Operations, membership lemmas, subset and algebraic
+   laws, predicates, pair, `⋃ i` and `⋂ i` over an index type, `Family`,
+   `Finite`. All of it is definable from the three fields of
+   `SetInterface X S` and provable from them. A construction owes nothing
+   more. (`gUnion`, `gUnion_comm` compiled in `tmp/SetGeneric.lean`, Q581.)
+2. *Two or three spaces.* A collection is a set whose elements are sets
+   of `X`: it needs a second contract `SetInterface S C`. So do `⋃₀`,
+   `⋂₀`, `𝒫` and covers. `⋃ i ∈ J` needs a contract for sets of indices.
+   The product needs three and the ordered pair contract. (`gSUnion`
+   with two contracts compiled in the same file.)
+
+   For the typed set the second space is `Set (Set X)` and nothing is
+   owed. For ZFC over a set `A` (Q593) the elements are `Members A` and
+   the sets are `Subsets A`. A collection over `A` is a subset of the
+   power set `P` of `A`, and its elements are `Members P`, which is not
+   the type `Subsets A`. The two correspond by the Powerset axiom
+   (`x ∈ P ↔ x ⊆ A`). That correspondence is a fact the construction
+   owes, and `SetInterface` has no field for it. The product is the same
+   with Kuratowski pairs. Read from the definitions; not compiled.
+
+So the three fields are the whole contract for part 1. Part 2 needs an
+additional obligation that says how the spaces of one construction are
+related: for each space a power space, for each two spaces a product
+space.
+
+**Class.** In the reading of Q593 classes are outside the contract. Over
+one space with full comprehension every class of elements is a set, so
+`Class X` and `Set X` agree in every certified model; they differ only
+for `ZFCSet` as a whole. Read here as today's alias `Class X := Set X`.
+Not confirmed.
+
+**Not in the set layer today** (so not in the interface unless added):
+partition (the design document places it here; no declaration exists),
+pairwise disjoint, disjoint union, countable. Image, preimage and range
+are in `Aim/Functions` and `Aim/Relations` by rule; intervals belong to
+order. A subset used as a space of its own (the coercion of the spaces
+design of 7 December 2026) has no declaration yet.
+
+**Use outside the set layer** (files under `Aim/` outside `SetTheory`):
+`Nonempty` 13, `Collection` 12, `Finite` 11, `⋃₀`/`⋂₀` 7, pair or insert
+7, `Disjoint` 3, `×ˢ` 3, `𝒫` 2, `⋃ i` 2, `Family` 1, `∆` 0, `Covers` 0.
+
+**Status.** Inventory given. Nothing decided. Recorded under SET-008.

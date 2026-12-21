@@ -899,6 +899,16 @@ Listing an item does not authorize work on it in an unrelated task.
   `Constructions/ZFCSet/Satisfies/SetInterface.lean`, whose module
   comment still says the question is not settled; and what "drop in"
   means for SET-003.
+- **Scope of the interface, under discussion (21 December 2026).** The
+  user: "Lets determine exactly what the generic set interface will be.
+  It should have the index, collection, families, class as well as the
+  algebraic laws. Anything else I am missing?" The inventory of the
+  present surface and what the list leaves out is in working notes Q595.
+  Claude's finding, not confirmed: the surface divides into what follows
+  from the three fields over one space, and what joins two or three
+  spaces (collection, power set, union over a set of indices, product),
+  for which a construction owes one fact that `SetInterface` does not
+  state. Nothing decided.
 - **Context:** working notes Q580 to Q584 in
   [NOTES.md](Aim/Topology/Topology/NOTES.md). The design document still
   describes the layout of 29 November 2026 and is updated when this is
