@@ -28921,7 +28921,9 @@ No proof was written into the repository.
 
 **Status.** Answered. (⇐) is not started.
 
-### Q567. Model theory: the stubs removed, Marker's languages and structures written (20 December 2026)
+### Q570. Model theory: the stubs removed, Marker's languages and structures written (20 December 2026)
+
+(Entered as Q567 in commit `e993d03`; renumbered because another session used Q567 to Q569 the same day.)
 
 **Asked.** "Clean out ModelTheory and remove the files. Add new file
 LanguageStructure.lean Add these 2 definitions to it", with the text of
@@ -29114,7 +29116,9 @@ repository.
 
 **Status.** Answered.
 
-### Q568. Is model theory done in regular mathematics? (20 December 2026)
+### Q571. Is model theory done in regular mathematics? (20 December 2026)
+
+(Entered as Q568 in commit `d62e191`; renumbered for the same reason as Q570.)
 
 **Said first.** "There will be similar structures in logic for prop, fol,
 sol, as well as in proof theory. once they are all defined we will do some
