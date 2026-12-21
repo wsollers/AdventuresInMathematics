@@ -498,25 +498,121 @@ theorem sUnion_union {X : Type u} (C D : Collection X) :
 their intersections. -/
 theorem sInter_union {X : Type u} (C D : Collection X) :
     ⋂₀ (C ∪ D) = ⋂₀ C ∩ ⋂₀ D := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hxCD
+    rw [mem_sInter_iff] at hxCD
+    rw [mem_inter_iff]
+    constructor
+    . --
+      rw [mem_sInter_iff]
+      intro S hSC
+      have gg := hxCD S
+      rw [mem_union_iff] at gg
+      apply gg
+      left
+      exact hSC
+    . --
+      rw [mem_sInter_iff]
+      intro S hSD
+      have gg := hxCD S
+      apply gg
+      rw [mem_union_iff]
+      right
+      exact hSD
+  . --
+    intro hCiD
+    rw [mem_sInter_iff]
+    intro S hSCUD
+    rw [mem_inter_iff] at hCiD
+    rw [mem_sInter_iff] at hCiD
+    rw [mem_sInter_iff] at hCiD
+    have lhs := hCiD.1 S
+    have rhs := hCiD.2 S
+    rw [mem_union_iff] at hSCUD
+    rcases hSCUD with left | right
+    . --
+      exact (lhs left)
+    . --
+      exact (rhs right)
 
 -- ## Two indices
 
 /-- Two indexed unions can be taken in either order. -/
 theorem iUnion_comm {X : Type u} {I J : Type v} (F : I → J → Set X) :
     (⋃ i, ⋃ j, F i j) = (⋃ j, ⋃ i, F i j) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hU
+    rw [mem_iUnion_iff] at hU
+    obtain ⟨i, hJF⟩ := hU
+    rw [mem_iUnion_iff] at hJF
+    obtain ⟨j, hF⟩ := hJF
+    rw [mem_iUnion_iff]
+    refine ⟨j, ?_⟩
+    rw [mem_iUnion_iff]
+    refine ⟨i, ?_⟩
+    exact hF
+  . --
+    intro hU
+    rw [mem_iUnion_iff] at hU
+    obtain ⟨j, hIF⟩ := hU
+    rw [mem_iUnion_iff] at hIF
+    obtain ⟨i, hF⟩ := hIF
+    rw [mem_iUnion_iff]
+    refine ⟨i, ?_⟩
+    rw [mem_iUnion_iff]
+    refine ⟨j, ?_⟩
+    exact hF
 
 /-- Two indexed intersections can be taken in either order. -/
 theorem iInter_comm {X : Type u} {I J : Type v} (F : I → J → Set X) :
     (⋂ i, ⋂ j, F i j) = (⋂ j, ⋂ i, F i j) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hU
+    rw [mem_iInter_iff]
+    intro j
+    rw [mem_iInter_iff]
+    intro i
+    rw [mem_iInter_iff] at hU
+    have hU := hU i
+    rw [mem_iInter_iff] at hU
+    have hU := hU j
+    exact hU
+  . --
+    intro hU
+    rw [mem_iInter_iff]
+    intro j
+    rw [mem_iInter_iff]
+    intro i
+    rw [mem_iInter_iff] at hU
+    have hU := hU i
+    rw [mem_iInter_iff] at hU
+    have hU := hU j
+    exact hU
 
 /-- A union of intersections lies in the intersection of the unions. The
 reverse inclusion fails in general. -/
 theorem iUnion_iInter_subset {X : Type u} {I J : Type v} (F : I → J → Set X) :
     (⋃ i, ⋂ j, F i j) ⊆ (⋂ j, ⋃ i, F i j) := by
-  sorry
+  intro x
+  intro h
+  rw [mem_iUnion_iff] at h
+  obtain ⟨i, hJ⟩ := h
+  rw [mem_iInter_iff] at hJ
+
+  rw [mem_iInter_iff]
+  intro j
+  rw [mem_iUnion_iff]
+  have gg := hJ j
+  refine ⟨i, gg⟩
 
 end Set
 
