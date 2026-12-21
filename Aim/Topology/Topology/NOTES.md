@@ -31010,3 +31010,49 @@ Between the two: restate one file first, for example
 statements and proofs look like.
 
 **Status.** Explained. Nothing decided.
+
+### Q598. Outward `Set`, inward `SetInterface` with the minimum: opinions?
+
+**His words (21 December 2026).** "The outward facing interface will be
+called Set. Inwardly We will have SetInterface with the minimum Sets have
+to provide to be able to prove the theorems Set uses. Opinions?"
+
+**Claude's opinion.** Agreed. It is the arrangement the files already
+have, with one change that matters: the theorems of `Set` would be proved
+from `SetInterface`, so the certificates are used. Four remarks.
+
+1. **`Set X` has to stay a concrete type.** It cannot be a class that a
+   construction is substituted into. `Set` takes a type `X`. A ZFC space
+   is a set `A`, not a type (Q593), so ZFC cannot be a `Set X`. And over
+   one type the contract has one model up to isomorphism, so nothing
+   else could be substituted either. So "outward interface" means the
+   public surface: the type, the operations, the notation, the lemma
+   names. This is also what SET-003 compares with Mathlib. What ZFC gains
+   is the theorems, through the generic proofs, not a place behind `Set`.
+2. **The minimum is already the three fields.** Extensionality is needed
+   for any equality of sets. Comprehension over all predicates is needed
+   for `univ` and `ᶜ`: the weaker contract of Q582 (separation and union)
+   cannot define them. As long as `Set` keeps `univ` and `ᶜ`, nothing can
+   be removed. With the power space and product space of Q596 that is the
+   whole inward contract. The four derived operations now in the
+   `SetInterface` namespace (`subset`, `univ`, `iInter`, `interAll`) would
+   be replaced by the full generic set of operations.
+3. **The outward lemma names must survive.** Other subjects cite
+   `Set.mem_union_iff`, `Set.union_comm` and the rest by name (44 files
+   outside the set layer name a set type). A generic theorem needs a
+   different name or namespace. So each outward theorem becomes a
+   one-line citation of its generic theorem, or stays as a second proof.
+   The first makes `Set` use `SetInterface` literally. It moves his 286
+   proofs to the generic layer. At the typed set the generic union equals
+   the typed union by `rfl` (Q581), so such citations go through.
+4. **Not checked.** `Finite` is an inductive predicate on `Set X`. A
+   generic form over `∅` and `insert` should work; it was not tried.
+   Lean's search for `SetInterface ?X S` needed `X` named by hand once
+   (Q581); how often that happens across 381 statements is unknown until
+   one file is restated.
+
+**Recommendation.** Restate one file first (`Theorems/Algebra.lean`, 20
+theorems, none open) and look at the statements before committing the
+other files.
+
+**Status.** Opinion given. Not confirmed by him.

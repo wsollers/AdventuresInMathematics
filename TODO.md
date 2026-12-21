@@ -922,6 +922,14 @@ Listing an item does not authorize work on it in an unrelated task.
   space). Still open: the user's confirmation of the form; the ZFC
   product certificate, which needs the ordered pair theorem in ZFC; how
   `𝒫` finds its collection type when written generically.
+- **Names, stated by the user (21 December 2026).** "The outward facing
+  interface will be called Set. Inwardly We will have SetInterface with
+  the minimum Sets have to provide to be able to prove the theorems Set
+  uses. Opinions?" Claude's opinion is in working notes Q598: agreed;
+  `Set X` has to remain the concrete typed set, because a ZFC space is a
+  set and not a type; the minimum is the present three fields as long as
+  `univ` and `ᶜ` stay; the outward lemma names are kept as citations of
+  the generic theorems. Not confirmed by the user.
 - **Context:** working notes Q580 to Q584 in
   [NOTES.md](Aim/Topology/Topology/NOTES.md). The design document still
   describes the layout of 29 November 2026 and is updated when this is
