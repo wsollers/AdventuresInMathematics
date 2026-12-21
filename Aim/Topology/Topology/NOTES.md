@@ -29181,3 +29181,58 @@ relation and function files directly. Whether `LanguageStructure.lean`
 keeps the `Meta` names or writes `Set` is his to say; nothing was changed.
 
 **Status.** Answered. No Lean was changed.
+
+### Q572. Object language and metalanguage: where signature and sentence sit (20 December 2026)
+
+**Asked.** "I want to be clear. The object languages that we study are
+FOL. (others later) Like we could study the FOL of Equality. The FOL
+things like Signature, sentences etc,,, would be in metalanguage." With
+it, a pasted summary (source not named): first-order logic is the object
+studied; model theory is regular mathematics applied to it; an
+`L`-structure is a set with functions and relations; "true in `M`" is an
+ordinary mathematical definition.
+
+**Answer.** His statement is right, with one distinction to keep.
+
+A sentence has two sides.
+
+* What it says is said in the object language. `∀x ∀y (x + y = y + x)` is
+  written in the language of rings and speaks about the elements of
+  whatever structure it is read in.
+* The sentence as a thing (a finite string, or a tree, of symbols) is an
+  object of the metalanguage. So are the signature, the set of terms, the
+  set of formulas, and the definitions "term", "formula", "sentence",
+  "free variable".
+
+So "signature and sentences are in the metalanguage" is right in this
+sense: they are defined there and handled there as data. The sentence is
+mentioned in the metalanguage and used in the object language.
+
+In Lean the two never mix. In `Aim/ProofTheory/Formula.lean` the type
+`Formula` is a definition of the metalanguage, a term `α ⟶ β` of that
+type is a formula of the object language held as data, and
+`HKProvable (α ⟶ α)` is a statement of the metalanguage about it. The
+object language's `⟶` and Lean's own `→` are different symbols for that
+reason.
+
+**"The FOL of equality."** In Marker `=` is a logical symbol of every
+language, so the language whose only symbol is `=` is the one with no
+function, relation or constant symbols: his "language of pure sets",
+`L = ∅` (p. 8). It is `pureSetLanguage` in `tests/ModelTheory.lean`.
+
+**On the pasted summary (an opinion; nothing was decided from it).** It
+is accurate. Three points of precision:
+
+1. First-order logic is not one language. There is one first-order
+   language for each signature.
+2. "Standard ZFC" is the usual choice of metalanguage, not the only one.
+   Here it is Lean. Much of the syntax needs far less than ZFC.
+3. A structure has a nonempty universe and also an element for each
+   constant symbol (Definition 1.1.2).
+
+**A point that follows.** ZFC is itself a first-order theory, so set
+theory can be the mathematics one works in and also a theory one studies.
+These are two levels, not a circle: the set theory studied is data inside
+the set theory used.
+
+**Status.** Answered. No Lean was changed.
