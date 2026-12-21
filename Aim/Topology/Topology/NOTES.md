@@ -28880,3 +28880,43 @@ state. The same proof with the split moved ahead of `left` and `right`
 goes through for (⇒). No proof was written into the repository.
 
 **Status.** Answered. (⇐) is not started.
+
+### Q566. `sUnion_union`, second attempt: `rw [lhs]` and a rewrite with nothing to rewrite (20 December 2026)
+
+**Asked.** He pasted the proof again with no question. The case split now
+comes before `left` and `right` (Q565), and each case ends in `sorry`.
+
+**First case.** The state before `rw [lhs]`:
+
+```lean
+hSU : (hS ∈ C ∨ hS ∈ D) ∧ x ∈ hS
+lhs : hS ∈ C
+⊢ ∃ S, S ∈ C ∧ x ∈ S
+```
+
+The error: "Invalid rewrite argument: Expected an equality or iff proof
+or definition name, but `lhs` is a proof of `hS ∈ C`".
+
+`rw` replaces an expression by an equal or equivalent one, so it takes
+`=` or `↔`. `lhs` is a fact about one set; it says nothing is equal to
+anything. The goal is an existence statement, and it is proved by giving
+the set and the two facts about it. All three are in the context: `hS`,
+`lhs` and `hSU.2`. The first attempt had this step already, as
+`refine ⟨hS, ?_, hSU.2⟩`.
+
+**Second case.** After `right` the goal is `x ∈ ⋃₀ D`. The error: "Did
+not find an occurrence of the pattern `?m ∈ ?m ∪ ?m`". There is no `∪`
+left in the goal, so `Collection.mem_union_iff` has nothing to rewrite.
+The lemma that opens `⋃₀` is `mem_sUnion_iff`, as in the first case.
+After it the second case has the shape of the first, with `rhs` for
+`lhs`.
+
+**A smaller point.** In the first case `rw [mem_sUnion_iff]` comes before
+`left`, so it rewrites the `C` side of a disjunction and leaves the `D`
+side alone. It works. `left` first, then the rewrite, leaves one `⋃₀` in
+the goal and no doubt about which one is rewritten.
+
+**Checked.** Compiled in a scratch file to read the states and errors.
+No proof was written into the repository.
+
+**Status.** Answered. (⇐) is not started.
