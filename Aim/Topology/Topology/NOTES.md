@@ -30406,8 +30406,8 @@ files as they stand, no `sorry`, no error:
 - `Class.univ`, `Cᶜ` and `Class.compl_union` apply to classes of ZFC
   sets as written;
 - `(Class.univ : Class ZFCSet).IsProper` is a well-formed statement. It
-  is Enderton's Theorem 2A (p. 22 by his numbering of chapter 2; cited on
-  p. 10). Not proved here;
+  is Enderton's Theorem 2A, "There is no set to which every set
+  belongs" (ch. 2 › Axioms, p. 22, PDF 32, lines 5–7). Not proved here;
 - `extension` is one-to-one, from `Extensionality`;
 - `extension (⋃ {A, B}) = extension A ∪ extension B`, from `Union` and
   `mem_pair`;
@@ -30440,9 +30440,6 @@ axiomatic construction, and both can stand:
 | `univ` | the class of all sets, proper | `U`, a set |
 | Needs | nothing new | Tarski's axiom, on `TGSet` |
 | State | compiles today | nothing written |
-
-**Enderton page not checked:** the page number of Theorem 2A itself was
-not read today; p. 10 says only that the theorem is 2A.
 
 **Backlog.** SET-008, "Open", carries his sentence and this choice.
 
