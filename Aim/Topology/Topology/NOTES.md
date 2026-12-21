@@ -29338,3 +29338,20 @@ in normal structures.
 
 **Status.** Recorded. The interface between the syntax side and model and
 proof theory is not started, as he said.
+
+### Q575. Why `MetaSet` is the project's `Set` (20 December 2026)
+
+**Said.** "The use of our Set as the Meta set is just a time saver to
+prevent us from having yet another implementation of a set".
+
+**Recorded as his reason.** It agrees with `Aim/MetaLanguage/Set.lean`:
+`MetaSet X` is the typed set `Set X` under a second name, borrowed while
+borrowing is safe.
+
+**What follows.** This settles the question left open in Q571: the logic
+layers, `Aim/ModelTheory` among them, keep writing `MetaSet`. The name
+marks the place where a separate implementation would go; the set behind
+it is the regular one, with all its lemmas. `LanguageStructure.lean` is
+left as it is.
+
+**Status.** Recorded. No Lean was changed.
