@@ -29450,3 +29450,81 @@ file: where a "there exists" is in a hypothesis, `obtain` does the job.
 this state. Nothing was written into the repository.
 
 **Status.** Answered.
+
+### Q578. The axiom of infinity: `{a}` and `a ∪ {a}` do not exist yet in `ZFCSet` (21 December 2026)
+
+**Asked.** He replaced the placeholder for axiom 7 in
+`Aim/SetTheory/Constructions/ZFCSet/ZFCSet.lean` with
+
+```lean
+axiom Infinity : ∃ I : ZFCSet, ∅ ∈ I ∧ ∀ a : ZFCSet, a ∈ I → a ∪ {a} ∈ I
+```
+
+and pasted the error:
+
+```
+overloaded, errors
+  failed to synthesize instance of type class
+    Singleton ZFCSet ZFCSet
+  invalid {...} notation, structure type expected
+    ZFCSet
+```
+
+**Answer.** The statement is Enderton's. The file does not yet say what
+`{a}` and `∪` mean for a `ZFCSet`. There are two errors, and he pasted
+the first.
+
+1. `{a}`, column 65. His notation on line 79 is `{A, B}`, with a comma:
+   it matches two terms only. So `{a}` is read by Lean's own braces,
+   which have two meanings, and Lean tries both ("overloaded").
+   - The singleton `{a}`, which asks the type for an instance of
+     `Singleton`. `ZFCSet` has none.
+   - A structure written by its fields, `{ a }`. `ZFCSet` is not a
+     structure.
+2. `∪`, column 61, reported after the first:
+   `failed to synthesize _root_.Union ZFCSet`. The file has the union of
+   one set, `⋃ A` (axiom 4), and no union of two sets.
+
+`∅ ∈ I` is accepted, because line 55 gives `ZFCSet` the empty set as an
+instance of `EmptyCollection`.
+
+**Both sets are already available from his axioms** (Enderton, p. 19 and
+p. 21: the singleton is the pair of `a` with itself, and `a ∪ b` is the
+union of the pair `{a, b}`).
+
+| Wanted | From the axioms | In his notation |
+|---|---|---|
+| `{a}` | Pairing, with both terms `a` | `{a, a}` |
+| `A ∪ B` | Union applied to the pair | `⋃ {A, B}` |
+| `a ∪ {a}` | both | `⋃ {a, {a, a}}` |
+
+**Three ways to write the axiom; each compiled in a scratch copy of his
+file.** The choice is his.
+
+1. No new declaration: `⋃ {a, {a, a}} ∈ I` in place of `a ∪ {a} ∈ I`.
+2. Name the successor first (Enderton writes `a⁺`, p. 68):
+   a definition `ZFCSet.succ a := ⋃ {a, {a, a}}`, then `a.succ ∈ I`.
+3. Teach Lean the two notations, and keep the axiom as he wrote it: an
+   instance of `Singleton ZFCSet ZFCSet` that returns `ZFCSet.pair a a`,
+   and an instance of the union class that returns `⋃ {A, B}`. Both are
+   `noncomputable`, because `ZFCSet.pair` is.
+
+**A trap in way 3.** His axiom 4 is named `Union`, inside
+`namespace Aim`. So in this file the name `Union` is his axiom
+`Aim.Union`, and it hides Lean's class `Union`. Writing
+`instance : Union ZFCSet` fails with "Application type mismatch". The
+class has to be written `_root_.Union ZFCSet`. The same holds for any
+axiom named after a Lean class; `Powerset`, `Pairing`, `Separation` and
+`Extensionality` do not collide with one today.
+
+**Checked.** `lake env lean` on his file reproduces both errors. In
+scratch copies: `{a, a}` alone removes the first error and leaves the
+second; ways 1, 2 and 3 compile. With way 3, `({a} : ZFCSet) = {a, a}`
+holds by `rfl`, `x ∈ {a} ↔ x = a` follows from `mem_pair`, and
+`x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B` follows from his axiom `Union` and
+`mem_pair`; his pair notation `{one, two}` still works beside the
+`Singleton` instance. Nothing was written into the repository except
+this entry. His file is uncommitted and does not build until the axiom
+is changed.
+
+**Status.** Answered. His to choose: way 1, 2 or 3.
