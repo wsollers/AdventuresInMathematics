@@ -29910,3 +29910,54 @@ constructions, and the subsets-of-`A` instance. Nothing was written under
 
 **Status.** Answered. Which way to go (Q581) is still his to say; the
 two-layer contract is Claude's sketch, not a decision.
+
+### Q583. His design: an external set interface, an internal one for implementations, and one more for the typed set (21 December 2026)
+
+**Said.** "Dont take the current SetInterface as gospel. The new external
+facing set interface will be identical to what we have. We then have an
+internal set interface that impls must satisfy, in addition to a lean
+typed set that type set must satisfy. Make sense?"
+
+**Claude's reading, three parts.**
+
+| Part | What it is | Who meets it |
+|---|---|---|
+| External interface | what other subjects see today, unchanged: `Set X`, `∈`, `⊆`, `∅`, `∪`, `∩`, `\`, `ᶜ`, `univ`, `⋃`, `⋂`, the membership lemmas and the theorem names | consumers use it; they see no change |
+| Internal interface | the contract an implementation must satisfy; free to differ from today's `SetInterface` | typed set, `ZFCSet`, later NBG and TG |
+| Typed-set interface | one more contract, for the typed set only | the typed set |
+
+**It makes sense, and it is the two layers of Q582 with a face on them.**
+The internal interface is the core (`∈`, extensionality, `∅`, separation,
+`∪`). The theorems of `SetTheory` are proved from it, once. The external
+names stay because `Aim.Set` gets those theorems through its instance.
+
+**One consequence to hold on to.** The external interface is larger than
+anything the internal one can prove. `univ`, `ᶜ`, the absolute De Morgan
+laws and `⋃ i, F i` over an index type need a set from an arbitrary
+predicate. `ZFCSet` cannot give one (Q582). So:
+
+- the shared part of the external surface comes from the internal
+  interface, and `ZFCSet` gets it;
+- the rest comes from the third part, and only the typed set (and the
+  subsets of one ZFC set) gets it.
+
+`ZFCSet` meeting the internal interface therefore does not make it a
+drop-in behind the whole external one.
+
+**Not clear in the third part.** "a lean typed set that type set must
+satisfy" reads two ways:
+
+1. a contract with full comprehension, for typed sets, which is today's
+   `SetInterface` in a new role. This is the reading above.
+2. agreement of `Aim.Set` with Lean's own typed set. Core Lean has none;
+   the nearest is Mathlib's `Set`, and that comparison is SET-003 in
+   `validation/mathlib`.
+
+Both can hold together.
+
+**Still to choose in the internal interface.** Whether the pair
+`{a, b}`, `⋃₀`, `⋂₀` and `𝒫` are fields. The last three relate sets to
+collections: one type in ZFC, two in the typed set.
+
+**Status.** His design, stated. Claude's reading of the third part is not
+confirmed. No file under `Aim/` and no design document changed.
