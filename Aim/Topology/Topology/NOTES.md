@@ -30445,3 +30445,55 @@ axiomatic construction, and both can stand:
 
 **Status.** His remark, recorded. Which candidate, or both, is his to
 say. No file under `Aim/` changed.
+
+### Q590. His remark: "Lean stops russell by syntax. Zfc stops it by a rule in the language." (21 December 2026)
+
+**Said** after Q589: "This seems silly. Lean stops russell by syntax. Zfc
+stops it by a rule in the language."
+
+**The remark is right, with one adjustment on each side.**
+
+| | Where Russell is stopped | What happens to `x ∉ x` |
+|---|---|---|
+| Lean, typed set | in the language: the typing rules | it cannot be written. For `s : Set α`, `s ∈ s` asks for `Membership (Set α) (Set α)` and there is none (Q587, point 4) |
+| ZFC | in the axioms, not the language | it is an ordinary formula. His own `isNotSelfMember` is `fun x => x ∉ x`, and it compiles. What is missing is an axiom giving the set `{x | x ∉ x}`: axiom 6 gives only `{x ∈ A | x ∉ x}` |
+
+So for Lean "by syntax" is right if typing counts as syntax, which in
+type theory it does: an ill-typed expression is not an expression. For
+ZFC it is not a rule of the language. The language allows the sentence;
+the theory declines to supply the set.
+
+**These are the two original answers to the paradox,** both from 1908:
+Russell's theory of types and Zermelo's axioms. Lean descends from the
+first, ZFC is the second. (General knowledge; not looked up today.)
+
+**It is not silly, because each answer costs something different.**
+
+| | Typed set | ZFC |
+|---|---|---|
+| Keeps | a set from every predicate; `univ`; `ᶜ` | one kind of object: an element of a set is a set |
+| Gives up | mixing levels. `A ∪ {A}` cannot be written: `A : Set X` and `{A} : Set (Set X)` | a set from every predicate; `univ`; `ᶜ` |
+
+The second row is why his axiom 7, with the successor `a ∪ {a}`, has no
+typed counterpart, and why the typed `univ` has no ZFC counterpart.
+
+**What this does to the design.** The remark is the whole reason for the
+two layers of Q582, said in one line:
+
+- the internal interface is what both answers keep: `∈`,
+  extensionality, `∅`, `∪`, separation;
+- comprehension, `univ` and `ᶜ` belong to the typed answer only;
+- `x ∈ x`-shaped constructions (successor, `⋃` of a set, iterated `𝒫` in
+  one type) belong to the ZFC answer only.
+
+Classes (Q589) are the typed answer laid over ZFC: `Class ZFCSet` is a
+Lean predicate, so Lean's typing is what keeps the class of all sets from
+being a member of itself. A universe (Q585) is the ZFC answer to the same
+need: one more axiom.
+
+**If "silly" means the effort of forcing `univ` onto ZFC,** Claude
+agrees: nothing requires it. Each construction can certify what it has by
+nature, and the shared contract can be the common part only.
+
+**Status.** His remark, recorded. No decision taken; no file under
+`Aim/` changed.
