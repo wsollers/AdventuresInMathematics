@@ -30941,3 +30941,72 @@ added.
 
 **Status.** Decided. `Family.mem_range_iff` is open in his working copy
 (Q579).
+
+### Q597. What do "finding the collection type" and "restating the set theorems" mean?
+
+**His words (21 December 2026).** "Explain:" followed by the two open
+points of Q596: that `𝒫 A` written generically does not determine `C`
+from `S`, and that restating the set theorems over the contracts is
+undecided.
+
+**1. Finding the collection type.** For the typed set, `𝒫 A` has a type
+Lean computes: if `A : Set X` then `𝒫 A : Set (Set X)`. In the generic
+form `A : S`, and `𝒫 A : C` for some type `C` with `SetInterface S C`.
+Nothing in `A` says which `C`. In `⋃₀ 𝒫 A = A` the type `C` occurs only
+in the middle, so neither side fixes it.
+
+Lean's answer, compiled in `tmp/SetPowerFind.lean`:
+"typeclass instance problem is stuck `SetInterface S ?m`".
+
+Lean already solves the same problem in the other direction. `Membership`
+marks the element type as an output, so the set type `S` determines `X`.
+Here the set type must determine the collection type. Three ways:
+
+- name `C` at each use, `(C := ...)`, as the scratch file of Q596 does;
+- a class with no laws that points from `S` to `C`,
+  `class CollectionType (S) (C : outParam _)`, with one instance per
+  construction. Compiled: the generic statement `⋃₀ 𝒫 A = A` then
+  elaborates with nothing named, and for the typed set `𝒫 A` equals the
+  typed power set by `rfl`;
+- make the collection type a function of the space inside the contract.
+
+The second is the smallest. It is a new class, so "no new class" in Q596
+holds for the laws only: a pointer with no laws is still needed for
+notation. The product has the same problem (pair type and set-of-pairs
+type from the two spaces).
+
+**2. Restating the set theorems.** Today each theorem of the set layer is
+about the concrete set:
+
+    theorem union_comm {X : Type u} (S T : Set X) : S ∪ T = T ∪ S
+
+Its proof cites the membership lemmas of `Aim.Set`. It never mentions
+`SetInterface`, so no certificate is used by it. This is the complaint of
+Q581. Restated over the contract it would read:
+
+    theorem union_comm {X : Type u} {S : Type v}
+        [Membership X S] [SetInterface X S] (A B : S) : A ∪ B = B ∪ A
+
+It is then proved once from the three fields and holds for the typed set
+and for ZFC over a set, each through its certificate.
+
+What restating costs:
+
+- the operations (`∪ ∩ \ ᶜ ⋃ ...`) are defined once from `ofPredicate`
+  for any certified `S`, and the 16 membership lemmas are proved once
+  from `mem_ofPredicate`. The other proofs cite those lemmas already, so
+  they carry over with the same steps;
+- every statement gains `{S} [Membership X S] [SetInterface X S]`, and
+  the statements about collections and products gain the further types;
+- 381 theorems in the set layer are affected, 286 of them proved by him;
+- other subjects keep writing `Aim.Set X`. Their statements do not
+  change: `Aim.Set` receives the generic theorems through its instance.
+
+What not restating costs: the certificates stay proofs that nothing
+uses, and each ZFC fact is proved separately in ZFC.
+
+Between the two: restate one file first, for example
+`Theorems/Algebra.lean` (20 theorems, none open), and see what the
+statements and proofs look like.
+
+**Status.** Explained. Nothing decided.
