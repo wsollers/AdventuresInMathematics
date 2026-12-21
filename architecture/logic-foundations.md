@@ -252,9 +252,14 @@ the identity of the metalanguage is Lean's `=`.
 | `Aim/ModelTheory` | homomorphisms, embeddings, substructures, elementary equivalence, compactness and its uses, categoricity |
 | `Aim/ProofTheory` | natural deduction and sequent calculus, their equivalence with the Hilbert calculus, normalization, cut elimination |
 
-The stubs `ModelTheory/Language.lean`, `ModelTheory/Structure.lean` and
-`ModelTheory/Satisfaction.lean` claim material that the logic layer owns.
-They are folded in when the corresponding stage starts. A fourth stub,
+The stubs `ModelTheory/Language.lean`, `ModelTheory/Structure.lean`,
+`ModelTheory/Satisfaction.lean` and `ModelTheory/Completeness.lean` were
+removed on 20 December 2026 at the user's request, and
+`ModelTheory/LanguageStructure.lean` was added with `Language` and
+`Language.Structure` after Marker's *Model Theory*, Definitions 1.1.1 and
+1.1.2. The table above gives languages and structures to `Aim/Logic`;
+whether the logic layer uses Marker's two definitions or its own is not
+decided. A further stub,
 `ProofTheory/Syntax.lean`, was removed on 20 December 2026, when the
 `Aim/ProofTheory` stubs were replaced by placeholders for the systems HK, LK,
 LK* and LJ of Ono's *Proof Theory and Algebra in Logic*. Files are created only when they have a first definition, and

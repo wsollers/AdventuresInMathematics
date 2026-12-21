@@ -148,11 +148,8 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/ProofTheory/LKStarAxiomSchemes.lean`](Aim/ProofTheory/LKStarAxiomSchemes.lean) — The invertible sequent system $\mathsf{LK}^*$: initial sequents and rules.
    - [`Aim/ProofTheory/LJAxiomSchemes.lean`](Aim/ProofTheory/LJAxiomSchemes.lean) — The sequent system $\mathsf{LJ}$ for intuitionistic logic: initial sequents and rules.
    - [`Aim/ProofTheory/ProofTheoryAggregator.lean`](Aim/ProofTheory/ProofTheoryAggregator.lean) — Aggregator.
-14. **Model Theory** (`namespace Aim.ModelTheory`)
-   - [`Aim/ModelTheory/Language.lean`](Aim/ModelTheory/Language.lean) — First-order signatures and languages $\mathcal{L}$.
-   - [`Aim/ModelTheory/Structure.lean`](Aim/ModelTheory/Structure.lean) — $\mathcal{L}$-structures $\mathfrak{M}$, embeddings, and isomorphisms.
-   - [`Aim/ModelTheory/Satisfaction.lean`](Aim/ModelTheory/Satisfaction.lean) — Tarski's truth definition ($\mathfrak{M} \models \varphi$) and Soundness.
-   - [`Aim/ModelTheory/Completeness.lean`](Aim/ModelTheory/Completeness.lean) — Henkin construction, Gödel's Completeness Theorem, and Compactness.
+14. **Model Theory** (after Marker, *Model Theory: An Introduction*)
+   - [`Aim/ModelTheory/LanguageStructure.lean`](Aim/ModelTheory/LanguageStructure.lean) — Languages and their structures (Definitions 1.1.1 and 1.1.2).
    - [`Aim/ModelTheory/ModelTheoryAggregator.lean`](Aim/ModelTheory/ModelTheoryAggregator.lean) — Aggregator.
 15. **Metric Spaces** (declarations in `namespace Aim`; the type's own operations will be in `Aim.MetricSpace`)
    - [`Aim/MetricSpaces/Metric/Metric.lean`](Aim/MetricSpaces/Metric/Metric.lean) — What a metric is, the theorems that hold for every metric, and examples of metrics. It does not depend on topology. The first definitions are being written.

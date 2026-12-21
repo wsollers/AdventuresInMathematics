@@ -28920,3 +28920,67 @@ the goal and no doubt about which one is rewritten.
 No proof was written into the repository.
 
 **Status.** Answered. (⇐) is not started.
+
+### Q567. Model theory: the stubs removed, Marker's languages and structures written (20 December 2026)
+
+**Asked.** "Clean out ModelTheory and remove the files. Add new file
+LanguageStructure.lean Add these 2 definitions to it", with the text of
+Definitions 1.1.1 and 1.1.2, "from 'Moedl Theory' by Marker".
+
+**Source checked.** David Marker, *Model Theory: An Introduction*
+(Springer, 2002), §1.1 "Languages and Structures", p. 8 (PDF 17). The
+pasted text agrees with the page.
+
+**Removed.** `Aim/ModelTheory/Language.lean`, `Structure.lean`,
+`Satisfaction.lean` and `Completeness.lean`. Each held a docstring and an
+empty `namespace Aim.ModelTheory`; no declaration was lost.
+
+**Written.** `Aim/ModelTheory/LanguageStructure.lean`, in `namespace Aim`:
+
+| Marker | Lean |
+| --- | --- |
+| a language `L` | `L : Language` |
+| the sets `F`, `R`, `C` | `L.FunctionSymbol`, `L.RelationSymbol`, `L.ConstantSymbol` |
+| `n_f`, `n_R` | `L.functionArity f`, `L.relationArity r` |
+| "positive integers" | `L.functionArity_pos`, `L.relationArity_pos` |
+| an `L`-structure | a term of `L.Structure` |
+| the nonempty set `M` | `Universe`, `universe_nonempty` |
+| `f^M : M^{n_f} → M` | `functionInterpretation f` |
+| `R^M ⊆ M^{n_R}` | `relationInterpretation r` |
+| `c^M ∈ M` | `constantInterpretation c` |
+
+`Mⁿ` is `MetaTuple Universe n` and a subset of it is a `MetaSet`, the two
+types that `Aim/MetaLanguage` keeps for the logic layers.
+`tests/ModelTheory.lean` writes three of the book's languages (pure sets,
+graphs, `{·, e}`) and three structures, among them Marker's `(ℕ, +, 0)`.
+
+**Choices that are mine, not his.**
+
+1. The sets of the book are types, and the universe is a field of the
+   structure, as the book has it. Mathlib puts the structure on the type
+   as a class.
+2. The number of places is a function on the symbols, as the book has it.
+   Mathlib has one type of symbols for each number of places.
+3. Positivity is a pair of proof fields beside a `Nat`.
+4. The field names, and `r` for the book's relation symbol `R`.
+5. `Language.Structure`, so that `L.Structure` reads as "`L`-structure".
+
+**Trouble met in Lean.** With choice 2 the length of a tuple is
+`L.functionArity f`, not a numeral. In the test file `t 0` failed with
+"failed to synthesize OfNat (Fin (graphLanguage.relationArity x✝)) 0":
+Lean looks for the numeral `0` in `Fin (...)` without opening the
+definition of `graphLanguage`. Declaring the example languages with
+`abbrev`, which Lean does open, cured it. For the same reason
+`natAddZero.Universe` is not seen to be `Nat` unless a numeral is written
+`(5 : Nat)`.
+
+**Not in agreement with the design note.** `architecture/logic-foundations.md`
+gives languages and structures to `Aim/Logic`. The note and
+`Aim/Logic/logic-todo.md` now record that Marker's two definitions are in
+`Aim/ModelTheory` and that which the logic layer uses is not decided.
+
+**Checked.** `lake build`, `lake env lean tests/ModelTheory.lean` and
+`python scripts/check_conventions.py`; results in the commit.
+
+**Status.** Done as asked. Definition 1.1.3 (embeddings) and what follows
+are not started.

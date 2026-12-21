@@ -59,12 +59,15 @@ Source: Enderton ch. 2.
 
 - [ ] `Predicate.lean` becomes `FirstOrder/Syntax.lean`: languages
       (signatures), terms, formulas, free variables, substitution.
-- [ ] Fold in the two other stubs that claim the same material:
-      `ModelTheory/Language.lean` and `ModelTheory/Structure.lean`.
-      First-order syntax should be defined once. (A third stub,
-      `ProofTheory/Syntax.lean`, was removed on 20 December 2026.)
-- [ ] `Semantics.lean`: structures, assignments, satisfaction
-      (from `ModelTheory/Satisfaction.lean`).
+- [ ] First-order syntax should be defined once. The stubs that claimed
+      the same material were removed on 20 December 2026:
+      `ModelTheory/Language.lean`, `ModelTheory/Structure.lean` and
+      `ProofTheory/Syntax.lean`. Since that day
+      `ModelTheory/LanguageStructure.lean` defines `Language` and
+      `Language.Structure` after Marker, Definitions 1.1.1 and 1.1.2.
+      Whether this stage uses those two or its own is not decided.
+- [ ] `Semantics.lean`: structures, assignments, satisfaction. (The stub
+      `ModelTheory/Satisfaction.lean` was removed on 20 December 2026.)
 - [ ] `Proof.lean`: one calculus first (Enderton's Hilbert system). The other
       calculi in `ProofTheory/` stay there as alternatives.
 - [ ] Object-language equality: the `=` symbol and its axioms live here.

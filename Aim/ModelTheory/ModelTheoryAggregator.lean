@@ -1,13 +1,12 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.ModelTheory.Language
-import Aim.ModelTheory.Structure
-import Aim.ModelTheory.Satisfaction
-import Aim.ModelTheory.Completeness
+import Aim.ModelTheory.LanguageStructure
 
 /-!
-# Model Theory Module Aggregator
+# Model theory
 
-Exports first-order languages, structures, Tarski satisfaction, and completeness/compactness.
+Source: David Marker, *Model Theory: An Introduction* (Springer, 2002).
+
+* `LanguageStructure`: languages and structures, Definitions 1.1.1 and 1.1.2.
 -/

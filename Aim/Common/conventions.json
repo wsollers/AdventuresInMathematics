@@ -113,6 +113,16 @@
       "note": "in `Aim/ProofTheory`; a function from the numbers of the propositional variables to the truth values"
     },
     {
+      "letters": "L",
+      "stands_for": "a language",
+      "note": "in `Aim/ModelTheory`, as Marker writes it: the function, relation and constant symbols with their numbers of places"
+    },
+    {
+      "letters": "f, r, c",
+      "stands_for": "a function symbol, a relation symbol, a constant symbol",
+      "note": "in `Aim/ModelTheory`; Marker writes a relation symbol as `R`, but a symbol is an element of the set of relation symbols, so lowercase"
+    },
+    {
       "letters": "h, hab, hx",
       "stands_for": "a hypothesis",
       "note": "names of proofs begin with h"
