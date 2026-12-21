@@ -29236,3 +29236,58 @@ These are two levels, not a circle: the set theory studied is data inside
 the set theory used.
 
 **Status.** Answered. No Lean was changed.
+
+### Q573. Model theory and proof theory over the same language; typed sets, not ZFC sets (20 December 2026)
+
+**Said.** "Yes, our regular mathimatics uses our typed set. not the zfc
+set." With it, a pasted comparison (source not named): model theory and
+proof theory are both done in regular mathematics and attach different
+things to the same first-order language; model theory builds structures
+and studies `M ⊨ φ` and `T ⊨ φ`, proof theory builds derivations and
+studies `T ⊢ φ`; Gödel's completeness theorem, `T ⊢ φ ⇔ T ⊨ φ`, joins
+them.
+
+**His statement.** Right. In this repository the regular mathematics is
+Lean with the project's typed set `Set X`. `MetaSet X`, which
+`LanguageStructure.lean` uses, is that same typed set under a second name.
+
+**What the typed set changes, where the paste says "ZFC".**
+
+1. The universe of a structure is a type, not a set. Its elements all
+   have that one type.
+2. Formulas and derivations are terms of inductive types (`Formula`,
+   `HKProvable`), not sets of strings. Induction on formulas and on proofs
+   is the induction Lean gives with the type.
+3. "True in every structure" ranges over the structures of one universe
+   level (`Language.Structure.{u, v}`), where ZFC ranges over a proper
+   class. The level has to be named when `T ⊨ φ` is defined.
+4. Two universes of different types have no union. Where a book takes the
+   union of a chain of structures, Lean needs a common type first.
+5. No cardinals or ordinals are defined under `Aim/` (searched today), and
+   the paste's model-theoretic tools need them.
+
+**On the paste (an opinion; nothing was decided from it).** The picture is
+accurate: same language, a semantic object on one side, a syntactic one on
+the other, and theorems of regular mathematics joining them. Points of
+precision:
+
+1. The axioms `T` are not part of the language. A language is a
+   signature; a theory is a set of its sentences, chosen separately.
+2. "Usually weak fragments" overstates it. Proof-theoretic arguments are
+   about finite objects and many can be carried out in weak systems, which
+   is the point of asking for them in consistency proofs. But the ordinal
+   analysis the paste lists as a tool uses induction beyond the theory it
+   analyses.
+3. The completeness theorem is two theorems. `T ⊢ φ ⇒ T ⊨ φ` is
+   soundness, by induction on the proof. `T ⊨ φ ⇒ T ⊢ φ` is completeness,
+   and builds a structure.
+4. The example is right: `(ℤ, +, 0)` satisfies `∀x (x · e = x)` when `·`
+   is read as `+` and `e` as `0`.
+
+**Where he already stands on this bridge.** Ono's chapter 1 is
+propositional, so the semantic side is a truth assignment, not a
+structure. Lemma 1.1, his stub `HKProvable.isTautology` in
+`Aim/ProofTheory/HKTheorems.lean`, is the soundness half for HK:
+everything provable in HK is a tautology.
+
+**Status.** Answered. No Lean was changed.
