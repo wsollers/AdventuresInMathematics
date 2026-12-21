@@ -30701,3 +30701,63 @@ open.
 3. What "drop in" means for the Mathlib comparison (Q584).
 
 **Status.** Decided, recorded. No file under `Aim/` changed.
+
+### Q594. How did lra-lean handle the universe and the absolute complement?
+
+**His words (21 December 2026).** "how did lra-lean handle the universe
+and absolut complement"
+
+**Answer.** Read in `F:\repos\lra-lean` at commit 1ad9f637 (30 October
+2026), folder `LRA/Set`. It made them optional capabilities. Nothing was
+built from a Grothendieck universe.
+
+1. **The interface is split into many small classes**, not one contract.
+   The universal set and the complement are two operation classes,
+   `HasUniversal` (notation `𝒰`) and `HasComplement` (notation `ᶜ`), in
+   `Interface/Definitions/Operations.lean`. Their laws are two more
+   classes: `UniversalMembershipLaws` (`x ∈ 𝒰`, and `x ∈ Aᶜ ↔ x ∉ A`) in
+   `Interface/Laws/Membership.lean`, and `ComplementLaws` (ten equations:
+   double complement, De Morgan, `A ∪ Aᶜ = 𝒰`, ...) in
+   `Interface/Laws/Complement.lean`.
+2. **Only the predicate sets instantiate them.** `TypeSet α` and Mathlib's
+   `Set α` have `HasUniversal`, `HasComplement`, `UniversalMembershipLaws`
+   and `ComplementLaws` instances. `𝒰` there is all of the type `α`.
+3. **`ZFCSet` and `TGSet` do not.** Their `Instances.lean` give `∪`, `∩`,
+   `⊆`, `∅`, `\`, symmetric difference, separation, power set, union and
+   intersection of a collection. There is no `𝒰` and no `ᶜ`. The
+   complement is relative only (`IsRelativeComplementOf A B D`,
+   `TheRelativeComplement`, used as `\`). Here `Element` and `SetObject`
+   are both the whole type (`ExtensionalityLaw Set Set`), so this is
+   `ZFCSet` as a whole, the reading of Q582, not the per-set reading
+   decided in Q593.
+4. **NBG claims none of the generic classes.** `NBGSet/Satisfy_Generic.lean`
+   is a comment only.
+5. **The universe axiom is separate from `𝒰`.** `TGSet` has the axiom
+   `GrothendieckUniverse (A : TGSet)`: every set `A` lies in some set `U`
+   that is transitive and closed under power set, images and unions of
+   families indexed in `U`. There is also a class
+   `GrothendieckUniverseAxiom` and a file `Satisfy_ZFC.lean` showing that a
+   universe is a model of ZFC. No `HasUniversal` instance is made from a
+   universe `U`. So the axiom of universes was never used to supply the
+   universal set of the interface.
+6. **Classes.** `SetClass α := α → Prop` with `Universal` and `Complement`
+   defined on it. This is where "the class of all sets" and an absolute
+   complement exist, as in `Aim/SetTheory/Class.lean`.
+
+**What it cost.** A consumer that needs the universal set can run only on
+predicate sets. `LRA/Order/Bounds/BoundSets/Definition.lean` defines
+`UpperBounds` as separation from `𝒰`, so it requires `[HasUniversal
+SetObject]`, and neither `ZFCSet` nor `TGSet` can be passed to it. The
+working set type of the other subjects is `LRA_Set α := _root_.Set α`
+(Mathlib's, `Interop/Switch.lean`, 33 files).
+
+**Not verified.** The instance proofs in every `Satisfy_Generic.lean` read
+are `sorry` (ZFCSet 12, TGSet 13, TypeSet 16, Mathlib predicate set 16).
+Nothing was built; the repository was read only.
+
+**Comparison with Q593 (Claude's reading).** lra-lean compared a type with
+all of `ZFCSet`, found that ZFC has no `𝒰`, and made `𝒰` optional. Q593
+compares a type with one ZFC set `A`, so ZFC supplies `𝒰 = A` and the
+contract stays whole.
+
+**Status.** Answered. Nothing decided or changed.
