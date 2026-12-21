@@ -29291,3 +29291,50 @@ structure. Lemma 1.1, his stub `HKProvable.isTautology` in
 everything provable in HK is a tautology.
 
 **Status.** Answered. No Lean was changed.
+
+### Q574. The layering: propositional, first-order, first-order with equality; `=` is not there by default (20 December 2026)
+
+**Said.** "Yes. FOL will be defined as Prop Logic Plus. FOL -w- Equality
+will be defined as FOL + Equality axioms. etc... That side is meta
+language. Sort of Pure syntax. Then we study that with model and proof
+theory. So they will have to agree at some point on the interface. but
+that isn't necessarily a today thing. We will differ from marker in that
+we will be honest and note that FOL doesn't have = by default. the symbol
+etc... has to be added. Then moving forward FOL-w- equality will agree."
+
+**Recorded as his decision.** It restates what
+`architecture/logic-foundations.md` already holds from 29 November 2026:
+the extension table ("Propositional → first-order", "First-order → with
+equality") and decision 3 ("Equality is a binary relation symbol of the
+language, read in normal structures"). Nothing in the design note needed
+changing.
+
+**Checked in Marker.** Definitions 1.1.1 and 1.1.2 (p. 8) do not mention
+`=`. It enters on p. 9, before Definition 1.1.4: formulas are built from
+the symbols of `L`, the variables, "the equality symbol =", the
+connectives and the quantifiers. So the two definitions in
+`LanguageStructure.lean` are as they should be, and the difference from
+Marker begins at his formulas and at satisfaction.
+
+**Written.** A section "Equality" in the docstring of
+`Aim/ModelTheory/LanguageStructure.lean`, saying that a language here has
+no equality symbol unless one is added, and that the book does otherwise.
+No declaration was changed.
+
+**What "will agree" costs (mathematics, for when the interface is
+done).** With `=` as a relation symbol and axioms, a structure may read
+`=` as a relation that satisfies the axioms without being identity: two
+different elements may be "equal". Marker's structures always read `=` as
+identity. Structures that do so are called normal. The two sides agree
+through one theorem: from a structure satisfying the equality axioms,
+identifying the elements that `=` relates gives a normal structure
+satisfying the same sentences. It is the quotient theorem of the design
+note, stage 3.
+
+**A place where it shows early.** Marker's embedding (Definition 1.1.3)
+is required to be one-to-one. With `=` as a relation symbol of the
+language that requirement is clause ii) of his definition applied to `=`,
+in normal structures.
+
+**Status.** Recorded. The interface between the syntax side and model and
+proof theory is not started, as he said.

@@ -32,6 +32,15 @@ of relation symbols, so it is the lowercase `r` here.
 
 The sets of the book are types here, and a subset of `Mⁿ` is a `MetaSet` of
 tuples, as everywhere in the logic layers.
+
+## Equality
+
+A language has no equality symbol unless one is put among its relation
+symbols. The book does otherwise: when it comes to formulas it gives every
+language "the equality symbol =" (p. 9), read as identity in every
+structure. Here first-order logic is defined without `=`, and first-order
+logic with equality is that logic with the symbol and its axioms added.
+From there on the two agree.
 -/
 
 namespace Aim
