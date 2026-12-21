@@ -29625,3 +29625,40 @@ given); `succ` rewritten as `⋃ {a, {a}}` compiles and equals the present
 form by `rfl`; his examples with `{one, two}` still compile.
 
 **Status.** Answered.
+
+### Q579. `Indexed.lean` is complete; what file is next (21 December 2026)
+
+**Asked.** "Index.lean complete. what is the next file to be done".
+
+**Checked.** [Indexed.lean](../../SetTheory/Theorems/Indexed.lean) as
+committed (`eb3c018`) compiles with no `sorry` and no error. Two
+warnings remain, the unused `i` on lines 113 and 129 (Q569).
+
+**Answer.** [IndexSets.lean](../../SetTheory/Theorems/IndexSets.lean), 28
+open, as in Q560. It is step 6 of the proof sequence in
+[READINGS.MD](../../SetTheory/READINGS.MD): the laws of `Indexed` again,
+for `⋃ i ∈ J, F i` and `⋂ i ∈ J, F i`. The membership lemmas are
+`mem_biUnion_iff` and `mem_biInter_iff`. Enderton, chapter 2, pp. 30-31;
+Halmos, section 5, p. 20.
+
+**The two documents still differ.** `architecture/proof-order.md` puts
+`SymmetricDifference` (17 open) and `Finite` (18 open) ahead of
+`IndexSets`. Nothing forces either order. He has not said which to
+follow; `IndexSets` is Claude's recommendation because it uses the moves
+of the last two days (Q568, Q569, Q576, Q577) while they are fresh.
+
+**One hole under the finished file.** `Indexed.lean` cites
+`Family.mem_range_iff` four times, in `sUnion_range` and `sInter_range`,
+and that lemma is still `sorry` ([Family.lean](../../SetTheory/Family.lean),
+line 85). The file has no hole of its own, and two of its theorems rest
+on one. It is one proof, and it comes before `IndexSets`.
+
+**Still open in the files before `Indexed`.** Nine, as in Q560 with
+`mem_range_iff` counted: `Predicates` 2 (`PartiallyOverlaps.symm`,
+`disjoint_iff_not_overlaps`), `Subset` 2, `Complement` 4, `Family` 1.
+
+**The count.** `proof_status.py`, source scan: SetTheory 286 of 381
+without a hole, 75.1%.
+
+**Status.** Answered. The order of `IndexSets` and `SymmetricDifference`
+is his to say.
