@@ -29725,3 +29725,95 @@ None of the three is planned work; they are Claude's observations, not
 TODO entries.
 
 **Status.** Answered.
+
+### Q581. His remark: "We are using a concrete set instead of a set interface" (21 December 2026)
+
+**Said**, of the three gaps listed in Q580: "This is the problem. We are
+using a concrete set instead of a set interface. It makes the whole
+proving satisfaction worthless. We should fix that".
+
+**What is right in it.** Nothing consumes the certificate. Every theorem
+in the project is stated for `Aim.Set X`, so the typed instance of
+`SetInterface` could be deleted and nothing else would stop compiling.
+The project's own rule for the real numbers goes the other way
+(`AGENTS.md`: analysis is developed over abstract interfaces, and the
+constructions instantiate them). The Peano system follows that rule:
+theorems carry `[PeanoSystem N]`. The set layer is the exception.
+
+**What the record says.** The exception was decided with him on
+29 November 2026 (`architecture/set-interfaces.md`, "The set everything
+uses" and "Not planned"). The reason given was `lra-lean`: stating order
+theory and analysis over a generic set type put the set assumptions on
+every theorem. That decision considered one alternative only, generic
+everywhere. So this remark reopens a recorded decision; nothing is
+changed until he says which way.
+
+**Measured.** 76 Lean files of 303 name a set type: 32 in `SetTheory`
+(381 theorems, 286 without a hole) and 44 outside it, in twelve folders.
+
+**Checked in scratch** (`SetGeneric.lean`, outside the repo; compiles
+with no `sorry` and no error). Nothing was written into the project.
+
+1. *The contract has one model.* From the three fields alone, for any
+   `S` with `[SetInterface X S]`:
+
+   ```lean
+   def toTyped (A : S) : Aim.Set X := {x | x ∈ A}
+   def ofTyped (T : Aim.Set X) : S := SetInterface.ofPredicate (fun x => x ∈ T)
+   theorem ofTyped_toTyped (A : S) : ofTyped (toTyped A) = A
+   theorem toTyped_ofTyped (T : Aim.Set X) : toTyped (ofTyped T : S) = T
+   ```
+
+   Both round trips and `x ∈ toTyped A ↔ x ∈ A` are short. The contract's
+   own `subset` is the typed `⊆` after the translation.
+
+2. *A theorem stated over the contract.*
+
+   ```lean
+   def gUnion {X : Type u} {S : Type v} [Membership X S] [SetInterface X S]
+       (A B : S) : S :=
+     SetInterface.ofPredicate (fun x : X => x ∈ A ∨ x ∈ B)
+
+   theorem gUnion_comm {X : Type u} {S : Type v} [Membership X S] [SetInterface X S]
+       (A B : S) : gUnion (X := X) A B = gUnion (X := X) B A
+   ```
+
+   The proof is the same three moves as today: extensionality, the
+   membership lemma twice, `Or.comm`.
+
+3. *The typed set gets it for nothing.* `gUnion A B = A ∪ B` for
+   `A B : Aim.Set X` holds by `rfl`. So the set layer can be stated over
+   the contract while the 44 files outside it keep writing `Set X`.
+
+4. *Two costs seen.* `SetInterface.ext` had to be told the element type,
+   `(X := X)`, because a set type does not determine it. The union of a
+   collection needs two set types and four instance binders:
+   `[Membership X S] [SetInterface X S] [Membership S C] [SetInterface S C]`.
+   A product needs three set types.
+
+   Not checked: the notation `∪`, `∩`, `{x | p x}` on a generic `S`;
+   powerset, product, family, finite.
+
+**The ways to fix it.**
+
+| Way | What changes | What it buys | Cost |
+|---|---|---|---|
+| A. One-model theorem only | one new file; `Aim.Set` stays | the claim in the design document becomes a theorem; the contract's four operations are tied to `Set.lean` | nothing consumes the contract still |
+| B. Set layer over the contract | the 32 files of `SetTheory` are restated for any `S`; outside files unchanged (item 3) | the certificate is used: `Aim.Set` gets its theorems through the instance, and so does any later model | 381 statements restated; heavier binders; collections and products as in item 4 |
+| C. Everything over the contract | B and the 44 outside files | sets generic everywhere | the `lra-lean` form, rejected on 29 November |
+
+**What no way buys.** `ZFCSet` itself cannot be an instance of
+`SetInterface`: comprehension over every predicate on all sets is
+Russell's paradox. What can be an instance is "the subsets of one ZFC set
+`A`", with Separation as comprehension. So under B the set laws transfer
+to the subsets of `A`, not to the `∪` of two arbitrary ZFC sets that
+Enderton's chapter 2 proves. Sharing those would take a second, weaker
+contract (extensionality and each operation with its membership lemma),
+which the design document already names as the likely answer.
+
+**Claude's recommendation.** A first, since B and C need it too. Then B
+on one file as a trial (`Theorems/Algebra.lean`), to see the notation and
+what happens to his finished proofs, before the other 31 files are
+touched. Not C.
+
+**Status.** Open. The choice is his.
