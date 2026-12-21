@@ -29531,4 +29531,28 @@ holds by `rfl`, `x ∈ {a} ↔ x = a` follows from `mem_pair`, and
 this entry. His file is uncommitted and does not build until the axiom
 is changed.
 
+**Asked next, the same day.** "what is you opinion"
+
+**Claude's opinion; nothing is decided.** Way 3, and the successor of
+way 2 added when he reaches chapter 4.
+
+1. It is Enderton's order. The singleton is defined on p. 19, beside
+   pairing; `a ∪ b` comes out of the union axiom on p. 24; `a⁺` is
+   defined on p. 68, immediately before the infinity axiom, which is
+   stated with it. The axiom then reads in Lean as it reads in the book.
+2. The two sets are needed in any case. Chapter 2's algebra of sets is
+   written with `∪`, and every use of the infinity axiom needs
+   "`x ∈ a⁺` iff `x ∈ a` or `x = a`", which is the membership lemma of
+   `∪` and the one of `{a}` together. With way 1 each of those uses
+   opens `⋃ {a, {a, a}}` by hand.
+3. So each instance should be followed by its membership lemma, as
+   `mem_pair` follows `ZFCSet.pair`: `x ∈ {a} ↔ x = a` and
+   `x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B`. Both statements compiled in scratch
+   (see "Checked").
+
+The cost of way 3 is the name `Union`: write `_root_.Union` once, or
+rename axiom 4. Renaming is his call; `mem_pair`'s neighbours and the
+Google Doc scripts under `scripts/google-docs/set-theory-notes/` use the
+present names.
+
 **Status.** Answered. His to choose: way 1, 2 or 3.
