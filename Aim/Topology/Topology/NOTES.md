@@ -31440,3 +31440,23 @@ follow the same rule (`biInter_subset`).
 **Status.** The spelling is Claude's proposal, tried in this file. Open:
 whether he keeps it, and whether it also replaces the shorthand of 13
 December (`hxS`, `hab`) in the other proofs.
+
+### Q610. "Yes, do Indexed.lean"
+
+**Done.** The style of Q609 is confirmed, and every fact in the proofs of
+`Indexed.lean` is renamed, the older shorthand (`hxS`, `hSF`) included.
+`proof_names.py --compare` reports that only names differ.
+
+**Names that said the wrong thing,** worth knowing when rereading:
+
+- A set named like a hypothesis: `hS`, `hSX` and `xS` in `sInter_pair`,
+  `sUnion_empty`, `sUnion_range` and `sUnion_union`. They are now `A` or
+  `S`. In `obtain ⟨S, ...⟩` the first thing is the set, not a fact.
+- An index named `fI` in `iUnion_mono`, now `i`.
+- In the second half of `iInter_comm`, `i` and `j` were exchanged.
+- In `iInter_eq_univ_of_isEmpty`, `intro x` named a fact about `x`
+  `x`. It is now `x_mem_univ`.
+- `by_cases hxS : x ∈ S` gives `hxS : x ∉ S` in the second case, so it is
+  `membership_in_S`.
+
+**Kept.** Names in the statements (`hS`, `hFG`, `hCD`, `hI`).

@@ -4746,11 +4746,14 @@ Listing an item does not authorize work on it in an unrelated task.
     `himp`, `hall`): "I wanted something more semantically meaningful". So a
     name reads as the fact, in the words of Lean's lemma names: `x_mem_S`,
     `S_subset_T`, `each_Fi_subset_T`, `x_mem_T_of_mem_union` (conclusion,
-    `of`, hypothesis). Each new fact gets a new name. The spelling is
-    Claude's, tried in one file, not yet confirmed. Not decided: whether the
-    shorthand of 13 December (`hxS`, `hab`) is replaced in the other proofs
-    too, or only the placeholders.
-  - **Done:** [IndexSets.lean](Aim/SetTheory/Theorems/IndexSets.lean).
+    `of`, hypothesis). Each new fact gets a new name. Confirmed by the
+    user ("Yes, do Indexed.lean", 21 December 2026), with the shorthand of 13
+    December (`hxS`, `hab`) replaced too in each file as it is reached.
+    A set introduced in a proof is an uppercase letter and an index is `i`
+    or `j`. Hypotheses named in a statement (`hS`, `hFG`) keep their names,
+    since callers can use them.
+  - **Done:** [IndexSets.lean](Aim/SetTheory/Theorems/IndexSets.lean),
+    [Indexed.lean](Aim/SetTheory/Theorems/Indexed.lean).
   - **Completion condition of this pass:** each place on the worklist is
     renamed or was looked at and kept.
 - **Requested by the user (13 December 2026):** "go through the code in Aim/
