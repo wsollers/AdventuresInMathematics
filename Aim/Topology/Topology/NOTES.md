@@ -31354,3 +31354,16 @@ gives least upper bounds of ZFC sets (`tmp/RealCheck.lean`).
 **Status.** Done, and uncommitted: the class needs `SetModel`, which is
 part of the uncommitted redesign. Still open: whether statements about the
 real numbers take `[RealNumbers R]` or `[CompleteOrderedField F]`.
+
+### Q606. "Fix IndexSets.lean i accidently overwrote the addition of [SetModel]'s"
+
+**Done.** `variable {X : Type u} [SetModel X]` is back at the top,
+`[SetModel I]` on the 20 theorems with a set of indices, and
+`[SetModel (Set X)]` on the 8 about a collection. Every statement is again
+the one in commit 87ca252. His proofs of `subset_biUnion`,
+`biUnion_subset_iff` and `biInter_subset` were kept word for word and
+compile for every model, since they cite the membership lemmas only.
+
+**To note.** The overwritten file compiled without an error, fixed at the
+typed set. That is finding 2 of Q602; `scripts/CheckSetModels.lean` is what
+detects it, after a build.

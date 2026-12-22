@@ -36,22 +36,49 @@ variable {X : Type u} [SetModel X]
 /-- Every member with index in `J` lies in the union over `J`. -/
 theorem subset_biUnion {I : Type v} [SetModel I] {J : Set I} (F : Family I X) {i : I}
     (hi : i ∈ J) : F i ⊆ (⋃ j ∈ J, F j) := by
-  sorry
+  rw [Set.subset_def]
+  intro x hxf
+  rw [mem_biUnion_iff]
+  exact ⟨i, hi, hxf⟩
 
 /-- A union over `J` lies in a set exactly when every member with index in `J` does. -/
 theorem biUnion_subset_iff {I : Type v} [SetModel I] {J : Set I} {F : Family I X}
     {T : Set X} : (⋃ i ∈ J, F i) ⊆ T ↔ ∀ i, i ∈ J → F i ⊆ T := by
-  sorry
+  constructor
+  . --
+    intro hsub i hJ
+    rw [Set.subset_def] at hsub
+    rw [Set.subset_def]
+    intro x hFi
+    have gg := (hsub x)
+    rw [mem_biUnion_iff] at gg
+    have hh := gg ⟨i, hJ, hFi⟩
+    exact hh
+  . --
+    intro hh
+    rw [Set.subset_def]
+    intro x hF
+    rw [mem_biUnion_iff] at hF
+    obtain ⟨i, hI⟩ := hF
+    have hh := hh i hI.left
+    rw [Set.subset_def] at hh
+    have hh := hh x hI.right
+    exact hh
 
 /-- The intersection over `J` lies in each member with index in `J`. -/
 theorem biInter_subset {I : Type v} [SetModel I] {J : Set I} (F : Family I X) {i : I}
     (hi : i ∈ J) : (⋂ j ∈ J, F j) ⊆ F i := by
-  sorry
+  rw [Set.subset_def]
+  intro x hI
+  rw [mem_biInter_iff] at hI
+  have hans := hI i hi
+  exact hans
 
 /-- A set lies in an intersection over `J` exactly when it lies in each member
 with index in `J`. -/
 theorem subset_biInter_iff {I : Type v} [SetModel I] {J : Set I} {F : Family I X}
     {S : Set X} : S ⊆ (⋂ i ∈ J, F i) ↔ ∀ i, i ∈ J → S ⊆ F i := by
+
   sorry
 
 -- ## The set of indices
