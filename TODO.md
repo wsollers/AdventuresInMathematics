@@ -1001,6 +1001,20 @@ Listing an item does not authorize work on it in an unrelated task.
   accounts for the difference between definable subsets and the current
   comprehension over all Lean predicates.
 
+## SET-010 — Empty-set lemmas with explicit arguments
+
+- **Status:** planned.
+- **Scope:** Add two ways to reason about empty sets in
+  [Membership.lean](Aim/SetTheory/Theorems/Membership.lean). Keep the existing
+  implicit `Set.notMem_empty` so callers can still pass a membership proof directly.
+  - `Set.notMem_empty_explicit (x : X) : x ∉ (∅ : Set X)` lets a learner
+    write `have hnot := Set.notMem_empty_explicit x` before `contradiction`.
+  - `Set.eq_empty_iff_forall_notMem (S : Set X) : S = ∅ ↔ ∀ x, x ∉ S`
+    lets a learner turn an equality into a nonmembership statement or prove
+    emptiness by ruling out every element.
+- **Completion condition:** Both statements compile in `Aim.Set` with the
+  indicated explicit arguments, and `Set.notMem_empty` retains its signature.
+
 ## CARD-001 — Finite sets, equinumerosity, counting and countable sets
 
 - **Status:** active since 15 December 2026, when layer 0 was written
@@ -4624,6 +4638,19 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Revisit trigger:** the user asks for it.
 - **Relation to ANA-001:** a naming matter only. It changes no declaration
   and no step of the order of work.
+
+## TAC-001 — Consider extending `trivial` to close `x ∈ Set.univ`
+
+- **Status:** planned.
+- **Scope:** Evaluate whether `trivial` should try
+  [`Aim.Set.mem_univ`](Aim/SetTheory/Theorems/Membership.lean) when the lemma
+  is in scope. This would let learners close the forward direction of
+  [`biInter_empty`](Aim/SetTheory/Theorems/IndexSets.lean) after introducing
+  the hypothesis, without relying on how any set model represents membership.
+- **Completion condition:** Record the decision and rationale. If adopted,
+  verify that `by trivial` closes `x ∈ Set.univ` for an arbitrary `[SetModel X]`
+  and that the existing [tactic tests](tests/Tactics.lean) still pass.
+  Keep [AimTactic.lean](Aim/Common/AimTactic.lean) independent of Set Theory imports.
 
 ## VAL-001 — Keep the validation package on a current Mathlib
 

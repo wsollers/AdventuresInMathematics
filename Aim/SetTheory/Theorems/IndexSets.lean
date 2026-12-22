@@ -90,68 +90,288 @@ theorem subset_biInter_iff {I : Type v} [SetModel I] {J : Set I} {F : Family I X
     have x_mem_Fi := x_mem_inter i i_mem_J
     exact x_mem_Fi
   . --
-
-    sorry
+    intro h
+    rw [Set.subset_def]
+    intro x xs
+    rw [mem_biInter_iff]
+    intro i hI
+    have hans := h i hI
+    rw [Set.subset_def] at hans
+    have hans := hans x xs
+    exact hans
 
 -- ## The set of indices
 
 /-- More indices enlarge the union. -/
 theorem biUnion_subset_biUnion_of_subset {I : Type v} [SetModel I] {J K : Set I}
     (F : Family I X) (hJK : J ⊆ K) : (⋃ i ∈ J, F i) ⊆ (⋃ i ∈ K, F i) := by
-  sorry
+  rw [Set.subset_def]
+  intro x hx
+  rw [mem_biUnion_iff]
+  rw [Set.subset_def] at hJK
+  rw [mem_biUnion_iff] at hx
+  obtain ⟨i, hij, xfi⟩ := hx
+  refine ⟨i, ?_⟩
+  --have hjk := hJK x
+  have gg := hJK i hij
+  have hans := And.intro gg xfi
+  exact hans
 
 /-- More indices shrink the intersection. -/
 theorem biInter_subset_biInter_of_subset {I : Type v} [SetModel I] {J K : Set I}
     (F : Family I X) (hJK : J ⊆ K) : (⋂ i ∈ K, F i) ⊆ (⋂ i ∈ J, F i) := by
-  sorry
+  rw [Set.subset_def] at hJK
+  rw [Set.subset_def]
+  intro x hx
+  rw [mem_biInter_iff]
+  intro i hij
+  rw [mem_biInter_iff] at hx
+  have gg := hx i
+  have hh := hJK i hij
+  have gg := gg hh
+  exact gg
 
 /-- A union over no indices is empty. -/
 theorem biUnion_empty {I : Type v} [SetModel I] (F : Family I X) :
     (⋃ i ∈ (∅ : Set I), F i) = ∅ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [mem_biUnion_iff] at hx
+    obtain ⟨i, hi, xfi⟩ := hx
+    have hnot := Set.notMem_empty (x := i)
+    contradiction
+  . --
+    intro x0
+    rw [mem_biUnion_iff]
+    have hnot := Set.notMem_empty (x := x)
+    contradiction
 
 /-- An intersection over no indices is universal. -/
 theorem biInter_empty {I : Type v} [SetModel I] (F : Family I X) :
     (⋂ i ∈ (∅ : Set I), F i) = univ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . intro hI
+    unfold Set.univ
+    rw [Set.mem_setOf_iff]
+    trivial
+  . --
+    intro huniv
+    rw [mem_biInter_iff]
+    intro i hi0
+    have hnot := Set.notMem_empty (x := i)
+    contradiction
 
 /-- A union over every index is the indexed union. -/
 theorem biUnion_univ {I : Type v} [SetModel I] (F : Family I X) :
     (⋃ i ∈ (Set.univ : Set I), F i) = (⋃ i, F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro huniv
+    rw [mem_iUnion_iff]
+    rw [mem_biUnion_iff] at huniv
+    obtain ⟨i, hi⟩ := huniv
+    exact ⟨i, hi.right⟩
+  . --
+    intro hx
+    rw [mem_biUnion_iff]
+    rw [mem_iUnion_iff] at hx
+    obtain ⟨i, hxf⟩ := hx
+    exact ⟨i, Set.mem_univ, hxf⟩
 
 /-- An intersection over every index is the indexed intersection. -/
 theorem biInter_univ {I : Type v} [SetModel I] (F : Family I X) :
     (⋂ i ∈ (Set.univ : Set I), F i) = (⋂ i, F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro huniv
+    rw [mem_iInter_iff]
+    intro i
+    rw [mem_biInter_iff] at huniv
+    have hans := huniv i Set.mem_univ
+    exact hans
+  . --
+    intro hF
+    rw [mem_iInter_iff] at hF
+    rw [mem_biInter_iff]
+    intro i hu
+    have hans := hF i
+    exact hans
 
 /-- A union over one index is that member. -/
 theorem biUnion_singleton {I : Type v} [SetModel I] (F : Family I X) (i : I) :
     (⋃ j ∈ ({i} : Set I), F j) = F i := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [mem_biUnion_iff] at hx
+    obtain ⟨j, hj, xfj⟩ := hx
+    rw [mem_singleton_iff] at hj
+    rw [hj] at xfj
+    exact xfj
+  . --
+    intro hxf
+    rw [mem_biUnion_iff]
+    refine ⟨i, ?_, hxf⟩
+    rw [mem_singleton_iff]
 
 /-- An intersection over one index is that member. -/
 theorem biInter_singleton {I : Type v} [SetModel I] (F : Family I X) (i : I) :
     (⋂ j ∈ ({i} : Set I), F j) = F i := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro xf
+    rw [mem_biInter_iff] at xf
+    have hans := xf i
+    rw [mem_singleton_iff] at hans
+    apply hans
+    rfl
+  . --
+    intro hxf
+    rw [mem_biInter_iff]
+    intro ii
+    rw [mem_singleton_iff]
+    intro hii
+    rw [hii]
+    exact hxf
 
 /-- A union over two sets of indices is the union of the two unions. -/
 theorem biUnion_union {I : Type v} [SetModel I] (J K : Set I) (F : Family I X) :
     (⋃ i ∈ J ∪ K, F i) = (⋃ i ∈ J, F i) ∪ (⋃ i ∈ K, F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [Set.mem_union_iff]
+    rw [mem_biUnion_iff]
+    rw [mem_biUnion_iff]
+    rw [mem_biUnion_iff] at hx
+    obtain ⟨i, hi⟩ := hx
+    rw [Set.mem_union_iff] at hi
+    obtain ⟨hleft, hright⟩ := hi
+    rcases hleft with lhs | rhs
+    . left
+      exact ⟨i, lhs, hright⟩
+    . right
+      exact ⟨i, rhs, hright⟩
+  . --
+    intro hx
+    rw [mem_biUnion_iff]
+    rw [Set.mem_union_iff] at hx
+    rw [mem_biUnion_iff] at hx
+    rw [mem_biUnion_iff] at hx
+    rcases hx with lhs | rhs
+    . --
+      obtain ⟨i, hi⟩ := lhs
+      refine ⟨i, ?_, hi.right⟩
+      rw [Set.mem_union_iff]
+      left
+      exact hi.left
+    . --
+      obtain ⟨i, hi⟩ := rhs
+      refine ⟨i, ?_, hi.right⟩
+      rw [Set.mem_union_iff]
+      right
+      exact hi.left
 
 /-- An intersection over two sets of indices is the intersection of the two
 intersections. -/
 theorem biInter_union {I : Type v} [SetModel I] (J K : Set I) (F : Family I X) :
     (⋂ i ∈ J ∪ K, F i) = (⋂ i ∈ J, F i) ∩ (⋂ i ∈ K, F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [Set.mem_inter_iff]
+    rw [mem_biInter_iff] at hx
+    constructor
+    . --
+      rw [mem_biInter_iff]
+      intro i hj
+      have hx := (hx i)
+      rw [Set.mem_union_iff] at hx
+      apply hx
+      left
+      exact hj
+    . --
+      rw [mem_biInter_iff]
+      intro i hk
+      have hx := hx i
+      rw [Set.mem_union_iff] at hx
+      apply hx
+      right
+      exact hk
+  . --
+    intro hx
+    rw [mem_biInter_iff]
+    intro i hj
+    rw [Set.mem_union_iff] at hj
+    rw [Set.mem_inter_iff] at hx
+    obtain ⟨hJ, hK⟩ := hx
+    rw [mem_biInter_iff] at hJ
+    rw [mem_biInter_iff] at hK
+    have hJ := hJ i
+    have hK := hK i
+    --apply hK
+    rcases hj with lhs | rhs
+    . --
+      have hj := hJ lhs
+      exact hj
+    . --
+      have hk := hK rhs
+      exact hk
 
 -- ## Distribution and De Morgan's laws
 
 /-- Intersection distributes over a union over `J`. -/
 theorem inter_biUnion {I : Type v} [SetModel I] (S : Set X) (J : Set I) (F : Family I X) :
     S ∩ (⋃ i ∈ J, F i) = (⋃ i ∈ J, S ∩ F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [Set.mem_inter_iff] at hx
+    rw [mem_biUnion_iff] at hx
+    rw [mem_biUnion_iff]
+    obtain ⟨hxs, i, hin⟩ := hx
+    obtain ⟨hi, hf⟩ := hin
+    refine ⟨i, ?_⟩
+    constructor
+    . --
+      exact hi
+    . --
+      rw [Set.mem_inter_iff]
+      have hans := And.intro hxs hf
+      exact hans
+  . --
+    intro hx
+    rw [Set.mem_inter_iff]
+    rw [mem_biUnion_iff]
+    rw [mem_biUnion_iff] at hx
+    obtain ⟨i, hij, hs⟩ := hx
+    rw [mem_inter_iff] at hs
+    obtain ⟨hs, hfi⟩ := hs
+    constructor
+    . --
+      exact hs
+    . --
+      have hans := And.intro hij hfi
+      refine ⟨i, hans⟩
 
 /-- Union distributes over an intersection over `J` (classical). -/
 theorem union_biInter {I : Type v} [SetModel I] (S : Set X) (J : Set I) (F : Family I X) :
