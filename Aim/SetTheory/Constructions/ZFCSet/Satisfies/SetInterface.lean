@@ -103,8 +103,8 @@ instance powerSpace : Space (@Set X (model (X := X))) where
 /-- The product is separated from the double power set of the union. -/
 private theorem pair_bound {a b A B : ZFCSet} (ha : a ∈ A) (hb : b ∈ B) :
     orderedPair a b ∈ power (power (⋃ (pair A B))) := by
-  have haU := (Aim.Union (pair A B) a).mpr ⟨A, (mem_pair A A B).mpr (.inl rfl), ha⟩
-  have hbU := (Aim.Union (pair A B) b).mpr ⟨B, (mem_pair B A B).mpr (.inr rfl), hb⟩
+  have haU := (Union (pair A B) a).mpr ⟨A, (mem_pair A A B).mpr (.inl rfl), ha⟩
+  have hbU := (Union (pair A B) b).mpr ⟨B, (mem_pair B A B).mpr (.inr rfl), hb⟩
   rw [mem_power]
   intro S hS
   rw [mem_power]

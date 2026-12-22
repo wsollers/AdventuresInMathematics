@@ -31367,3 +31367,31 @@ compile for every model, since they cite the membership lemmas only.
 **To note.** The overwritten file compiled without an error, fixed at the
 typed set. That is finding 2 of Q602; `scripts/CheckSetModels.lean` is what
 detects it, after a build.
+
+### Q607. "Move the ZFC axioms into namespace Aim.ZFCSet"
+
+**Done.** Every declaration of `ZFCSet.lean` but the type itself is now in
+`namespace Aim.ZFCSet`: the axioms (`Extensionality`, `EmptySet`,
+`Pairing`, `Union`, `Powerset`, `Separation`, `Infinity`), `mem_pair`,
+`UnaryUnion`, `Predicate` and the predicates `isEmpty` to `isTransitive`.
+`ZFCSet.pair`, `ZFCSet.singleton` and `ZFCSet.succ` keep their full names.
+No statement and no proof changed. This closes finding 3 of Q602: in
+`namespace Aim`, `Union (Set X)` is Lean's class again, also with ZFC
+imported.
+
+**How to write them.** Inside `namespace Aim.ZFCSet`, `Union A x` as
+before. Elsewhere under `Aim`, `ZFCSet.Union A x`. The prefix `⋃ A` on
+ZFC sets is now scoped to `Aim.ZFCSet`; outside, write
+`open scoped Aim.ZFCSet`, which also selects the ZFC set model.
+
+**The checker.** `check_conventions.py` failed after the move. It had
+taken `ZFCSet` for a type only because of the text `def ZFCSet.pair`. It
+now reads `axiom ZFCSet : Type` as a type. Other axioms are still refused
+as namespaces (tried with `Mem`, `Separation`, `Union : Type → Type`).
+
+**Checked.** `lake build` (307 jobs), `validation/mathlib`, the audit, the
+26 test files, `CantorBaire.lean`, the conventions.
+
+**Not changed.** The Lean copies of the set theory notes in
+`scripts/google-docs/set-theory-notes/` and the Google Doc itself still
+show the axioms directly in `namespace Aim`.

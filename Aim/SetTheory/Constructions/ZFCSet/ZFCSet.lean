@@ -6,6 +6,10 @@ selects subsets of an ambient set inside a section with
 `open scoped Aim.ZFCSet`. The default elsewhere remains the typed set.
 Other subjects import the public set files.
 
+The axioms are in `namespace Aim.ZFCSet`, so their short names (`Union`,
+`Pairing`, `Separation`) do not hide Lean's names or those of another
+construction in `namespace Aim`.
+
 The certificate against the set contract is in `Satisfies/SetInterface.lean`.
 The design is in `architecture/set-interfaces.md`. The private natural-number
 definitions below are documentation placeholders, not ZFC axioms.
@@ -26,8 +30,6 @@ namespace ZFCSet
 
   example (a A : ZFCSet) (h : a ∈ A) : a ∈ A := by
     exact h
-
-end ZFCSet
 
 /- ZFC Axioms -/
 
@@ -71,7 +73,7 @@ Taking b = a gives the singleton {a}. -/
 axiom Pairing (A B : ZFCSet) : (∃ C : ZFCSet, ∀ x : ZFCSet, x ∈ C ↔ x = A ∨ x = B)
 
 /-- Notational sugar. -/
-noncomputable def ZFCSet.pair (A B : ZFCSet) : ZFCSet :=
+noncomputable def pair (A B : ZFCSet) : ZFCSet :=
   Classical.choose (Pairing A B)
 
 local notation "{" A ", " B "}" => ZFCSet.pair A B
@@ -187,7 +189,7 @@ the successor a ∪ {a} also belongs to I. -/
 axiom Infinity : ∃ I : ZFCSet, ∅ ∈ I ∧ ∀ a : ZFCSet, a ∈ I → ⋃ {a, {a, a}} ∈ I
 
 /-- The singleton `{a}`, defined to be the pair `{a, a}` (Enderton, p. 19). -/
-noncomputable def ZFCSet.singleton (a : ZFCSet) : ZFCSet :=
+noncomputable def singleton (a : ZFCSet) : ZFCSet :=
   {a, a}
 
 /-- The notation `{a}` for a `ZFCSet` denotes `ZFCSet.singleton a`. -/
@@ -197,7 +199,7 @@ noncomputable instance : Singleton ZFCSet ZFCSet where
 /-- The successor of a set: `a⁺ = a ∪ {a}` (Enderton, p. 68). The singleton
 `{a}` is the pair `{a, a}`, and the union of two sets is the union of
 their pair. -/
-noncomputable def ZFCSet.succ (a : ZFCSet) : ZFCSet :=
+noncomputable def succ (a : ZFCSet) : ZFCSet :=
   ⋃ {a, {a, a}}
 
 local postfix:max "⁺" => ZFCSet.succ
@@ -239,4 +241,5 @@ set_option pp.universes true
 #print axioms Classical.choose_spec
 #print axioms ZFCSet.pair
 
+end ZFCSet
 end Aim

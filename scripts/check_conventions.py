@@ -27,6 +27,8 @@ ATTRIBUTE = r"(?:@\[[^\]]*\]\s*)*"
 DECL_RE = re.compile(r"^\s*" + ATTRIBUTE + MODIFIERS + r"(" + "|".join(DECL_KEYWORDS) + r")\b", re.M)
 PROOF_RE = re.compile(r"^\s*" + ATTRIBUTE + MODIFIERS + r"(" + "|".join(PROOF_KEYWORDS) + r")\b", re.M)
 TYPE_RE = re.compile(r"^\s*" + ATTRIBUTE + MODIFIERS + r"(?:class|structure|inductive|def|abbrev)\s+([A-Z]\w*)", re.M)
+# A type may also be postulated: `axiom ZFCSet : Type`. Other axioms are not types.
+TYPE_AXIOM_RE = re.compile(r"^\s*" + ATTRIBUTE + MODIFIERS + r"axiom\s+([A-Z]\w*)\s*:\s*Type\b[^\n→]*$", re.M)
 SET_TYPES = r"(?:Aim\.|_root_\.)?(?:Set|Class|Collection|Family)\b"
 
 
@@ -124,6 +126,7 @@ def check_flat_namespace(rule, sources):
     for path, code in sources.items():
         if path.startswith("Aim/"):
             type_names.update(TYPE_RE.findall(code))
+            type_names.update(TYPE_AXIOM_RE.findall(code))
     problems = []
     for path, code in sources.items():
         if not path.startswith("Aim/") or excepted(rule, path) or not DECL_RE.search(code):
