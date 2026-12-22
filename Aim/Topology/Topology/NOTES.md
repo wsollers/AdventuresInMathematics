@@ -31418,3 +31418,25 @@ One pattern to watch: `have hh := hh x hI.right` gives one name to two
 facts. A new fact gets a new name.
 
 **Left:** 49 places in 12 files, `Indexed.lean` first with 19.
+
+### Q609. "I wanted something more semantically meaningful"
+
+On the names of Q608: `hxFi`, `himp` and `hall` are still a code to be
+deciphered. **Done** in `IndexSets.lean`: each name reads as the fact, in
+the words that Lean's lemma names use.
+
+| Name | Fact |
+|---|---|
+| `x_mem_Fi` | `x ∈ F i` |
+| `union_subset_T` | the union is a subset of `T` |
+| `each_Fi_subset_T` | for each `i ∈ J`, `F i ⊆ T` |
+| `i_mem_J_and_x_mem_Fi` | `i ∈ J` and `x ∈ F i` |
+| `x_mem_T_of_mem_union` | if `x` is in the union, then `x ∈ T` |
+
+The rule: write the statement, with `mem` for `∈`, `subset` for `⊆`, and
+an implication as conclusion, `of`, hypothesis. The names of the theorems
+follow the same rule (`biInter_subset`).
+
+**Status.** The spelling is Claude's proposal, tried in this file. Open:
+whether he keeps it, and whether it also replaces the shorthand of 13
+December (`hxS`, `hab`) in the other proofs.

@@ -4739,12 +4739,17 @@ Listing an item does not authorize work on it in an unrelated task.
   process to correct the variable names in my proofs. do indexedsets.lean
   first". Names only; bullet comments were not asked for this time.
   - **Process, one file at a time:** `python scripts/proof_names.py` gives the
-    worklist, and with a file name, each place. Rename by the conventions
-    below. Then `python scripts/proof_names.py --compare OLD NEW` has to
+    worklist, and with a file name, each place. Rename by the convention
+    of this pass. Then `python scripts/proof_names.py --compare OLD NEW` has to
     report that only names differ, and `lake build` has to pass.
-  - **Added conventions:** `hxUnion`, `hxInter` for membership in a union or
-    an intersection, `hall` for a "for all", and a new name for each new
-    fact instead of `have hx := hx i`.
+  - **Convention of this pass:** the user on the shorthand names (`hxFi`,
+    `himp`, `hall`): "I wanted something more semantically meaningful". So a
+    name reads as the fact, in the words of Lean's lemma names: `x_mem_S`,
+    `S_subset_T`, `each_Fi_subset_T`, `x_mem_T_of_mem_union` (conclusion,
+    `of`, hypothesis). Each new fact gets a new name. The spelling is
+    Claude's, tried in one file, not yet confirmed. Not decided: whether the
+    shorthand of 13 December (`hxS`, `hab`) is replaced in the other proofs
+    too, or only the placeholders.
   - **Done:** [IndexSets.lean](Aim/SetTheory/Theorems/IndexSets.lean).
   - **Completion condition of this pass:** each place on the worklist is
     renamed or was looked at and kept.

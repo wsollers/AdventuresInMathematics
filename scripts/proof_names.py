@@ -5,12 +5,15 @@
     python scripts/proof_names.py Aim/A.lean         each place in one file
     python scripts/proof_names.py --compare OLD NEW  only names may differ
 
-The naming style. A hypothesis is `h` followed by what it says:
+The naming style. A name reads as the fact itself, in the words that Lean's
+lemma names use:
 
-    hxS       x ∈ S                 hxnS    x ∉ S
-    hxUnion   x is in the union     hST     S ⊆ T
-    hboth     an "and"              himp    an implication
-    hall      a "for all"           heq     an equation rewritten in steps
+    x_mem_S              x ∈ S
+    S_subset_T           S ⊆ T
+    x_mem_union          x is in the union
+    each_Fi_subset_T     for each i, F i ⊆ T
+    i_mem_J_and_x_mem_Fi           i ∈ J and x ∈ F i
+    x_mem_T_of_mem_union           if x is in the union, then x ∈ T
 
 Reported: a repeated letter (`gg`, `hh`), `hans`, a number in place of a
 meaning (`h1`), and a `have` that takes over the name of a fact it uses

@@ -37,42 +37,42 @@ variable {X : Type u} [SetModel X]
 theorem subset_biUnion {I : Type v} [SetModel I] {J : Set I} (F : Family I X) {i : I}
     (hi : i ∈ J) : F i ⊆ (⋃ j ∈ J, F j) := by
   rw [Set.subset_def]
-  intro x hxFi
+  intro x x_mem_Fi
   rw [mem_biUnion_iff]
-  exact ⟨i, hi, hxFi⟩
+  exact ⟨i, hi, x_mem_Fi⟩
 
 /-- A union over `J` lies in a set exactly when every member with index in `J` does. -/
 theorem biUnion_subset_iff {I : Type v} [SetModel I] {J : Set I} {F : Family I X}
     {T : Set X} : (⋃ i ∈ J, F i) ⊆ T ↔ ∀ i, i ∈ J → F i ⊆ T := by
   constructor
   . --
-    intro hsub i hiJ
-    rw [Set.subset_def] at hsub
+    intro union_subset_T i i_mem_J
+    rw [Set.subset_def] at union_subset_T
     rw [Set.subset_def]
-    intro x hxFi
-    have himp := (hsub x)
-    rw [mem_biUnion_iff] at himp
-    have hxT := himp ⟨i, hiJ, hxFi⟩
-    exact hxT
+    intro x x_mem_Fi
+    have x_mem_T_of_mem_union := (union_subset_T x)
+    rw [mem_biUnion_iff] at x_mem_T_of_mem_union
+    have x_mem_T := x_mem_T_of_mem_union ⟨i, i_mem_J, x_mem_Fi⟩
+    exact x_mem_T
   . --
-    intro hall
+    intro each_Fi_subset_T
     rw [Set.subset_def]
-    intro x hxUnion
-    rw [mem_biUnion_iff] at hxUnion
-    obtain ⟨i, hboth⟩ := hxUnion
-    have hFiT := hall i hboth.left
-    rw [Set.subset_def] at hFiT
-    have hxT := hFiT x hboth.right
-    exact hxT
+    intro x x_mem_union
+    rw [mem_biUnion_iff] at x_mem_union
+    obtain ⟨i, i_mem_J_and_x_mem_Fi⟩ := x_mem_union
+    have Fi_subset_T := each_Fi_subset_T i i_mem_J_and_x_mem_Fi.left
+    rw [Set.subset_def] at Fi_subset_T
+    have x_mem_T := Fi_subset_T x i_mem_J_and_x_mem_Fi.right
+    exact x_mem_T
 
 /-- The intersection over `J` lies in each member with index in `J`. -/
 theorem biInter_subset {I : Type v} [SetModel I] {J : Set I} (F : Family I X) {i : I}
     (hi : i ∈ J) : (⋂ j ∈ J, F j) ⊆ F i := by
   rw [Set.subset_def]
-  intro x hxInter
-  rw [mem_biInter_iff] at hxInter
-  have hxFi := hxInter i hi
-  exact hxFi
+  intro x x_mem_inter
+  rw [mem_biInter_iff] at x_mem_inter
+  have x_mem_Fi := x_mem_inter i hi
+  exact x_mem_Fi
 
 /-- A set lies in an intersection over `J` exactly when it lies in each member
 with index in `J`. -/
@@ -80,15 +80,15 @@ theorem subset_biInter_iff {I : Type v} [SetModel I] {J : Set I} {F : Family I X
     {S : Set X} : S ⊆ (⋂ i ∈ J, F i) ↔ ∀ i, i ∈ J → S ⊆ F i := by
   constructor
   . --
-    intro hSInter
-    intro i hiJ
+    intro S_subset_inter
+    intro i i_mem_J
     rw [Set.subset_def]
-    intro x hxS
-    rw [Set.subset_def] at hSInter
-    have hxInter := hSInter x hxS
-    rw [mem_biInter_iff] at hxInter
-    have hxFi := hxInter i hiJ
-    exact hxFi
+    intro x x_mem_S
+    rw [Set.subset_def] at S_subset_inter
+    have x_mem_inter := S_subset_inter x x_mem_S
+    rw [mem_biInter_iff] at x_mem_inter
+    have x_mem_Fi := x_mem_inter i i_mem_J
+    exact x_mem_Fi
   . --
 
     sorry
