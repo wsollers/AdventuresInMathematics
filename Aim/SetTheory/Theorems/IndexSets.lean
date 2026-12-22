@@ -37,49 +37,61 @@ variable {X : Type u} [SetModel X]
 theorem subset_biUnion {I : Type v} [SetModel I] {J : Set I} (F : Family I X) {i : I}
     (hi : i ∈ J) : F i ⊆ (⋃ j ∈ J, F j) := by
   rw [Set.subset_def]
-  intro x hxf
+  intro x hxFi
   rw [mem_biUnion_iff]
-  exact ⟨i, hi, hxf⟩
+  exact ⟨i, hi, hxFi⟩
 
 /-- A union over `J` lies in a set exactly when every member with index in `J` does. -/
 theorem biUnion_subset_iff {I : Type v} [SetModel I] {J : Set I} {F : Family I X}
     {T : Set X} : (⋃ i ∈ J, F i) ⊆ T ↔ ∀ i, i ∈ J → F i ⊆ T := by
   constructor
   . --
-    intro hsub i hJ
+    intro hsub i hiJ
     rw [Set.subset_def] at hsub
     rw [Set.subset_def]
-    intro x hFi
-    have gg := (hsub x)
-    rw [mem_biUnion_iff] at gg
-    have hh := gg ⟨i, hJ, hFi⟩
-    exact hh
+    intro x hxFi
+    have himp := (hsub x)
+    rw [mem_biUnion_iff] at himp
+    have hxT := himp ⟨i, hiJ, hxFi⟩
+    exact hxT
   . --
-    intro hh
+    intro hall
     rw [Set.subset_def]
-    intro x hF
-    rw [mem_biUnion_iff] at hF
-    obtain ⟨i, hI⟩ := hF
-    have hh := hh i hI.left
-    rw [Set.subset_def] at hh
-    have hh := hh x hI.right
-    exact hh
+    intro x hxUnion
+    rw [mem_biUnion_iff] at hxUnion
+    obtain ⟨i, hboth⟩ := hxUnion
+    have hFiT := hall i hboth.left
+    rw [Set.subset_def] at hFiT
+    have hxT := hFiT x hboth.right
+    exact hxT
 
 /-- The intersection over `J` lies in each member with index in `J`. -/
 theorem biInter_subset {I : Type v} [SetModel I] {J : Set I} (F : Family I X) {i : I}
     (hi : i ∈ J) : (⋂ j ∈ J, F j) ⊆ F i := by
   rw [Set.subset_def]
-  intro x hI
-  rw [mem_biInter_iff] at hI
-  have hans := hI i hi
-  exact hans
+  intro x hxInter
+  rw [mem_biInter_iff] at hxInter
+  have hxFi := hxInter i hi
+  exact hxFi
 
 /-- A set lies in an intersection over `J` exactly when it lies in each member
 with index in `J`. -/
 theorem subset_biInter_iff {I : Type v} [SetModel I] {J : Set I} {F : Family I X}
     {S : Set X} : S ⊆ (⋂ i ∈ J, F i) ↔ ∀ i, i ∈ J → S ⊆ F i := by
+  constructor
+  . --
+    intro hSInter
+    intro i hiJ
+    rw [Set.subset_def]
+    intro x hxS
+    rw [Set.subset_def] at hSInter
+    have hxInter := hSInter x hxS
+    rw [mem_biInter_iff] at hxInter
+    have hxFi := hxInter i hiJ
+    exact hxFi
+  . --
 
-  sorry
+    sorry
 
 -- ## The set of indices
 

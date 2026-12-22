@@ -31395,3 +31395,26 @@ as namespaces (tried with `Mem`, `Separation`, `Union : Type → Type`).
 **Not changed.** The Lean copies of the set theory notes in
 `scripts/google-docs/set-theory-notes/` and the Google Doc itself still
 show the axioms directly in `namespace Aim`.
+
+### Q608. "i have a bd habit of using bad names for variables in proofs, such as gg, hh etc... Please start a process to correct the variable names in my proofs. do indexedsets.lean first"
+
+**Process.** STYLE-001 is reopened for a second pass, one file at a time.
+`python scripts/proof_names.py` lists the names that do not say what they
+stand for, and `--compare OLD NEW` checks that a rename changed nothing
+but names. The conventions are those of 13 December (`hxS`, `hST`,
+`hboth`, `himp`), with `hxUnion`, `hxInter` and `hall` added by Claude.
+
+**Done: `IndexSets.lean`,** read as the file he meant. In his four proofs:
+
+| Was | Now | What it says |
+|---|---|---|
+| `gg` | `himp` | if `x` is in some `F i` with `i ∈ J`, then `x ∈ T` |
+| `gg` | `hxInter`, then `hxFi` | `x` is in the intersection; `x ∈ F i` |
+| `hh` | `hall`, `hFiT`, `hxT` | the "for all"; `F i ⊆ T`; `x ∈ T` |
+| `hans` | `hxFi` | `x ∈ F i` |
+| `hF`, `hI`, `hJ`, `hSI` | `hxUnion`, `hxInter` or `hboth`, `hiJ`, `hSInter` | |
+
+One pattern to watch: `have hh := hh x hI.right` gives one name to two
+facts. A new fact gets a new name.
+
+**Left:** 49 places in 12 files, `Indexed.lean` first with 19.

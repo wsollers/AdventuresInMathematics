@@ -4733,7 +4733,21 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## STYLE-001 — Bullet comments and hypothesis names in the proofs under `Aim/`
 
-- **Status:** done (13 December 2026).
+- **Status:** active (reopened 21 December 2026; the first pass was done on
+  13 December 2026).
+- **Second pass, requested by the user (21 December 2026):** "Please start a
+  process to correct the variable names in my proofs. do indexedsets.lean
+  first". Names only; bullet comments were not asked for this time.
+  - **Process, one file at a time:** `python scripts/proof_names.py` gives the
+    worklist, and with a file name, each place. Rename by the conventions
+    below. Then `python scripts/proof_names.py --compare OLD NEW` has to
+    report that only names differ, and `lake build` has to pass.
+  - **Added conventions:** `hxUnion`, `hxInter` for membership in a union or
+    an intersection, `hall` for a "for all", and a new name for each new
+    fact instead of `have hx := hx i`.
+  - **Done:** [IndexSets.lean](Aim/SetTheory/Theorems/IndexSets.lean).
+  - **Completion condition of this pass:** each place on the worklist is
+    renamed or was looked at and kept.
 - **Requested by the user (13 December 2026):** "go through the code in Aim/
   and fix the comments on the `. -- ` and put a succinct english comment
   there. I also want you to tidy up the variable names. I use a lot of gg qq".
