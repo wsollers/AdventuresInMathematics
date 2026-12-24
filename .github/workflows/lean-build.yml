@@ -61,8 +61,11 @@ jobs:
       # `lake build` does not compile them. This one holds the examples for
       # the project's own tactics in Aim/Common/AimTactic.lean, including
       # the goals that must fail and the messages `help?` must print.
-      - name: Compile the tactic examples in tests/PlainAlgebra.lean
-        run: lake env lean tests/PlainAlgebra.lean
+      - name: Compile tactic examples
+        run: |
+          lake env lean tests/PlainAlgebra.lean
+          lake env lean tests/Tactics.lean
+          lake env lean tests/DeMorgan.lean
 
       - name: Check set notation and scoped model selection
         run: |

@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tectonic Drift · Spherical simulation</title>
+<style>
+:root{color-scheme:dark;--text:#f0f5fa;--muted:#95a6ba;--line:#26323f;--mint:#74e5cd;--panel:#101923}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:#080e16;font:14px/1.4 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:550;color:inherit;background:none;cursor:pointer;border:0;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0;transition:background .16s,color .16s}
+button:hover{background:#243241;color:#fff}
+button:focus-visible,canvas:focus-visible,input:focus-visible+i{outline:2px solid var(--mint);outline-offset:3px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.primary{color:#082423;background:var(--mint)}
+.primary:hover{color:#082423;background:#a0f4df}
+header,.brand,nav,.row,.clock,.controls,.rates,label,.hint,.heading{display:flex;align-items:center}
+header,.heading,.row,label{justify-content:space-between}
+header{height:78px;padding:0 clamp(20px,3.2vw,64px);border-bottom:1px solid #202c39;background:#0b121c}
+.brand{gap:13px}
+.brand svg{width:36px;height:36px;color:var(--mint)}
+h1,h2,h3,p{margin:0}
+h1{font-size:23px;letter-spacing:-.8px;font-weight:620}
+nav{gap:12px}
+nav button{height:40px;padding:0 16px;border:1px solid var(--line);font-size:13px}
+nav .primary{border:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,27vw,400px);padding-right:clamp(20px,3.2vw,64px);min-height:calc(100dvh - 78px);background:radial-gradient(ellipse at 34% 46%,#101f30,transparent 59%)}
+#stage{position:relative;min-width:0;min-height:600px;overflow:hidden;isolation:isolate}
+#stage:fullscreen{background:#080e16}
+#globe{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+#globe:active{cursor:grabbing}
+.clock{position:absolute;left:clamp(20px,3.2vw,64px);top:31px;gap:10px;font-size:13px;font-weight:500;pointer-events:none}
+.clock:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px #76e9cd80}
+.paused:before{background:#ffbf74;box-shadow:none}
+time{padding-left:14px;margin-left:4px;border-left:1px solid #36414f;color:#b7c9da;font:14px/1.15 Consolas,monospace}
+.tools{position:absolute;right:24px;top:21px;display:flex;gap:6px}
+.tools button,.controls button,dialog button{width:38px;height:38px;color:#bdd0df}
+.tools button{border:1px solid var(--line);background:#101924bb}
+.tools button:hover{background:#263749}
+.dock{position:absolute;bottom:clamp(20px,3.6vh,45px);left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:17px}
+.hint{gap:8px;font-size:12px;color:var(--muted);white-space:nowrap;pointer-events:none}
+.hint svg{width:16px;height:16px}
+.hint span{color:#647489;margin:0 4px}
+.controls{border:1px solid #304051;background:#111c29f5;box-shadow:0 12px 32px #02040850;border-radius:17px;padding:10px 13px;gap:7px}
+.controls .primary{width:42px;height:42px;border-radius:50%;color:#062424}
+.divider{height:25px;width:1px;background:#304051;margin:0 6px}
+.rates{gap:3px}
+.rates button{font-size:13px;width:46px;height:34px;font-weight:600}
+.rates [aria-pressed=true]{background:#21403f;color:var(--mint)}
+aside{display:grid;align-content:center;gap:18px;padding:28px 0;z-index:1}
+section{border-radius:18px;border:1px solid var(--line);padding:21px 22px;background:linear-gradient(125deg,#131e2a,#0e1620);box-shadow:0 6px 20px #02060914}
+h2{font-size:17px;font-weight:600;letter-spacing:-.4px}
+.heading svg{color:var(--mint);width:21px;height:21px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;text-align:right}
+th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:550;padding:21px 0 10px}
+td{height:clamp(40px,5.7vh,58px);border-top:1px solid #24303c;padding:0}
+th:first-child,td:first-child{text-align:left;width:24%}
+th:last-child{width:30%}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr:focus-within{background:#ffffff08}
+td button{gap:10px;font-size:14px;height:36px}
+td button:hover{background:none;color:var(--mint)}
+td svg{width:24px;height:24px;stroke:none}
+td:last-child{font-size:12px;color:#a5b6c8}
+td.locked{color:#ffc778}
+td.locked svg{width:13px;height:13px;vertical-align:-2px;stroke:currentColor}
+.coverage{padding-top:17px;border-top:1px solid var(--line);font-size:13px;color:#bcccdb}
+.row strong{color:var(--text);font-weight:600}
+#bar{display:flex;background:#283543;height:6px;border-radius:4px;overflow:hidden;margin-top:11px}
+#bar span{border-right:1px solid #101924}
+label{position:relative;gap:11px;margin-top:17px;cursor:pointer;font-size:13px;color:#dae4ed}
+label svg{color:var(--muted)}
+input{position:absolute;right:0;opacity:0}
+label i{margin-left:auto;width:33px;height:19px;border-radius:14px;background:#364352;padding:3px;transition:background .2s}
+label i:after{content:"";display:block;width:13px;height:13px;border-radius:50%;background:#c4d0da;transition:transform .2s}
+input:checked+i{background:var(--mint)}
+input:checked+i:after{background:#10222a;transform:translateX(14px)}
+dialog{width:min(520px,94vw);padding:24px 28px;background:var(--panel);color:var(--text);border:1px solid #354556;border-radius:18px}
+dialog::backdrop{background:#030912b8;backdrop-filter:blur(5px)}
+dialog h2{font-size:21px}
+h3{font-size:15px;margin:20px 0 5px}
+p{color:#b8c8d7;line-height:1.6}
+.math{color:var(--mint);font:18px/1.6 Cambria,serif;margin:7px 0}
+#lastRelease{margin-top:12px;padding:10px 12px;border-radius:8px;background:#1b2b36;color:#d9f7f1;font-size:13px}
+@media(max-height:810px) and (min-width:881px){
+header{height:64px} main{min-height:calc(100dvh - 64px)}aside{padding:14px 0;gap:12px}section{padding:15px 19px}td{height:clamp(35px,5.4vh,43px)}th{padding:13px 0 7px}label{margin-top:11px}.coverage{padding-top:11px}.dock{gap:10px;bottom:16px}
+}
+@media(max-width:880px){
+header{height:66px;padding:0 16px}.brand{gap:8px}.brand svg{width:29px}h1{font-size:19px}nav{gap:7px}nav button{padding:0 11px;height:36px}
+main{display:block;padding:0;background:radial-gradient(ellipse at 50% 25%,#101f30,transparent 50%)}
+#stage{height:clamp(480px,calc(100vw + 150px),80dvh);min-height:0}aside{margin:auto;max-width:610px;padding:0 14px 24px;gap:14px}
+.clock{left:18px;top:22px}.tools{top:12px;right:16px}.dock{bottom:15px;gap:10px}
+}
+@media(max-width:530px){
+#model span{display:none}#model{width:36px;padding:0}.brand svg{width:25px}h1{font-size:17px}nav button{font-size:12px;gap:6px}header{padding:0 12px}.controls{gap:3px;padding:8px}.rates button{width:40px}section{padding:18px}.hint{font-size:11px}
+}
+@media(pointer:coarse){.hint .wheel{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 36 36" aria-hidden="true" style="stroke-width:2.1"><path d="M2 11 17 3l17 8-16 8Z" fill="currentColor" fill-opacity=".16"/><path d="m2 18 16 8 16-8M2 25l16 8 16-8M11 6l9 5-4 2 7 3"/></svg>
+    <h1>Tectonic Drift</h1>
+  </div>
+  <nav>
+    <button id="model" aria-label="Model equations" title="Model equations"><svg viewBox="0 0 24 24"><path d="M3 10h8m3-6c-3-2-5 0-6 5l-2 9q-1 4-5 2m12-9 8 8m-8 0 8-8"/></svg><span>Model equations</span></button>
+    <button id="generate" class="primary"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 5-3h2m-3-3 3 3-3 3"/></svg>New world</button>
+  </nav>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="globe" tabindex="0" aria-label="Tectonic plates on a sphere. Drag or use arrow keys to rotate. Scroll or use plus and minus to zoom. Space pauses playback."></canvas>
+    <div class="clock"><span id="status">Running</span><time id="elapsed">00:00.0</time></div>
+    <div class="tools">
+      <button id="home" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+      <button id="expand" title="Toggle fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+    </div>
+    <div class="dock">
+      <div class="hint"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3M9 19l3 3 3-3"/></svg>Drag to rotate<span>·</span><span class="wheel" style="color:inherit;margin:0">Scroll to zoom</span><span class="wheel">·</span>Click a plate to center</div>
+      <div class="controls">
+        <button id="play" class="primary" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path id="playIcon" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+        <button id="restart" title="Restart this world" aria-label="Restart this world"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg></button>
+        <div class="divider"></div>
+        <div class="rates" aria-label="Simulation speed">
+          <button aria-pressed="false">0.5×</button><button aria-pressed="true">1×</button><button aria-pressed="false">2×</button><button aria-pressed="false">5×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside>
+    <section>
+      <div class="heading"><h2>Plate monitor</h2><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></div>
+      <table aria-label="Click a plate to center it on the globe">
+        <thead><tr><th>Plate</th><th>Area</th><th>Speed</th><th>State</th></tr></thead>
+        <tbody id="plates"></tbody>
+      </table>
+      <div class="coverage"><div class="row">Surface coverage<strong id="total"></strong></div><div id="bar"></div></div>
+    </section>
+    <section>
+      <h2>View options</h2>
+      <label><svg viewBox="0 0 24 24"><path d="M4 20 20 4M8 4h12v12"/></svg>Velocity vectors<input type="checkbox" id="vectors" checked><i></i></label>
+      <label><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Coordinate grid<input type="checkbox" id="grid" checked><i></i></label>
+      <label><svg viewBox="0 0 24 24"><path d="M3 19q12 0 8-8T21 4" stroke-dasharray="2 4"/><circle cx="20" cy="4" r="2" fill="currentColor"/></svg>Motion trails<input type="checkbox" id="trails"><i></i></label>
+    </section>
+  </aside>
+</main>
+<dialog id="equations" aria-labelledby="dialogTitle">
+  <div class="heading"><h2 id="dialogTitle">Model equations</h2><button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <h3>Rigid motion on a unit sphere</h3>
+  <div class="math">dx/dt = ω × x &nbsp; · &nbsp; ‖x‖ = 1</div>
+  <p>Every point x on a plate rotates about the same axis at angular velocity ω. Each step rotates the plate by ‖ω‖/60 radians. The monitor shows the center’s speed in degrees per simulated second. White arrows show projected motion.</p>
+  <h3>Surface area</h3>
+  <div class="math">A = Σ 2 atan2(c · (a × b), 1 + c · a + a · b + b · c)</div>
+  <p>Each pair of neighboring vertices a, b forms a spherical triangle with center c. Their areas sum to at most 10% of the sphere’s 4π area per plate.</p>
+  <h3>Contact and release</h3>
+  <div class="math">ω<sub>group</sub> = Σ Aᵢ ωᵢ / Σ Aᵢ &nbsp; · &nbsp; Δt = 10 s</div>
+  <p>Touching plates move as one for 600 steps. Each contact has its own timer. On release, the angle θ between outgoing velocities is drawn uniformly from 0 to π.</p>
+  <div class="math">v₁,₂ = s [t cos(θ/2) ∓ n sin(θ/2)]</div>
+  <p>At contact, n points across the boundary and t along it, both tangent to the sphere. The two sides share speed s and separate along n. The model can rotate this pair of directions together to clear nearby edges.</p>
+  <p id="lastRelease"></p>
+  <h3>Time scale</h3>
+  <p>This is a geometric experiment with accelerated drift and rigid boundaries. It omits deformation, subduction and mantle forces. Playback speed changes simulated time. Opening this panel pauses the clock.</p>
+</dialog>
+<script>
+"use strict";
+
+// Earth-fixed coordinates. A frame stores the images of the three basis vectors.
+const PI = Math.PI, TAU = 2*PI, DEG = PI/180, HZ = 60, HOLD = 10*HZ;
+const {sin,cos,sqrt,abs,min,max,acos,atan2} = Math;
+const clamp = (x,a,b) => max(a,min(b,x));
+const scale = (a,k) => [a[0]*k,a[1]*k,a[2]*k];
+const add = (a,b) => [a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const sub = (a,b) => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm = a => sqrt(dot(a,a));
+const unit = a => scale(a,1/(norm(a)||1));
+const angle = (a,b) => acos(clamp(dot(a,b),-1,1));
+const X = [1,0,0], Y = [0,1,0], Z = [0,0,1], identity = [X,Y,Z];
+function transform([u,v,w],[x,y,z]){
+  return [x*u[0]+y*v[0]+z*w[0], x*u[1]+y*v[1]+z*w[1], x*u[2]+y*v[2]+z*w[2]];
+}
+function rotate(p,axis,t){
+  return add(add(scale(p,cos(t)),scale(cross(axis,p),sin(t))),scale(axis,dot(axis,p)*(1-cos(t))));
+}
+function turn(frame,axis,t){
+  const c = unit(rotate(frame[2],axis,t)), v = unit(cross(c,rotate(frame[0],axis,t)));
+  return [cross(v,c),v,c];
+}
+function basis(c){
+  const u = unit(cross(abs(c[1])>.95 ? X : Y,c));
+  return [u,cross(c,u),c];
+}
+function randomStream(seed){
+  return () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let n = Math.imul(seed ^ seed>>>15,1|seed);
+    n ^= n + Math.imul(n ^ n>>>7,61|n);
+    return ((n ^ n>>>14)>>>0)/4294967296;
+  };
+}
+const colors = ['#55d6bc','#ffa76c','#ac95ef','#e9cd69','#6aaef5','#f188a0','#a0d878'];
+const N = 256;
+function outline(random,target){
+  // Sample a periodic radial profile and fit its spherical area by bisection.
+  const phases = Array.from({length:80},()=>random()*TAU);
+  const profile = phases.map((phase,i)=>[i+2,phase,(.31+random()*.23)/(i+2)**1.37]);
+  const radii = Array.from({length:N},(_,i)=>{
+    const t = TAU*i/N;
+    return clamp(1+profile.reduce((s,[k,p,a])=>s+a*cos(k*t+p),0),.66,1.31);
+  });
+  const points = r => radii.map((f,i)=>{
+    const a = f*r, t = TAU*i/N;
+    return [sin(a)*cos(t),sin(a)*sin(t),cos(a)];
+  });
+  function fraction(vertices){
+    let sum = 0;
+    for(let i=0;i<N;i++){
+      const a=vertices[i], b=vertices[(i+1)%N];
+      sum += 2*atan2(cross(a,b)[2],1+a[2]+b[2]+dot(a,b));
+    }
+    return sum/(4*PI);
+  }
+  let lo=0,hi=.9;
+  for(let i=0;i<25;i++){
+    const r=(lo+hi)/2;
+    if(fraction(points(r))<target) lo=r; else hi=r;
+  }
+  const local=points(lo);
+  return {local,area:fraction(local),radius:lo*max(...radii)};
+}
+
+// Short arcs are grouped under enclosing caps. Only nearby blocks need
+// the full crossing test, which works across poles and the longitude seam.
+const BLOCK=16;
+function geometry(p,frame){
+  const vertices = p.local.map(x=>transform(frame,x));
+  vertices.push(vertices[0]);
+  const blocks=[];
+  for(let i=0;i<N;i+=BLOCK){
+    const c=vertices[i+BLOCK/2];
+    let d=1;
+    for(let j=i;j<=i+BLOCK;j++) d=min(d,dot(c,vertices[j]));
+    blocks.push({i,c,r:sqrt(2*(1-d))});
+  }
+  return {vertices,blocks};
+}
+function intersection(a,b){
+  for(const l of a.blocks) for(const r of b.blocks){
+    if(2-2*dot(l.c,r.c)>(l.r+r.r)**2+1e-12) continue;
+    for(let i=l.i;i<l.i+BLOCK;i++){
+      const u=a.vertices[i],v=a.vertices[i+1],n=cross(u,v);
+      let s=dot(n,b.vertices[r.i]);
+      for(let j=r.i;j<r.i+BLOCK;j++){
+        const x=b.vertices[j],y=b.vertices[j+1],t=dot(n,y);
+        if(s*t<=0){
+          const m=cross(x,y), h=dot(m,u), k=dot(m,v);
+          if(h*k<=0){
+            // Choose the normal of the edge struck by the other polygon's vertex.
+            const point=unit(add(scale(x,abs(t)),scale(y,abs(s))));
+            const normal=min(abs(s),abs(t))<min(abs(h),abs(k)) ? scale(unit(n),-1) : unit(m);
+            return {point,normal};
+          }
+        }
+        s=t;
+      }
+    }
+  }
+  return null;
+}
+function world(seed){
+  const random=randomStream(seed);
+  // Four staggered near-side sites and three far-side sites, jittered on
+  // every run. Reject intersecting configurations before starting the clock.
+  const sites=[[-.46,.42,.78],[.58,.37,.72],[.30,-.61,.74],[-.69,-.44,.58],
+               [-.66,.42,-.65],[.64,.46,-.65],[0,-.72,-.72]].map(unit);
+  const ranges=[[.063,.092],[.041,.067],[.048,.074],[.021,.042],[.059,.098],[.028,.058],[.039,.074]];
+  const plates=ranges.map(([lo,hi],id)=>({
+    id,...outline(random,lo+random()*(hi-lo)),color:colors[id],trail:[]
+  }));
+  for(let i=0;i<plates.length;i++){
+    const p=plates[i];
+    for(let attempt=0;;attempt++){
+      const jitter=()=>.16*(random()-.5);
+      const c=attempt<80 ? unit(add(sites[i],[jitter(),jitter(),jitter()])) :
+        unit([random()-.5,random()-.5,random()-.5]);
+      p.frame=turn(basis(c),c,TAU*random());
+      if(plates.slice(0,i).every(q=>{
+        const d=angle(c,q.frame[2]);
+        return d>p.radius+q.radius || (d>max(p.radius,q.radius) &&
+          !intersection(geometry(p,p.frame),geometry(q,q.frame)));
+      })) break;
+      if(attempt===500) return world((seed+1)>>>0);
+    }
+    const [u,v,c]=p.frame,t=TAU*random();
+    p.omega=scale(add(scale(u,cos(t)),scale(v,sin(t))),DEG*(.85+random()*1.05));
+  }
+  // Start a visible pair on converging paths.
+  for(const i of [0,1]){
+    const a=plates[i], b=plates[1-i];
+    a.omega=scale(unit(cross(a.frame[2],b.frame[2])),DEG*(.85+.65*random()));
+  }
+  return {plates,random,tick:0,bonds:[]};
+}
+function component(sim,p){
+  const group=new Set([p]);
+  for(const member of group) for(const bond of sim.bonds){
+    if(bond.a===member) group.add(bond.b);
+    if(bond.b===member) group.add(bond.a);
+  }
+  return [...group];
+}
+function join(sim,a,b,hit){
+  sim.bonds.push({a,b,until:sim.tick+1+HOLD,
+    point:a.frame.map(x=>dot(x,hit.point)),normal:a.frame.map(x=>dot(x,hit.normal))});
+  const group=component(sim,a);
+  const momentum=group.reduce((sum,p)=>add(sum,scale(p.omega,p.area)),[0,0,0]);
+  const omega=scale(momentum,1/group.reduce((s,p)=>s+p.area,0));
+  for(const p of group) p.omega=omega;
+}
+function release(sim,bond){
+  sim.bonds.splice(sim.bonds.indexOf(bond),1);
+  const {a,b}=bond, left=component(sim,a),right=component(sim,b);
+  const point=transform(a.frame,bond.point),out=transform(a.frame,bond.normal);
+  const theta=PI*sim.random(), side=sim.random()<.5 ? -1 : 1;
+  sim.lastRelease={tick:sim.tick,a:a.id,b:b.id,theta};
+  const speed=(.95+sim.random()*.85)*DEG;
+  // Equal speeds, mirrored about a common tangent. The difference points
+  // across the boundary. Prefer a heading that clears nearby protrusions.
+  const tangent=unit(cross(point,out));
+  const common=scale(tangent,side*cos(theta/2)), apart=scale(out,sin(theta/2));
+  for(const offset of [0,.35,-.35,.7,-.7,1,-1,1.35,-1.35,0]){
+    const axis=v=>scale(cross(point,rotate(v,point,offset)),speed);
+    const wa=axis(sub(common,apart)),wb=axis(add(common,apart));
+    for(const p of left) p.omega=wa;
+    for(const p of right) p.omega=wb;
+    if(![1/HZ,.5,1.5].some(dt=>firstHit(left,right,dt))) break;
+  }
+}
+function future(p,dt){
+  return turn(p.frame,unit(p.omega),norm(p.omega)*dt);
+}
+function firstHit(left,right,dt){
+  const cache=new Map();
+  function shape(p){
+    if(!cache.has(p)) cache.set(p,geometry(p,future(p,dt)));
+    return cache.get(p);
+  }
+  for(const a of left) for(const b of right){
+    if(a.omega===b.omega || (left===right && a.id>=b.id)) continue;
+    if(dot(a.frame[2],b.frame[2])<cos(a.radius+b.radius+dt*(norm(a.omega)+norm(b.omega)))) continue;
+    const hit=intersection(shape(a),shape(b));
+    if(hit) return {a,b,hit};
+  }
+  return null;
+}
+function step(sim){
+  const ps=sim.plates;
+  let dt=1/HZ;
+  const advance=time=>{for(const p of ps) p.frame=future(p,time)};
+  // Resolve the earliest contact, then integrate the rest of this tick
+  // with the new common rotation. Each new bond merges two components.
+  for(;;){
+    let collision=firstHit(ps,ps,dt);
+    if(!collision){advance(dt);break}
+    let lo=0,hi=dt;
+    for(let k=0;k<16;k++){
+      const mid=(lo+hi)/2, hit=firstHit(ps,ps,mid);
+      if(hit){hi=mid;collision=hit}else lo=mid;
+    }
+    advance(lo);
+    dt-=lo;
+    join(sim,collision.a,collision.b,collision.hit);
+  }
+  sim.tick++;
+  for(const bond of [...sim.bonds]) if(sim.tick>=bond.until) release(sim,bond);
+  if(sim.tick%12===0) for(const p of ps){
+    p.trail.push(p.frame[2]);
+    if(p.trail.length>125) p.trail.shift();
+  }
+}
+
+
+// Rendering uses an independent camera and orthographic projection.
+const $=id=>document.getElementById(id);
+const canvas=$('globe'), ctx=canvas.getContext('2d');
+let W,H,dpr,originX,originY,baseRadius,R,zoom=1,camera=identity,focus=null;
+let seed,sim,playing=true,rate=1,accumulator=0,lastTime,dirty=true;
+const number=id=>String(id+1).padStart(2,'0');
+const ocean=document.createElement('canvas'), grain=document.createElement('canvas');
+const noiseRandom=randomStream(275);
+const field=Float32Array.from({length:65536},()=>noiseRandom()-.5);
+function noise(x,y){
+  const i=Math.floor(x),j=Math.floor(y);
+  let u=x-i,v=y-j;
+  u*=u*(3-2*u); v*=v*(3-2*v);
+  const a=(i+256*j)&65535;
+  return (field[a]*(1-u)+field[(a+1)&65535]*u)*(1-v)+
+         (field[(a+256)&65535]*(1-u)+field[(a+257)&65535]*u)*v;
+}
+function relief(x,y){
+  return noise(x,y)+.51*noise(x*2.1,y*2.1)+.26*noise(x*4.4,y*4.4)+.13*noise(x*9,y*9);
+}
+function makeOcean(){
+  const size=clamp(Math.round(baseRadius*2*dpr),512,1400);
+  if(ocean.width===size) return;
+  const rng=randomStream(103);
+  ocean.width=ocean.height=grain.width=grain.height=size;
+  const surface=ocean.getContext('2d'), texture=grain.getContext('2d');
+  const img=surface.createImageData(size,size), flecks=texture.createImageData(size,size);
+  for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+    const x=2*(i+.5)/size-1,y=2*(j+.5)/size-1;
+    const z=sqrt(max(0,1-x*x-y*y)), k=4*(j*size+i);
+    const light=max(0,-.39*x-.6*y+.7*z);
+    const cloud=relief(x*6+10,y*6+10)*6+noise(x*84,y*84)*3;
+    const rim=(1-z)**4*(.55+light);
+    const q=cloud+4*(rng()-.5);
+    img.data[k]=6+light*13+rim*37+q;
+    img.data[k+1]=20+light*40+rim*95+q;
+    img.data[k+2]=39+light*50+rim*118+q;
+    img.data[k+3]=255;
+    flecks.data[k]=flecks.data[k+1]=flecks.data[k+2]=rng()<.5?0:255;
+    flecks.data[k+3]=rng()*14;
+  }
+  surface.putImageData(img,0,0);texture.putImageData(flecks,0,0);
+}
+
+// Extract contour segments once in each plate's local tangent plane.
+// Lifting them to the sphere makes the details travel with the plate.
+function contours(p){
+  const n=78,extent=sin(p.radius), offset=17*p.id;
+  const nodes=[];
+  for(let i=0;i<=n;i++){
+    const row=[];
+    for(let j=0;j<=n;j++){
+      const x=2*j/n-1,y=2*i/n-1;
+      row.push({x,y,h:relief(3*x+offset,3*y)+.55*(1-x*x-y*y)});
+    }
+    nodes.push(row);
+  }
+  const lines=[];
+  for(let i=0;i<n;i++) for(let j=0;j<n;j++){
+    const square=[nodes[i][j],nodes[i+1][j],nodes[i+1][j+1],nodes[i][j+1]];
+    const heights=square.map(q=>q.h);
+    for(let h=Math.ceil(min(...heights)*6)/6;h<max(...heights);h+=1/6){
+      const cuts=[];
+      for(let k=0;k<4;k++){
+        const a=square[k],b=square[(k+1)%4];
+        if((a.h>h)===(b.h>h)) continue;
+        const t=(h-a.h)/(b.h-a.h),x=(a.x+t*(b.x-a.x))*extent,y=(a.y+t*(b.y-a.y))*extent;
+        cuts.push([x,y,sqrt(max(0,1-x*x-y*y))]);
+      }
+      for(let k=0;k<cuts.length;k+=2){
+        const [x,y]=cuts[k];
+        if(x*x+y*y<extent*extent) lines.push(cuts[k],cuts[k+1]);
+      }
+    }
+  }
+  return lines;
+}
+const stars=Array.from({length:1700},()=>[noiseRandom(),noiseRandom(),noiseRandom()**4]);
+function resize(){
+  W=canvas.clientWidth; H=canvas.clientHeight;
+  dpr=min(2,window.devicePixelRatio||1);
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+  const bottom=H-document.querySelector('.dock').offsetTop;
+  originX=W/2;originY=(H-bottom+54)/2;
+  baseRadius=max(10,min(W*.455,(H-bottom-84)*.5));
+  makeOcean();dirty=true;
+}
+function disk(x,y,r,fill,stroke,width=1){
+  ctx.beginPath();ctx.arc(x,y,r,0,TAU);
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+}
+function pathOnFront(line,frame){
+  let front=false;
+  for(const v of line){
+    const [x,y,z]=transform(frame,v);
+    if(z>=0){
+      if(front)ctx.lineTo(x*R,-y*R);else ctx.moveTo(x*R,-y*R);
+    }
+    front=z>=0;
+  }
+}
+const gridLines=[];
+for(let latitude=-75;latitude<=75;latitude+=15){
+  const y=sin(latitude*DEG),r=cos(latitude*DEG);
+  gridLines.push(Array.from({length:361},(_,i)=>[r*sin(i*DEG),y,r*cos(i*DEG)]));
+}
+for(let longitude=0;longitude<180;longitude+=15){
+  const x=sin(longitude*DEG),z=cos(longitude*DEG);
+  gridLines.push(Array.from({length:361},(_,i)=>[x*cos(i*DEG),sin(i*DEG),z*cos(i*DEG)]));
+}
+function drawGrid(){
+  ctx.beginPath();
+  for(const line of gridLines)pathOnFront(line,camera);
+  ctx.lineWidth=.85;ctx.strokeStyle='#9bc5dc40';ctx.stroke();
+}
+// Walk the boundary counterclockwise. Replace hidden runs with arcs
+// along the limb, so no back-facing patch is painted through the globe.
+function visibleBoundary(p,frame){
+  const vertices=p.local.map(v=>transform(frame,v));
+  const start=vertices.findIndex(v=>v[2]>=0);
+  if(start<0)return null;
+  const path=new Path2D();
+  let a=vertices[start],exit;
+  path.moveTo(a[0]*R,-a[1]*R);
+  for(let j=1;j<=N;j++){
+    const b=vertices[(start+j)%N];
+    if((a[2]>=0)!==(b[2]>=0)){
+      const [x,y]=unit(add(scale(a,abs(b[2])),scale(b,abs(a[2]))));
+      if(b[2]<0){exit=atan2(-y,x);path.lineTo(R*x,-R*y)}
+      else {
+        // A concave edge can cross the limb several times. Close each
+        // hidden run along the shorter arc, including clockwise returns.
+        const entry=atan2(-y,x);
+        path.arc(0,0,R,exit,entry,sin(entry-exit)<0);
+      }
+    }
+    if(b[2]>=0)path.lineTo(R*b[0],-R*b[1]);
+    a=b;
+  }
+  path.closePath();
+  return path;
+}
+function drawPlate(p,frame,locked){
+  const path=visibleBoundary(p,frame);
+  if(!path)return;
+  ctx.save();
+  ctx.strokeStyle='#020f26a0';ctx.lineWidth=7;ctx.stroke(path);
+  ctx.strokeStyle=p.color+'66';ctx.lineWidth=4;ctx.stroke(path);
+  ctx.fillStyle=p.color;ctx.fill(path);
+  ctx.save();ctx.clip(path);
+  const [cx,cy]=frame[2],r=R*sin(p.radius);
+  const shade=ctx.createRadialGradient(cx*R-.21*r,-cy*R-.25*r,0,cx*R,-cy*R,r);
+  shade.addColorStop(0,'#ffffff20');shade.addColorStop(.68,'#05133114');shade.addColorStop(1,'#08162c46');
+  ctx.fillStyle=shade;ctx.fill(path);
+  ctx.beginPath();
+  const lines=p.contours;
+  for(let i=0;i<lines.length;i+=2){
+    const a=transform(frame,lines[i]);
+    if(a[2]<0)continue;
+    const b=transform(frame,lines[i+1]);
+    ctx.moveTo(R*a[0],-R*a[1]);ctx.lineTo(R*b[0],-R*b[1]);
+  }
+  ctx.strokeStyle='#10253c35';ctx.lineWidth=.7;ctx.stroke();
+  ctx.strokeStyle='#0a244432';ctx.lineWidth=9;ctx.stroke(path);
+  ctx.strokeStyle='#ffffff50';ctx.lineWidth=4;ctx.stroke(path);
+  ctx.restore();
+  ctx.lineWidth=locked?2.4:1.25;
+  ctx.strokeStyle=locked?'#ffda8e':'#ffffffb0';ctx.stroke(path);
+  ctx.restore();
+}
+function drawLabel(p,c,locked){
+  if(c[2]<.08)return;
+  const x=c[0]*R,y=-c[1]*R;
+  const size=clamp(baseRadius/20,11,15);
+  ctx.save();ctx.translate(x,y);
+  ctx.globalAlpha=clamp((c[2]-.08)*7,0,1);
+  ctx.shadowColor='#0312259a';ctx.shadowBlur=5;ctx.shadowOffsetY=2;
+  if($('vectors').checked){
+    const v=transform(camera,cross(p.omega,p.frame[2]));
+    const span=Math.hypot(v[0],v[1]);
+    if(span>.0001){
+      const len=size+6+min(R*.14,52)*span/(1.65*DEG);
+      ctx.save();ctx.rotate(atan2(-v[1],v[0]));
+      ctx.beginPath();ctx.moveTo(size,0);ctx.lineTo(len,0);
+      ctx.moveTo(len-7,-5);ctx.lineTo(len,0);ctx.lineTo(len-7,5);
+      ctx.lineWidth=4.6;ctx.strokeStyle='#0b1e3366';ctx.stroke();
+      ctx.lineWidth=2.6;ctx.strokeStyle='white';ctx.stroke();
+      ctx.restore();
+    }
+  }
+  disk(0,0,size,'#081622ec',locked?'#ffc873':'#ffffffcd',1.45);
+  ctx.shadowColor='transparent';ctx.fillStyle='white';
+  ctx.font='600 '+(size*.88)+'px "Segoe UI",sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(number(p.id),0,.7);
+  ctx.restore();
+}
+function draw(){
+  R=baseRadius*zoom;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#c2e3ff';
+  for(const [x,y,b] of stars.slice(0,Math.ceil(W*H/850))){
+    ctx.globalAlpha=.12+.46*b;
+    ctx.fillRect(W*x,H*y,.6+b,.6+b);
+  }
+  ctx.globalAlpha=1;
+  ctx.translate(originX,originY);
+  ctx.lineJoin=ctx.lineCap='round';
+  const glow=ctx.createRadialGradient(0,0,R*.99,0,0,R*1.25);
+  glow.addColorStop(0,'#4daff265');glow.addColorStop(.13,'#3193f02b');glow.addColorStop(.5,'#277ed10c');glow.addColorStop(1,'#217fca00');
+  disk(0,0,R*1.25,glow);
+  ctx.save();
+  disk(0,0,R);ctx.clip();
+  ctx.drawImage(ocean,-R,-R,2*R,2*R);
+  if($('grid').checked) drawGrid();
+  const frames=sim.plates.map(p=>p.frame.map(v=>transform(camera,v)));
+  const locked=new Set(sim.bonds.flatMap(b=>[b.a,b.b]));
+  for(const p of sim.plates)drawPlate(p,frames[p.id],locked.has(p));
+  const light=ctx.createRadialGradient(-.33*R,-.37*R,R*.2,-.21*R,-.24*R,R*1.34);
+  light.addColorStop(0,'#aff4ff09');light.addColorStop(.45,'#0314330a');light.addColorStop(.77,'#010d2748');light.addColorStop(1,'#000721b3');
+  disk(0,0,R,light);
+  ctx.drawImage(grain,-R,-R,2*R,2*R);
+  const limb=ctx.createRadialGradient(0,0,R*.90,0,0,R);
+  limb.addColorStop(0,'#7aceff00');limb.addColorStop(.8,'#65bdff16');limb.addColorStop(1,'#9bdaff99');
+  disk(0,0,R,limb);
+  if($('trails').checked) for(const p of sim.plates){
+    ctx.beginPath();pathOnFront(p.trail,camera);
+    ctx.setLineDash([2,5]);ctx.strokeStyle='#09172885';ctx.lineWidth=4;ctx.stroke();
+    ctx.strokeStyle='white';ctx.lineWidth=1.7;ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.restore();
+  disk(0,0,R,null,'#a4e1ff99',1.2);
+  for(const bond of sim.bonds){
+    const [x,y,z]=transform(frames[bond.a.id],bond.point);
+    if(z<.02)continue;
+    disk(R*x,-R*y,9,'#ffb0504d','#ffe1a7',1.5);
+    disk(R*x,-R*y,4,'#ffce7f','#59390f');
+  }
+  for(const p of sim.plates)drawLabel(p,frames[p.id][2],locked.has(p));
+}
+
+
+const lockIcon='<svg viewBox="0 0 24 24" fill="none" aria-label="Locked"><rect x="5" y="10" width="14" height="11" rx="2" fill="none"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none"/></svg> ';
+function monitor(){
+  const seconds=sim.tick/HZ;
+  $('elapsed').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+
+    (Math.floor(seconds*10)%600/10).toFixed(1).padStart(4,'0');
+  for(const p of sim.plates){
+    const cells=$('plates').rows[p.id].cells;
+    const speed=(norm(cross(p.omega,p.frame[2]))/DEG).toFixed(1)+'°/s';
+    if(cells[2].textContent!==speed) cells[2].textContent=speed;
+    const contacts=sim.bonds.filter(b=>b.a===p||b.b===p);
+    const remaining=min(...contacts.map(b=>b.until))-sim.tick;
+    const state=contacts.length ? (Math.ceil(remaining/6)/10).toFixed(1)+' s' : 'Drifting';
+    if(cells[3].dataset.state!==state){
+      cells[3].dataset.state=state;
+      cells[3].className=contacts.length?'locked':'';
+      cells[3].innerHTML=(contacts.length?lockIcon:'')+state;
+      cells[3].title=contacts.map(b=>'Locked to '+number(b.a===p?b.b.id:b.a.id)+' for '+((b.until-sim.tick)/HZ).toFixed(1)+' s').join(', ');
+    }
+  }
+}
+function resetView(){
+  camera=turn(turn(identity,Y,-.06),X,.16);
+  camera=turn(camera,Z,-.13);
+  zoom=1;focus=null;dirty=true;
+}
+function start(newSeed){
+  seed=newSeed;
+  sim=world(seed);
+  accumulator=0;lastTime=undefined;
+  resetView();
+  $('plates').replaceChildren();$('bar').replaceChildren();
+  for(const p of sim.plates){
+    p.contours=contours(p);
+    const row=$('plates').insertRow();
+    const coords=p.local.map(([x,y])=>[x*11/sin(p.radius),-y*11/sin(p.radius)].map(n=>n.toFixed(1)).join(',')).join(' ');
+    row.title='Center plate '+number(p.id);
+    row.insertCell().innerHTML='<button aria-label="'+row.title+'"><svg viewBox="-12 -12 24 24"><polygon points="'+coords+'" fill="'+p.color+'"/></svg>'+number(p.id)+'</button>';
+    row.insertCell().textContent=(p.area*100).toFixed(1)+'%';
+    row.insertCell();row.insertCell();
+    row.onclick=()=>{focus=p;dirty=true};
+    const bar=document.createElement('span');
+    bar.style.width=(100*p.area)+'%';bar.style.background=p.color;
+    $('bar').append(bar);
+  }
+  $('total').textContent=(100*sim.plates.reduce((s,p)=>s+p.area,0)).toFixed(1)+'%';
+  monitor();
+}
+function playback(on){
+  playing=on;
+  const action=on?'Pause':'Play';
+  $('play').title=action;$('play').setAttribute('aria-label',action);
+  $('playIcon').setAttribute('d',on?'M5 3h5v18H5zM14 3h5v18h-5z':'M6 3v18l15-9z');
+  $('status').textContent=on?'Running':'Paused';
+  $('status').parentElement.classList.toggle('paused',!on);
+  lastTime=undefined;
+}
+$('play').onclick=()=>playback(!playing);
+$('generate').onclick=()=>start(crypto.getRandomValues(new Uint32Array(1))[0]);
+$('restart').onclick=()=>start(seed);
+$('home').onclick=resetView;
+for(const button of document.querySelectorAll('.rates button')){
+  button.onclick=()=>{
+    rate=parseFloat(button.textContent);
+    for(const other of button.parentElement.children)other.setAttribute('aria-pressed',other===button);
+  };
+}
+for(const input of document.querySelectorAll('input'))input.onchange=()=>dirty=true;
+$('model').onclick=()=>{
+  const event=sim.lastRelease;
+  $('lastRelease').textContent=event ?
+    'Last release at '+(event.tick/HZ).toFixed(1)+' s · Plates '+number(event.a)+' and '+number(event.b)+
+    ' · θ = '+event.theta.toFixed(3)+' rad ('+(event.theta/DEG).toFixed(1)+'°)' :
+    'The first release angle will appear here after two plates separate.';
+  $('equations').showModal();
+};
+$('close').onclick=()=>$('equations').close();
+$('equations').onclose=()=>{lastTime=undefined};
+if(!document.fullscreenEnabled)$('expand').style.display='none';
+$('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen();
+
+function spin(dx,dy){
+  const axis=[dy,dx,0],t=norm(axis);
+  camera=turn(camera,unit(axis),t);focus=null;dirty=true;
+}
+function magnify(factor){
+  zoom=clamp(zoom*factor,.55,3);dirty=true;
+}
+function centerAt(e){
+  const rect=canvas.getBoundingClientRect();
+  const x=(e.clientX-rect.left-originX)/R,y=(originY-e.clientY+rect.top)/R;
+  if(x*x+y*y>1)return;
+  const c=[x,y,sqrt(1-x*x-y*y)];
+  for(const p of sim.plates){
+    const frame=p.frame.map(v=>transform(camera,v));
+    const local=frame.map(v=>dot(v,c));
+    if(local[2]<cos(p.radius))continue;
+    const i=Math.floor((atan2(local[1],local[0])+TAU)*N/TAU)%N;
+    if(dot(local,cross(p.local[i],p.local[(i+1)%N]))>=0 || angle(c,frame[2])<14/R){
+      focus=p;dirty=true;return;
+    }
+  }
+}
+const pointers=new Map();
+let distance=0;
+function pinchSpan(){
+  const [a,b]=pointers.values();
+  return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+}
+canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,e);
+  distance=pointers.size===1?0:10;
+  focus=null;
+};
+canvas.onpointermove=e=>{
+  const prev=pointers.get(e.pointerId);
+  if(!prev)return;
+  const dx=e.clientX-prev.clientX,dy=e.clientY-prev.clientY;
+  distance+=Math.hypot(dx,dy);
+  const span=pointers.size===2?pinchSpan():0;
+  pointers.set(e.pointerId,e);
+  if(span>0)magnify(pinchSpan()/span);
+  else if(pointers.size===1)spin(dx/R,dy/R);
+};
+canvas.onpointerup=e=>{
+  if(distance<5)centerAt(e);
+  pointers.delete(e.pointerId);
+};
+canvas.onlostpointercapture=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault();
+  magnify(Math.exp(-.0015*e.deltaY*(e.deltaMode===1?15:1)));
+},{passive:false});
+canvas.onkeydown=e=>{
+  switch(e.key){
+    case 'ArrowUp':spin(0,-.15);break;
+    case 'ArrowDown':spin(0,.15);break;
+    case 'ArrowLeft':spin(-.15,0);break;
+    case 'ArrowRight':spin(.15,0);break;
+    case '+':case '=':magnify(1.15);break;
+    case '-':magnify(1/1.15);break;
+    case 'Home':resetView();break;
+    case ' ':playback(!playing);break;
+    default:return;
+  }
+  e.preventDefault();
+};
+function animate(now){
+  const dt=lastTime===undefined?0:min((now-lastTime)/1000,.25);
+  lastTime=now;
+  if(playing&&!$('equations').open){
+    accumulator+=dt*rate*HZ;
+    while(accumulator>=1){
+      step(sim);accumulator--;dirty=true;
+    }
+  }
+  if(focus){
+    const c=transform(camera,focus.frame[2]),axis=cross(c,Z),t=angle(c,Z);
+    const delta=min(t,dt*(1+5*t));
+    camera=turn(camera,norm(axis)<1e-9?Y:unit(axis),delta);
+    if(delta>=t)focus=null;
+    dirty=true;
+  }
+  if(dirty){draw();monitor();dirty=false}
+  requestAnimationFrame(animate);
+}
+document.addEventListener('visibilitychange',()=>{lastTime=undefined});
+new ResizeObserver(resize).observe(canvas);
+document.fonts.ready.then(resize);
+$('generate').click();
+resize();
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

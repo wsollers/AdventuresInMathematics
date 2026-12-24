@@ -1,0 +1,41 @@
+\begin{remark}
+The two directions in Figure~\ref{v1:b2:main:figure-extensionality}
+have different foundations. The dashed arrow follows from Leibniz's
+law. Only the solid green arrow requires
+Axiom~\ref{v1:b2:main:axiom-extensionality}.
+\end{remark}
+
+\section{Properties of equality and inclusion}
+
+The following theorem collects the elementary laws of equality.
+Their validity is independent of the particular axioms governing
+membership.
+\RecordTerm{Theorem}{A statement established by logical deduction from the assumptions of the theory.}
+
+% Lean counterparts: Aim.Identity.refl, Aim.Identity.symm, Aim.Identity.trans
+\begin{theorembox}{Properties of equality}
+\begin{theorem}
+\label{v1:b2:main:equality-laws}
+For any sets \(A\), \(B\) and \(C\), equality satisfies the following laws.
+\begin{enumerate}[label=\roman*),leftmargin=2em,nosep]
+  \item \textup{Reflexivity.} \(A=A\).
+  \item \textup{Symmetry.} If \(A=B\), then \(B=A\).
+    \RecordTerm{Symmetry}{A relation is symmetric if it holds in reverse whenever it holds in the given direction.}
+  \item \textup{Transitivity.} If \(A=B\) and \(B=C\), then \(A=C\).
+    \RecordTerm{Transitivity}{A relation is transitive if, whenever it relates a first object to a second and the second to a third, it relates the first to the third.}
+\end{enumerate}
+\end{theorem}
+\end{theorembox}
+
+\begin{proof}
+Part i) follows immediately from the reflexivity axiom of equality.
+
+For ii), suppose \(A=B\). It is necessary to show that \(B=A\).
+By i), \(A=A\). Leibniz's law permits the substitution of \(B\) for
+the first occurrence of \(A\), leaving the second occurrence fixed.
+Therefore \(B=A\), as desired.
+
+For iii), suppose \(A=B\) and \(B=C\). To obtain \(A=C\), substitute
+\(C\) for \(B\) in the first equality. The second equality justifies
+this substitution. Hence \(A=C\).
+\end{proof}

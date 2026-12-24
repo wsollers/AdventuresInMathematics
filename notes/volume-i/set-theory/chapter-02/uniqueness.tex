@@ -1,0 +1,71 @@
+\section{Uniqueness from a membership condition}
+
+A definition by set-builder notation assigns a name to a set by
+specifying a condition for membership. What ensures that the condition
+cannot describe two distinct sets?
+
+% Lean: Aim.Set.eq_of_same_mem_spec
+\begin{corollarybox}{Uniqueness}
+\begin{corollary}
+\label{v1:b2:main:unique-membership}
+Let \(P(x)\) be a fixed formula. Suppose that \(A\) and \(B\) satisfy
+\[
+  \forall x\,\bigl(x\in A\leftrightarrow P(x)\bigr)
+  \qquad\text{and}\qquad
+  \forall x\,\bigl(x\in B\leftrightarrow P(x)\bigr).
+\]
+Then \(A=B\).
+\end{corollary}
+\end{corollarybox}
+
+The qualification \emph{fixed} is essential. Any parameters occurring
+in \(P(x)\) must have the same values in both statements.
+\RecordTerm{Uniqueness}{A condition determines at most one object if any two objects satisfying it are equal.}
+The corollary asserts that \emph{at most one} set has the stated
+membership condition. A separate argument is required to establish
+that such a set exists.
+
+% Lean counterpart: Aim.Set.pair_comm, conditional here on existence.
+\begin{example}[Order of enumeration]
+Suppose that \(A\) and \(B\) satisfy, for every \(x\),
+\[
+  x\in A\leftrightarrow (x=a\lor x=b),\qquad
+  x\in B\leftrightarrow (x=b\lor x=a).
+\]
+The two descriptions list the same alternatives in opposite orders.
+To establish \(A=B\) by Theorem~\ref{v1:b2:main:mutual-inclusion},
+it is necessary to establish both inclusions.
+
+\emph{First inclusion.} Let \(x\) be arbitrary and suppose \(x\in A\).
+Then \(x=a\) or \(x=b\). If \(x=a\), the second alternative for
+membership in \(B\) holds. If \(x=b\), the first holds. In either
+case \(x\in B\). Therefore \(A\subseteq B\).
+
+\emph{Reverse inclusion.} Let \(x\) be arbitrary and suppose \(x\in B\).
+Then \(x=b\) or \(x=a\). Each alternative satisfies the condition for
+membership in \(A\). Thus \(x\in A\), and \(B\subseteq A\) as desired.
+
+Hence \(A\subseteq B\) and \(B\subseteq A\). By antisymmetry,
+\(A=B\). Equivalently, \(\{a,b\}=\{b,a\}\).
+\end{example}
+
+% Specialization of Aim.Set.eq_of_same_mem_spec to a condition no object satisfies.
+\begin{example}[Uniqueness of the empty set]
+Consider the condition \(x\ne x\). By reflexivity of equality, no
+object satisfies it. A set \(A\) with this membership condition would
+therefore have no elements.
+\RecordSymbol{unequal}{x\ne y}{\(x\) is not equal to \(y\).}
+\RecordTerm{Empty set}{A set with no elements. Extensionality ensures that at most one such set exists.}
+If \(B\) also had no elements, both sets would satisfy the same
+membership condition. Corollary~\ref{v1:b2:main:unique-membership}
+would give \(A=B\).
+\end{example}
+
+\paragraph*{The question of existence.}
+The preceding examples leave two existence questions open. Is there
+a set with no elements? Given arbitrary \(a\) and \(b\), is there a set
+whose elements are precisely \(a\) and \(b\)? The Axiom of the Empty
+Set answers the first question and the Axiom of Pairing answers the
+second.
+\RecordTerm{Axiom of the Empty Set}{There exists a set to which no object belongs.}
+\RecordTerm{Axiom of Pairing}{For any \(a\) and \(b\) there is a set whose elements are precisely \(a\) and \(b\).}

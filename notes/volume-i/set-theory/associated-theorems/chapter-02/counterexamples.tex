@@ -1,0 +1,36 @@
+\section{Counterexamples to inclusion and equality}
+
+The assertion \(A\subseteq B\) makes a claim about every element of
+\(A\). What information about a single object would suffice to refute
+that claim? How does the answer change if the assertion is \(A=B\)?
+
+% Lean: Aim.Set.not_subset_iff_exists_mem_notMem
+% Lean: Aim.Set.ne_iff_exists_distinguishing_element
+\begin{theorembox}{Witnesses to noninclusion and inequality}
+\begin{theorem}
+\label{v1:b2:at:distinguishing-element}
+Let \(A\) and \(B\) be sets.
+\begin{enumerate}[label=\roman*),leftmargin=2em]
+  \item Inclusion fails precisely when some element of \(A\) does
+    not belong to \(B\).
+    \[
+      \neg(A\subseteq B)\;\Longleftrightarrow\;
+        \exists x\,(x\in A\land x\notin B).
+    \]
+  \item Two sets are unequal precisely when some object belongs to
+    exactly one of them.
+    \[
+      A\ne B\;\Longleftrightarrow\;
+        \exists x\,\bigl((x\in A\land x\notin B)
+                    \lor (x\in B\land x\notin A)\bigr).
+    \]
+\end{enumerate}
+\end{theorem}
+\end{theorembox}
+
+\begin{remark}
+The direction of the failed inclusion matters in i). An element of
+\(B\) absent from \(A\) refutes \(B\subseteq A\). It leaves the
+question of whether \(A\subseteq B\) open. In ii), either direction
+of disagreement suffices.
+\end{remark}

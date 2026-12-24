@@ -1,4 +1,5 @@
 import Aim.SetTheory.Theorems.Algebra
+import Aim.Common.DeMorgan
 
 /-!
 # Complements and set duality
@@ -42,6 +43,11 @@ theorem compl_univ :
   . -- (⇐) nothing is in ∅
     intro hxEmpty
     exact False.elim (notMem_empty hxEmpty)
+
+/-- Negating a bounded existential keeps the membership condition as a premise. -/
+theorem not_exists_mem_iff {S : Set X} {p : X → Prop} :
+    (¬ ∃ x, x ∈ S ∧ p x) ↔ ∀ x, x ∈ S → ¬p x := by
+  simp only [not_exists, not_and]
 
 /-- Complement is an involution (classical). -/
 theorem compl_compl (S : Set X) :

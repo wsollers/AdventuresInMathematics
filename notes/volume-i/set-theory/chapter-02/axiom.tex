@@ -1,0 +1,57 @@
+\section{Comparing two sets}
+
+Let \(A\) be the set of letters occurring in \emph{banana} and \(B\)
+the set of letters occurring in \emph{ban}. The words are distinct.
+Nevertheless, for each letter \(x\), the statements \(x\in A\) and
+\(x\in B\) have the same truth value. On what grounds does this
+agreement warrant the conclusion \(A=B\)?
+
+\paragraph*{The axioms of equality.}
+The converse question has an answer in \(\FOL\) alone. If \(A=B\),
+must \(A\) and \(B\) have the same elements? The two logical principles
+of equality used here are \emph{reflexivity} and \emph{Leibniz's law
+of substitution}. For arbitrary objects \(A\) and \(B\), they take the form
+\RecordTerm{Reflexivity}{A relation is reflexive if every object in its domain bears the relation to itself.}
+\RecordSymbol{display-implies}{P\Longrightarrow Q}{\(P\) implies \(Q\). A longer form of \(\to\) used in displays.}
+\[
+   A=A, \qquad A=B \;\Longrightarrow\; \bigl(P(A)\leftrightarrow P(B)\bigr).
+\]
+The second principle is an \emph{axiom schema}. Each admissible choice
+of the formula \(P\) gives an instance of the schema.
+\RecordTerm{Axiom schema}{A rule specifying a family of axioms, one for each admissible instance.}
+Any additional parameters in the formula remain fixed.
+
+% Lean counterpart: Aim.Identity.replace
+Fix \(x\) and take \(P\) to express the condition of having \(x\) as
+a member. Substitution gives \(x\in A\leftrightarrow x\in B\).
+Since \(x\) was arbitrary,
+\[
+  A = B \;\Longrightarrow\; \forall x\, (x \in A \leftrightarrow x \in B).
+\]
+The original question asks whether the implication can be reversed.
+Agreement on membership alone would then suffice to establish identity.
+This is precisely the content of the Axiom of Extensionality.
+\RecordTerm{Extensionality}{The axiom asserting that two sets with the same elements are equal.}
+
+% Lean: Aim.ZFCSet.Extensionality
+% Generic form: Aim.Set.ext
+\begin{axiombox}{Extensionality}
+\begin{axiom}
+\label{v1:b2:main:axiom-extensionality}
+If two sets \(A\) and \(B\) have the same elements, then they are equal.
+\[
+  \bigl(\forall x\, (x \in A \leftrightarrow x \in B)\bigr) \;\Longrightarrow\; A = B.
+\]
+\end{axiom}
+\end{axiombox}
+
+% Lean: Aim.Set.ext_iff
+Taken together, Leibniz's law and Extensionality give the following
+criterion for equality.
+\RecordSymbol{display-iff}{P\Longleftrightarrow Q}{\(P\) if and only if \(Q\). A longer form of \(\leftrightarrow\).}
+\[
+  A=B \;\Longleftrightarrow\; \forall x\, (x\in A\leftrightarrow x\in B).
+\]
+Thus the words \emph{banana} and \emph{ban} determine the same set of
+letters. Neither the order of occurrence nor the number of repetitions
+affects membership.

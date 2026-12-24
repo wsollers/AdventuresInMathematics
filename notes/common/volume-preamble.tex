@@ -1,10 +1,10 @@
 % =========================================================
 % common/volume-preamble.tex
-% Shared preamble for standalone volume and book root files.
+% Shared packages for books and their Associated Theorems companions.
 %
-% Usage -- in any volume-{roman}.tex or volume-{roman}-{book}.tex:
-%   \documentclass[12pt, a4paper]{report}
-%   \input{common/volume-preamble}
+% Usage in a book root:
+%   \documentclass[12pt,a4paper,oneside]{book}
+%   \input{common/book-preamble}
 %   \begin{document}
 %   ...
 %   \end{document}
@@ -30,7 +30,7 @@
 \usepackage[nameinlink,capitalize,noabbrev]{cleveref}
 \usepackage{bookmark}
 
-% AIM is a standalone book; no external LRA auxiliary files are loaded.
+% Each document stands alone. No external LRA auxiliary files are loaded.
 
 
 % ── cleveref configuration ────────────────────────────────

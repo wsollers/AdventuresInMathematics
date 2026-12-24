@@ -21,8 +21,21 @@
 *.lot
 *.out
 *.synctex.gz
+*.synctex
+*.synctex(busy)
+*.synctex.gz(busy)
+*.bcf
+*.bcf-SAVE-ERROR
+*.run.xml
+*.bbl-SAVE-ERROR
 *.toc
 *.xdv
+# Standalone book outputs, including runs from an editor in notes/.
+/notes/build/
+/notes/volume-*.pdf
+/notes/volume-*-build.txt
+/notes/index.pdf
+/notes/volume-*/**/index.pdf
 /book/build/
 /book/print/
 /book/web/
@@ -44,5 +57,3 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
-
-/notes/build/

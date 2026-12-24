@@ -1,0 +1,11 @@
+name: aim-notes
+services:
+  books:
+    # Updated TeX Live snapshot from the LRA build environment.
+    image: texlive/texlive:latest@sha256:24face11dc1c64a6e650356a90ea8624d28ebabd83c2d5d7e4f611816d204b68
+    working_dir: /notes
+    command: ["bash", "docker/build.sh"]
+    network_mode: none
+    volumes:
+      - .:/notes:ro
+      - ./build/foundations:/output

@@ -1,0 +1,201 @@
+\section*{Mathematical Sets}
+
+\paragraph*{Membership.}
+A mathematical set is \emph{opaque}. Its internal representation plays
+no part in the theory.
+\RecordTerm{Set}{A primitive object of the theory. In ZFC every object is a set.}
+\RecordTerm{Opacity}{The treatment of an object through its specified properties, independently of any representation.}
+Given an object \(x\) and a set \(A\), does \(x\) belong to \(A\)?
+\RecordSymbol{variables}{x,y,a,b\quad A,B,C}{Lowercase letters denote potential elements and capitals denote sets.}
+\RecordTerm{Membership}{The primitive relation between an element and a set to which it belongs.}
+
+Read \(x \in A\) as ``\(x\) is an element of \(A\)'' and \(x \notin A\)
+as ``\(x\) is not an element of \(A\).''
+\RecordSymbol{member}{x\in A}{\(x\) is an element of \(A\).}
+\RecordSymbol{nonmember}{x\notin A}{\(x\) is not an element of \(A\).}
+\RecordTerm{Element}{An object \(x\) is an element of \(A\) precisely when \(x \in A\).}
+\RecordTerm{Binary relation}{A relation with two argument places, as in \(x\in A\).}
+Membership is a \emph{binary relation}. It relates two objects in a
+given order. The statement
+\(x \in A\) has a truth value, but the notation supplies no algorithm
+for finding it.
+
+\paragraph*{The role of the axioms.}
+What is a set? Calling it a collection raises the same question about
+the word \emph{collection}. Axiomatic set theory takes \emph{set} as
+a primitive notion, much as geometry takes \emph{point} as a primitive notion.
+
+The choice of axioms determines which sets must exist and how they
+behave.
+\RecordTerm{Axiom}{A statement accepted as a starting assumption of a theory.}
+This book adopts Zermelo--Fraenkel set theory with the Axiom
+of Choice (\textbf{ZFC}).
+\RecordSymbol{zfc}{\mathrm{ZFC}}{Zermelo--Fraenkel set theory with the Axiom of Choice.}
+\RecordTerm{ZFC}{Zermelo--Fraenkel set theory together with the Axiom of Choice.}
+\RecordTerm{Axiom of Choice}{Every set of nonempty sets admits a function selecting one element from each member.}
+In ZFC every object is a set, even the \(x\)
+in \(x \in A\). So \(A \in x\) asks a different but meaningful question.
+Sets can represent letters and numbers.
+
+\paragraph*{The underlying logic.}
+The axioms of ZFC are stated in classical \emph{first-order logic with
+equality} (\(\FOL\)).
+\RecordSymbol{fol}{\FOL}{First-order logic with equality.}
+\RecordTerm{First-order logic with equality}{A logic in which quantifiers range over individual objects and equality expresses identity. Abbreviated \(\FOL\).}
+The qualification \emph{first-order} specifies the range of the
+quantifiers. In ZFC the variables range over individual sets. If
+\(P(x)\) is a formula expressing a condition on \(x\), then
+\(\forall x\,P(x)\) asserts that every set satisfies the condition,
+and \(\exists x\,P(x)\) asserts that at least one set satisfies it.
+\RecordSymbol{formula}{P(x)}{A formula expressing a condition on \(x\).}
+\RecordSymbol{all}{\forall x\,P(x)}{For every \(x\), \(P(x)\) holds.}
+\RecordSymbol{exists}{\exists x\,P(x)}{There exists an \(x\) for which \(P(x)\) holds.}
+\RecordTerm{Formula}{An expression of the language that makes an assertion once values are assigned to its free variables.}
+\RecordTerm{Quantifier}{A logical symbol specifying whether a formula holds for every object (\(\forall\)) or for at least one (\(\exists\)).}
+In each case the quantifier binds \(x\). The letter \(P\) stands for
+a formula chosen in advance.
+
+The logical connectives are negation (\(\neg\)), conjunction (\(\land\)),
+disjunction (\(\lor\)), implication (\(\to\)) and the biconditional
+(\(\leftrightarrow\)).
+\RecordSymbol{not}{\neg P}{It is not the case that \(P\).}
+\RecordSymbol{and}{P\land Q}{Both \(P\) and \(Q\) hold.}
+\RecordSymbol{or}{P\lor Q}{At least one of \(P\) and \(Q\) holds.}
+\RecordSymbol{implies}{P\to Q}{If \(P\), then \(Q\).}
+\RecordSymbol{iff}{P\leftrightarrow Q}{\(P\) if and only if \(Q\).}
+\RecordTerm{Logical connective}{A symbol that forms a compound formula from one or more formulas.}
+\RecordTerm{Negation}{The formula \(\neg P\) is true precisely when \(P\) is false.}
+\RecordTerm{Conjunction}{The formula \(P\land Q\) is true precisely when both \(P\) and \(Q\) are true.}
+\RecordTerm{Disjunction}{The formula \(P\lor Q\) is true when at least one of \(P\) and \(Q\) is true, including when both are true.}
+\RecordTerm{Implication}{The formula \(P\to Q\) is false precisely when \(P\) is true and \(Q\) is false.}
+\RecordTerm{Biconditional}{The formula \(P\leftrightarrow Q\) is true precisely when \(P\) and \(Q\) have the same truth value.}
+For example, \(x\notin A\) abbreviates \(\neg(x\in A)\). The
+distinction between implication and the biconditional is particularly
+important. The assertion \(P\to Q\) makes \(P\) sufficient for \(Q\).
+The assertion \(P\leftrightarrow Q\) makes \(P\) both necessary and
+sufficient for \(Q\). A proof of the latter must establish both
+directions.
+
+Equality also belongs to the logic. The assertion \(A=B\) means that
+\(A\) and \(B\) denote the same object.
+\RecordSymbol{equality}{A=B}{\(A\) and \(B\) are equal.}
+\RecordTerm{Equality}{Identity of the objects denoted by two expressions.}
+By \emph{Leibniz's law}, substitution of equals preserves the truth
+of a formula.
+\RecordTerm{Leibniz's law}{Equal objects may be substituted for one another in a formula without altering its truth value.}
+Membership is the only primitive nonlogical relation in the language
+of ZFC. Further relations between sets will be defined in terms of
+membership and logic.
+
+\paragraph*{Historical interlude.}
+Can a list with one entry for each natural number include every real
+number? In 1874 Georg Cantor published a proof that every such list
+misses a real number. This discovery helped launch the study of
+infinite sets of different sizes.
+
+A more basic question soon arose. Does every property determine a set?
+Each well-ordered set has an ordinal number that describes its order.
+If all ordinals formed a set, its natural order would give it an ordinal
+greater than every ordinal, including itself. This is the
+\emph{Burali--Forti paradox}.
+
+Around 1901 Bertrand Russell found a simpler paradox. Suppose \(R\)
+is the set of all sets that are not members of themselves. Does \(R\)
+belong to itself? If it does, it fails the test for membership in \(R\).
+If it does not, it passes the test.
+
+In 1908 Ernst Zermelo proposed axioms for set theory. His principle of
+\emph{Separation} requires a starting set. A condition then selects
+elements from that set.
+\RecordTerm{Separation}{The axiom schema permitting a formula to select the elements of a given set that satisfy it.}
+Applied to a set \(S\), Russell's condition
+selects just those members of \(S\) that do not belong to themselves.
+Why not start with the set of all sets? That would bring back
+\emph{Russell's paradox}. No such starting set can exist in ZFC.
+
+In the 1920s Abraham Fraenkel and Thoralf Skolem helped develop the
+principle of \emph{Replacement}. If a formula assigns exactly one object
+to each element of a set, the resulting objects also form a set.
+\RecordTerm{Replacement}{The axiom schema asserting that the image of a set under a rule defined by a formula is a set.}
+Replacement became part of Zermelo--Fraenkel set theory (ZF).
+\RecordSymbol{zf}{\mathrm{ZF}}{Zermelo--Fraenkel set theory.}
+\RecordTerm{ZF}{Zermelo--Fraenkel set theory, the system of axioms to which Choice is added to obtain ZFC.}
+Adding the Axiom of Choice to ZF gives ZFC.\footnote{See the
+\emph{Stanford Encyclopedia of Philosophy} entries
+\href{https://plato.stanford.edu/entries/settheory-early/}{``The Early Development of Set Theory,''}
+\href{https://plato.stanford.edu/entries/russell-paradox/}{``Russell's Paradox,''}
+and \href{https://plato.stanford.edu/entries/set-theory/}{``Set Theory.''}}
+
+\section*{Syntax and notation}
+A set can be described by listing its elements or by giving a condition
+for membership.
+
+\begin{example*}[Letters in a word]
+Let \(A\) be the set of letters in the word \emph{banana}. The letter
+\(a\) occurs three times in the word. Does it belong to \(A\) three times?
+
+No. The set records which letters occur. It tells nothing about their
+order or how often they occur. Listing each letter once gives
+\RecordSymbol{definition}{A\coloneqq B}{\(A\) is defined to be \(B\).}
+\RecordSymbol{listing}{\{a,b,n\}}{The set whose elements are \(a\), \(b\), and \(n\).}
+\[
+  A \coloneqq \{a,b,n\}.
+\]
+Read this as ``\(A\) is defined to be the set whose elements are \(a\),
+\(b\), and \(n\).'' The braces enclose the list of elements, and the
+commas separate them. The symbol \(\coloneqq\) reads ``is defined to
+be.'' It gives the name \(A\) to the set on the right. The equation
+\(\{a,b,n\} = \{b,a,n\}\) makes a claim. The equals sign \(=\)
+says that the two expressions name the same set.
+
+The same definition can be written in \emph{set-builder notation}.
+\RecordTerm{Set-builder notation}{A description of a set by a condition characterizing its elements. The existence of the set requires justification.}
+\RecordSymbol{builder}{\{x:P(x)\}}{The set of all \(x\) such that \(P(x)\) holds, when this set exists.}
+\[
+  A \coloneqq \{x : x \text{ is a letter in the word \emph{banana}}\}.
+\]
+Read this as ``\(A\) is defined to be the set of all \(x\) such that
+\(x\) is a letter in the word \emph{banana}.'' The colon inside the
+braces reads ``such that.'' The \(x\) stands for a candidate element.
+The words to the right of the colon give the test for membership.
+For instance, \(a \in A\) and \(z \notin A\).
+\end{example*}
+
+\paragraph*{The membership condition.}
+Which objects are eligible for the test? Let \(L\) be the set of
+lowercase letters in the English alphabet. The starting set can be
+made explicit by writing
+\RecordSymbol{bounded-builder}{\{x\in L\mid P(x)\}}{The set of all \(x\) in \(L\) such that \(P(x)\) holds.}
+\[
+  A \coloneqq \{x \in L \mid x \text{ occurs in \emph{banana}}\}.
+\]
+Read the expression on the right as ``the set of all \(x\) in \(L\)
+such that \(x\) occurs in \emph{banana}.'' The vertical bar \(\mid\)
+also reads ``such that.''
+
+The logical structure of this definition becomes explicit upon writing
+\(P(x)\) for the condition that \(x\) occurs in \emph{banana}. The
+definition specifies precisely when an object belongs to \(A\).
+\[
+  \forall x\,\bigl(x\in A \leftrightarrow (x\in L \land P(x))\bigr).
+\]
+The two directions of the biconditional serve distinct purposes.
+Every element of \(A\) must be a letter in \(L\) occurring in the word.
+Conversely, every letter in \(L\) occurring in the word must belong
+to \(A\). The first direction excludes extraneous elements. The
+second prevents the omission of any qualifying letter.
+
+\paragraph*{Existence and uniqueness.}
+Suppose only the first direction had been imposed. The set
+\(\{a,b\}\) would satisfy it, even though the letter \(n\) is missing.
+Requiring both directions specifies the membership of every object.
+Two questions remain. Does a set with precisely those members exist?
+If so, can there be more than one such set?
+
+Given \(L\), Separation supplies a set satisfying the displayed
+condition. The question of uniqueness requires a principle relating
+membership to equality.
+
+Now compare the letters in \emph{banana} with those in \emph{ban}.
+Every letter in either word occurs in the other. Is that enough to
+conclude that the two sets are equal?

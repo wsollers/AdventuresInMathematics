@@ -1351,6 +1351,19 @@ Listing an item does not authorize work on it in an unrelated task.
   `IsLowerNeighbour` was; it is parked under FCA-001.
 - **Context:** notes Q461 and Q462.
 
+## ORD-007 — A `Duality` tactic for ordered sets
+
+- **Status:** planned.
+- **Scope:** Let a learner invoke an established order theorem in the
+  [dual order](Aim/OrderTheory/OrderDual.lean) with `by Duality`. Keep the
+  rule names central and resolve them in the current proof environment.
+  Preserve the direct proofs in [Bounds.lean](Aim/OrderTheory/Bounds/Bounds.lean)
+  and the explicit `(X := OrderDual X)` method described in BND-001.
+- **Completion condition:** Lean examples verify dual pairs such as upper
+  and lower bounds, greatest and least elements, and suprema and infima.
+  The tactic must exclude the current declaration, respect the available
+  order assumptions and report when no applicable dual theorem is available.
+
 ## BND-001 — The algebra of bounds and extrema, proved directly
 
 - **Status:** active since 15 December 2026, when the first statements
@@ -3544,6 +3557,23 @@ Listing an item does not authorize work on it in an unrelated task.
   `lake env lean architecture/sketches/Star.lean`, no error, no warning,
   no `sorry`. Notes Q445 to Q448.
 
+## GRAY-001 — Four exercises from Jeremy Gray
+
+- **Status:** active. An occasional reading sequence for practice before
+  abstract algebra. The proofs are reserved for the learner.
+- **Scope:** the [algebra guide](Aim/Algebra/READINGS.MD) starts with
+  Lemma 1.1 (products of sums of two squares). The
+  [number theory guide](Aim/NumberTheory/READINGS.MD) continues with
+  Lemma 1.2 (quotients), Lagrange’s switching theorem and Lemma 3.1
+  (a discriminant square modulo an odd integer).
+- **Progress:** [Lemma 1.1](Aim/Algebra/Theorems/Identities/SumsOfSquares.lean)
+  is an open Lean exercise. The other three are recorded with their
+  hypotheses and page references. Check the prime-divisor assumption
+  and proper representation against Gray’s proofs before formalizing.
+- **Completion condition:** all four exercises have been worked through
+  by the learner, with any changes to Gray’s hypotheses recorded in the
+  guides. Check any Lean proofs with the relevant build.
+
 ## RAT-001 — The rational numbers as a declared contract
 
 - **Status:** deferred (direction given by the user on 4 December 2026).
@@ -4652,6 +4682,19 @@ Listing an item does not authorize work on it in an unrelated task.
   and that the existing [tactic tests](tests/Tactics.lean) still pass.
   Keep [AimTactic.lean](Aim/Common/AimTactic.lean) independent of Set Theory imports.
 
+## TAC-002 — Apply De Morgan's laws by name
+
+- **Status:** done.
+- **Completion condition:** `DeMorgan` applies logical and set laws at the
+  goal, at named hypotheses or at `*`. A difference over a union uses a
+  matching nonemptiness hypothesis or leaves the premise as a goal.
+- **Evidence:** [DeMorgan.lean](Aim/Common/DeMorgan.lean) resolves names in
+  the [central registry](Aim/Common/DeMorganRules.lean) at the point of use,
+  excluding the declaration being proved. Mathematical files need no rule
+  attributes. The [logic](tests/Tactics.lean) and
+  [set](tests/DeMorgan.lean) examples compile, including bounded families
+  and collections with arbitrary set models.
+
 ## VAL-001 — Keep the validation package on a current Mathlib
 
 - **Status:** planned (raised by the user on 6 December 2026: "we should
@@ -4723,11 +4766,67 @@ Listing an item does not authorize work on it in an unrelated task.
   pages are inspected, and the shared layout and build commands are documented.
 - **Evidence:** all six roots compile with LuaLaTeX/latexmk; all 16 rendered
   pages were inspected, including the volume contents links and book dividers.
-- **Files:** [series layout and provenance](notes/README.md),
-  [first book](notes/volume-i-the-natural-numbers.tex), and
-  [construction chapter inputs](notes/volume-i/the-natural-numbers/index.tex).
+- **Superseded by NOTES-002.** The [series framework](notes/README.md)
+  remains. The natural-number constructions now belong in
+  [Book 4](notes/volume-i/construction-of-the-number-systems/index.tex).
 - **Boundary:** reference sheets and the Lean operator-precedence note are
   retained. No mathematical content or learner proofs are added.
+
+## NOTES-002 — Volume 1, Foundations
+
+- **Status:** done.
+- **Completion condition:** the virtual volume lists four independent books
+  in the agreed order, each with a separately buildable *Associated Theorems*
+  companion. Reuse portraits and the Cantor page. Leave the chapter lists
+  empty and document how Lean dependencies guide placement.
+- **Evidence:** [eight roots and chapter lists](notes/README.md),
+  [volume front matter](notes/volume-i/foundations.tex) and
+  [shared cover](notes/common/book-preamble.tex). All eight documents built
+  with LuaLaTeX and latexmk. All 16 pages were rendered and inspected.
+  The old combined roots and placeholder books have been retired.
+- **Book setup follow-up:** Each pair shares an empty `references.bib`.
+  All eight documents have a contents page. Book 2 now has a heading for
+  [Chapter 1](notes/volume-i/set-theory/chapter-01/index.tex) and
+  [reading notes and an axiom chapter plan](notes/volume-i/set-theory/NOTES.md).
+  All eight rebuilt, all 25 pages were inspected, and the contents link to
+  Chapter 1 was checked.
+- **Chapter layout:** the [book index](notes/volume-i/set-theory/index.tex)
+  now inputs [Preliminaries](notes/volume-i/set-theory/chapter-01/index.tex)
+  and [Axiom of Extensionality](notes/volume-i/set-theory/chapter-02/index.tex).
+  Each chapter index orders its files. [Mathematical Sets](notes/volume-i/set-theory/chapter-01/sets.tex)
+  introduces opaque sets, membership, the origins of ZFC and set-builder
+  notation in Chapter 1.
+  The eight nested book and companion roots built with MiKTeX. Both chapter
+  links work in the contents.
+- **Book 2, Chapter 2:** The [chapter index](notes/volume-i/set-theory/chapter-02/index.tex)
+  orders the [axiom](notes/volume-i/set-theory/chapter-02/axiom.tex),
+  [membership diagram](notes/volume-i/set-theory/chapter-02/figure-extensionality.tex),
+  [laws of equality](notes/volume-i/set-theory/chapter-02/equality.tex),
+  [inclusion and antisymmetry](notes/volume-i/set-theory/chapter-02/consequences.tex)
+  and [uniqueness](notes/volume-i/set-theory/chapter-02/uniqueness.tex).
+  The [companion](notes/volume-i/set-theory/associated-theorems/chapter-02/index.tex)
+  groups the two witness criteria. The [chapter plan](notes/volume-i/set-theory/NOTES.md#chapter-2-theorem-plan)
+  links the corresponding Lean statements, whose new proofs remain open.
+  The [shared environments](notes/common/environments.tex) use AMS definition
+  style for examples (bold heading) and remark style for remarks (italic heading).
+  Book 2 rebuilt and the contents and cross-references were checked.
+- **Book 2 reference pages:** The [notation list and glossary](notes/README.md#notation-and-glossary)
+  collect entries recorded in the chapters and link back to their first use.
+  The [book root](notes/volume-i/set-theory/index.tex) prints both at the end.
+
+## NOTES-003 — Build Foundations books in Docker
+
+- **Status:** done locally. The hosted workflow has not been run.
+- **Completion condition:** a single documented command builds all four
+  books and their companions with an updated, pinned TeX Live image.
+  Generated files stay out of Git. A read-only workflow runs the same
+  command and collects the PDFs.
+- **Evidence:** [build instructions](notes/README.md#docker-build),
+  [Compose service](notes/compose.yaml), [build script](notes/docker/build.sh),
+  [workflow](.github/workflows/build-notes.yml) and [ignore rules](.gitignore).
+  TeX Live 2026 with latexmk 4.90 produced eight PDFs. All 26 pages were
+  inspected. Their text matched MiKTeX after expanding the fi ligature.
+  Checks for missing roots, contents links and ignored outputs passed.
 
 ## Existing subject plans
 
@@ -4739,6 +4838,8 @@ Listing an item does not authorize work on it in an unrelated task.
   (CAT-001).
 - [Natural-number architecture and deferred laws](architecture/natural-numbers.md).
 - [Algebra statement worklist](Aim/Algebra/OrderedField_Lemmas.md).
+- [Algebraic identities](Aim/Algebra/READINGS.MD) and
+  [number theory](Aim/NumberTheory/READINGS.MD) after Gray (GRAY-001).
 - [Linear ODE scope and design, deferred](architecture/linear-ode-notes.md).
 - [Algebra moves, operation certificates and a small reorganization](architecture/algebra-moves-and-certificates.md)
   (recorded 8 December 2026; a discussion snapshot the user expects to change

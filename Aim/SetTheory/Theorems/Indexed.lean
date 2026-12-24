@@ -1,4 +1,4 @@
-import Aim.SetTheory.Theorems.Complement
+import Aim.SetTheory.Theorems.Difference
 import Aim.SetTheory.Family
 
 /-!
@@ -261,6 +261,24 @@ theorem compl_iInter {I : Type v} (F : Family I X) :
     rw [mem_iInter_iff] at x_mem_inter
     have x_mem_Fi := x_mem_inter i
     contradiction
+
+/-- Removing an indexed union requires an index to recover membership in S. -/
+theorem sdiff_iUnion {I : Type v} (S : Set X) (F : Family I X)
+    (hI : _root_.Nonempty I) : S \ (⋃ i, F i) = (⋂ i, S \ F i) := by
+  apply Set.ext
+  intro x
+  simp only [mem_sdiff_iff, mem_iUnion_iff, mem_iInter_iff, not_exists]
+  constructor
+  · rintro ⟨hxS, h⟩ i
+    exact ⟨hxS, h i⟩
+  · intro h
+    obtain ⟨i⟩ := hI
+    exact ⟨(h i).1, fun j => (h j).2⟩
+
+/-- Removing an indexed intersection leaves the union of the differences (classical). -/
+theorem sdiff_iInter {I : Type v} (S : Set X) (F : Family I X) :
+    S \ (⋂ i, F i) = (⋃ i, S \ F i) := by
+  simp only [sdiff_eq_inter_compl, compl_iInter, inter_iUnion]
 
 /-- Every member of a collection lies in its union. -/
 theorem subset_sUnion [SetModel (Set X)] {C : Collection X} {S : Set X} (hS : S ∈ C) :

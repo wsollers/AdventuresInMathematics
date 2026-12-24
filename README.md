@@ -31,6 +31,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Common/Common.lean`](Aim/Common/Common.lean) — Project-wide foundations, universe conventions, and the `lemma`, `proposition`, `corollary` and `exercise` keywords.
    - [`Aim/Common/Tactics.lean`](Aim/Common/Tactics.lean) — `nth_rewrite`, `nth_rw` and `push_neg` (with its `@[push]` attribute) adapted from Mathlib with attribution and the [Apache-2.0 license](Aim/Common/LICENSE). Imported by `Common`; requires only Lean, not Mathlib.
    - [`Aim/Common/AimTactic.lean`](Aim/Common/AimTactic.lean) — The project's own tactics: `contrapositive` (goal or `at h`), the arithmetic tactics (`aim_sub_order`, `aim_order`, `aim_algebra`, the single steps such as `add_both_sides` and `cancel_add`) and `help?`, which suggests a step. They use the lemmas tagged in the `Rules.lean` files under `Aim/Algebra/Theorems/OrderedField/`.
+   - [`Aim/Common/DeMorgan.lean`](Aim/Common/DeMorgan.lean) — Use `by DeMorgan` for De Morgan identities, `DeMorgan at h` for a hypothesis, or `DeMorgan at *` for both the context and goal. `DeMorgan -classical` uses only constructive rules. Add theorem names to [DeMorganRules.lean](Aim/Common/DeMorganRules.lean). The tactic looks them up in the current proof environment. Import [IndexSets](Aim/SetTheory/Theorems/IndexSets.lean) for all [set examples](tests/DeMorgan.lean). Missing nonemptiness assumptions become goals.
    - [`Aim/Common/conventions.json`](Aim/Common/conventions.json) and [`Aim/Common/Notation.tex`](Aim/Common/Notation.tex) — Notation, naming and conventions; see [Notation and conventions](#notation-and-conventions).
 2. **Identity and Equality** (class `Aim.Identity`; the mathematics-facing development, with Lean's `=` as the identity everything uses)
    - [`Aim/IdentityAndEquality/Interface/Identity.lean`](Aim/IdentityAndEquality/Interface/Identity.lean) — Identity characterized by Leibniz's law.
@@ -127,6 +128,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Algebra/Numerals.lean`](Aim/Algebra/Numerals.lean) — What a numeral such as `2` means in a type with `1` and addition.
    - [`Aim/Algebra/Archimedean.lean`](Aim/Algebra/Archimedean.lean) — The cast from the natural numbers and the Archimedean property. The one Algebra file that imports a number system.
    - [`Aim/Algebra/OrderedField_Lemmas.md`](Aim/Algebra/OrderedField_Lemmas.md) — Statement-only worklist of derived lemmas.
+   - [Algebraic identities](Aim/Algebra/Theorems/Identities/) — [Gray’s Lemma 1.1](Aim/Algebra/READINGS.MD#lemma-11) is an open exercise over a commutative ring.
    - [`Aim/Algebra/UniversalAlgebra/CongruenceRelations/CongruenceRelations.lean`](Aim/Algebra/UniversalAlgebra/CongruenceRelations/CongruenceRelations.lean) — Placeholder for congruence relations. No declarations yet.
    - [`Aim/Algebra/AlgebraAggregator.lean`](Aim/Algebra/AlgebraAggregator.lean) — Aggregator; its docstring describes the layout.
 11. **Peano Systems** (class `Aim.PeanoSystem`)
@@ -221,6 +223,9 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Borrowed/SquareRoot.lean`](Aim/Borrowed/SquareRoot.lean) — `sqrtNonneg`, chosen from the open statement `exists_nonneg_square_root`, and its two properties `sqrtNonneg_spec`.
    - [`Aim/Borrowed/Power.lean`](Aim/Borrowed/Power.lean) — `x ^ n` with the exponent in Lean's `Nat`, so that `x ^ 2` can be written; `pow_zero`, `pow_succ` and `pow_two`, all proved.
    - [`Aim/Borrowed/BorrowedAggregator.lean`](Aim/Borrowed/BorrowedAggregator.lean) — Aggregator, with the table of what is borrowed.
+25. **Number Theory**
+   - [Number theory modules](Aim/NumberTheory/NumberTheoryAggregator.lean) — Elementary number theory, Diophantine equations and binary quadratic forms. No declarations yet.
+   - [Reading guide](Aim/NumberTheory/READINGS.MD) — Gray on sums of squares, proper representation and discriminants.
 
 ## Calculus, linear algebra, and coordinate vectors
 
@@ -253,8 +258,13 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
   These two replace the former top-level `Aim/Vectors` scaffold.
 
 These are organizational scaffolds, not implemented mathematical theories. Existing
-calculus and geometry flashcards retain their current locations. The TeX book lives in [`notes/`](notes/README.md), with shared infrastructure in
-`notes/common/` and mathematician portraits in `notes/images/`.
+calculus and geometry flashcards retain their current locations.
+
+The [TeX series](notes/README.md) begins with **Volume 1 — Foundations**.
+Each of its four books has an optional *Associated Theorems* companion.
+The volume sets the reading order. Only books and companions build as PDFs.
+The [Docker build](notes/README.md#docker-build) runs locally and in GitHub
+Actions, where the PDFs are available as the **foundations** artifact.
 
 ## Notation and conventions
 

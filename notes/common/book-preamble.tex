@@ -1,32 +1,53 @@
-% AIM series setup shared by all volume and standalone book roots.
+% Adapted from lra-volume-i/volume-i/frontmatter.tex (see LICENSE.md).
 \input{common/volume-preamble}
 \graphicspath{{images/}}
-\newcommand{\AimTitle}[1]{%
-  \title{Adventures in Mathematics\\[1em]\large #1}%
-  \author{William E. Sollers III}%
-  \date{}%
-  \hypersetup{pdftitle={Adventures in Mathematics},pdfauthor={William E. Sollers III}}%
+\newcommand{\AimSeries}{Adventures in Mathematics}
+\newcommand{\AimAuthor}{William E. Sollers III}
+
+% Read the same list for the cover and the volume's reading order.
+\newcommand{\AimEntry}[3]{%
+  \ifnum#1=\AimNumber\relax
+    \def\AimSubject{#2}%
+    \def\AimPortrait{#3}%
+  \fi
 }
+\newcommand{\AimBook}[2][]{%
+  \def\AimNumber{#2}%
+  \def\AimHeading{Book #2#1}%
+  \AimBooks
+  \hypersetup{pdftitle={\AimSeries\space / \AimVolume\space / \AimHeading\space / \AimSubject},
+              pdfauthor={\AimAuthor}}%
+}
+\newcommand{\AimCompanion}[1]{%
+  \AimBook[ --- Associated Theorems]{#1}%
+  \renewcommand{\thetheorem}{A.\thesection.\arabic{theorem}}%
+}
+
+\newcommand{\AimRule}{\par{\color{softgold}\rule{0.18\textwidth}{0.8pt}\par}}
 \newcommand{\AimFrontMatter}{%
   \frontmatter
-  \hypersetup{pageanchor=false}
-  \maketitle
-  \hypersetup{pageanchor=true}
-  \tableofcontents
-  \mainmatter
-}
-% Books are parts of a volume; chapter numbering restarts within each book.
-\newcounter{aimbook}
-\renewcommand{\theHchapter}{\arabic{aimbook}.\arabic{chapter}}
-\newcommand{\AimBook}[1]{%
-  \stepcounter{aimbook}%
+  \thispagestyle{empty}
+  \begin{center}
+    \vspace*{1cm}
+    {\Large\scshape\color{deepblue}\AimSeries\par}
+    \vspace{0.4cm}
+    {\large\AimVolume\par}
+    \vspace{0.7cm}
+    \AimRule
+    \vspace{0.85cm}
+    {\Large\itshape\AimHeading\par}
+    \vspace{0.5cm}
+    \begin{minipage}[c][3cm][c]{0.96\textwidth}
+      \centering\huge\bfseries\color{deepblue}\AimSubject\par
+    \end{minipage}\par
+    \vspace{0.4cm}
+    % Each portrait already includes the mathematician's name and dates.
+    \includegraphics[height=0.44\textheight]{\AimPortrait.png}\par
+    \vfill
+    {\large\AimAuthor\par}
+    \vspace{0.6cm}
+  \end{center}
   \clearpage
-  \phantomsection
-  \addcontentsline{toc}{part}{Book #1}%
-  \thispagestyle{plain}%
-  \vspace*{\fill}
-  \begin{center}\Huge\bfseries Book #1\end{center}
-  \vspace*{\fill}
+  \AimVolumePage
   \clearpage
-  \setcounter{chapter}{0}%
 }

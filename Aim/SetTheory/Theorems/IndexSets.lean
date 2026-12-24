@@ -1,6 +1,6 @@
 import Aim.SetTheory.Theorems.Indexed
 import Aim.SetTheory.Predicates
-
+import Aim.Common.Tactics
 /-!
 # Unions and intersections over a set of indices
 
@@ -376,78 +376,303 @@ theorem inter_biUnion {I : Type v} [SetModel I] (S : Set X) (J : Set I) (F : Fam
 /-- Union distributes over an intersection over `J` (classical). -/
 theorem union_biInter {I : Type v} [SetModel I] (S : Set X) (J : Set I) (F : Family I X) :
     S ∪ (⋂ i ∈ J, F i) = (⋂ i ∈ J, S ∪ F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hfi
+    rw [mem_biInter_iff]
+    intro i hij
+    rw [mem_union_iff]
+    rw [mem_union_iff] at hfi
+    rcases hfi with lhs | rhs
+    . --
+      left
+      exact lhs
+    . --
+      rw [mem_biInter_iff] at rhs
+      have rhs := rhs i hij
+      right
+      exact rhs
+  . --
+    intro hx
+    rw [mem_union_iff]
+    rw [mem_biInter_iff]
+    rw [mem_biInter_iff] at hx
+    by_cases hs : x ∈ S
+    . --
+      left
+      exact hs
+    . --
+      right
+      intro i hj
+      have hans := hx i hj
+      rw [mem_union_iff] at hans
+      rcases hans with lhs | rhs
+      . --
+        contradiction
+      . --
+        exact rhs
 
 /-- De Morgan: the complement of a union over `J` is the intersection of the
 complements. -/
 theorem compl_biUnion {I : Type v} [SetModel I] (J : Set I) (F : Family I X) :
     (⋃ i ∈ J, F i)ᶜ = (⋂ i ∈ J, (F i)ᶜ) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [Set.mem_compl_iff] at hx
+    rw [mem_biInter_iff]
+    intro i hi
+    rw [Set.mem_compl_iff]
+    intro hf
+    rw [mem_biUnion_iff] at hx
+    exact hx ⟨i, hi, hf⟩
+  . --
+    intro hx
+    rw [Set.mem_compl_iff]
+    intro hc
+    rw [mem_biUnion_iff] at hc
+    rw [mem_biInter_iff] at hx
+    obtain ⟨i, hj, hf⟩ := hc
+    have hx := hx i hj
+    rw [Set.mem_compl_iff] at hx
+    contradiction
 
 /-- De Morgan: the complement of an intersection over `J` is the union of the
 complements (classical). -/
 theorem compl_biInter {I : Type v} [SetModel I] (J : Set I) (F : Family I X) :
     (⋂ i ∈ J, F i)ᶜ = (⋃ i ∈ J, (F i)ᶜ) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [Set.mem_compl_iff] at hx
+    rw [mem_biUnion_iff]
+    rw [mem_biInter_iff] at hx
+    obtain ⟨i, hi⟩ := Classical.not_forall.mp hx
+    obtain ⟨hij, hnot⟩ := Classical.not_imp.mp hi
+    exact ⟨i, hij, Set.mem_compl_iff.mpr hnot⟩
+  . --
+    intro hx
+    rw [mem_compl_iff]
+    intro hc
+    rw [mem_biInter_iff] at hc
+    rw [mem_biUnion_iff] at hx
+    obtain ⟨i, hi, hco⟩ := hx
+    rw [Set.mem_compl_iff] at hco
+    have hans := hc i hi
+    contradiction
 
 /-- De Morgan for a difference: removing a union over `J` leaves the
 intersection of the differences. The set of indices must be nonempty: with no
 indices the left side is `S` and the right side is `univ`. -/
 theorem sdiff_biUnion {I : Type v} [SetModel I] (S : Set X) {J : Set I} (F : Family I X)
     (hJ : J.Nonempty) : S \ (⋃ i ∈ J, F i) = (⋂ i ∈ J, S \ F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [mem_biInter_iff]
+    intro i hj
+    rw [mem_sdiff_iff] at hx
+    obtain ⟨lhs, rhs⟩ := hx
+    rw [mem_sdiff_iff]
+    constructor
+    . --
+      exact lhs
+    . --
+      intro xf
+      rw [mem_biUnion_iff] at rhs
+      push_neg at rhs
+      have rhs := rhs i hj
+      contradiction
+  . --
+    intro hx
+    rw [mem_sdiff_iff]
+    rw [mem_biUnion_iff]
+    rw [mem_biInter_iff] at hx
+    constructor
+    . --
+      rw [Set.Nonempty] at hJ
+      obtain ⟨i, xj⟩ := hJ
+      have hans := hx i xj
+      rw [mem_sdiff_iff] at hans
+      obtain ⟨lhs, rhs⟩ := hans
+      exact lhs
+    . --
+      intro hc
+      obtain ⟨ii, hconj⟩ := hc
+      obtain ⟨l, r⟩ := hconj
+      have hans := hx ii l
+      rw [mem_sdiff_iff] at hans
+      obtain ⟨lhs, rhs⟩ := hans
+      contradiction
 
 /-- De Morgan for a difference: removing an intersection over `J` leaves the
 union of the differences (classical). -/
 theorem sdiff_biInter {I : Type v} [SetModel I] (S : Set X) (J : Set I) (F : Family I X) :
     S \ (⋂ i ∈ J, F i) = (⋃ i ∈ J, S \ F i) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [mem_biUnion_iff]
+    rw [mem_sdiff_iff] at hx
+    obtain ⟨hs, hr⟩ := hx
+    rw [mem_biInter_iff] at hr
+    rw [Classical.not_forall] at hr
+    obtain ⟨i, hi⟩ := hr
+    rw [Classical.not_imp] at hi
+    refine ⟨i, hi.1, ?_⟩
+    rw [mem_sdiff_iff]
+    have hans := And.intro hs hi.2
+    exact hans
+  . --
+    intro hx
+    rw [mem_biUnion_iff] at hx
+    rw [mem_sdiff_iff]
+    obtain ⟨i, hi⟩ := hx
+    rw [mem_sdiff_iff] at hi
+    rw [mem_biInter_iff]
+    constructor
+    . --
+      exact hi.right.left
+    . --
+      push_neg
+      refine ⟨i, hi.left, hi.right.right⟩
 
 -- ## Collections: the index is a set
 
 /-- The union of a collection is the union of its members. -/
 theorem sUnion_eq_biUnion [SetModel (Set X)] (C : Collection X) :
     ⋃₀ C = (⋃ S ∈ C, S) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [mem_sUnion_iff] at hx
+    rw [mem_biUnion_iff]
+    exact hx -- alpha euqivalance :::: names of the bound variables do not matter
+  . --
+    intro hx
+    rw [mem_sUnion_iff]
+    rw [mem_biUnion_iff] at hx
+    exact hx
 
 /-- The intersection of a collection is the intersection of its members. -/
 theorem sInter_eq_biInter [SetModel (Set X)] (C : Collection X) :
     ⋂₀ C = (⋂ S ∈ C, S) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [mem_biInter_iff]
+    rw [mem_sInter_iff] at hx
+    exact hx
+  . --
+    intro hx
+    rw [mem_biInter_iff] at hx
+    rw [mem_sInter_iff]
+    exact hx
 
 /-- Intersection distributes over the union of a collection. -/
 theorem inter_sUnion [SetModel (Set X)] (S : Set X) (C : Collection X) :
     S ∩ ⋃₀ C = (⋃ T ∈ C, S ∩ T) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [mem_biUnion_iff]
+    rw [mem_inter_iff] at hx
+    rw [mem_sUnion_iff] at hx
+    have h1 := hx.1
+    have h2 := hx.2
+    obtain ⟨hxS, T, hTC, hxT⟩ := hx
+    refine ⟨T, hTC, ?_⟩
+    rw [mem_inter_iff]
+    exact ⟨hxS, hxT⟩
+  . --
+    intro hx
+    rw [mem_inter_iff, mem_sUnion_iff]
+    rw [mem_biUnion_iff] at hx
+    obtain ⟨T, hTC, hxST⟩ := hx
+    rw [mem_inter_iff] at hxST
+    obtain ⟨hxS, hxT⟩ := hxST
+    exact ⟨hxS, T, hTC, hxT⟩
 
 /-- Union distributes over the intersection of a collection (classical). -/
 theorem union_sInter [SetModel (Set X)] (S : Set X) (C : Collection X) :
     S ∪ ⋂₀ C = (⋂ T ∈ C, S ∪ T) := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [mem_union_iff] at hx
+    rw [mem_sInter_iff] at hx
+    rw [mem_biInter_iff]
+    intro xS xsC
+    rw [mem_union_iff]
+    rcases hx with lhs | rhs
+    .
+      left
+      exact lhs
+    .
+      right
+      exact rhs xS xsC
+  . --
+    intro hx
+    rw [mem_biInter_iff] at hx
+    --rw [Set.mem_union_iff] at hx
+    rw [Set.mem_union_iff]
+    rw [mem_sInter_iff]
+    by_cases hxS : x ∈ S
+    ·
+      left
+      exact hxS
+    ·
+      right
+      intro i hi
+      have gg := hx i hi
+      rw [Set.mem_union_iff] at gg
+      rcases gg with lhs | rhs
+      .
+        contradiction
+      .
+        exact rhs
 
 /-- De Morgan: the complement of the union of a collection is the intersection
 of the complements of its members. -/
 theorem compl_sUnion [SetModel (Set X)] (C : Collection X) :
     (⋃₀ C)ᶜ = (⋂ S ∈ C, Sᶜ) := by
-  sorry
+  DeMorgan
 
 /-- De Morgan: the complement of the intersection of a collection is the union
 of the complements of its members (classical). -/
 theorem compl_sInter [SetModel (Set X)] (C : Collection X) :
     (⋂₀ C)ᶜ = (⋃ S ∈ C, Sᶜ) := by
-  sorry
+  DeMorgan
 
 /-- De Morgan for a difference: removing the union of a nonempty collection
 leaves the intersection of the differences. -/
 theorem sdiff_sUnion [SetModel (Set X)] (S : Set X) {C : Collection X} (hC : C.Nonempty) :
     S \ ⋃₀ C = (⋂ T ∈ C, S \ T) := by
-  sorry
+  DeMorgan
 
 /-- De Morgan for a difference: removing the intersection of a collection
 leaves the union of the differences (classical). -/
 theorem sdiff_sInter [SetModel (Set X)] (S : Set X) (C : Collection X) :
     S \ ⋂₀ C = (⋃ T ∈ C, S \ T) := by
-  sorry
+  DeMorgan
 
 end Set
 end Aim

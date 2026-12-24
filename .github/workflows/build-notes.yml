@@ -1,0 +1,44 @@
+name: Build Foundations books
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "notes/common/**"
+      - "notes/images/**"
+      - "notes/volume-i/**"
+      - "notes/compose.yaml"
+      - "notes/docker/**"
+      - ".github/workflows/build-notes.yml"
+  pull_request:
+    paths:
+      - "notes/common/**"
+      - "notes/images/**"
+      - "notes/volume-i/**"
+      - "notes/compose.yaml"
+      - "notes/docker/**"
+      - ".github/workflows/build-notes.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-notes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  foundations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build books and companions
+        run: docker compose -f notes/compose.yaml run --rm books
+      - name: Save standalone PDFs
+        uses: actions/upload-artifact@v7
+        with:
+          name: foundations
+          path: notes/build/foundations/volume-i-*.pdf
+          if-no-files-found: error

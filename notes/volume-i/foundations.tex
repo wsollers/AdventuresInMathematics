@@ -1,0 +1,38 @@
+% Volume 1 is a reading order shared by the standalone documents.
+\newcommand{\AimVolume}{Volume 1 --- Foundations}
+\newcommand{\AimBooks}{%
+  \AimEntry{1}{Logic}{frege}%
+  \AimEntry{2}{Set Theory}{zermelo}%
+  \AimEntry{3}{Relations, Order and Functions}{birkhoff}%
+  \AimEntry{4}{Construction of the Number Systems}{dedekind}%
+}
+
+% Adapted from lra-volume-i/volume-i/cantor-quote.tex.
+% The attribution is a joke from the previous series.
+\newcommand{\AimVolumePage}{%
+  \thispagestyle{empty}
+  \begingroup
+  \renewcommand{\AimEntry}[3]{%
+    \ifnum##1=\AimNumber\relax\color{deepblue}\bfseries\fi
+    Book ##1\quad & \ifnum##1=\AimNumber\relax\color{deepblue}\bfseries\fi
+    ##2\\[0.6em]
+  }%
+  \begin{center}
+    \vspace*{1cm}
+    {\LARGE\bfseries\color{deepblue}\AimVolume\par}
+    \vspace{0.5cm}
+    \AimRule
+    \vspace{1.3cm}
+    {\large\begin{tabular}{@{}ll@{}}\AimBooks\end{tabular}\par}
+    \vspace{0.6cm}
+    \textit{Each book has an Associated Theorems companion.}\par
+    \vfill
+    \includegraphics[height=0.36\textheight]{cantor.png}\par
+    \vspace{0.5cm}
+    {\Large\itshape ``To infinity and beyond!''\par}
+    \vspace{0.3cm}
+    {\large --- Georg Cantor (probably)\par}
+    \vspace{1cm}
+  \end{center}
+  \endgroup
+}

@@ -1,0 +1,30 @@
+% Adapted from lra-volume-i/volume-i/book-sets/set-theory/notes/sets/
+% figure-extensionality-membership-profile.tex (see notes/common/LICENSE.md).
+\begingroup
+\setlength{\intextsep}{5pt}
+\begin{figure}[!ht]
+\captionsetup{skip=4pt}
+\centering
+\begin{tikzpicture}[lra categorical diagram, x=1cm, y=1cm]
+  \node[lra cat native object, minimum width=3.0cm] (A) at (-0.8,1.65)
+    {\LraCatObject{A}{\{x:x\in A\}}};
+  \node[lra cat native object, minimum width=3.0cm] (B) at (6.8,1.65)
+    {\LraCatObject{B}{\{x:x\in B\}}};
+
+  \node[lra cat result object, minimum width=4.4cm] (profile) at (3,-0.3)
+    {\LraCatObjectText{\forall x\,(x\in A\leftrightarrow x\in B)}
+      {same membership profile}};
+
+  \node[lra cat result object, minimum width=3.0cm] (equal) at (3,-2.0)
+    {\LraCatObjectPlain{A=B}};
+
+  \draw[lra cat left arrow] (A) -- node[lra cat label,left=7pt]{membership} (profile);
+  \draw[lra cat right arrow] (B) -- node[lra cat label,right=7pt]{membership} (profile);
+  \draw[lra cat result arrow] (profile) -- node[lra cat label,right=2pt]{Extensionality} (equal);
+  \draw[lra cat universal arrow] (equal.west) to[out=165,in=235]
+    node[lra cat label,left=2pt]{same elements} (profile.west);
+\end{tikzpicture}
+\caption{Extensionality turns agreement on membership into equality.}
+\label{v1:b2:main:figure-extensionality}
+\end{figure}
+\endgroup

@@ -17,6 +17,7 @@ import Aim.Algebra.Theorems.Operation
 import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Theorems.Group
 import Aim.Algebra.Theorems.Divisibility
+import Aim.Algebra.Theorems.Identities.IdentitiesAggregator
 import Aim.Algebra.Theorems.Ordered
 import Aim.Algebra.Theorems.Field
 import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
@@ -80,6 +81,8 @@ Outside the three folders:
   Archimedean property. It is the one file that imports a number system.
 * `Sums/Finite.lean`: `finSum`, the sum of the values of a function on
   `Fin n`.
+* `Theorems/Identities/`: algebraic identities, starting with Gray’s
+  product of two sums of two squares over a commutative ring.
 * `FiniteVectorSpaces/`: the linear-algebra scaffold, with no declarations.
 * `CoordinateSpace/`: `Vector F n`, the vectors with `n` entries in `F`, and
   what is made from the entries: the vectors with one, two and three

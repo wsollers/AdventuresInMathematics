@@ -25,6 +25,24 @@ universe u v
 
 variable {X : Type u} [SetModel X]
 
+-- ## Equality by membership
+
+/-- Two sets are equal exactly when they have the same elements.
+
+  ∀ S T : Set X, S = T ↔ ∀ x : X, x ∈ S ↔ x ∈ T -/
+theorem ext_iff {S T : Set X} :
+    S = T ↔ ∀ x : X, x ∈ S ↔ x ∈ T := by
+  sorry
+
+/-- A fixed membership condition determines at most one set.
+
+  ∀ p : X → Prop, ∀ S T : Set X,
+    (∀ x, x ∈ S ↔ p x) → (∀ x, x ∈ T ↔ p x) → S = T -/
+theorem eq_of_same_mem_spec {S T : Set X} {p : X → Prop}
+    (hS : ∀ x, x ∈ S ↔ p x) (hT : ∀ x, x ∈ T ↔ p x) :
+    S = T := by
+  sorry
+
 -- ## Subset
 
 /-

@@ -2,15 +2,17 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Lean
+import Aim.Common.DeMorgan
 
 /-!
-# The project's own arithmetic tactics
+# The project's own tactics
 
 Every tactic in this file is written for this project. Tactics adapted from
 Mathlib are in `Aim/Common/Tactics.lean`, and only there.
 
-This file imports Lean alone and holds no mathematics. Each tactic names the
-lemmas it uses by their full names, and those lemmas are declared later, in
+This file and its De Morgan module depend only on Lean and hold no mathematics.
+`DeMorgan` looks up available laws from the central list in `DeMorganRules.lean`.
+The arithmetic tactics name lemmas declared later in
 the `Rules.lean` files under `Aim/Algebra/Theorems/OrderedField/`. A tactic
 works only in a file that imports the rules it names; the simp sets
 (`aim_ring`, `aim_order_cancel` and the others) are filled there too.

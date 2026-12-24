@@ -1,0 +1,112 @@
+\paragraph*{Inclusion.}
+Agreement on membership consists of two implications. Each implication
+taken separately defines a relation of inclusion, with the direction
+of the implication determining which set is the subset.
+\RecordSymbol{inclusion}{A\subseteq B}{\(A\) is a subset of \(B\). Equality is permitted.}
+\RecordTerm{Inclusion}{The relation \(A\subseteq B\) that holds precisely when every element of \(A\) belongs to \(B\).}
+\RecordTerm{Subset}{A set \(A\) is a subset of \(B\) if \(A\subseteq B\). A set is always a subset of itself.}
+
+% Lean: Aim.Set.Subset, Aim.Set.subset_def
+\begin{definitionbox}{Inclusion}
+\begin{definition}
+\label{v1:b2:main:definition-inclusion}
+The set \(A\) is a \emph{subset} of \(B\), written \(A\subseteq B\),
+if every element of \(A\) belongs to \(B\).
+\[
+  A \subseteq B \;\Longleftrightarrow\; \forall x\, (x \in A \to x \in B).
+\]
+\end{definition}
+\end{definitionbox}
+
+% Lean: Aim.Set.mem_of_mem_of_subset, Aim.Set.mem_of_subset_of_mem
+\paragraph*{Using an inclusion.}
+Suppose \(A\subseteq B\). Whenever an object \(x\) is known to belong
+to \(A\), Definition~\ref{v1:b2:main:definition-inclusion} permits the
+inference that \(x\) belongs to \(B\). In symbols,
+\[
+  (x\in A\land A\subseteq B)\;\Longrightarrow\; x\in B.
+\]
+In order to \emph{prove} \(A\subseteq B\), begin with an arbitrary
+\(x\), suppose \(x\in A\), and establish \(x\in B\).
+
+% Lean: Aim.Set.subset_refl
+For example, to prove \(A\subseteq A\), suppose \(x\in A\).
+The required conclusion is exactly the hypothesis. Thus inclusion
+is reflexive.
+
+% Lean: Aim.Set.subset_trans
+\begin{theorembox}{Transitivity of inclusion}
+\begin{theorem}
+\label{v1:b2:main:subset-trans}
+For any sets \(A\), \(B\) and \(C\),
+\[
+  (A\subseteq B \land B\subseteq C) \;\Longrightarrow\; A\subseteq C.
+\]
+\end{theorem}
+\end{theorembox}
+
+\begin{proof}
+Suppose \(A\subseteq B\) and \(B\subseteq C\). In order to show
+\(A\subseteq C\), let \(x\) be arbitrary and suppose \(x\in A\).
+Since \(A\subseteq B\), it follows that \(x\in B\). Further, since
+\(B\subseteq C\), it follows that \(x\in C\). Therefore
+\(A\subseteq C\), as desired.
+\end{proof}
+
+\begin{remark}
+Reflexivity and transitivity of inclusion follow from the definition
+of inclusion alone. The next result identifies the step that requires
+Extensionality.
+\end{remark}
+
+\section{Equality by mutual inclusion}
+
+In order to establish \(A=B\), it is necessary and sufficient to
+establish two inclusions. Each inclusion accounts for one direction
+of the biconditional \(x\in A\leftrightarrow x\in B\).
+\RecordTerm{Mutual inclusion}{Two sets satisfy mutual inclusion when each is a subset of the other.}
+
+% Lean: Aim.Set.subset_antisymm, Aim.Set.eq_iff_subset_and_subset
+\begin{theorembox}{Equality by mutual inclusion}
+\begin{theorem}
+\label{v1:b2:main:mutual-inclusion}
+Two sets \(A\) and \(B\) are equal if and only if \(A \subseteq B\)
+and \(B \subseteq A\).
+\[
+  A = B \;\Longleftrightarrow\; (A \subseteq B \land B \subseteq A).
+\]
+\end{theorem}
+\end{theorembox}
+
+\begin{proof}
+\(\Longrightarrow\) Suppose \(A=B\). It is necessary to show both
+\(A\subseteq B\) and \(B\subseteq A\).
+
+First, let \(x\) be arbitrary and suppose \(x\in A\). Since \(A=B\),
+substitution gives \(x\in B\). Therefore \(A\subseteq B\).
+
+Next, let \(x\) be arbitrary and suppose \(x\in B\). By symmetry,
+\(B=A\), so substitution gives \(x\in A\). Therefore \(B\subseteq A\),
+as desired.
+
+\(\Longleftarrow\) Conversely, suppose \(A\subseteq B\) and
+\(B\subseteq A\). To establish \(A=B\) by Extensionality, it suffices
+to show that an arbitrary \(x\) belongs to \(A\) if and only if it
+belongs to \(B\).
+\RecordSymbol{display-reverse}{P\Longleftarrow Q}{\(P\) follows from \(Q\). Marks the reverse implication.}
+
+Suppose \(x\in A\). The first inclusion gives \(x\in B\).
+Conversely, suppose \(x\in B\). The second inclusion gives \(x\in A\).
+Thus \(x\in A\leftrightarrow x\in B\). Since \(x\) was arbitrary,
+Axiom~\ref{v1:b2:main:axiom-extensionality} gives \(A=B\).
+\end{proof}
+
+\begin{remark}
+The reverse implication is the \emph{antisymmetry of inclusion}.
+\RecordTerm{Antisymmetry}{A relation is antisymmetric if two objects related in both directions must be equal.}
+\[
+  (A\subseteq B\land B\subseteq A)\;\Longrightarrow\; A=B.
+\]
+Inclusion is reflexive, transitive and antisymmetric. Only the last
+of these properties requires Extensionality.
+\end{remark}

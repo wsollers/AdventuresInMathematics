@@ -89,6 +89,16 @@ theorem eq_iff_subset_and_subset {S T : Set X} :
     have heq := subset_antisymm hST hTS
     exact heq
 
+/-- Inclusion fails exactly when some element of S does not belong to T. -/
+theorem not_subset_iff_exists_mem_notMem {S T : Set X} :
+    ¬ (S ⊆ T) ↔ ∃ x : X, x ∈ S ∧ x ∉ T := by
+  sorry
+
+/-- Two sets are unequal exactly when some element belongs to just one of them. -/
+theorem ne_iff_exists_distinguishing_element {S T : Set X} :
+    S ≠ T ↔ ∃ x : X, (x ∈ S ∧ x ∉ T) ∨ (x ∈ T ∧ x ∉ S) := by
+  sorry
+
 /-- The empty set is a subset of every set. -/
 theorem empty_subset (S : Set X) :
     (∅ : Set X) ⊆ S := by

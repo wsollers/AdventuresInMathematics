@@ -1,5 +1,27 @@
 import Aim.Common.Common
 
+-- The logical laws work without any set theory imports.
+example (P Q : Prop) : ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q := by
+  DeMorgan -classical
+
+example (P Q : Prop) : ¬ (P ∧ Q) ↔ ¬ P ∨ ¬ Q := by
+  fail_if_success DeMorgan -classical
+  DeMorgan
+
+example (p : Nat → Prop) : (¬ ∃ x, p x) ↔ ∀ x, ¬ p x := by DeMorgan
+example (p : Nat → Prop) : (¬ ∀ x, p x) ↔ ∃ x, ¬ p x := by DeMorgan
+
+example (P Q : Prop) (h : ¬ (P ∨ Q)) : ¬ (Q ∨ P) := by
+  DeMorgan at *
+  guard_hyp h : ¬ P ∧ ¬ Q
+  guard_target = ¬ Q ∧ ¬ P
+  exact ⟨h.2, h.1⟩
+
+example (P : Prop) (h : ¬ P) : ¬ P := by
+  fail_if_success DeMorgan at h
+  fail_if_success DeMorgan
+  exact h
+
 -- Importing Common should make the tactics available without opening a namespace.
 example (a b : Nat) (h : a = b) : a + a = b + a := by
   nth_rewrite 1 [h]

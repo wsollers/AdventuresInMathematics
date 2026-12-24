@@ -17,6 +17,7 @@ import Aim.Geometry.GeometryAggregator
 import Aim.Borrowed.BorrowedAggregator
 import Aim.PeanoSystem.PeanoSystemAggregator
 import Aim.NumberSystems.NumberSystemsAggregator
+import Aim.NumberTheory.NumberTheoryAggregator
 import Aim.ProofTheory.ProofTheoryAggregator
 import Aim.ModelTheory.ModelTheoryAggregator
 import Aim.MetricSpaces.MetricSpacesAggregator

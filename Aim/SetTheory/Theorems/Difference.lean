@@ -22,6 +22,23 @@ theorem sdiff_eq_inter_compl (S T : Set X) :
   rw [mem_inter_iff]
   rw [mem_compl_iff]
 
+/-- Removing a union leaves the intersection of the differences. -/
+theorem sdiff_union (S T U : Set X) :
+    S \ (T ∪ U) = (S \ T) ∩ (S \ U) := by
+  apply Set.ext
+  intro x
+  simp only [mem_sdiff_iff, mem_union_iff, mem_inter_iff, not_or]
+  constructor
+  · rintro ⟨hxS, hxT, hxU⟩
+    exact ⟨⟨hxS, hxT⟩, hxS, hxU⟩
+  · rintro ⟨⟨hxS, hxT⟩, _, hxU⟩
+    exact ⟨hxS, hxT, hxU⟩
+
+/-- Removing an intersection leaves the union of the differences (classical). -/
+theorem sdiff_inter (S T U : Set X) :
+    S \ (T ∩ U) = (S \ T) ∪ (S \ U) := by
+  simp only [sdiff_eq_inter_compl, compl_inter, inter_union_distrib_left]
+
 /-- Removing a set from itself leaves empty. -/
 theorem sdiff_self (S : Set X) :
     S \ S = ∅ := by

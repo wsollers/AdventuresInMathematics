@@ -1,0 +1,67 @@
+% Opt in from a book root. Record entries beside their first occurrence.
+% Only the first occurrence of a symbol key or glossary heading is kept.
+\ExplSyntaxOn
+\seq_new:N \g_aim_symbol_keys_seq
+\prop_new:N \g_aim_symbols_prop
+\seq_new:N \g_aim_terms_seq
+\prop_new:N \g_aim_definitions_prop
+
+\NewDocumentCommand{\RecordSymbol}{mmm}
+  {
+    \prop_if_in:NnF \g_aim_symbols_prop {#1}
+      {
+        \phantomsection\label{symbol:#1}
+        \seq_gput_right:Nn \g_aim_symbol_keys_seq {#1}
+        \prop_gput:Nnn \g_aim_symbols_prop {#1}
+          { \(#2\) & #3 & \pageref{symbol:#1} \\ }
+      }
+    \ignorespaces
+  }
+
+\NewDocumentCommand{\RecordTerm}{mm}
+  {
+    \prop_if_in:NnF \g_aim_definitions_prop {#1}
+      {
+        \phantomsection\label{term:#1}
+        \seq_gput_right:Nn \g_aim_terms_seq {#1}
+        \prop_gput:Nnn \g_aim_definitions_prop {#1} {#2}
+      }
+    \ignorespaces
+  }
+
+\NewDocumentCommand{\PrintBookNotation}{}
+  {
+    \chapter{Notation}
+    \group_begin:
+    \renewcommand{\arraystretch}{1.15}
+    \begin{longtable}{@{}p{.25\linewidth}p{.60\linewidth}r@{}}
+      \toprule
+      \textbf{Notation} & \textbf{Reading~or~meaning} & \textbf{Page} \\
+      \midrule
+      \endhead
+      \bottomrule
+      \endlastfoot
+      \seq_map_inline:Nn \g_aim_symbol_keys_seq
+        { \prop_item:Nn \g_aim_symbols_prop {##1} }
+    \end{longtable}
+    \group_end:
+  }
+
+\NewDocumentCommand{\PrintBookGlossary}{}
+  {
+    \chapter{Glossary}
+    \seq_sort:Nn \g_aim_terms_seq
+      {
+        \str_compare:eNeTF { \str_lowercase:n {##1} } > { \str_lowercase:n {##2} }
+          { \sort_return_swapped: } { \sort_return_same: }
+      }
+    \begin{description}[leftmargin=1.5em,style=unboxed,itemsep=.35em,parsep=0pt]
+      \interlinepenalty=10000\relax
+      \seq_map_inline:Nn \g_aim_terms_seq
+        {
+          \item[##1.] \prop_item:Nn \g_aim_definitions_prop {##1}
+          \nobreakspace(p.\nobreakspace\pageref{term:##1})
+        }
+    \end{description}
+  }
+\ExplSyntaxOff
