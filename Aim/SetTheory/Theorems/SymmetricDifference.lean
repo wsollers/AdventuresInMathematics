@@ -1,5 +1,5 @@
 import Aim.SetTheory.Theorems.Complement
-
+import Aim.Common.Tactics
 /-!
 # Symmetric difference
 
@@ -183,14 +183,6 @@ theorem symmDiff_univ (S : Set X) :
       exact False.elim hcontra
     . --
       exact rhs.2
-  . --
-    intro hx
-    right
-    have hu : x ∈ univ := by
-      mem_univ
-    have hans := And.intro hu hx
-    exact hans
-    exact False.elim hcontra
 
 /-- Universal symmetric difference a set is the complement. -/
 theorem univ_symmDiff (S : Set X) :
@@ -233,33 +225,64 @@ theorem inter_symmDiff_distrib_left (S T U : Set X) :
     S ∩ (T ∆ U) = (S ∩ T) ∆ (S ∩ U) := by
   apply Set.ext
   intro x
-  sorry
+  simp only [mem_inter_iff, mem_symmDiff_iff]
+  constructor
+  . --
+    intro hx
+    grind only
+  . --
+    intro hx
+    grind only
+
 
 /-- Intersection distributes over symmetric difference on the right. -/
 theorem inter_symmDiff_distrib_right (S T U : Set X) :
     (S ∆ T) ∩ U = (S ∩ U) ∆ (T ∩ U) := by
-  sorry
+  rw [Set.inter_comm, inter_symmDiff_distrib_left,
+      Set.inter_comm U S, Set.inter_comm U T]
 
 /-- Symmetric difference is associative (classical). -/
 theorem symmDiff_assoc (S T U : Set X) :
     (S ∆ T) ∆ U = S ∆ (T ∆ U) := by
-  sorry
+  apply Set.ext
+  intro x
+  by_cases hT : x ∈ T <;>
+    simp [mem_symmDiff_iff, hT, and_comm, or_comm]
+
 
 /-- Two sets have empty symmetric difference exactly when they are equal (classical). -/
 theorem symmDiff_eq_empty_iff {S T : Set X} :
     S ∆ T = ∅ ↔ S = T := by
-  sorry
+  constructor
+  . --
+    intro hx
+    apply Set.ext
+    intro x
+    have hn := notMem_empty (x := x)
+    rw [← hx, mem_symmDiff_iff] at hn
+    push_neg at hn
+    have hans := Iff.intro hn.1 hn.2
+    exact hans
+  . --
+    intro hx
+    rw [hx, symmDiff_self]
 
 /-- Taking the symmetric difference with `S` twice returns the set (classical). -/
 theorem symmDiff_symmDiff_cancel_left (S T : Set X) :
     S ∆ (S ∆ T) = T := by
-  sorry
+  rw [←symmDiff_assoc]
+  rw [symmDiff_self]
+  rw [symmDiff_comm]
+  rw [symmDiff_empty]
 
 /-- The triangle inclusion: a difference between `S` and `U` shows up between
 `S` and `T` or between `T` and `U` (classical). -/
 theorem symmDiff_subset_symmDiff_union_symmDiff (S T U : Set X) :
     S ∆ U ⊆ (S ∆ T) ∪ (T ∆ U) := by
-  sorry
+  have h := symmDiff_subset_union (S ∆ T) (T ∆ U)
+  rw [symmDiff_assoc] at h
+  rw [symmDiff_symmDiff_cancel_left] at h
+  exact h
 
 end Set
 end Aim
