@@ -242,6 +242,16 @@ theorem sdiff_self (C : Collection X) : C \ C = ∅ := by
 theorem sdiff_empty (C : Collection X) : C \ ∅ = C := by
   exact Set.sdiff_empty C
 
+/-- If the empty set belongs to `D`, then `C \ D` excludes it as a member.
+The empty collection is still a subset of `C \ D`. -/
+theorem empty_notMem_sdiff_and_subset (C D : Collection X)
+    (hD : (∅ : Set X) ∈ D) :
+    (∅ : Set X) ∉ C \ D ∧ (∅ : Collection X) ⊆ C \ D := by
+  constructor
+  · intro h
+    exact (mem_sdiff_iff.mp h).2 hD
+  · exact empty_subset _
+
 end Collection
 
 end Aim

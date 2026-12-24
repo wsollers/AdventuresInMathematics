@@ -111,14 +111,28 @@ theorem powerset_inter (S T : Set X) :
 /-- The union of two power sets lies in the power set of the union. -/
 theorem union_powerset_subset (S T : Set X) :
     𝒫 S ∪ 𝒫 T ⊆ 𝒫 (S ∪ T) := by
+  rw [union_subset_iff]
+  rw [powerset_subset_powerset_iff, powerset_subset_powerset_iff]
+  exact ⟨subset_union_left S T, subset_union_right S T⟩
 
-  sorry
+/-- The difference of two power sets excludes the empty set as a member
+and contains the empty collection as a subset. -/
+theorem empty_notMem_powerset_sdiff_and_subset (S T : Set X) :
+    ∅ ∉ 𝒫 S \ 𝒫 T ∧ ∅ ⊆ 𝒫 S \ 𝒫 T := by
+  exact Collection.empty_notMem_sdiff_and_subset (𝒫 S) (𝒫 T) (empty_mem_powerset T)
 
-/-- The power set of a difference is never the difference of the power sets:
-the empty set belongs to the first and not to the second. -/
+/-- No power set equals the difference of two power sets. -/
+theorem powerset_ne_sdiff_powerset (S T U : Set X) :
+    𝒫 U ≠ 𝒫 S \ 𝒫 T := by
+  intro hx
+  have h := empty_mem_powerset U
+  rw [hx] at h
+  exact (empty_notMem_powerset_sdiff_and_subset S T).1 h
+
+/-- The power set of a difference is never the difference of the power sets. -/
 theorem powerset_sdiff_ne (S T : Set X) :
     𝒫 (S \ T) ≠ 𝒫 S \ 𝒫 T := by
-  sorry
+  exact powerset_ne_sdiff_powerset S T (S \ T)
 
 /-- The only subset of the empty set is the empty set. -/
 theorem powerset_empty :
