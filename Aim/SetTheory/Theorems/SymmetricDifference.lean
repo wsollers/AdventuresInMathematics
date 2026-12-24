@@ -183,6 +183,14 @@ theorem symmDiff_univ (S : Set X) :
       exact False.elim hcontra
     . --
       exact rhs.2
+  . --
+    intro hx
+    right
+    have hu : x ∈ univ := by
+      mem_univ
+    have hans := And.intro hu hx
+    exact hans
+    exact False.elim hcontra
 
 /-- Universal symmetric difference a set is the complement. -/
 theorem univ_symmDiff (S : Set X) :
