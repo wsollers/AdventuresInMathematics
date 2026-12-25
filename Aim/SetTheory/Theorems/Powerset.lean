@@ -280,17 +280,29 @@ theorem subset_powerset_iff_sUnion_subset {C : Collection X} {S : Set X} :
 set of the union of `C`. -/
 theorem powerset_mem_powerset_powerset_sUnion [SetModel (Set (Set X))] {C : Collection X} {S : Set X}
     (hS : S ∈ C) : 𝒫 S ∈ 𝒫 𝒫 ⋃₀ C := by
-  sorry
+  rw [mem_powerset_iff]
+  rw [powerset_subset_powerset_iff]
+  exact subset_sUnion hS
 
 /-- The power set of an indexed intersection is the intersection of the power sets. -/
 theorem powerset_iInter {I : Type v} (F : Family I X) :
     𝒫 (⋂ i, F i) = (⋂ i, 𝒫 (F i)) := by
-  sorry
+  apply Set.ext
+  intro S
+  rw [mem_powerset_iff]
+  rw [mem_iInter_iff]
+  rw [subset_iInter_iff]
+  rw [forall_congr]
+  intro i
+  rw [← mem_powerset_iff]
 
 /-- The union of the power sets lies in the power set of the indexed union. -/
 theorem iUnion_powerset_subset {I : Type v} (F : Family I X) :
     (⋃ i, 𝒫 (F i)) ⊆ 𝒫 (⋃ i, F i) := by
-  sorry
+  rw [iUnion_subset_iff]
+  intro i
+  rw [powerset_subset_powerset_iff]
+  exact subset_iUnion F i
 
 end Set
 end Aim

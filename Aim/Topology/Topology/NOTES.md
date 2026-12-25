@@ -31460,3 +31460,51 @@ December (`hxS`, `hab`) in the other proofs.
   `membership_in_S`.
 
 **Kept.** Names in the statements (`hS`, `hFG`, `hCD`, `hI`).
+
+### Q611. Why does the power set preserve indexed intersections but give only an inclusion for unions?
+
+In [Powerset.lean](../../SetTheory/Theorems/Powerset.lean), `F : Family I X`
+assigns a set `F i` to each index `i : I`. The notation `⋂ i, F i` takes
+the intersection over all of `I`. There need be no order on the indices.
+To compare two collections of subsets, test a set `S : Set X` for membership.
+
+**Intersection.** For `powerset_iInter`, both membership tests say that
+every `F i` contains all of `S`.
+
+```text
+S ∈ 𝒫 (⋂ i, F i)  ↔  S ⊆ (⋂ i, F i)  ↔  ∀ i, S ⊆ F i
+S ∈ (⋂ i, 𝒫 (F i))                    ↔  ∀ i, S ∈ 𝒫 (F i)
+```
+
+After `rw [forall_congr]` and `intro i`, the goal is
+`(S ⊆ F i) = (S ∈ 𝒫 (F i))`. Use `rw [← mem_powerset_iff]` to turn
+the inclusion on the left into membership, or `rw [mem_powerset_iff]` to
+turn membership on the right into inclusion. Either rewrite closes the goal.
+
+**Union.** For `iUnion_powerset_subset`, ask when we get to choose `i`.
+
+```text
+S ∈ (⋃ i, 𝒫 (F i))  ↔  ∃ i, ∀ x, x ∈ S → x ∈ F i
+S ∈ 𝒫 (⋃ i, F i)    ↔  ∀ x, x ∈ S → ∃ i, x ∈ F i
+```
+
+On the first line one index works for all of `S`. On the second line the
+index may depend on `x`. Take two sets `F 1 = {a}` and `F 2 = {b}` with
+`a ≠ b`. Their union contains `S = {a, b}` as a subset, but neither set
+contains both elements. This rules out the reverse inclusion in general.
+
+The element proof reuses the same witness `i` for every `x ∈ S`.
+
+```lean
+  intro S S_mem_union
+  obtain ⟨i, S_mem_powerset_Fi⟩ := mem_iUnion_iff.mp S_mem_union
+  have S_subset_Fi := mem_powerset_iff.mp S_mem_powerset_Fi
+  rw [mem_powerset_iff]
+  intro x x_mem_S
+  exact mem_iUnion_iff.mpr ⟨i, S_subset_Fi x_mem_S⟩
+```
+
+The shorter proof uses [the indexed union laws](../../SetTheory/Theorems/Indexed.lean).
+By `iUnion_subset_iff`, it suffices to show `𝒫 (F i) ⊆ 𝒫 (⋃ j, F j)`
+for each `i`. By `powerset_subset_powerset_iff`, that reduces to
+`F i ⊆ (⋃ j, F j)`, exactly `subset_iUnion F i`.
