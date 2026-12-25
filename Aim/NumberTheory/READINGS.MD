@@ -7,6 +7,10 @@ of two sums of two squares. The three problems below can be started on
 paper now. Their Lean statements will need integer arithmetic and
 coprimality. All four belong to [GRAY-001](../../TODO.md#gray-001--four-exercises-from-jeremy-gray).
 
+For [further reading after Gray](../Algebra/READINGS.MD#further-reading),
+see P. M. Cohn’s *Introduction to Ring Theory* and Harry Pollard’s
+*The Theory of Algebraic Numbers*.
+
 ## Lemma 1.2
 
 **Chapter 1, Simple Quadratic Forms, §1.2, Sums of Squares.**

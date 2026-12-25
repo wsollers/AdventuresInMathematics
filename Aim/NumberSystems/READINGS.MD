@@ -19,6 +19,7 @@ cited in notes.
 | Subject | Source | Lean |
 |---|---|---|
 | Peano's axioms, recursion, induction, and inductively defined sets | Newstead — *An Infinite Descent into Pure Mathematics* | `Aim/PeanoSystem/`, `Aim/Induction/` |
+| Monoids and the commutative semiring of natural numbers | Knauer and Knauer — [*Discrete and Algebraic Structures*](../Algebra/READINGS.MD#algebra-of-the-natural-numbers) | `Aim/Algebra/Structures/`, `Aim/NumberSystems/NaturalNumbers/` |
 
 ## What each source is used for
 
@@ -110,6 +111,11 @@ against the page.
 
 1. Landau, Chapter I, in order: the axioms, addition, ordering,
    multiplication. This is the work in hand.
+   Study [the algebra of the natural numbers](../Algebra/READINGS.MD#algebra-of-the-natural-numbers)
+   alongside it. After §2 identify the additive monoid. After §4 compare
+   it with the multiplicative monoid and combine them into a semiring.
+   Use the zero-based naturals here. Landau’s positive integers alone
+   lack an additive identity.
 2. Feferman, Chapter 3, through the recursion theorems: for `PeanoSystem`,
    `recurse` and the isomorphism of Peano systems, beside or after step 1.
 3. Feferman, the later chapters, as each number system is constructed.

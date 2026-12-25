@@ -1094,6 +1094,17 @@ Listing an item does not authorize work on it in an unrelated task.
   are still not written (parked under SET-001), so layer 1 as designed
   still waits.
 
+## CARD-002 — Uncountable collections of countable sets and their unions
+
+- **Status** — planned for layer 3 of CARD-001, when we study countability.
+- **Scope** — Prove how an uncountable collection of countable sets can
+  have either a countable or an uncountable union. Start with the power
+  set of a countably infinite set and reuse
+  [`sUnion_powerset`](Aim/SetTheory/Theorems/Powerset.lean).
+- **Completion condition** — The [layer 3 theorems and examples](architecture/cardinality.md#power-sets-and-unions)
+  have Lean proofs and the relevant build passes. Record where countable
+  choice is used.
+
 ## ORD-001 — Well-ordered sets, ordinals, and cardinal numbers as objects
 
 - **Status:** planned (layout agreed with the user on 6 December 2026; no
@@ -2733,6 +2744,8 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ALG-001 — The algebra hooked up to the number systems
 
+- **Reading:** study the structures as each number system is built,
+  starting with [the algebra of the natural numbers](Aim/Algebra/READINGS.MD#algebra-of-the-natural-numbers).
 - **Status:** active (direction given by the user on 4 December 2026; the
   additive layer and the order layer were hooked up the same day on his
   instruction, and the rest is deferred with the trigger below).
@@ -3559,8 +3572,9 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## GRAY-001 — Four exercises from Jeremy Gray
 
-- **Status:** active. An occasional reading sequence for practice before
-  abstract algebra. The proofs are reserved for the learner.
+- **Status:** active. An occasional reading sequence alongside the study
+  of algebraic structures. The proofs are reserved for the learner.
+- **Further reading:** [Cohn and Pollard](Aim/Algebra/READINGS.MD#further-reading).
 - **Scope:** the [algebra guide](Aim/Algebra/READINGS.MD) starts with
   Lemma 1.1 (products of sums of two squares). The
   [number theory guide](Aim/NumberTheory/READINGS.MD) continues with
@@ -3634,6 +3648,13 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 
+- **Learning plan extended (25 December 2026).** [From the real line to
+  curves, surfaces and manifolds](architecture/analysis-through-curves.md)
+  continues the order of 14 December below. Keep the first pass through
+  intervals and balls small. Develop point-set topology on the line,
+  revisit sequences and derivatives in charts, and study curvature first
+  on curves with one real parameter. The guide gives the reading order
+  and exercises. The startup milestone and Lean scope here are unchanged.
 - **Restored (10 December 2026, at the user's word, "Yes restore and
   merge"):** the commit `bdd31a5`, left on no branch by the reset of main to
   `origin/main` that morning, is merged back (`59a0fce`). The uncommitted
@@ -4834,6 +4855,7 @@ Listing an item does not authorize work on it in an unrelated task.
 - [Set theory reading and proof sequence](Aim/SetTheory/READINGS.MD).
 - [Relations reading guide and proof sequence](Aim/Relations/READINGS.MD).
 - [Order theory readings and deferred lattice/completeness work](Aim/OrderTheory/READINGS.MD).
+- [Real analysis through curves, surfaces and manifolds](architecture/analysis-through-curves.md) (ANA-001).
 - [Category theory reading guide, state and continuation prompt](Aim/CategoryTheory/READINGS.MD)
   (CAT-001).
 - [Natural-number architecture and deferred laws](architecture/natural-numbers.md).

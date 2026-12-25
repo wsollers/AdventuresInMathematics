@@ -182,27 +182,99 @@ theorem powerset_univ :
 /-- A singleton has two subsets (classical). -/
 theorem powerset_singleton (a : X) :
     𝒫 ({a} : Set X) = {∅, {a}} := by
-  sorry
+  apply Set.ext
+  intro S
+  rw [mem_powerset_iff, mem_insert_iff, mem_singleton_iff]
+  constructor
+  · intro hs
+    by_cases ha : a ∈ S
+    ·
+      right
+      apply subset_antisymm hs
+      intro x hx
+      rw [mem_singleton_iff] at hx
+      rw [hx]
+      exact ha
+    ·
+      left
+      apply subset_antisymm _ (empty_subset S)
+      intro x hx
+      have hxa := hs hx
+      rw [mem_singleton_iff] at hxa
+      rw [hxa] at hx
+      exact False.elim (ha hx)
+  · intro hS
+    cases hS with
+    | inl h =>
+      rw [h]
+      exact empty_subset {a}
+    | inr h =>
+      rw [h]
+      exact subset_refl {a}
 
 /-- The union of a power set is the set. -/
 theorem sUnion_powerset (S : Set X) :
     ⋃₀ 𝒫 S = S := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [powerset] at hx
+    rw [mem_sUnion_iff] at hx
+    obtain ⟨hS, hSIn, hXhs⟩ := hx
+    rw [mem_setOf_iff] at hSIn
+    exact hSIn hXhs
+  . --
+    intro hx
+    rw [mem_sUnion_iff]
+    rw [powerset]
+    refine ⟨S, ?_, ?_⟩
+    rw [mem_setOf_iff]
+    exact Set.subset_refl S
+    exact hx
 
 /-- The intersection of a power set is empty. -/
 theorem sInter_powerset (S : Set X) :
     ⋂₀ 𝒫 S = ∅ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [powerset] at hx
+    rw [mem_sInter_iff] at hx
+    have hh := hx ∅
+    rw [mem_setOf_iff] at hh
+    exact hx ∅ (empty_mem_powerset S)
+  . --
+    intro hx
+    have hFalse : False := notMem_empty hx
+    exact False.elim hFalse
 
 /-- Every collection lies in the power set of its union. -/
 theorem subset_powerset_sUnion (C : Collection X) :
     C ⊆ 𝒫 ⋃₀ C := by
-  sorry
+  rw [powerset]
+  intro S hS
+  rw [mem_setOf_iff]
+  rw [subset_def]
+  intro x hx
+  rw [mem_sUnion_iff]
+  exact ⟨S, hS, hx⟩
 
 /-- A collection consists of subsets of `S` exactly when its union lies in `S`. -/
 theorem subset_powerset_iff_sUnion_subset {C : Collection X} {S : Set X} :
     C ⊆ 𝒫 S ↔ ⋃₀ C ⊆ S := by
-  sorry
+  constructor
+  · intro hc
+    have h := sUnion_mono hc
+    rw [sUnion_powerset] at h
+    exact h
+  · intro uC
+    have hC : C ⊆ 𝒫 (⋃₀ C) := subset_powerset_sUnion C
+    have hP : 𝒫 (⋃₀ C) ⊆ 𝒫 S := powerset_subset_powerset_iff.mpr uC
+    exact Collection.subset_trans hC hP
 
 /-- The power set of a member of `C` belongs to the power set of the power
 set of the union of `C`. -/

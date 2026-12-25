@@ -257,6 +257,26 @@ Three results state countability of a number system and live with that
 number system, importing this layer: the integers and the rationals are
 countable, and a complete ordered field is uncountable.
 
+### Power sets and unions
+
+For [CARD-002](../TODO.md#card-002--uncountable-collections-of-countable-sets-and-their-unions),
+prove the following results alongside the layer 3 statements above.
+
+1. If `S` is countable and `C ⊆ 𝒫 S`, then `⋃₀ C` is countable, regardless
+   of the size of `C`. Use `subset_powerset_iff_sUnion_subset` to get
+   `⋃₀ C ⊆ S`. This argument needs no countable choice.
+2. If `S` is countably infinite, then `𝒫 S` is uncountable by Cantor's
+   theorem, every member of `𝒫 S` is countable, and `⋃₀ 𝒫 S` is countably
+   infinite by `sUnion_powerset`, which gives `⋃₀ 𝒫 S = S`. Both set lemmas are in
+   [Powerset.lean](../Aim/SetTheory/Theorems/Powerset.lean).
+3. For the other outcome, take an uncountable set `U`, for example
+   `U = 𝒫 S` from the preceding example. Prove that the collection of
+   singletons `{x}` for `x ∈ U` is equinumerous with `U` and has union
+   `U`. Every member is finite, yet the union is uncountable.
+
+Keep the countable union theorem above separate. It assumes the collection
+itself is countable and uses countable choice to select enumerations.
+
 ## Layer 4: cardinal numbers
 
 Deferred. A cardinal number is what equinumerous sets have in common. Making
