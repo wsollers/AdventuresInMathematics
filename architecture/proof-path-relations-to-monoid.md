@@ -23,11 +23,15 @@ parts before them explain what the statements say.
 
 **Before part 1.** Membership in a union, a product and so on is already
 proved, in [Membership](../Aim/SetTheory/Theorems/Membership.lean) and
-[Product](../Aim/SetTheory/Theorems/Product.lean). Six short set lemmas are
-still open there and in [Subset](../Aim/SetTheory/Theorems/Subset.lean):
-`Set.ext_iff`, `Set.eq_of_same_mem_spec`, `Set.mem_of_mem_of_subset`,
-`Set.mem_of_subset_of_mem`, `Set.not_subset_iff_exists_mem_notMem` and
-`Set.ne_iff_exists_distinguishing_element`. They make a good warm-up.
+[Product](../Aim/SetTheory/Theorems/Product.lean). Six short set lemmas make
+a good warm-up:
+
+- [x] `Set.ext_iff`, in Membership (26 December 2026)
+- [x] `Set.eq_of_same_mem_spec`, in Membership (26 December 2026)
+- [ ] `Set.mem_of_mem_of_subset`, in [Subset](../Aim/SetTheory/Theorems/Subset.lean)
+- [ ] `Set.mem_of_subset_of_mem`, in Subset
+- [ ] `Set.not_subset_iff_exists_mem_notMem`, in Subset
+- [ ] `Set.ne_iff_exists_distinguishing_element`, in Subset
 
 Not counted: the unnamed examples left open in
 [BareSet](../Aim/Algebra/Structures/BareSet.lean) and

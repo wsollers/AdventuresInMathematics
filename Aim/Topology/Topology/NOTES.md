@@ -31934,3 +31934,26 @@ not to the sequence.
 **Status.** Built. Open: `recursion` itself, on which `ofRecursion`,
 `partialSum` and `partialProd` rest, and the two statements about
 `ofRecursion`, which follow from `recurse_base` and `recurse_succ`.
+
+### Q624. Four-space indents, and the set warm-up (26 December 2026)
+
+**The request.** All Lean we add or change is to be indented by 4 spaces; the
+2-space files upset his editor.
+
+**The cause.** The Lean extension sets the indent to 2, and VS Code then
+guesses the size from each file. A file written with 2 spaces sets the editor
+to 2. The recently changed files and `Membership.lean` are converted. Many
+older files, `Subset.lean` among them, are still at 2.
+
+**What he proved.** `Set.ext_iff` and `Set.eq_of_same_mem_spec`, so
+`Membership.lean` has no open proof.
+
+**Two things to notice in the proofs.**
+
+1. `rw [← hST.symm]` reverses the equation twice, so it is `rw [hST]`.
+2. `have hS := (hS x)` gives the new fact the name of the old one, and the
+   old one, which speaks of every element, can no longer be used. A new name
+   keeps both.
+
+**What is next.** `Aim/SetTheory/Theorems/Subset.lean`, four lemmas, in the
+order of the file. Then number 1 of the proof path, `productSymmetry_twice`.
