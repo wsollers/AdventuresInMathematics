@@ -1,6 +1,8 @@
 import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
 import Aim.NumberSystems.NaturalNumbers.Satisfies.AddCancelCommMonoid
 import Aim.NumberSystems.NaturalNumbers.Satisfies.NaturalNumberAddition
+import Aim.NumberSystems.NaturalNumbers.Satisfies.CommMonoid
+import Aim.NumberSystems.NaturalNumbers.Satisfies.NaturalNumberMultiplication
 import Aim.NumberSystems.NaturalNumbers.Satisfies.TotalOrder
 import Aim.NumberSystems.NaturalNumbers.Satisfies.LinearOrder
 import Aim.NumberSystems.NaturalNumbers.Satisfies.IsOrderedAddMonoid
@@ -93,6 +95,35 @@ example {N : Type u} [Aim.NaturalNumbers N] (a b c : N) :
 -- The default model has the bundle through the contract.
 example : Aim.AddCancelCommMonoid Aim.LeanNat :=
   inferInstance
+
+-- ## The multiplicative monoid
+
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.CommMonoid N :=
+  inferInstance
+
+-- The `*` and the `1` inside the bundle are the contract's own.
+example {N : Type u} [Aim.NaturalNumbers N] (a b : N) :
+    (Aim.Semigroup.toMul.mul a b : N) = a * b := by
+  rfl
+
+example {N : Type u} [Aim.NaturalNumbers N] : (Aim.Monoid.toOne.one : N) = 1 := by
+  rfl
+
+-- The two tuples have one carrier, and each has its own element and law.
+example {N : Type u} [Aim.NaturalNumbers N] :
+    (Aim.naturalMultiplicativeMonoid N).toTuple = ⟨N, 1, (· * ·)⟩ := by
+  rfl
+
+example {N : Type u} [Aim.NaturalNumbers N] :
+    (Aim.naturalMultiplicativeMonoid N).carrier = (Aim.naturalAdditiveMonoid N).carrier := by
+  rfl
+
+-- The general laws reach the default model.
+example : (Aim.multiplication Aim.LeanNat).IsIdentity 1 := by
+  exact Aim.NaturalNumbers.multiplication_isIdentity_one
+
+example : (Aim.multiplication Aim.LeanNat).IsAbsorbing 0 := by
+  exact Aim.NaturalNumbers.multiplication_isAbsorbing_zero
 
 -- ## The short names of the laws of addition reach the natural numbers
 

@@ -36,8 +36,10 @@ The statements, in the order they are to be proved:
 | `mul_add` | `a * (b + c) = a * b + a * c` | Theorem 30 |
 | `add_mul` | `(a + b) * c = a * c + b * c` | |
 | `mul_assoc` | `a * b * c = a * (b * c)` | Theorem 31 |
+| `mul_left_cancel₀` | if `a ≠ 0` and `a * b = a * c` then `b = c` | Theorem 33, the part about `=` |
+| `mul_right_cancel₀` | if `a ≠ 0` and `b * a = c * a` then `b = c` | the same, with the factors exchanged |
 
-Each of these except `succ_mul` is one of the laws of
+The first eight except `succ_mul` are laws of
 `Aim/Algebra/Laws/Operation.lean`, and the instance that says so follows
 the theorem. With the right absorbing law, which the contract gives, and
 the laws of addition, they make the natural numbers a commutative
@@ -58,10 +60,12 @@ an instance.
 | `IsMulZero` | the contract's equation `a * 0 = 0` |
 
 Not in this file: Theorem 28 (there is exactly one operation satisfying
-the two equations) and Theorems 32 to 36 (multiplication and `<`).
+the two equations), and Theorems 32 to 36 (multiplication and `<`) apart from
+the part of Theorem 33 about `=`.
 
-The eight statements, their proofs, the seven law instances and the
-`CommSemiring` certificate are written.
+The first eight statements, their proofs, the seven law instances and the
+`CommSemiring` certificate are written. The two cancellation statements,
+added on 26 December 2026, are exercises for the learner.
 
 Throughout, `N` is a system of natural numbers and `a`, `b` and `c` are
 elements of `N`.
@@ -198,6 +202,20 @@ theorem mul_assoc {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
 /-- Multiplication is associative, as a law. -/
 instance {N : Type u} [NaturalNumberMultiplication N] : IsMulAssoc N :=
   ⟨mul_assoc⟩
+
+-- ## Cancellation
+
+/-- **Theorem 33**, the part about `=`. A nonzero factor on the left can be
+cancelled. Landau's numbers start at `1`, so he needs no condition. Here `0`
+must be excluded, because `0 * b = 0 * c` for all `b` and `c`. -/
+theorem mul_left_cancel₀ {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
+    a ≠ 0 → a * b = a * c → b = c := by
+  sorry
+
+/-- A nonzero factor on the right can be cancelled. -/
+theorem mul_right_cancel₀ {N : Type u} [NaturalNumberMultiplication N] (a b c : N) :
+    a ≠ 0 → b * a = c * a → b = c := by
+  sorry
 
 -- ## The certificate
 

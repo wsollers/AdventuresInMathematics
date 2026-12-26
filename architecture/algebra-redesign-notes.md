@@ -63,6 +63,9 @@ universal sets of `N × N` and `N`. `M.toTuple` recovers the entries. The [natur
 has the original zero and addition by definitional equality. The statement
 `naturalAdditiveMonoid_isMonoid N` asks for associativity and the two identity
 laws, using the existing additive certificate. Its proof is an exercise.
+The [multiplication tuple](../Aim/NumberSystems/NaturalNumbers/Satisfies/CommMonoid.lean)
+`naturalMultiplicativeMonoid N` is declared in the same way, with `1` and `·`,
+and `naturalMultiplicativeMonoid_isMonoid N` is its exercise.
 
 ### Specified subsets
 

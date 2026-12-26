@@ -31831,3 +31831,28 @@ under other names, so `(N, 0, -)` would be accepted as a `MonoidData`.
 
 **Status.** Built. `Mapping.ofLean_bijective_iff` is an open exercise, checked
 true in a scratch file.
+
+### Q620. Multiplication brought level with addition (26 December 2026)
+
+His words: "stop before semi ring but bring multiplication up to the same
+status as addition", and then "do not prove theorems".
+
+| | Addition | Multiplication |
+|---|---|---|
+| tuple | `naturalAdditiveMonoid N`, `(N, 0, +)` | `naturalMultiplicativeMonoid N`, `(N, 1, *)` |
+| certificate | `AddCancelCommMonoid N` | `CommMonoid N` |
+| general laws | `Satisfies/NaturalNumberAddition.lean` | `Satisfies/NaturalNumberMultiplication.lean` |
+| cancellation | every number | every number except `0` |
+| absorbing element | none | `0` |
+
+**Where they differ.** `0 * 1 = 0 * 2` and `1 ≠ 2`, so `0` cannot be cancelled
+and there is no cancellative monoid for `*`. Landau's Theorem 33 (p. 17) needs
+no condition because his numbers start at `1`.
+
+**Not written.** The semiring tuple `(N, 0, 1, +, *)`, and multiplication with
+the order (Landau, Theorems 32 to 36, apart from the part of Theorem 33 about
+`=`).
+
+**Status.** Stated. The thirteen new theorems are open exercises. The two
+cancellation statements and the one that `a` is cancellable exactly when
+`a ≠ 0` were tested on small numbers, not proved.

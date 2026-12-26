@@ -3700,7 +3700,8 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Running [redesign notes](architecture/algebra-redesign-notes.md)** cover
   tuple data, translations, cancellation and maps preserving the operations.
   The natural number examples connect the two operations by distributivity.
-- **Status:** done for the whole-type natural addition tuple.
+- **Status:** done for the whole-type natural addition and multiplication
+  tuples, `(N, 0, +)` and `(N, 1, ·)`.
   [PointedMagmaData](Aim/Algebra/Structures/PointedMagmaData.lean) stores the
   carrier, distinguished element and law. The mapping on pairs is computed from
   the law. Until 26 December 2026 it was named `MonoidData`. `M.IsUnital`,
@@ -3718,6 +3719,17 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Current scope (26 December 2026, the user's word).** The additive and
   multiplicative structures on the natural numbers, and only what building
   the natural numbers needs, stopping before `Ring`.
+- **Multiplication (26 December 2026).** His words: "stop before semi ring but
+  bring multiplication up to the same status as addition", and then "do not
+  prove theorems". [CommMonoid.lean](Aim/NumberSystems/NaturalNumbers/Satisfies/CommMonoid.lean)
+  has the certificate and the tuple `naturalMultiplicativeMonoid N`.
+  [NaturalNumberMultiplication.lean](Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberMultiplication.lean)
+  states the general laws. Cancellation of a nonzero factor is stated in
+  [Multiplication.lean](Aim/NumberSystems/NaturalNumbers/Theorems/Multiplication.lean).
+  All thirteen new theorems are learner exercises. The semiring tuple
+  `(N, 0, 1, +, ·)` is not written. Multiplication and the order (Landau,
+  Theorems 32 to 36) still wait for the theorems about `<`, as recorded in
+  NAT-001.
 - **Direction:** Follow [Bourbaki](Aim/Algebra/READINGS.MD#abstract-algebra-and-algebraic-structures)
   for the order of development. Use universal algebra to describe operations
   by arity, [model theory](architecture/logic-foundations.md) to distinguish

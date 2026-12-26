@@ -40,9 +40,10 @@ of every binary operation and are restated here so that this file is
 complete.
 
 Not here: cancellation. The natural numbers have `IsAddLeftCancel N` and
-`IsAddRightCancel N`, but no general law of cancellation for a binary
-operation is defined yet. Multiplication is not here either; only one of
-its laws is proved for the natural numbers.
+`IsAddRightCancel N`, and `isCancellable_iff`
+(`Aim/Algebra/Elements/Theorems/CancellableElement.lean`) says that together
+they make every element cancellable for `addition N`. The twin of this file
+for multiplication is `Satisfies/NaturalNumberMultiplication.lean`.
 
 A construction states none of this. It gives one certificate that it
 satisfies the contract, and every statement here is then true of it.

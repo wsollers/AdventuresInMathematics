@@ -1114,7 +1114,8 @@ stated before building the next thing, so the timing is his.
   the inverse and cancellation laws for a general operation, and a file in
   each number system that states the general laws of its `+` and `*`. The
   natural numbers have that file for `+` since 8 December 2026
-  (`Satisfies/NaturalNumberAddition.lean`); nothing has one for `*`.
+  (`Satisfies/NaturalNumberAddition.lean`), and for `*` since 26 December
+  2026 (`Satisfies/NaturalNumberMultiplication.lean`).
 - Whether a move word is only a docstring and a tag, or also an alias that
   can be typed (`cancel_common`).
 - The names and the laws of the ordered bundles under `OrderedField`.

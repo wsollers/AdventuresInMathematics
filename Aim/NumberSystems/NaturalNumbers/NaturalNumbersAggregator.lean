@@ -12,6 +12,8 @@ import Aim.NumberSystems.NaturalNumbers.Theorems.Division
 import Aim.NumberSystems.NaturalNumbers.Theorems.GCD
 import Aim.NumberSystems.NaturalNumbers.Satisfies.AddCancelCommMonoid
 import Aim.NumberSystems.NaturalNumbers.Satisfies.NaturalNumberAddition
+import Aim.NumberSystems.NaturalNumbers.Satisfies.CommMonoid
+import Aim.NumberSystems.NaturalNumbers.Satisfies.NaturalNumberMultiplication
 import Aim.NumberSystems.NaturalNumbers.Satisfies.TotalOrder
 import Aim.NumberSystems.NaturalNumbers.Satisfies.LinearOrder
 import Aim.NumberSystems.NaturalNumbers.Satisfies.IsOrderedAddMonoid
@@ -53,7 +55,9 @@ principle, which those proofs cite (Landau's Theorem 27). The relation
 `Aim/Analysis/Sequences/PartialSums.lean` for the product of the first
 terms of a sequence.
 `Satisfies/` holds what the contract satisfies.
-`Satisfies/NaturalNumberAddition.lean` is the one file that states the
-general laws of a binary operation for the addition. The plan and the order
+`Satisfies/NaturalNumberAddition.lean` states the general laws of a binary
+operation for the addition, and `Satisfies/NaturalNumberMultiplication.lean`
+for the multiplication. `Satisfies/AddCancelCommMonoid.lean` and
+`Satisfies/CommMonoid.lean` have the tuples `(N, 0, +)` and `(N, 1, *)`. The plan and the order
 of work are in `architecture/natural-numbers.md`.
 -/
