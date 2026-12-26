@@ -24,26 +24,26 @@ theorem lawOfLeftAction_ofLawOfLeftAction {Ω : Type u} {X : Type v} [SetModel X
     [SetModel (Ω × X)] [SetModel ((Ω × X) × X)]
     (g : Mapping (Set.univ : Set (Ω × X)) (Set.univ : Set X)) :
     (ofLawOfLeftAction g).lawOfLeftAction = g := by
-  sorry
+    sorry
 
 /-- An action is recovered from its law of left action. -/
 theorem ofLawOfLeftAction_lawOfLeftAction {Ω : Type u} {X : Type v} [SetModel X]
     [SetModel (Ω × X)] [SetModel ((Ω × X) × X)] (f : Action Ω X) :
     ofLawOfLeftAction f.lawOfLeftAction = f := by
-  sorry
+    sorry
 
 /-- The action formed from `g` has `g` as its law of right action. -/
 theorem lawOfRightAction_ofLawOfRightAction {Ω : Type u} {X : Type v} [SetModel X]
     [SetModel (X × Ω)] [SetModel ((X × Ω) × X)]
     (g : Mapping (Set.univ : Set (X × Ω)) (Set.univ : Set X)) :
     (ofLawOfRightAction g).lawOfRightAction = g := by
-  sorry
+    sorry
 
 /-- An action is recovered from its law of right action. -/
 theorem ofLawOfRightAction_lawOfRightAction {Ω : Type u} {X : Type v} [SetModel X]
     [SetModel (X × Ω)] [SetModel ((X × Ω) × X)] (f : Action Ω X) :
     ofLawOfRightAction f.lawOfRightAction = f := by
-  sorry
+    sorry
 
 end Action
 
@@ -56,33 +56,33 @@ action. -/
 theorem lawOfLeftAction_leftAction {X : Type u} [SetModel X] [SetModel (X × X)]
     [SetModel ((X × X) × X)] (op : BinaryOperation X) :
     op.leftAction.lawOfLeftAction = op.toMapping := by
-  sorry
+    sorry
 
 /-- The left action derived from a law has the opposite law as its law of
 right action. -/
 theorem lawOfRightAction_leftAction {X : Type u} [SetModel X] [SetModel (X × X)]
     [SetModel ((X × X) × X)] (op : BinaryOperation X) :
     op.leftAction.lawOfRightAction = op.opposite.toMapping := by
-  sorry
+    sorry
 
 /-- The right action derived from a law has that law as its law of right
 action. -/
 theorem lawOfRightAction_rightAction {X : Type u} [SetModel X] [SetModel (X × X)]
     [SetModel ((X × X) × X)] (op : BinaryOperation X) :
     op.rightAction.lawOfRightAction = op.toMapping := by
-  sorry
+    sorry
 
 /-- The right action derived from a law has the opposite law as its law of
 left action. -/
 theorem lawOfLeftAction_rightAction {X : Type u} [SetModel X] [SetModel (X × X)]
     [SetModel ((X × X) × X)] (op : BinaryOperation X) :
     op.rightAction.lawOfLeftAction = op.opposite.toMapping := by
-  sorry
+    sorry
 
 /-- When the law is commutative, the two derived actions coincide. -/
 theorem Commutative.leftAction_eq_rightAction {X : Type u} {op : BinaryOperation X}
     (op_commutative : op.Commutative) : op.leftAction = op.rightAction := by
-  sorry
+    sorry
 
 end BinaryOperation
 

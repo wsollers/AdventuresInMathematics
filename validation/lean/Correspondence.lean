@@ -33,38 +33,38 @@ section Targets
 private def G : Graph Nat Nat := {(0, 1)}
 
 private def narrow : Correspondence Nat Nat :=
-  Γ(G, {0}, {1}) (by
-    intro p hp
-    have he : p = (0, 1) := Set.mem_singleton_iff.mp hp
-    subst p
-    exact Set.mem_prod_iff.mpr ⟨rfl, rfl⟩)
+    Γ(G, {0}, {1}) (by
+        intro p hp
+        have he : p = (0, 1) := Set.mem_singleton_iff.mp hp
+        subst p
+        exact Set.mem_prod_iff.mpr ⟨rfl, rfl⟩)
 
 private def wide : Correspondence Nat Nat :=
-  Γ(G, {0}, Set.univ) (by
-    intro p hp
-    have he : p = (0, 1) := Set.mem_singleton_iff.mp hp
-    subst p
-    exact Set.mem_prod_iff.mpr ⟨rfl, Set.mem_univ⟩)
+    Γ(G, {0}, Set.univ) (by
+        intro p hp
+        have he : p = (0, 1) := Set.mem_singleton_iff.mp hp
+        subst p
+        exact Set.mem_prod_iff.mpr ⟨rfl, Set.mem_univ⟩)
 
 example : narrow.graph = wide.graph := by rfl
 example : narrow.source = wide.source := by rfl
 example : narrow ≠ wide := by
-  intro he
-  have ht := congrArg Correspondence.target he
-  have hz : 0 ∈ narrow.target := ht.symm ▸ (show 0 ∈ wide.target from Set.mem_univ)
-  exact Nat.zero_ne_one (Set.mem_singleton_iff.mp hz)
+    intro he
+    have ht := congrArg Correspondence.target he
+    have hz : 0 ∈ narrow.target := ht.symm ▸ (show 0 ∈ wide.target from Set.mem_univ)
+    exact Nat.zero_ne_one (Set.mem_singleton_iff.mp hz)
 
 example : narrow.Surjective := by
-  intro y hy
-  have he : y = 1 := Set.mem_singleton_iff.mp hy
-  subst y
-  exact ⟨0, rfl⟩
+    intro y hy
+    have he : y = 1 := Set.mem_singleton_iff.mp hy
+    subst y
+    exact ⟨0, rfl⟩
 
 example : ¬ wide.Surjective := by
-  intro hs
-  obtain ⟨x, hx⟩ := hs 0 Set.mem_univ
-  have he : (x, 0) = (0, 1) := Set.mem_singleton_iff.mp hx
-  exact Nat.zero_ne_one (congrArg Prod.snd he)
+    intro hs
+    obtain ⟨x, hx⟩ := hs 0 Set.mem_univ
+    have he : (x, 0) = (0, 1) := Set.mem_singleton_iff.mp hx
+    exact Nat.zero_ne_one (congrArg Prod.snd he)
 
 example : (narrow.comp (Correspondence.id narrow.source) rfl).target = narrow.target := by rfl
 example : (1, 0) ∈ narrow.inverse.graph := by rfl
@@ -83,6 +83,6 @@ local notation "Y" => ZFCSet.Members B
 example (Γ : Correspondence X Y) : ZFCSet.Subsets (Y × X) := Γ.inverse.graph
 example (Γ : Correspondence X Y) : ZFCSet.Subsets Y := Γ.image Γ.source
 example (Γ : Correspondence X Y) : ZFCSet.Subsets (X × X) :=
-  (Correspondence.id Γ.source).graph
+    (Correspondence.id Γ.source).graph
 
 end ZFC

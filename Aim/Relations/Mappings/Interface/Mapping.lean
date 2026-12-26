@@ -13,7 +13,7 @@ universe u v
 
 abbrev Mapping {X : Type u} {Y : Type v} [SetModel X] [SetModel Y]
     [SetModel (X × Y)] (A : Set X) (B : Set Y) :=
-  Function A B
+    Function A B
 
 namespace Mapping
 
@@ -26,7 +26,7 @@ correspondence is available unconditionally via f.toCorrespondence.inverse. -/
 noncomputable abbrev inverse {X : Type u} {Y : Type v} [SetModel X] [SetModel Y]
     [SetModel (X × Y)] [SetModel (Y × X)] {A : Set X} {B : Set Y}
     (f : Mapping A B) (h : f.Bijective) : Mapping B A :=
-  Function.inverse f h
+    Function.inverse f h
 
 end Mapping
 end Aim

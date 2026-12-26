@@ -65,32 +65,32 @@ universe u
 /-- The addition of the natural numbers is associative. -/
 theorem addition_associative {N : Type u} [NaturalNumberAddition N] :
     (addition N).Associative := by
-  exact isAddAssoc_iff.mp inferInstance
+    exact isAddAssoc_iff.mp inferInstance
 
 /-- The addition of the natural numbers is commutative. -/
 theorem addition_commutative {N : Type u} [NaturalNumberAddition N] :
     (addition N).Commutative := by
-  exact isAddComm_iff.mp inferInstance
+    exact isAddComm_iff.mp inferInstance
 
 /-- `0` is a left identity of the addition of the natural numbers. -/
 theorem addition_isLeftIdentity_zero {N : Type u} [NaturalNumberAddition N] :
     (addition N).IsLeftIdentity 0 := by
-  exact isZeroAdd_iff.mp inferInstance
+    exact isZeroAdd_iff.mp inferInstance
 
 /-- `0` is a right identity of the addition of the natural numbers. -/
 theorem addition_isRightIdentity_zero {N : Type u} [NaturalNumberAddition N] :
     (addition N).IsRightIdentity 0 := by
-  exact isAddZero_iff.mp inferInstance
+    exact isAddZero_iff.mp inferInstance
 
 /-- `0` is the identity of the addition of the natural numbers. -/
 theorem addition_isIdentity_zero {N : Type u} [NaturalNumberAddition N] :
     (addition N).IsIdentity 0 := by
-  exact ⟨addition_isLeftIdentity_zero, addition_isRightIdentity_zero⟩
+    exact ⟨addition_isLeftIdentity_zero, addition_isRightIdentity_zero⟩
 
 /-- The addition of the natural numbers has an identity. -/
 theorem addition_hasIdentity {N : Type u} [NaturalNumberAddition N] :
     (addition N).HasIdentity := by
-  exact ⟨0, addition_isIdentity_zero⟩
+    exact ⟨0, addition_isIdentity_zero⟩
 
 -- ## The operation certificate
 
@@ -98,13 +98,13 @@ theorem addition_hasIdentity {N : Type u} [NaturalNumberAddition N] :
 theorem addition_toRelation_total {N : Type u}
     [SetModel ((N × N) × N)] [NaturalNumberAddition N] :
     (addition N).toRelation.Total := by
-  exact (addition N).toRelation_total
+    exact (addition N).toRelation_total
 
 /-- A pair of natural numbers has only one sum. -/
 theorem addition_toRelation_singleValued {N : Type u}
     [SetModel ((N × N) × N)] [NaturalNumberAddition N] :
     (addition N).toRelation.SingleValued := by
-  exact (addition N).toRelation_singleValued
+    exact (addition N).toRelation_singleValued
 
 end NaturalNumbers
 end Aim

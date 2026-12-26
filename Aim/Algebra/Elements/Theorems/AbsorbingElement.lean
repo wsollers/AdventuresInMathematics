@@ -24,15 +24,15 @@ right absorbing. -/
 theorem IsLeftAbsorbing.eq_of_isRightAbsorbing {X : Type u}
     {op : BinaryOperation X} {z w : X}
     (hz : op.IsLeftAbsorbing z) (hw : op.IsRightAbsorbing w) : z = w := by
-  have hleft : op z w = z := hz w
-  have hright : op z w = w := hw z
-  rw [hleft] at hright
-  exact hright
+    have hleft : op z w = z := hz w
+    have hright : op z w = w := hw z
+    rw [hleft] at hright
+    exact hright
 
 /-- An operation has at most one absorbing element. -/
 theorem IsAbsorbing.unique {X : Type u} {op : BinaryOperation X} {z w : X}
     (hz : op.IsAbsorbing z) (hw : op.IsAbsorbing w) : z = w := by
-  exact IsLeftAbsorbing.eq_of_isRightAbsorbing hz.1 hw.2
+    exact IsLeftAbsorbing.eq_of_isRightAbsorbing hz.1 hw.2
 
 end BinaryOperation
 

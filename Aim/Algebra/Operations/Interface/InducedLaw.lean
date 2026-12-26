@@ -24,12 +24,12 @@ namespace BinaryOperation
 /-- `A` is stable under the law: the composition of two elements of `A`
 belongs to `A`. -/
 def IsStable {X : Type u} [SetModel X] (op : BinaryOperation X) (A : Set X) : Prop :=
-  ∀ a b : X, a ∈ A → b ∈ A → op a b ∈ A
+    ∀ a b : X, a ∈ A → b ∈ A → op a b ∈ A
 
 /-- The law induced on a stable subset `A`. -/
 def inducedLaw {X : Type u} [SetModel X] (op : BinaryOperation X) (A : Set X)
     (A_stable : op.IsStable A) : LawOfComposition {x : X // x ∈ A} :=
-  fun a b => ⟨op a.val b.val, A_stable a.val b.val a.property b.property⟩
+    fun a b => ⟨op a.val b.val, A_stable a.val b.val a.property b.property⟩
 
 end BinaryOperation
 

@@ -29,23 +29,23 @@ namespace BinaryOperation
 /-- Every binary operation is total: each pair has an answer. -/
 theorem toRelation_total {X : Type u} [SetModel ((X × X) × X)] (op : BinaryOperation X) :
     op.toRelation.Total := by
-  exact graph_total (fun p : X × X => op p.1 p.2)
+    exact graph_total (fun p : X × X => op p.1 p.2)
 
 /-- Every binary operation is single-valued: each pair has one answer. -/
 theorem toRelation_singleValued {X : Type u} [SetModel ((X × X) × X)] (op : BinaryOperation X) :
     op.toRelation.SingleValued := by
-  exact graph_singleValued (fun p : X × X => op p.1 p.2)
+    exact graph_singleValued (fun p : X × X => op p.1 p.2)
 
 /-- The pair `(a, b)` is related to `c` exactly when `c` is the composition
 of `a` and `b`. -/
 theorem mem_toRelation_iff {X : Type u} [SetModel ((X × X) × X)] {op : BinaryOperation X}
     {a b c : X} : ((a, b), c) ∈ op.toRelation ↔ c = op a b := by
-  sorry
+    sorry
 
 /-- The mapping of a law has the graph of the law. -/
 theorem graph_toMapping {X : Type u} [SetModel X] [SetModel (X × X)] [SetModel ((X × X) × X)]
     (op : BinaryOperation X) : op.toMapping.graph = op.toRelation := by
-  sorry
+    sorry
 
 -- ## Between laws and mappings
 
@@ -53,25 +53,25 @@ theorem graph_toMapping {X : Type u} [SetModel X] [SetModel (X × X)] [SetModel 
 theorem ofMapping_toMapping {X : Type u} [SetModel X] [SetModel (X × X)]
     [SetModel ((X × X) × X)] (op : BinaryOperation X) :
     LawOfComposition.ofMapping op.toMapping = op := by
-  sorry
+    sorry
 
 /-- The mapping of the law read from `f` is `f`. -/
 theorem toMapping_ofMapping {X : Type u} [SetModel X] [SetModel (X × X)]
     [SetModel ((X × X) × X)] (f : Mapping (Set.univ : Set (X × X)) (Set.univ : Set X)) :
     (LawOfComposition.ofMapping f).toMapping = f := by
-  sorry
+    sorry
 
 /-- On a specified set, the law read from the mapping of `op` is `op`. -/
 theorem ofMappingOn_toMappingOn {X : Type u} [SetModel X] [SetModel (X × X)]
     [SetModel ((X × X) × X)] {A : Set X} (op : BinaryOperation {x : X // x ∈ A}) :
     LawOfComposition.ofMappingOn op.toMappingOn = op := by
-  sorry
+    sorry
 
 /-- On a specified set, the mapping of the law read from `f` is `f`. -/
 theorem toMappingOn_ofMappingOn {X : Type u} [SetModel X] [SetModel (X × X)]
     [SetModel ((X × X) × X)] {A : Set X} (f : Mapping (A ×ˢ A) A) :
     (LawOfComposition.ofMappingOn f).toMappingOn = f := by
-  sorry
+    sorry
 
 -- ## The law between subsets
 
@@ -79,14 +79,14 @@ theorem toMappingOn_ofMappingOn {X : Type u} [SetModel X] [SetModel (X × X)]
 the composition of an element of `A` and an element of `B`. -/
 theorem mem_onSubsets_iff {X : Type u} [SetModel X] {op : BinaryOperation X} {A B : Set X}
     {x : X} : x ∈ op.onSubsets A B ↔ ∃ a, a ∈ A ∧ ∃ b, b ∈ B ∧ op a b = x := by
-  sorry
+    sorry
 
 /-- The composition of `A` and `B` is the image of `A ×ˢ B` under the
 mapping of the law. -/
 theorem onSubsets_eq_image {X : Type u} [SetModel X] [SetModel (X × X)]
     [SetModel ((X × X) × X)] (op : BinaryOperation X) (A B : Set X) :
     op.onSubsets A B = op.toMapping.image (A ×ˢ B) := by
-  sorry
+    sorry
 
 end BinaryOperation
 

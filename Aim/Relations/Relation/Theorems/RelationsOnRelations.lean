@@ -16,11 +16,11 @@ variable {X : Type u} {Y : Type v} [SetModel X] [SetModel Y]
 
 theorem mem_between_iff {R : Relation X Y} {A : Set X} {B : Set Y} :
     R ∈ between A B ↔ R ⊆ A ×ˢ B := by
-  sorry
+    sorry
 
 theorem between_univ_univ :
     between (Set.univ : Set X) (Set.univ : Set Y) = Set.univ := by
-  sorry
+    sorry
 
 end Collections
 
@@ -30,29 +30,29 @@ variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
     [SetModel (Relation X Y × Relation X Y)] {R S : Relation X Y}
 
 theorem mem_inclusion_iff : (R, S) ∈ inclusion X Y ↔ R ⊆ S := by
-  sorry
+    sorry
 
 theorem mem_sameDomain_iff [SetModel X] :
     (R, S) ∈ sameDomain X Y ↔ R.domain = S.domain := by
-  sorry
+    sorry
 
 theorem mem_sameRange_iff [SetModel Y] :
     (R, S) ∈ sameRange X Y ↔ R.range = S.range := by
-  sorry
+    sorry
 
 variable [SetModel (Relation X Y)]
 
 theorem inclusion_isPartialOrderOn :
     (inclusion X Y).IsPartialOrderOn Set.univ := by
-  sorry
+    sorry
 
 theorem sameDomain_isEquivalenceOn [SetModel X] :
     (sameDomain X Y).IsEquivalenceOn Set.univ := by
-  sorry
+    sorry
 
 theorem sameRange_isEquivalenceOn [SetModel Y] :
     (sameRange X Y).IsEquivalenceOn Set.univ := by
-  sorry
+    sorry
 
 end Comparisons
 
@@ -64,11 +64,11 @@ variable [SetModel (Relation X X × Relation X X)]
 
 theorem mem_sameSymmetricClosure_iff :
     (R, S) ∈ sameSymmetricClosure X ↔ R.symmetricClosure = S.symmetricClosure := by
-  sorry
+    sorry
 
 theorem sameSymmetricClosure_isEquivalenceOn [SetModel (Relation X X)] :
     (sameSymmetricClosure X).IsEquivalenceOn Set.univ := by
-  sorry
+    sorry
 
 end SymmetricClosure
 

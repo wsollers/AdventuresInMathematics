@@ -24,8 +24,8 @@ theorem quotientLaw_canonicalMap {X : Type u} [SetModel X] [SetModel (Set X)]
     (R_equivalence : R.IsEquivalenceOn Set.univ) (op_compatible : op.CompatibleWith R)
     (a b : X) :
     op.quotientLaw R R_equivalence op_compatible (R.canonicalMap a) (R.canonicalMap b) =
-      R.canonicalMap (op a b) := by
-  sorry
+        R.canonicalMap (op a b) := by
+    sorry
 
 /-- The quotient of an associative law is associative. -/
 theorem Associative.quotientLaw {X : Type u} [SetModel X] [SetModel (Set X)]
@@ -33,7 +33,7 @@ theorem Associative.quotientLaw {X : Type u} [SetModel X] [SetModel (Set X)]
     {R : Relation X X} (R_equivalence : R.IsEquivalenceOn Set.univ)
     (op_compatible : op.CompatibleWith R) :
     (op.quotientLaw R R_equivalence op_compatible).Associative := by
-  sorry
+    sorry
 
 /-- The quotient of a commutative law is commutative. -/
 theorem Commutative.quotientLaw {X : Type u} [SetModel X] [SetModel (Set X)]
@@ -41,7 +41,7 @@ theorem Commutative.quotientLaw {X : Type u} [SetModel X] [SetModel (Set X)]
     {R : Relation X X} (R_equivalence : R.IsEquivalenceOn Set.univ)
     (op_compatible : op.CompatibleWith R) :
     (op.quotientLaw R R_equivalence op_compatible).Commutative := by
-  sorry
+    sorry
 
 end BinaryOperation
 

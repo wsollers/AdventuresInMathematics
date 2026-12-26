@@ -27,20 +27,20 @@ namespace BinaryOperation
 
 /-- `e` is a left identity of the operation: `op e a = a` for every `a`. -/
 def IsLeftIdentity {X : Type u} (op : BinaryOperation X) (e : X) : Prop :=
-  ∀ a : X, op e a = a
+    ∀ a : X, op e a = a
 
 /-- `e` is a right identity of the operation: `op a e = a` for every `a`. -/
 def IsRightIdentity {X : Type u} (op : BinaryOperation X) (e : X) : Prop :=
-  ∀ a : X, op a e = a
+    ∀ a : X, op a e = a
 
 /-- `e` is an identity of the operation: a left identity and a right
 identity. -/
 def IsIdentity {X : Type u} (op : BinaryOperation X) (e : X) : Prop :=
-  op.IsLeftIdentity e ∧ op.IsRightIdentity e
+    op.IsLeftIdentity e ∧ op.IsRightIdentity e
 
 /-- The operation has an identity. -/
 def HasIdentity {X : Type u} (op : BinaryOperation X) : Prop :=
-  ∃ e : X, op.IsIdentity e
+    ∃ e : X, op.IsIdentity e
 
 end BinaryOperation
 

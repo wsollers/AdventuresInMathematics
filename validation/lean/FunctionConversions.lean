@@ -32,26 +32,26 @@ private abbrev plus : PointedMagmaData := PointedMagmaData.ofTuple ⟨Nat, 0, (�
 end WholeTypes
 
 example (N : Type) [NaturalNumberAddition N] : Σ X : Type, X × BinaryOperation X :=
-  (naturalAdditiveMonoid N).toTuple
+    (naturalAdditiveMonoid N).toTuple
 
 section Subsets
 
 private def Positives : Set Nat := {n : Nat | 0 < n}
 
 private def positiveStep : Mapping (Set.univ : Set Nat) Positives :=
-  Mapping.ofSubtype fun x => ⟨Nat.succ x.val, Set.mem_setOf_iff.mpr (Nat.succ_pos x.val)⟩
+    Mapping.ofSubtype fun x => ⟨Nat.succ x.val, Set.mem_setOf_iff.mpr (Nat.succ_pos x.val)⟩
 
 private def predecessor : Mapping Positives (Set.univ : Set Nat) :=
-  Mapping.ofSubtype fun x => ⟨Nat.pred x.val, Set.mem_univ⟩
+    Mapping.ofSubtype fun x => ⟨Nat.pred x.val, Set.mem_univ⟩
 
 #guard (positiveStep.toSubtype ⟨3, Set.mem_univ⟩).val == 4
 #guard (predecessor.comp positiveStep) 3 == 3
 
 private def stepIntoPositives : Mapping (Set.univ : Set Nat) Positives :=
-  Mapping.ofMapsTo Nat.succ (fun x _ => Set.mem_setOf_iff.mpr (Nat.succ_pos x))
+    Mapping.ofMapsTo Nat.succ (fun x _ => Set.mem_setOf_iff.mpr (Nat.succ_pos x))
 
 private def positiveRestriction : Mapping Positives Positives :=
-  stepIntoPositives.restrict Positives (fun _ _ => Set.mem_univ)
+    stepIntoPositives.restrict Positives (fun _ _ => Set.mem_univ)
 
 #guard (positiveRestriction.toFun ⟨3, Set.mem_setOf_iff.mpr (Nat.succ_pos 2)⟩).val == 4
 #guard (predecessor.comp stepIntoPositives) 0 == 0
@@ -67,9 +67,9 @@ example (f : Mapping A B) : Correspondence X Y := f.toCorrespondence
 example (f : Mapping A B) : Graph X Y × Set X × Set Y := f.toTuple
 example (G : Graph X Y) (h : G.IsFunctionGraph A B) : Mapping A B := Mapping.ofGraph G h
 example (G : Graph X Y) (h : G.IsFunctionGraph A B) : Function A B :=
-  Function.ofTuple (G, A, B) h
+    Function.ofTuple (G, A, B) h
 example (Γ : Correspondence X Y) (h : Γ.IsFunction) : Mapping Γ.source Γ.target :=
-  Mapping.ofCorrespondence Γ h
+    Mapping.ofCorrespondence Γ h
 
 end Graphs
 

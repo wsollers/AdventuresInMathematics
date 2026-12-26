@@ -24,27 +24,27 @@ namespace BinaryOperation
 
 /-- `b` is a left inverse of `a`: `op b a = e`. -/
 def IsLeftInverse {X : Type u} (op : BinaryOperation X) (e b a : X) : Prop :=
-  op b a = e
+    op b a = e
 
 /-- `b` is a right inverse of `a`: `op a b = e`. -/
 def IsRightInverse {X : Type u} (op : BinaryOperation X) (e b a : X) : Prop :=
-  op a b = e
+    op a b = e
 
 /-- `b` is an inverse of `a`: a left inverse and a right inverse. -/
 def IsInverse {X : Type u} (op : BinaryOperation X) (e b a : X) : Prop :=
-  op.IsLeftInverse e b a ∧ op.IsRightInverse e b a
+    op.IsLeftInverse e b a ∧ op.IsRightInverse e b a
 
 /-- `a` is left invertible: it has a left inverse. -/
 def IsLeftInvertible {X : Type u} (op : BinaryOperation X) (e a : X) : Prop :=
-  ∃ b : X, op.IsLeftInverse e b a
+    ∃ b : X, op.IsLeftInverse e b a
 
 /-- `a` is right invertible: it has a right inverse. -/
 def IsRightInvertible {X : Type u} (op : BinaryOperation X) (e a : X) : Prop :=
-  ∃ b : X, op.IsRightInverse e b a
+    ∃ b : X, op.IsRightInverse e b a
 
 /-- `a` is invertible: one element is both a left and a right inverse. -/
 def IsInvertible {X : Type u} (op : BinaryOperation X) (e a : X) : Prop :=
-  ∃ b : X, op.IsInverse e b a
+    ∃ b : X, op.IsInverse e b a
 
 end BinaryOperation
 

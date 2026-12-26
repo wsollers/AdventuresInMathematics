@@ -27,15 +27,15 @@ universe u
 
 /-- A pointed magma: a carrier, a distinguished element and a law. -/
 structure PointedMagmaData where
-  carrier : Type u
-  distinguishedElement : carrier
-  op : LawOfComposition carrier
+    carrier : Type u
+    distinguishedElement : carrier
+    op : LawOfComposition carrier
 
 namespace PointedMagmaData
 
 /-- The first entry fixes the types of both remaining entries. -/
 abbrev ofTuple (data : Σ X : Type u, X × BinaryOperation X) : PointedMagmaData :=
-  ⟨data.1, data.2.1, data.2.2⟩
+    ⟨data.1, data.2.1, data.2.2⟩
 
 variable (M : PointedMagmaData)
 
@@ -43,33 +43,33 @@ variable (M : PointedMagmaData)
 def mapping [SetModel M.carrier] [SetModel (M.carrier × M.carrier)]
     [SetModel ((M.carrier × M.carrier) × M.carrier)] :
     Mapping (Set.univ : Set (M.carrier × M.carrier)) (Set.univ : Set M.carrier) :=
-  M.op.toMapping
+    M.op.toMapping
 
 def toTuple : Σ X : Type u, X × BinaryOperation X :=
-  ⟨M.carrier, M.distinguishedElement, M.op⟩
+    ⟨M.carrier, M.distinguishedElement, M.op⟩
 
 -- ## Certificates
 
 /-- The distinguished element is an identity of the law. -/
 def IsUnital : Prop :=
-  M.op.IsIdentity M.distinguishedElement
+    M.op.IsIdentity M.distinguishedElement
 
 /-- The law is associative and the distinguished element is its identity. -/
 def IsMonoid : Prop :=
-  M.op.Associative ∧ M.IsUnital
+    M.op.Associative ∧ M.IsUnital
 
 /-- The law is commutative. -/
 def IsCommutative : Prop :=
-  M.op.Commutative
+    M.op.Commutative
 
 -- ## The tuple
 
 theorem toTuple_ofTuple (data : Σ X : Type u, X × BinaryOperation X) :
     (ofTuple data).toTuple = data := by
-  sorry
+    sorry
 
 theorem ofTuple_toTuple : ofTuple M.toTuple = M := by
-  sorry
+    sorry
 
 end PointedMagmaData
 end Aim

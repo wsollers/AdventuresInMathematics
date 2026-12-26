@@ -79,11 +79,12 @@ theorem LeftDistributiveOver.distributiveOver_of_commutative {X : Type u}
     {mul add : BinaryOperation X}
     (hl : mul.LeftDistributiveOver add) (hc : mul.Commutative) :
     mul.DistributiveOver add := by
-  constructor
-  . exact hl
-  . intro a b c
-    rw [hc (add a b) c, hc a c, hc b c]
-    exact hl c a b
+    constructor
+    . exact hl
+    .
+        intro a b c
+        rw [hc (add a b) c, hc a c, hc b c]
+        exact hl c a b
 
 end BinaryOperation
 
@@ -92,193 +93,225 @@ end BinaryOperation
 /-- The class `IsAddAssoc` says that addition is associative. -/
 theorem isAddAssoc_iff {X : Type u} [Add X] :
     IsAddAssoc X ↔ (addition X).Associative := by
-  constructor
-  . intro h
-    exact h.add_assoc
-  . intro h
-    exact ⟨h⟩
+    constructor
+    .
+        intro h
+        exact h.add_assoc
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- The class `IsAddComm` says that addition is commutative. -/
 theorem isAddComm_iff {X : Type u} [Add X] :
     IsAddComm X ↔ (addition X).Commutative := by
-  constructor
-  . intro h
-    exact h.add_comm
-  . intro h
-    exact ⟨h⟩
+    constructor
+    .
+        intro h
+        exact h.add_comm
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- The class `IsZeroAdd` says that `0` is a left identity of addition. -/
 theorem isZeroAdd_iff {X : Type u} [Zero X] [Add X] :
     IsZeroAdd X ↔ (addition X).IsLeftIdentity 0 := by
-  constructor
-  . intro h
-    exact h.zero_add
-  . intro h
-    exact ⟨h⟩
+    constructor
+    .
+        intro h
+        exact h.zero_add
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- The class `IsAddZero` says that `0` is a right identity of addition. -/
 theorem isAddZero_iff {X : Type u} [Zero X] [Add X] :
     IsAddZero X ↔ (addition X).IsRightIdentity 0 := by
-  constructor
-  . intro h
-    exact h.add_zero
-  . intro h
-    exact ⟨h⟩
+    constructor
+    .
+        intro h
+        exact h.add_zero
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- `0` is the identity of addition exactly when both zero laws hold. -/
 theorem isIdentity_zero_iff {X : Type u} [Zero X] [Add X] :
     (addition X).IsIdentity 0 ↔ IsZeroAdd X ∧ IsAddZero X := by
-  constructor
-  . intro h
-    exact ⟨⟨h.1⟩, ⟨h.2⟩⟩
-  . intro h
-    exact ⟨h.1.zero_add, h.2.add_zero⟩
+    constructor
+    .
+        intro h
+        exact ⟨⟨h.1⟩, ⟨h.2⟩⟩
+    .
+        intro h
+        exact ⟨h.1.zero_add, h.2.add_zero⟩
 
 /-- The class `IsAddIdentity` says that `0` is an identity of addition. It
 is the law `IsIdentity` of any operation, said of `+`. -/
 theorem isAddIdentity_iff {X : Type u} [Zero X] [Add X] :
     IsAddIdentity X ↔ (addition X).IsIdentity 0 := by
-  constructor
-  . intro h
-    exact ⟨h.zero_add, h.add_zero⟩
-  . intro h
-    exact { zero_add := h.1, add_zero := h.2 }
+    constructor
+    .
+        intro h
+        exact ⟨h.zero_add, h.add_zero⟩
+    .
+        intro h
+        exact { zero_add := h.1, add_zero := h.2 }
 
 /-- The additive identity is unique: any identity of addition is `0`. -/
 theorem eq_zero_of_isIdentity {X : Type u} [Zero X] [Add X]
     [IsZeroAdd X] [IsAddZero X] {e : X}
     (he : (addition X).IsIdentity e) : e = 0 := by
-  have hzero : (addition X).IsIdentity 0 :=
-    isIdentity_zero_iff.mpr ⟨inferInstance, inferInstance⟩
-  exact he.unique hzero
+    have hzero : (addition X).IsIdentity 0 :=
+        isIdentity_zero_iff.mpr ⟨inferInstance, inferInstance⟩
+    exact he.unique hzero
 
 -- ## Multiplication
 
 /-- The class `IsMulAssoc` says that multiplication is associative. -/
 theorem isMulAssoc_iff {X : Type u} [Mul X] :
     IsMulAssoc X ↔ (multiplication X).Associative := by
-  constructor
-  . intro h
-    exact h.mul_assoc
-  . intro h
-    exact ⟨h⟩
+    constructor
+    .
+        intro h
+        exact h.mul_assoc
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- The class `IsMulComm` says that multiplication is commutative. -/
 theorem isMulComm_iff {X : Type u} [Mul X] :
     IsMulComm X ↔ (multiplication X).Commutative := by
-  constructor
-  . intro h
-    exact h.mul_comm
-  . intro h
-    exact ⟨h⟩
+    constructor
+    .
+        intro h
+        exact h.mul_comm
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- The class `IsOneMul` says that `1` is a left identity of
 multiplication. -/
 theorem isOneMul_iff {X : Type u} [One X] [Mul X] :
     IsOneMul X ↔ (multiplication X).IsLeftIdentity 1 := by
-  constructor
-  . intro h
-    exact h.one_mul
-  . intro h
-    exact ⟨h⟩
+    constructor
+    .
+        intro h
+        exact h.one_mul
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- The class `IsMulOne` says that `1` is a right identity of
 multiplication. -/
 theorem isMulOne_iff {X : Type u} [One X] [Mul X] :
     IsMulOne X ↔ (multiplication X).IsRightIdentity 1 := by
-  constructor
-  . intro h
-    exact h.mul_one
-  . intro h
-    exact ⟨h⟩
+    constructor
+    .
+        intro h
+        exact h.mul_one
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- `1` is the identity of multiplication exactly when both one laws
 hold. -/
 theorem isIdentity_one_iff {X : Type u} [One X] [Mul X] :
     (multiplication X).IsIdentity 1 ↔ IsOneMul X ∧ IsMulOne X := by
-  constructor
-  . intro h
-    exact ⟨⟨h.1⟩, ⟨h.2⟩⟩
-  . intro h
-    exact ⟨h.1.one_mul, h.2.mul_one⟩
+    constructor
+    .
+        intro h
+        exact ⟨⟨h.1⟩, ⟨h.2⟩⟩
+    .
+        intro h
+        exact ⟨h.1.one_mul, h.2.mul_one⟩
 
 /-- The class `IsMulIdentity` says that `1` is an identity of
 multiplication. It is the law `IsIdentity` of any operation, said of `*`:
 the same law as `IsAddIdentity`, of another operation. -/
 theorem isMulIdentity_iff {X : Type u} [One X] [Mul X] :
     IsMulIdentity X ↔ (multiplication X).IsIdentity 1 := by
-  constructor
-  . intro h
-    exact ⟨h.one_mul, h.mul_one⟩
-  . intro h
-    exact { one_mul := h.1, mul_one := h.2 }
+    constructor
+    .
+        intro h
+        exact ⟨h.one_mul, h.mul_one⟩
+    .
+        intro h
+        exact { one_mul := h.1, mul_one := h.2 }
 
 /-- The multiplicative identity is unique: any identity of multiplication
 is `1`. -/
 theorem eq_one_of_isIdentity {X : Type u} [One X] [Mul X]
     [IsOneMul X] [IsMulOne X] {e : X}
     (he : (multiplication X).IsIdentity e) : e = 1 := by
-  have hone : (multiplication X).IsIdentity 1 :=
-    isIdentity_one_iff.mpr ⟨inferInstance, inferInstance⟩
-  exact he.unique hone
+    have hone : (multiplication X).IsIdentity 1 :=
+        isIdentity_one_iff.mpr ⟨inferInstance, inferInstance⟩
+    exact he.unique hone
 
 /-- The class `IsZeroMul` says that `0` is a left absorbing element of
 multiplication. -/
 theorem isZeroMul_iff {X : Type u} [Zero X] [Mul X] :
     IsZeroMul X ↔ (multiplication X).IsLeftAbsorbing 0 := by
-  constructor
-  . intro h
-    exact h.zero_mul
-  . intro h
-    exact ⟨h⟩
+    constructor
+    .
+        intro h
+        exact h.zero_mul
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- The class `IsMulZero` says that `0` is a right absorbing element of
 multiplication. -/
 theorem isMulZero_iff {X : Type u} [Zero X] [Mul X] :
     IsMulZero X ↔ (multiplication X).IsRightAbsorbing 0 := by
-  constructor
-  . intro h
-    exact h.mul_zero
-  . intro h
-    exact ⟨h⟩
+    constructor
+    .
+        intro h
+        exact h.mul_zero
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- `0` is the absorbing element of multiplication exactly when both zero
 laws of multiplication hold. -/
 theorem isAbsorbing_zero_iff {X : Type u} [Zero X] [Mul X] :
     (multiplication X).IsAbsorbing 0 ↔ IsZeroMul X ∧ IsMulZero X := by
-  constructor
-  . intro h
-    exact ⟨⟨h.1⟩, ⟨h.2⟩⟩
-  . intro h
-    exact ⟨h.1.zero_mul, h.2.mul_zero⟩
+    constructor
+    .
+        intro h
+        exact ⟨⟨h.1⟩, ⟨h.2⟩⟩
+    .
+        intro h
+        exact ⟨h.1.zero_mul, h.2.mul_zero⟩
 
 /-- The class `IsMulAbsorbing` says that `0` is an absorbing element of
 multiplication. -/
 theorem isMulAbsorbing_iff {X : Type u} [Zero X] [Mul X] :
     IsMulAbsorbing X ↔ (multiplication X).IsAbsorbing 0 := by
-  constructor
-  . intro h
-    exact ⟨h.zero_mul, h.mul_zero⟩
-  . intro h
-    exact { zero_mul := h.1, mul_zero := h.2 }
+    constructor
+    .
+        intro h
+        exact ⟨h.zero_mul, h.mul_zero⟩
+    .
+        intro h
+        exact { zero_mul := h.1, mul_zero := h.2 }
 
 /-- The absorbing element of multiplication is unique: any absorbing
 element of multiplication is `0`. -/
 theorem eq_zero_of_isAbsorbing {X : Type u} [Zero X] [Mul X]
     [IsZeroMul X] [IsMulZero X] {z : X}
     (hz : (multiplication X).IsAbsorbing z) : z = 0 := by
-  have hzero : (multiplication X).IsAbsorbing 0 :=
-    isAbsorbing_zero_iff.mpr ⟨inferInstance, inferInstance⟩
-  exact hz.unique hzero
+    have hzero : (multiplication X).IsAbsorbing 0 :=
+        isAbsorbing_zero_iff.mpr ⟨inferInstance, inferInstance⟩
+    exact hz.unique hzero
 
 /-- Where `0` and `1` are different, the identity of multiplication is not
 its absorbing element. -/
 theorem not_isAbsorbing_one {X : Type u} [Zero X] [One X] [Mul X]
     [IsZeroMul X] [IsMulZero X] [IsZeroNeOne X] :
     ¬ (multiplication X).IsAbsorbing 1 := by
-  intro h
-  have heq : (1 : X) = 0 := eq_zero_of_isAbsorbing h
-  exact IsZeroNeOne.zero_ne_one heq.symm
+    intro h
+    have heq : (1 : X) = 0 := eq_zero_of_isAbsorbing h
+    exact IsZeroNeOne.zero_ne_one heq.symm
 
 -- ## Addition and multiplication together
 
@@ -286,33 +319,39 @@ theorem not_isAbsorbing_one {X : Type u} [Zero X] [One X] [Mul X]
 from the left. -/
 theorem isMulAdd_iff {X : Type u} [Add X] [Mul X] :
     IsMulAdd X ↔
-      (multiplication X).LeftDistributiveOver (addition X) := by
-  constructor
-  . intro h
-    exact h.mul_add
-  . intro h
-    exact ⟨h⟩
+        (multiplication X).LeftDistributiveOver (addition X) := by
+    constructor
+    .
+        intro h
+        exact h.mul_add
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- The class `IsAddMul` says that multiplication distributes over addition
 from the right. -/
 theorem isAddMul_iff {X : Type u} [Add X] [Mul X] :
     IsAddMul X ↔
-      (multiplication X).RightDistributiveOver (addition X) := by
-  constructor
-  . intro h
-    exact h.add_mul
-  . intro h
-    exact ⟨h⟩
+        (multiplication X).RightDistributiveOver (addition X) := by
+    constructor
+    .
+        intro h
+        exact h.add_mul
+    .
+        intro h
+        exact ⟨h⟩
 
 /-- The class `IsDistrib` says that multiplication distributes over
 addition, from the left and from the right. -/
 theorem isDistrib_iff {X : Type u} [Add X] [Mul X] :
     IsDistrib X ↔
-      (multiplication X).DistributiveOver (addition X) := by
-  constructor
-  . intro h
-    exact ⟨h.mul_add, h.add_mul⟩
-  . intro h
-    exact { mul_add := h.1, add_mul := h.2 }
+        (multiplication X).DistributiveOver (addition X) := by
+    constructor
+    .
+        intro h
+        exact ⟨h.mul_add, h.add_mul⟩
+    .
+        intro h
+        exact { mul_add := h.1, add_mul := h.2 }
 
 end Aim

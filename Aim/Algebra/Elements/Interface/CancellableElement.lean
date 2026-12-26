@@ -24,15 +24,15 @@ namespace BinaryOperation
 
 /-- `a` is left cancellable: left translation by `a` is injective. -/
 def IsLeftCancellable {X : Type u} (op : BinaryOperation X) (a : X) : Prop :=
-  ∀ x y : X, op.leftTranslation a x = op.leftTranslation a y → x = y
+    ∀ x y : X, op.leftTranslation a x = op.leftTranslation a y → x = y
 
 /-- `a` is right cancellable: right translation by `a` is injective. -/
 def IsRightCancellable {X : Type u} (op : BinaryOperation X) (a : X) : Prop :=
-  ∀ x y : X, op.rightTranslation a x = op.rightTranslation a y → x = y
+    ∀ x y : X, op.rightTranslation a x = op.rightTranslation a y → x = y
 
 /-- `a` is cancellable: left cancellable and right cancellable. -/
 def IsCancellable {X : Type u} (op : BinaryOperation X) (a : X) : Prop :=
-  op.IsLeftCancellable a ∧ op.IsRightCancellable a
+    op.IsLeftCancellable a ∧ op.IsRightCancellable a
 
 end BinaryOperation
 

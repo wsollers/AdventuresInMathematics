@@ -18,7 +18,7 @@ namespace BinaryOperation
 
 /-- The opposite law takes the two arguments in the other order. -/
 def opposite {X : Type u} (op : BinaryOperation X) : LawOfComposition X :=
-  fun a b => op b a
+    fun a b => op b a
 
 end BinaryOperation
 

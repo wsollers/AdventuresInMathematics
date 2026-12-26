@@ -44,30 +44,30 @@ variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
 For a pair `p` that is not written out, use `x := p.1` and `y := p.2`. -/
 theorem mem_graph_iff {f : X → Y} {x : X} {y : Y} :
     (x, y) ∈ graph f ↔ y = f x := by
-  unfold graph
-  exact Set.mem_setOf_iff
+    unfold graph
+    exact Set.mem_setOf_iff
 
 /-- The graph of a function is single-valued. -/
 theorem graph_singleValued (f : X → Y) :
     (graph f).SingleValued := by
-  intro x y₁ y₂ h₁ h₂
-  rw [mem_graph_iff] at h₁ h₂
-  exact h₁.trans h₂.symm
+    intro x y₁ y₂ h₁ h₂
+    rw [mem_graph_iff] at h₁ h₂
+    exact h₁.trans h₂.symm
 
 /-- The graph of a function is total. -/
 theorem graph_total (f : X → Y) :
     (graph f).Total := by
-  intro x
-  exact ⟨f x, mem_graph_iff.mpr rfl⟩
+    intro x
+    exact ⟨f x, mem_graph_iff.mpr rfl⟩
 
 /-- **Uniqueness.** Two functions with the same graph are equal. -/
 theorem graph_injective {f g : X → Y}
     (h : graph f = graph g) :
     f = g := by
-  funext x
-  have hx : (x, f x) ∈ graph f := mem_graph_iff.mpr rfl
-  rw [h] at hx
-  exact mem_graph_iff.mp hx
+    funext x
+    have hx : (x, f x) ∈ graph f := mem_graph_iff.mpr rfl
+    rw [h] at hx
+    exact mem_graph_iff.mp hx
 
 namespace Relation
 
@@ -75,18 +75,18 @@ namespace Relation
 function. -/
 theorem total_and_singleValued_iff {R : Relation X Y} :
     R.Total ∧ R.SingleValued ↔ ∃ f : X → Y, graph f = R := by
-  --rw [Total, SingleValued]
-  constructor
-  . -- (⇒) a total single-valued relation is the graph of a function
-    intro hboth
-    sorry
-  · -- (⇐) the graph of a function is total and single-valued
-    intro hF
-    obtain ⟨f, hf⟩ := hF
-    rw [← hf]
+    --rw [Total, SingleValued]
     constructor
-    · exact graph_total f
-    · exact graph_singleValued f
+    . -- (⇒) a total single-valued relation is the graph of a function
+        intro hboth
+        sorry
+    · -- (⇐) the graph of a function is total and single-valued
+        intro hF
+        obtain ⟨f, hf⟩ := hF
+        rw [← hf]
+        constructor
+        · exact graph_total f
+        · exact graph_singleValued f
 
 /-- **Existence.** A total single-valued relation is the graph of a
 function.
@@ -99,26 +99,26 @@ the witness satisfies `p`. -/
 theorem exists_graph_eq {R : Relation X Y}
     (hT : R.Total) (hS : R.SingleValued) :
     ∃ f : X → Y, graph f = R := by
-  have f := total_and_singleValued_iff.mp (And.intro hT hS)
-  exact f
+    have f := total_and_singleValued_iff.mp (And.intro hT hS)
+    exact f
 
 end Relation
 
 theorem graph_comp {Z : Type w} [SetModel (Y × Z)] [SetModel (X × Z)]
     (g : Y → Z) (f : X → Y) :
     graph (g ∘ f) = (graph g).comp (graph f) := by
-  sorry
+    sorry
 
 theorem graph_injective_iff (f : X → Y) :
     (graph f).Injective ↔ ∀ a b, f a = f b → a = b := by
-  sorry
+    sorry
 
 theorem graph_surjectiveOn_univ_iff [SetModel Y] (f : X → Y) :
     (graph f).SurjectiveOn Set.univ ↔ ∀ y, ∃ x, f x = y := by
-  sorry
+    sorry
 
 theorem mem_kernel_iff [SetModel (Y × X)] [SetModel (X × X)] (f : X → Y) (a b : X) :
     (a, b) ∈ kernel f ↔ f a = f b := by
-  sorry
+    sorry
 
 end Aim

@@ -33,17 +33,17 @@ universe u
 
 /-- Any system of natural numbers is a commutative monoid under `*`. -/
 instance {N : Type u} [NaturalNumberMultiplication N] : CommMonoid N :=
-  { }
+    { }
 
 /-- The same one and multiplication displayed as a tuple. -/
 def naturalMultiplicativeMonoid (N : Type u) [NaturalNumberMultiplication N] :
     PointedMagmaData :=
-  PointedMagmaData.ofTuple ⟨N, 1, (· * ·)⟩
+    PointedMagmaData.ofTuple ⟨N, 1, (· * ·)⟩
 
 /-- Transfer the existing laws of natural number multiplication to the
 tuple. -/
 theorem naturalMultiplicativeMonoid_isMonoid (N : Type u) [NaturalNumberMultiplication N] :
     (naturalMultiplicativeMonoid N).IsMonoid := by
-  sorry
+    sorry
 
 end Aim

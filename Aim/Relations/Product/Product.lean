@@ -24,6 +24,6 @@ universe u v
 /-- The symmetry of the product sends `(x, y)` to `(y, x)`. On the real
 plane this is reflection across the diagonal `y = x`. -/
 abbrev productSymmetry {X : Type u} {Y : Type v} : X × Y → Y × X :=
-  Prod.swap
+    Prod.swap
 
 end Aim

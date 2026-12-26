@@ -53,44 +53,44 @@ universe u
 /-- The multiplication of the natural numbers is associative. -/
 theorem multiplication_associative {N : Type u} [NaturalNumberMultiplication N] :
     (multiplication N).Associative := by
-  sorry
+    sorry
 
 /-- The multiplication of the natural numbers is commutative. -/
 theorem multiplication_commutative {N : Type u} [NaturalNumberMultiplication N] :
     (multiplication N).Commutative := by
-  sorry
+    sorry
 
 /-- `1` is a left identity of the multiplication of the natural numbers. -/
 theorem multiplication_isLeftIdentity_one {N : Type u} [NaturalNumberMultiplication N] :
     (multiplication N).IsLeftIdentity 1 := by
-  sorry
+    sorry
 
 /-- `1` is a right identity of the multiplication of the natural numbers. -/
 theorem multiplication_isRightIdentity_one {N : Type u} [NaturalNumberMultiplication N] :
     (multiplication N).IsRightIdentity 1 := by
-  sorry
+    sorry
 
 /-- `1` is the identity of the multiplication of the natural numbers. -/
 theorem multiplication_isIdentity_one {N : Type u} [NaturalNumberMultiplication N] :
     (multiplication N).IsIdentity 1 := by
-  sorry
+    sorry
 
 /-- The multiplication of the natural numbers has an identity. -/
 theorem multiplication_hasIdentity {N : Type u} [NaturalNumberMultiplication N] :
     (multiplication N).HasIdentity := by
-  sorry
+    sorry
 
 /-- `0` is the absorbing element of the multiplication of the natural
 numbers. -/
 theorem multiplication_isAbsorbing_zero {N : Type u} [NaturalNumberMultiplication N] :
     (multiplication N).IsAbsorbing 0 := by
-  sorry
+    sorry
 
 /-- A natural number is cancellable under multiplication exactly when it is
 not `0`. -/
 theorem multiplication_isCancellable_iff {N : Type u} [NaturalNumberMultiplication N] {a : N} :
     (multiplication N).IsCancellable a ↔ a ≠ 0 := by
-  sorry
+    sorry
 
 -- ## The operation certificate
 
@@ -98,13 +98,13 @@ theorem multiplication_isCancellable_iff {N : Type u} [NaturalNumberMultiplicati
 theorem multiplication_toRelation_total {N : Type u}
     [SetModel ((N × N) × N)] [NaturalNumberMultiplication N] :
     (multiplication N).toRelation.Total := by
-  sorry
+    sorry
 
 /-- A pair of natural numbers has only one product. -/
 theorem multiplication_toRelation_singleValued {N : Type u}
     [SetModel ((N × N) × N)] [NaturalNumberMultiplication N] :
     (multiplication N).toRelation.SingleValued := by
-  sorry
+    sorry
 
 end NaturalNumbers
 end Aim

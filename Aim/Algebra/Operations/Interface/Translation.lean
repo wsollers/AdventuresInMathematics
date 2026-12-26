@@ -22,11 +22,11 @@ namespace BinaryOperation
 
 /-- Left translation by `a` sends `x` to `op a x`. -/
 def leftTranslation {X : Type u} (op : BinaryOperation X) (a : X) : X → X :=
-  fun x => op a x
+    fun x => op a x
 
 /-- Right translation by `a` sends `x` to `op x a`. -/
 def rightTranslation {X : Type u} (op : BinaryOperation X) (a : X) : X → X :=
-  fun x => op x a
+    fun x => op x a
 
 end BinaryOperation
 

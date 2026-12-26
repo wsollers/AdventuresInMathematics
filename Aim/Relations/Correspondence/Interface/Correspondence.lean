@@ -17,10 +17,10 @@ universe u v w
 The last field certifies the three mathematical entries. -/
 structure Correspondence (X : Type u) (Y : Type v)
     [SetModel X] [SetModel Y] [SetModel (X × Y)] where
-  graph : Graph X Y
-  source : Set X
-  target : Set Y
-  bounded : graph ⊆ source ×ˢ target
+    graph : Graph X Y
+    source : Set X
+    target : Set Y
+    bounded : graph ⊆ source ×ˢ target
 
 namespace Correspondence
 
@@ -29,11 +29,11 @@ variable {X : Type u} {Y : Type v} [SetModel X] [SetModel Y] [SetModel (X × Y)]
 /-- Package a triple in Bourbaki's order, with its containment certificate. -/
 def ofTuple (data : Graph X Y × Set X × Set Y)
     (h : data.1 ⊆ data.2.1 ×ˢ data.2.2) : Correspondence X Y :=
-  ⟨data.1, data.2.1, data.2.2, h⟩
+    ⟨data.1, data.2.1, data.2.2, h⟩
 
 /-- Forget the certificate and recover the ordered triple. -/
 def toTuple (Γ : Correspondence X Y) : Graph X Y × Set X × Set Y :=
-  (Γ.graph, Γ.source, Γ.target)
+    (Γ.graph, Γ.source, Γ.target)
 
 variable (Γ : Correspondence X Y)
 
@@ -64,18 +64,18 @@ def Bijective : Prop := Γ.graph.BijectiveOn Γ.source Γ.target
 inverse of `(G, A, B)` is `(G⁻¹, B, A)`. Bourbaki, *Theory of Sets*, II,
 §3, no. 2, p. 78. -/
 def inverse [SetModel (Y × X)] : Correspondence Y X :=
-  ⟨Γ.graph.inverse, Γ.target, Γ.source, Graph.inverse_subset_prod Γ.bounded⟩
+    ⟨Γ.graph.inverse, Γ.target, Γ.source, Graph.inverse_subset_prod Γ.bounded⟩
 
 /-- The identity correspondence on A has the diagonal of A as its graph. -/
 def id [SetModel (X × X)] (A : Set X) : Correspondence X X :=
-  ⟨Graph.diagonal A, A, A, Graph.diagonal_subset_prod A⟩
+    ⟨Graph.diagonal A, A, A, Graph.diagonal_subset_prod A⟩
 
 /-- Follow Γ first, then Ψ. Their declared middle sets must agree. -/
 def comp {Z : Type w} [SetModel Z] [SetModel (Y × Z)] [SetModel (X × Z)]
     (Ψ : Correspondence Y Z) (Γ : Correspondence X Y)
     (h : Γ.target = Ψ.source) : Correspondence X Z :=
-  ⟨Ψ.graph.comp Γ.graph, Γ.source, Ψ.target,
-    Graph.comp_subset_prod Ψ.bounded (h ▸ Γ.bounded)⟩
+    ⟨Ψ.graph.comp Γ.graph, Γ.source, Ψ.target,
+        Graph.comp_subset_prod Ψ.bounded (h ▸ Γ.bounded)⟩
 
 end Correspondence
 

@@ -13,77 +13,77 @@ variable {X : Type u} {Y : Type v} [SetModel X] [SetModel Y] [SetModel (X × Y)]
 
 theorem mem_graph_iff (f : Function A B) (x : {x : X // x ∈ A}) (y : Y) :
     (x.val, y) ∈ f.graph ↔ (f.toSubtype x).val = y := by
-  sorry
+    sorry
 
 /-- With source and target fixed, the graph determines the function. -/
 theorem eq_iff_graph_eq {f g : Function A B} :
     f = g ↔ f.graph = g.graph := by
-  sorry
+    sorry
 
 theorem ext {f g : Function A B} (h : ∀ x, f.toSubtype x = g.toSubtype x) :
     f = g := by
-  sorry
+    sorry
 
 theorem toSubtype_ofSubtype (f : {x : X // x ∈ A} → {y : Y // y ∈ B}) :
     (ofSubtype f).toSubtype = f := by
-  sorry
+    sorry
 
 theorem ofSubtype_toSubtype (f : Function A B) :
     ofSubtype f.toSubtype = f := by
-  sorry
+    sorry
 
 theorem toLean_ofLean (f : X → Y) : (ofLean f).toLean = f := by
-  sorry
+    sorry
 
 theorem ofLean_toLean (f : Function (Set.univ : Set X) (Set.univ : Set Y)) :
     ofLean f.toLean = f := by
-  sorry
+    sorry
 
 theorem toTuple_ofTuple (data : Graph X Y × Set X × Set Y)
     (h : data.1.IsFunctionGraph data.2.1 data.2.2) :
     (ofTuple data h).toTuple = data := by
-  sorry
+    sorry
 
 theorem toCorrespondence_isFunction (f : Function A B) : f.toCorrespondence.IsFunction := by
-  sorry
+    sorry
 
 theorem ofTuple_toTuple (f : Function A B) :
     ofTuple f.toTuple f.isFunctionGraph = f := by
-  sorry
+    sorry
 
 theorem toCorrespondence_ofCorrespondence (Γ : Correspondence X Y) (h : Γ.IsFunction) :
     (ofCorrespondence Γ h).toCorrespondence = Γ := by
-  sorry
+    sorry
 
 theorem graph_id [SetModel (X × X)] (A : Set X) :
     (id A).graph = Graph.diagonal A := by
-  sorry
+    sorry
 
 theorem graph_comp {Z : Type w} [SetModel Z] [SetModel (Y × Z)] [SetModel (X × Z)]
     {C : Set Z} (g : Function B C) (f : Function A B) :
     (g.comp f).graph = g.graph.comp f.graph := by
-  sorry
+    sorry
 
 theorem graph_ofLean (f : X → Y) : (ofLean f).graph = Aim.graph f := by
-  sorry
+    sorry
 
 theorem graph_ofMapsTo (f : X → Y) (h : MapsTo f A B) :
     (ofMapsTo f h).graph = (Aim.graph f).restrict A := by
-  sorry
+    sorry
 
 theorem graph_restrict (f : Function A B) (S : Set X) (h : S ⊆ A) :
     (f.restrict S h).graph = f.graph.restrict S := by
-  sorry
+    sorry
 
 theorem domain_eq_source (f : Function A B) : f.domain = A := by
-  sorry
+    sorry
 
 theorem range_subset_target (f : Function A B) : f.range ⊆ B := by
-  sorry
+    sorry
 
 theorem mem_fiber_iff (f : Function A B) (x : {x : X // x ∈ A}) (y : Y) :
     x.val ∈ f.fiber y ↔ (f.toFun x).val = y := by
-  sorry
+    sorry
 
 section Inverses
 
@@ -91,22 +91,22 @@ variable [SetModel (Y × X)] (f : Function A B)
 
 theorem bijective_iff_inverse_isFunctionGraph :
     f.Bijective ↔ f.graph.inverse.IsFunctionGraph B A := by
-  sorry
+    sorry
 
 theorem graph_inverse (h : f.Bijective) :
     (f.inverse h).graph = f.graph.inverse := by
-  sorry
+    sorry
 
 theorem inverse_bijective (h : f.Bijective) : (f.inverse h).Bijective := by
-  sorry
+    sorry
 
 theorem inverse_comp [SetModel (X × X)] (h : f.Bijective) :
     (f.inverse h).comp f = id A := by
-  sorry
+    sorry
 
 theorem comp_inverse [SetModel (Y × Y)] (h : f.Bijective) :
     f.comp (f.inverse h) = id B := by
-  sorry
+    sorry
 
 end Inverses
 
@@ -117,14 +117,14 @@ variable [SetModel (Y × X)] [SetModel (X × X)] (f : Function A B)
 /-- Bourbaki's equivalence relation associated with f, II, §6, no. 2. -/
 theorem mem_kernel_iff (a b : {x : X // x ∈ A}) :
     (a.val, b.val) ∈ f.kernel ↔ f.toFun a = f.toFun b := by
-  sorry
+    sorry
 
 theorem kernel_isEquivalenceOn : f.kernel.IsEquivalenceOn A := by
-  sorry
+    sorry
 
 theorem injective_iff_kernel_eq_diagonal :
     f.Injective ↔ f.kernel = Graph.diagonal A := by
-  sorry
+    sorry
 
 end Kernels
 

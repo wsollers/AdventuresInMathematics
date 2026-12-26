@@ -37,21 +37,21 @@ variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
 of `f`. -/
 theorem mem_range_iff [SetModel Y] {f : X → Y} {y : Y} :
     y ∈ range f ↔ ∃ x : X, f x = y := by
-  constructor
-  . -- (⇒) an element of the range is a value of f
-    intro hy
-    sorry
-  . -- (⇐) a value of f is in the range
-    intro hex
+    constructor
+    . -- (⇒) an element of the range is a value of f
+        intro hy
+        sorry
+    . -- (⇐) a value of f is in the range
+        intro hex
 
-    sorry
+        sorry
 
 
 /-- An element `y` belongs to the image of `A` under `f` exactly when `y`
 is the value of `f` at some element of `A`. -/
 theorem mem_image_iff [SetModel X] [SetModel Y] {f : X → Y} {A : Set X} {y : Y} :
     y ∈ image f A ↔ ∃ x : X, x ∈ A ∧ f x = y := by
-  sorry
+    sorry
 
 /-- An element `x` belongs to the preimage of `B` under `f` exactly when
 `f x ∈ B`.
@@ -60,19 +60,19 @@ For a relation the preimage says "some output lies in `B`". A function has
 one output, so the "some" disappears. -/
 theorem mem_preimage_iff [SetModel X] [SetModel Y] {f : X → Y} {B : Set Y} {x : X} :
     x ∈ preimage f B ↔ f x ∈ B := by
-  sorry
+    sorry
 
 /-- The range of `f` is the image of the whole of `X`. -/
 theorem range_eq_image_univ [SetModel X] [SetModel Y] (f : X → Y) :
     range f = image f Set.univ := by
-  sorry
+    sorry
 
 theorem mem_fiber_iff [SetModel X] {f : X → Y} {x : X} {y : Y} :
     x ∈ fiber f y ↔ f x = y := by
-  sorry
+    sorry
 
 theorem mapsTo_iff_image_subset [SetModel X] [SetModel Y] {f : X → Y}
     {A : Set X} {B : Set Y} : MapsTo f A B ↔ image f A ⊆ B := by
-  sorry
+    sorry
 
 end Aim

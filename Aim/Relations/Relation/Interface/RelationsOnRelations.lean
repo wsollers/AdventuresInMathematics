@@ -21,7 +21,7 @@ variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
 /-- The collection of all relations between elements of A and elements of B. -/
 def between [SetModel X] [SetModel Y] [SetModel (Relation X Y)]
     (A : Set X) (B : Set Y) : Set (Relation X Y) :=
-  𝒫 (A ×ˢ B)
+    𝒫 (A ×ˢ B)
 
 end Collections
 
@@ -32,15 +32,15 @@ variable (X : Type u) (Y : Type v) [SetModel (X × Y)]
 
 /-- Inclusion, viewed as a graph on the relations themselves. -/
 def inclusion : Relation (Relation X Y) (Relation X Y) :=
-  ofPredicate (fun R S => R ⊆ S)
+    ofPredicate (fun R S => R ⊆ S)
 
 /-- Two relations have exactly the same inputs. -/
 def sameDomain [SetModel X] : Relation (Relation X Y) (Relation X Y) :=
-  ofPredicate (fun R S => R.domain = S.domain)
+    ofPredicate (fun R S => R.domain = S.domain)
 
 /-- Two relations have exactly the same outputs. -/
 def sameRange [SetModel Y] : Relation (Relation X Y) (Relation X Y) :=
-  ofPredicate (fun R S => R.range = S.range)
+    ofPredicate (fun R S => R.range = S.range)
 
 end Comparisons
 
@@ -48,7 +48,7 @@ end Comparisons
 def sameSymmetricClosure (X : Type u) [SetModel (X × X)]
     [SetModel (Relation X X × Relation X X)] :
     Relation (Relation X X) (Relation X X) :=
-  ofPredicate (fun R S => R.symmetricClosure = S.symmetricClosure)
+    ofPredicate (fun R S => R.symmetricClosure = S.symmetricClosure)
 
 end Relation
 end Aim

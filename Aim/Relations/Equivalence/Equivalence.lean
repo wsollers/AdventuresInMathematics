@@ -38,31 +38,31 @@ namespace Relation
 on `A` this is the quotient set, written `A/R`. -/
 def classes {X : Type u} [SetModel X] [SetModel (Set X)] [SetModel (X × X)]
     (R : Relation X X) (A : Set X) : Collection X :=
-  {C | ∃ a, a ∈ A ∧ C = R.sectionAt a}
+    {C | ∃ a, a ∈ A ∧ C = R.sectionAt a}
 
 /-- The canonical mapping of `X` onto `X/R` sends `a` to its class. -/
 def canonicalMap {X : Type u} [SetModel X] [SetModel (Set X)] [SetModel (X × X)]
     (R : Relation X X) (a : X) : {C : Set X // C ∈ R.classes Set.univ} :=
-  ⟨R.sectionAt a, Set.mem_setOf_iff.mpr ⟨a, Set.mem_univ, rfl⟩⟩
+    ⟨R.sectionAt a, Set.mem_setOf_iff.mpr ⟨a, Set.mem_univ, rfl⟩⟩
 
 /-- A set is a class exactly when it is the class of some element of `A`. -/
 theorem mem_classes_iff {X : Type u} [SetModel X] [SetModel (Set X)] [SetModel (X × X)]
     {R : Relation X X} {A C : Set X} :
     C ∈ R.classes A ↔ ∃ a, a ∈ A ∧ C = R.sectionAt a := by
-  sorry
+    sorry
 
 /-- Two elements are related exactly when they have the same class.
 Bourbaki, *Theory of Sets*, II, §6, no. 2, C55, p. 115. -/
 theorem canonicalMap_eq_iff {X : Type u} [SetModel X] [SetModel (Set X)]
     [SetModel (X × X)] {R : Relation X X} (R_equivalence : R.IsEquivalenceOn Set.univ)
     {a b : X} : R.canonicalMap a = R.canonicalMap b ↔ (a, b) ∈ R := by
-  sorry
+    sorry
 
 /-- Every class is the class of some element. -/
 theorem canonicalMap_surjective {X : Type u} [SetModel X] [SetModel (Set X)]
     [SetModel (X × X)] (R : Relation X X) (C : {C : Set X // C ∈ R.classes Set.univ}) :
     ∃ a, R.canonicalMap a = C := by
-  sorry
+    sorry
 
 end Relation
 

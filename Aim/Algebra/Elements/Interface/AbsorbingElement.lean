@@ -21,17 +21,17 @@ namespace BinaryOperation
 /-- `z` is a left absorbing element of the operation: `op z a = z` for
 every `a`. -/
 def IsLeftAbsorbing {X : Type u} (op : BinaryOperation X) (z : X) : Prop :=
-  ∀ a : X, op z a = z
+    ∀ a : X, op z a = z
 
 /-- `z` is a right absorbing element of the operation: `op a z = z` for
 every `a`. -/
 def IsRightAbsorbing {X : Type u} (op : BinaryOperation X) (z : X) : Prop :=
-  ∀ a : X, op a z = z
+    ∀ a : X, op a z = z
 
 /-- `z` is an absorbing element of the operation: a left absorbing element
 and a right absorbing element. -/
 def IsAbsorbing {X : Type u} (op : BinaryOperation X) (z : X) : Prop :=
-  op.IsLeftAbsorbing z ∧ op.IsRightAbsorbing z
+    op.IsLeftAbsorbing z ∧ op.IsRightAbsorbing z
 
 end BinaryOperation
 

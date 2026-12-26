@@ -21,32 +21,32 @@ namespace BinaryOperation
 `A`. -/
 theorem isStable_iff_onSubsets_subset {X : Type u} [SetModel X] {op : BinaryOperation X}
     {A : Set X} : op.IsStable A ↔ op.onSubsets A A ⊆ A := by
-  sorry
+    sorry
 
 /-- The intersection of a collection of stable subsets is stable. -/
 theorem isStable_sInter {X : Type u} [SetModel X] [SetModel (Set X)] {op : BinaryOperation X}
     {C : Collection X} (members_stable : ∀ A, A ∈ C → op.IsStable A) :
     op.IsStable (⋂₀ C) := by
-  sorry
+    sorry
 
 /-- The mapping of the induced law is the mapping of the law restricted to
 pairs from `A`: the two have the same graph. -/
 theorem graph_inducedLaw {X : Type u} [SetModel X] [SetModel (X × X)] [SetModel ((X × X) × X)]
     (op : BinaryOperation X) (A : Set X) (A_stable : op.IsStable A) :
     (op.inducedLaw A A_stable).toMappingOn.graph = op.toMapping.graph.restrict (A ×ˢ A) := by
-  sorry
+    sorry
 
 /-- An associative law induces an associative law. -/
 theorem Associative.inducedLaw {X : Type u} [SetModel X] {op : BinaryOperation X}
     (op_associative : op.Associative) (A : Set X) (A_stable : op.IsStable A) :
     (op.inducedLaw A A_stable).Associative := by
-  sorry
+    sorry
 
 /-- A commutative law induces a commutative law. -/
 theorem Commutative.inducedLaw {X : Type u} [SetModel X] {op : BinaryOperation X}
     (op_commutative : op.Commutative) (A : Set X) (A_stable : op.IsStable A) :
     (op.inducedLaw A A_stable).Commutative := by
-  sorry
+    sorry
 
 end BinaryOperation
 

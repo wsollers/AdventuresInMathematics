@@ -42,15 +42,15 @@ universe u
 /-- Any system of natural numbers is a commutative monoid under `+` in
 which a summand can be cancelled on the left and on the right. -/
 instance {N : Type u} [NaturalNumberAddition N] : AddCancelCommMonoid N :=
-  { }
+    { }
 
 /-- The same zero and addition displayed as a tuple. -/
 def naturalAdditiveMonoid (N : Type u) [NaturalNumberAddition N] : PointedMagmaData :=
-  PointedMagmaData.ofTuple ⟨N, 0, (· + ·)⟩
+    PointedMagmaData.ofTuple ⟨N, 0, (· + ·)⟩
 
 /-- Transfer the existing laws of natural number addition to the tuple. -/
 theorem naturalAdditiveMonoid_isMonoid (N : Type u) [NaturalNumberAddition N] :
     (naturalAdditiveMonoid N).IsMonoid := by
-  sorry
+    sorry
 
 end Aim

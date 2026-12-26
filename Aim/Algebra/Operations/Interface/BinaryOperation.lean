@@ -30,10 +30,10 @@ An addition on `X` is a binary operation on `X` that is written `+`. Lean's
 class `Add X` supplies it; this names it, so that a general law can be said
 of it: `(addition X).Associative`. -/
 def addition (X : Type u) [Add X] : BinaryOperation X :=
-  fun a b => a + b
+    fun a b => a + b
 
 /-- The multiplication of `X`: the binary operation written `*`. -/
 def multiplication (X : Type u) [Mul X] : BinaryOperation X :=
-  fun a b => a * b
+    fun a b => a * b
 
 end Aim

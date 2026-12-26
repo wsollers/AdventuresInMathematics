@@ -43,22 +43,22 @@ namespace BinaryOperation
 `op a b`. -/
 def toMapping {X : Type u} [SetModel X] [SetModel (X × X)] [SetModel ((X × X) × X)]
     (op : BinaryOperation X) : Mapping (Set.univ : Set (X × X)) (Set.univ : Set X) :=
-  Mapping.ofLean (Function.uncurry op)
+    Mapping.ofLean (Function.uncurry op)
 
 /-- A law on the elements of a set `A` as Bourbaki's mapping of `A ×ˢ A`
 into `A`. -/
 def toMappingOn {X : Type u} [SetModel X] [SetModel (X × X)] [SetModel ((X × X) × X)]
     {A : Set X} (op : BinaryOperation {x : X // x ∈ A}) : Mapping (A ×ˢ A) A :=
-  Mapping.ofSubtype fun p =>
-    op ⟨p.val.1, (Set.mem_prod_iff.mp p.property).1⟩
-      ⟨p.val.2, (Set.mem_prod_iff.mp p.property).2⟩
+    Mapping.ofSubtype fun p =>
+        op ⟨p.val.1, (Set.mem_prod_iff.mp p.property).1⟩
+            ⟨p.val.2, (Set.mem_prod_iff.mp p.property).2⟩
 
 /-- The law as a relation from pairs to elements: the pair `(a, b)` is
 related to `op a b`. It is the graph of the law read as a function of one
 pair. -/
 def toRelation {X : Type u} [SetModel ((X × X) × X)] (op : BinaryOperation X) :
     Relation (X × X) X :=
-  graph (fun p : X × X => op p.1 p.2)
+    graph (fun p : X × X => op p.1 p.2)
 
 -- ## The law between subsets
 
@@ -66,7 +66,7 @@ def toRelation {X : Type u} [SetModel ((X × X) × X)] (op : BinaryOperation X) 
 with `a ∈ A` and `b ∈ B`. Bourbaki writes `A ⊤ B` (p. 2) and notes that this
 is itself a law of composition, on the set of subsets. -/
 def onSubsets {X : Type u} [SetModel X] (op : BinaryOperation X) : LawOfComposition (Set X) :=
-  fun A B => {x | ∃ a, a ∈ A ∧ ∃ b, b ∈ B ∧ op a b = x}
+    fun A B => {x | ∃ a, a ∈ A ∧ ∃ b, b ∈ B ∧ op a b = x}
 
 end BinaryOperation
 
@@ -75,13 +75,13 @@ namespace LawOfComposition
 /-- Read a mapping of `X × X` into `X` as a law of composition. -/
 def ofMapping {X : Type u} [SetModel X] [SetModel (X × X)] [SetModel ((X × X) × X)]
     (f : Mapping (Set.univ : Set (X × X)) (Set.univ : Set X)) : LawOfComposition X :=
-  fun a b => f.toLean (a, b)
+    fun a b => f.toLean (a, b)
 
 /-- Read a mapping of `A ×ˢ A` into `A` as a law of composition on the
 elements of `A`. -/
 def ofMappingOn {X : Type u} [SetModel X] [SetModel (X × X)] [SetModel ((X × X) × X)]
     {A : Set X} (f : Mapping (A ×ˢ A) A) : LawOfComposition {x : X // x ∈ A} :=
-  fun a b => f.toSubtype ⟨(a.val, b.val), Set.mem_prod_iff.mpr ⟨a.property, b.property⟩⟩
+    fun a b => f.toSubtype ⟨(a.val, b.val), Set.mem_prod_iff.mpr ⟨a.property, b.property⟩⟩
 
 end LawOfComposition
 

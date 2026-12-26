@@ -18,7 +18,7 @@ namespace BinaryOperation
 
 /-- `a` is idempotent: composing it with itself gives `a`. -/
 def IsIdempotent {X : Type u} (op : BinaryOperation X) (a : X) : Prop :=
-  op a a = a
+    op a a = a
 
 end BinaryOperation
 

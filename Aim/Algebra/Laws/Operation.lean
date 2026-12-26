@@ -118,25 +118,25 @@ namespace BinaryOperation
 
 /-- The operation is associative: `op (op a b) c = op a (op b c)`. -/
 def Associative {X : Type u} (op : BinaryOperation X) : Prop :=
-  ∀ a b c : X, op (op a b) c = op a (op b c)
+    ∀ a b c : X, op (op a b) c = op a (op b c)
 
 /-- The operation is commutative: `op a b = op b a`. -/
 def Commutative {X : Type u} (op : BinaryOperation X) : Prop :=
-  ∀ a b : X, op a b = op b a
+    ∀ a b : X, op a b = op b a
 
 /-- `mul` distributes over `add` from the left:
 `mul a (add b c) = add (mul a b) (mul a c)`. -/
 def LeftDistributiveOver {X : Type u} (mul add : BinaryOperation X) : Prop :=
-  ∀ a b c : X, mul a (add b c) = add (mul a b) (mul a c)
+    ∀ a b c : X, mul a (add b c) = add (mul a b) (mul a c)
 
 /-- `mul` distributes over `add` from the right:
 `mul (add a b) c = add (mul a c) (mul b c)`. -/
 def RightDistributiveOver {X : Type u} (mul add : BinaryOperation X) : Prop :=
-  ∀ a b c : X, mul (add a b) c = add (mul a c) (mul b c)
+    ∀ a b c : X, mul (add a b) c = add (mul a c) (mul b c)
 
 /-- `mul` distributes over `add`: from the left and from the right. -/
 def DistributiveOver {X : Type u} (mul add : BinaryOperation X) : Prop :=
-  mul.LeftDistributiveOver add ∧ mul.RightDistributiveOver add
+    mul.LeftDistributiveOver add ∧ mul.RightDistributiveOver add
 
 end BinaryOperation
 
@@ -144,19 +144,19 @@ end BinaryOperation
 
 /-- Associativity of addition. -/
 class IsAddAssoc (X : Type u) [Add X] : Prop where
-  add_assoc : ∀ a b c : X, a + b + c = a + (b + c)
+    add_assoc : ∀ a b c : X, a + b + c = a + (b + c)
 
 /-- Commutativity of addition. -/
 class IsAddComm (X : Type u) [Add X] : Prop where
-  add_comm : ∀ a b : X, a + b = b + a
+    add_comm : ∀ a b : X, a + b = b + a
 
 /-- Associativity of multiplication. -/
 class IsMulAssoc (X : Type u) [Mul X] : Prop where
-  mul_assoc : ∀ a b c : X, a * b * c = a * (b * c)
+    mul_assoc : ∀ a b c : X, a * b * c = a * (b * c)
 
 /-- Commutativity of multiplication. -/
 class IsMulComm (X : Type u) [Mul X] : Prop where
-  mul_comm : ∀ a b : X, a * b = b * a
+    mul_comm : ∀ a b : X, a * b = b * a
 
 -- ## Identity elements: each side, and both
 --
@@ -165,11 +165,11 @@ class IsMulComm (X : Type u) [Mul X] : Prop where
 
 /-- Zero is a left identity for addition. -/
 class IsZeroAdd (X : Type u) [Zero X] [Add X] : Prop where
-  zero_add : ∀ a : X, 0 + a = a
+    zero_add : ∀ a : X, 0 + a = a
 
 /-- Zero is a right identity for addition. -/
 class IsAddZero (X : Type u) [Zero X] [Add X] : Prop where
-  add_zero : ∀ a : X, a + 0 = a
+    add_zero : ∀ a : X, a + 0 = a
 
 /-- Zero is an identity for addition, on the left and on the right. -/
 class IsAddIdentity (X : Type u) [Zero X] [Add X] : Prop extends
@@ -177,11 +177,11 @@ class IsAddIdentity (X : Type u) [Zero X] [Add X] : Prop extends
 
 /-- One is a left identity for multiplication. -/
 class IsOneMul (X : Type u) [One X] [Mul X] : Prop where
-  one_mul : ∀ a : X, 1 * a = a
+    one_mul : ∀ a : X, 1 * a = a
 
 /-- One is a right identity for multiplication. -/
 class IsMulOne (X : Type u) [One X] [Mul X] : Prop where
-  mul_one : ∀ a : X, a * 1 = a
+    mul_one : ∀ a : X, a * 1 = a
 
 /-- One is an identity for multiplication, on the left and on the right. -/
 class IsMulIdentity (X : Type u) [One X] [Mul X] : Prop extends
@@ -189,19 +189,19 @@ class IsMulIdentity (X : Type u) [One X] [Mul X] : Prop extends
 
 /-- The additive and multiplicative identities are distinct. -/
 class IsZeroNeOne (X : Type u) [Zero X] [One X] : Prop where
-  zero_ne_one : (0 : X) ≠ 1
+    zero_ne_one : (0 : X) ≠ 1
 
 -- ## The absorbing element: each side, and both
 
 /-- Zero is absorbing for multiplication on the left: zero times any element
 is zero. -/
 class IsZeroMul (X : Type u) [Zero X] [Mul X] : Prop where
-  zero_mul : ∀ a : X, 0 * a = 0
+    zero_mul : ∀ a : X, 0 * a = 0
 
 /-- Zero is absorbing for multiplication on the right: any element times
 zero is zero. -/
 class IsMulZero (X : Type u) [Zero X] [Mul X] : Prop where
-  mul_zero : ∀ a : X, a * 0 = 0
+    mul_zero : ∀ a : X, a * 0 = 0
 
 /-- Zero is absorbing for multiplication, on the left and on the right. -/
 class IsMulAbsorbing (X : Type u) [Zero X] [Mul X] : Prop extends
@@ -212,12 +212,12 @@ class IsMulAbsorbing (X : Type u) [Zero X] [Mul X] : Prop extends
 /-- Negation supplies an additive inverse, on the right. The law is
 Mathlib's `add_neg_cancel`. -/
 class IsAddNegCancel (X : Type u) [Zero X] [Add X] [Neg X] : Prop where
-  add_neg_cancel : ∀ a : X, a + -a = 0
+    add_neg_cancel : ∀ a : X, a + -a = 0
 
 /-- Negation supplies an additive inverse, on the left. The law is
 Mathlib's `neg_add_cancel`. -/
 class IsNegAddCancel (X : Type u) [Zero X] [Add X] [Neg X] : Prop where
-  neg_add_cancel : ∀ a : X, -a + a = 0
+    neg_add_cancel : ∀ a : X, -a + a = 0
 
 /-- Negation supplies an additive inverse, on the left and on the right. -/
 class IsAddInverse (X : Type u) [Zero X] [Add X] [Neg X] : Prop extends
@@ -227,16 +227,16 @@ class IsAddInverse (X : Type u) [Zero X] [Add X] [Neg X] : Prop extends
 of a field, where `0` has none. -/
 class IsMulInvCancel
     (X : Type u) [Zero X] [One X] [Mul X] [Inv X] : Prop where
-  mul_inv_cancel : ∀ a : X, a ≠ 0 → a * a⁻¹ = 1
+    mul_inv_cancel : ∀ a : X, a ≠ 0 → a * a⁻¹ = 1
 
 /-- Every element has a multiplicative inverse, on the right. This is the
 inverse of a group written with `*`. No zero is mentioned. -/
 class IsMulInv (X : Type u) [One X] [Mul X] [Inv X] : Prop where
-  mul_inv : ∀ a : X, a * a⁻¹ = 1
+    mul_inv : ∀ a : X, a * a⁻¹ = 1
 
 /-- Every element has a multiplicative inverse, on the left. -/
 class IsInvMul (X : Type u) [One X] [Mul X] [Inv X] : Prop where
-  inv_mul : ∀ a : X, a⁻¹ * a = 1
+    inv_mul : ∀ a : X, a⁻¹ * a = 1
 
 /-- Every element has a multiplicative inverse, on the left and on the
 right. This is the inverse of a group written with `*`. -/
@@ -247,11 +247,11 @@ class IsMulInverse (X : Type u) [One X] [Mul X] [Inv X] : Prop extends
 
 /-- Multiplication distributes over addition from the left. -/
 class IsMulAdd (X : Type u) [Add X] [Mul X] : Prop where
-  mul_add : ∀ a b c : X, a * (b + c) = a * b + a * c
+    mul_add : ∀ a b c : X, a * (b + c) = a * b + a * c
 
 /-- Multiplication distributes over addition from the right. -/
 class IsAddMul (X : Type u) [Add X] [Mul X] : Prop where
-  add_mul : ∀ a b c : X, (a + b) * c = a * c + b * c
+    add_mul : ∀ a b c : X, (a + b) * c = a * c + b * c
 
 /-- Multiplication distributes over addition, from the left and from the
 right. -/
@@ -269,11 +269,11 @@ class IsDistrib (X : Type u) [Add X] [Mul X] : Prop extends
 
 /-- A summand on the left can be cancelled. -/
 class IsAddLeftCancel (X : Type u) [Add X] : Prop where
-  add_left_cancel : ∀ a b c : X, a + b = a + c → b = c
+    add_left_cancel : ∀ a b c : X, a + b = a + c → b = c
 
 /-- A summand on the right can be cancelled. -/
 class IsAddRightCancel (X : Type u) [Add X] : Prop where
-  add_right_cancel : ∀ a b c : X, b + a = c + a → b = c
+    add_right_cancel : ∀ a b c : X, b + a = c + a → b = c
 
 /-- Addition is cancellative on both the left and the right. -/
 class IsCancellable (X : Type u) [Add X] : Prop extends
@@ -286,28 +286,28 @@ class IsCancellable (X : Type u) [Add X] : Prop extends
 
 instance {X : Type u} [Add X] [IsAddAssoc X] :
     Std.Associative ((· + ·) : X → X → X) :=
-  ⟨IsAddAssoc.add_assoc⟩
+    ⟨IsAddAssoc.add_assoc⟩
 
 instance {X : Type u} [Add X] [IsAddComm X] :
     Std.Commutative ((· + ·) : X → X → X) :=
-  ⟨IsAddComm.add_comm⟩
+    ⟨IsAddComm.add_comm⟩
 
 instance {X : Type u} [Mul X] [IsMulAssoc X] :
     Std.Associative ((· * ·) : X → X → X) :=
-  ⟨IsMulAssoc.mul_assoc⟩
+    ⟨IsMulAssoc.mul_assoc⟩
 
 instance {X : Type u} [Mul X] [IsMulComm X] :
     Std.Commutative ((· * ·) : X → X → X) :=
-  ⟨IsMulComm.mul_comm⟩
+    ⟨IsMulComm.mul_comm⟩
 
 -- ## Subtraction and division as derived operations
 
 /-- Subtraction is addition of the negation. -/
 class IsSubEqAddNeg (X : Type u) [Add X] [Neg X] [Sub X] : Prop where
-  sub_eq_add_neg : ∀ a b : X, a - b = a + -b
+    sub_eq_add_neg : ∀ a b : X, a - b = a + -b
 
 /-- Division is multiplication by the inverse. -/
 class IsDivEqMulInv (X : Type u) [Mul X] [Inv X] [Div X] : Prop where
-  div_eq_mul_inv : ∀ a b : X, a / b = a * b⁻¹
+    div_eq_mul_inv : ∀ a b : X, a / b = a * b⁻¹
 
 end Aim

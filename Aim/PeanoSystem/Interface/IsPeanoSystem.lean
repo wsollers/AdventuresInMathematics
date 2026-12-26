@@ -54,11 +54,11 @@ the start `a` along the step `f`, no step from `S` returns to the start,
 and the step is injective on `S`. -/
 structure IsPeanoSystem {X : Type u} [SetModel X] [SetModel (X × X)] [SetModel (Set X)]
     (S : Set X) (f : X → X) (a : X) : Prop where
-  /-- `S` is the set generated from `a` along `f`. -/
-  generated : S = generatedFrom a (graph f)
-  /-- The start is not a step from an element of `S`: `f x ≠ a`. -/
-  start_not_step : ∀ x : X, x ∈ S → f x ≠ a
-  /-- The step is injective on `S`: if `f x = f y` then `x = y`. -/
-  step_injective : ∀ x y : X, x ∈ S → y ∈ S → f x = f y → x = y
+    /-- `S` is the set generated from `a` along `f`. -/
+    generated : S = generatedFrom a (graph f)
+    /-- The start is not a step from an element of `S`: `f x ≠ a`. -/
+    start_not_step : ∀ x : X, x ∈ S → f x ≠ a
+    /-- The step is injective on `S`: if `f x = f y` then `x = y`. -/
+    step_injective : ∀ x y : X, x ∈ S → y ∈ S → f x = f y → x = y
 
 end Aim
