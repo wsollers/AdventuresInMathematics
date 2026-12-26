@@ -16,9 +16,9 @@ Exports the subfolders of `Aim/MetricSpaces`:
   named metric spaces; balls; subsets of a metric space; point functions
   and pointlike functions; and isometries. It imports `Aim/Topology`.
 * `Sequence/`: sequences in a metric space, stated with its distance. So
-  far the definition of a Cauchy sequence (14 December 2026). The sequences
-  of an ordered field, stated with the absolute value, are under
-  `Aim/Analysis/Sequences/`.
+  far the definition of a Cauchy sequence (14 December 2026). A sequence is
+  defined in `Aim/Sequences/`. The Cauchy sequences of an ordered field,
+  stated with the absolute value, are under `Aim/Analysis/Sequences/`.
 
 Convergence and continuity are not part of this folder for now.
 -/

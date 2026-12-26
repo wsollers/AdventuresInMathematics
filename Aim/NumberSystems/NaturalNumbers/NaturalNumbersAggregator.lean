@@ -52,7 +52,7 @@ principle, which those proofs cite (Landau's Theorem 27). The relation
 `∣` itself and its laws are in `Aim/Algebra/Divisibility.lean` and
 `Aim/Algebra/Theorems/Divisibility.lean`, because they need only `*` and
 `+`. `Theorems/Divisibility.lean` imports
-`Aim/Analysis/Sequences/PartialSums.lean` for the product of the first
+`Aim/Sequences/PartialSums.lean` for the product of the first
 terms of a sequence.
 `Satisfies/` holds what the contract satisfies.
 `Satisfies/NaturalNumberAddition.lean` states the general laws of a binary

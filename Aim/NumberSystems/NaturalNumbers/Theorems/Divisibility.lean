@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Theorems.Divisibility
-import Aim.Analysis.Sequences.PartialSums
+import Aim.Sequences.PartialSums
 import Aim.NumberSystems.NaturalNumbers.Theorems.Multiplication
 import Aim.NumberSystems.NaturalNumbers.Theorems.WellOrdering
 
@@ -78,7 +78,7 @@ Mathlib's hypothesis is `n ≠ 1`, which also covers `n = 0`.
 Mathlib states Theorem V with the list of prime factors,
 `Nat.prod_primeFactorsList`. Here the primes are the first `m` terms of a
 sequence and their product is `p.partialProd m`
-(`Aim/Analysis/Sequences/PartialSums.lean`), which is Olmsted's
+(`Aim/Sequences/PartialSums.lean`), which is Olmsted's
 `n = p_1 p_2 ⋯ p_m`.
 
 "There are infinitely many primes" is stated as Mathlib's
@@ -192,9 +192,10 @@ theorem exists_infinite_primes {N : Type u} [NaturalNumbers N] (n : N) :
 /-- Every natural number greater than `1` is a product of finitely many
 primes: there are a sequence `p` and a number of terms `m ≥ 1` such that
 the first `m` terms of `p` are prime and their product is `n`. -/
-theorem exists_eq_partialProd_primes {N : Type u} [NaturalNumbers N] {n : N}
+theorem exists_eq_partialProd_primes {N : Type u} [SetModel N] [SetModel (N × N)]
+    [NaturalNumbers N] {n : N}
     (h : 1 < n) :
-    ∃ (p : Sequence N N) (m : N),
+    ∃ (p : Sequence N (Set.univ : Set N)) (m : N),
       0 < m ∧ (∀ k : N, k < m → Prime (p k)) ∧ n = p.partialProd m := by
   sorry
 

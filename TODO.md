@@ -912,24 +912,29 @@ Listing an item does not authorize work on it in an unrelated task.
   and [Q235–Q241](Aim/Topology/Topology/NOTES.md) record the alternative
   contract and implementation experiments.
 
-## SET-011 — A sequence as a special case of `Function`
+## SET-011 — One central sequence, as a special case of `Function`
 
 - **Status:** done (26 December 2026). Requested by the user: "We need to add
-  Sequence as a Specialization of function in an appropriate place."
-- **Completion condition:** a sequence is defined from the project's
-  `Function`, in a place that nothing below it needs, and it compiles.
-- **Evidence:** [SequenceIn](Aim/Sequences/Interface/SequenceIn.lean) and its
-  [checks](validation/lean/Sequences.lean); `lake build` and
-  `python scripts/check_conventions.py` pass. No theorem and no proof hole.
-- **Place:** a new folder `Aim/Sequences/`, after functions and the natural
-  numbers. The file gives the reason.
-- **Claude's choices, not decided by the user:** the name `SequenceIn`, since
-  `Sequence` is taken by [the Lean arrow](Aim/Analysis/Sequences/Sequences.lean);
-  the folder; leaving the two existing definitions as they are.
-- **Not decided:** whether the general files of `Aim/Analysis/Sequences/`
-  move to `Aim/Sequences/`. Today
-  [Divisibility](Aim/NumberSystems/NaturalNumbers/Theorems/Divisibility.lean),
-  a file about the natural numbers, imports `PartialSums` from analysis.
+  Sequence as a Specialization of function in an appropriate place", then
+  "Change their Sequence to our new sequence. Ensure our new sequence makes
+  ful use of our function facilities" and, on moving the general files, "Yes.
+  This is why I want Sequences centered as they keep popping up."
+- **Completion condition:** one definition of a sequence, from the project's
+  `Function`; analysis, metric spaces and divisibility use it; nothing below
+  it needs it; everything compiles.
+- **Evidence:** [Aim/Sequences](Aim/Sequences/SequencesAggregator.lean) and its
+  [checks](validation/lean/Sequences.lean); `lake build`,
+  `check_conventions.py`, `CheckSetModels.lean` and `compile_examples.sh` pass.
+- **Decided by the user:** the two older definitions, both `N → X`, are
+  replaced. This supersedes the two definitions of 14 December 2026 (ANA-001).
+  The two Cauchy conditions stay separate, in analysis and in metric spaces.
+- **Claude's choices, not decided by the user:** the folder; a sequence in a
+  set `B`, with `Set.univ` for a whole type; the Cauchy conditions as
+  predicates and not types; ordinary application `f x` for a `Function` with
+  any target, where it was only for a whole type; the two new statements of
+  [RecursiveSequences](Aim/Sequences/RecursiveSequences.lean), left open.
+- **Rests on the open recursion theorem:** `ofRecursion`, `partialSum`,
+  `partialProd` and what is stated with them.
 
 ## SET-007 — Discover set laws and specialized operations by namespace
 
@@ -2815,12 +2820,12 @@ Listing an item does not authorize work on it in an unrelated task.
     (6 statements).
   - [Theorems/GCD.lean](Aim/NumberSystems/NaturalNumbers/Theorems/GCD.lean):
     §408, `IsGCD`, `IsLCM` (7 statements).
-  - [Sequences/FiniteSequences.lean](Aim/Analysis/Sequences/FiniteSequences.lean):
+  - [Sequences/FiniteSequences.lean](Aim/Sequences/FiniteSequences.lean):
     §313, `FiniteSequence`, `Sequence.firstTerms`.
-  - [Sequences/PartialSums.lean](Aim/Analysis/Sequences/PartialSums.lean):
+  - [Sequences/PartialSums.lean](Aim/Sequences/PartialSums.lean):
     `Sequence.partialSum`, `Sequence.partialProd` and their four equations,
     proved.
-  - [Sequences/Progressions.lean](Aim/Analysis/Sequences/Progressions.lean):
+  - [Sequences/Progressions.lean](Aim/Sequences/Progressions.lean):
     §314, `Sequence.IsArithmetic`, `Sequence.IsGeometric`, the two sum
     theorems (6 statements).
   - [tests/Divisibility.lean](tests/Divisibility.lean).
@@ -4121,6 +4126,10 @@ Listing an item does not authorize work on it in an unrelated task.
   [Recursion.lean](Aim/PeanoSystem/Theorems/Recursion.lean); the cast
   through Lean's `Nat`, `↑(toLeanNat n)`, rests on no open proof. Nothing
   is written under `Aim/`; the test file still uses Lean's `Nat`.
+- **One sequence, 26 December 2026.** The two definitions of a sequence in the
+  next two entries are replaced by one, in
+  [Aim/Sequences](Aim/Sequences/Sequences.lean); see SET-011. The two Cauchy
+  conditions remain.
 - **A sequence and a Cauchy sequence, twice (14 December 2026), at the
   user's word** ("Define a sequence and a cauchy sequence in
   Aim/Analysis/Sequences/ Sequences.lean and CauchySequences.lean ... These
@@ -4129,7 +4138,7 @@ Listing an item does not authorize work on it in an unrelated task.
   in and out of metric spaces. Hence the seperation/duplication"). Written
   by Claude; three definitions, no statement and no open proof:
   - `Sequence N X`, an `abbrev` for `N → X` with `[NaturalNumbers N]`, in
-    [Sequences.lean](Aim/Analysis/Sequences/Sequences.lean), which was
+    [Sequences.lean](Aim/Sequences/Sequences.lean), which was
     moved there from `Aim/Analysis/Sequences.lean`;
   - `Sequence.IsCauchy`, for a sequence in an ordered field, with
     `abs (a m - a n) < ε`, in
@@ -4165,7 +4174,7 @@ Listing an item does not authorize work on it in an unrelated task.
   definition, and the duplication is his decision. Written by Claude:
   `MetricSpace.Sequence N X`, an `abbrev` for `N → X` with
   `[NaturalNumbers N]`, in
-  [Sequence.lean](Aim/MetricSpaces/Sequence/Sequence.lean);
+  [Sequence.lean](Aim/Sequences/Sequences.lean);
   `MetricSpace.IsCauchy` now takes `a : Sequence N X`, which there is this
   one. The metric folder still does not import `Aim/Analysis`. Source read:
   Ó Searcóid, Definition B.18.1 (p. 268). Claude's reading, not his words:
@@ -4323,7 +4332,7 @@ Listing an item does not authorize work on it in an unrelated task.
      on the line, a set open by balls. No `TopologicalSpace`, no
      statement about a topology.
   3. Sequences. `Sequence` and `Sequence.IsCauchy` are defined
-     (`Aim/Analysis/Sequences/`); convergence is not, and nothing is
+     (`Aim/Sequences/`, `Aim/Analysis/Sequences/`); convergence is not, and nothing is
      stated.
   4. Sequences in a metric space. `MetricSpace.IsCauchy` is defined
      (`Aim/MetricSpaces/Sequence/`); nothing is stated.

@@ -31901,3 +31901,36 @@ are both the Lean arrow `N → X`. They were not changed.
 
 **Status.** Written and built. Open: whether the general sequence files move
 out of analysis, since `Divisibility.lean` already imports one of them.
+
+**Superseded the same day by Q623:** `SequenceIn` is now `Sequence`, and the
+two older definitions are gone.
+
+### Q623. Sequences after recursion, and one central sequence (26 December 2026)
+
+His words: "I was afraid of that, how do we do sequences after recursion?" and
+"Change their Sequence to our new sequence. Ensure our new sequence makes ful
+use of our function facilities".
+
+**The answer.** Defining a sequence needs no recursion. The order is:
+
+1. functions and the Peano axioms;
+2. the recursion theorem, proved from 1;
+3. a sequence, defined from 1 (`Aim/Sequences/Sequences.lean`);
+4. a sequence given by a first term `c` and a step `f`, from 2 and 3
+   (`Sequence.ofRecursion c f`, in `RecursiveSequences.lean`).
+
+Steps 2 and 3 do not use each other, so there is no circle.
+
+**One definition.** `Sequence N B` is `Function (Set.univ : Set N) B`. For a
+whole type write `Sequence N (Set.univ : Set X)`. The range, image, fiber,
+restriction and composition are those of `Function`. The first `m` terms are
+`a.restrict {k | k < m}`.
+
+**Extend or implement?** His question about Cauchy sequences. Neither: a
+Cauchy condition is a predicate on a sequence. The same sequence can be Cauchy
+for one metric and not for another, so the metric belongs to the condition and
+not to the sequence.
+
+**Status.** Built. Open: `recursion` itself, on which `ofRecursion`,
+`partialSum` and `partialProd` rest, and the two statements about
+`ofRecursion`, which follow from `recurse_base` and `recurse_succ`.

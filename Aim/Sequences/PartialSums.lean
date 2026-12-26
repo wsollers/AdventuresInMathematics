@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Analysis.Sequences.Sequences
+import Aim.Sequences.Sequences
 import Aim.PeanoSystem.Theorems.Recursion
 
 /-!
@@ -49,7 +49,7 @@ Source: Olmsted, *The Real Number System*, §314 (pp. 39–40).
 
 Throughout, `N` is a system of natural numbers, `n` is an element of `N`,
 `X` is a type with the operations named in each statement, and `a` is a
-sequence in `X`.
+sequence in a set `B` of elements of `X`.
 -/
 
 namespace Aim
@@ -68,25 +68,28 @@ namespace Sequence
 
 /-- The pair of `n` and the terms `a 0`, …, `a (n - 1)` combined with `op`,
 starting from `e`. -/
-private noncomputable def accumulate {N : Type w} [NaturalNumbers N]
-    {X : Type u} (e : X) (op : X → X → X) (a : Sequence N X) : N → N × X :=
+private noncomputable def accumulate {N : Type w} [NaturalNumbers N] [SetModel N]
+    {X : Type u} [SetModel X] [SetModel (N × X)] {B : Set X} (e : X) (op : X → X → X) (a : Sequence N B) : N → N × X :=
   recurse ((0 : N), e) (fun p => (succ p.1, op p.2 (a p.1)))
 
-private theorem accumulate_zero {N : Type w} [NaturalNumbers N] {X : Type u}
-    (e : X) (op : X → X → X) (a : Sequence N X) :
+private theorem accumulate_zero {N : Type w} [NaturalNumbers N] [SetModel N]
+    {X : Type u} [SetModel X] [SetModel (N × X)] {B : Set X}
+    (e : X) (op : X → X → X) (a : Sequence N B) :
     accumulate e op a (0 : N) = ((0 : N), e) := by
   exact recurse_base _ _
 
-private theorem accumulate_succ {N : Type w} [NaturalNumbers N] {X : Type u}
-    (e : X) (op : X → X → X) (a : Sequence N X) (n : N) :
+private theorem accumulate_succ {N : Type w} [NaturalNumbers N] [SetModel N]
+    {X : Type u} [SetModel X] [SetModel (N × X)] {B : Set X}
+    (e : X) (op : X → X → X) (a : Sequence N B) (n : N) :
     accumulate e op a (succ n) =
       (succ (accumulate e op a n).1,
         op (accumulate e op a n).2 (a (accumulate e op a n).1)) := by
   exact recurse_succ _ _ n
 
 /-- The first entry of the pair is the index. -/
-private theorem accumulate_fst {N : Type w} [NaturalNumbers N] {X : Type u}
-    (e : X) (op : X → X → X) (a : Sequence N X) (n : N) :
+private theorem accumulate_fst {N : Type w} [NaturalNumbers N] [SetModel N]
+    {X : Type u} [SetModel X] [SetModel (N × X)] {B : Set X}
+    (e : X) (op : X → X → X) (a : Sequence N B) (n : N) :
     (accumulate e op a n).1 = n := by
   refine NaturalNumbers.zero_induction
     (fun n => (accumulate e op a n).1 = n) ?_ ?_ n
@@ -100,21 +103,24 @@ private theorem accumulate_fst {N : Type w} [NaturalNumbers N] {X : Type u}
 
 /-- `a.partialSum n` is the sum of the first `n` terms of `a`:
 `a 0 + a 1 + ⋯ + a (n - 1)`. -/
-noncomputable def partialSum {N : Type w} [NaturalNumbers N] {X : Type u}
-    [Zero X] [Add X] (a : Sequence N X) (n : N) : X :=
+noncomputable def partialSum {N : Type w} [NaturalNumbers N] [SetModel N]
+    {X : Type u} [SetModel X] [SetModel (N × X)] {B : Set X}
+    [Zero X] [Add X] (a : Sequence N B) (n : N) : X :=
   (accumulate 0 (fun x y => x + y) a n).2
 
 /-- The sum of no terms is `0`. -/
-theorem partialSum_zero {N : Type w} [NaturalNumbers N] {X : Type u}
-    [Zero X] [Add X] (a : Sequence N X) :
+theorem partialSum_zero {N : Type w} [NaturalNumbers N] [SetModel N]
+    {X : Type u} [SetModel X] [SetModel (N × X)] {B : Set X}
+    [Zero X] [Add X] (a : Sequence N B) :
     a.partialSum 0 = 0 := by
   show (accumulate 0 (fun x y => x + y) a (0 : N)).2 = 0
   rw [accumulate_zero]
 
 /-- The sum of the first `succ n` terms is the sum of the first `n` terms
 plus the term with index `n`. -/
-theorem partialSum_succ {N : Type w} [NaturalNumbers N] {X : Type u}
-    [Zero X] [Add X] (a : Sequence N X) (n : N) :
+theorem partialSum_succ {N : Type w} [NaturalNumbers N] [SetModel N]
+    {X : Type u} [SetModel X] [SetModel (N × X)] {B : Set X}
+    [Zero X] [Add X] (a : Sequence N B) (n : N) :
     a.partialSum (succ n) = a.partialSum n + a n := by
   show (accumulate 0 (fun x y => x + y) a (succ n)).2
     = (accumulate 0 (fun x y => x + y) a n).2 + a n
@@ -124,21 +130,24 @@ theorem partialSum_succ {N : Type w} [NaturalNumbers N] {X : Type u}
 
 /-- `a.partialProd n` is the product of the first `n` terms of `a`:
 `a 0 * a 1 * ⋯ * a (n - 1)`. -/
-noncomputable def partialProd {N : Type w} [NaturalNumbers N] {X : Type u}
-    [One X] [Mul X] (a : Sequence N X) (n : N) : X :=
+noncomputable def partialProd {N : Type w} [NaturalNumbers N] [SetModel N]
+    {X : Type u} [SetModel X] [SetModel (N × X)] {B : Set X}
+    [One X] [Mul X] (a : Sequence N B) (n : N) : X :=
   (accumulate 1 (fun x y => x * y) a n).2
 
 /-- The product of no terms is `1`. -/
-theorem partialProd_zero {N : Type w} [NaturalNumbers N] {X : Type u}
-    [One X] [Mul X] (a : Sequence N X) :
+theorem partialProd_zero {N : Type w} [NaturalNumbers N] [SetModel N]
+    {X : Type u} [SetModel X] [SetModel (N × X)] {B : Set X}
+    [One X] [Mul X] (a : Sequence N B) :
     a.partialProd 0 = 1 := by
   show (accumulate 1 (fun x y => x * y) a (0 : N)).2 = 1
   rw [accumulate_zero]
 
 /-- The product of the first `succ n` terms is the product of the first
 `n` terms times the term with index `n`. -/
-theorem partialProd_succ {N : Type w} [NaturalNumbers N] {X : Type u}
-    [One X] [Mul X] (a : Sequence N X) (n : N) :
+theorem partialProd_succ {N : Type w} [NaturalNumbers N] [SetModel N]
+    {X : Type u} [SetModel X] [SetModel (N × X)] {B : Set X}
+    [One X] [Mul X] (a : Sequence N B) (n : N) :
     a.partialProd (succ n) = a.partialProd n * a n := by
   show (accumulate 1 (fun x y => x * y) a (succ n)).2
     = (accumulate 1 (fun x y => x * y) a n).2 * a n

@@ -2,8 +2,8 @@ import Aim.Algebra.Theorems.Divisibility
 import Aim.Algebra.Theorems.Field
 import Aim.NumberSystems.NaturalNumbers.Theorems.Division
 import Aim.NumberSystems.NaturalNumbers.Theorems.GCD
-import Aim.Analysis.Sequences.FiniteSequences
-import Aim.Analysis.Sequences.Progressions
+import Aim.Sequences.FiniteSequences
+import Aim.Sequences.Progressions
 import Aim.NumberSystems.NaturalNumbers.Constructions.LeanNat.Satisfies.NaturalNumbers
 
 /-! Checks for divisibility, the primes, division with a remainder, the
@@ -148,26 +148,26 @@ example {N : Type u} [Aim.NaturalNumbers N] (a b d : N) (h : IsGCD a b d) :
 
 -- ## Sequences: finite sequences and the first terms
 
-example {N : Type u} [Aim.NaturalNumbers N] (a : Sequence N N) (m k : N)
-    (h : k < m) : a.firstTerms m ⟨k, h⟩ = a k := by
+example {N : Type u} [Aim.NaturalNumbers N] (a : Sequence N (Aim.Set.univ : Aim.Set N)) (m k : N)
+    (h : k < m) : ((a.firstTerms m).toSubtype ⟨k, Aim.Set.mem_setOf_iff.mpr h⟩).val = a k := by
   rfl
 
 example {N : Type u} [Aim.NaturalNumbers N] (m : N)
-    (b : FiniteSequence N m N) (k : N) (h : k < m) : N :=
-  b ⟨k, h⟩
+    (b : FiniteSequence N m (Aim.Set.univ : Aim.Set N)) (k : N) (h : k < m) : N :=
+  (b.toSubtype ⟨k, Aim.Set.mem_setOf_iff.mpr h⟩).val
 
 -- The sum of the first term alone is `0 + a 0`, by the two equations.
-example {N : Type u} [Aim.NaturalNumbers N] (a : Sequence N N) :
+example {N : Type u} [Aim.NaturalNumbers N] (a : Sequence N (Aim.Set.univ : Aim.Set N)) :
     a.partialSum (succ 0) = 0 + a 0 := by
   rw [Aim.Sequence.partialSum_succ, Aim.Sequence.partialSum_zero]
 
-example {N : Type u} [Aim.NaturalNumbers N] (a : Sequence N N) :
+example {N : Type u} [Aim.NaturalNumbers N] (a : Sequence N (Aim.Set.univ : Aim.Set N)) :
     a.partialProd (succ 0) = 1 * a 0 := by
   rw [Aim.Sequence.partialProd_succ, Aim.Sequence.partialProd_zero]
 
 -- The sum is written for a sequence in any type with `0` and `+`.
 example {N : Type u} [Aim.NaturalNumbers N] {F : Type u} [Aim.Field F]
-    (a : Sequence N F) (n : N) :
+    (a : Sequence N (Aim.Set.univ : Aim.Set F)) (n : N) :
     a.partialSum (succ n) = a.partialSum n + a n := by
   exact Aim.Sequence.partialSum_succ a n
 
@@ -175,12 +175,12 @@ example {N : Type u} [Aim.NaturalNumbers N] {F : Type u} [Aim.Field F]
 
 -- The sequence `c, c + d, c + 2d, …` is arithmetic.
 example {N : Type u} [Aim.NaturalNumbers N] (c d : N) :
-    Sequence.IsArithmetic (fun n : N => c + n * d) := by
+    Sequence.IsArithmetic (Aim.Function.ofLean fun n : N => c + n * d) := by
   exact ⟨c, d, fun _ => rfl⟩
 
 -- The sequence `c, c r, c r², …` is geometric.
 example {N : Type u} [Aim.NaturalNumbers N] (c r : N) :
-    Sequence.IsGeometric (fun n : N => c * r ^ n) := by
+    Sequence.IsGeometric (Aim.Function.ofLean fun n : N => c * r ^ n) := by
   exact ⟨c, r, fun _ => rfl⟩
 
 -- ## What the two equations of the sum depend on

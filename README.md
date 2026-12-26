@@ -143,7 +143,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/NumberSystems/NaturalNumbers/Satisfies/AddCancelCommMonoid.lean`](Aim/NumberSystems/NaturalNumbers/Satisfies/AddCancelCommMonoid.lean) and [`Aim/NumberSystems/NaturalNumbers/Satisfies/CommMonoid.lean`](Aim/NumberSystems/NaturalNumbers/Satisfies/CommMonoid.lean) — The monoids `(N, 0, +)` and `(N, 1, ·)`, each as a certificate and as a tuple.
    - [`Aim/NumberSystems/NaturalNumbers/NaturalNumbersAggregator.lean`](Aim/NumberSystems/NaturalNumbers/NaturalNumbersAggregator.lean) and [`Aim/NumberSystems/NumberSystemsAggregator.lean`](Aim/NumberSystems/NumberSystemsAggregator.lean) — Aggregators.
    - [`Aim/NumberSystems/READINGS.MD`](Aim/NumberSystems/READINGS.MD) — Reading guide: Landau for the natural numbers, Feferman for the number systems.
-   - [`Aim/Sequences/Interface/SequenceIn.lean`](Aim/Sequences/Interface/SequenceIn.lean) — `SequenceIn N B`, a sequence in a set, as a `Function` from the natural numbers. In its own folder, after both functions and the natural numbers.
+   - [`Aim/Sequences/`](Aim/Sequences/SequencesAggregator.lean) — `Sequence N B`, a sequence in a set, as a `Function` from the natural numbers; finite sequences, sequences defined by recursion, partial sums and progressions. In its own folder, after both functions and the natural numbers.
    - Design: [`architecture/natural-numbers.md`](architecture/natural-numbers.md). $\mathbb{Z}$, $\mathbb{Q}$ and $\mathbb{R}$ are not started.
    - Planned real-number developments: Dedekind cuts, interval arithmetic, Cauchy sequences, Cantor nested intervals, and dyads. These are deferred; their precise representations and comparison isomorphisms will be developed later against the shared complete-ordered-field interface.
 13. **Proof Theory** (declarations directly in `namespace Aim`; after Ono, *Proof Theory and Algebra in Logic*, chapter 1. Section 1.1 is declared; the three sequent files are placeholders with no declarations yet)
@@ -167,7 +167,6 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/MetricSpaces/Spaces/MetricPointLike.lean`](Aim/MetricSpaces/Spaces/MetricPointLike.lean) — Point functions and pointlike functions (Ó Searcóid, section 1.2). No declarations yet.
    - [`Aim/MetricSpaces/Spaces/MetricIsometries.lean`](Aim/MetricSpaces/Spaces/MetricIsometries.lean) — Isometries of metric spaces (Ó Searcóid, section 1.4). No declarations yet.
    - [`Aim/MetricSpaces/Spaces/SpacesAggregator.lean`](Aim/MetricSpaces/Spaces/SpacesAggregator.lean) — Aggregator.
-   - [`Aim/MetricSpaces/Sequence/Sequence.lean`](Aim/MetricSpaces/Sequence/Sequence.lean) — `MetricSpace.Sequence N X`, a sequence in a metric space, indexed by a system of natural numbers. The definition only; a second definition beside `Sequence` of `Aim/Analysis/Sequences/`, on purpose.
    - [`Aim/MetricSpaces/Sequence/CauchySequence.lean`](Aim/MetricSpaces/Sequence/CauchySequence.lean) — `MetricSpace.IsCauchy`, a Cauchy sequence in a metric space, stated with the distance. The definition only.
    - [`Aim/MetricSpaces/Sequence/SequenceAggregator.lean`](Aim/MetricSpaces/Sequence/SequenceAggregator.lean) — Aggregator.
    - [`Aim/MetricSpaces/MetricSpacesAggregator.lean`](Aim/MetricSpaces/MetricSpacesAggregator.lean) — Aggregator.
@@ -191,7 +190,6 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/BanachSpaces/Spaces/SpacesAggregator.lean`](Aim/BanachSpaces/Spaces/SpacesAggregator.lean) — Aggregator.
    - [`Aim/BanachSpaces/BanachSpacesAggregator.lean`](Aim/BanachSpaces/BanachSpacesAggregator.lean) — Aggregator.
 19. **Real Analysis** (stubs)
-   - [`Aim/Analysis/Sequences/Sequences.lean`](Aim/Analysis/Sequences/Sequences.lean) — `Sequence N X`, a sequence indexed by a system of natural numbers. The definition only; convergence, Monotone Convergence and Bolzano-Weierstrass are not stated yet.
    - [`Aim/Analysis/Sequences/CauchySequences.lean`](Aim/Analysis/Sequences/CauchySequences.lean) — `Sequence.IsCauchy`, a Cauchy sequence in an ordered field, stated with the absolute value. The definition only.
    - [`Aim/Analysis/Sequences/SequencesAggregator.lean`](Aim/Analysis/Sequences/SequencesAggregator.lean) — Aggregator.
    - [`Aim/Analysis/Series.lean`](Aim/Analysis/Series.lean) — Infinite series, Root/Ratio/Comparison tests.

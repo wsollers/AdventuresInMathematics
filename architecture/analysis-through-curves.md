@@ -230,9 +230,8 @@ coordinate spaces and metrics. The first pass on the
 [real line](../Aim/Analysis/RealLine/RealLineAggregator.lean) keeps its
 existing import boundary. The later comparisons are learning goals.
 
-- [Sequences](../Aim/Analysis/Sequences/Sequences.lean) and
-  [metric sequences](../Aim/MetricSpaces/Sequence/Sequence.lean) both
-  abbreviate functions from the project's natural numbers into a type.
+- A [sequence](../Aim/Sequences/Sequences.lean), in analysis and in a metric
+  space, is a `Function` from the project's natural numbers into a set.
 - The [absolute-value](../Aim/Analysis/Sequences/CauchySequences.lean) and
   [metric](../Aim/MetricSpaces/Sequence/CauchySequence.lean) Cauchy
   conditions have separate definitions. Compare them on the real line.

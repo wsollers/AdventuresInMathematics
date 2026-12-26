@@ -678,7 +678,7 @@ Not top to bottom: `abs_sub_abs_le_abs_sub` comes before `abs_abs_sub_abs_le_abs
 509. `NaturalNumbers.IsLCM.unique`, line 121
 510. `NaturalNumbers.mul_eq_mul_of_isGCD_of_isLCM`, line 126
 
-### [Sequences/Progressions](../Aim/Analysis/Sequences/Progressions.lean) (6)
+### [Sequences/Progressions](../Aim/Sequences/Progressions.lean) (6)
 
 `Sequence.partialSum_geometric_of_ratio_one` wants `NaturalNumbers.one_pow` of `Exponentiation`, which this file does not import.
 

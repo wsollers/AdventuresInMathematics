@@ -151,12 +151,13 @@ def ofLean (f : X → Y) : Function (Set.univ : Set X) (Set.univ : Set Y) :=
             exact (Set.mem_setOf_iff.mp hy).trans (Set.mem_setOf_iff.mp hz).symm)
         (fun x => ⟨f x.val, Set.mem_univ⟩) (fun _ => Set.mem_setOf_iff.mpr rfl)
 
-/-- Ordinary application on whole types. For a specified subset use
-`f.toSubtype ⟨x, hx⟩` to retain the proof that the output belongs to B. -/
-def toLean (f : Function (Set.univ : Set X) (Set.univ : Set Y)) (x : X) : Y :=
+/-- Ordinary application when the source is a whole type. Use
+`f.toSubtype ⟨x, hx⟩` for a specified source, or to retain the proof that the
+output belongs to B. -/
+def toLean (f : Function (Set.univ : Set X) B) (x : X) : Y :=
     (f.toSubtype ⟨x, Set.mem_univ⟩).val
 
-instance : CoeFun (Function (Set.univ : Set X) (Set.univ : Set Y))
+instance : CoeFun (Function (Set.univ : Set X) B)
     (fun _ => X → Y) := ⟨toLean⟩
 
 /-- Use a global rule on A with target B. The graph forgets all other inputs. -/

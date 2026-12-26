@@ -117,7 +117,7 @@ numbers in the table are kept. Notes Q579 and Q597.
 | 5 | [NaturalNumbers/Theorems/Division](../Aim/NumberSystems/NaturalNumbers/Theorems/Division.lean) | 6 | 4 |
 | 6 | [NaturalNumbers/Theorems/LowestTerms](../Aim/NumberSystems/NaturalNumbers/Theorems/LowestTerms.lean) | 4 | 4 |
 | 7 | [NaturalNumbers/Theorems/GCD](../Aim/NumberSystems/NaturalNumbers/Theorems/GCD.lean) | 7 | 6 |
-| 8 | [Analysis/Sequences/Progressions](../Aim/Analysis/Sequences/Progressions.lean) | 6 | `Recursion`; do it after 3, see the gaps |
+| 8 | [Sequences/Progressions](../Aim/Sequences/Progressions.lean) | 6 | `Recursion`; do it after 3, see the gaps |
 | 9 | [Analysis/Calculus/Calculus](../Aim/Analysis/Calculus/Calculus.lean) | 1 | 3, `Field`, `SquareRoot` |
 
 ### Metalanguage
@@ -189,7 +189,7 @@ For each, add the import or prove the step in place.
 |---|---|---|---|
 | `Set.Finite.sUnion` | `SetTheory/Theorems/Finite` | `Set.sUnion_empty` | `SetTheory/Theorems/Indexed` |
 | `lt_abs`, `le_abs`, `abs_le_max_abs_abs` | `OrderedField/AbsoluteValue/AbsoluteValue` | `lt_max_iff`, `le_max_iff` | `OrderTheory/MinMaxComparisons` |
-| `Sequence.partialSum_geometric_of_ratio_one` | `Analysis/Sequences/Progressions` | `NaturalNumbers.one_pow` | `NaturalNumbers/Theorems/Exponentiation` |
+| `Sequence.partialSum_geometric_of_ratio_one` | `Sequences/Progressions` | `NaturalNumbers.one_pow` | `NaturalNumbers/Theorems/Exponentiation` |
 
 Whether adding each import is free of an import cycle was not checked.
 
