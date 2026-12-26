@@ -31877,3 +31877,27 @@ that the relations on a set form a monoid under composition. Numbers 103 and
 the Peano axioms, so numbers 103 and 116 do not need the parts before them.
 
 **Status.** The list is written. No proof was written.
+
+### Q622. Where a sequence goes, as a kind of function (26 December 2026)
+
+His words: "We need to add Sequence as a Specialization of function in an
+appropriate place. This has a chance of circularity so the location is
+omportant".
+
+**The trouble.** A sequence needs functions and the natural numbers.
+`Aim/PeanoSystem` already imports functions. So a sequence placed with
+functions would make functions depend on numbers, and numbers on functions.
+
+**The answer.** A folder of its own, `Aim/Sequences/`, after both.
+`SequenceIn N B` is `Function (Set.univ : Set N) B`: a sequence in the set `B`.
+
+**Circularity in the mathematics.** The natural numbers are given by the Peano
+axioms, which use no sequence. The recursion theorem is still open, and the
+plan in its file uses closed relations, not sequences. Keep it so: sequences
+are usually defined by recursion, so recursion may not be proved from them.
+
+**Already there.** `Sequence N X` in analysis and `MetricSpace.Sequence N X`
+are both the Lean arrow `N → X`. They were not changed.
+
+**Status.** Written and built. Open: whether the general sequence files move
+out of analysis, since `Divisibility.lean` already imports one of them.

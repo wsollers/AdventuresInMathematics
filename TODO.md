@@ -912,6 +912,25 @@ Listing an item does not authorize work on it in an unrelated task.
   and [Q235–Q241](Aim/Topology/Topology/NOTES.md) record the alternative
   contract and implementation experiments.
 
+## SET-011 — A sequence as a special case of `Function`
+
+- **Status:** done (26 December 2026). Requested by the user: "We need to add
+  Sequence as a Specialization of function in an appropriate place."
+- **Completion condition:** a sequence is defined from the project's
+  `Function`, in a place that nothing below it needs, and it compiles.
+- **Evidence:** [SequenceIn](Aim/Sequences/Interface/SequenceIn.lean) and its
+  [checks](validation/lean/Sequences.lean); `lake build` and
+  `python scripts/check_conventions.py` pass. No theorem and no proof hole.
+- **Place:** a new folder `Aim/Sequences/`, after functions and the natural
+  numbers. The file gives the reason.
+- **Claude's choices, not decided by the user:** the name `SequenceIn`, since
+  `Sequence` is taken by [the Lean arrow](Aim/Analysis/Sequences/Sequences.lean);
+  the folder; leaving the two existing definitions as they are.
+- **Not decided:** whether the general files of `Aim/Analysis/Sequences/`
+  move to `Aim/Sequences/`. Today
+  [Divisibility](Aim/NumberSystems/NaturalNumbers/Theorems/Divisibility.lean),
+  a file about the natural numbers, imports `PartialSums` from analysis.
+
 ## SET-007 — Discover set laws and specialized operations by namespace
 
 - **Status:** done (20 December 2026).
