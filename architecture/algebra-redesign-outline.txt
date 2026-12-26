@@ -4,7 +4,7 @@ ALGEBRA REDESIGN
 
     Study checkpoint
         BareSet, PointedSet and the empty Magma namespace remain in place.
-        Function, Mapping and MonoidData support the natural addition tuple.
+        Function, Mapping and PointedMagmaData support the natural addition tuple.
         Laws of composition, translations, induced and quotient laws are in
         Aim/Algebra/Operations. The magma hierarchy remains to be written.
         The status labels below describe the prototype before parking.
@@ -380,7 +380,7 @@ ALGEBRA REDESIGN
 12  DECISIONS TO REVIEW
 
     A   How does the tuple name its carrier?
-            Whole type N        MonoidData.ofTuple ⟨N, 0, (· + ·)⟩    [Lean]
+            Whole type N        PointedMagmaData.ofTuple ⟨N, 0, (· + ·)⟩  [Lean]
             Tuple conversions   ofTuple and toTuple                   [Lean]
             Lean functions      ofLean and toLean                     [Lean]
             Specified subsets

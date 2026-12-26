@@ -1,5 +1,5 @@
 import Aim.Algebra.Elements.ElementsAggregator
-import Aim.Algebra.Structures.MonoidData
+import Aim.Algebra.Structures.PointedMagmaData
 
 /-! Checks for the special elements of `Aim/Algebra/Elements`, on the natural
 numbers with addition and with multiplication. These check definitions, not
@@ -55,10 +55,13 @@ example : ¬ (multiplication Nat).IsLeftCancellable 0 := by
 
 -- ## The distinguished element is data, and its property a certificate
 
-example : (MonoidData.ofTuple ⟨Nat, 0, (· + ·)⟩).op.IsIdentity
-    (MonoidData.ofTuple ⟨Nat, 0, (· + ·)⟩).distinguishedElement := by
+example : (PointedMagmaData.ofTuple ⟨Nat, 0, (· + ·)⟩).IsUnital := by
   exact ⟨Nat.zero_add, Nat.add_zero⟩
 
-example : (MonoidData.ofTuple ⟨Nat, 1, (· * ·)⟩).op.IsIdentity
-    (MonoidData.ofTuple ⟨Nat, 1, (· * ·)⟩).distinguishedElement := by
+example : (PointedMagmaData.ofTuple ⟨Nat, 1, (· * ·)⟩).IsUnital := by
   exact ⟨Nat.one_mul, Nat.mul_one⟩
+
+/-- The subtraction tuple is a pointed magma and is not unital: 0 - 1 = 0. -/
+example : ¬ (PointedMagmaData.ofTuple ⟨Nat, 0, (· - ·)⟩).IsUnital := by
+  intro zero_identity
+  exact absurd (show 0 - 1 = 1 from zero_identity.1 1) (by decide)

@@ -9,7 +9,7 @@ import Aim.Algebra.Structures.BareSet
 import Aim.Algebra.Structures.PointedSet
 import Aim.Algebra.Structures.Magma
 import Aim.Algebra.Structures.Monoid
-import Aim.Algebra.Structures.MonoidData
+import Aim.Algebra.Structures.PointedMagmaData
 import Aim.Algebra.Structures.Group
 import Aim.Algebra.Structures.Semiring
 import Aim.Algebra.Structures.Ring

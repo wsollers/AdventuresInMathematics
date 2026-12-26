@@ -24,7 +24,7 @@ private def doubleStep : Function N N := step.comp step
 #guard doubleStep.toLean 4 == 6
 #guard (Mapping.id N) 4 == 4
 
-private abbrev plus : MonoidData := MonoidData.ofTuple ⟨Nat, 0, (· + ·)⟩
+private abbrev plus : PointedMagmaData := PointedMagmaData.ofTuple ⟨Nat, 0, (· + ·)⟩
 #guard plus.distinguishedElement == 0
 #guard plus.op 2 3 == 5
 #guard plus.mapping (2, 3) == 5

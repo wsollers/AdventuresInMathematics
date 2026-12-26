@@ -3,7 +3,7 @@ import Aim.Algebra.Structures.Semiring
 import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Operations.OperationsAggregator
 import Aim.Algebra.Elements.ElementsAggregator
-import Aim.Algebra.Structures.MonoidData
+import Aim.Algebra.Structures.PointedMagmaData
 import Aim.Algebra.Structures.BareSet
 
 /-! Checks for the general laws of a binary operation in
@@ -178,7 +178,7 @@ example : LawOfComposition {C : Set Nat // C ∈ sameParity.classes Set.univ} :=
 
 -- ## The tuple stores the law
 
-example (N : Type u) [Zero N] [Add N] : MonoidData := by
+example (N : Type u) [Zero N] [Add N] : PointedMagmaData := by
   exact ⟨N, 0, (· + ·)⟩
 
 end LawsOfComposition

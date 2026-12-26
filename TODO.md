@@ -1546,6 +1546,9 @@ Listing an item does not authorize work on it in an unrelated task.
   [lean-build.yml](.github/workflows/lean-build.yml) now runs `lake env
   lean tests/PlainAlgebra.lean` after `lake build`. The command exits 0
   here; it has not run on GitHub, because nothing is pushed.
+  Since 26 December 2026 (Notes Q619) the job runs
+  [compile_examples.sh](scripts/compile_examples.sh), which compiles every
+  file under `tests/` and `validation/lean/`.
   **`help?` no longer offers a solver (15 December 2026, Notes Q379),**
   after the user met `aim_sub_order`, "This closes the goal", in his
   own exercise `sub_nonneg`. It suggests single steps only, and in a
@@ -3698,8 +3701,10 @@ Listing an item does not authorize work on it in an unrelated task.
   tuple data, translations, cancellation and maps preserving the operations.
   The natural number examples connect the two operations by distributivity.
 - **Status:** done for the whole-type natural addition tuple.
-  [MonoidData](Aim/Algebra/Structures/MonoidData.lean) stores the carrier,
-  distinguished element and law. The mapping on pairs is computed from the law.
+  [PointedMagmaData](Aim/Algebra/Structures/PointedMagmaData.lean) stores the
+  carrier, distinguished element and law. The mapping on pairs is computed from
+  the law. Until 26 December 2026 it was named `MonoidData`. `M.IsUnital`,
+  `M.IsMonoid` and `M.IsCommutative` are certificates on the one structure.
 - **Operations (26 December 2026).** [Aim/Algebra/Operations](Aim/Algebra/Operations/OperationsAggregator.lean)
   has Bourbaki's law of composition, opposite, induced and quotient laws,
   translations and laws of action. A law on a specified
@@ -3718,7 +3723,7 @@ Listing an item does not authorize work on it in an unrelated task.
   by arity, [model theory](architecture/logic-foundations.md) to distinguish
   the data from the laws they satisfy, and category theory to ask what
   mappings preserve. These are design guides for the algebra.
-- **Agreed declaration.** Use `MonoidData.ofTuple ⟨N, 0, (· + ·)⟩` for
+- **Agreed declaration.** Use `PointedMagmaData.ofTuple ⟨N, 0, (· + ·)⟩` for
   `(N, 0, +)`, following the [metric pairs](Aim/MetricSpaces/Spaces/MetricCoordinateSpaces.lean).
   The [constructor and conversion conventions](architecture/algebra-redesign-notes.md#agreed-declaration-style)
   are implemented for this tuple.

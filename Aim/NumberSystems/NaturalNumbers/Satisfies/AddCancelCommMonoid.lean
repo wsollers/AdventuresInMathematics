@@ -1,5 +1,5 @@
 import Aim.Algebra.Structures.Monoid
-import Aim.Algebra.Structures.MonoidData
+import Aim.Algebra.Structures.PointedMagmaData
 import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
 
 /-!
@@ -45,8 +45,8 @@ instance {N : Type u} [NaturalNumberAddition N] : AddCancelCommMonoid N :=
   { }
 
 /-- The same zero and addition displayed as a tuple. -/
-def naturalAdditiveMonoid (N : Type u) [NaturalNumberAddition N] : MonoidData :=
-  MonoidData.ofTuple ⟨N, 0, (· + ·)⟩
+def naturalAdditiveMonoid (N : Type u) [NaturalNumberAddition N] : PointedMagmaData :=
+  PointedMagmaData.ofTuple ⟨N, 0, (· + ·)⟩
 
 /-- Transfer the existing laws of natural number addition to the tuple. -/
 theorem naturalAdditiveMonoid_isMonoid (N : Type u) [NaturalNumberAddition N] :

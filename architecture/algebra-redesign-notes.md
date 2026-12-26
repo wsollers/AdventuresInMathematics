@@ -41,8 +41,8 @@ numbers the chosen form is
 ```lean
 def naturalAdditiveMonoid
     (N : Type u) [NaturalNumberAddition N] :
-    MonoidData :=
-  MonoidData.ofTuple ⟨N, 0, (· + ·)⟩
+    PointedMagmaData :=
+  PointedMagmaData.ofTuple ⟨N, 0, (· + ·)⟩
 ```
 
 The first entry determines the types of the other two. The constructor
@@ -56,8 +56,9 @@ constructor handles conversion between curried application and the mapping
 on pairs. Supplying a Lean operation should preserve evaluation directly.
 For a general graph, recovery of an evaluator can require choice.
 
-[MonoidData](../Aim/Algebra/Structures/MonoidData.lean) stores the law
-`M.op`. `M.mapping` is Bourbaki's mapping on pairs, computed from it on the
+[PointedMagmaData](../Aim/Algebra/Structures/PointedMagmaData.lean) stores
+the law `M.op`. It is one structure for a pointed magma, a unital magma and a
+monoid, told apart by the certificates `M.IsUnital` and `M.IsMonoid`. `M.mapping` is Bourbaki's mapping on pairs, computed from it on the
 universal sets of `N × N` and `N`. `M.toTuple` recovers the entries. The [natural addition tuple](../Aim/NumberSystems/NaturalNumbers/Satisfies/AddCancelCommMonoid.lean)
 has the original zero and addition by definitional equality. The statement
 `naturalAdditiveMonoid_isMonoid N` asks for associativity and the two identity

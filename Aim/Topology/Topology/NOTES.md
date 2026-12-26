@@ -31803,3 +31803,31 @@ we get to Ring." The backlog entry is ALG-011.
 **Status.** Settled. The theorems are open exercises, except those about the
 identity and the absorbing element that were already proved. Each new
 statement was checked true in a scratch file.
+
+### Q619. Three recommendations on the new algebra (26 December 2026)
+
+He pasted three recommendations, asked for an opinion, and then said:
+"proceed and complete them".
+
+**1. Invertibility and `Mapping`.** The recommended statement was that `a` is
+invertible exactly when left translation by `a` is a bijective mapping. It
+needs the law to be associative and `e` to be its identity. On `{0, 1, 2}`
+with identity 0, `1 ⋆ 2 = 0` and every other product of 1 and 2 equal to 2,
+left translation by 1 is bijective and 1 is not invertible.
+
+The true statement was there already, written with elements. One theorem,
+`Mapping.ofLean_bijective_iff`, joins the two ways of saying "bijective" for
+any Lean function, so no statement about translations is repeated.
+
+**2. Tests in CI.** The workflow listed files one by one, and 23 were
+missing. It now runs `scripts/compile_examples.sh`, which compiles every file
+under `tests/` and `validation/lean/`. A new file needs no change.
+
+**3. `MonoidData`.** The data `(X, e, ⋆)` is a pointed magma, so the structure
+is now `PointedMagmaData`. "Unital" and "monoid" are certificates on it:
+`M.IsUnital`, `M.IsMonoid`, `M.IsCommutative`. The recommended extra names
+`UnitalMagmaData` and `MonoidData` were not added. They would be the same type
+under other names, so `(N, 0, -)` would be accepted as a `MonoidData`.
+
+**Status.** Built. `Mapping.ofLean_bijective_iff` is an open exercise, checked
+true in a scratch file.
