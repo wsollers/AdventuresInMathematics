@@ -1,0 +1,635 @@
+diff --git a/Aim/Functions/FunctionsAggregator.lean b/Aim/Functions/FunctionsAggregator.lean
+index ec9d3c6..845604f 100644
+--- a/Aim/Functions/FunctionsAggregator.lean
++++ b/Aim/Functions/FunctionsAggregator.lean
+@@ -1,4 +1,8 @@
+ import Aim.Functions.Interface.Function
++import Aim.Functions.Constructions.GraphFunction.GraphFunction
++import Aim.Functions.Interface.Map
++import Aim.Functions.Theorems.Map
++import Aim.Functions.Interface.MapOperations
+ import Aim.Functions.Interface.Operation
+ import Aim.Functions.Theorems.Graph
+ import Aim.Functions.Theorems.Image
+@@ -7,10 +11,9 @@ import Aim.Functions.Theorems.Operation
+ /-!
+ # Functions Module Aggregator
+ 
+-Exports the graph of a function and the theorem that the total
+-single-valued relations are exactly the graphs of functions; and the range
+-of a function, the image of a set and the preimage of a set, with their
+-membership lemmas. Also exports a
++Exports ordinary functions, certified graphs and mappings between sets.
++The graph of a function connects the three representations. The total
++single-valued relations are exactly the graphs of functions. Also exports a
+ binary operation read as a relation from pairs to elements, with the
+ theorems that it is total and single-valued.
+ 
+diff --git a/Aim/Functions/Interface/Function.lean b/Aim/Functions/Interface/Function.lean
+index 35d0511..d4f741a 100644
+--- a/Aim/Functions/Interface/Function.lean
++++ b/Aim/Functions/Interface/Function.lean
+@@ -1,4 +1,5 @@
+-import Aim.Relations.Interface.Relation
++import Aim.Relations.Interface.FunctionGraph
++import Aim.Functions.Constructions.LeanFunction.LeanFunction
+ 
+ /-!
+ # Functions
+@@ -20,7 +21,7 @@ project then holds one concept of range, of image and of preimage, shared
+ by relations and functions.
+ 
+ The codomain of `f` is `Y`, the declared target. It is never called the
+-range. The fiber of a point is in the design and is not written yet.
++range. The fiber of a point is the set of inputs giving that value.
+ 
+ Throughout, `X` and `Y` are types, `f` is a function from `X` to `Y`, `A` is
+ a set of elements of `X`, `B` is a set of elements of `Y`, `x` is an element
+@@ -38,7 +39,7 @@ universe u v
+ variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
+ 
+ /-- The graph of `f`: the set of pairs `(x, y)` with `y = f x`. -/
+-def graph (f : X → Y) : Relation X Y :=
++def graph (f : Function X Y) : Relation X Y :=
+   {p | p.2 = f p.1}
+ 
+ /-- The range of `f`: the set of all values `f x`. It is the range of the
+@@ -46,17 +47,47 @@ graph of `f`.
+ 
+ A sequence is a function, so `range a` is the set of terms of the sequence
+ `a`. -/
+-def range [SetModel Y] (f : X → Y) : Set Y :=
++def range [SetModel Y] (f : Function X Y) : Set Y :=
+   (graph f).range
+ 
+ /-- The image of `A` under `f`: the set of all values `f x` with `x ∈ A`.
+ It is the image of `A` under the graph of `f`. -/
+-def image [SetModel X] [SetModel Y] (f : X → Y) (A : Set X) : Set Y :=
++def image [SetModel X] [SetModel Y] (f : Function X Y) (A : Set X) : Set Y :=
+   (graph f).image A
+ 
+ /-- The preimage of `B` under `f`: the set of all `x` with `f x ∈ B`. It is
+ the preimage of `B` under the graph of `f`. -/
+-def preimage [SetModel X] [SetModel Y] (f : X → Y) (B : Set Y) : Set X :=
++def preimage [SetModel X] [SetModel Y] (f : Function X Y) (B : Set Y) : Set X :=
+   (graph f).preimage B
+ 
++def fiber [SetModel X] (f : Function X Y) (y : Y) : Set X := (graph f).fiber y
++
++def Injective (f : Function X Y) : Prop := (graph f).Injective
++def Surjective (f : Function X Y) : Prop := (graph f).Surjective
++def Bijective (f : Function X Y) : Prop := Injective f ∧ Surjective f
++
++variable [SetModel X] [SetModel Y]
++
++/-- Evidence sufficient to restrict an ordinary rule to a map from A to B. -/
++def MapsTo (f : Function X Y) (A : Set X) (B : Set Y) : Prop :=
++  ∀ x : X, x ∈ A → f x ∈ B
++
++def InjOn (f : Function X Y) (A : Set X) : Prop :=
++  ((graph f).restrictDomain A).Injective
++
++def SurjOn (f : Function X Y) (A : Set X) (B : Set Y) : Prop :=
++  ((graph f).restrictDomain A).SurjectiveOn B
++
++def BijOn (f : Function X Y) (A : Set X) (B : Set Y) : Prop :=
++  MapsTo f A B ∧ InjOn f A ∧ SurjOn f A B
++
++def EqOn (f g : Function X Y) (A : Set X) : Prop :=
++  ∀ x : X, x ∈ A → f x = g x
++
++namespace Function
++
++export Aim (graph range image preimage fiber Injective Surjective Bijective
++  MapsTo InjOn SurjOn BijOn EqOn)
++
++end Function
+ end Aim
+diff --git a/Aim/Functions/Theorems/Graph.lean b/Aim/Functions/Theorems/Graph.lean
+index 254f5a8..41cb599 100644
+--- a/Aim/Functions/Theorems/Graph.lean
++++ b/Aim/Functions/Theorems/Graph.lean
+@@ -68,6 +68,12 @@ theorem graph_injective {f g : X → Y}
+   rw [h] at hx
+   exact mem_graph_iff.mp hx
+ 
++namespace Function
++
++export Aim (mem_graph_iff graph_singleValued graph_total graph_injective)
++
++end Function
++
+ namespace Relation
+ 
+ /-- A relation is total and single-valued exactly when it is the graph of a
+diff --git a/Aim/Functions/Theorems/Image.lean b/Aim/Functions/Theorems/Image.lean
+index 21b6c86..f2018af 100644
+--- a/Aim/Functions/Theorems/Image.lean
++++ b/Aim/Functions/Theorems/Image.lean
+@@ -67,4 +67,9 @@ theorem range_eq_image_univ [SetModel X] [SetModel Y] (f : X → Y) :
+     range f = image f Set.univ := by
+   sorry
+ 
++namespace Function
++
++export Aim (mem_range_iff mem_image_iff mem_preimage_iff range_eq_image_univ)
++
++end Function
+ end Aim
+diff --git a/Aim/Relations/Interface/FunctionGraph.lean b/Aim/Relations/Interface/FunctionGraph.lean
+index cebb645..7944cb7 100644
+--- a/Aim/Relations/Interface/FunctionGraph.lean
++++ b/Aim/Relations/Interface/FunctionGraph.lean
+@@ -25,8 +25,7 @@ output only at the elements of a set `A`. It is the form needed when the
+ inputs are a set and not a whole type, as for a function defined on the
+ carrier set of a Peano system. `R.Total` is `R.TotalOn Set.univ`.
+ 
+-The two mirror properties (no `y` is the output of two inputs; every `y` is
+-an output) are in the design and are not written yet.
++The mirror properties are `Injective` and `SurjectiveOn`.
+ 
+ Throughout, `X` and `Y` are types, `R` is a relation between elements of `X`
+ and elements of `Y`, `A` is a set of elements of `X`, `x` is an element of
+@@ -59,6 +58,20 @@ said about the elements outside `A`. -/
+ def TotalOn [SetModel X] (R : Relation X Y) (A : Set X) : Prop :=
+   ∀ x : X, x ∈ A → ∃ y : Y, (x, y) ∈ R
+ 
++def Injective (R : Relation X Y) : Prop :=
++  ∀ x₁ x₂ : X, ∀ y : Y, (x₁, y) ∈ R → (x₂, y) ∈ R → x₁ = x₂
++
++def Surjective (R : Relation X Y) : Prop :=
++  ∀ y : Y, ∃ x : X, (x, y) ∈ R
++
++def SurjectiveOn [SetModel Y] (R : Relation X Y) (B : Set Y) : Prop :=
++  ∀ y : Y, y ∈ B → ∃ x : X, (x, y) ∈ R
++
++/-- Exactly one output for each input in A, with no pairs outside A ×ˢ B. -/
++def IsFunctionGraph [SetModel X] [SetModel Y] (R : Relation X Y)
++    (A : Set X) (B : Set Y) : Prop :=
++  R ⊆ A ×ˢ B ∧ R.TotalOn A ∧ R.SingleValued
++
+ end Relation
+ 
+ end Aim
+diff --git a/Aim/Relations/Interface/Relation.lean b/Aim/Relations/Interface/Relation.lean
+index 3d44147..53b314f 100644
+--- a/Aim/Relations/Interface/Relation.lean
++++ b/Aim/Relations/Interface/Relation.lean
+@@ -35,7 +35,7 @@ Enderton, p. 44, for the image. The reading guide is
+ 
+ namespace Aim
+ 
+-universe u v
++universe u v w
+ 
+ /-- A relation between elements of `X` and elements of `Y` is a set of
+ ordered pairs. -/
+@@ -83,6 +83,34 @@ preimage. -/
+ def preimage [SetModel X] [SetModel Y] (R : Relation X Y) (B : Set Y) : Set X :=
+   {x | ∃ y : Y, y ∈ B ∧ (x, y) ∈ R}
+ 
++/-- The predicate represented by the set of pairs. -/
++def toPred (R : Relation X Y) (x : X) (y : Y) : Prop := (x, y) ∈ R
++
++/-- Package a Lean predicate as a relation in the selected set model. -/
++def ofPred (r : X → Y → Prop) : Relation X Y := {p | r p.1 p.2}
++
++/-- The inputs related to a given output. -/
++def fiber [SetModel X] (R : Relation X Y) (y : Y) : Set X :=
++  {x | (x, y) ∈ R}
++
++/-- Follow R by Q. A middle element must witness both pairs. -/
++def comp {Z : Type w} [SetModel (Y × Z)] [SetModel (X × Z)]
++    (Q : Relation Y Z) (R : Relation X Y) : Relation X Z :=
++  {p | ∃ y : Y, (p.1, y) ∈ R ∧ (y, p.2) ∈ Q}
++
++/-- The identity relation, or diagonal, on A. -/
++def id [SetModel X] [SetModel (X × X)] (A : Set X) : Relation X X :=
++  {p | p.1 ∈ A ∧ p.1 = p.2}
++
++def restrictDomain [SetModel X] (R : Relation X Y) (A : Set X) : Relation X Y :=
++  {p ∈ R | p.1 ∈ A}
++
++def restrictRange [SetModel Y] (R : Relation X Y) (B : Set Y) : Relation X Y :=
++  {p ∈ R | p.2 ∈ B}
++
++def restrictTo [SetModel X] [SetModel (X × X)] (R : Relation X X) (A : Set X) :
++    Relation X X := R ∩ (A ×ˢ A)
++
+ end Relation
+ 
+ end Aim
+diff --git a/Aim/Relations/RelationsAggregator.lean b/Aim/Relations/RelationsAggregator.lean
+index 7f7bc6c..244c6a4 100644
+--- a/Aim/Relations/RelationsAggregator.lean
++++ b/Aim/Relations/RelationsAggregator.lean
+@@ -11,7 +11,8 @@ import Aim.Relations.Product.ProductAggregator
+ Exports the type of relations (a relation is a set of ordered pairs); the
+ domain, the range and the converse of a relation, and the image and the
+ preimage of a set under a relation, with their lemmas; and
+-single-valued relations, total relations and relations total on a set.
++composition, identity, restrictions, fibers and the conditions for a
++relation to represent a mapping between two sets.
+ 
+ Also exports two subfolders, each holding one placeholder file with no
+ declarations (added on 18 December 2026 at the user's word):
+diff --git a/Aim/Relations/Theorems/Relation.lean b/Aim/Relations/Theorems/Relation.lean
+index 425d018..4efbe25 100644
+--- a/Aim/Relations/Theorems/Relation.lean
++++ b/Aim/Relations/Theorems/Relation.lean
+@@ -21,7 +21,7 @@ for the image.
+ namespace Aim
+ namespace Relation
+ 
+-universe u v
++universe u v w
+ 
+ variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
+ 
+@@ -331,5 +331,22 @@ theorem mem_relation [SetModel X] [SetModel Y] [SetModel (Y × X)] (R : Relation
+ 
+     exact mem_preimage_iff
+ 
++theorem mem_id_iff [SetModel X] [SetModel (X × X)] {A : Set X} {x y : X} :
++    (x, y) ∈ Relation.id A ↔ x ∈ A ∧ x = y := by
++  exact Set.mem_setOf_iff
++
++theorem mem_comp_iff {Z : Type w} [SetModel (Y × Z)] [SetModel (X × Z)]
++    {Q : Relation Y Z} {R : Relation X Y} {x : X} {z : Z} :
++    (x, z) ∈ Q.comp R ↔ ∃ y : Y, (x, y) ∈ R ∧ (y, z) ∈ Q := by
++  exact Set.mem_setOf_iff
++
++theorem mem_fiber_iff [SetModel X] {R : Relation X Y} {x : X} {y : Y} :
++    x ∈ R.fiber y ↔ (x, y) ∈ R := by
++  exact Set.mem_setOf_iff
++
++theorem mem_ofPred_iff {r : X → Y → Prop} {x : X} {y : Y} :
++    (x, y) ∈ ofPred r ↔ r x y := by
++  exact Set.mem_setOf_iff
++
+ end Relation
+ end Aim
+diff --git a/Aim/Functions/Constructions/GraphFunction/GraphFunction.lean b/Aim/Functions/Constructions/GraphFunction/GraphFunction.lean
+new file mode 100644
+index 0000000..c115d67
+--- /dev/null
++++ b/Aim/Functions/Constructions/GraphFunction/GraphFunction.lean
+@@ -0,0 +1,73 @@
++import Aim.Functions.Theorems.Graph
++
++/-! # Functions represented by sets of pairs
++
++Only total, single-valued relations can be evaluated on every input.
++Extracting the unique output from existence uses classical choice.
++-/
++
++namespace Aim
++
++universe u v
++
++structure GraphFunction (X : Type u) (Y : Type v) [SetModel (X × Y)] where
++  graph : Relation X Y
++  total : graph.Total
++  singleValued : graph.SingleValued
++
++variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
++
++namespace GraphFunction
++
++def ofFunction (f : Function X Y) : GraphFunction X Y :=
++  ⟨Aim.graph f, graph_total f, graph_singleValued f⟩
++
++noncomputable def toFun (f : GraphFunction X Y) (x : X) : Y :=
++  Classical.choose (f.total x)
++
++noncomputable instance : CoeFun (GraphFunction X Y) (fun _ => X → Y) := ⟨toFun⟩
++
++theorem apply_mem (f : GraphFunction X Y) (x : X) : (x, f x) ∈ f.graph := by
++  exact Classical.choose_spec (f.total x)
++
++theorem mem_graph_iff {f : GraphFunction X Y} {x : X} {y : Y} :
++    (x, y) ∈ f.graph ↔ y = f x := by
++  constructor
++  · intro h
++    exact f.singleValued x y (f x) h (f.apply_mem x)
++  · intro h
++    rw [h]
++    exact f.apply_mem x
++
++theorem ofFunction_apply (f : Function X Y) (x : X) : ofFunction f x = f x := by
++  exact Aim.mem_graph_iff.mp ((ofFunction f).apply_mem x)
++
++theorem ext {f g : GraphFunction X Y} (h : ∀ x, f x = g x) : f = g := by
++  have he : f.graph = g.graph := by
++    apply Set.ext
++    intro p
++    rw [mem_graph_iff, mem_graph_iff, h]
++  cases f
++  cases g
++  cases he
++  rfl
++
++noncomputable instance : FunctionInterface X Y (GraphFunction X Y) where
++  apply := toFun
++  ofRule := ofFunction
++  apply_ofRule := ofFunction_apply
++  ext := ext
++
++end GraphFunction
++
++namespace Relation
++
++/-- Retain the pairs and the two certificates. -/
++def toGraphFunction (R : Relation X Y) (ht : R.Total) (hs : R.SingleValued) :
++    GraphFunction X Y := ⟨R, ht, hs⟩
++
++noncomputable def toFunction (R : Relation X Y) (ht : R.Total) (hs : R.SingleValued) :
++    Function X Y := (R.toGraphFunction ht hs).toFun
++
++end Relation
++end Aim
+diff --git a/Aim/Functions/Constructions/LeanFunction/LeanFunction.lean b/Aim/Functions/Constructions/LeanFunction/LeanFunction.lean
+new file mode 100644
+index 0000000..95ab47d
+--- /dev/null
++++ b/Aim/Functions/Constructions/LeanFunction/LeanFunction.lean
+@@ -0,0 +1,18 @@
++import Aim.Functions.Interface.FunctionInterface
++
++/-! # The ordinary Lean function and its certificate -/
++
++namespace Aim
++
++universe u v
++
++/-- The default representation has no wrapper around a Lean arrow. -/
++abbrev Function (X : Type u) (Y : Type v) := X → Y
++
++instance {X : Type u} {Y : Type v} : FunctionInterface X Y (Function X Y) where
++  apply f := f
++  ofRule f := f
++  apply_ofRule _ _ := rfl
++  ext h := funext h
++
++end Aim
+diff --git a/Aim/Functions/Interface/FunctionInterface.lean b/Aim/Functions/Interface/FunctionInterface.lean
+new file mode 100644
+index 0000000..b74c6cb
+--- /dev/null
++++ b/Aim/Functions/Interface/FunctionInterface.lean
+@@ -0,0 +1,22 @@
++/-! # What it means to represent functions between two types -/
++
++namespace Aim
++
++universe u v w
++
++/-- Evaluation and construction from an ordinary rule, with pointwise equality. -/
++class FunctionInterface (X : Type u) (Y : Type v) (F : Type w) where
++  apply : F → X → Y
++  ofRule : (X → Y) → F
++  apply_ofRule : ∀ (f : X → Y) (x : X), apply (ofRule f) x = f x
++  ext : ∀ {f g : F}, (∀ x : X, apply f x = apply g x) → f = g
++
++namespace FunctionInterface
++
++theorem ofRule_apply {X : Type u} {Y : Type v} {F : Type w}
++    [c : FunctionInterface X Y F] (f : F) : c.ofRule (c.apply f) = f := by
++  exact c.ext (c.apply_ofRule (c.apply f))
++
++end FunctionInterface
++
++end Aim
+diff --git a/Aim/Functions/Interface/Map.lean b/Aim/Functions/Interface/Map.lean
+new file mode 100644
+index 0000000..6500696
+--- /dev/null
++++ b/Aim/Functions/Interface/Map.lean
+@@ -0,0 +1,97 @@
++import Aim.Functions.Interface.Function
++import Aim.SetTheory.Theorems.Product
++
++/-! # Mappings between sets
++
++A map stores values only on its domain. Evaluation uses a subtype or a
++membership proof. Composition uses the codomain certificate directly.
++-/
++
++namespace Aim
++
++universe u v w
++
++structure Map {X : Type u} {Y : Type v} [SetModel X] [SetModel Y]
++    (A : Set X) (B : Set Y) where
++  toFun : {x : X // x ∈ A} → Y
++  mapsTo : ∀ x, toFun x ∈ B
++
++variable {X : Type u} {Y : Type v} {Z : Type w}
++  [SetModel X] [SetModel Y] [SetModel Z]
++  {A A' : Set X} {B B' : Set Y} {C : Set Z}
++
++namespace Map
++
++instance : CoeFun (Map A B) (fun _ => {x : X // x ∈ A} → Y) := ⟨toFun⟩
++
++def domain (_φ : Map A B) : Set X := A
++def codomain (_φ : Map A B) : Set Y := B
++
++def eval (φ : Map A B) (x : X) (hx : x ∈ A) : Y := φ ⟨x, hx⟩
++
++def toSubtype (φ : Map A B) (x : {x : X // x ∈ A}) : {y : Y // y ∈ B} :=
++  ⟨φ x, φ.mapsTo x⟩
++
++def ofSubtype (f : {x : X // x ∈ A} → {y : Y // y ∈ B}) : Map A B :=
++  ⟨fun x => (f x).val, fun x => (f x).property⟩
++
++def ofFunction (f : Function X Y) : Map (Set.univ : Set X) (Set.univ : Set Y) :=
++  ⟨fun x => f x.val, fun _ => Set.mem_univ⟩
++
++def toFunction (φ : Map (Set.univ : Set X) (Set.univ : Set Y)) : Function X Y :=
++  fun x => φ.eval x Set.mem_univ
++
++/-- Outside A a caller must supply a default. -/
++noncomputable def extend (φ : Map A B) (d : Y) (x : X) : Y := by
++  classical
++  exact if hx : x ∈ A then φ.eval x hx else d
++
++def id (A : Set X) : Map A A := ⟨Subtype.val, Subtype.property⟩
++
++def inclusion (h : A ⊆ A') : Map A A' := ⟨Subtype.val, fun x => h x.property⟩
++
++def empty (B : Set Y) : Map (∅ : Set X) B :=
++  ⟨fun x => False.elim (Set.notMem_empty x.property),
++   fun x => False.elim (Set.notMem_empty x.property)⟩
++
++def comp (ψ : Map B C) (φ : Map A B) : Map A C :=
++  ⟨fun x => ψ (φ.toSubtype x), fun x => ψ.mapsTo (φ.toSubtype x)⟩
++
++def restrict (φ : Map A B) (h : A' ⊆ A) : Map A' B := φ.comp (inclusion h)
++
++def extendCodomain (φ : Map A B) (h : B ⊆ B') : Map A B' := (inclusion h).comp φ
++
++def cast (hA : A = A') (hB : B = B') (φ : Map A B) : Map A' B' :=
++  hA ▸ hB ▸ φ
++
++variable [SetModel (X × Y)]
++
++/-- Choose the unique output at each point of A. The bound on the graph
++certifies membership in B, including when A is empty. -/
++noncomputable def ofGraph (R : Relation X Y) (h : R.IsFunctionGraph A B) : Map A B where
++  toFun x := Classical.choose (h.2.1 x.val x.property)
++  mapsTo x := (Set.mem_prod_iff.mp (h.1 (Classical.choose_spec (h.2.1 x.val x.property)))).2
++
++def graph (φ : Map A B) : Relation X Y :=
++  {p | ∃ hx : p.1 ∈ A, p.2 = φ.eval p.1 hx}
++
++def range (φ : Map A B) : Set Y := φ.graph.range
++def image (φ : Map A B) (S : Set X) : Set Y := φ.graph.image S
++def preimage (φ : Map A B) (T : Set Y) : Set X := φ.graph.preimage T
++def fiber (φ : Map A B) (y : Y) : Set X := φ.graph.fiber y
++
++def Injective (φ : Map A B) : Prop := φ.graph.Injective
++def Surjective (φ : Map A B) : Prop := φ.range = B
++def Bijective (φ : Map A B) : Prop := φ.Injective ∧ φ.Surjective
++def Extends (ψ : Map A' B') (φ : Map A B) : Prop := φ.graph ⊆ ψ.graph
++
++end Map
++
++/-- A rule with a proof that it carries A into B. -/
++def MapsTo.toMap {f : Function X Y} (h : MapsTo f A B) : Map A B :=
++  ⟨fun x => f x.val, fun x => h x.val x.property⟩
++
++noncomputable def Relation.toMap [SetModel (X × Y)] (R : Relation X Y) (h : R.IsFunctionGraph A B) :
++    Map A B := Map.ofGraph R h
++
++end Aim
+diff --git a/Aim/Functions/Interface/MapOperations.lean b/Aim/Functions/Interface/MapOperations.lean
+new file mode 100644
+index 0000000..ed6d5a5
+--- /dev/null
++++ b/Aim/Functions/Interface/MapOperations.lean
+@@ -0,0 +1,29 @@
++import Aim.Functions.Theorems.Map
++
++/-! # Changing the target of a mapping and reversing a bijection -/
++
++namespace Aim
++namespace Map
++
++universe u v
++
++variable {X : Type u} {Y : Type v} [SetModel X] [SetModel Y]
++  [SetModel (X × Y)] {A : Set X} {B B' : Set Y}
++
++def restrictCodomain (φ : Map A B) (h : φ.range ⊆ B') : Map A B' :=
++  ⟨φ.toFun, fun x => h (φ.eval_mem_range x.val x.property)⟩
++
++def toRange (φ : Map A B) : Map A φ.range :=
++  φ.restrictCodomain (fun ⦃_⦄ hx => hx)
++
++/-- A bijection has exactly one preimage at every point of its codomain. -/
++noncomputable def inverse (φ : Map A B) (h : φ.Bijective) : Map B A :=
++  ofSubtype fun y => Classical.choose (show ∃ x : {x : X // x ∈ A}, φ x = y.val from by
++    have hy : y.val ∈ φ.range := by
++      rw [h.2]
++      exact y.property
++    obtain ⟨x, hx, he⟩ := mem_range_iff.mp hy
++    exact ⟨⟨x, hx⟩, he.symm⟩)
++
++end Map
++end Aim
+diff --git a/Aim/Functions/Theorems/Map.lean b/Aim/Functions/Theorems/Map.lean
+new file mode 100644
+index 0000000..55267b2
+--- /dev/null
++++ b/Aim/Functions/Theorems/Map.lean
+@@ -0,0 +1,89 @@
++import Aim.Functions.Interface.Map
++import Aim.Functions.Theorems.Graph
++import Aim.Relations.Theorems.Relation
++
++/-! # Evaluation, graphs and conversion of mappings -/
++
++namespace Aim
++namespace Map
++
++universe u v w
++
++variable {X : Type u} {Y : Type v} {Z : Type w}
++  [SetModel X] [SetModel Y] [SetModel Z]
++  {A : Set X} {B : Set Y} {C : Set Z}
++
++theorem ext {φ ψ : Map A B} (h : ∀ x hx, φ.eval x hx = ψ.eval x hx) : φ = ψ := by
++  have he : φ.toFun = ψ.toFun := funext fun x => h x.val x.property
++  cases φ
++  cases ψ
++  cases he
++  rfl
++
++theorem toFunction_ofFunction (f : Function X Y) : (ofFunction f).toFunction = f := by
++  rfl
++
++theorem ofFunction_toFunction (φ : Map (Set.univ : Set X) (Set.univ : Set Y)) :
++    ofFunction φ.toFunction = φ := by
++  rfl
++
++theorem comp_eval (ψ : Map B C) (φ : Map A B) (x : X) (hx : x ∈ A) :
++    (ψ.comp φ).eval x hx = ψ.eval (φ.eval x hx) (φ.mapsTo ⟨x, hx⟩) := by
++  rfl
++
++variable [SetModel (X × Y)]
++
++theorem mem_graph_iff {φ : Map A B} {x : X} {y : Y} :
++    (x, y) ∈ φ.graph ↔ ∃ hx : x ∈ A, y = φ.eval x hx := by
++  exact Set.mem_setOf_iff
++
++theorem eval_mem_graph (φ : Map A B) (x : X) (hx : x ∈ A) :
++    (x, φ.eval x hx) ∈ φ.graph := by
++  exact mem_graph_iff.mpr ⟨hx, rfl⟩
++
++theorem graph_isFunctionGraph (φ : Map A B) : φ.graph.IsFunctionGraph A B := by
++  refine ⟨?_, ?_, ?_⟩
++  · intro ⟨x, y⟩ h
++    obtain ⟨hx, rfl⟩ := mem_graph_iff.mp h
++    exact Set.mem_prod_iff.mpr ⟨hx, φ.mapsTo ⟨x, hx⟩⟩
++  · intro x hx
++    exact ⟨φ.eval x hx, φ.eval_mem_graph x hx⟩
++  · intro x y z hy hz
++    obtain ⟨_, rfl⟩ := mem_graph_iff.mp hy
++    obtain ⟨_, rfl⟩ := mem_graph_iff.mp hz
++    rfl
++
++theorem graph_ofGraph (R : Relation X Y) (h : R.IsFunctionGraph A B) :
++    (ofGraph R h).graph = R := by
++  apply Set.ext
++  intro ⟨x, y⟩
++  rw [mem_graph_iff]
++  constructor
++  · rintro ⟨hx, rfl⟩
++    exact Classical.choose_spec (h.2.1 x hx)
++  · intro hxy
++    have hx := (Set.mem_prod_iff.mp (h.1 hxy)).1
++    exact ⟨hx, h.2.2 x y _ hxy (Classical.choose_spec (h.2.1 x hx))⟩
++
++theorem ofGraph_graph (φ : Map A B) : ofGraph φ.graph φ.graph_isFunctionGraph = φ := by
++  apply ext
++  intro x hx
++  have h := (ofGraph φ.graph φ.graph_isFunctionGraph).eval_mem_graph x hx
++  rw [graph_ofGraph] at h
++  exact (mem_graph_iff.mp h).choose_spec
++
++theorem graph_ofFunction (f : Function X Y) : (ofFunction f).graph = Aim.graph f := by
++  apply Set.ext
++  intro ⟨x, y⟩
++  rw [mem_graph_iff, Aim.mem_graph_iff]
++  exact ⟨fun h => h.choose_spec, fun h => ⟨Set.mem_univ, h⟩⟩
++
++theorem mem_range_iff {φ : Map A B} {y : Y} :
++    y ∈ φ.range ↔ ∃ x : X, ∃ hx : x ∈ A, y = φ.eval x hx := by
++  exact Relation.mem_range_iff.trans (exists_congr fun _ => mem_graph_iff)
++
++theorem eval_mem_range (φ : Map A B) (x : X) (hx : x ∈ A) : φ.eval x hx ∈ φ.range := by
++  exact mem_range_iff.mpr ⟨x, hx, rfl⟩
++
++end Map
++end Aim

@@ -9,6 +9,24 @@ compile:
 
 A parked file may import `Aim`. `Aim` never imports a parked file.
 
+## Algebra study drafts
+
+The active starting point is `BareSet`, `PointedSet`, the empty
+`Magma` namespace and `Aim/Algebra/Operations`, which since 26 December 2026
+holds laws of composition and translations written afresh. Use these patches as reading copies, one topic at a
+time. The [design outline](../architecture/algebra-redesign-outline.txt)
+records the broader plan.
+
+1. [LawOfComposition.patch](LawOfComposition.patch) contains the graph
+   correspondence, the two natural-number certificates and their tests.
+2. [FunctionsTranslationsConverse.patch](FunctionsTranslationsConverse.patch)
+   follows the first snapshot. It contains the function interface, both
+   representations, translations, inverse predicates and converse exercises.
+
+The patches include historical backlog changes. Review the relevant hunk
+when revisiting a topic. The older `RelationsFunctionsMaps.patch` is an
+independent draft with overlapping definitions.
+
 ## FormalConceptAnalysis
 
 Parked on 16 December 2026 at the user's word ("Park them"), after the

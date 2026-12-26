@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Laws.Operation
-import Aim.Functions.Theorems.Graph
+import Aim.Relations.Functions.Theorems.Graph
 
 /-!
 # Sketch: a binary operation, its laws, and addition and multiplication
@@ -16,8 +16,8 @@ on 8 December 2026 so that the code is not lost.
 The same day its content was implemented under `Aim/`, with some theorems
 renamed: `Aim/Algebra/Laws/Operation.lean`,
 `Aim/Algebra/Theorems/BinaryOperation.lean`,
-`Aim/Functions/Interface/Operation.lean` and
-`Aim/Functions/Theorems/Operation.lean`. Those files are the ones to cite;
+`Aim/Algebra/Operations/Interface/LawOfComposition.lean` and
+`Aim/Algebra/Operations/Theorems/LawOfComposition.lean`. Those files are the ones to cite;
 this one is kept as the record of the sketch.
 
 To check it:

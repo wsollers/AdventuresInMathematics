@@ -40,7 +40,7 @@ The first seven files. `Successor` and `Recursion` need nothing; `IsPeanoSystem`
 
 8. `orderedPair_eq_iff`, line 22
 
-### [Theorems/Graph](../Aim/Functions/Theorems/Graph.lean) (1)
+### [Theorems/Graph](../Aim/Relations/Functions/Theorems/Graph.lean) (1)
 
 9. `Relation.total_and_singleValued_iff`, line 100
 
@@ -221,7 +221,7 @@ The first seven files. `Successor` and `Recursion` need nothing; `IsPeanoSystem`
 140. `Collection.Covers.trans`, line 80
 141. `Collection.covers_range_iff`, line 88
 
-### [Theorems/Image](../Aim/Functions/Theorems/Image.lean) (4)
+### [Theorems/Image](../Aim/Relations/Functions/Theorems/Image.lean) (4)
 
 142. `mem_range_iff`, line 34
 143. `mem_image_iff`, line 48

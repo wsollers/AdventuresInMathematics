@@ -1,6 +1,6 @@
 import Aim.SetTheory.Theorems.Subset
-import Aim.Functions.Theorems.Graph
-import Aim.Relations.Theorems.FunctionGraph
+import Aim.Relations.Functions.Theorems.Graph
+import Aim.Relations.Relation.Theorems.FunctionGraph
 
 /-! Checks for single-valued and total relations and for the graph of a
 function: what each definition denotes, that the graph is a relation, and
@@ -59,12 +59,12 @@ example : ¬ (∅ : Aim.Relation Nat Nat).Total := by
   exact Aim.Set.notMem_empty hy
 
 -- The relation holding every pair is total.
-example : Aim.Relation.Total (Aim.Set.univ : Aim.Relation Nat Bool) := by
+example : Aim.Graph.Total (Aim.Set.univ : Aim.Relation Nat Bool) := by
   intro x
   exact ⟨true, Aim.Set.mem_univ⟩
 
 -- It is not single-valued: `0` has the two outputs `true` and `false`.
-example : ¬ Aim.Relation.SingleValued (Aim.Set.univ : Aim.Relation Nat Bool) := by
+example : ¬ Aim.Graph.SingleValued (Aim.Set.univ : Aim.Relation Nat Bool) := by
   intro h
   have hEq : true = false := h 0 true false Aim.Set.mem_univ Aim.Set.mem_univ
   exact Bool.noConfusion hEq

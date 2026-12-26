@@ -294,7 +294,7 @@ dependency. The rule below prevents it.
   `MetaSet` becomes a predicate type of the metalanguage's own and logic
   stops importing `Aim/SetTheory`.
 - **Not allowed.** General relations and functions (`Aim/Relations`,
-  `Aim/Functions`, SET-001), cardinality, ordinals, and every number system.
+  `Aim/Relations/Functions`, SET-001), cardinality, ordinals, and every number system.
   Stage 6 adds the relations interface to the list when it starts, for
   accessibility relations.
 - **Natural numbers.** Arities, variable indices and lengths are the host

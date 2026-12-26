@@ -74,6 +74,15 @@ jobs:
           lake env lean tests/SetModel.lean
           lake env lean tests/SetModelConsumers.lean
 
+      - name: Check Lean predicate, graph and relation conversions
+        run: lake env lean validation/lean/RelationConversions.lean
+
+      - name: Check correspondence triples, inverses and declared targets
+        run: lake env lean validation/lean/Correspondence.lean
+
+      - name: Check relations as elements and operands
+        run: lake env lean validation/lean/RelationsOnRelations.lean
+
   validation:
     name: lake build (validation against Mathlib)
     runs-on: ubuntu-latest

@@ -746,7 +746,7 @@ Source: `lra-volume-i, volume-i/book-sets/relations`. 47 items: 10 in the projec
 | def | Relation | in the project | `Relation` |
 | def | Domain of a Relation | in the project | `Relation.domain` |
 | def | Range of a Relation | in the project | `Relation.range` |
-| def | Converse Relation | in the project | `Relation.converse` |
+| def | Converse Relation | in the project | `Graph.inverse` |
 | def | Identity Relation | missing | Needs: composition and identity of relations (SET-001, not written) |
 | def | Composition of Relations | missing | Needs: composition and identity of relations (SET-001, not written) |
 | thm | Associativity of Relation Composition | missing | Needs: composition and identity of relations (SET-001, not written) |
@@ -759,7 +759,7 @@ Source: `lra-volume-i, volume-i/book-sets/relations`. 47 items: 10 in the projec
 | def | Intersection of Relations | partly | A relation is a set of pairs, so this is the set operation |
 | def | Difference of Relations | partly | A relation is a set of pairs, so this is the set operation |
 | def | Complement of a Relation | partly | A relation is a set of pairs, so this is the set operation |
-| thm | Converse Laws for Relation Operations | partly | `converse_converse` (proved), `converse_union` (proof open), `domain_converse` (proof open). Three of the laws |
+| thm | Converse Laws for Relation Operations | partly | `inverse_inverse` (proved), `inverse_union` (proof open), `domain_inverse` (proof open). Three of the laws |
 | thm | Relation Composition and Boolean Operations | missing | Needs: composition and identity of relations (SET-001, not written) |
 | def | Transitive Closure | missing | Needs: composition and identity of relations (SET-001, not written). A closure system: `Collection.generate` would give it |
 | def | Equivalence Closure | missing | Needs: equivalence relations (set aside by you in SET-001) |

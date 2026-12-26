@@ -63,6 +63,11 @@
       "note": "a set of ordered pairs, so uppercase; `R` also names a complete ordered field, never in the same file"
     },
     {
+      "letters": "Γ",
+      "stands_for": "a correspondence",
+      "note": "in relations, the triple (G, A, B) of graph, source and target"
+    },
+    {
       "letters": "x, y, z, a, b, c",
       "stands_for": "an element",
       "note": "elements are lowercase"
@@ -92,6 +97,7 @@
       "stands_for": "a binary operation",
       "note": "`mul` and `add` when two operations are compared"
     },
+    {"letters": "Ω", "stands_for": "a type of operators", "note": "in `Aim/Algebra/Operations`, the type that acts, as Bourbaki writes it; an operator is `α`"},
     {
       "letters": "e, f",
       "stands_for": "an identity element of an operation",
@@ -154,16 +160,16 @@
       "source": "Aim/SetTheory/Product.lean"
     },
     {
-      "standard": "\\operatorname{dom} R,\\ \\operatorname{ran} R",
-      "lean": "R.domain, R.range",
-      "why": "the domain and the range are named in words; in prose the range is also called the image, and the name `image` is kept for `R.image S`; the declared target set is the codomain, never the range",
-      "source": "Aim/Relations/Interface/Relation.lean"
+      "standard": "\\operatorname{dom} G,\\ \\operatorname{ran} G",
+      "lean": "G.domain, G.range",
+      "why": "π₁ G and π₂ G are notations for the domain and the range. The codomain is the declared target",
+      "source": "Aim/Relations/Graph/Interface/Graph.lean"
     },
     {
-      "standard": "R^{-1}",
-      "lean": "R.converse",
-      "why": "⁻¹ is kept for the inverse in a field; the converse of a relation is named in words",
-      "source": "Aim/Relations/Interface/Relation.lean"
+      "standard": "G^{-1}",
+      "lean": "G.inverse",
+      "why": "The inverse of a graph, after Bourbaki. Givant and Tarski call it the converse. The symbol ⁻¹ is reserved for the inverse in a field",
+      "source": "Aim/Relations/Graph/Interface/Graph.lean"
     },
     {
       "standard": "X \\text{ (as a set)}",
@@ -350,6 +356,9 @@
       {"group": "Sets", "symbol": "∆", "name": "symmDiff", "note": "S ∆ T denotes Set.symmDiff S T; binds as ∪ does, so ∩ binds tighter; scoped to Aim"},
       {"group": "Sets", "symbol": "𝒫", "name": "powerset", "note": "𝒫 S denotes Set.powerset S; binds as ⋃₀ does; scoped to Aim"},
       {"group": "Sets", "symbol": "×ˢ", "name": "prod", "note": "A ×ˢ B denotes Set.prod A B, the set of ordered pairs; binds tighter than ∩ and ∪; scoped to Aim"},
+      {"group": "Graphs", "symbol": "π₁", "name": "Graph.domain", "note": "π₁ G is the set of first coordinates, also written G.domain. Scoped to Aim"},
+      {"group": "Graphs", "symbol": "π₂", "name": "Graph.range", "note": "π₂ G is the set of second coordinates, also written G.range. Scoped to Aim"},
+      {"group": "Correspondences", "symbol": "Γ(G, A, B) h", "name": "Correspondence.ofTuple", "note": "h certifies G ⊆ A ×ˢ B. Scoped to Aim. Γ alone is a variable"},
       {"group": "Sets", "symbol": "ᶜ", "name": "compl", "note": "Sᶜ denotes Set.compl S; notation is scoped to Aim"},
       {"group": "Sets", "symbol": "{x | p x}", "name": "setOf", "note": "set-builder; every set operation is defined with it; scoped to Aim"},
       {"group": "Sets", "symbol": "{x ∈ A | p x}", "name": "setOf", "note": "separation; abbreviates {x | x ∈ A ∧ p x}, so its membership lemma is mem_setOf_iff; scoped to Aim"},

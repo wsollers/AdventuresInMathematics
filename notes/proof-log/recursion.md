@@ -303,7 +303,7 @@ These are questions, not decisions.
    [TODO.md](../../TODO.md) has `recursion` proved from a generated set
    (layer 1, proved) and "a total single-valued relation is the graph of a
    function" (layer 2, `Relation.total_and_singleValued_iff` in
-   `Functions/Theorems/Graph.lean`, open). The proof above is Feferman's,
+   `Relations/Functions/Theorems/Graph.lean`, open). The proof above is Feferman's,
    direct. In the layered proof Steps 1 to 3 come from the generated set
    and Step 8 from the graph theorem; Steps 4 to 7 are the same.
 3. **Step 8 chooses.** "Let $g(n)$ be that $x$" takes a function out of

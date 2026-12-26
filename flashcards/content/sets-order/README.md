@@ -8,7 +8,7 @@
 | Order theory | 119 | `Aim/OrderTheory/`, except the two files below |
 | Bounds and extrema | 46 | `Aim/OrderTheory/Bounds/Bounds.lean`, `Completeness.lean` |
 | Intervals and balls | 56 | `Aim/OrderTheory/Intervals.lean`, `Aim/MetricSpaces/Spaces/` |
-| Relations | 51 | `Aim/Relations/`, and the names `Aim/Functions/` defines from them |
+| Relations | 51 | `Aim/Relations/`, and the names `Aim/Relations/Functions/` defines from them |
 
 Sets and Relations already had a "foundations" topic from the ordered-fields
 deck; the new topics follow it. The other three subjects are new and come

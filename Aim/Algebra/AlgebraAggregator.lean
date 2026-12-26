@@ -1,9 +1,15 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
+import Aim.Algebra.Operations.OperationsAggregator
+import Aim.Algebra.Elements.ElementsAggregator
 import Aim.Algebra.Laws.Operation
 import Aim.Algebra.Laws.Ordered
+import Aim.Algebra.Structures.BareSet
+import Aim.Algebra.Structures.PointedSet
+import Aim.Algebra.Structures.Magma
 import Aim.Algebra.Structures.Monoid
+import Aim.Algebra.Structures.MonoidData
 import Aim.Algebra.Structures.Group
 import Aim.Algebra.Structures.Semiring
 import Aim.Algebra.Structures.Ring
@@ -38,7 +44,9 @@ analysis is stated over. The layout was settled with the user on
 
 | Folder | Holds | Today |
 |---|---|---|
-| `Laws/` | one class per law, and one per side where a law has two; the same laws stated for any binary operation | `Operation.lean`: `BinaryOperation` and its general laws (associative, commutative, identity, absorbing element, distributivity); the classes for associativity, commutativity, identity, absorbing element, inverse, distributivity, cancellation; `addition` and `multiplication`. `Ordered.lean`: the order compatible with `+` and `*` |
+| `Operations/` | operations before any structure, after Bourbaki, *Algebra I*, chapter I | `BinaryOperation`, `addition`, `multiplication`; laws of composition, opposite, induced and quotient laws, translations, laws of action. Its aggregator has the page references |
+| `Elements/` | the properties an element can have under one operation | identity, absorbing, idempotent, cancellable and invertible elements |
+| `Laws/` | one class per law, and one per side where a law has two; the same laws stated for any binary operation | `Operation.lean`: the general laws of a `BinaryOperation` (associative, commutative, identity, absorbing element, distributivity); the classes for associativity, commutativity, identity, absorbing element, inverse, distributivity, cancellation. `Ordered.lean`: the order compatible with `+` and `*` |
 | `Structures/` | the bundles of laws | `Monoid.lean`: semigroup, monoid and commutative monoid, written with `+` and with `*`. `Group.lean`: group and abelian group, written with `+` and with `*`, and subtraction. `Semiring.lean`: `CommSemiring`. `Ring.lean`: `CommRing`. `Ordered.lean`: `IsOrderedAddMonoid`, `IsOrderedCancelAddMonoid`, `IsStrictOrderedRing`, the classes that say an order agrees with `+` and `*`. `Field.lean`: `Field`, `OrderedField`, `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
 | `Theorems/` | the lemmas derived from the laws | `Operation`, `BinaryOperation` (the theorems proved once for any operation, and each class as a general law of `addition` or `multiplication`), `Group` (an abelian group has cancellation), `Ordered` (the law of ordered structures that follows from the others), `Field`, `OrderedField/` (split by topic, and `Satisfies/`, what an ordered field satisfies), `AbsoluteValue`, `CompleteOrderedField`, `PositiveCone` |
 
@@ -70,7 +78,7 @@ and the integers as well as for a field.
 rest of the project uses. The positive cone starts from a set of positive
 elements instead; `Theorems/PositiveCone.lean` states that the two agree.
 
-Outside the three folders:
+Outside these folders:
 
 * `Numerals.lean`: what a literal such as `2` means.
 * `Divisibility.lean`: `a ∣ b`, the words divisor, factor and multiple,

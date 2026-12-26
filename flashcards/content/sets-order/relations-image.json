@@ -11,7 +11,7 @@
     "explanation": "Lean name: Relation.image. Suppes writes it R″A (Definition 9, p. 65).",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Interface/Relation.lean",
+      "lean": "Aim/Relations/Relation/Interface/Relation.lean",
       "declaration": "Relation.image"
     },
     "prerequisites": [],
@@ -32,7 +32,7 @@
     "explanation": "Lean name: Relation.preimage.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Interface/Relation.lean",
+      "lean": "Aim/Relations/Relation/Interface/Relation.lean",
       "declaration": "Relation.preimage"
     },
     "prerequisites": [],
@@ -52,7 +52,7 @@
     "back": "The image takes a set $A$ and collects the second terms of the pairs whose first term is in $A$. The range is the set of all second terms.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/Relations/Interface/Relation.lean"
+      "lean": "Aim/Relations/Relation/Interface/Relation.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -72,7 +72,7 @@
     "explanation": "Lean name: Relation.preimage.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Interface/Relation.lean",
+      "lean": "Aim/Relations/Relation/Interface/Relation.lean",
       "declaration": "Relation.preimage"
     },
     "prerequisites": [],
@@ -93,7 +93,7 @@
     "explanation": "Lean name: Relation.mem_image_iff. Suppes, Theorem 34.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.mem_image_iff"
     },
     "prerequisites": [],
@@ -114,7 +114,7 @@
     "explanation": "Lean name: Relation.mem_preimage_iff.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.mem_preimage_iff"
     },
     "prerequisites": [],
@@ -135,7 +135,7 @@
     "explanation": "Lean name: Relation.range_eq_image_univ.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.range_eq_image_univ"
     },
     "prerequisites": [],
@@ -156,7 +156,7 @@
     "explanation": "Lean name: Relation.domain_eq_preimage_univ.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.domain_eq_preimage_univ"
     },
     "prerequisites": [],
@@ -177,7 +177,7 @@
     "explanation": "Lean name: Relation.preimage_eq_image_converse. So each theorem about images gives one about preimages.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.preimage_eq_image_converse"
     },
     "prerequisites": [],
@@ -198,7 +198,7 @@
     "explanation": "Lean name: range. A sequence is a function, so its range is the set of its terms.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Functions/Interface/Function.lean",
+      "lean": "Aim/Relations/Functions/Interface/Function.lean",
       "declaration": "range"
     },
     "prerequisites": [],
@@ -219,7 +219,7 @@
     "explanation": "Lean name: image.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Functions/Interface/Function.lean",
+      "lean": "Aim/Relations/Functions/Interface/Function.lean",
       "declaration": "image"
     },
     "prerequisites": [],
@@ -240,7 +240,7 @@
     "explanation": "Lean name: preimage.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Functions/Interface/Function.lean",
+      "lean": "Aim/Relations/Functions/Interface/Function.lean",
       "declaration": "preimage"
     },
     "prerequisites": [],
@@ -260,7 +260,7 @@
     "back": "Once, on relations. The name for a function is that definition applied to the graph of the function, with one theorem giving the textbook form.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/Functions/Interface/Function.lean"
+      "lean": "Aim/Relations/Functions/Interface/Function.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -280,7 +280,7 @@
     "explanation": "Lean name: mem_range_iff.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Functions/Theorems/Image.lean",
+      "lean": "Aim/Relations/Functions/Theorems/Image.lean",
       "declaration": "mem_range_iff"
     },
     "prerequisites": [],
@@ -301,7 +301,7 @@
     "explanation": "Lean name: mem_image_iff.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Functions/Theorems/Image.lean",
+      "lean": "Aim/Relations/Functions/Theorems/Image.lean",
       "declaration": "mem_image_iff"
     },
     "prerequisites": [],
@@ -322,7 +322,7 @@
     "explanation": "Lean name: mem_preimage_iff. For a relation the preimage says that some output lies in B. A function has one output, so the \"some\" disappears.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Functions/Theorems/Image.lean",
+      "lean": "Aim/Relations/Functions/Theorems/Image.lean",
       "declaration": "mem_preimage_iff"
     },
     "prerequisites": [],
@@ -343,7 +343,7 @@
     "explanation": "Lean name: range_eq_image_univ.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Functions/Theorems/Image.lean",
+      "lean": "Aim/Relations/Functions/Theorems/Image.lean",
       "declaration": "range_eq_image_univ"
     },
     "prerequisites": [],

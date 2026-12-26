@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Theorems.BinaryOperation
-import Aim.Functions.Theorems.Operation
+import Aim.Algebra.Operations.Theorems.LawOfComposition
 import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
 
 /-!
@@ -10,7 +10,8 @@ import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
 
 This is the one file to open to see what the addition of the natural
 numbers is and which general laws it has. `addition N` is the `+` of `N`
-named as a binary operation (`Aim/Algebra/Laws/Operation.lean`). It exists
+named as a binary operation
+(`Aim/Algebra/Operations/Interface/BinaryOperation.lean`). It exists
 for every system of natural numbers because the class
 `NaturalNumberAddition N`, the addition layer of the contract, extends
 `Add N`.

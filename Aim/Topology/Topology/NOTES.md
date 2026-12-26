@@ -2827,7 +2827,7 @@ written out by hand: `UnitInterval F := {x : F // x ∈ Set.Icc 0 1}` and
 `BoundedUnitIntervalFunction F := {f : UnitInterval F → F // BddAbove ..}`.
 Every use then says `f.val x`.
 
-**Our function today.** `Aim/Functions/Interface/Function.lean`: a
+**Our function today.** `Aim/Relations/Functions/Interface/Function.lean`: a
 function from `X` to `Y` is Lean's `f : X → Y`, where `X` and `Y` are
 types. A set cannot stand on either side of the arrow yet.
 
@@ -3078,7 +3078,7 @@ before these sections. Most of what they use is the bare function with
 **His words.** "what does Function look like".
 
 **A function is not a new type.** `f : X → Y` is Lean's function and `f x`
-is its value (the docstring of `Aim/Functions/Interface/Function.lean`).
+is its value (the docstring of `Aim/Relations/Functions/Interface/Function.lean`).
 "Function" is a file of names for things about `f`. Today it has one:
 `graph`.
 
@@ -3454,7 +3454,7 @@ seek". And his identity relation on `ω` is `{⟨n, n⟩ | n ∈ ω}`.
 
 **His words.** "what did I do wrong?"
 
-**The code**, in `Aim/Relations/Theorems/Relation.lean`:
+**The code**, in `Aim/Relations/Relation/Theorems/Relation.lean`:
 
 ```lean
 theorem mem_converse_iff {X : Type u} {Y : Type v} {R : Relation X Y} {x : X} {y : Y} :
@@ -3570,7 +3570,7 @@ proved in both directions.
 
 **His words.** None: he pasted the code as it stood.
 
-**The code**, in `Aim/Relations/Theorems/Relation.lean`:
+**The code**, in `Aim/Relations/Relation/Theorems/Relation.lean`:
 
 ```lean
 theorem converse_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
@@ -3773,7 +3773,7 @@ definitions. It is not a reason to skip the proof by the membership lemma.
 
 **His words.** "How about this one?"
 
-**The code**, as it stands in `Aim/Relations/Theorems/Relation.lean`:
+**The code**, as it stands in `Aim/Relations/Relation/Theorems/Relation.lean`:
 
 ```lean
 theorem converse_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
@@ -3785,7 +3785,7 @@ theorem converse_converse {X : Type u} {Y : Type v} (R : Relation X Y) :
 ```
 
 **The answer.** It is correct and it is the proof to keep.
-`lake build Aim.Relations.Theorems.Relation` succeeds with no `sorry` in
+`lake build Aim.Relations.Relation.Theorems.Relation` succeeds with no `sorry` in
 the file, and the conventions check passes.
 
 **What each line does.**
@@ -3817,7 +3817,7 @@ are done.
 
 **His words.** None; he pasted the first half of the proof.
 
-**The code**, for `Aim/Relations/Theorems/FunctionGraph.lean` (the file on
+**The code**, for `Aim/Relations/Relation/Theorems/FunctionGraph.lean` (the file on
 disk still has `sorry`):
 
 ```lean
@@ -4367,7 +4367,7 @@ has more data than the parent. `Domain X` would have no more data than
 `Set X`, so there is nothing to extend with.
 
 **Afterwards (Q84 to Q86).** He asked: "Can you put my Relation.lean back
-to correct." `Aim/Relations/Interface/Relation.lean` was restored to its
+to correct." `Aim/Relations/Relation/Interface/Relation.lean` was restored to its
 committed text (`Relation X Y`, `domain : Set X`, `range : Set Y`); the
 only uncommitted change in it was the `Domain`/`Range` trial. The
 relations and functions aggregators build and the conventions check
@@ -4590,7 +4590,7 @@ not settled; that file is his.
 **His words.** "Add 3 more Relation Theorems to do while we work on this.
 What is the first part of Vectors going in"
 
-**The three, added to `Aim/Relations/Theorems/Relation.lean` with holes.**
+**The three, added to `Aim/Relations/Relation/Theorems/Relation.lean` with holes.**
 
 | Name | Statement | New for him |
 |---|---|---|
@@ -9375,7 +9375,7 @@ returns a set, which is the simpler design and needs no conversion.
 **His words.** "Well to save work i think we add range image etc to
 relation. What are the defs were using,?"
 
-**Written today** (`Aim/Relations/Interface/`, `Aim/Functions/Interface/`):
+**Written today** (`Aim/Relations/Relation/Interface/`, `Aim/Relations/Functions/Interface/`):
 
 ```lean
 abbrev Relation (X : Type u) (Y : Type v) : Type (max u v) := Set (X × Y)
@@ -9445,18 +9445,18 @@ preserves suprema"; `A + B` is the image of `A ×ˢ B` under addition.
 
 **Written.**
 
-- `Aim/Relations/Interface/Relation.lean`: `Relation.image`,
+- `Aim/Relations/Relation/Interface/Relation.lean`: `Relation.image`,
   `Relation.preimage`.
-- `Aim/Functions/Interface/Function.lean`: `range f`, `image f A`,
+- `Aim/Relations/Functions/Interface/Function.lean`: `range f`, `image f A`,
   `preimage f B`, each the relation's definition applied to `graph f`.
 
 **Stated as holes for him**, each proved in a scratch file first, so each
 is provable as written:
 
-- `Aim/Relations/Theorems/Relation.lean`: `mem_image_iff`,
+- `Aim/Relations/Relation/Theorems/Relation.lean`: `mem_image_iff`,
   `mem_preimage_iff`, `range_eq_image_univ`, `domain_eq_preimage_univ`,
   `preimage_eq_image_converse`.
-- `Aim/Functions/Theorems/Image.lean` (new): `mem_range_iff`,
+- `Aim/Relations/Functions/Theorems/Image.lean` (new): `mem_range_iff`,
   `mem_image_iff`, `mem_preimage_iff`, `range_eq_image_univ`.
 
 **Names.** The set arguments are `A` (inputs) and `B` (outputs), to match
@@ -11051,7 +11051,7 @@ with `IsLTIffLENotLE.lt_iff_le_not_le` and taking `.2`. Verified:
     exact hIm
 ```
 
-in `Relation.mem_image_iff` (`Aim/Relations/Theorems/Relation.lean:249`).
+in `Relation.mem_image_iff` (`Aim/Relations/Relation/Theorems/Relation.lean:249`).
 
 **Answer.** Yes: `rfl`. It is in Lean itself, not Mathlib. On a goal
 `P ↔ Q` it succeeds when `P` and `Q` unfold to the same statement; the
@@ -11124,7 +11124,7 @@ in `Bounds.lean`, `mem_domain_iff` and `mem_range_iff` in
 
 **His question:** "How do i get to say the trivial x in universe:
 `have xInU := Set.mem_univ x`". (He is in
-`Aim/Relations/Theorems/Relation.lean`, where `range_eq_image_univ` at
+`Aim/Relations/Relation/Theorems/Relation.lean`, where `range_eq_image_univ` at
 line 269 is next.)
 
 **The error** (reproduced in scratch, `MemUniv.lean`):
@@ -11359,7 +11359,7 @@ the closing line left to him.
 ### Q218. `domain_eq_preimage_univ`: "(kernel) invalid projection `hpiu.1`" (12 December 2026)
 
 **His question:** "help : (kernel) invalid projection `hpiu.1`", lines
-279 to 297 of `Aim/Relations/Theorems/Relation.lean`. The second bullet:
+279 to 297 of `Aim/Relations/Relation/Theorems/Relation.lean`. The second bullet:
 
 ```lean
     intro hpiu
@@ -11418,7 +11418,7 @@ the file on disk is his to save and build.
 ### Q219. "we don't have a `rw [mem_relation_iff]`???" (12 December 2026)
 
 **His question:** in `preimage_eq_image_converse`
-(`Aim/Relations/Theorems/Relation.lean:300`), second bullet, he wrote
+(`Aim/Relations/Relation/Theorems/Relation.lean:300`), second bullet, he wrote
 `rw [mem_relation_iff] at hic` and there is no such lemma.
 
 **Answer.** There is none, and there cannot be one. A membership lemma
@@ -11795,7 +11795,7 @@ The naming pattern `mem_<set>_iff` is doing the job a bundle would.
 
 **His message:** "I leave proof of mem_relation to you the rest are
 proven: mem_relation". He wrote the statement of Q221 into
-`Aim/Relations/Theorems/Relation.lean` with `sorry`.
+`Aim/Relations/Relation/Theorems/Relation.lean` with `sorry`.
 
 **Done.** The proof, in his bullet style, one bullet for each of the
 five parts:
@@ -11824,7 +11824,7 @@ five parts:
 names the variables, and what is left is the existing lemma word for
 word.
 
-**Verified.** `lake build Aim.Relations.Theorems.Relation` succeeds;
+**Verified.** `lake build Aim.Relations.Relation.Theorems.Relation` succeeds;
 `python scripts/check_conventions.py` passes (249 files, 7 rules).
 `python scripts/proof_status.py`: Relations 17 of 20 (85.0%), project
 566 of 939 (60.3%).
@@ -11857,9 +11857,9 @@ this order of dependency.
 
 | Order | File | Holes |
 |---|---|---|
-| 1 | `Aim/Relations/Theorems/Relation.lean` | `range_union` (187), `domain_converse` (221), `converse_union` (236) |
-| 2 | `Aim/Functions/Theorems/Image.lean` | `mem_range_iff` (36), `mem_image_iff` (42), `mem_preimage_iff` (51), `range_eq_image_univ` (56) |
-| 3 | `Aim/Functions/Theorems/Graph.lean` | `total_and_singleValued_iff` (102) |
+| 1 | `Aim/Relations/Relation/Theorems/Relation.lean` | `range_union` (187), `domain_converse` (221), `converse_union` (236) |
+| 2 | `Aim/Relations/Functions/Theorems/Image.lean` | `mem_range_iff` (36), `mem_image_iff` (42), `mem_preimage_iff` (51), `range_eq_image_univ` (56) |
+| 3 | `Aim/Relations/Functions/Theorems/Graph.lean` | `total_and_singleValued_iff` (102) |
 
 - Group 1 finishes the file he is in. `range_union` is `domain_union`
   (proved by him, line 117) with the two coordinates exchanged.
@@ -11884,7 +11884,7 @@ of SET-001.
 
 **Answer.** Yes, and of the eight the function ones matter most:
 `mem_preimage_iff` for a function, `x ∈ preimage f B ↔ f x ∈ B`
-(`Aim/Functions/Theorems/Image.lean:51`).
+(`Aim/Relations/Functions/Theorems/Image.lean:51`).
 
 - A function `f` is *measurable* when the preimage of every measurable
   set is measurable. A random variable is a measurable function; the
@@ -12020,7 +12020,7 @@ He finished the last three holes himself: `range_union`,
 
 **Checks run.**
 
-- `lake build Aim.Relations.Theorems.Relation`: "Build completed
+- `lake build Aim.Relations.Relation.Theorems.Relation`: "Build completed
   successfully (9 jobs)", no `sorry` warning.
 - No `sorry` left in the file.
 - `python scripts/proof_status.py`: Relations 20 of 20 (100%), total
@@ -12058,8 +12058,8 @@ so after `rw [mem_converse_iff]` the state reads
 state.
 
 **Status:** answered. `Relation.lean` has no holes. Next are the four
-in `Aim/Functions/Theorems/Image.lean` and one in
-`Aim/Functions/Theorems/Graph.lean` (Q225).
+in `Aim/Relations/Functions/Theorems/Image.lean` and one in
+`Aim/Relations/Functions/Theorems/Graph.lean` (Q225).
 
 ### Q230. "which lines close with unfold instead of lemma" (12 December 2026)
 
@@ -12203,9 +12203,9 @@ Q230). Not decided: who writes it. Nothing in the Lean was changed.
 
 Asked again after `Relation.lean` was finished (first asked as Q225).
 Relations is 20 of 20, so the next holes are the five under
-`Aim/Functions`, which is 7 of 12.
+`Aim/Relations/Functions`, which is 7 of 12.
 
-`Aim/Functions/Theorems/Image.lean`, four holes, in file order:
+`Aim/Relations/Functions/Theorems/Image.lean`, four holes, in file order:
 
 1. `mem_range_iff` (line 36): `y ∈ range f ↔ ∃ x : X, f x = y`.
 2. `mem_image_iff` (line 42):
@@ -12213,7 +12213,7 @@ Relations is 20 of 20, so the next holes are the five under
 3. `mem_preimage_iff` (line 51): `x ∈ preimage f B ↔ f x ∈ B`.
 4. `range_eq_image_univ` (line 56): `range f = image f Set.univ`.
 
-`Aim/Functions/Theorems/Graph.lean`, one hole:
+`Aim/Relations/Functions/Theorems/Graph.lean`, one hole:
 
 5. `total_and_singleValued_iff` (line 102), first direction only: from
    `R.Total ∧ R.SingleValued` to `∃ f : X → Y, graph f = R`. The second
@@ -12282,7 +12282,7 @@ The lemma names then come in pairs that differ only by the prefix:
 | Proofs | 20 of 20 | 7 of 12 |
 | Size | domain, range, converse, image, preimage, single-valued, total | graph, range, image, preimage; the rest parked by his word of 9 December |
 
-`Graph.lean` in `Aim/Functions` also declares two theorems in
+`Graph.lean` in `Aim/Relations/Functions` also declares two theorems in
 `namespace Relation` (`total_and_singleValued_iff`,
 `exists_graph_eq`). That follows the rule (the namespace is the type,
 not the folder) and they need `graph`, so they cannot sit in
@@ -12355,7 +12355,7 @@ was the objection. The namespace rule in `AGENTS.md` is kept, since
 
 **Not decided.** Whether to adopt it. Adopting means changing
 `Interface/Function.lean`, `Theorems/Graph.lean`, `Theorems/Image.lean`
-and the operation files under `Aim/Functions`, the design document, and
+and the operation files under `Aim/Relations/Functions`, the design document, and
 the cards of FLASH-001 that quote these names.
 
 **Status:** answered. No project file changed.
@@ -12508,7 +12508,7 @@ holds for functions: a function has application, and Lean has a
 function type.
 
 **His own rule.** Prove what is stated before building the next thing.
-`Aim/Functions` has five open holes, and the fifth is the heart of the
+`Aim/Relations/Functions` has five open holes, and the fifth is the heart of the
 second certificate.
 
 **Status:** answered. Not decided, not in the backlog, no project file
@@ -12893,7 +12893,7 @@ Claude's opinion, asked for. It decides nothing.
 3. *The `abbrev` is a modest gain, and now is the cheap time.* It
    gives a namespace and dot notation, and it takes `range`, `image`
    and `preimage` off the top level of `Aim`, where bare names that
-   general will collide later. `Aim/Functions` has four definitions
+   general will collide later. `Aim/Relations/Functions` has four definitions
    and about a dozen theorems, so the move is mechanical today. The
    costs are real: a habit (declare `Function X Y`, or dot notation
    picks Lean's own names without warning), and one more step away
@@ -13051,7 +13051,7 @@ and that the choice among them is not decided. No Lean was changed.
 ### Q248. "How does the Math we have with functions interact with relations and with function calls … I would have assumed our function would know the old function be able to do calls" (12 December 2026)
 
 He pasted his start on the function's `mem_range_iff`
-(`Aim/Functions/Theorems/Image.lean`; not yet saved into the file):
+(`Aim/Relations/Functions/Theorems/Image.lean`; not yet saved into the file):
 
 ```lean
     intro hR
@@ -13262,7 +13262,7 @@ proofs written by him.
 
 ### Q252. "This is a by definition proof … It isn't just x in X. x must be in X and have a value defined in f and that value must be y. and then i try and think about implementing that in lean and just flatline" (13 December 2026)
 
-On `mem_range_iff` in `Aim/Functions/Theorems/Image.lean`. The file now
+On `mem_range_iff` in `Aim/Relations/Functions/Theorems/Image.lean`. The file now
 has the skeleton only: `constructor`, `intro hR`, `sorry`, `intro hF`,
 `sorry`.
 
@@ -14336,7 +14336,7 @@ scratchpad, one to print the proofs concerned and one to apply a list
 of comments and renames by line range; each file was built after it
 was patched. They are not in the repository.
 
-**Caution.** `Aim/Functions/Theorems/Graph.lean` and `Image.lean`
+**Caution.** `Aim/Relations/Functions/Theorems/Graph.lean` and `Image.lean`
 were touched (comments, and three names). His other session works on
 functions; if it has changed the same lines, the merge will ask.
 
@@ -15133,7 +15133,7 @@ model `LeanNat` and its certificate are complete, and
    `Theorems/Exponentiation.lean` (`pow_one`, `one_pow`,
    `zero_pow_succ`, `pow_add`, `mul_pow`, `pow_mul`, `pow_two`), and
    `recursion` in `PeanoSystem/Theorems/Recursion.lean`, which waits
-   on `total_and_singleValued_iff` in `Functions/Theorems/Graph.lean`.
+   on `total_and_singleValued_iff` in `Relations/Functions/Theorems/Graph.lean`.
 2. *Landau's Chapter I not yet stated.* By the record in NAT-001, 9
    of his 36 theorems are in the files in some form (5, 6, 8, 29, 30,
    31, and 10, 17, 19 for `≤`). Not stated: Theorems 1 to 3, 4, 7, 9;
@@ -15565,7 +15565,7 @@ plus one call to completeness.
 **What is open or missing before any of it.**
 
 - `mem_range_iff`, `mem_image_iff`, `mem_preimage_iff` and
-  `range_eq_image_univ` in `Aim/Functions/Theorems/Image.lean` are open
+  `range_eq_image_univ` in `Aim/Relations/Functions/Theorems/Image.lean` are open
   (`mem_range_iff` is begun). Every bridge lemma cites the first two.
 - `monotone_iff` and `antitone_iff` in `Monotone.lean` are open.
 - The lower-side approximation lemma is not stated:
@@ -15576,7 +15576,7 @@ plus one call to completeness.
 - The dual order has `≤` and antisymmetry only (INT-001, step 4).
 
 **Where the files would go.** Not decided; Claude's proposal. The bridge
-lemmas import `Bounds.lean` and `Functions/Theorems/Image.lean`; neither
+lemmas import `Bounds.lean` and `Relations/Functions/Theorems/Image.lean`; neither
 imports algebra, so they can sit in `Aim/OrderTheory/Bounds/`. Tails, lim
 sup and lim inf also need `Intervals.lean` and the order on `N`; they can
 sit in order theory or in `Aim/Analysis/Sequences/`. The absolute-value
@@ -17252,7 +17252,7 @@ of `S T` (2); of `S / T` (2).
 
 **What they wait on.** On 11 December the document said "image of a
 set under a function, not written". `image` is now in
-`Aim/Functions/Interface/Function.lean`. There is still no `S + T`,
+`Aim/Relations/Functions/Interface/Function.lean`. There is still no `S + T`,
 `c S`, `-S` or `S⁻¹` for sets: no definition and no instance. Those
 two definitions of the volume are the next thing the file needs.
 
@@ -18668,7 +18668,7 @@ scratch file. No theorem about them was proved there.
 
 **Not decided:** each of the five points above; who writes the
 definitions and the first statements; whether "countable" waits until
-the four open proofs in `Aim/Functions/Theorems/Image.lean` are done
+the four open proofs in `Aim/Relations/Functions/Theorems/Image.lean` are done
 (his rule: prove before scaffolding).
 
 **Status:** recommendation given. Nothing written under `Aim/`,
@@ -25009,7 +25009,7 @@ changed.**
 | `PeanoSystem/Theorems/Successor` | 1 | 2 | itself |
 | `PeanoSystem/Theorems/Recursion` | 1 | 1 | itself (`recursion`) |
 | `Induction/GeneratedFrom` | 7 | 5 | itself; `GeneratedSet`, `Set`, `Membership`, `Subset` are proved |
-| `PeanoSystem/Theorems/IsPeanoSystem` | 13 | 10 | `GeneratedFrom` 5, `Functions/Theorems/Graph` 1, itself 4 |
+| `PeanoSystem/Theorems/IsPeanoSystem` | 13 | 10 | `GeneratedFrom` 5, `Relations/Functions/Theorems/Graph` 1, itself 4 |
 | `OrderTheory/ClosureSystem` | 18 | 73 | itself 29, `Inclusion` 12, `Indexed` 28, `Complement` 4 |
 
 **Opinion.**
@@ -26967,7 +26967,7 @@ the three aggregators, and `Aim.lean` already imports
 **Why the placeholders have no import.** The conventions check
 (`aggregator-naming`) reads a file named after its folder that has an
 import and no declaration as a file that only re-exports, and asks for it
-to be renamed. So `import Aim.Relations.Interface.Relation` goes in with
+to be renamed. So `import Aim.Relations.Relation.Interface.Relation` goes in with
 the first declaration, not before it.
 
 **Left open, and written in the placeholders.**
@@ -28107,7 +28107,7 @@ repository; nothing was written under `Aim/`.
   `def dom {X : Type u} {Y : Type v} (_f : X → Y) : Type u := X`, and
   `cod` likewise with `Y`. `dom Nat.succ = Nat` holds by `rfl`. They
   only read back what the type of `f` already says, which is why they
-  are seldom written. The project's `Aim/Functions/Interface/Function.lean`
+  are seldom written. The project's `Aim/Relations/Functions/Interface/Function.lean`
   takes the same line: the codomain of `f : X → Y` is `Y`.
 - `dom` and `cod` as Mac Lane means them, operations on one collection
   of arrows. Functions of different types have no common type in Lean,
@@ -30838,7 +30838,7 @@ Not confirmed.
 **Not in the set layer today** (so not in the interface unless added):
 partition (the design document places it here; no declaration exists),
 pairwise disjoint, disjoint union, countable. Image, preimage and range
-are in `Aim/Functions` and `Aim/Relations` by rule; intervals belong to
+are in `Aim/Relations/Functions` and `Aim/Relations` by rule; intervals belong to
 order. A subset used as a space of its own (the coercion of the spaces
 design of 7 December 2026) has no declaration yet.
 
@@ -31508,3 +31508,298 @@ The shorter proof uses [the indexed union laws](../../SetTheory/Theorems/Indexed
 By `iUnion_subset_iff`, it suffices to show `𝒫 (F i) ⊆ 𝒫 (⋃ j, F j)`
 for each `i`. By `powerset_subset_powerset_iff`, that reduces to
 `F i ⊆ (⋃ j, F j)`, exactly `subset_iUnion F i`.
+
+### Q612. A relation that applies like a Lean function and is still a set (25 December 2026)
+
+His words: "How would youd Define a relation in Lean so that it had an
+interface that could be used as a lean function nativ4ely, but still new
+it was a set and could be unioned intersected etc... as it it were a set".
+
+**The trouble.** One Lean term has one type. `∪`, `∩` and `⊆` come from
+the type `Set (X × Y)`. Application `R x y` or `f x` comes from a function
+type, or from a `CoeFun` instance on the term's type.
+
+**Short answer.** Make the relation *be* the set, and add application on
+top of that type.
+
+```lean
+abbrev Relation (X : Type u) (Y : Type v) [SetModel (X × Y)] : Type (max u v) :=
+  Set (X × Y)
+```
+
+Because it is an `abbrev`, every set operation and set theorem applies
+with nothing restated. Two meanings of "used as a function" then differ.
+
+- **`R x y : Prop`.** A `CoeFun (Relation X Y) (fun _ => X → Y → Prop)`
+  instance, or the notation `x ~[R] y` for `(x, y) ∈ R` (Mathlib's
+  `SetRel` uses that notation). Recommended: the notation.
+- **`f x : Y`.** Needs totality and single-valuedness, which a bare set
+  of pairs does not carry. Bundle them, as `William.Function` does in
+  [tests/FunctionExample.lean](../../../tests/FunctionExample.lean), and
+  add `CoeOut (Fn X Y) (Relation X Y) := ⟨Fn.graph⟩` so set operations
+  reach the graph. The union of two functions is a relation, not a
+  function.
+
+**Checked in a scratch file on Lean 4.32.1; nothing written under `Aim/`.**
+
+- With an abstract `[SetModel (X × Y)]`, the `CoeFun` instance works:
+  `(R ∪ Q) x y`, `R x : Y → Prop`, `Equivalence R`, `(R ∩ Q).domain`.
+- With the instance given as a lambda, a goal shows
+  `(fun x y => (x, y) ∈ R ∪ Q) x y`. With a named
+  `Relation.Holds`, it shows `(R ∪ Q).Holds x y`, and
+  `rw [Relation.holds_iff]` is needed before a set lemma rewrites.
+- Under the default typed model the instance is never consulted.
+  `R 1 2` for `R : Relation Nat Nat` fails with "expected `Nat × Nat`",
+  and `R (1, 2)` is accepted, because `Set (X × Y)` unfolds to
+  `X × Y → Prop`. `S n` is likewise accepted for `S : Set Nat`. The
+  default model lets any file use a set as a predicate.
+- The notation `x ~[R] y` works under both models, and
+  `rw [Set.mem_union_iff]` applies to it directly.
+- For the bundle: `f ∪ g` elaborates when a relation is expected, and so
+  does `R ⊆ f ∩ g`. `f ∩ g ⊆ R`, a bare `f ∪ g` and `(x, y) ∈ f` do not;
+  the first two need `(f : Relation X Y)` and the last needs a
+  `Membership (X × Y) (Fn X Y)` instance.
+
+**Status.** Answered. Not decided: `CoeFun` or notation for `R x y`, and
+whether `Set` should be sealed so the predicate does not show through
+the default model.
+
+### Q613. `rw [Set.mem_setOf_iff]` finds no set-builder in `mem_diagonal_iff` (25 December 2026)
+
+His words: "why can't i do this", for the first lemma of
+[Composition.lean](../../Relations/Graph/Theorems/Composition.lean).
+
+```lean
+theorem mem_diagonal_iff {A : Set X} {x y : X} : (x, y) ∈ diagonal A ↔ x ∈ A ∧ x = y := by
+  rw [Set.mem_setOf_iff]
+  sorry
+```
+
+**The error.**
+
+```text
+Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.17 ∈ {y | ?m.18 y}
+in the target expression
+  (x, y) ∈ diagonal A ↔ x ∈ A ∧ x = y
+```
+
+**The cause.** `rw` looks for the left side of `Set.mem_setOf_iff`, the
+shape `_ ∈ {y | _}`, written out in the goal. The goal contains the name
+`diagonal A` and no set-builder. `diagonal` is a `def` in
+[Graph.lean](../../Relations/Graph/Interface/Graph.lean), and `rw` does not
+open a `def` to look inside it.
+
+**The answer.** Rewrite with the name first: `rw [diagonal]` (or
+`unfold diagonal`). The goal becomes
+
+```text
+⊢ (x, y) ∈ {p | p.fst ∈ A ∧ p.fst = p.snd} ↔ x ∈ A ∧ x = y
+```
+
+and now `rw [Set.mem_setOf_iff]` applies. The same pattern is in
+`MetricBalls.lean`: `rw [openBall, Set.mem_setOf_iff, ...]`.
+
+**What happens next.** After the second rewrite the two sides are
+`(x, y).fst ∈ A ∧ (x, y).fst = (x, y).snd` and `x ∈ A ∧ x = y`. These
+agree by computation, and `rw` tries `rfl` when it finishes, so the goal
+closes. A `sorry` left on the next line then reports "No goals to be
+solved".
+
+**Status.** Answered. Checked in a scratch file; nothing written under
+`Aim/`.
+
+### Q614. The difference between `rw [diagonal]` and `unfold diagonal` (25 December 2026)
+
+His words: "what is the difference between rw [diagonal] and unfold diagonal".
+Follows Q613.
+
+**Short answer.** In `mem_diagonal_iff` they give the same goal. They
+differ in how they get there, and the difference shows in other goals.
+
+- `rw [diagonal]` rewrites with the equation Lean generates for the
+  definition, `diagonal.eq_1 : diagonal A = {p | p.fst ∈ A ∧ p.fst = p.snd}`.
+  It is an ordinary `rw` with that equation.
+- `unfold diagonal` replaces the name by its body wherever it occurs.
+
+**Where they differ.** Each line was checked in a scratch file.
+
+| Goal | `rw [diagonal]` | `unfold diagonal` |
+|---|---|---|
+| `(x, y) ∈ diagonal A → (x, y) ∈ diagonal B` | rewrites `diagonal A` only; `diagonal B` stays | unfolds both |
+| `∀ B : Set X, (x, y) ∈ diagonal B → x = y` | fails: "Failed to rewrite using equation theorems for `diagonal`" | unfolds under the `∀` |
+| `diagonal A = {p | p.1 ∈ A ∧ p.1 = p.2}` | closes the goal, because `rw` tries `rfl` at the end | leaves `{p | ...} = {p | ...}` to prove |
+
+Two more points.
+
+- `rw` fixes `A` from the first match and rewrites every copy of that one
+  term. It cannot rewrite a term that mentions a bound variable, which is
+  why the `∀ B` goal fails.
+- `rw [← diagonal]` folds the set-builder back into `diagonal A`. `unfold`
+  has no reverse direction.
+
+Both fail when there is nothing to do. Both take `at h`.
+
+**Which to use.** `unfold diagonal` to see what a name means, everywhere,
+with nothing else happening. `rw [diagonal, ...]` when the unfolding is
+the first step in a chain of rewrites.
+
+**Status.** Answered.
+
+### Q615. `rw` misses a second name for the same thing (26 December 2026)
+
+From a review of `Aim/Relations`: a fact about `G.converse` did not rewrite
+`G.inverse`, and a fact about `G.domain` did not rewrite `π₁ G`. His words:
+"What needs to happen to fix these", then "Lets fix the namespace issue so
+Lean finds things properly", and on the inverse: "We use inverse because
+Bourbaki defines the inverse of a correspondence. so that for sure can go
+to correspoondence."
+
+**Short answer.** `rw` looks for the name as written. An `abbrev` is a
+second name, so a rule about one name does not match the other. `exact`
+unfolds the abbreviation and accepts it. Each idea now has one definition.
+
+| Idea | The one definition | Other ways to write it |
+|---|---|---|
+| domain, range of a graph | `Graph.domain`, `Graph.range` | `π₁ G`, `π₂ G`, which are notation |
+| converse of a graph | `Graph.converse` | none |
+| inverse | `Correspondence.inverse`, `Function.inverse` | the graph of each is the converse |
+| total, single-valued and the rest | `Graph.Total`, `Graph.SingleValued`, ... | `R.Total` for a relation `R` |
+
+**Notation and `abbrev` differ here.** Notation is replaced while Lean
+reads the line, so `π₁ G` and `G.domain` are the same term and `rw` cannot
+tell them apart. An `abbrev` stays in the term as its own name.
+
+**Why `R.Total` still works.** For `R : Relation X Y`, Lean looks for
+`Relation.Total`, does not find it, unfolds `Relation` to `Graph`, and
+finds `Graph.Total`. `R.domain` already worked this way. The written-out
+name is `Graph.Total R`. Re-exporting the names into `Relation` was tried
+and fails: "Function `Graph.Total` does not have a usable parameter of type
+`Relation ...`".
+
+**What stays.** `f.domain`, for `f : Function A B`, is still its own name
+for `f.graph.domain`. In a proof, `rw [Function.domain]` goes from the
+first to the second.
+
+**Correction, same day.** He then supplied the page: Bourbaki, *Theory of
+Sets*, II, §3, no. 2, p. 78 (PDF 85). Bourbaki defines the inverse twice.
+Definition 5 gives the inverse of a *graph* `G`: all `(x, y)` with
+`(y, x) ∈ G`. The inverse of a correspondence `(G, A, B)` comes after it
+and is built from it: the inverse graph with `B` and `A` exchanged. So
+"inverse" for a correspondence alone is this project's choice, not
+Bourbaki's. `Graph.converse` is Bourbaki's inverse of a graph.
+
+The file `Relation/Interface/FunctionGraph.lean`, left with only a comment
+after this change, was deleted at his request.
+
+**Status.** Settled. The graph's `converse` was then renamed `inverse`; see
+Q616. The changes are in `Aim/Relations`.
+
+### Q616. Bourbaki's inverse, and when a product is symmetric (26 December 2026)
+
+His words: "Use the bourbaki language. Add the theorems espially the one
+that is if the inverse of XxY = YxX the graph is symmetric as well as the
+other ones in that passage". The passage is Bourbaki, *Theory of Sets*, II,
+§3, nos. 2 and 3, pp. 78 to 80.
+
+**The name.** `Graph.converse` is now `Graph.inverse`, and every lemma name
+follows. Givant and Tarski say "converse" for the same graph.
+
+**Two separate facts on p. 78.**
+
+- The inverse of `A ×ˢ B` is `B ×ˢ A`. This holds for every `A` and `B`,
+  so it does not make the product symmetric.
+- A graph is symmetric when it equals its own inverse.
+
+Together: `A ×ˢ B` is symmetric exactly when `A ×ˢ B = B ×ˢ A`. So
+`A ×ˢ A` is symmetric, and `{1} ×ˢ {2}` is not, since its inverse is
+`{2} ×ˢ {1}`.
+
+| Statement | Lean name |
+|---|---|
+| the inverse of `A ×ˢ B` is `B ×ˢ A` | `Graph.inverse_prod` |
+| symmetric means equal to the inverse | `Relation.symmetric_iff_inverse_eq` (already there) |
+| when a product is symmetric | `Relation.symmetric_prod_iff` |
+| `S ⊆ G⁻¹(G(S))` for `S` inside the domain | `Graph.subset_preimage_image` |
+| domain and range of a composite | `Graph.domain_comp`, `Graph.range_comp` |
+| composition preserves inclusion | `Graph.comp_mono` |
+| graphs of the inverse, identity and composite | `Correspondence.graph_inverse`, `graph_id`, `graph_comp` |
+| image under a composite | `Correspondence.image_comp` |
+
+Propositions 3, 4 and 5 were already stated, as `Graph.inverse_comp`,
+`Graph.comp_assoc` and `Graph.image_comp`.
+
+**Status.** Stated, proofs open. Each new statement was checked true in a
+scratch file.
+
+### Q617. Operations in Bourbaki's words (26 December 2026)
+
+His words: "Implement it. Create the Operations folder with BinaryOperation,
+LawOfComposition and opposite law and the remaining. Ensure it trues up to
+bourbaki". The definitions are in `Aim/Algebra/Operations`. Page numbers are
+those of *Algebra I*, chapter I.
+
+**The law and the mapping.** Bourbaki's law of composition is a mapping of
+`E × E` into `E`. The project stores the function of two arguments, and
+`op.toMapping` computes the mapping. A stored mapping would fix a set model
+inside every structure, and a law on a subset would need a second type.
+
+| Bourbaki | Lean | Page |
+|---|---|---|
+| law of composition | `LawOfComposition X`, `op.toMapping`, `op.toMappingOn` | 1 |
+| opposite law | `op.opposite` | 2 |
+| `A ⊤ B` for subsets | `op.onSubsets A B` | 2 |
+| stable subset, induced law | `op.IsStable A`, `op.inducedLaw A` | 6 |
+| compatible, quotient law | `op.CompatibleWith R`, `op.quotientLaw R` | 11 |
+| left and right translation | `op.leftTranslation a`, `op.rightTranslation a` | 14 |
+| cancellable element | `op.IsCancellable a` | 15 |
+| action, law of action | `Action Ω X`, `f.lawOfLeftAction` | 24 |
+
+**Two words to keep apart.** The induced law lives on a stable subset. The
+quotient law lives on the set of classes.
+
+**What compatibility does.** The quotient law sends two classes to the class
+of the composition of any two representatives. Compatibility says that the
+choice of representatives does not matter.
+
+**Status.** Defined. The 48 theorem statements are open exercises, each
+checked true in a scratch file.
+
+### Q618. A folder for distinguished elements (26 December 2026)
+
+His words: "I want In algebra a Folder for DistinguishedElements/ with
+identity element, neutral element etc" and "that way our tuple constructor
+can specify things better. Opinions on this? Opinions on how we implement
+it?"
+
+**Two ideas under one name.** The distinguished element of `(N, 0, +)` is
+data: one element, chosen and listed in the tuple. "Is an identity", "is
+cancellable" and "is idempotent" are properties, and many elements of one
+set can have the same property.
+
+**The tuple.** An entry of type `{e // op.IsIdentity e}` mentions `op`. So it
+can only come after the operation, which rules out the order `(N, 0, +)`.
+The property therefore stays a certificate beside the tuple.
+
+**Names.** Identity element and neutral element are one notion. Bourbaki's
+"unit" is the identity written `1` (p. 14), not an invertible element.
+
+**Built.** He chose the elements of one operation, in `Aim/Algebra/Elements`:
+
+| Notion | Lean | Under `+` on N | Under `*` on N |
+|---|---|---|---|
+| identity | `op.IsIdentity e` | 0 | 1 |
+| absorbing | `op.IsAbsorbing z` | none | 0 |
+| idempotent | `op.IsIdempotent a` | 0 | 0 and 1 |
+| cancellable | `op.IsCancellable a` | every number | every number except 0 |
+| invertible | `op.IsInvertible e a` | 0 | 1 |
+
+`op.IsInverse e b a` reads "`b` is an inverse of `a`".
+
+**The ring elements.** His words: "Add a todo with adding the rings ones. We
+are just building additive and multiplicative structures on N stopping before
+we get to Ring." The backlog entry is ALG-011.
+
+**Status.** Settled. The theorems are open exercises, except those about the
+identity and the absorbing element that were already proved. Each new
+statement was checked true in a scratch file.

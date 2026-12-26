@@ -45,6 +45,16 @@ squares, cubes, factorization and binomial identities.
   algebraic integers. The [second edition](https://www.cambridge.org/core/books/theory-of-algebraic-numbers/94914D52C64D935E66B58D92272748F5)
   is by Pollard and Harold G. Diamond.
 
+## Abstract algebra and algebraic structures
+
+Nicolas Bourbaki, *Algebra I: Chapters 1–3*, Elements of Mathematics.
+Hermann and Addison-Wesley, Paris and Reading, Massachusetts, 1974.
+English edition. ISBN 0-201-00639-1.
+[BibTeX](../../all-repos.bib) key `Bourbaki1974AlgebraI`.
+
+For Chapter 1, compare the definitions of [semigroup and monoid](Structures/Monoid.lean)
+with that of a [group](Structures/Group.lean). Which axiom does each step add?
+
 ## Algebra of the natural numbers
 
 Read Kolja Knauer and Ulrich Knauer,

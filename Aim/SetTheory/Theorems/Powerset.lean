@@ -12,7 +12,7 @@ Sources: Enderton, *Elements of Set Theory*, chapter 2, exercises 6, 7 and 10
 unions.
 
 Cantor's theorem, that no function from a set onto its power set exists, is
-about functions and belongs with `Aim/Functions`.
+about functions and belongs with `Aim/Relations/Functions`.
 -/
 
 namespace Aim

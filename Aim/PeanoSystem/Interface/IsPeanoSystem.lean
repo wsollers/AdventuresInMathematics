@@ -1,5 +1,5 @@
 import Aim.Induction.GeneratedFrom
-import Aim.Functions.Interface.Function
+import Aim.Relations.Functions.Interface.Function
 
 /-!
 # The Peano triple

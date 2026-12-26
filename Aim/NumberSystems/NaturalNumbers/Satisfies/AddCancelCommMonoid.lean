@@ -1,4 +1,5 @@
 import Aim.Algebra.Structures.Monoid
+import Aim.Algebra.Structures.MonoidData
 import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
 
 /-!
@@ -42,5 +43,14 @@ universe u
 which a summand can be cancelled on the left and on the right. -/
 instance {N : Type u} [NaturalNumberAddition N] : AddCancelCommMonoid N :=
   { }
+
+/-- The same zero and addition displayed as a tuple. -/
+def naturalAdditiveMonoid (N : Type u) [NaturalNumberAddition N] : MonoidData :=
+  MonoidData.ofTuple ⟨N, 0, (· + ·)⟩
+
+/-- Transfer the existing laws of natural number addition to the tuple. -/
+theorem naturalAdditiveMonoid_isMonoid (N : Type u) [NaturalNumberAddition N] :
+    (naturalAdditiveMonoid N).IsMonoid := by
+  sorry
 
 end Aim

@@ -1,0 +1,431 @@
+ALGEBRA REDESIGN
+    Review outline for ALG-010
+    First application    The natural numbers with addition and multiplication
+
+    Study checkpoint
+        BareSet, PointedSet and the empty Magma namespace remain in place.
+        Function, Mapping and MonoidData support the natural addition tuple.
+        Laws of composition, translations, induced and quotient laws are in
+        Aim/Algebra/Operations. The magma hierarchy remains to be written.
+        The status labels below describe the prototype before parking.
+        The new law of composition and its arithmetic examples are in
+        Parked/LawOfComposition.patch. The function interface, translations
+        and converse exercises are in Parked/FunctionsTranslationsConverse.patch.
+
+    How to read the outline
+        Indentation groups related ideas. Sibling branches can share a carrier.
+        [Lean]       A declaration exists in the prototype snapshot.
+        [Exercise]   The statement is in Lean. Its proof is reserved for the learner.
+        [Agreed]     A design choice for the next implementation.
+        [Open]       A choice still to review.
+        Unmarked lines describe mathematics or proposed interfaces.
+        They make no claim that a theorem is already in Lean.
+
+
+01  WHAT A STRUCTURE CONTAINS
+
+    Data             What we specify in the tuple
+        Carrier          E
+        Constants        e, 0, 1
+        Unary operations negation, inversion
+        Binary laws      ⋆, +, ·
+        Relations        ≤
+
+    Constructions    What we obtain from the data
+        Graph of an operation
+        Opposite law
+        Left and right translations
+        Converse of a graph
+        Subsets defined by properties of elements
+
+    Predicates       What we ask about the data
+        Is ⋆ associative?
+        Is e an identity for ⋆?
+        Is a left cancellable under ⋆?
+        Does f preserve ⋆ and the corresponding operation in the target?
+
+    Certificates     What we prove about the specified data
+        A certificate of associativity makes (E, ⋆) a semigroup.
+        An identity certificate makes (E, e, ⋆) a unital magma.
+        Adding both certificates makes the same pointed tuple a monoid.
+        Multiple certificates can refer to exactly the same operation.
+
+
+02  CARRIERS AND DISTINGUISHED ELEMENTS
+
+    X    Ambient Lean type
+        SetModel X                                      [Lean]
+            Supplies the set interface for X.
+            Individual constructions of sets stay behind the interface.
+
+        S    BareSet X, an abbreviation for Set X         [Lean]
+            S.Elements    The type of elements x with x ∈ S
+            S.id          The diagonal {(x,x) | x ∈ S}
+            S may be empty even when X is inhabited.
+
+        (S, e)    PointedSet X                           [Lean]
+            carrier                S
+            distinguishedElement   e ∈ S, stored as an element of S.Elements
+            The point witnesses nonemptiness.
+            The diagonal still depends only on S.
+            Equality of pointed sets also accounts for the chosen point.
+            Membership, nonemptiness and equality lemmas  [Exercise]
+
+    Convention below
+        E denotes the mathematical carrier.
+        For all of X, elements can be used directly as terms of X.
+        For a subset S, the type of elements is S.Elements.
+
+
+03  RELATIONS, FUNCTIONS AND MAPPINGS
+
+    Relation X Y                                         [Lean]
+        R ⊆ X × Y
+        Domain, range, diagonal, converse, image, preimage
+        For each input x
+            Total           At least one output
+            SingleValued    At most one output
+        For each output y
+            Surjective      At least one input
+            Injective       At most one input
+
+    FunctionInterface X Y F                              [Lean]
+        apply           Evaluate a representative in F
+        ofRule          Store a Lean rule X → Y
+        apply_ofRule    Evaluation recovers the rule at every input
+        ext             Pointwise agreement implies equality
+
+        Function X Y                                     [Lean]
+            Abbreviation for X → Y. The usual choice for computation.
+            f.graph, f.range, f.image A, f.preimage B, f.converse
+
+        GraphFunction X Y                                [Lean]
+            A relation with Total and SingleValued certificates
+            Lean rule → GraphFunction.ofFun → certified graph
+            Certified graph → toFun → Lean rule
+            Relation with both proofs → toGraphFunction or toFunction
+            Both round trips are theorems.
+            Extracting a rule from existence proofs uses classical choice.
+
+    Map A B    Declared domain A ⊆ X and codomain B ⊆ Y    [Open]
+        Evaluate only on A. Prove every value belongs to B.
+        Convert to a function on the element types of A and B.
+        Convert a graph with exactly one value in B per input in A.
+        Compare maps by their values on A for the same A and B.
+        Compose when the first target matches the second source.
+        An extension to inputs outside A requires additional data.
+
+
+04  GOING BACKWARDS
+
+    f maps X to Y
+        Forward graph        (x,y) belongs exactly when f(x) = y.
+        Converse relation    (y,x) belongs exactly when f(x) = y.
+        Fiber over y         {x ∈ X | f(x) = y}
+        Preimage of B        {x ∈ X | f(x) ∈ B}
+        Inverse function     Y → X when f is bijective
+
+    Reversing a relation                                 [Exercise]
+        R.Injective    ↔ R.converse.SingleValued
+        R.Surjective   ↔ R.converse.Total
+
+    Reversing a function graph                           [Exercise]
+        (y,x) ∈ f.converse ↔ y = f(x)
+        f.converse.converse = f.graph
+        f.preimage B = f.converse.image B
+        f.Bijective ↔ f.converse.Total ∧ f.converse.SingleValued
+
+    Example    The constant function Bool → Bool with value true
+        Going back from true gives both inputs.
+        Going back from false gives no inputs.
+        Preimage remains a function on sets, sending subsets of Y to subsets of X.
+
+
+05  INTERNAL LAW OF COMPOSITION
+
+    Three views of the same total operation              [Lean]
+        Graph                 G ⊆ (E × E) × E
+            ((a,b),c) ∈ G ↔ a ⋆ b = c
+        Uncurried function    E × E → E
+        Curried function      E → (E → E)
+            LawOfComposition E abbreviates BinaryOperation E.
+            op a b computes the composite.
+
+    Graph on a specified set S                           [Lean]
+        Relation.IsLawOfCompositionOn G S
+            All pairs in G belong to (S × S) × S.
+            G is total on S × S.
+            G is single-valued.
+        For the whole type, toRelation and ofGraph have round-trip theorems.
+
+    Three distinct ways of reversing something
+        Opposite law         a ⋆ᵒᵖ b = b ⋆ a
+            Exchanges the two inputs. Applying opposite twice recovers ⋆.
+        Converse graph       (c,(a,b)) belongs when a ⋆ b = c.
+            Returns all input pairs producing c.
+        Inverse element      b ⋆ a = e and a ⋆ b = e.
+            Requires an identity for the usual algebraic interpretation.
+
+
+06  ONE OPERATION ON ONE CARRIER
+
+    Bare set E
+        Choose a point e                     → (E, e)       Pointed set
+        Choose an internal law ⋆             → (E, ⋆)       Magma
+            No point, identity or associativity is required.
+            Magma.lean currently contains a namespace only.
+        Combine the point and law on E       → (E, e, ⋆)    Pointed magma
+
+    (E, ⋆)
+        Associative                          → Semigroup
+        Commutative                          → Commutative magma
+        Idempotent at every element          → Idempotent magma
+        Cancellative on both sides           → Cancellative magma
+
+    (E, e, ⋆)
+        e is a two-sided identity            → Unital magma
+            Add associativity                → Monoid
+                Add commutativity            → Commutative monoid
+                Every element invertible     → Group
+                    Add commutativity        → Abelian group
+
+    Independent questions
+        Does an identity exist?              ∃ e, IsIdentity(⋆,e)
+        Is this point an identity?           IsIdentity(⋆,e)
+        Does an absorbing element exist?     ∃ z, IsAbsorbing(⋆,z)
+        Two-sided identities and two-sided absorbing elements are unique.
+        A named point need not have either property.
+
+
+07  TRANSLATIONS AND CANCELLATION
+
+    Fix a ∈ E                                            [Lean]
+        Lₐ(x) = a ⋆ x        leftTranslation op a         op a
+        Rₐ(x) = x ⋆ a        rightTranslation op a        fun x => op x a
+        Each is a total self-map of E. Write L(a) = Lₐ and R(a) = Rₐ.
+
+    Passing to the opposite law exchanges Lₐ and Rₐ.
+
+    Test an element through its translations
+        Left identity        Lₐ = id
+        Right identity       Rₐ = id
+        Left absorbing       Lₐ is constant with value a
+        Right absorbing      Rₐ is constant with value a
+        Idempotent           Lₐ(a) = a
+        Commutes with all    Lₐ = Rₐ
+
+    Cancellation                                         [Agreed]
+        Define left cancellable at a by injectivity of Lₐ.
+            Characterization theorem    ∀ x y, a ⋆ x = a ⋆ y → x = y
+        Define right cancellable at a by injectivity of Rₐ.
+            Characterization theorem    ∀ x y, x ⋆ a = y ⋆ a → x = y
+        Cancellable element     Both properties at a
+        Cancellative operation  Every element is cancellable
+
+    Solve a ⋆ x = b
+        The converse of Lₐ records every solution x for every b.
+        Injective Lₐ     At most one solution for each b
+        Surjective Lₐ    At least one solution for each b
+        Bijective Lₐ     Exactly one solution for each b
+        Use Rₐ to solve x ⋆ a = b.
+
+
+08  INVERSE PAIRS AND INVERSION
+
+    Unital magma (E, e, ⋆)
+        b is a left inverse of a       b ⋆ a = e     Rₐ(b) = e
+        b is a right inverse of a      a ⋆ b = e     Lₐ(b) = e
+        IsInverse op e b a             Both equations for the same b    [Lean]
+        IsInvertible op e a            Such a b exists                  [Lean]
+
+        Inverse relation I
+            (a,b) ∈ I ↔ b ⋆ a = e and a ⋆ b = e
+            I is symmetric. Its domain is the set of invertible elements.
+            Totality alone does not give uniqueness.
+            Example    On {e,a,b}, let e be the identity.
+                Set all products of two elements of {a,b} equal to e.
+                Both a and b are inverses of a.
+
+    Monoid (E, e, ⋆)
+        A left inverse and a right inverse of the same element coincide.
+        I is single-valued. Its domain may still be a proper subset of E.
+        a has a left inverse   ↔ Rₐ is surjective
+        a has a right inverse  ↔ Lₐ is surjective
+        Lₐ bijective → a invertible                       [Lean]
+        Rₐ bijective → a invertible                       [Lean]
+        The reverse implications follow from the translation inverses.
+            (Lₐ)⁻¹ = L(a⁻¹)
+            (Rₐ)⁻¹ = R(a⁻¹)
+
+    Units U(E) = domain of I
+        Restrict I to U(E) × U(E) to obtain a total single-valued graph.
+        Units are closed under ⋆ and form a group.
+        Inversion is involutive        (a⁻¹)⁻¹ = a
+        Inversion reverses products    (a ⋆ b)⁻¹ = b⁻¹ ⋆ a⁻¹
+        Thus inversion is an isomorphism to the opposite group.
+
+    Group
+        U(E) = E. Inversion is defined on the whole carrier.
+        Existence presentation    (E, e, ⋆) with every element invertible
+        Explicit presentation     (E, e, ⋆, ι) with inverse laws for ι
+        Uniqueness identifies any supplied ι with the one recovered from I.
+
+
+09  STRUCTURE-PRESERVING MAPS
+
+    Given (E, ⋆), (F, ◇) and f taking E to F
+        Homomorphism        f(x ⋆ y) = f(x) ◇ f(y)
+        Antihomomorphism    f(x ⋆ y) = f(y) ◇ f(x)
+            Equivalently a homomorphism into the opposite target.
+        Endomorphism        Homomorphism of a magma to itself
+        Isomorphism         Bijective homomorphism
+        Automorphism        Bijective endomorphism
+        Pointed map         Preserves the specified point
+        Unital morphism     Preserves the operation and the identity
+            A monoid morphism is unital.
+            A unital morphism preserves inverse pairs.
+
+    Basic theorems to express
+        Identity maps and composites preserve the law.
+        The inverse of an isomorphism preserves the law.
+        A homomorphism preserves the law exactly when either family holds.
+            f ∘ L(a) = L′(f(a)) ∘ f    for every a
+            f ∘ R(a) = R′(f(a)) ∘ f    for every a
+        An antihomomorphism exchanges the two sides in the target.
+
+    The whole family of translations
+        E → E gives all self-maps under composition, with identity id.
+        End(E, ⋆) consists of the self-maps that preserve ⋆.
+        An individual translation can fail to preserve ⋆.
+
+        Equivalent formulations of associativity for all a,b
+            L(a ⋆ b) = L(a) ∘ L(b)     The left family is a homomorphism.
+            R(a ⋆ b) = R(b) ∘ R(a)     The right family reverses composition.
+            L(a) ∘ R(b) = R(b) ∘ L(a)  Left and right translations commute.
+
+        With an identity, evaluation at e recovers a from Lₐ or Rₐ.
+        For a group the left family embeds E into the permutations of E.
+
+
+10  TWO OPERATIONS AND THE NATURAL NUMBERS
+
+    Source of the operations                             [Lean]
+        PeanoSystem N supplies the base and successor.
+        NaturalNumberAddition N
+            0 = base                       1 = succ 0
+            a + 0 = a                      a + succ b = succ (a + b)
+        NaturalNumberMultiplication N extends the addition interface.
+            a · 0 = 0                      a · succ b = a · b + a
+        Both operations have internal-law graph certificates.
+
+    Tuple views to review
+        1   Bare set                        N
+        2   Pointed set                     (N, 0)
+
+        Additive branch
+            3   Additive magma              (N, +)
+            4   Additive unital magma       (N, 0, +)
+            5   Additive commutative monoid (N, 0, +)
+                Additional property         Cancellation on both sides
+                Existing certificate        AddCancelCommMonoid N
+
+        Multiplicative branch
+            6   Multiplicative magma        (N, ·)
+            7   Multiplicative commutative monoid (N, 1, ·)
+                Additional property         Nonzero elements are cancellable.
+                Absorbing element           0
+
+        Combine both branches on the same N
+            8   Commutative semiring        (N, 0, 1, +, ·)
+                Both commutative monoids
+                Left and right distributivity
+                Left and right absorption by zero
+                Existing certificate        CommSemiring N
+
+    The two branches share elements
+        0 is specified once. It is additive identity and multiplicative absorber.
+        1 is multiplicative identity. Adding 1 gives successor.
+        Additive units           {0}
+        Multiplicative units     {1}
+
+    Translation examples to test
+        x ↦ x + 1        Injective, misses 0, fails to preserve addition
+        x ↦ 0 · x        Constant zero
+        x ↦ 1 · x        Identity
+        x ↦ 2 · x        Injective, misses 1, preserves addition
+        Distributivity means each multiplicative translation preserves +.
+        Absorption means each such translation also preserves additive zero.
+        With successor s and doubling d, d ∘ s = s ∘ s ∘ d.
+
+
+11  LATER TUPLE VOCABULARY
+
+    Proposed displays beyond the first application
+        Additive group         (E, 0, +, −)
+        Ring                   (E, 0, 1, +, −, ·)
+        Commutative ring       (E, 0, 1, +, −, ·) with commutative multiplication
+        Integral domain        Same data, 0 ≠ 1 and no zero divisors
+        Field                  (E, 0, 1, +, −, ·, ⁻¹)
+            Multiplicative inverse laws apply to nonzero elements.
+        Ordered field          (E, 0, 1, +, −, ·, ⁻¹, ≤)
+        Complete ordered field Same data with the completeness certificate
+
+    Related constructions for later review
+        Stable subset          Restrict a law using closure.
+        Product                Apply component laws coordinatewise.
+        Quotient               Prove compatibility before passing to classes.
+        Transport              Carry a law along a bijection.
+
+
+12  DECISIONS TO REVIEW
+
+    A   How does the tuple name its carrier?
+            Whole type N        MonoidData.ofTuple ⟨N, 0, (· + ·)⟩    [Lean]
+            Tuple conversions   ofTuple and toTuple                   [Lean]
+            Lean functions      ofLean and toLean                     [Lean]
+            Specified subsets
+                Specified set S     Use a law on S.Elements.          [Lean]
+                Ambient operation   op.inducedLaw S, for S stable.    [Lean]
+                Carrier in a tuple  A type or a specified set         [Open]
+
+    B   How do tuple certificates meet the existing type classes?
+            Keep the operation explicit in general predicates.
+            Recover familiar + and · lemmas through the corresponding certificates.
+            op.IsCancellable a is stated for one element of any law. The
+            class IsCancellable X says it of every element for +.     [Lean]
+
+    C   How should morphisms be packaged?
+            A predicate on an existing function
+            A function bundled with its preservation certificates
+            A conversion between these views
+
+    D   How should we present inversion?
+            Decide whether to expose both group presentations.
+            Retain supplied operations when direct computation matters.
+
+    E   How do we distinguish a total law from a partial one?
+            The current internal law consumes every pair in E × E.
+            A partial law would need a specified domain of admissible pairs.
+            The first application to N requires only total laws.
+
+
+READING AND PROJECT FILES
+
+    Running discussion           architecture/algebra-redesign-notes.md
+    Mapping design               architecture/relations-functions-maps.md
+    Project decision             TODO.md, ALG-010
+    Bourbaki, Algebra I (1974)   Chapter I, §1 no. 1 and §2 nos. 1–3
+
+    Starting points in Aim/
+        Algebra/Structures/      BareSet, PointedSet, LawOfComposition, Translation
+        Algebra/Laws/            Operation
+        Algebra/Theorems/        BinaryOperation, Translation
+        Relations/
+            Relation/Theorems/   FunctionGraph
+            Functions/Interface/ FunctionInterface, Function, Properties
+            Functions/Theorems/  Graph, Converse
+            Mappings/            Interface and Theorems placeholders
+        NumberSystems/NaturalNumbers/
+            Interface/           NaturalNumbers
+            Satisfies/           LawsOfComposition, AddCancelCommMonoid
+            Theorems/            Multiplication

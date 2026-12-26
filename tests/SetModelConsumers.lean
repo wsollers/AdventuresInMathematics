@@ -1,7 +1,7 @@
 import Aim.SetTheory.SetTheoryAggregator
 import Aim.OrderTheory.OrderTheoryAggregator
-import Aim.Functions.FunctionsAggregator
 import Aim.Relations.RelationsAggregator
+import Aim.Algebra.Operations.Theorems.LawOfComposition
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Theorems.PositiveCone
 import Aim.NumberSystems.NaturalNumbers.Theorems.Axioms
@@ -67,13 +67,13 @@ example (R : Relation X₁ X₂) : ZFCSet.Subsets X₁ := by
 example (R : Relation X₁ X₂) : ZFCSet.Subsets X₂ := by
   exact R.range
 example (R : Relation X₁ X₂) : ZFCSet.Subsets (X₂ × X₁) := by
-  exact R.converse
+  exact R.inverse
 
 example (R S : Relation X₁ X₂) : (R ∪ S).domain = R.domain ∪ S.domain := by
-  exact Relation.domain_union R S
+  exact Graph.domain_union R S
 
-example (R : Relation X₁ X₂) (T : Set X₂) : R.preimage T = R.converse.image T := by
-  exact Relation.preimage_eq_image_converse R T
+example (R : Relation X₁ X₂) (T : Set X₂) : R.preimage T = R.inverse.image T := by
+  exact Graph.preimage_eq_image_inverse R T
 
 example (R : Relation X₁ X₂) (S : Set X₁) : R.TotalOn S ↔ S ⊆ R.domain := by
   exact Relation.totalOn_iff_subset_domain

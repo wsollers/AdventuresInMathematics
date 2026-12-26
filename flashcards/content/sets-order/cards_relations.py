@@ -1,8 +1,9 @@
 """Relations cards: Aim/Relations, and the function names defined from relations."""
-RI = 'Aim/Relations/Interface/'
-RT = 'Aim/Relations/Theorems/'
-FI = 'Aim/Functions/Interface/Function.lean'
-FT = 'Aim/Functions/Theorems/'
+GI = 'Aim/Relations/Graph/Interface/'
+RI = 'Aim/Relations/Relation/Interface/'
+RT = 'Aim/Relations/Relation/Theorems/'
+FI = 'Aim/Relations/Functions/Interface/Function.lean'
+FT = 'Aim/Relations/Functions/Theorems/'
 
 
 def build(group, rows):
@@ -62,11 +63,11 @@ function-range-as-image | Write the range of a function $f$ as an image. | The i
 
     group('relations', 'relations-graphs', 'Relations that are graphs of functions')
     rows(r'''
-single-valued | Define: the relation $R$ is single-valued. | No $x$ has two outputs: $(x,y_1)\in R$ and $(x,y_2)\in R$ give $y_1=y_2$. | Relation.SingleValued
-total | Define: the relation $R$ is total. | Every $x$ has at least one output: $\forall x,\ \exists y,\ (x,y)\in R$. | Relation.Total
-total-on | Define: the relation $R$ is total on the set $A$. | Every $x\in A$ has at least one output. Nothing is said about the elements outside $A$. | Relation.TotalOn
+single-valued | Define: the relation $R$ is single-valued. | No $x$ has two outputs: $(x,y_1)\in R$ and $(x,y_2)\in R$ give $y_1=y_2$. | Graph.SingleValued
+total | Define: the relation $R$ is total. | Every $x$ has at least one output: $\forall x,\ \exists y,\ (x,y)\in R$. | Graph.Total
+total-on | Define: the relation $R$ is total on the set $A$. | Every $x\in A$ has at least one output. Nothing is said about the elements outside $A$. | Graph.TotalOn
 c:total-two-meanings | "Total" is used for relations in two ways in the project. What are they? | A total relation gives every $x$ an output. A total order compares every two elements: $a\le b\lor b\le a$. They are different properties.
-''', RI + 'FunctionGraph.lean')
+''', GI + 'FunctionGraph.lean')
     rows(r'''
 total-on-iff | State "total on $A$" with the domain. | $R$ is total on $A$ exactly when $A\subseteq\mathrm{dom}\,R$. | Relation.totalOn_iff_subset_domain
 total-on-univ | What is "total on $\mathrm{univ}$"? | Total. | Relation.totalOn_univ_iff

@@ -1,5 +1,5 @@
 import Aim.Induction.GeneratedSet
-import Aim.Relations.Interface.Relation
+import Aim.Relations.Relation.Interface.Relation
 
 /-!
 # The set generated from a start along a step

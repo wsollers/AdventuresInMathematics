@@ -55,7 +55,7 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Scope:** definition and statement cards written from the Lean sources of
   `Aim/SetTheory/`, `Aim/OrderTheory/`, `Aim/MetricSpaces/Spaces/` (balls,
   bounded sets) and `Aim/Relations/`, with the function names that
-  `Aim/Functions/` defines from relations. No proofs: learner holes stay
+  `Aim/Relations/Functions/` defines from relations. No proofs: learner holes stay
   holes.
 - **Completion condition:** every one of the five subjects has cards, each
   card that names a Lean declaration is checked against the file it names,
@@ -249,12 +249,62 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## SET-001 — General relations and functions interfaces
 
-- **Set model integration:** [relations](Aim/Relations/Interface/Relation.lean)
-  and [function graphs](Aim/Functions/Interface/Function.lean) use the
-  selected product model. Domain, range, image, preimage and converse
+- **Current state:** The four `Relation.lean` and `FunctionGraph.lean` files
+  in [Interface](Aim/Relations/Relation/Interface/) and
+  [Theorems](Aim/Relations/Relation/Theorems/) have been set aside as
+  `.lean.old` beside their replacements. The [graph interface](Aim/Relations/Graph/Interface/Graph.lean)
+  defines `Graph X Y` as `Set (X × Y)` and converts predicates on pairs.
+  The [relation interface](Aim/Relations/Relation/Interface/Relation.lean)
+  defines `Relation X Y` as `Graph X Y` and reuses those conversions with
+  `Function.curry` and `Function.uncurry`. The [graph](Aim/Relations/Graph/Theorems/Graph.lean)
+  and [relation](Aim/Relations/Relation/Theorems/Relation.lean) laws remain
+  learner exercises. Function graph predicates and their characterizations
+  are listed below.
+- **Correspondences:** the [interface](Aim/Relations/Correspondence/Interface/Correspondence.lean)
+  packages a graph, source and target with a containment certificate.
+  [Exercises](Aim/Relations/Correspondence/Theorems/Correspondence.lean) cover
+  equality, totality, surjectivity, inverses, composition and identities.
+  [Validation](validation/lean/Correspondence.lean) checks the tuple syntax
+  `Γ(G, A, B) h` and shows how enlarging a target can change surjectivity.
+- **Properties of a relation.** The [interface](Aim/Relations/Relation/Interface/Properties.lean)
+  separates ten elementary laws from their combinations on a set.
+  The [exercises](Aim/Relations/Relation/Theorems/Properties.lean) relate
+  pointwise definitions to graph equations, including Givant’s tests for
+  equivalences and partial orders. Proofs remain open.
+- **Relations as elements and operands.** The [comparisons](Aim/Relations/Relation/Interface/RelationsOnRelations.lean)
+  use the existing set and relation types. [Exercises](Aim/Relations/Relation/Theorems/RelationsOnRelations.lean)
+  state the inclusion order and three equivalences. The
+  [full relation algebra tuples](Aim/Relations/Relation/Interface/RelationAlgebra.lean)
+  have separate [law exercises](Aim/Relations/Relation/Theorems/RelationAlgebra.lean).
+  The [typed and ZFC checks](validation/lean/RelationsOnRelations.lean) pass.
+  See the [short reading selection](Aim/Relations/READINGS.MD#before-functions--relations-as-elements-and-operands).
+  Equivalence classes, partitions and the integer quotient remain separate work.
+- **Conversion checks:** [Lean validation](validation/lean/RelationConversions.lean)
+  passes for the typed and scoped ZFC models using the interfaces alone.
+- **Graph projections:** [Graph.lean](Aim/Relations/Graph/Interface/Graph.lean)
+  defines `G.domain` and `G.range`. The symbols `π₁ G` and `π₂ G` are
+  notations for them. The
+  [projection exercises](Aim/Relations/Graph/Theorems/Graph.lean) cover
+  membership, the smallest containing product, unions, intersections
+  and differences. Their proofs remain open.
+- **Inverse graph:** [product symmetry](Aim/Relations/Product/Product.lean)
+  induces [Graph.inverse](Aim/Relations/Graph/Interface/Graph.lean),
+  Bourbaki's inverse of a graph (*Theory of Sets*, II, §3, no. 2, p. 78),
+  called the converse until 26 December 2026. The [product](Aim/Relations/Product/Theorems/Product.lean)
+  and [graph](Aim/Relations/Graph/Theorems/Graph.lean) exercises include
+  the fixed diagonal and the order isomorphism under inclusion.
+- **Images, preimages, sections and fibers:** the [graph interface](Aim/Relations/Graph/Interface/Graph.lean)
+  includes set-builder definitions and alternative constructions. The
+  [comparison statements](Aim/Relations/Graph/Theorems/Graph.lean) and
+  [set operations under image and preimage](Aim/Relations/Graph/Theorems/ImageSetOperations.lean)
+  are learner exercises. The [validation examples](validation/lean/RelationConversions.lean)
+  include addition and both orders of composition with its inverse.
+- **Previous set model integration:** [relations](Aim/Relations/Relation/Interface/Relation.lean.old)
+  and [function graphs](Aim/Relations/Functions/Interface/Function.lean) use the
+  selected product model. Domain, range, image, preimage and inverse
   select the models their results need. The [consumer tests](tests/SetModelConsumers.lean)
-  check typed and ZFC carriers. Functions still use Lean arrows. SET-006
-  covers the function contract and constructions.
+  check typed and ZFC carriers. SET-006 adds certified functions alongside
+  Lean arrows and checks the [conversions](validation/lean/FunctionConversions.lean).
 - **Layout maintenance (7 December 2026):** the set interface files now live
   directly under `Aim/SetTheory/`, so consumers import, for example,
   `Aim.SetTheory.Collection`. Imports and documentation follow the new paths;
@@ -280,21 +330,27 @@ Listing an item does not authorize work on it in an unrelated task.
   function file and of `Map` compiled in scratch that day and were not
   written (Q60, Q62 and Q63 of
   [the working notes](Aim/Topology/Topology/NOTES.md)). Open on that day:
-  four proofs in `Aim/Relations/Theorems/` (`mem_converse_iff`,
+  four proofs in `Aim/Relations/Relation/Theorems/` (`mem_converse_iff`,
   `converse_converse`, `totalOn_iff_subset_domain`, `totalOn_univ_iff`)
-  and one in `Aim/Functions/Theorems/Graph.lean`
+  and one in `Aim/Relations/Functions/Theorems/Graph.lean`
   (`total_and_singleValued_iff`).
 - **Three statements added (9 December 2026), at the user's request**
   ("Add 3 more Relation Theorems to do while we work on this"), in
-  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean), each
+  [Theorems/Relation.lean](Aim/Relations/Relation/Theorems/Relation.lean), each
   with a proof hole for him: `range_union`, `domain_converse`,
   `converse_union`. Each was proved in a scratch file first, so the
   statements are true as written. They and his proofs of `domain_union`,
   `domain_inter_subset` and `subset_domain_sdiff` were lost in the reset
   of 10 December and put back that day from the record of the session.
-- **Scope:** introduce sibling `Aim/Relations` and `Aim/Functions` developments
-  when their first definitions are needed, including composition and identities;
-  follow with function images, preimages, and their set laws.
+- **Scope:** develop relations, functions and mappings under `Aim/Relations`,
+  including composition, identities, images, preimages and their set laws.
+- **Layout:** [Graph](Aim/Relations/Graph/GraphAggregator.lean),
+  [Relation](Aim/Relations/Relation/RelationAggregator.lean),
+  [Functions](Aim/Relations/Functions/FunctionsAggregator.lean) and
+  [Mappings](Aim/Relations/Mappings/MappingsAggregator.lean) share the
+  [relations aggregator](Aim/Relations/RelationsAggregator.lean).
+  The mapping interface and theorem files contain only boilerplate.
+  The reorganization preserves existing declarations and learner exercises.
 - **Completion condition:** the first agreed interfaces and law statements are
   present, documented, and compile. Learner proofs may remain explicit stubs;
   statement coverage must not be reported as proof completion.
@@ -307,7 +363,7 @@ Listing an item does not authorize work on it in an unrelated task.
   A name for a function is that definition applied to `graph f`, with one
   theorem giving the textbook form. This replaces the design's rule of a
   separate definition at each level joined by bridge theorems. No Lean file
-  changed: `Aim/Functions` defines only `graph` so far.
+  changed: `Aim/Relations/Functions` defines only `graph` so far.
   `epigraph` and `hypograph` were added to the design's vocabulary the same
   day; they are not written and wait for convexity.
 - **Context:** [set reading and development sequence](Aim/SetTheory/READINGS.MD)
@@ -316,7 +372,7 @@ Listing an item does not authorize work on it in an unrelated task.
   *Axiomatic Set Theory*, added the same day, not in the library and not
   page-checked).
 - **Progress (1 December 2026):** the folder `Aim/Relations` exists with
-  [Interface/Relation.lean](Aim/Relations/Interface/Relation.lean) and its
+  [Interface/Relation.lean](Aim/Relations/Relation/Interface/Relation.lean) and its
   [aggregator](Aim/Relations/RelationsAggregator.lean). No contract class
   and no `Constructions` folder: a relation is a set of pairs, so the set
   contract already covers it. Written so far, following Feferman §2.3: the
@@ -325,7 +381,7 @@ Listing an item does not authorize work on it in an unrelated task.
   of the design), and the type `Relation` with `domain` and `range` (the
   start of stage 1). Their six statements are learner stubs in
   [Theorems/Product.lean](Aim/SetTheory/Theorems/Product.lean) and
-  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean); each was
+  [Theorems/Relation.lean](Aim/Relations/Relation/Theorems/Relation.lean); each was
   proved in a scratch file, so each is provable as stated. By 3 December
   2026 the learner had proved all six (no `sorry` in either file; `lake
   build` passes), and the monotonicity statement was renamed from
@@ -352,30 +408,30 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Progress (2 December 2026):** for IND-001 layer 2, a part of stages 2
   and 3 is written ahead of the rest of stage 1: `Relation.SingleValued`
   and `Relation.Total`
-  ([Interface/FunctionGraph.lean](Aim/Relations/Interface/FunctionGraph.lean)),
-  and `Aim/Functions` now exists with `graph`
-  ([Interface/Function.lean](Aim/Functions/Interface/Function.lean)), six
-  learner stubs ([Theorems/Graph.lean](Aim/Functions/Theorems/Graph.lean))
-  and its [aggregator](Aim/Functions/FunctionsAggregator.lean). Not
+  ([Interface/FunctionGraph.lean](Aim/Relations/Graph/Interface/FunctionGraph.lean)),
+  and `Aim/Relations/Functions` now exists with `graph`
+  ([Interface/Function.lean](Aim/Relations/Functions/Interface/Function.lean)), six
+  learner stubs ([Theorems/Graph.lean](Aim/Relations/Functions/Theorems/Graph.lean))
+  and its [aggregator](Aim/Relations/Functions/FunctionsAggregator.lean). Not
   written: the converse, `Injective`, `SurjectiveOn`, `TotalOn`, the
   duality theorems, `IsFunctionGraph`, the other views of a function, and
   every later stage.
 - **Progress (3 December 2026):** the user limited this pass to what the
   natural numbers use. Written: `Relation.converse`
-  ([Interface/Relation.lean](Aim/Relations/Interface/Relation.lean)) and
+  ([Interface/Relation.lean](Aim/Relations/Relation/Interface/Relation.lean)) and
   `Relation.TotalOn`
-  ([Interface/FunctionGraph.lean](Aim/Relations/Interface/FunctionGraph.lean)),
+  ([Interface/FunctionGraph.lean](Aim/Relations/Graph/Interface/FunctionGraph.lean)),
   with four learner stubs: `mem_converse_iff` and `converse_converse` in
-  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean), and
+  [Theorems/Relation.lean](Aim/Relations/Relation/Theorems/Relation.lean), and
   `totalOn_iff_subset_domain` and `totalOn_univ_iff` in the new
-  [Theorems/FunctionGraph.lean](Aim/Relations/Theorems/FunctionGraph.lean).
+  [Theorems/FunctionGraph.lean](Aim/Relations/Relation/Theorems/FunctionGraph.lean).
   All four were proved in a scratch file. `lake build` passes. The
   deviation `R⁻¹` → `R.converse` is in `Aim/Common/conventions.json`.
   Still not written then (image and preimage came on 11 December 2026,
   below): image, preimage, composition, identity, restrictions,
   `Injective`, `SurjectiveOn`, the duality theorems, `IsFunctionGraph`,
   the other views of a function, and every later stage. The six stubs in
-  `Aim/Functions/Theorems/Graph.lean` are still open.
+  `Aim/Relations/Functions/Theorems/Graph.lean` are still open.
 - **Progress (8 December 2026): a first part of track A, on the user's
   instruction ("i meant implement them").** Written, with every proof:
   `BinaryOperation` and the general laws `Associative`, `Commutative`,
@@ -389,11 +445,12 @@ Listing an item does not authorize work on it in an unrelated task.
   each of twelve law classes, in
   [Theorems/BinaryOperation.lean](Aim/Algebra/Theorems/BinaryOperation.lean);
   `BinaryOperation.toRelation` in
-  [Interface/Operation.lean](Aim/Functions/Interface/Operation.lean) and
+  [Interface/LawOfComposition.lean](Aim/Algebra/Operations/Interface/LawOfComposition.lean) and
   the operation certificate (total, single-valued) in
-  [Theorems/Operation.lean](Aim/Functions/Theorems/Operation.lean). The
+  [Theorems/LawOfComposition.lean](Aim/Algebra/Operations/Theorems/LawOfComposition.lean),
+  both moved there on 26 December 2026. The
   classes are unchanged and proofs keep citing them. Evidence:
-  `lake build Aim.Algebra.AlgebraAggregator Aim.Functions.FunctionsAggregator`
+  `lake build Aim.Algebra.AlgebraAggregator Aim.Relations.Functions.FunctionsAggregator`
   succeeds, [tests/Operations.lean](tests/Operations.lean) compiles, the
   conventions check passes, and `#print axioms` shows no `sorryAx` under
   the new theorems. The full `lake build` stops at
@@ -460,28 +517,28 @@ Listing an item does not authorize work on it in an unrelated task.
   who writes them, is the user's decision.
 - **Progress (9 December 2026): rank 1 is proved, by the learner.**
   `mem_converse_iff` and `converse_converse` in
-  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean).
-  Evidence: `lake build Aim.Relations.Theorems.Relation` succeeds, the
+  [Theorems/Relation.lean](Aim/Relations/Relation/Theorems/Relation.lean).
+  Evidence: `lake build Aim.Relations.Relation.Theorems.Relation` succeeds, the
   file has no `sorry`, and the conventions check passes. His questions on
   the way are Q72 to Q77 of
   [the working notes](Aim/Topology/Topology/NOTES.md). Still open:
   `totalOn_iff_subset_domain` and `totalOn_univ_iff` in
-  `Aim/Relations/Theorems/FunctionGraph.lean`, and one stub in
-  `Aim/Functions/Theorems/Graph.lean`.
+  `Aim/Relations/Relation/Theorems/FunctionGraph.lean`, and one stub in
+  `Aim/Relations/Functions/Theorems/Graph.lean`.
 - **Progress (9 December 2026, later): the first half of rank 2 is
   stated, on the user's instruction ("Add the next three theorems for
   relations").** The learner proved `totalOn_iff_subset_domain` that day.
   Written as learner stubs in
-  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean), with no
+  [Theorems/Relation.lean](Aim/Relations/Relation/Theorems/Relation.lean), with no
   new definition: `domain_union`, `domain_inter_subset` and
   `subset_domain_sdiff` (Suppes, Theorems 5, 6 and 7, p. 60). Each was
   proved in a scratch file from `mem_domain_iff` and the membership
   lemmas, so each is provable as stated. Evidence:
-  `lake build Aim.Relations.Theorems.Relation` succeeds with three
+  `lake build Aim.Relations.Relation.Theorems.Relation` succeeds with three
   `sorry` warnings, and the conventions check passes. Not written: the
   second half of rank 2, the same three statements for the range (Suppes,
   Theorems 8, 9 and 10). Still open besides these three: `totalOn_univ_iff`
-  and one stub in `Aim/Functions/Theorems/Graph.lean`.
+  and one stub in `Aim/Relations/Functions/Theorems/Graph.lean`.
 
 - **Progress (11 December 2026): image, preimage and range, on the user's
   instruction.** While planning bounds for sequences (BND-001) he said
@@ -489,17 +546,17 @@ Listing an item does not authorize work on it in an unrelated task.
   then "Yeah. Add them to relation and function." This lifts his word of
   9 December for these names only. Written: `Relation.image` and
   `Relation.preimage` in
-  [Interface/Relation.lean](Aim/Relations/Interface/Relation.lean);
+  [Interface/Relation.lean](Aim/Relations/Relation/Interface/Relation.lean);
   `range`, `image` and `preimage` of a function, each the relation's
   definition applied to `graph f`, in
-  [Interface/Function.lean](Aim/Functions/Interface/Function.lean). Stated
+  [Interface/Function.lean](Aim/Relations/Functions/Interface/Function.lean). Stated
   as learner holes: `mem_image_iff`, `mem_preimage_iff`,
   `range_eq_image_univ`, `domain_eq_preimage_univ` and
   `preimage_eq_image_converse` in
-  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean), and
+  [Theorems/Relation.lean](Aim/Relations/Relation/Theorems/Relation.lean), and
   `mem_range_iff`, `mem_image_iff`, `mem_preimage_iff` and
   `range_eq_image_univ` in the new
-  [Theorems/Image.lean](Aim/Functions/Theorems/Image.lean). Evidence:
+  [Theorems/Image.lean](Aim/Relations/Functions/Theorems/Image.lean). Evidence:
   `lake build` completes (227 jobs), the conventions check passes, and
   all nine statements were proved in a scratch file. Proof count after:
   Relations 11 of 19, Functions 7 of 12. Still parked: `Map A B`, a set
@@ -507,14 +564,14 @@ Listing an item does not authorize work on it in an unrelated task.
   `Injective`, `SurjectiveOn`. Not written: `Family.range F = range F`
   (true, proved in scratch; `Family.lean` does not import functions).
 - **Progress (12 December 2026): the five image and preimage holes in
-  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean) are
+  [Theorems/Relation.lean](Aim/Relations/Relation/Theorems/Relation.lean) are
   proved by the learner:** `mem_image_iff`, `mem_preimage_iff`,
   `range_eq_image_univ`, `domain_eq_preimage_univ` and
   `preimage_eq_image_converse`. He also stated `mem_relation`, the five
   membership lemmas of the file joined by `∧` for use with
   `simp only [mem_relation]`, and left its proof to Claude ("I leave
   proof of mem_relation to you"); Claude wrote that proof. Evidence:
-  `lake build Aim.Relations.Theorems.Relation` succeeds, and the
+  `lake build Aim.Relations.Relation.Theorems.Relation` succeeds, and the
   conventions check passes. Three holes remain in the file:
   `range_union`, `domain_converse` and `converse_union`. Proof count
   after: Relations 17 of 20. His questions on the way are Q213 to Q224
@@ -522,7 +579,7 @@ Listing an item does not authorize work on it in an unrelated task.
   his commit `00e125d` ("relation").
 - Progress (12 December 2026, later): the learner proved the last three,
   `range_union`, `domain_converse` and `converse_union`. The file has no
-  `sorry`. Evidence: `lake build Aim.Relations.Theorems.Relation`
+  `sorry`. Evidence: `lake build Aim.Relations.Relation.Theorems.Relation`
   succeeds with no `sorry` warning, the conventions check passes, and
   `python scripts/proof_status.py` gives Relations 20 of 20. Notes Q227
   to Q229. Not committed at the time of writing.
@@ -554,21 +611,69 @@ Listing an item does not authorize work on it in an unrelated task.
   place for products. The list below was agreed on 19 December 2026.
   No file move has been requested. Notes Q532 and Q533.
 
+- **Progress on function graphs.** The [graph interface](Aim/Relations/Graph/Interface/FunctionGraph.lean)
+  defines `Total`, `TotalOn`, `SingleValued`, `Surjective`, `SurjectiveOn`,
+  `Injective`, `Bijective`, `IsFunctionGraph` and `BijectiveOn`.
+  A relation uses these definitions directly: `R.Total` is `Graph.Total R`.
+  [Validation](validation/lean/RelationConversions.lean)
+  covers addition, its inverse, bijectivity and the set-relative predicates.
+  The [function graph exercises](Aim/Relations/Graph/Theorems/FunctionGraph.lean)
+  cover inverse duality, projections, sections, fibers, composition,
+  function graphs and inverse images. The [graph exercises](Aim/Relations/Graph/Theorems/Graph.lean)
+  relate preimage to image under the inverse graph.
+
 ### REL-001 — Relations / Diagonal relation
 
-- **Status** — planned (19 December 2026).
-- **Completion condition** — the [relations interface](Aim/Relations/Interface/Relation.lean)
-  and [theorems](Aim/Relations/Theorems/Relation.lean) compile with the
+- **Status** — done (25 December 2026, definition and statement).
+- **Follow-up (25 December 2026)** — [BareSet](Aim/Algebra/Structures/BareSet.lean)
+  abbreviates `Set`. Algebra supplies `BareSet.id` as a name for
+  `Relation.id`. [PointedSet](Aim/Algebra/Structures/PointedSet.lean)
+  uses the same diagonal on its underlying set.
+- **Evidence** — [`Relation.id`](Aim/Relations/Relation/Interface/Relation.lean)
+  abbreviates [`Graph.diagonal`](Aim/Relations/Graph/Interface/Graph.lean).
+  [Composition.lean](Aim/Relations/Graph/Theorems/Composition.lean)
+  contains `mem_diagonal_iff`, both projections, inverse and identity
+  laws as learner exercises.
+- **Completion condition** — the [relations interface](Aim/Relations/Relation/Interface/Relation.lean)
+  and [theorems](Aim/Relations/Graph/Theorems/Composition.lean) compile with the
   diagonal Δ_A and its membership statement `(x, y) ∈ Relation.id A ↔ x ∈ A ∧ x = y`.
   Use the [planned identity relation](architecture/relations-functions-maps.md#standard-relations)
   for both names.
 
+### REL-002 — Graphs of arbitrary finite arity
+
+- **Status:** deferred. Keep [graphs](Aim/Relations/Graph/Interface/Graph.lean)
+  binary for now. A binary operation on `X` uses `Graph (X × X) X`.
+- **Revisit trigger:** a common representation of finite tuples is available
+  and a development needs graphs with a variable number of coordinates.
+- **Completion condition:** define graphs over finite tuples and state the
+  correspondence with the binary case. See [products](architecture/relations-functions-maps.md#products).
+
+### REL-003 — Equal sums and the construction of the integers
+
+- **Status:** deferred.
+- **Revisit trigger:** when starting the construction of the integers
+  from pairs of natural numbers, before taking the quotient.
+- **Scope:** for the addition graph `G₊`, the [composite](Aim/Relations/Graph/Interface/Graph.lean)
+  `G₊.inverse.comp G₊` relates `(a, b)` and `(c, d)` exactly when
+  `a + b = c + d`. Its classes are the fibers of addition. See the
+  [equal-sum example](validation/lean/RelationConversions.lean).
+- **Completion condition:** prove the equal-sum characterization and
+  equivalence laws. For formal differences, apply the equal-sum test to
+  `(a, d)` and `(c, b)`, giving `(a, b) ~ (c, d) ↔ a + d = c + b`.
+  Prove the equivalence laws for this second relation separately using
+  [additive cancellation](Aim/NumberSystems/NaturalNumbers/Theorems/Addition.lean)
+  and use it for the integer quotient.
+
 ### PROD-001 — Relations/Product
 
-- **Status** — planned (19 December 2026).
+- **Status** — active. The relative product (PROD-001d) is
+  [Graph.comp](Aim/Relations/Graph/Interface/Graph.lean). Its
+  [membership, image and preimage statements](Aim/Relations/Graph/Theorems/Graph.lean)
+  compile with open proofs.
 - **First** — Cartesian product of two sets. Build on the existing
   [definition](Aim/SetTheory/Product.lean) and [lemmas](Aim/SetTheory/Theorems/Product.lean).
-- **Later** — indexed product, fiber product, relative product of relations,
+- **Later** — indexed product, fiber product,
   componentwise product of relations and Cartesian power. See the
   [product plan](architecture/relations-functions-maps.md#products) for each construction.
 - **Completion condition** — [Relations/Product](Aim/Relations/Product/)
@@ -729,7 +834,7 @@ Listing an item does not authorize work on it in an unrelated task.
 ## SET-005 — `Relation.lean`: rework the lines that close by unfolding
 
 - **Status:** done.
-- **Evidence:** [Relation.lean](Aim/Relations/Theorems/Relation.lean) builds
+- **Evidence:** [Relation.lean](Aim/Relations/Relation/Theorems/Relation.lean) builds
   for arbitrary set models without `sorry`. A copy with the local
   irreducibility attribute below compiled via `lake env lean --stdin`.
   The full build and `python scripts/check_conventions.py` passed.
@@ -738,7 +843,7 @@ Listing an item does not authorize work on it in an unrelated task.
 <summary>Original audit and acceptance check</summary>
 
 - **Scope:** in
-  [Relation.lean](Aim/Relations/Theorems/Relation.lean), every proof
+  [Relation.lean](Aim/Relations/Relation/Theorems/Relation.lean), every proof
   compiles, and ten theorems have lines that close because Lean looks
   inside a definition instead of through a cited membership lemma. Rework
   those lines so that each cites its lemma, as the rule on sets in
@@ -778,55 +883,34 @@ Listing an item does not authorize work on it in an unrelated task.
 
 </details>
 
-## SET-006 — Functions: a contract, Lean's function as an `abbrev`, and the function built from sets as a second construction
+## SET-006 — Certified functions and mappings
 
-- **Status:** planned (the user, 12 December 2026: "In the end this is like
-  the kur pair, and the zfc set. A construction that satisfies the lean
-  type. It should satisfy the math type but the closest we have is a lean
-  type. we should change this to that. Have the fancy function in a
-  construction, and a thin wrapper around a LeanFunc like the leannat. Just
-  an abbrev. Prove the things in the other construction."). Nothing is
-  written in the project.
-- **Scope (Claude's reading of those words, not yet confirmed by the
-  user):**
-  - Lean's function under a project name, `abbrev Function X Y := X → Y`,
-    as the construction the project is written with, laid out as
-    [LeanNat](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/LeanNat.lean)
-    and `LeanPair` are. It is an `abbrev` and not a `def`, so that it and
-    `X → Y` are used interchangeably;
-  - the function built from sets, a relation with proofs that it is total
-    and single-valued, as a second construction, as the Kuratowski pair
-    and the ZFC set are;
-  - a certificate for each. The proofs that carry content are in the
-    second construction.
-- **Completion condition:** the contract (if one is kept), the two
-  constructions and their certificates are in the project and compile;
-  the notions of [Function.lean](Aim/Functions/Interface/Function.lean)
-  and the theorems under `Aim/Functions/Theorems/` are stated for
-  `Function X Y` in `namespace Function`; `lake build` and
-  `python scripts/check_conventions.py` pass; the design
-  [relations, functions, operations, and maps](architecture/relations-functions-maps.md)
-  records the layout.
-- **Evidence that it can be done:** scratch files of 12 December 2026,
-  none in the project. A contract `FunctionInterface X Y F` (application,
-  a function from every rule, extensionality) with both certificates
-  compiles with no `sorry`; the second depends on `Classical.choice`.
-  From the contract alone, `ofRule (apply f) = f`. Working notes,
-  [Q235 to Q241](Aim/Topology/Topology/NOTES.md).
-- **Not decided:**
-  - what "satisfies" is stated against: a contract class as tested, or
-    Lean's function type directly ("A construction that satisfies the
-    lean type");
-  - the names (`Function`, `LeanFunction`, `GraphFunction`) and the
-    folders;
-  - whether later theorems use the concrete `Function X Y`, as with
-    `Aim.Set`, or carry the class, as with the natural numbers. Claude's
-    recommendation is the concrete type, for the reason given for sets;
-  - who writes it, and whether it comes before or after the five open
-    holes under `Aim/Functions` (his rule: prove before scaffolding).
-- **Depends on nothing new.** The second certificate uses
-  `mem_graph_iff`, `graph_total` and `graph_singleValued`, which are
-  proved.
+- **Status:** done for the agreed representation. The
+  [function interface](Aim/Relations/Functions/Interface/Function.lean)
+  stores the graph, a named certificate, an evaluator and their agreement.
+  Source and target are parameters. `toCorrespondence` recovers the triple.
+  [Mapping](Aim/Relations/Mappings/Interface/Mapping.lean)
+  abbreviates the same type. Ordinary Lean arrows remain available.
+- **Completion condition:** provide conversions for native arrows, member
+  types, graphs, correspondence triples and certified evaluators. Check
+  execution and round-trip statements in Lean. Record the design in
+  [relations and functions](architecture/relations-functions-maps.md#level-3-maps).
+- **Evidence:** `lake build`, `python scripts/check_conventions.py` and
+  [conversion checks](validation/lean/FunctionConversions.lean) pass.
+  [Function exercises](Aim/Relations/Functions/Theorems/Function.lean) and
+  [mapping exercises](Aim/Relations/Mappings/Theorems/Mapping.lean) remain
+  open. The native constructor and composition are independent of those
+  proofs. The graph-only constructor and inverse use unique choice.
+  The checks also cover `ofMapsTo` and definitional equality of graphs
+  under identity, composition, restriction and inverse.
+- **Kernels.** [Graph operations](Aim/Relations/Graph/Interface/Graph.lean)
+  define input restriction and the common-output kernel.
+  [Property exercises](Aim/Relations/Relation/Theorems/Properties.lean)
+  distinguish a tolerance on the domain from the equivalence obtained
+  for a single-valued graph. Quotient constructions remain separate.
+- **Earlier design:** the [parked prototype](Parked/FunctionsTranslationsConverse.patch)
+  and [Q235–Q241](Aim/Topology/Topology/NOTES.md) record the alternative
+  contract and implementation experiments.
 
 ## SET-007 — Discover set laws and specialized operations by namespace
 
@@ -2020,9 +2104,9 @@ Listing an item does not authorize work on it in an unrelated task.
   theorems reports `propext` only, so none depends on an open statement.
   Layer 2 is written and not proved: `Relation.SingleValued` and
   `Relation.Total` in
-  [FunctionGraph.lean](Aim/Relations/Interface/FunctionGraph.lean), `graph`
-  in [Function.lean](Aim/Functions/Interface/Function.lean), and six learner
-  stubs in [Graph.lean](Aim/Functions/Theorems/Graph.lean) (`mem_graph_iff`,
+  [FunctionGraph.lean](Aim/Relations/Graph/Interface/FunctionGraph.lean), `graph`
+  in [Function.lean](Aim/Relations/Functions/Interface/Function.lean), and six learner
+  stubs in [Graph.lean](Aim/Relations/Functions/Theorems/Graph.lean) (`mem_graph_iff`,
   `graph_singleValued`, `graph_total`, `graph_injective`,
   `Relation.exists_graph_eq`, `Relation.total_and_singleValued_iff`). Each
   was proved in a scratch file, so each is provable as stated; existence
@@ -2108,7 +2192,7 @@ Listing an item does not authorize work on it in an unrelated task.
   track A of SET-001. Decision 3 was settled on 3 December 2026: the
   relation is a generated set of pairs, so the proof of the iteration
   theorem waits for layer 2 of IND-001. Stage 0 now also needs
-  `Relation.converse`, and stage 2 on a carrier set needs
+  `Graph.inverse`, and stage 2 on a carrier set needs
   `Relation.TotalOn` (decision 6, open); both were written on 3 December
   2026 (see SET-001).
 - **Progress (3 December 2026): stage 4 written, the first Lean of this
@@ -2247,7 +2331,7 @@ Listing an item does not authorize work on it in an unrelated task.
   This supersedes point 1 of the second change: the order is defined from
   `+` after addition, and exponentiation is deferred again (it is not in
   the chapter). The order of work is the Landau track, steps L0 to L4. It
-  needs neither [Graph.lean](Aim/Functions/Theorems/Graph.lean), the
+  needs neither [Graph.lean](Aim/Relations/Functions/Theorems/Graph.lean), the
   triple nor the iteration theorem: Landau proves that `+` and `·` exist
   directly (Theorems 4 and 28). Both parts of Theorem 4 were proved in a
   scratch file on an abstract `PeanoSystem`. Decision 10 was settled
@@ -2649,7 +2733,7 @@ Listing an item does not authorize work on it in an unrelated task.
   Q144.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
   property in [Archimedean.lean](Aim/Algebra/Archimedean.lean), and the
-  construction of the integers.
+  construction of the integers (see [REL-003](#rel-003--equal-sums-and-the-construction-of-the-integers)).
 - **Readings:** [number systems](Aim/NumberSystems/READINGS.MD).
 
 ## NAT-002 — Prove the certificate's computed equations by induction
@@ -3569,6 +3653,108 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Checked on 16 December 2026:**
   `lake env lean architecture/sketches/Star.lean`, no error, no warning,
   no `sorry`. Notes Q445 to Q448.
+- **Names now taken (26 December 2026).** The [sketch](architecture/sketches/Star.lean)
+  uses `op.IsCancellable` and `op.IsInverse` for a whole operation. In
+  [Aim/Algebra/Elements](Aim/Algebra/Elements/ElementsAggregator.lean) they are
+  about one element. The [design](architecture/relations-functions-maps.md#laws-of-one-operation)
+  calls the whole-operation laws `op.Cancellative` and `op.IsInverseOperation`.
+
+## ALG-008 — Reorganize the arithmetic lemmas by operation
+
+- **Status:** planned (25 December 2026).
+- **Scope:** Carry out the folder move agreed in
+  [ALG-005](#alg-005--arithmetic-lemmas-filed-by-law-and-by-rung) one
+  operation at a time. Group the derived arithmetic lemmas now spread
+  across [Operation.lean](Aim/Algebra/Theorems/Operation.lean),
+  [Field.lean](Aim/Algebra/Theorems/Field.lean) and
+  [OrderedField/](Aim/Algebra/Theorems/OrderedField/) under
+  `Aim/Algebra/Arithmetic/` as their hypotheses are updated. Follow the
+  [existing order of work](architecture/algebra-laws-rungs-certificates.md#order-of-work).
+- **Completion condition:** Each operation has its derived lemmas in
+  dependency order in one folder. Imports, aggregators and the
+  [proof worklist](Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md)
+  point to the new locations. Existing proofs and open exercises are
+  preserved, and `lake build` and `python scripts/check_conventions.py` pass.
+
+## ALG-009 — Complete the outstanding Algebra theorem proofs
+
+- **Status:** planned (25 December 2026).
+- **Scope:** Complete the learner proofs open in
+  [Algebra/Theorems/](Aim/Algebra/Theorems/) at `0bbc5f1`, including
+  any moved by [ALG-008](#alg-008--reorganize-the-arithmetic-lemmas-by-operation).
+  Of 576 declarations, 354 had proofs and 222 were open. Of those open,
+  159 came from the [15 December arithmetic expansion](Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md#added-15-december-2026-the-rest-of-mathlibs-arithmetic).
+  Track individual exercises in Lean.
+- **Completion condition:** All 222 statements have proofs in their
+  current locations. Verify with `python scripts/proof_status.py --folder Algebra --files`
+  and a successful `lake build`.
+
+## ALG-010 — Declare algebraic structures as tuples
+
+- **[Review outline](architecture/algebra-redesign-outline.txt)** groups the
+  mathematical dependencies, existing Lean declarations, learner exercises
+  and open tuple decisions in plain text.
+- **Running [redesign notes](architecture/algebra-redesign-notes.md)** cover
+  tuple data, translations, cancellation and maps preserving the operations.
+  The natural number examples connect the two operations by distributivity.
+- **Status:** done for the whole-type natural addition tuple.
+  [MonoidData](Aim/Algebra/Structures/MonoidData.lean) stores the carrier,
+  distinguished element and law. The mapping on pairs is computed from the law.
+- **Operations (26 December 2026).** [Aim/Algebra/Operations](Aim/Algebra/Operations/OperationsAggregator.lean)
+  has Bourbaki's law of composition, opposite, induced and quotient laws,
+  translations and laws of action. A law on a specified
+  subset is `LawOfComposition {x // x ∈ A}`, with mapping `op.toMappingOn`.
+  The definitions compile and the theorem proofs are learner exercises.
+  Homomorphisms and products of laws are not written.
+- **Elements (26 December 2026).** [Aim/Algebra/Elements](Aim/Algebra/Elements/ElementsAggregator.lean)
+  has the identity, absorbing, idempotent, cancellable and invertible elements
+  of one operation. Those of two operations are
+  [ALG-011](#alg-011--special-elements-of-two-operations).
+- **Current scope (26 December 2026, the user's word).** The additive and
+  multiplicative structures on the natural numbers, and only what building
+  the natural numbers needs, stopping before `Ring`.
+- **Direction:** Follow [Bourbaki](Aim/Algebra/READINGS.MD#abstract-algebra-and-algebraic-structures)
+  for the order of development. Use universal algebra to describe operations
+  by arity, [model theory](architecture/logic-foundations.md) to distinguish
+  the data from the laws they satisfy, and category theory to ask what
+  mappings preserve. These are design guides for the algebra.
+- **Agreed declaration.** Use `MonoidData.ofTuple ⟨N, 0, (· + ·)⟩` for
+  `(N, 0, +)`, following the [metric pairs](Aim/MetricSpaces/Spaces/MetricCoordinateSpaces.lean).
+  The [constructor and conversion conventions](architecture/algebra-redesign-notes.md#agreed-declaration-style)
+  are implemented for this tuple.
+  [NaturalNumberAddition](Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean)
+  also carries the Peano system and the recursion equations. Its
+  [additive certificate](Aim/NumberSystems/NaturalNumbers/Satisfies/AddCancelCommMonoid.lean)
+  supplies the monoid laws.
+- **Evidence:** the [natural addition declaration](Aim/NumberSystems/NaturalNumbers/Satisfies/AddCancelCommMonoid.lean)
+  builds. Its zero, curried operation, evaluation on pairs and tuple
+  agree by definitional equality. The transfer of the monoid certificate
+  remains a learner exercise. See the [checks](validation/lean/FunctionConversions.lean).
+- **Completion condition:** A tuple declaration for natural number addition
+  compiles and its distinguished element and operation agree with the
+  existing zero and addition. The design explains how the tuple uses the
+  [underlying set](Aim/Algebra/Structures/BareSet.lean) and how to access
+  its law certificates.
+
+## ALG-011 — Special elements of two operations
+
+- **Status:** deferred (26 December 2026, at the user's word).
+- **Revisit trigger:** work on `Ring` starts. The current work builds the
+  additive and multiplicative structures on the natural numbers and stops
+  before rings; see [ALG-010](#alg-010--declare-algebraic-structures-as-tuples).
+- **Scope:** zero divisors, nilpotent elements, irreducible elements and prime
+  elements, added to [Aim/Algebra/Elements](Aim/Algebra/Elements/ElementsAggregator.lean).
+  Zero divisors and nilpotent elements come first. Irreducible and prime
+  elements need [divisibility](Aim/Algebra/Divisibility.lean) and integral
+  domains.
+- **Source:** Bourbaki, *Algebra I*, I, §8, no. 1, p. 98, for divisors of zero
+  and nilpotent elements. There the divisors of zero are the elements that are
+  not cancellable, and in a nonzero ring 0 is one of them. No source has been
+  chosen for irreducible and prime elements.
+- **Completion condition:** the four notions are defined and exported by
+  `ElementsAggregator.lean`, a theorem states that the divisors of zero of a
+  ring are the elements that are not cancellable under multiplication, and
+  the definitions are checked on examples in [tests/Elements.lean](tests/Elements.lean).
 
 ## GRAY-001 — Four exercises from Jeremy Gray
 
@@ -3660,7 +3846,7 @@ Listing an item does not authorize work on it in an unrelated task.
   `origin/main` that morning, is merged back (`59a0fce`). The uncommitted
   work of 9 December was put back from the record of the session: three
   proofs and three statements in
-  [Theorems/Relation.lean](Aim/Relations/Theorems/Relation.lean), the notes
+  [Theorems/Relation.lean](Aim/Relations/Relation/Theorems/Relation.lean), the notes
   Q82 to Q97, the wording rule for "image" and "codomain" in
   `conventions.json` and in the relations design, and the backlog entries
   dated 9 December.

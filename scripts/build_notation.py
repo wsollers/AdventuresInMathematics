@@ -26,6 +26,8 @@ UNICODE = {
     "⋃": r"$\bigcup$", "⋂": r"$\bigcap$", "ᶜ": r"$^{c}$", "∣": r"$\mid$",
     "∆": r"$\triangle$", "𝒫": r"$\mathcal{P}$", "∥": r"$\parallel$",
     "×ˢ": r"$\times^{s}$", "×": r"$\times$", "↑": r"$\uparrow$",
+    "π₁": r"$\pi_1$", "π₂": r"$\pi_2$",
+    "Γ": r"$\Gamma$", "Ω": r"$\Omega$",
     "⊔": r"$\sqcup$", "⊓": r"$\sqcap$", "⨆": r"$\bigsqcup$", "⨅": r"{\large$\sqcap$}",
     "⊥": r"$\bot$", "⊤": r"$\top$", "α": r"$\alpha$", "β": r"$\beta$", "…": r"\dots{}",
     "γ": r"$\gamma$", "δ": r"$\delta$", "φ": r"$\varphi$",

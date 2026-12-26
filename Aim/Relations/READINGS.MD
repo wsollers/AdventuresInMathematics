@@ -5,11 +5,37 @@ of relations. The set-theory guide,
 [Aim/SetTheory/READINGS.MD](../SetTheory/READINGS.MD), shares the first three
 books.
 
-Page, section and theorem numbers are the printed ones. Every entry below
-was read on the page on 1 December 2026, or on the date the entry gives,
-except an entry marked **verify**,
-which has not been checked against the page and must be settled there before
-it is cited in notes.
+Page numbers refer to the printed text unless marked PDF. An entry marked
+**verify** still needs to be checked against the page before it is cited
+in notes.
+
+## Before functions — relations as elements and operands
+
+Read these selections in Steven Givant, *Introduction to Relation Algebras*,
+vol. 1 (2017). The library filename is
+[Introduction to Relational Algebras - Givant.pdf](https://drive.google.com/file/d/12q59Nmc0etafrAk7S9YdXnrajNt7fpu9/view?usp=drivesdk).
+PDF pages count from the first page of this file.
+
+| Reading | Printed pages | PDF pages | Question to take to Lean |
+| --- | --- | --- | --- |
+| §1.1, inclusion and the four natural relations | 2 | 33 | When is the pair `(R, S)` an element of the inclusion relation? |
+| §1.2, Boolean operations, relative product and converse | 5–7 | 36–38 | Why is Givant's `R \| S` written `S.comp R` here? |
+| §1.3, relational laws | 10–11 | 41–42 | Which laws make composition a monoid and converse an involution that reverses composition? |
+| §1.4, properties expressed by inclusions | 13–14 | 44–45 | Compare the elementwise tests for equivalences and partial orders with the graph equations. |
+| Exercise 1.13 | 31 | 62 | How does the equation for symmetry and transitivity change when we require reflexivity too? |
+| §2.1, Definition 2.1 and the monoid with involution | 36, 40 | 67, 71 | Which entries of the full relation algebra tuple can be recovered from the five primitive operations and constants? |
+
+For Tarski's axioms in one place, read only §2, Definition 1, printed and
+PDF pp. 3–4 of Andréka, Givant, Jipsen and Németi,
+[*On Tarski’s Axiomatic Foundations of the Calculus of Relations*](https://drive.google.com/file/d/1M_-EvSDPSQL5K6Bu1Mwty1lDNOZ1IpMi/view?usp=drivesdk).
+The library filename is `On Tarskis Axiomatic Foundation of the Calculus of Relations - Givant.pdf`.
+The paper and Givant's Definition 2.1 use the same labels R1–R10.
+
+The [comparison exercises](Relation/Theorems/RelationsOnRelations.lean)
+use relations as elements. The [algebra exercises](Relation/Theorems/RelationAlgebra.lean)
+use them as operands. In R10, first follow the converse of R, then
+the complement of the composite. The resulting relation lies in the
+complement of S. This explains the order of the arguments to `Graph.comp`.
 
 ## Bibliography
 
@@ -18,9 +44,10 @@ it is cited in notes.
 | Feferman — *The Number Systems: Foundations of Algebra and Analysis* | The order of the definitions: pair, product, relation, domain, range, function | `Aim/SetTheory/Pair.lean`, `Aim/SetTheory/OrderedPairInterface.lean` with its two constructions, `Aim/SetTheory/Product.lean`, `Aim/Relations/` |
 | Enderton — *Elements of Set Theory* | The Kuratowski pair and its theorem; relations and functions as sets of pairs; inverse, composition, restriction, image | the same files |
 | Jech — *Set Theory*, 3rd edition | The same definitions stated in a few lines, from the axioms | the same files |
-| Suppes — *Axiomatic Set Theory* (Van Nostrand, 1960; Dover reprint, 1972) | Not in the library. Pages 60–66 and 69 were read on 9 December 2026 from a transcription of the user's photographs; everything else is not page-checked (**verify**). Ordered pairs and the product from the axioms; a chapter on relations and functions | the same files; the later stages of `Aim/Relations/`; `Aim/Functions` when it starts |
+| Suppes — *Axiomatic Set Theory* (Van Nostrand, 1960; Dover reprint, 1972) | Not in the library. Pages 60–66 and 69 were read on 9 December 2026 from a transcription of the user's photographs; everything else is not page-checked (**verify**). Ordered pairs and the product from the axioms; a chapter on relations and functions | the same files; the later stages of `Aim/Relations/`; `Aim/Relations/Functions` when it starts |
 | Tarski — *Introduction to Logic and to the Methodology of the Deductive Sciences*, 4th edition | The theory of relations as a part of logic: kinds of relations, the algebra of relations | `Aim/Relations/`, later stages |
-| Givant — *Introduction to Relation Algebras* (Springer, 2017) | The calculus of relations: the operations on relations and their laws; relation algebras | `Aim/Relations/`, later stages |
+| Givant — *Introduction to Relation Algebras* (Springer, 2017) | Operations on relations, their laws and relation algebras | [Full algebra of relations](Relation/Interface/RelationAlgebra.lean) |
+| Andréka, Givant, Jipsen and Németi — *On Tarski’s Axiomatic Foundations of the Calculus of Relations* (2016) | §2, Definition 1, axioms R1–R10 | [Algebra exercises](Relation/Theorems/RelationAlgebra.lean) |
 
 Also in the library, not yet read (**verify** each before citing):
 
@@ -30,9 +57,6 @@ Also in the library, not yet read (**verify** each before citing):
   and pages are from the table of contents; the chapters were not read.
 - Hrbacek and Jech — *Introduction to Set Theory*, 3rd edition, chapter 2,
   "Relations".
-- Andréka, Givant and others — *On Tarski's Axiomatic Foundations of the
-  Calculus of Relations*. The library holds it under two entries, one by
-  Andréka and one by Givant.
 - Maddux — *The Origin of Relation Algebras in the Development and
   Axiomatization of the Calculus of Relations*.
 
@@ -190,11 +214,15 @@ with two free variables. That is the form Lean uses: a two-place predicate.
 - §28, "The algebra of relations", pp. 84–86. Union, intersection and
   complement of relations, p. 85. The identity and diversity relations,
   p. 85. The relative product `R | S` and the converse, p. 86.
-- §29, "Several kinds of relations", p. 87; §30, reflexive, symmetric and
-  transitive relations, p. 88; §31, ordering relations, p. 90; §32,
-  "Many-one relations or functions", p. 91; §33, one-one relations, p. 96;
-  §34, many-place relations and operations, p. 98 (**verify** the contents
-  of §29 to §34; only the section titles and pages were read).
+- [§29, p. 87, PDF 112](https://drive.google.com/file/d/1o98AJ7PAh5KMmiSim79q_dmaxvEVYQb9/view?usp=drivesdk).
+  Reflexivity, irreflexivity, symmetry, asymmetry, transitivity and
+  connectedness in a class. Connectedness compares distinct elements.
+- §30, pp. 88–89, PDF 113–114. Equivalence relations and the inclusion of
+  identity in every equivalence on the given class.
+- §31, pp. 90–91, PDF 115–116. An ordering relation is asymmetric, transitive
+  and connected. This is the [strict total order](Relation/Interface/Properties.lean).
+- §§32–34, pp. 91, 96 and 98. Many-one relations or functions, one-one
+  relations, many-place relations and operations (**verify** these sections).
 
 **Givant, *Introduction to Relation Algebras*.** The calculus of relations
 as algebra: the operations, then the laws that hold between them, then the
@@ -255,7 +283,7 @@ chapter is on one set `U`.
   - An equivalence relation: `id_U ∪ R⁻¹ ∪ (R | R) ⊆ R`, or
     `id_U ∪ (R | R⁻¹) = R`, p. 13.
   - Antisymmetric: `R ∩ R⁻¹ ⊆ id_U`. A partial order, as one equation,
-    pp. 13–14.
+    pp. 13–14, PDF 44–45. See the [algebraic tests](Relation/Theorems/Properties.lean).
   - A function: `R⁻¹ | R ⊆ id_U`. A one-to-one function:
     `R | R⁻¹ ⊆ id_U`, p. 14.
   - The domain is all of `U` iff `R | (U × U) = U × U`; the range is all
@@ -283,9 +311,9 @@ chapter is on one set `U`.
   - 1.19: the composite of two functions is a function.
   - 1.1 to 1.5, 1.8 and 1.9 ask for a picture or a description. 1.20 to
     1.30 are on Boolean matrices, §1.5 and §1.6.
-- Chapter 2, §2.1, "Fundamental notions and axioms", from p. 36: a
-  relation algebra and its axioms (R1) to (R10) (**verify** the axioms;
-  only p. 37 was read).
+- Chapter 2, §2.1, "Fundamental notions and axioms". Definition 2.1,
+  p. 36 (PDF 67), gives R1–R10. The paragraph on p. 40 (PDF 71)
+  identifies the monoid with involution given by R4–R7.
 
 **The projections `π_x` and `π_y`** (added to the reading by the user,
 9 December 2026). `π_x` sends a pair `(x, y)` to `x` and `π_y` sends it to
@@ -315,7 +343,7 @@ The Suppes column covers pp. 60–66 and 69 only.
 | Relation | a subset of `A × B` | any set of ordered pairs | a set of n-tuples | a set of ordered pairs; defined before p. 60 | on one set `U` | `Relation X Y`: two types, which may differ |
 | Domain, range | `𝔇(W)`, `ℜ(W)` | `dom R`, `ran R` | `dom(R)`, `ran(R)` | `𝔇A`, `ℜA` | domain, counter-domain | `R.domain`, `R.range` |
 | Field | | `fld R` | `field(R)` | `𝔉A` | | not defined |
-| Converse | converse | inverse, `F⁻¹` | `f⁻¹`, for a one-to-one function only | converse, a breve over the letter | converse; Givant `R⁻¹` | `R.converse` |
+| Converse | converse | inverse, `F⁻¹` | `f⁻¹`, for a one-to-one function only | converse, a breve over the letter | converse; Givant `R⁻¹` | `R.inverse` |
 | Composition | `F; G` | `F ∘ G` | `f ∘ g` | relative product `A/B` | relative product `R \| S` | `Q.comp R` (planned) |
 | Restriction | | | | `R\|A` | | `R.restrictDomain A` (planned) |
 | Image of a set | | | | `R″A` | | `R.image A` |
@@ -323,7 +351,7 @@ The Suppes column covers pp. 60–66 and 69 only.
 | Complement | | | | | Givant `∼R`, taken in `U × U` | `Rᶜ`, taken in the type `X × Y` |
 | Proper inclusion | | | | | Givant `R ⊂ S` | not defined |
 | Universal relation | | | | | Givant `U × U` | `Set.univ`, or `A ×ˢ A` on a set `A` |
-| Identity, diversity | | | | identity on `A`, p. 69; defined on p. 70 | Givant `id_U`, `di_U` | `Relation.id A` (planned); diversity is not in the design |
+| Identity, diversity | | | | identity on `A`, p. 69; defined on p. 70 | Givant `id_U`, `di_U` | `Relation.id A` for identity. Diversity has no separate name. |
 | Relational sum | | | | | Givant `R † S` | not in the design |
 | Projections | | | | | | `Prod.fst`, `Prod.snd` |
 
@@ -339,7 +367,7 @@ cause an error when a law is copied.
 - The design's `Q.comp R` applies `R` first, as `∘` does, so it is
   Enderton's `Q ∘ R`, Givant's `R | Q`, Feferman's `R; Q` and Suppes's
   `R/Q`. Suppes's Theorem 26, that the converse of `A/B` is `B̆/Ă`, reads
-  `(B.comp A).converse = A.converse.comp B.converse`. It is Givant's
+  `(B.comp A).inverse = A.inverse.comp B.inverse`. It is Givant's
   second involution law, `(R | S)⁻¹ = S⁻¹ | R⁻¹` (p. 10).
 
 ## Reading order
@@ -380,7 +408,7 @@ In the design each is `S.comp R` and `B.comp A`.
 
 | Rank | Group | New definition | Statements | Needs |
 |---|---|---|---|---|
-| 1 | Converse, already stated | none | `mem_converse_iff` (Suppes 11); `converse_converse` (Suppes 13 and 14; Givant's first involution law, p. 10) | nothing |
+| 1 | Converse, already stated | none | `mem_inverse_iff` (Suppes 11); `inverse_inverse` (Suppes 13 and 14; Givant's first involution law, p. 10) | nothing |
 | 2 | Domain and range against union, intersection, difference | none | Suppes 5 to 10 | nothing |
 | 3 | Converse against union, intersection, difference | none | Suppes 15 to 17; Givant p. 11 | rank 1 |
 | 4 | Image of a set under a relation | `R.image A` | Suppes 34 to 39; then Suppes 40 and 41, which use the converse | rank 1 for 40 and 41 |
@@ -395,22 +423,22 @@ In the design each is `S.comp R` and `B.comp A`.
 
 Why the order is this and not the books' order:
 
-- **Rank 1.** `mem_converse_iff` and `converse_converse` were stated and
+- **Rank 1.** `mem_inverse_iff` and `inverse_inverse` were stated and
   open when the order was made. The user proved both on 9 December 2026
-  (`lake build Aim.Relations.Theorems.Relation` succeeds, no `sorry` in
+  (`lake build Aim.Relations.Relation.Theorems.Relation` succeeds, no `sorry` in
   the file), so rank 1 is done. Two more stubs are open in
-  `Aim/Relations/Theorems/FunctionGraph.lean` and one in
-  `Aim/Functions/Theorems/Graph.lean`; they are function statements and
+  `Aim/Relations/Relation/Theorems/FunctionGraph.lean` and one in
+  `Aim/Relations/Functions/Theorems/Graph.lean`; they are function statements and
   are not ranked here.
 - **Ranks 2 and 3 need no new definition.** Each is a statement about
-  `domain`, `range` or `converse` and the set operations, which exist.
+  `domain`, `range` or `inverse` and the set operations, which exist.
 - **Rank 4 is above composition.** The image needs no other new
   definition, and its laws are the ones measure theory and topology cite
   most: the image of a union, of an intersection, of a difference.
   Suppes defines the image through the restriction; the design defines it
   directly, and Suppes's definition becomes a theorem at rank 8.
 - **The preimage is not a rank.** In the design `R.preimage T` is
-  `R.converse.image T`, so its laws are the laws of rank 4 applied to the
+  `R.inverse.image T`, so its laws are the laws of rank 4 applied to the
   converse. Suppes 40 and 41 are the first two statements of that kind.
 - **Rank 5 does not wait for the function reading.** The design writes
   the link as `image Prod.fst R`, the image under a function, which is
@@ -442,14 +470,14 @@ Statements are learner proof stubs.
    1(b), p. 53; Enderton, Theorem 3A, p. 36; Jech, Exercise 1.1).
 2. `Aim/SetTheory/Theorems/Product.lean`: `mem_prod_iff` (Feferman
    (2:3-8), p. 38) and `prod_mono` (Feferman (2:3-14), p. 40).
-3. `Aim/Relations/Theorems/Relation.lean`: `mem_domain_iff` and
+3. `Aim/Relations/Relation/Theorems/Relation.lean`: `mem_domain_iff` and
    `mem_range_iff` (Feferman (2:3-15) and (2:3-16), p. 40; Enderton,
    p. 40; Jech, p. 10), `subset_domain_prod_range` (Feferman (2:3-17)),
    and `subset_prod_iff` (Feferman (2:3-18) and its converse).
 
-4. `Aim/Functions/Theorems/Graph.lean`, with the definitions in
-   `Aim/Relations/Interface/FunctionGraph.lean` and
-   `Aim/Functions/Interface/Function.lean`: `mem_graph_iff`,
+4. `Aim/Relations/Functions/Theorems/Graph.lean`, with the definitions in
+   `Aim/Relations/Graph/Interface/FunctionGraph.lean` and
+   `Aim/Relations/Functions/Interface/Function.lean`: `mem_graph_iff`,
    `graph_singleValued`, `graph_total`, `graph_injective`,
    `Relation.exists_graph_eq` and `Relation.total_and_singleValued_iff`
    (Feferman (2:3-32) and (2:3-33), p. 47; Enderton, p. 42; Jech, p. 11).

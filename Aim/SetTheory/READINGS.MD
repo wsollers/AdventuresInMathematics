@@ -30,7 +30,7 @@ him. His chapters against the files, from his table of contents:
 | 2, Axioms | 17–22 | `Set.lean`, `Theorems/Membership.lean`, `Theorems/Pair.lean`, `Theorems/Powerset.lean` |
 | 2, Arbitrary Unions and Intersections | 23–26 | `Theorems/Membership.lean` (`mem_sUnion_iff`, `mem_sInter_iff`), `Theorems/Indexed.lean` |
 | 2, Algebra of Sets | 27–32 | `Theorems/Subset.lean`, `Algebra.lean`, `Complement.lean`, `Difference.lean`, `SymmetricDifference.lean`, `IndexSets.lean` |
-| 3, Relations and Functions, ending with Ordering Relations | 35–64 | `Aim/Relations/`, `Aim/Functions/`, `Aim/OrderTheory/` |
+| 3, Relations and Functions, ending with Ordering Relations | 35–64 | `Aim/Relations/`, `Aim/Relations/Functions/`, `Aim/OrderTheory/` |
 | 4, Inductive Sets | 67–69 | `Aim/Induction/` |
 | 4, Peano's Postulates | 70–72 | `Aim/PeanoSystem/` (`IsPeanoSystem`) |
 | 4, Recursion on ω | 73–78 | `Aim/PeanoSystem/Theorems/Recursion.lean` |
@@ -106,11 +106,11 @@ reasoning. No general theorem about syntactic dualization is claimed yet.
 ## Following this foundation
 
 `Aim/Relations` was started on 1 December 2026; its reading guide is
-[Aim/Relations/READINGS.MD](../Relations/READINGS.MD). `Aim/Functions` does
+[Aim/Relations/READINGS.MD](../Relations/READINGS.MD). `Aim/Relations/Functions` does
 not exist yet.
 
 Develop general relations and functions in sibling `Aim/Relations` and
-`Aim/Functions` folders when their first interfaces are introduced. Include
+`Aim/Relations/Functions` folders when their first interfaces are introduced. Include
 composition and identity laws, then function images and preimages and their
 set laws. Keep general order duality in OrderTheory. This supports the later
 algebraic hierarchy and number-system constructions without requiring a lattice

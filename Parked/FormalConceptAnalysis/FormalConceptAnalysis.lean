@@ -4,7 +4,7 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 
 import Parked.FormalConceptAnalysis.CompleteLattice
 import Parked.FormalConceptAnalysis.GaloisConnection
-import Aim.Relations.Interface.Relation
+import Aim.Relations.Relation.Interface.Relation
 import Aim.SetTheory.Family
 
 /-!

@@ -1,4 +1,4 @@
-import Aim.Relations.Theorems.Relation
+import Aim.Relations.Relation.Theorems.Relation
 import Aim.SetTheory.Collection
 import Aim.SetTheory.Theorems.Pair
 import Aim.SetTheory.Constructions.LeanPair.Satisfies.OrderedPairInterface
@@ -70,19 +70,19 @@ example {X : Type u} {Y : Type v} (C : Aim.Collection (X × Y)) : Aim.Relation X
 example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) : R ⊆ R :=
   Aim.Set.subset_refl R
 
--- ## The converse
+-- ## The inverse
 
--- The converse exchanges the two types.
+-- The inverse exchanges the two types.
 example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) : Aim.Relation Y X :=
-  R.converse
+  R.inverse
 
 example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) :
-    R.converse = {p | (p.2, p.1) ∈ R} := by
+    R.inverse = {p | (p.2, p.1) ∈ R} := by
   rfl
 
--- The converse is a relation, so it is a set and has a domain and a range.
+-- The inverse is a relation, so it is a set and has a domain and a range.
 example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) : Aim.Set Y :=
-  R.converse.domain
+  R.inverse.domain
 
 -- A product of two sets is a relation.
 example {X : Type u} {Y : Type v} (A : Aim.Set X) (B : Aim.Set Y) : Aim.Relation X Y :=
@@ -97,7 +97,7 @@ example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) : Aim.Set Y :=
   R.range
 
 example {X : Type u} {Y : Type v} (R : Aim.Relation X Y) :
-    R.domain = Aim.Relation.domain R := by
+    R.domain = Aim.Graph.domain R := by
   rfl
 
 -- ## Pairs

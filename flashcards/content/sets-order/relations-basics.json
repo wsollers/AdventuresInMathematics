@@ -11,7 +11,7 @@
     "explanation": "Lean name: Relation.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Interface/Relation.lean",
+      "lean": "Aim/Relations/Relation/Interface/Relation.lean",
       "declaration": "Relation"
     },
     "prerequisites": [],
@@ -31,7 +31,7 @@
     "back": "A relation is a set of pairs. So equality, inclusion, union, intersection, difference and complement of relations are the set operations, $\\varnothing$ is the empty relation and $\\mathrm{univ}$ is the relation that holds between everything.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/Relations/Interface/Relation.lean"
+      "lean": "Aim/Relations/Relation/Interface/Relation.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -51,7 +51,7 @@
     "explanation": "Lean name: Relation.domain. Feferman (2:3-15).",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Interface/Relation.lean",
+      "lean": "Aim/Relations/Relation/Interface/Relation.lean",
       "declaration": "Relation.domain"
     },
     "prerequisites": [],
@@ -72,7 +72,7 @@
     "explanation": "Lean name: Relation.range. Feferman (2:3-16).",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Interface/Relation.lean",
+      "lean": "Aim/Relations/Relation/Interface/Relation.lean",
       "declaration": "Relation.range"
     },
     "prerequisites": [],
@@ -93,7 +93,7 @@
     "explanation": "Lean name: Relation.converse.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Interface/Relation.lean",
+      "lean": "Aim/Relations/Relation/Interface/Relation.lean",
       "declaration": "Relation.converse"
     },
     "prerequisites": [],
@@ -114,7 +114,7 @@
     "explanation": "Lean name: Relation.converse.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Interface/Relation.lean",
+      "lean": "Aim/Relations/Relation/Interface/Relation.lean",
       "declaration": "Relation.converse"
     },
     "prerequisites": [],
@@ -135,7 +135,7 @@
     "explanation": "Lean name: Relation.mem_domain_iff.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.mem_domain_iff"
     },
     "prerequisites": [],
@@ -156,7 +156,7 @@
     "explanation": "Lean name: Relation.mem_range_iff.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.mem_range_iff"
     },
     "prerequisites": [],
@@ -177,7 +177,7 @@
     "explanation": "Lean name: Relation.subset_domain_prod_range. Feferman (2:3-17).",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.subset_domain_prod_range"
     },
     "prerequisites": [],
@@ -198,7 +198,7 @@
     "explanation": "Lean name: Relation.subset_prod_iff. So the domain and the range are the smallest sets that R holds between.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.subset_prod_iff"
     },
     "prerequisites": [],
@@ -219,7 +219,7 @@
     "explanation": "Lean name: Relation.domain_union. Suppes, Theorem 5.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.domain_union"
     },
     "prerequisites": [],
@@ -240,7 +240,7 @@
     "explanation": "Lean name: Relation.domain_inter_subset. Suppes, Theorem 6.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.domain_inter_subset"
     },
     "prerequisites": [],
@@ -261,7 +261,7 @@
     "explanation": "Lean name: Relation.domain_inter_subset.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.domain_inter_subset"
     },
     "prerequisites": [],
@@ -282,7 +282,7 @@
     "explanation": "Lean name: Relation.subset_domain_sdiff. Suppes, Theorem 7.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.subset_domain_sdiff"
     },
     "prerequisites": [],
@@ -303,7 +303,7 @@
     "explanation": "Lean name: Relation.subset_domain_sdiff.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.subset_domain_sdiff"
     },
     "prerequisites": [],
@@ -323,7 +323,7 @@
     "back": "The domain is \"there exists $y$\". There-exists passes through \"or\" in both directions. Through \"and\" it passes one way only: the two witnesses can be different.",
     "source": {
       "note": "Reference card. No single Lean declaration of the project states this.",
-      "lean": "Aim/Relations/Theorems/Relation.lean"
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean"
     },
     "prerequisites": [],
     "tags": [
@@ -343,7 +343,7 @@
     "explanation": "Lean name: Relation.range_union.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.range_union"
     },
     "prerequisites": [],
@@ -364,7 +364,7 @@
     "explanation": "Lean name: Relation.mem_converse_iff.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.mem_converse_iff"
     },
     "prerequisites": [],
@@ -385,7 +385,7 @@
     "explanation": "Lean name: Relation.converse_converse.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.converse_converse"
     },
     "prerequisites": [],
@@ -406,7 +406,7 @@
     "explanation": "Lean name: Relation.domain_converse.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.domain_converse"
     },
     "prerequisites": [],
@@ -427,7 +427,7 @@
     "explanation": "Lean name: Relation.converse_union.",
     "source": {
       "note": "The statement of the project's Lean declaration, written in ordinary notation. A card is not a proof, and the declaration may still hold a learner proof hole.",
-      "lean": "Aim/Relations/Theorems/Relation.lean",
+      "lean": "Aim/Relations/Relation/Theorems/Relation.lean",
       "declaration": "Relation.converse_union"
     },
     "prerequisites": [],

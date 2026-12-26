@@ -1,0 +1,247 @@
+diff --git a/Aim/NumberSystems/NaturalNumbers/NaturalNumbersAggregator.lean b/Aim/NumberSystems/NaturalNumbers/NaturalNumbersAggregator.lean
+--- a/Aim/NumberSystems/NaturalNumbers/NaturalNumbersAggregator.lean
++++ b/Aim/NumberSystems/NaturalNumbers/NaturalNumbersAggregator.lean
+@@ -11,6 +11,7 @@
+ import Aim.NumberSystems.NaturalNumbers.Theorems.Division
+ import Aim.NumberSystems.NaturalNumbers.Theorems.GCD
+ import Aim.NumberSystems.NaturalNumbers.Satisfies.AddCancelCommMonoid
++import Aim.NumberSystems.NaturalNumbers.Satisfies.LawsOfComposition
+ import Aim.NumberSystems.NaturalNumbers.Satisfies.NaturalNumberAddition
+ import Aim.NumberSystems.NaturalNumbers.Satisfies.TotalOrder
+ import Aim.NumberSystems.NaturalNumbers.Satisfies.LinearOrder
+@@ -53,6 +54,7 @@
+ `Aim/Analysis/Sequences/PartialSums.lean` for the product of the first
+ terms of a sequence.
+ `Satisfies/` holds what the contract satisfies.
++`Satisfies/LawsOfComposition.lean` certifies the graphs of addition and multiplication.
+ `Satisfies/NaturalNumberAddition.lean` is the one file that states the
+ general laws of a binary operation for the addition. The plan and the order
+ of work are in `architecture/natural-numbers.md`.
+diff --git a/Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean b/Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean
+--- a/Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean
++++ b/Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean
+@@ -40,8 +40,9 @@
+ 
+ Not here: cancellation. The natural numbers have `IsAddLeftCancel N` and
+ `IsAddRightCancel N`, but no general law of cancellation for a binary
+-operation is defined yet. Multiplication is not here either; only one of
+-its laws is proved for the natural numbers.
++operation is defined yet. The multiplication laws are in
++`Theorems/Multiplication.lean`. The graph certificates for both operations
++are in `Satisfies/LawsOfComposition.lean`.
+ 
+ A construction states none of this. It gives one certificate that it
+ satisfies the contract, and every statement here is then true of it.
+diff --git a/tests/NaturalNumbers.lean b/tests/NaturalNumbers.lean
+--- a/tests/NaturalNumbers.lean
++++ b/tests/NaturalNumbers.lean
+@@ -1,5 +1,6 @@
+ import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
+ import Aim.NumberSystems.NaturalNumbers.Satisfies.AddCancelCommMonoid
++import Aim.NumberSystems.NaturalNumbers.Satisfies.LawsOfComposition
+ import Aim.NumberSystems.NaturalNumbers.Satisfies.NaturalNumberAddition
+ import Aim.NumberSystems.NaturalNumbers.Satisfies.TotalOrder
+ import Aim.NumberSystems.NaturalNumbers.Satisfies.LinearOrder
+@@ -275,3 +276,35 @@
+ -- A general law closes a goal written with `+`.
+ example {N : Type u} [Aim.NaturalNumbers N] (a b : N) : a + b = b + a := by
+   exact Aim.NaturalNumbers.addition_commutative a b
++
++-- ## Internal laws of composition
++
++section
++open Aim
++
++-- The same input pair has different outputs under the two laws.
++example : ((2, 3), 5) ∈ (addition LeanNat).toRelation := by
++  exact mem_graph_iff.mpr rfl
++
++example : ((2, 3), 6) ∈ (multiplication LeanNat).toRelation := by
++  exact mem_graph_iff.mpr rfl
++
++variable {N : Type u} [SetModel N] [SetModel (N × N)] [SetModel ((N × N) × N)]
++
++-- Recover the original Lean rules with the selected models, even without an order.
++example [NaturalNumberAddition N] :
++    LawOfComposition.ofGraph (addition N).toRelation NaturalNumbers.addition_isLawOfComposition =
++      (fun a b : N => a + b) := by
++  exact LawOfComposition.ofGraph_toRelation (addition N)
++
++example [NaturalNumberMultiplication N] :
++    LawOfComposition.ofGraph (multiplication N).toRelation
++      NaturalNumbers.multiplication_isLawOfComposition = (fun a b : N => a * b) := by
++  exact LawOfComposition.ofGraph_toRelation (multiplication N)
++
++-- A certified graph also survives the reverse trip.
++example (F : Relation (N × N) N) (h : F.IsLawOfCompositionOn Set.univ) :
++    (LawOfComposition.ofGraph F h).toRelation = F := by
++  exact LawOfComposition.toRelation_ofGraph F h
++
++end
+diff --git a/Aim/Algebra/Structures/LawOfComposition.lean b/Aim/Algebra/Structures/LawOfComposition.lean
+new file mode 100644
+--- /dev/null
++++ b/Aim/Algebra/Structures/LawOfComposition.lean
+@@ -0,0 +1,78 @@
++import Aim.Functions.Theorems.Operation
++import Aim.SetTheory.Theorems.Product
++
++/-!
++# Internal laws of composition
++
++A law on X takes a pair of elements of X to an element of X. In Lean
++we apply the law as `op a b`. Its graph relates `(a, b)` to `op a b`.
++
++A graph can also be specified on a subset A of X. The conversions below
++use the whole of X, as for addition and multiplication on the naturals.
++
++Bourbaki, *Theory of Sets*, IV, §1, no. 4, Example 2, p. 263, and
++*Algebra I*, I, §1, no. 1, Definition 1, p. 1.
++-/
++
++namespace Aim
++
++universe u
++
++/-- A law of composition on X, written as a curried Lean function. -/
++abbrev LawOfComposition (X : Type u) := BinaryOperation X
++
++/-- F contains only pairs of inputs in A with outputs in A.
++Each input pair from A has exactly one output. -/
++def Relation.IsLawOfCompositionOn {X : Type u} [SetModel X] [SetModel (X × X)]
++    [SetModel ((X × X) × X)] (F : Relation (X × X) X) (A : Set X) : Prop :=
++  F ⊆ (A ×ˢ A) ×ˢ A ∧ F.TotalOn (A ×ˢ A) ∧ F.SingleValued
++
++/-- The graph of a binary operation is a law on its whole carrier. -/
++theorem BinaryOperation.toRelation_isLawOfComposition {X : Type u}
++    [SetModel X] [SetModel (X × X)] [SetModel ((X × X) × X)] (op : BinaryOperation X) :
++    op.toRelation.IsLawOfCompositionOn Set.univ := by
++  refine ⟨?_, fun p _ => op.toRelation_total p, op.toRelation_singleValued⟩
++  intro ⟨⟨a, b⟩, c⟩ _
++  exact Set.mem_prod_iff.mpr ⟨Set.mem_prod_iff.mpr ⟨Set.mem_univ, Set.mem_univ⟩, Set.mem_univ⟩
++
++namespace LawOfComposition
++
++/-- Recover a law by choosing the unique output at each input pair. -/
++noncomputable def ofGraph {X : Type u} [SetModel X] [SetModel (X × X)]
++    [SetModel ((X × X) × X)] (F : Relation (X × X) X)
++    (h : F.IsLawOfCompositionOn Set.univ) : LawOfComposition X :=
++  fun a b => Classical.choose (h.2.1 (a, b) (Set.mem_prod_iff.mpr ⟨Set.mem_univ, Set.mem_univ⟩))
++
++/-- The recovered law returns the value specified by the graph. -/
++theorem mem_iff {X : Type u} [SetModel X] [SetModel (X × X)]
++    [SetModel ((X × X) × X)] {F : Relation (X × X) X}
++    (h : F.IsLawOfCompositionOn Set.univ) {a b c : X} :
++    ((a, b), c) ∈ F ↔ c = ofGraph F h a b := by
++  have hv : ((a, b), ofGraph F h a b) ∈ F :=
++    Classical.choose_spec (h.2.1 (a, b) (Set.mem_prod_iff.mpr ⟨Set.mem_univ, Set.mem_univ⟩))
++  constructor
++  · intro hc
++    exact h.2.2 (a, b) c _ hc hv
++  · intro hc
++    rw [hc]
++    exact hv
++
++/-- Reading a law from its graph recovers the original binary function. -/
++theorem ofGraph_toRelation {X : Type u} [SetModel X] [SetModel (X × X)]
++    [SetModel ((X × X) × X)] (op : LawOfComposition X) :
++    ofGraph op.toRelation op.toRelation_isLawOfComposition = op := by
++  funext a b
++  exact ((mem_iff op.toRelation_isLawOfComposition).mp (mem_graph_iff.mpr rfl)).symm
++
++/-- Taking the graph of the recovered law gives exactly the original relation. -/
++theorem toRelation_ofGraph {X : Type u} [SetModel X] [SetModel (X × X)]
++    [SetModel ((X × X) × X)] (F : Relation (X × X) X)
++    (h : F.IsLawOfCompositionOn Set.univ) :
++    (ofGraph F h).toRelation = F := by
++  apply Set.ext
++  intro ⟨⟨a, b⟩, c⟩
++  unfold BinaryOperation.toRelation
++  rw [mem_graph_iff, mem_iff h]
++
++end LawOfComposition
++end Aim
+diff --git a/Aim/NumberSystems/NaturalNumbers/Satisfies/LawsOfComposition.lean b/Aim/NumberSystems/NaturalNumbers/Satisfies/LawsOfComposition.lean
+new file mode 100644
+--- /dev/null
++++ b/Aim/NumberSystems/NaturalNumbers/Satisfies/LawsOfComposition.lean
+@@ -0,0 +1,28 @@
++import Aim.Algebra.Structures.LawOfComposition
++import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
++
++/-! # Addition and multiplication as internal laws of composition
++
++Each certificate uses just the layer of the natural-number contract that
++supplies the operation. No arithmetic laws or ordering are needed.
++-/
++
++namespace Aim
++namespace NaturalNumbers
++
++universe u
++
++/-- The graph of addition gives exactly one natural number for every pair. -/
++theorem addition_isLawOfComposition {N : Type u} [NaturalNumberAddition N]
++    [SetModel N] [SetModel (N × N)] [SetModel ((N × N) × N)] :
++    (addition N).toRelation.IsLawOfCompositionOn Set.univ := by
++  exact (addition N).toRelation_isLawOfComposition
++
++/-- The graph of multiplication gives exactly one natural number for every pair. -/
++theorem multiplication_isLawOfComposition {N : Type u} [NaturalNumberMultiplication N]
++    [SetModel N] [SetModel (N × N)] [SetModel ((N × N) × N)] :
++    (multiplication N).toRelation.IsLawOfCompositionOn Set.univ := by
++  exact (multiplication N).toRelation_isLawOfComposition
++
++end NaturalNumbers
++end Aim
+diff --git a/Aim/Algebra/AlgebraAggregator.lean b/Aim/Algebra/AlgebraAggregator.lean
+--- a/Aim/Algebra/AlgebraAggregator.lean
++++ b/Aim/Algebra/AlgebraAggregator.lean
+@@ -5,6 +5,7 @@
+ import Aim.Algebra.Laws.Ordered
+ import Aim.Algebra.Structures.BareSet
+ import Aim.Algebra.Structures.PointedSet
++import Aim.Algebra.Structures.LawOfComposition
+ import Aim.Algebra.Structures.Magma
+ import Aim.Algebra.Structures.Monoid
+ import Aim.Algebra.Structures.Group
+diff --git a/TODO.md b/TODO.md
+--- a/TODO.md
++++ b/TODO.md
+@@ -787,9 +787,6 @@
+ 
+ ## SET-006 — Functions: a contract, Lean's function as an `abbrev`, and the function built from sets as a second construction
+ 
+-- **Parked prototype:** [Function interface, graph conversions, translations
+-  and converses](Parked/FunctionsTranslationsConverse.patch). See
+-  [Parked](Parked/README.md) for the review order.
+ - **Status:** planned (the user, 12 December 2026: "In the end this is like
+   the kur pair, and the zfc set. A construction that satisfies the lean
+   type. It should satisfy the math type but the closest we have is a lean
+@@ -2754,6 +2751,12 @@
+ 
+ ## ALG-001 — The algebra hooked up to the number systems
+ 
++- **Progress (25 December 2026)** — [Internal laws of composition](Aim/Algebra/Structures/LawOfComposition.lean)
++  connect Lean binary functions and their graphs in both directions on
++  the whole carrier. [Addition and multiplication](Aim/NumberSystems/NaturalNumbers/Satisfies/LawsOfComposition.lean)
++  use the same certificate. The full build, [natural-number tests](tests/NaturalNumbers.lean),
++  operation tests, set-model audit and conventions check pass. Lean reported
++  no `sorryAx` dependency for the new declarations.
+ - **Reading:** study the structures as each number system is built,
+   starting with [the algebra of the natural numbers](Aim/Algebra/READINGS.MD#algebra-of-the-natural-numbers).
+ - **Status:** active (direction given by the user on 4 December 2026; the
+@@ -3618,10 +3621,9 @@
+ - **Running [redesign notes](architecture/algebra-redesign-notes.md)** cover
+   tuple data, translations, cancellation and maps preserving the operations.
+   The natural number examples connect the two operations by distributivity.
+-- **Status:** deferred. The working tree stops at BareSet, PointedSet and
+-  the Magma placeholder. [Internal laws of composition](Parked/LawOfComposition.patch)
+-  and the [later function and translation work](Parked/FunctionsTranslationsConverse.patch)
+-  are parked for one-topic-at-a-time review. The carrier representation remains open.
++- **Status:** deferred. [LawOfComposition](Aim/Algebra/Structures/LawOfComposition.lean)
++  now names a binary operation on a type. The tuple representation for
++  carriers given as sets is still open.
+ - **Direction:** Follow [Bourbaki](Aim/Algebra/READINGS.MD#abstract-algebra-and-algebraic-structures)
+   for the order of development. Use universal algebra to describe operations
+   by arity, [model theory](architecture/logic-foundations.md) to distinguish

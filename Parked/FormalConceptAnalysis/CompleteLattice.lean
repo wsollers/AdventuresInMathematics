@@ -4,7 +4,7 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 
 import Aim.OrderTheory.Orders.PartialOrder
 import Aim.OrderTheory.Bounds.Bounds
-import Aim.Functions.Interface.Function
+import Aim.Relations.Functions.Interface.Function
 import Aim.SetTheory.Finite
 import Aim.OrderTheory.ClosureSystem
 

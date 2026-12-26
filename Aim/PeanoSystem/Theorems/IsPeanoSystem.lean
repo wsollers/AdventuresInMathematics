@@ -1,4 +1,4 @@
-import Aim.Functions.Theorems.Graph
+import Aim.Relations.Functions.Theorems.Graph
 import Aim.PeanoSystem.Interface.IsPeanoSystem
 import Aim.PeanoSystem.Interface.PeanoSystem
 

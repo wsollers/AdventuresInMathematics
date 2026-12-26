@@ -2,6 +2,8 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Laws.Operation
+import Aim.Algebra.Elements.Theorems.IdentityElement
+import Aim.Algebra.Elements.Theorems.AbsorbingElement
 
 /-!
 # Theorems about a binary operation
@@ -12,12 +14,8 @@ Two kinds of theorem, both about the general laws of
 **Theorems proved once.** They follow from the laws alone, so they hold for
 `+`, for `*` and for every other operation.
 
-* `IsLeftIdentity.eq_of_isRightIdentity`, `IsIdentity.unique`: an operation
-  has at most one identity. This is why one may say "the" identity.
-* `IsLeftIdentity.isIdentity_of_commutative`: for a commutative operation
-  one side is enough.
-* `IsLeftAbsorbing.eq_of_isRightAbsorbing`, `IsAbsorbing.unique`: the same
-  for an absorbing element.
+* The identity and the absorbing element are unique. Those theorems are in
+  `Aim/Algebra/Elements/Theorems/`.
 * `LeftDistributiveOver.distributiveOver_of_commutative`: for a commutative
   `mul`, distributing from the left gives distributing from the right.
 
@@ -72,55 +70,6 @@ namespace Aim
 universe u
 
 namespace BinaryOperation
-
--- ## The identity
-
-/-- A left identity and a right identity of one operation are equal.
-
-`op e f` is `f` because `e` is a left identity, and it is `e` because `f`
-is a right identity. -/
-theorem IsLeftIdentity.eq_of_isRightIdentity {X : Type u}
-    {op : BinaryOperation X} {e f : X}
-    (he : op.IsLeftIdentity e) (hf : op.IsRightIdentity f) : e = f := by
-  have hleft : op e f = f := he f
-  have hright : op e f = e := hf e
-  rw [hright] at hleft
-  exact hleft
-
-/-- An operation has at most one identity. -/
-theorem IsIdentity.unique {X : Type u} {op : BinaryOperation X} {e f : X}
-    (he : op.IsIdentity e) (hf : op.IsIdentity f) : e = f := by
-  exact IsLeftIdentity.eq_of_isRightIdentity he.1 hf.2
-
-/-- For a commutative operation a left identity is an identity. -/
-theorem IsLeftIdentity.isIdentity_of_commutative {X : Type u}
-    {op : BinaryOperation X} {e : X}
-    (he : op.IsLeftIdentity e) (hc : op.Commutative) : op.IsIdentity e := by
-  constructor
-  . exact he
-  . intro a
-    rw [hc a e]
-    exact he a
-
--- ## The absorbing element
-
-/-- A left absorbing element and a right absorbing element of one operation
-are equal.
-
-`op z w` is `z` because `z` is left absorbing, and it is `w` because `w` is
-right absorbing. -/
-theorem IsLeftAbsorbing.eq_of_isRightAbsorbing {X : Type u}
-    {op : BinaryOperation X} {z w : X}
-    (hz : op.IsLeftAbsorbing z) (hw : op.IsRightAbsorbing w) : z = w := by
-  have hleft : op z w = z := hz w
-  have hright : op z w = w := hw z
-  rw [hleft] at hright
-  exact hright
-
-/-- An operation has at most one absorbing element. -/
-theorem IsAbsorbing.unique {X : Type u} {op : BinaryOperation X} {z w : X}
-    (hz : op.IsAbsorbing z) (hw : op.IsAbsorbing w) : z = w := by
-  exact IsLeftAbsorbing.eq_of_isRightAbsorbing hz.1 hw.2
 
 -- ## Distributivity
 

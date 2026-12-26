@@ -198,7 +198,7 @@ same group. All eight are learner stubs, each proved in a scratch file.
 
 Each step is definitions, then statements, then proofs, and the next step
 starts when the one before it is proved. None of L0 to L4 needs
-`Aim/Functions/Theorems/Graph.lean`, the triple or the iteration theorem.
+`Aim/Relations/Functions/Theorems/Graph.lean`, the triple or the iteration theorem.
 
 **Addition stated on 4 December 2026.** On the user's instruction,
 `Theorems/Addition.lean` states six theorems as learner stubs
@@ -439,8 +439,8 @@ the natural numbers that is `succ` of the base, and asked where it and
 the numerals should live. Checked then:
 
 - No import cycle. `Aim/Algebra/Numerals.lean` imports only
-  `Aim/Algebra/Laws/Operation.lean`, which imports nothing from the
-  project, and the contract already imports that laws file. The one file
+  `Aim/Algebra/Laws/Operation.lean`, which imports only the definition of
+  a binary operation, and the contract already imports that laws file. The one file
   of `Aim/Algebra` that imports a number system is `Archimedean.lean`.
   So the two folders refer to each other, and no file does.
 - Where `1` is declared. Recommended: in the contract file, beside the
@@ -808,13 +808,13 @@ theorem generatedFrom_induction {X : Type u} {a : X} {R : Relation X X} (P : X �
 | Direction | Step relation | Hypothesis of the step | Conclusion |
 | --- | --- | --- | --- |
 | Forward | `graph f` | `P x → P (f x)` | `P` on `generatedFrom a (graph f)` |
-| Backward | `(graph f).converse` | `P (f k) → P k` | `P` on `generatedFrom n (graph f).converse` |
+| Backward | `(graph f).inverse` | `P (f k) → P k` | `P` on `generatedFrom n (graph f).inverse` |
 
 Backward induction from `n` runs through `n`, the element whose step is `n`,
 and so on down. It needs no predecessor function and no Peano axiom. When
-the order exists, `k ∈ generatedFrom n (graph succ).converse` is `k ≤ n`.
+the order exists, `k ∈ generatedFrom n (graph succ).inverse` is `k ≤ n`.
 
-`Relation.converse` is in the
+`Graph.inverse` is in the
 [relations design](relations-functions-maps.md) and is not written; this is
 its first consumer.
 
@@ -839,7 +839,7 @@ What the carrier set needs:
 
 "Well defined" is an obligation only where the step is given as a set of
 pairs, as in ZFC. There it means total on `S` and single-valued, the two
-properties of `Aim/Relations/Interface/FunctionGraph.lean`.
+properties of `Aim/Relations/Graph/Interface/FunctionGraph.lean`.
 
 The class is one triple: `IsPeanoSystem Set.univ succ PeanoSystem.base`
 holds for every `[PeanoSystem N]`. Arithmetic is written against the class,
@@ -1502,7 +1502,7 @@ Then, not yet checked beyond their statements:
 
 - `<`, strong induction and the least-element principle (well order).
 - Backward reach is the same order:
-  `k ∈ generatedFrom n (graph succ).converse ↔ k ≤ n`.
+  `k ∈ generatedFrom n (graph succ).inverse ↔ k ≤ n`.
 - The certificate that the order is a `TotalOrder`
   (`Aim/OrderTheory/Orders/TotalOrder.lean`).
 
@@ -1587,10 +1587,10 @@ starts when every statement it depends on is proved.
 
 | Stage | Content | Needs |
 | --- | --- | --- |
-| 0. The definition is sound | The `LeanNat` certificate proved; layer A (`generatedFrom`, forward and backward induction); layer B (`IsPeanoSystem`, its three theorems, the class as a triple); the three non-examples | `Aim/Induction/GeneratedSet.lean` (proved); `Relation.converse` |
+| 0. The definition is sound | The `LeanNat` certificate proved; layer A (`generatedFrom`, forward and backward induction); layer B (`IsPeanoSystem`, its three theorems, the class as a triple); the three non-examples | `Aim/Induction/GeneratedSet.lean` (proved); `Graph.inverse` |
 | 1. Induction and the successor | 3.3 (`eq_base_or_succ`, with uniqueness); `succ n ≠ n`; a successor is not the base | induction |
 | 1b. Order and well order | Landau §3 at base `0`: Definitions 2–5 and Theorems 10–27, ending with the least-element principle; then strong induction and the `TotalOrder` certificate | stage 6 |
-| 2. Iteration | `IsIterationOn`; 3.4 existence and uniqueness on a triple; `recursion` and `recurse` as the case of the whole type | stage 0; `Aim/Functions/Theorems/Graph.lean` proved; `Relation.TotalOn` (decision 6) |
+| 2. Iteration | `IsIterationOn`; 3.4 existence and uniqueness on a triple; `recursion` and `recurse` as the case of the whole type | stage 0; `Aim/Relations/Functions/Theorems/Graph.lean` proved; `Relation.TotalOn` (decision 6) |
 | 3. What iteration gives | 3.5 isomorphism of triples; 3.4′ recursion whose step sees the index; a note that 3.7 needs no theorem | stage 2 |
 | 4. Algebraic underpinnings | The one-sided laws (adjectives) and the bundles (nouns) that stages 6 and 8 will certify (below) | nothing from stages 0–3 |
 | 5. The base | `NaturalNumbers` (present) gains a `Zero` instance. No one-based marker class: Landau's system is a certificate (stage 7) | stage 0 |
@@ -1609,7 +1609,7 @@ it.
 Notes on the order.
 
 - Layers A and B of stage 0 depend only on proved theorems, so they do not
-  wait for `Aim/Functions/Theorems/Graph.lean`. Stage 2 does. Neither is
+  wait for `Aim/Relations/Functions/Theorems/Graph.lean`. Stage 2 does. Neither is
   needed by the Landau track.
 - The default model is usable once stage 0 has its certificate: the three
   Peano proofs for `LeanNat`. Each later stage adds one operation to the
@@ -1830,7 +1830,7 @@ settled with the user on 3 December 2026. Decision 6 is open.
    positive part becomes a later theorem relating the two systems.
 5. **Categoricity moves into scope.** Recommended: state 3.5 as a pair of
    homomorphisms that are inverse to each other, which needs no vocabulary
-   from `Aim/Functions`.
+   from `Aim/Relations/Functions`.
    *Settled 3 December 2026:* in scope, in that form, for triples
    (`IsPeanoSystem.exists_isomorphism`). The user asked for the statement
    with its proof left open.
@@ -1909,7 +1909,7 @@ settled with the user on 3 December 2026. Decision 6 is open.
 Proposed, and settled only when each stage is written.
 
 ```text
-Aim/Relations/Interface/Relation.lean           gains converse (present)
+Aim/Relations/Relation/Interface/Relation.lean           gains inverse (present)
 Aim/Induction/GeneratedFrom.lean                layer A: stepFrom, generatedFrom (present)
 Aim/PeanoSystem/Interface/PeanoSystem.lean      the class (present)
 Aim/PeanoSystem/Interface/IsPeanoSystem.lean    layer B: the triple (present)

@@ -7,7 +7,6 @@ import Aim.MetaLanguage.MetaLanguageAggregator
 import Aim.Logic.LogicAggregator
 import Aim.SetTheory.SetTheoryAggregator
 import Aim.Relations.RelationsAggregator
-import Aim.Functions.FunctionsAggregator
 import Aim.Induction.InductionAggregator
 import Aim.TypeTheory.TypeTheoryAggregator
 import Aim.LambdaCalculus.LambdaCalculusAggregator

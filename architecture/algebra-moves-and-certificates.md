@@ -86,7 +86,7 @@ operation:
 | Step | In the repository at `f3de944` |
 | --- | --- |
 | 1. Rule | The contract [NaturalNumbers.lean](../Aim/NumberSystems/NaturalNumbers/Interface/NaturalNumbers.lean) carries `+` with `add_base` and `add_succ`; a construction supplies the operation. |
-| 2. Operation certificate | Not stated for `+` at `f3de944`. Since 8 December 2026 it is proved once for every binary operation: `BinaryOperation.toRelation_total` and `BinaryOperation.toRelation_singleValued` in [Theorems/Operation.lean](../Aim/Functions/Theorems/Operation.lean), citing `graph_total` and `graph_singleValued`. On a type, "closed" is the type of the function. |
+| 2. Operation certificate | Not stated for `+` at `f3de944`. Since 8 December 2026 it is proved once for every binary operation: `BinaryOperation.toRelation_total` and `BinaryOperation.toRelation_singleValued` in [Theorems/LawOfComposition.lean](../Aim/Algebra/Operations/Theorems/LawOfComposition.lean), citing `graph_total` and `graph_singleValued`. On a type, "closed" is the type of the function. |
 | 3. Identification, uniqueness | Not stated (Landau, Theorem 4, part A). |
 | 3. Identification, existence on any Peano system | Not stated (Theorem 4, part B). `recursion` in [Recursion.lean](../Aim/PeanoSystem/Theorems/Recursion.lean) is a `sorry`, and its uniqueness half is a comment. |
 | 4. Laws | Proved for `+`; the certificate [AddCancelCommMonoid.lean](../Aim/NumberSystems/NaturalNumbers/Satisfies/AddCancelCommMonoid.lean) exists (ALG-001). |
@@ -114,7 +114,7 @@ certificate is said with the project's own `Total` and `SingleValued`.
 to `0` and to `1`.
 
 ```lean
-import Aim.Functions.Theorems.Graph
+import Aim.Relations.Functions.Theorems.Graph
 import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
 import Aim.PeanoSystem.Theorems.Recursion
 
@@ -233,15 +233,15 @@ implement them". Written under `Aim/`, with every proof:
 | File | Holds |
 | --- | --- |
 | [Laws/Operation.lean](../Aim/Algebra/Laws/Operation.lean) | `BinaryOperation`; the general laws `Associative`, `Commutative`, `IsLeftIdentity`, `IsRightIdentity`, `IsIdentity`, `HasIdentity`, `IsLeftAbsorbing`, `IsRightAbsorbing`, `IsAbsorbing`, `LeftDistributiveOver`, `RightDistributiveOver`, `DistributiveOver`; `addition` and `multiplication`. The classes are unchanged. |
-| [Theorems/BinaryOperation.lean](../Aim/Algebra/Theorems/BinaryOperation.lean) | the theorems proved once, and one `_iff` theorem for each of twelve classes |
-| [Interface/Operation.lean](../Aim/Functions/Interface/Operation.lean) | `BinaryOperation.toRelation` |
-| [Theorems/Operation.lean](../Aim/Functions/Theorems/Operation.lean) | the operation certificate: `toRelation_total`, `toRelation_singleValued` |
+| [Theorems/BinaryOperation.lean](../Aim/Algebra/Theorems/BinaryOperation.lean) | the theorems proved once, and one `_iff` theorem for each of twelve classes. Since 26 December 2026 the definitions and theorems about identity and absorbing elements are in [Aim/Algebra/Elements](../Aim/Algebra/Elements/ElementsAggregator.lean) |
+| [Interface/LawOfComposition.lean](../Aim/Algebra/Operations/Interface/LawOfComposition.lean) | `BinaryOperation.toRelation` (moved here on 26 December 2026) |
+| [Theorems/LawOfComposition.lean](../Aim/Algebra/Operations/Theorems/LawOfComposition.lean) | the operation certificate: `toRelation_total`, `toRelation_singleValued` |
 | [tests/Operations.lean](../tests/Operations.lean) | a bundle gives the general laws; the certificate for `addition`; the non-example `second` |
 
 The placement is the one recorded in
 [relations-functions-maps.md](relations-functions-maps.md), "Files and
 namespaces": the whole-type laws in the laws file, which imports nothing
-from the project, and the view through a graph in `Aim/Functions`.
+from the project, and the view through a graph in `Aim/Relations/Functions`.
 
 Names changed from the sketch, to follow the naming rule (a theorem whose
 main hypothesis is `P …` is in the namespace `P`; a property comes first in
@@ -259,7 +259,7 @@ a name):
 Added beyond the sketch: `isAbsorbing_zero_iff`.
 
 Evidence: `lake build Aim.Algebra.AlgebraAggregator
-Aim.Functions.FunctionsAggregator` succeeds; `tests/Operations.lean` and
+Aim.Relations.Functions.FunctionsAggregator` succeeds; `tests/Operations.lean` and
 `tests/Algebra.lean` compile; `python scripts/check_conventions.py` passes;
 `#print axioms` shows no `sorryAx` under the new theorems. The full
 `lake build` stops at `Aim/MetricSpaces/Spaces/MetricSpaces.lean`, in a

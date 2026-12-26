@@ -170,7 +170,7 @@ The graph is the definition. The other two levels are how it is used:
 - `S.Dominated T` exactly when `S` is equinumerous to a subset of `T`.
 - **Cantor's theorem.** `¬ S.Equinumerous (𝒫 S)`, and `S.StrictlyDominated (𝒫 S)`.
   The power-set file leaves the function form, that no function maps a set
-  onto its power set, to `Aim/Functions`. This is its statement about sizes.
+  onto its power set, to `Aim/Relations/Functions`. This is its statement about sizes.
 - **Schröder–Bernstein.** `S.Dominated T → T.Dominated S → S.Equinumerous T`.
 - The image of a finite set is finite, the power set of a finite set is
   finite, and a set dominated by a finite set is finite.
@@ -331,7 +331,7 @@ What each prerequisite is, where it is tracked, and its state on
 | Prerequisite | Tracked by | State | First needed by |
 | --- | --- | --- | --- |
 | `Aim.Set`, `insert`, `𝒫`, collections | set interface | present | layer 0 |
-| Product of sets, `Relation`, `IsFunctionGraph`, `Injective`, `SurjectiveOn`, `converse`, `comp` | SET-001, stages 0 to 2 | designed, not written | layer 1 definitions |
+| Product of sets, `Relation`, `IsFunctionGraph`, `Injective`, `SurjectiveOn`, `inverse`, `comp` | SET-001, stages 0 to 2 | designed, not written | layer 1 definitions |
 | `image`, `MapsTo`, `InjOn`, `SurjOn`, `BijOn`, `Injective`, `Bijective` | SET-001, stages 3 and 4 | designed, not written | layer 1 working rules, Cantor |
 | `Map`, its inverse | SET-001, stages 5 to 7 | designed, not written | one bridge theorem only |
 | `recurse` and its two equations | `Aim/PeanoSystem/Theorems/Recursion.lean` | stated; the recursion theorem is an open exercise | Schröder–Bernstein (one proof), enumerations |

@@ -48,7 +48,7 @@ Peano systems, and four single proofs that other declarations rest on.
 | [PeanoSystem/Theorems/Successor](../Aim/PeanoSystem/Theorems/Successor.lean) | 6 | needs nothing; top to bottom |
 | [PeanoSystem/Theorems/Recursion](../Aim/PeanoSystem/Theorems/Recursion.lean) | 1 | `recursion`; 9 proved theorems rest on it |
 | [SetTheory/Constructions/LeanPair/LeanPair](../Aim/SetTheory/Constructions/LeanPair/LeanPair.lean) | 1 | `orderedPair_eq_iff` |
-| [Functions/Theorems/Graph](../Aim/Functions/Theorems/Graph.lean) | 1 | `Relation.total_and_singleValued_iff` |
+| [Relations/Functions/Theorems/Graph](../Aim/Relations/Functions/Theorems/Graph.lean) | 1 | `Relation.total_and_singleValued_iff` |
 | [IdentityAndEquality/.../Satisfies/Identity](../Aim/IdentityAndEquality/Constructions/LeanEquality/Satisfies/Identity.lean) | 1 | `instIdentityEq` |
 | [Induction/GeneratedFrom](../Aim/Induction/GeneratedFrom.lean) | 5 | needs nothing; top to bottom |
 | [PeanoSystem/Theorems/IsPeanoSystem](../Aim/PeanoSystem/Theorems/IsPeanoSystem.lean) | 4 | after `Graph` and `GeneratedFrom`; 3 proved declarations rest on `PeanoSystem.isPeanoSystem` |
@@ -83,7 +83,7 @@ A straight chain.
 | 8 | [SetTheory/Theorems/IndexSets](../Aim/SetTheory/Theorems/IndexSets.lean) | 28 | 5 |
 | 9 | [SetTheory/Theorems/Powerset](../Aim/SetTheory/Theorems/Powerset.lean) | 10 | 5 |
 | 10 | [SetTheory/Theorems/Cover](../Aim/SetTheory/Theorems/Cover.lean) | 10 | 5 |
-| 11 | [Functions/Theorems/Image](../Aim/Functions/Theorems/Image.lean) | 4 | `Graph` |
+| 11 | [Relations/Functions/Theorems/Image](../Aim/Relations/Functions/Theorems/Image.lean) | 4 | `Graph` |
 
 Decided 21 December 2026: `IndexSets` (8) is done straight after `Indexed`
 (5), ahead of `SymmetricDifference` (6) and `Finite` (7). This is the order

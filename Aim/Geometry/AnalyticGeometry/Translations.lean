@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.CoordinateSpace.VectorOperations
-import Aim.Functions.Interface.Function
+import Aim.Relations.Functions.Interface.Function
 
 /-!
 # Translations in the plane

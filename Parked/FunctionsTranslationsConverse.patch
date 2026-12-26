@@ -1,0 +1,935 @@
+diff --git a/Aim/Functions/FunctionsAggregator.lean b/Aim/Functions/FunctionsAggregator.lean
+--- a/Aim/Functions/FunctionsAggregator.lean
++++ b/Aim/Functions/FunctionsAggregator.lean
+@@ -1,13 +1,19 @@
+ import Aim.Functions.Interface.Function
++import Aim.Functions.Constructions.GraphFunction.GraphFunction
+ import Aim.Functions.Interface.Operation
++import Aim.Functions.Interface.Properties
+ import Aim.Functions.Theorems.Graph
++import Aim.Functions.Theorems.Converse
+ import Aim.Functions.Theorems.Image
+ import Aim.Functions.Theorems.Operation
+ 
+ /-!
+ # Functions Module Aggregator
+ 
+-Exports the graph of a function and the theorem that the total
++Exports the function interface, the Lean and graph representations,
++and the conversions between them. Includes injectivity, surjectivity and
++bijectivity. The converse reverses the graph and is a function graph
++exactly for bijections. Exports the graph of a function and the theorem that the total
+ single-valued relations are exactly the graphs of functions; and the range
+ of a function, the image of a set and the preimage of a set, with their
+ membership lemmas. Also exports a
+diff --git a/Aim/Functions/Interface/Function.lean b/Aim/Functions/Interface/Function.lean
+--- a/Aim/Functions/Interface/Function.lean
++++ b/Aim/Functions/Interface/Function.lean
+@@ -1,10 +1,10 @@
++import Aim.Functions.Constructions.LeanFunction.LeanFunction
+ import Aim.Relations.Interface.Relation
+ 
+ /-!
+ # Functions
+ 
+-A function from `X` to `Y` is Lean's `f : X → Y`. Nothing is wrapped: `f x`
+-is the value of `f` at `x`.
++`Function X Y` abbreviates Lean's `X → Y`. A function `f` still applies as `f x`.
+ 
+ This file gives a function its set-theoretic views. The first is its
+ *graph*, the set of pairs `(x, f x)`. The graph is a relation, so everything
+@@ -35,28 +35,39 @@
+ 
+ universe u v
+ 
++namespace Function
++
+ variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
+ 
+ /-- The graph of `f`: the set of pairs `(x, y)` with `y = f x`. -/
+-def graph (f : X → Y) : Relation X Y :=
++def graph (f : Function X Y) : Relation X Y :=
+   {p | p.2 = f p.1}
++
++/-- Reverse every pair in the graph. An output may have zero, one or
++many inputs, so the result is a relation from Y to X. -/
++def converse [SetModel (Y × X)] (f : Function X Y) : Relation Y X :=
++  f.graph.converse
+ 
+ /-- The range of `f`: the set of all values `f x`. It is the range of the
+ graph of `f`.
+ 
+ A sequence is a function, so `range a` is the set of terms of the sequence
+ `a`. -/
+-def range [SetModel Y] (f : X → Y) : Set Y :=
++def range [SetModel Y] (f : Function X Y) : Set Y :=
+   (graph f).range
+ 
+ /-- The image of `A` under `f`: the set of all values `f x` with `x ∈ A`.
+ It is the image of `A` under the graph of `f`. -/
+-def image [SetModel X] [SetModel Y] (f : X → Y) (A : Set X) : Set Y :=
++def image [SetModel X] [SetModel Y] (f : Function X Y) (A : Set X) : Set Y :=
+   (graph f).image A
+ 
+ /-- The preimage of `B` under `f`: the set of all `x` with `f x ∈ B`. It is
+ the preimage of `B` under the graph of `f`. -/
+-def preimage [SetModel X] [SetModel Y] (f : X → Y) (B : Set Y) : Set X :=
++def preimage [SetModel X] [SetModel Y] (f : Function X Y) (B : Set Y) : Set X :=
+   (graph f).preimage B
+ 
++end Function
++
++export Function (graph converse range image preimage)
++
+ end Aim
+diff --git a/Aim/Functions/Theorems/Graph.lean b/Aim/Functions/Theorems/Graph.lean
+--- a/Aim/Functions/Theorems/Graph.lean
++++ b/Aim/Functions/Theorems/Graph.lean
+@@ -1,6 +1,7 @@
+ import Aim.SetTheory.Theorems.Membership
+ import Aim.Relations.Interface.FunctionGraph
+ import Aim.Functions.Interface.Function
++import Aim.Functions.Interface.Properties
+ 
+ /-!
+ # The graph of a function
+@@ -15,6 +16,8 @@
+ * `graph_singleValued`, `graph_total`: a graph has both properties.
+ * `graph_injective`: uniqueness. Two functions with the same graph are
+   equal.
++* `Function.injective_iff`, `Function.surjective_iff`: read the two
++  graph properties as statements about function values.
+ * `Relation.exists_graph_eq`: existence. A total single-valued relation is
+   the graph of a function.
+ * `Relation.total_and_singleValued_iff`: the two directions together.
+@@ -38,35 +41,61 @@
+ 
+ variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
+ 
++namespace Function
++
+ /-- A pair `(x, y)` belongs to the graph of `f` exactly when `y = f x`.
+ 
+ For a pair `p` that is not written out, use `x := p.1` and `y := p.2`. -/
+-theorem mem_graph_iff {f : X → Y} {x : X} {y : Y} :
++theorem mem_graph_iff {f : Function X Y} {x : X} {y : Y} :
+     (x, y) ∈ graph f ↔ y = f x := by
+   unfold graph
+   exact Set.mem_setOf_iff
+ 
+ /-- The graph of a function is single-valued. -/
+-theorem graph_singleValued (f : X → Y) :
++theorem graph_singleValued (f : Function X Y) :
+     (graph f).SingleValued := by
+   intro x y₁ y₂ h₁ h₂
+   rw [mem_graph_iff] at h₁ h₂
+   exact h₁.trans h₂.symm
+ 
+ /-- The graph of a function is total. -/
+-theorem graph_total (f : X → Y) :
++theorem graph_total (f : Function X Y) :
+     (graph f).Total := by
+   intro x
+   exact ⟨f x, mem_graph_iff.mpr rfl⟩
+ 
+ /-- **Uniqueness.** Two functions with the same graph are equal. -/
+-theorem graph_injective {f g : X → Y}
++theorem graph_injective {f g : Function X Y}
+     (h : graph f = graph g) :
+     f = g := by
+   funext x
+   have hx : (x, f x) ∈ graph f := mem_graph_iff.mpr rfl
+   rw [h] at hx
+   exact mem_graph_iff.mp hx
++
++/-- Injectivity of the graph in terms of the function's values. -/
++theorem injective_iff {f : Function X Y} :
++    f.Injective ↔ ∀ x₁ x₂, f x₁ = f x₂ → x₁ = x₂ := by
++  constructor
++  · intro h x₁ x₂ heq
++    exact h x₁ x₂ (f x₁) (mem_graph_iff.mpr rfl) (mem_graph_iff.mpr heq)
++  · intro h x₁ x₂ y h₁ h₂
++    exact h x₁ x₂ ((mem_graph_iff.mp h₁).symm.trans (mem_graph_iff.mp h₂))
++
++/-- Surjectivity of the graph in terms of the function's values. -/
++theorem surjective_iff {f : Function X Y} :
++    f.Surjective ↔ ∀ y, ∃ x, f x = y := by
++  constructor
++  · intro h y
++    obtain ⟨x, hx⟩ := h y
++    exact ⟨x, (mem_graph_iff.mp hx).symm⟩
++  · intro h y
++    obtain ⟨x, hx⟩ := h y
++    exact ⟨x, mem_graph_iff.mpr hx.symm⟩
++
++end Function
++
++export Function (mem_graph_iff graph_singleValued graph_total graph_injective)
+ 
+ namespace Relation
+ 
+diff --git a/Aim/Functions/Theorems/Image.lean b/Aim/Functions/Theorems/Image.lean
+--- a/Aim/Functions/Theorems/Image.lean
++++ b/Aim/Functions/Theorems/Image.lean
+@@ -31,11 +31,13 @@
+ 
+ universe u v
+ 
++namespace Function
++
+ variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
+ 
+ /-- An element `y` belongs to the range of `f` exactly when `y` is a value
+ of `f`. -/
+-theorem mem_range_iff [SetModel Y] {f : X → Y} {y : Y} :
++theorem mem_range_iff [SetModel Y] {f : Function X Y} {y : Y} :
+     y ∈ range f ↔ ∃ x : X, f x = y := by
+   constructor
+   . -- (⇒) an element of the range is a value of f
+@@ -49,7 +51,7 @@
+ 
+ /-- An element `y` belongs to the image of `A` under `f` exactly when `y`
+ is the value of `f` at some element of `A`. -/
+-theorem mem_image_iff [SetModel X] [SetModel Y] {f : X → Y} {A : Set X} {y : Y} :
++theorem mem_image_iff [SetModel X] [SetModel Y] {f : Function X Y} {A : Set X} {y : Y} :
+     y ∈ image f A ↔ ∃ x : X, x ∈ A ∧ f x = y := by
+   sorry
+ 
+@@ -58,13 +60,17 @@
+ 
+ For a relation the preimage says "some output lies in `B`". A function has
+ one output, so the "some" disappears. -/
+-theorem mem_preimage_iff [SetModel X] [SetModel Y] {f : X → Y} {B : Set Y} {x : X} :
++theorem mem_preimage_iff [SetModel X] [SetModel Y] {f : Function X Y} {B : Set Y} {x : X} :
+     x ∈ preimage f B ↔ f x ∈ B := by
+   sorry
+ 
+ /-- The range of `f` is the image of the whole of `X`. -/
+-theorem range_eq_image_univ [SetModel X] [SetModel Y] (f : X → Y) :
++theorem range_eq_image_univ [SetModel X] [SetModel Y] (f : Function X Y) :
+     range f = image f Set.univ := by
+   sorry
+ 
++end Function
++
++export Function (mem_range_iff mem_image_iff mem_preimage_iff range_eq_image_univ)
++
+ end Aim
+diff --git a/Aim/Relations/Interface/FunctionGraph.lean b/Aim/Relations/Interface/FunctionGraph.lean
+--- a/Aim/Relations/Interface/FunctionGraph.lean
++++ b/Aim/Relations/Interface/FunctionGraph.lean
+@@ -25,8 +25,8 @@
+ inputs are a set and not a whole type, as for a function defined on the
+ carrier set of a Peano system. `R.Total` is `R.TotalOn Set.univ`.
+ 
+-The two mirror properties (no `y` is the output of two inputs; every `y` is
+-an output) are in the design and are not written yet.
++Looking from the output side, `Injective` asks for at most one input
++per output and `Surjective` asks for at least one.
+ 
+ Throughout, `X` and `Y` are types, `R` is a relation between elements of `X`
+ and elements of `Y`, `A` is a set of elements of `X`, `x` is an element of
+@@ -59,6 +59,14 @@
+ def TotalOn [SetModel X] (R : Relation X Y) (A : Set X) : Prop :=
+   ∀ x : X, x ∈ A → ∃ y : Y, (x, y) ∈ R
+ 
++/-- Each output is related to at most one input. -/
++def Injective (R : Relation X Y) : Prop :=
++  ∀ x₁ x₂ : X, ∀ y : Y, (x₁, y) ∈ R → (x₂, y) ∈ R → x₁ = x₂
++
++/-- Every element of the target occurs as an output. -/
++def Surjective (R : Relation X Y) : Prop :=
++  ∀ y : Y, ∃ x : X, (x, y) ∈ R
++
+ end Relation
+ 
+ end Aim
+diff --git a/Aim/Relations/Theorems/FunctionGraph.lean b/Aim/Relations/Theorems/FunctionGraph.lean
+--- a/Aim/Relations/Theorems/FunctionGraph.lean
++++ b/Aim/Relations/Theorems/FunctionGraph.lean
+@@ -3,7 +3,7 @@
+ import Aim.Relations.Theorems.Relation
+ 
+ /-!
+-# Relations that are total on a set
++# Totality and the converse of a relation
+ 
+ Statements are exercises for the learner, ordered by dependency.
+ 
+@@ -60,5 +60,20 @@
+   · intro htot x _
+     exact htot x
+ 
++-- ## Reversing the pairs
++
++variable [SetModel (Y × X)] {R : Relation X Y}
++
++/-- Each output has at most one input exactly when reversing the pairs
++gives at most one value at each argument. -/
++theorem injective_iff_converse_singleValued :
++    R.Injective ↔ R.converse.SingleValued := by
++  sorry
++
++/-- Every output has an input exactly when the converse is total. -/
++theorem surjective_iff_converse_total :
++    R.Surjective ↔ R.converse.Total := by
++  sorry
++
+ end Relation
+ end Aim
+diff --git a/tests/Functions.lean b/tests/Functions.lean
+--- a/tests/Functions.lean
++++ b/tests/Functions.lean
+@@ -1,5 +1,7 @@
+ import Aim.SetTheory.Theorems.Subset
+ import Aim.Functions.Theorems.Graph
++import Aim.Functions.Theorems.Converse
++import Aim.Functions.Constructions.GraphFunction.GraphFunction
+ import Aim.Relations.Theorems.FunctionGraph
+ 
+ /-! Checks for single-valued and total relations and for the graph of a
+@@ -68,3 +70,58 @@
+   intro h
+   have hEq : true = false := h 0 true false Aim.Set.mem_univ Aim.Set.mem_univ
+   exact Bool.noConfusion hEq
++
++-- ## The same function as a Lean rule and as a certified graph
++
++section Conversions
++
++variable {X : Type u} {Y : Type v}
++
++-- No set model or conversion is needed to compute with a Lean rule.
++example (f : Aim.Function X Y) (x : X) : Aim.FunctionInterface.apply f x = f x := rfl
++
++variable [Aim.SetModel (X × Y)]
++
++example (f : Aim.Function X Y) : (Aim.GraphFunction.ofFun f).graph = f.graph := rfl
++
++example (f : X → Y) : (Aim.GraphFunction.ofFun f).toFun = f :=
++  Aim.GraphFunction.toFun_ofFun f
++
++example (g : Aim.GraphFunction X Y) : Aim.GraphFunction.ofFun g.toFun = g :=
++  Aim.GraphFunction.ofFun_toFun g
++
++example (R : Aim.Relation X Y) (ht : R.Total) (hs : R.SingleValued) (x : X) :
++    (x, R.toFunction ht hs x) ∈ R :=
++  (R.toGraphFunction ht hs).apply_mem x
++
++end Conversions
++
++section Converse
++
++-- Both inputs map to true. Going back from true gives two answers,
++-- and going back from false gives none.
++private def alwaysTrue : Aim.Function Bool Bool := fun _ => true
++
++example : ¬ alwaysTrue.converse.SingleValued := by
++  intro h
++  have heq : true = false := h true true false
++    (Aim.Function.mem_converse_iff.mpr rfl) (Aim.Function.mem_converse_iff.mpr rfl)
++  exact Bool.noConfusion heq
++
++example : ¬ alwaysTrue.converse.Total := by
++  intro h
++  obtain ⟨x, hx⟩ := h false
++  have heq : false = true := Aim.Function.mem_converse_iff.mp hx
++  exact Bool.noConfusion heq
++
++-- For a bijection the reversed pairs can be used directly as a function graph.
++example {X : Type u} {Y : Type v} [Aim.SetModel (X × Y)] [Aim.SetModel (Y × X)]
++    (f : Aim.Function X Y) (h : f.Bijective) :
++    ∃ g : Aim.GraphFunction Y X, g.graph = f.converse := by
++  obtain ⟨ht, hs⟩ := Aim.Function.bijective_iff_converse_total_and_singleValued.mp h
++  exact ⟨f.converse.toGraphFunction ht hs, rfl⟩
++
++end Converse
++
++example : (Aim.GraphFunction.ofFun (fun n : Nat => n + 2)) 3 = 5 := by
++  rw [Aim.GraphFunction.ofFun_apply]
+diff --git a/tests/Operations.lean b/tests/Operations.lean
+--- a/tests/Operations.lean
++++ b/tests/Operations.lean
+@@ -1,6 +1,7 @@
+ import Aim.Algebra.Structures.Monoid
+ import Aim.Algebra.Structures.Semiring
+ import Aim.Algebra.Theorems.BinaryOperation
++import Aim.Algebra.Theorems.Translation
+ import Aim.Functions.Theorems.Operation
+ 
+ /-! Checks for the general laws of a binary operation in
+@@ -14,6 +15,19 @@
+ universe u
+ 
+ -- ## A bundle gives the general laws
++
++-- Each test assumes bijectivity on just one side and asks for both equations.
++example {X : Type u} [Aim.Monoid X] [Aim.SetModel (X × X)] (a : X)
++    (h : ((Aim.multiplication X).leftTranslation a).Bijective) :
++    ∃ b, b * a = 1 ∧ a * b = 1 := by
++  exact Aim.BinaryOperation.isInvertible_of_bijective_leftTranslation
++    (Aim.isMulAssoc_iff.mp inferInstance) (Aim.isMulIdentity_iff.mp inferInstance) h
++
++example {X : Type u} [Aim.AddMonoid X] [Aim.SetModel (X × X)] (a : X)
++    (h : ((Aim.addition X).rightTranslation a).Bijective) :
++    ∃ b, b + a = 0 ∧ a + b = 0 := by
++  exact Aim.BinaryOperation.isInvertible_of_bijective_rightTranslation
++    (Aim.isAddAssoc_iff.mp inferInstance) (Aim.isAddIdentity_iff.mp inferInstance) h
+ 
+ /-- In an additive monoid, `0` is the identity of addition. -/
+ example {X : Type u} [Aim.AddMonoid X] :
+diff --git a/tests/SetModelConsumers.lean b/tests/SetModelConsumers.lean
+--- a/tests/SetModelConsumers.lean
++++ b/tests/SetModelConsumers.lean
+@@ -80,6 +80,8 @@
+ 
+ example (f : X₁ → X₂) : ZFCSet.Subsets (X₁ × X₂) := by
+   exact graph f
++example (f : X₁ → X₂) : ZFCSet.Subsets (X₁ × X₂) := by
++  exact (GraphFunction.ofFun f).graph
+ example (f : X₁ → X₂) (x : X₁) (y : X₂) : (x, y) ∈ graph f ↔ y = f x := by
+   exact mem_graph_iff
+ example (f : X₁ → X₂) : range f = (graph f).range := by rfl
+diff --git a/architecture/relations-functions-maps.md b/architecture/relations-functions-maps.md
+--- a/architecture/relations-functions-maps.md
++++ b/architecture/relations-functions-maps.md
+@@ -2,8 +2,8 @@
+ 
+ This is the design for backlog item SET-001. It covers relations, bare Lean
+ functions and maps with a declared domain and codomain. The current library
+-implements relations and function graphs over the selected set model.
+-Maps and the separate function contract in SET-006 remain planned.
++implements relations and function graphs over the selected set model,
++including both representations of functions in SET-006. Maps remain planned.
+ 
+ The core definitions below were typechecked against `Aim.Set` in a scratch
+ file on 29 November 2026, as were a representative operation law of each
+@@ -29,7 +29,7 @@
+ Also written before that date: the converse, `SingleValued`, `Total`,
+ `TotalOn` and `graph`. Binary operations also expose their graphs. See
+ [Interface, contract and certificates](#interface-contract-and-certificates)
+-for why the folder has no contract class and no `Constructions` folder.
++for how the relation and function interfaces differ.
+ 
+ ## Requirements
+ 
+@@ -129,6 +129,28 @@
+ separate `validation/mathlib` package.
+ 
+ ## Interface, contract and certificates
++
++### Functions
++
++[`FunctionInterface X Y F`](../Aim/Functions/Interface/FunctionInterface.lean)
++specifies how to store a rule with `ofRule` and evaluate it with `apply`.
++Evaluation recovers the rule at each input. Extensionality gives the reverse
++direction, since storing a function's evaluation rule preserves every value.
++
++- [`Function X Y`](../Aim/Functions/Constructions/LeanFunction/LeanFunction.lean)
++  abbreviates `X → Y`. Both conversions are the identity. This is the
++  default for definitions, computation and theorems.
++- [`GraphFunction X Y`](../Aim/Functions/Constructions/GraphFunction/GraphFunction.lean)
++  stores a relation and proofs of totality and single-valuedness.
++  `GraphFunction.ofFun f` packages the graph of a Lean function.
++  Given a relation `R` and both proofs, `R.toGraphFunction ht hs` packages it
++  directly and `R.toFunction ht hs` produces the Lean function.
++  For a packaged graph `g`, both `g.toFun x` and `g x` use `Classical.choose`
++  to extract an output. Single-valuedness proves it is the unique output.
++  This step is noncomputable. The round trips are proved by
++  `GraphFunction.toFun_ofFun` and `GraphFunction.ofFun_toFun`.
++
++### Relations
+ 
+ `Aim/Relations` has an `Interface` folder for its definitions and a
+ `Theorems` folder for its laws, as `Aim/PeanoSystem` does. It has no
+@@ -382,6 +404,7 @@
+ | Name | Meaning |
+ | --- | --- |
+ | `graph f` | the pairs `(x, f x)`, a `Relation X Y` |
++| `f.converse` | the reversed pairs `(f x, x)`, a `Relation Y X` |
+ | `range f` | the values `f x` |
+ | `image f S` | the values `f x` for `x ∈ S` |
+ | `preimage f T` | the `x` with `f x ∈ T` |
+@@ -392,8 +415,8 @@
+ 
+ ### Using a Lean function as a relation
+ 
+-`graph f` is the conversion, and it is the only one. Three things then let
+-a Lean function be used wherever the project's theory of relations applies.
++Use `graph f` for the relation alone. Use `GraphFunction.ofFun f` to keep
++the two proofs with it.
+ 
+ - **The relation.** `graph f : Relation X Y`. Inside a proof, name it with
+   `let R := graph f`. `have R := graph f` forgets what `R` is, and
+@@ -405,8 +428,7 @@
+   `(x, y) ∈ graph f` into `y = f x`, and `rw [← mem_graph_iff]` turns it
+   back.
+ 
+-Two shorter spellings were tried in a scratch file on 3 December 2026. They
+-are recorded here and are not written.
++Two shorter spellings were tried in a scratch file on 3 December 2026.
+ 
+ - A coercion, `instance : Coe (X → Y) (Relation X Y) := ⟨graph⟩`. It works
+   where a relation is expected: `(f : Relation X Y).domain`,
+@@ -415,11 +437,8 @@
+   coercion by `graph f` when it elaborates, so a goal still shows `graph f`.
+   It is a way to type less and adds no concept. Recommended only when a
+   statement is clearer with it, and not settled.
+-- Dot notation, `f.graph` or `f.range`. Lean looks for `Function.graph` in
+-  the root namespace and does not find `Aim.Function.graph`. The root
+-  namespace `Function` is Lean's own and already holds `Function.Injective`
+-  and `Function.Surjective`, so `f.Injective` would mean Lean's definition
+-  and not the project's. Not recommended.
++- Dot notation now works for `f : Aim.Function X Y`, including `f.graph`
++  and `f.range`. For `f : X → Y` use `Aim.graph f` and `Aim.range f`.
+ 
+ Two larger devices were tried the same day, also in scratch and also not
+ written.
+@@ -1239,7 +1258,10 @@
+ Aim/Relations/Equivalence/               placeholder, no declarations
+ Aim/Relations/Product/                   placeholder, no declarations
+ Aim/Relations/RelationsAggregator.lean
+-Aim/Functions/Interface/Function.lean    graph, range, image, preimage, fiber
++Aim/Functions/Interface/FunctionInterface.lean   function contract
++Aim/Functions/Constructions/LeanFunction/LeanFunction.lean
++Aim/Functions/Constructions/GraphFunction/GraphFunction.lean
++Aim/Functions/Interface/Function.lean    graph, range, image, preimage, fiber (planned)
+ Aim/Functions/Interface/Properties.lean  Injective, MapsTo, InjOn, inverses
+ Aim/Functions/Interface/Map.lean         the structure, constructors, views
+ Aim/Functions/Interface/MapOperations.lean
+@@ -1288,11 +1310,9 @@
+ relative to a set need `Aim.Set`, so they live with closure in
+ `Aim/Functions`.
+ 
+-Following the namespace rule, `Relation` and `Map` are types and hold their
+-own operations: `Aim.Relation.domain`, `Aim.Map.comp`. Notions about a bare
+-function belong to no project type, so they are declared directly in `Aim`:
+-`Aim.graph`, `Aim.image`, `Aim.Injective`. Inside `namespace Aim` the short
+-names refer to these.
++`Aim.Relation` and `Aim.Function` hold their own operations. The function
++views and their theorems are also exported in `Aim` so existing uses of
++`Aim.graph`, `Aim.image` and the other short names continue to work.
+ 
+ ## Conventions to record
+ 
+diff --git a/Aim/Algebra/Structures/Translation.lean b/Aim/Algebra/Structures/Translation.lean
+new file mode 100644
+--- /dev/null
++++ b/Aim/Algebra/Structures/Translation.lean
+@@ -0,0 +1,35 @@
++import Aim.Algebra.Structures.LawOfComposition
++
++/-! # Translations and inverse pairs
++
++Fixing either input of an internal law gives a self-map. In a unital
++magma with identity e, an inverse of a sends a to e on both sides.
++Bourbaki, Algebra I, Chapter I, §2, Definitions 4 and 6.
++-/
++
++namespace Aim
++
++universe u
++
++namespace BinaryOperation
++
++variable {X : Type u}
++
++/-- Fix the left input. -/
++def leftTranslation (op : LawOfComposition X) (a : X) : Function X X :=
++  op a
++
++/-- Fix the right input. -/
++def rightTranslation (op : LawOfComposition X) (a : X) : Function X X :=
++  fun x => op x a
++
++/-- With identity e, b is a two-sided inverse of a. -/
++def IsInverse (op : LawOfComposition X) (e a b : X) : Prop :=
++  op b a = e ∧ op a b = e
++
++/-- The same element must serve as a left and a right inverse. -/
++def IsInvertible (op : LawOfComposition X) (e a : X) : Prop :=
++  ∃ b, op.IsInverse e a b
++
++end BinaryOperation
++end Aim
+diff --git a/Aim/Algebra/Theorems/Translation.lean b/Aim/Algebra/Theorems/Translation.lean
+new file mode 100644
+--- /dev/null
++++ b/Aim/Algebra/Theorems/Translation.lean
+@@ -0,0 +1,42 @@
++import Aim.Algebra.Structures.Translation
++import Aim.Functions.Theorems.Graph
++
++/-! # Invertibility from a single bijective translation
++
++Bourbaki, Algebra I, Chapter I, §2, no. 3, remark after Proposition 3.
++Surjectivity supplies a preimage of the identity. Injectivity of that
++same translation proves the other inverse equation.
++-/
++
++namespace Aim
++
++universe u
++
++namespace BinaryOperation
++
++variable {X : Type u} [SetModel (X × X)] {op : LawOfComposition X} {e a : X}
++
++/-- In a monoid, bijectivity of left translation by a makes a invertible. -/
++theorem isInvertible_of_bijective_leftTranslation
++    (assoc : op.Associative) (identity : op.IsIdentity e)
++    (h : (op.leftTranslation a).Bijective) : op.IsInvertible e a := by
++  obtain ⟨b, hb⟩ := Function.surjective_iff.mp h.2 e
++  change op a b = e at hb
++  refine ⟨b, ?_, hb⟩
++  apply Function.injective_iff.mp h.1
++  change op a (op b a) = op a e
++  rw [← assoc, hb, identity.1, identity.2]
++
++/-- In a monoid, bijectivity of right translation by a makes a invertible. -/
++theorem isInvertible_of_bijective_rightTranslation
++    (assoc : op.Associative) (identity : op.IsIdentity e)
++    (h : (op.rightTranslation a).Bijective) : op.IsInvertible e a := by
++  obtain ⟨b, hb⟩ := Function.surjective_iff.mp h.2 e
++  change op b a = e at hb
++  refine ⟨b, hb, ?_⟩
++  apply Function.injective_iff.mp h.1
++  change op (op a b) a = op e a
++  rw [assoc, hb, identity.2, identity.1]
++
++end BinaryOperation
++end Aim
+diff --git a/Aim/Functions/Constructions/GraphFunction/GraphFunction.lean b/Aim/Functions/Constructions/GraphFunction/GraphFunction.lean
+new file mode 100644
+--- /dev/null
++++ b/Aim/Functions/Constructions/GraphFunction/GraphFunction.lean
+@@ -0,0 +1,88 @@
++import Aim.Functions.Theorems.Graph
++
++/-! # A function given by its graph
++
++The graph uses the selected set model on X × Y. Totality supplies a value
++at each input. Single-valuedness ensures that any such value is the same.
++The conversions follow the experiment in `tests/FunctionExample.lean`.
++-/
++
++namespace Aim
++
++universe u v
++
++/-- A set of pairs with exactly one output for each input. -/
++structure GraphFunction (X : Type u) (Y : Type v) [SetModel (X × Y)] where
++  graph : Relation X Y
++  total : graph.Total
++  singleValued : graph.SingleValued
++
++namespace GraphFunction
++
++variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
++
++/-- Store the graph of a Lean function with its two certificates. -/
++def ofFun (f : Function X Y) : GraphFunction X Y :=
++  ⟨Aim.graph f, graph_total f, graph_singleValued f⟩
++
++/-- Extract the unique output. A proof of existence supplies no algorithm. -/
++noncomputable def toFun (f : GraphFunction X Y) (x : X) : Y :=
++  Classical.choose (f.total x)
++
++noncomputable instance : CoeFun (GraphFunction X Y) (fun _ => X → Y) := ⟨toFun⟩
++
++/-- Evaluation returns a value related to the input. -/
++theorem apply_mem (f : GraphFunction X Y) (x : X) : (x, f x) ∈ f.graph := by
++  exact Classical.choose_spec (f.total x)
++
++/-- Membership in the stored graph is equality with the evaluated value. -/
++theorem mem_graph_iff (f : GraphFunction X Y) (x : X) (y : Y) :
++    (x, y) ∈ f.graph ↔ y = f x := by
++  constructor
++  · intro h
++    exact f.singleValued x y (f x) h (f.apply_mem x)
++  · intro h
++    rw [h]
++    exact f.apply_mem x
++
++/-- Evaluating the graph built from a rule gives that rule's value. -/
++theorem ofFun_apply (f : Function X Y) (x : X) : ofFun f x = f x := by
++  exact Aim.mem_graph_iff.mp ((ofFun f).apply_mem x)
++
++/-- Agreement on every input determines the graph and hence the function. -/
++theorem ext {f g : GraphFunction X Y} (h : ∀ x, f x = g x) : f = g := by
++  have hg : f.graph = g.graph := by
++    apply Set.ext
++    intro ⟨x, y⟩
++    rw [f.mem_graph_iff, g.mem_graph_iff, h]
++  cases f
++  cases g
++  cases hg
++  rfl
++
++noncomputable instance : FunctionInterface X Y (GraphFunction X Y) where
++  apply := toFun
++  ofRule := ofFun
++  apply_ofRule := ofFun_apply
++  ext := ext
++
++theorem toFun_ofFun (f : Function X Y) : (ofFun f).toFun = f := by
++  exact FunctionInterface.toFun_ofRule (F := GraphFunction X Y) f
++
++theorem ofFun_toFun (f : GraphFunction X Y) : ofFun f.toFun = f := by
++  exact FunctionInterface.ofRule_apply f
++
++end GraphFunction
++
++namespace Relation
++
++/-- Package a relation after establishing both function conditions. -/
++def toGraphFunction {X : Type u} {Y : Type v} [SetModel (X × Y)] (R : Relation X Y)
++    (ht : R.Total) (hs : R.SingleValued) : GraphFunction X Y := ⟨R, ht, hs⟩
++
++/-- Read a certified relation as an ordinary Lean function. -/
++noncomputable def toFunction {X : Type u} {Y : Type v} [SetModel (X × Y)] (R : Relation X Y)
++    (ht : R.Total) (hs : R.SingleValued) : Function X Y := (R.toGraphFunction ht hs).toFun
++
++end Relation
++end Aim
+diff --git a/Aim/Functions/Constructions/LeanFunction/LeanFunction.lean b/Aim/Functions/Constructions/LeanFunction/LeanFunction.lean
+new file mode 100644
+--- /dev/null
++++ b/Aim/Functions/Constructions/LeanFunction/LeanFunction.lean
+@@ -0,0 +1,18 @@
++import Aim.Functions.Interface.FunctionInterface
++
++/-! # The ordinary Lean function and its certificate -/
++
++namespace Aim
++
++universe u v
++
++/-- The project name for a Lean function. Application and computation are unchanged. -/
++abbrev Function (X : Type u) (Y : Type v) := X → Y
++
++instance {X : Type u} {Y : Type v} : FunctionInterface X Y (Function X Y) where
++  apply f := f
++  ofRule f := f
++  apply_ofRule _ _ := rfl
++  ext h := funext h
++
++end Aim
+diff --git a/Aim/Functions/Interface/FunctionInterface.lean b/Aim/Functions/Interface/FunctionInterface.lean
+new file mode 100644
+--- /dev/null
++++ b/Aim/Functions/Interface/FunctionInterface.lean
+@@ -0,0 +1,31 @@
++/-! # Functions from X to Y
++
++A representation F supplies evaluation and a way to represent every
++Lean rule. Evaluation recovers the rule. Two representatives are equal
++when their values agree at each input.
++-/
++
++namespace Aim
++
++universe u v w
++
++class FunctionInterface (X : outParam (Type u)) (Y : outParam (Type v)) (F : Type w) where
++  apply : F → X → Y
++  ofRule : (X → Y) → F
++  apply_ofRule : ∀ (f : X → Y) (x : X), apply (ofRule f) x = f x
++  ext : ∀ {f g : F}, (∀ x : X, apply f x = apply g x) → f = g
++
++namespace FunctionInterface
++
++/-- Reading a stored rule recovers the original Lean function. -/
++theorem toFun_ofRule {X : Type u} {Y : Type v} {F : Type w}
++    [c : FunctionInterface X Y F] (f : X → Y) : c.apply (c.ofRule f) = f := by
++  exact funext (c.apply_ofRule f)
++
++/-- Storing the evaluation rule recovers the original representative. -/
++theorem ofRule_apply {X : Type u} {Y : Type v} {F : Type w}
++    [c : FunctionInterface X Y F] (f : F) : c.ofRule (c.apply f) = f := by
++  exact c.ext (c.apply_ofRule (c.apply f))
++
++end FunctionInterface
++end Aim
+diff --git a/Aim/Functions/Interface/Properties.lean b/Aim/Functions/Interface/Properties.lean
+new file mode 100644
+--- /dev/null
++++ b/Aim/Functions/Interface/Properties.lean
+@@ -0,0 +1,27 @@
++import Aim.Functions.Interface.Function
++import Aim.Relations.Interface.FunctionGraph
++
++/-! # Properties of a function read from its graph -/
++
++namespace Aim
++
++universe u v
++
++namespace Function
++
++variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
++
++/-- Equal outputs come from equal inputs. -/
++def Injective (f : Function X Y) : Prop := f.graph.Injective
++
++/-- Every element of the target is a value of the function. -/
++def Surjective (f : Function X Y) : Prop := f.graph.Surjective
++
++/-- Every element of the target is the value at exactly one input. -/
++def Bijective (f : Function X Y) : Prop := f.Injective ∧ f.Surjective
++
++end Function
++
++export Function (Injective Surjective Bijective)
++
++end Aim
+diff --git a/Aim/Functions/Theorems/Converse.lean b/Aim/Functions/Theorems/Converse.lean
+new file mode 100644
+--- /dev/null
++++ b/Aim/Functions/Theorems/Converse.lean
+@@ -0,0 +1,38 @@
++import Aim.Functions.Theorems.Graph
++import Aim.Relations.Theorems.FunctionGraph
++
++/-! # Reversing the graph of a function
++
++The converse always exists. It records every input giving a specified
++output. Taking its image of a set computes the preimage under the function.
++-/
++
++namespace Aim
++namespace Function
++
++universe u v
++
++variable {X : Type u} {Y : Type v} [SetModel (X × Y)] [SetModel (Y × X)]
++
++/-- A reversed pair records the equation satisfied by the original input. -/
++theorem mem_converse_iff {f : Function X Y} {x : X} {y : Y} :
++    (y, x) ∈ f.converse ↔ y = f x := by
++  sorry
++
++/-- Reversing twice recovers the original graph. -/
++theorem converse_converse (f : Function X Y) :
++    f.converse.converse = f.graph := by
++  sorry
++
++/-- A set of outputs determines a set of inputs even without bijectivity. -/
++theorem preimage_eq_image_converse [SetModel X] [SetModel Y] (f : Function X Y) (B : Set Y) :
++    f.preimage B = f.converse.image B := by
++  sorry
++
++/-- The converse can be read as a function on all of Y exactly for a bijection. -/
++theorem bijective_iff_converse_total_and_singleValued {f : Function X Y} :
++    f.Bijective ↔ f.converse.Total ∧ f.converse.SingleValued := by
++  sorry
++
++end Function
++end Aim
+diff --git a/Aim/Algebra/AlgebraAggregator.lean b/Aim/Algebra/AlgebraAggregator.lean
+--- a/Aim/Algebra/AlgebraAggregator.lean
++++ b/Aim/Algebra/AlgebraAggregator.lean
+@@ -19,6 +19,7 @@
+ import Aim.Algebra.Divisibility
+ import Aim.Algebra.Theorems.Operation
+ import Aim.Algebra.Theorems.BinaryOperation
++import Aim.Algebra.Theorems.Translation
+ import Aim.Algebra.Theorems.Group
+ import Aim.Algebra.Theorems.Divisibility
+ import Aim.Algebra.Theorems.Identities.IdentitiesAggregator
+diff --git a/TODO.md b/TODO.md
+--- a/TODO.md
++++ b/TODO.md
+@@ -248,6 +248,20 @@
+   [Q167 and Q168](Aim/Topology/Topology/NOTES.md).
+ 
+ ## SET-001 — General relations and functions interfaces
++
++- **Converse of a function.** [`f.converse`](Aim/Functions/Interface/Function.lean)
++  reverses the pairs of its graph. The [relation dualities](Aim/Relations/Theorems/FunctionGraph.lean)
++  and [function converse theorems](Aim/Functions/Theorems/Converse.lean)
++  are open learner exercises.
++  [Tests](tests/Functions.lean) cover a constant function and conversion
++  of a bijection's converse to a certified graph.
++
++- **Function properties for translations.** [Relation injectivity and
++  surjectivity](Aim/Relations/Interface/FunctionGraph.lean) now define the
++  corresponding [function properties](Aim/Functions/Interface/Properties.lean)
++  via the graph. [Graph theorems](Aim/Functions/Theorems/Graph.lean)
++  give the pointwise characterizations used in the
++  [two invertibility proofs](Aim/Algebra/Theorems/Translation.lean).
+ 
+ - **Set model integration:** [relations](Aim/Relations/Interface/Relation.lean)
+   and [function graphs](Aim/Functions/Interface/Function.lean) use the
+@@ -787,53 +801,24 @@
+ 
+ ## SET-006 — Functions: a contract, Lean's function as an `abbrev`, and the function built from sets as a second construction
+ 
+-- **Status:** planned (the user, 12 December 2026: "In the end this is like
+-  the kur pair, and the zfc set. A construction that satisfies the lean
+-  type. It should satisfy the math type but the closest we have is a lean
+-  type. we should change this to that. Have the fancy function in a
+-  construction, and a thin wrapper around a LeanFunc like the leannat. Just
+-  an abbrev. Prove the things in the other construction."). Nothing is
+-  written in the project.
+-- **Scope (Claude's reading of those words, not yet confirmed by the
+-  user):**
+-  - Lean's function under a project name, `abbrev Function X Y := X → Y`,
+-    as the construction the project is written with, laid out as
+-    [LeanNat](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/LeanNat.lean)
+-    and `LeanPair` are. It is an `abbrev` and not a `def`, so that it and
+-    `X → Y` are used interchangeably;
+-  - the function built from sets, a relation with proofs that it is total
+-    and single-valued, as a second construction, as the Kuratowski pair
+-    and the ZFC set are;
+-  - a certificate for each. The proofs that carry content are in the
+-    second construction.
+-- **Completion condition:** the contract (if one is kept), the two
+-  constructions and their certificates are in the project and compile;
+-  the notions of [Function.lean](Aim/Functions/Interface/Function.lean)
+-  and the theorems under `Aim/Functions/Theorems/` are stated for
+-  `Function X Y` in `namespace Function`; `lake build` and
+-  `python scripts/check_conventions.py` pass; the design
+-  [relations, functions, operations, and maps](architecture/relations-functions-maps.md)
+-  records the layout.
+-- **Evidence that it can be done:** scratch files of 12 December 2026,
+-  none in the project. A contract `FunctionInterface X Y F` (application,
+-  a function from every rule, extensionality) with both certificates
+-  compiles with no `sorry`; the second depends on `Classical.choice`.
+-  From the contract alone, `ofRule (apply f) = f`. Working notes,
+-  [Q235 to Q241](Aim/Topology/Topology/NOTES.md).
+-- **Not decided:**
+-  - what "satisfies" is stated against: a contract class as tested, or
+-    Lean's function type directly ("A construction that satisfies the
+-    lean type");
+-  - the names (`Function`, `LeanFunction`, `GraphFunction`) and the
+-    folders;
+-  - whether later theorems use the concrete `Function X Y`, as with
+-    `Aim.Set`, or carry the class, as with the natural numbers. Claude's
+-    recommendation is the concrete type, for the reason given for sets;
+-  - who writes it, and whether it comes before or after the five open
+-    holes under `Aim/Functions` (his rule: prove before scaffolding).
+-- **Depends on nothing new.** The second certificate uses
+-  `mem_graph_iff`, `graph_total` and `graph_singleValued`, which are
+-  proved.
++- **Status:** done.
++- **Completion condition:** both representations satisfy the function
++  contract, the function views and theorems live in `Aim.Function`, the
++  [design](architecture/relations-functions-maps.md#interface-contract-and-certificates)
++  records the layout, and the build and convention checks pass.
++- **Implementation:** [FunctionInterface](Aim/Functions/Interface/FunctionInterface.lean)
++  is certified by [Function](Aim/Functions/Constructions/LeanFunction/LeanFunction.lean)
++  (an abbreviation for `X → Y`) and
++  [GraphFunction](Aim/Functions/Constructions/GraphFunction/GraphFunction.lean)
++  (a total, single-valued relation). The latter supplies `ofFun` and
++  `toFun` with both round trips proved. Graph evaluation uses classical choice.
++  The [views](Aim/Functions/Interface/Function.lean) and their theorems
++  still export their original short names. The learner exercises remain open.
++- **Verification:** `lake build`, `python scripts/check_conventions.py`,
++  [conversion tests](tests/Functions.lean) and
++  [set model tests](tests/SetModelConsumers.lean) passed.
++- **Design history:** [Q235 to Q241](Aim/Topology/Topology/NOTES.md)
++  and the [function experiment](tests/FunctionExample.lean).
+ 
+ ## SET-007 — Discover set laws and specialized operations by namespace
+ 

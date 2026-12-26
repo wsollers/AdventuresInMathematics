@@ -37,12 +37,14 @@ F, G & an indexed family of sets &  \\
 F & an operator on sets & a function from sets to sets, in \texttt{Aim/Induction}; uppercase because its values are sets, never in the same file as a family or a field \\
 A, B & a set that bounds a relation & the sets in a product \texttt{A $\times^{s}$ B}; later a declared domain or codomain \\
 R, Q & a relation & a set of ordered pairs, so uppercase; \texttt{R} also names a complete ordered field, never in the same file \\
+$\Gamma$ & a correspondence & in relations, the triple (G, A, B) of graph, source and target \\
 x, y, z, a, b, c & an element & elements are lowercase \\
 m, n, k & a natural number &  \\
 $\varepsilon$ & a positive element of an ordered field &  \\
 p & a property of elements & a function into propositions \\
 f, g & a function &  \\
 op & a binary operation & \texttt{mul} and \texttt{add} when two operations are compared \\
+$\Omega$ & a type of operators & in \texttt{Aim/Algebra/Operations}, the type that acts, as Bourbaki writes it; an operator is \texttt{$\alpha$} \\
 e, f & an identity element of an operation & \texttt{f} is a second identity only in a statement about \texttt{op}, where no function is named \\
 z, w & an absorbing element of an operation & elements, so lowercase \\
 $\alpha$, $\beta$, $\gamma$, $\delta$, $\varphi$ & a formula of propositional logic & in \texttt{Aim/ProofTheory}, as Ono writes them; \texttt{$\varepsilon$} is not used there \\
@@ -65,8 +67,8 @@ $A + B \text{ (symmetric difference)}$ & \texttt{S $\triangle$ T} & Enderton and
 $A \times B$ & \texttt{A $\times^{s}$ B} & $\times$ is the product of two types; the product of two sets has its own symbol \\
 $(a, b) = \{\{a\}, \{a, b\}\}$ & \texttt{Set.kuratowskiPair a b} & (a, b) is Lean's ordered pair of the type X $\times$ Y, whose terms may have different types; the Kuratowski pair needs one type and has its own name \\
 $\langle a, b \rangle$ & \texttt{(a, b)} & Enderton's angle brackets are Lean's general constructor brackets; the ordered pair is written with parentheses, as Feferman writes it \\
-$\operatorname{dom} R,\ \operatorname{ran} R$ & \texttt{R.domain, R.range} & the domain and the range are named in words; in prose the range is also called the image, and the name \texttt{image} is kept for \texttt{R.image S}; the declared target set is the codomain, never the range \\
-$R^{-1}$ & \texttt{R.converse} & $^{-1}$ is kept for the inverse in a field; the converse of a relation is named in words \\
+$\operatorname{dom} G,\ \operatorname{ran} G$ & \texttt{G.domain, G.range} & $\pi_1$ G and $\pi_2$ G are notations for the domain and the range. The codomain is the declared target \\
+$G^{-1}$ & \texttt{G.inverse} & The inverse of a graph, after Bourbaki. Givant and Tarski call it the converse. The symbol $^{-1}$ is reserved for the inverse in a field \\
 $X \text{ (as a set)}$ & \texttt{Set.univ} & a type is not a set; the set of all its elements has a name \\
 $|x|$ & \texttt{abs x} & no bar notation yet \\
 $a = \sup S$ & \texttt{IsLeastUpperBound S a} & the supremum is a relation until a function is defined \\
@@ -171,6 +173,12 @@ Symbol & Name & Note \\
 \texttt{$\triangle$} & \texttt{symmDiff} & S $\triangle$ T denotes Set.symmDiff S T; binds as $\cup$ does, so $\cap$ binds tighter; scoped to Aim \\
 \texttt{$\mathcal{P}$} & \texttt{powerset} & $\mathcal{P}$ S denotes Set.powerset S; binds as $\bigcup_0$ does; scoped to Aim \\
 \texttt{$\times^{s}$} & \texttt{prod} & A $\times^{s}$ B denotes Set.prod A B, the set of ordered pairs; binds tighter than $\cap$ and $\cup$; scoped to Aim \\
+\emph{Graphs} &  &  \\
+\texttt{$\pi_1$} & \texttt{Graph.domain} & $\pi_1$ G is the set of first coordinates, also written G.domain. Scoped to Aim \\
+\texttt{$\pi_2$} & \texttt{Graph.range} & $\pi_2$ G is the set of second coordinates, also written G.range. Scoped to Aim \\
+\emph{Correspondences} &  &  \\
+\texttt{$\Gamma$(G, A, B) h} & \texttt{Correspondence.ofTuple} & h certifies G $\subseteq$ A $\times^{s}$ B. Scoped to Aim. $\Gamma$ alone is a variable \\
+\emph{Sets} &  &  \\
 \texttt{$^{c}$} & \texttt{compl} & S$^{c}$ denotes Set.compl S; notation is scoped to Aim \\
 \texttt{\{x \textbar{} p x\}} & \texttt{setOf} & set-builder; every set operation is defined with it; scoped to Aim \\
 \texttt{\{x $\in$ A \textbar{} p x\}} & \texttt{setOf} & separation; abbreviates \{x \textbar{} x $\in$ A $\land$ p x\}, so its membership lemma is mem\_setOf\_iff; scoped to Aim \\

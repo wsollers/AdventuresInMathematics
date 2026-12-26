@@ -1,5 +1,5 @@
-import Aim.Functions.Theorems.Graph
-import Aim.Relations.Theorems.Relation
+import Aim.Relations.Functions.Theorems.Graph
+import Aim.Relations.Relation.Theorems.Relation
 import Aim.NumberSystems.NaturalNumbers.Constructions.LeanNat.Satisfies.NaturalNumbers
 import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
 
@@ -94,7 +94,7 @@ def preimage (f : X ⟶ Y) (B : Aim.Set Y) : Aim.Set X := f.graph.preimage B
 theorem domain_eq_univ (f : X ⟶ Y) : f.domain = Aim.Set.univ := by
   apply Aim.Set.ext
   intro x
-  exact ⟨fun _ => Aim.Set.mem_univ, fun _ => Aim.Relation.mem_domain_iff.mpr (f.total x)⟩
+  exact ⟨fun _ => Aim.Set.mem_univ, fun _ => Aim.Graph.mem_domain_iff.mpr (f.total x)⟩
 
 def Injective (f : X ⟶ Y) : Prop := ∀ ⦃x y : X⦄, f x = f y → x = y
 def Surjective (f : X ⟶ Y) : Prop := ∀ y : Y, ∃ x : X, f x = y
@@ -163,7 +163,7 @@ example : List.map (add (2 : LeanNat)) [0, 1, 3] = [2, 3, 5] := by
   simp only [List.map_cons, List.map_nil, add_apply] <;> rfl
 
 example (A : Aim.Set LeanNat) (h : 3 ∈ A) : 5 ∈ plusTwo.image A := by
-  apply Aim.Relation.mem_image_iff.mpr
+  apply Aim.Graph.mem_image_iff.mpr
   refine ⟨3, h, ?_⟩
   exact (Aim.mem_graph_iff (f := nativeAdd (2 : LeanNat)) (x := 3) (y := 5)).mpr rfl
 

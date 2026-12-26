@@ -5,7 +5,7 @@ Handwritten worksheet, first part, written 9 December 2026.
 | | |
 |---|---|
 | Theorem | Suppes, Theorem 5, p. 60 |
-| Lean name | `domain_union` in `Aim/Relations/Theorems/Relation.lean` |
+| Lean name | `domain_union` in `Aim/Relations/Relation/Theorems/Relation.lean` |
 | Drive file | `Suppes-3.5 (1).pdf`, id `1su6MwUgayfkPow-z3EYBVeE4vlOqfOkw` |
 | Local copy | `output/pdf/analysis-worksheets/returned/Suppes-3.5 (1).pdf` |
 | Pages with writing | 1 (Problem), 2 (Given), 3 (Scratch 1), 7 (Proof 1) |
