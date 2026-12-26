@@ -31942,8 +31942,8 @@ not to the sequence.
 
 **The cause.** The Lean extension sets the indent to 2, and VS Code then
 guesses the size from each file. A file written with 2 spaces sets the editor
-to 2. The recently changed files and `Membership.lean` are converted. Many
-older files, `Subset.lean` among them, are still at 2.
+to 2. The recently changed files, `Membership.lean` and `Subset.lean` are
+converted. Many older files are still at 2.
 
 **What he proved.** `Set.ext_iff` and `Set.eq_of_same_mem_spec`, so
 `Membership.lean` has no open proof.
