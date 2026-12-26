@@ -31856,3 +31856,24 @@ the order (Landau, Theorems 32 to 36, apart from the part of Theorem 33 about
 **Status.** Stated. The thirteen new theorems are open exercises. The two
 cancellation statements and the one that `a` is cancellable exactly when
 `a ≠ 0` were tested on small numbers, not proved.
+
+### Q621. The theorems in dependency order, relations to monoid (26 December 2026)
+
+His words: "lets make a theorem list to do in dependency order. Starting at
+relations, and ending on multiplicative Monoid. That way I can work through
+things in proper order and learn faster."
+
+**The list.** `architecture/proof-path-relations-to-monoid.md`. There are 350 open theorems
+in that range. The main path numbers 116 of them, in eight parts: pairs and
+graphs, composition, relations, graphs that are functions, correspondences and
+mappings, laws of composition, special elements, and the two monoids on N. The
+other 234 are extra practice, listed under the part they belong to.
+
+**The pattern to look for.** Number 21, `Relation.composition_monoid`, says
+that the relations on a set form a monoid under composition. Numbers 103 and
+116 say the same of `(N, 0, +)` and `(N, 1, *)`.
+
+**What does not depend on what.** The laws of `+` and `*` on N are proved from
+the Peano axioms, so numbers 103 and 116 do not need the parts before them.
+
+**Status.** The list is written. No proof was written.

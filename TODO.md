@@ -3730,6 +3730,9 @@ Listing an item does not authorize work on it in an unrelated task.
   `(N, 0, 1, +, ·)` is not written. Multiplication and the order (Landau,
   Theorems 32 to 36) still wait for the theorems about `<`, as recorded in
   NAT-001.
+- **Order of the proofs (26 December 2026).** [The proof path](architecture/proof-path-relations-to-monoid.md)
+  numbers 116 open theorems from relations to `(N, 1, ·)` in the order to prove
+  them, and lists the other 234 as extra practice.
 - **Direction:** Follow [Bourbaki](Aim/Algebra/READINGS.MD#abstract-algebra-and-algebraic-structures)
   for the order of development. Use universal algebra to describe operations
   by arity, [model theory](architecture/logic-foundations.md) to distinguish

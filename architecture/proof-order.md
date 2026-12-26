@@ -12,6 +12,10 @@ On 16 December there were 554 open declarations. The count of files
 recorded that day, 53, was wrong: the tables listed 52. The three files
 added since are `Successor`, `GeneratedFrom` and `IsPeanoSystem`.
 
+**From relations to the monoids on N, use [proof-path-relations-to-monoid.md](proof-path-relations-to-monoid.md).** It was made on 26
+December 2026, after the files for relations, functions and algebra were
+rewritten. The entries below for those files are out of date.
+
 Working through the files in the order below, every lemma a proof can cite
 is already proved when the proof is written. Within a file, go from the top
 to the bottom, except for the four reorders listed under
