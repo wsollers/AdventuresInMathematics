@@ -15,6 +15,7 @@ on:
       - "scripts/check_conventions.py"
       - "scripts/CheckSetModels.lean"
       - "scripts/build_notation.py"
+      - "scripts/compile_examples.sh"
       - ".github/workflows/lean-build.yml"
   pull_request:
     paths:
@@ -29,6 +30,7 @@ on:
       - "scripts/check_conventions.py"
       - "scripts/CheckSetModels.lean"
       - "scripts/build_notation.py"
+      - "scripts/compile_examples.sh"
       - ".github/workflows/lean-build.yml"
 
 permissions:
@@ -57,31 +59,17 @@ jobs:
       # The Mathlib validation package under validation/mathlib is a separate
       # Lake package; the job below builds it.
       - uses: leanprover/lean-action@v1
-      # The files under tests/ are not roots of the Lake library, so
-      # `lake build` does not compile them. This one holds the examples for
-      # the project's own tactics in Aim/Common/AimTactic.lean, including
-      # the goals that must fail and the messages `help?` must print.
-      - name: Compile tactic examples
-        run: |
-          lake env lean tests/PlainAlgebra.lean
-          lake env lean tests/Tactics.lean
-          lake env lean tests/DeMorgan.lean
+      - name: Check that no declaration fixes the default set model
+        run: lake env lean scripts/CheckSetModels.lean
 
-      - name: Check set notation and scoped model selection
-        run: |
-          lake env lean scripts/CheckSetModels.lean
-          lake env lean tests/SetNotation.lean
-          lake env lean tests/SetModel.lean
-          lake env lean tests/SetModelConsumers.lean
-
-      - name: Check Lean predicate, graph and relation conversions
-        run: lake env lean validation/lean/RelationConversions.lean
-
-      - name: Check correspondence triples, inverses and declared targets
-        run: lake env lean validation/lean/Correspondence.lean
-
-      - name: Check relations as elements and operands
-        run: lake env lean validation/lean/RelationsOnRelations.lean
+      # The files under tests/ and validation/lean/ are not roots of the Lake
+      # library, so `lake build` does not compile them. The script compiles
+      # every one of them, so a new file needs no change here. Among them are
+      # the examples for the project's own tactics, including the goals that
+      # must fail, and the checks of the conversions between Lean functions,
+      # graphs, relations and correspondences.
+      - name: Compile every test and validation file
+        run: bash scripts/compile_examples.sh
 
   validation:
     name: lake build (validation against Mathlib)
