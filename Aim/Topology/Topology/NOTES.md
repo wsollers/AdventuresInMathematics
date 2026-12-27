@@ -32029,3 +32029,21 @@ coordinate" to both sides of `h`. Its type is already the goal.
 `p.1 = p.2`, use it to turn the statement `p.1 = p.1` into `p.1 = p.2`, and
 so arrive at the fact they started from. Automatic proof search writes proofs
 of this kind; a person need not.
+
+### Q629. When is a pair diagonal? (27 December 2026)
+
+**The question.** The variable names in `productSymmetry_eq_self_iff` read
+askew to him. Is a pair diagonal exactly when its first coordinate equals its
+second and its second equals its first?
+
+**Yes.** For `p = (first, second)` the swap is `(second, first)`. Two pairs
+are equal when both coordinates agree, so the swap equals `p` exactly when
+`second = first` and `first = second`. These are one equation read in two
+directions, so the statement keeps only `p.1 = p.2`.
+
+**The diagonal in the library.** `Graph.diagonal A` is
+`{p | p.1 ∈ A ∧ p.1 = p.2}`, the same condition with a set `A` added.
+
+**The names.** `p` is the whole pair; `p.1` and `p.2` are its coordinates.
+Splitting `p` at the start of the proof gives the coordinates names of their
+own: `obtain ⟨first, second⟩ := p`.
