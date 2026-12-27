@@ -28,10 +28,10 @@ a good warm-up:
 
 - [x] `Set.ext_iff`, in Membership (26 December 2026)
 - [x] `Set.eq_of_same_mem_spec`, in Membership (26 December 2026)
-- [ ] `Set.mem_of_mem_of_subset`, in [Subset](../Aim/SetTheory/Theorems/Subset.lean)
-- [ ] `Set.mem_of_subset_of_mem`, in Subset
-- [ ] `Set.not_subset_iff_exists_mem_notMem`, in Subset
-- [ ] `Set.ne_iff_exists_distinguishing_element`, in Subset
+- [x] `Set.mem_of_mem_of_subset`, in [Subset](../Aim/SetTheory/Theorems/Subset.lean) (26 December 2026)
+- [x] `Set.mem_of_subset_of_mem`, in Subset (26 December 2026)
+- [x] `Set.not_subset_iff_exists_mem_notMem`, in Subset (26 December 2026)
+- [x] `Set.ne_iff_exists_distinguishing_element`, in Subset (26 December 2026)
 
 Not counted: the unnamed examples left open in
 [BareSet](../Aim/Algebra/Structures/BareSet.lean) and

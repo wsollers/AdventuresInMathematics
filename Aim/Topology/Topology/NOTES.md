@@ -31994,3 +31994,20 @@ Mathlib does: `Function.Involutive f` is `∀ x, f (f x) = x`, in
 `Mathlib/Logic/Function/Basic.lean`. The project does not take definitions
 from Mathlib, so it would write its own `Aim.Involutive`, with the same name
 and the same meaning.
+
+### Q627. What follows Complement (27 December 2026)
+
+**What he proved.** The four lemmas of `Subset.lean`, which ends the set
+warm-up, and the four that were open in `Complement.lean`:
+`subset_iff_compl_subset_compl`, `compl_eq_compl_iff`, `inter_compl_self` and
+`union_compl_self`.
+
+**One statement has been added since.** `Set.compl_involutive`, in
+`Complement.lean`, is open. It came with the new involution files.
+
+**What is next.** `Aim/Relations/Product/Theorems/Product.lean`, numbers 1 and
+2 of the proof path: `productSymmetry_twice` and
+`productSymmetry_eq_self_iff`.
+
+**To notice.** In the second half of `inter_compl_self` the hypothesis
+`x ∈ ∅` is already false, so the goal need not be split first.
