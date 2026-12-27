@@ -31972,9 +31972,14 @@ opposite of an operation. Taking the inverse of a graph from `X` to `Y` lands
 in the graphs from `Y` to `X`, so it is an involution only when `X` is `Y`.
 The same holds for swapping a pair.
 
-**What it needs first.** Complement is a plain Lean function, so the
-definition is about `f : X → X`, not the project's `Function A B`. The project
-has no `Injective` for plain functions yet.
+**A definition with theorems, not a move.** His clarification. As that it is
+worth having: one definition, four general theorems, and a use for each case
+in the library. The definition is about a plain function `f : X → X`, because
+complement is one.
+
+**Correction.** The first answer said a definition of `Injective` had to come
+first. It does not. The statements can be written with elements, as in
+`Mapping.ofLean_bijective_iff`, and `Mapping.ofLean` gives the mapping.
 
 **`compl_eq_compl_iff`.** Only the direction from equal complements to equal
 sets is injectivity. The other direction holds for every function.
