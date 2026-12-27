@@ -31957,3 +31957,24 @@ converted. Many older files are still at 2.
 
 **What is next.** `Aim/SetTheory/Theorems/Subset.lean`, four lemmas, in the
 order of the file. Then number 1 of the proof path, `productSymmetry_twice`.
+
+### Q625. Is a general definition of involution worth adding? (27 December 2026)
+
+**The question.** Another AI said the library has no general involution and
+recommended one in Functions, with four theorems.
+
+**Opinion, not a decision.** Nothing is broken, so it is not a fix. It is a
+small, useful addition for later. `Involutive` and `Involutive.injective` are
+already in the draft `architecture/algebra-move-library.md` (ALG-006).
+
+**Where it applies.** `f` must go from a type to itself: complement, and the
+opposite of an operation. Taking the inverse of a graph from `X` to `Y` lands
+in the graphs from `Y` to `X`, so it is an involution only when `X` is `Y`.
+The same holds for swapping a pair.
+
+**What it needs first.** Complement is a plain Lean function, so the
+definition is about `f : X → X`, not the project's `Function A B`. The project
+has no `Injective` for plain functions yet.
+
+**`compl_eq_compl_iff`.** Only the direction from equal complements to equal
+sets is injectivity. The other direction holds for every function.
