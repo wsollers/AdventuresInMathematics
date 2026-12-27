@@ -32011,3 +32011,21 @@ warm-up, and the four that were open in `Complement.lean`:
 
 **To notice.** In the second half of `inter_compl_self` the hypothesis
 `x ∈ ∅` is already false, so the goal need not be split first.
+
+### Q628. Reading `cast (congrArg (Eq p.fst) ...) rfl` (27 December 2026)
+
+**The question.** A proof of the forward half of `productSymmetry_eq_self_iff`
+was explained to him in terms of `cast` and equal propositions. He asked for
+a better explanation.
+
+**The idea.** Equal pairs have equal second coordinates. The second
+coordinate of the swap of `p` is `p.1`, and that of `p` is `p.2`. So
+`p.1 = p.2`, which is the goal.
+
+**In Lean.** `congrArg Prod.snd h` says exactly this: apply "take the second
+coordinate" to both sides of `h`. Its type is already the goal.
+
+**The rest is a detour.** `cast` and `Eq p.fst` take the finished fact
+`p.1 = p.2`, use it to turn the statement `p.1 = p.1` into `p.1 = p.2`, and
+so arrive at the fact they started from. Automatic proof search writes proofs
+of this kind; a person need not.
