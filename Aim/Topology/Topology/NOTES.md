@@ -32239,4 +32239,7 @@ has the question worth asking and what the notes already say about it.
 **Where to begin.** `sdiff_iUnion` has a hypothesis to drop, and
 `iUnion_iInter_subset` has a converse to break.
 
-**Status.** The list waits for him to confirm it.
+**What he added.** "Need Covers/monotonicity, interplay between subset, member
+and inclusion." Three entries, so thirteen in all. A cover is an inclusion
+into a union, `S ⊆ ⋃₀ C`, which is why the three belong together. "Subset" and
+"inclusion" are the same relation ⊆; the interplay is between ⊆ and ∈.

@@ -5188,8 +5188,10 @@ Listing an item does not authorize work on it in an unrelated task.
 
 - **Status:** active (started 27 December 2026 with set theory).
 - **Progress:** stage 1 for set theory is written:
-  [retrospective](notes/retrospective/set-theory.md). It proposes ten main
-  theorems, waiting for the user to confirm. No other subject is started.
+  [retrospective](notes/retrospective/set-theory.md). It has thirteen
+  main entries: ten proposed by Claude, and three on subjects the user added
+  (covers, monotonicity, and how membership and inclusion interact). No other
+  subject is started.
 - **Requested by the user (27 December 2026):** "Add to the todo list. We
   will start this with a retrospective of the lean repo and ensure notes and
   theorem analysis are are all caught up and develop a theorem challenging

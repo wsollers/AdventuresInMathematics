@@ -1,8 +1,9 @@
 # Retrospective: set theory
 
 Written 27 December 2026 for CHAL-001 in [TODO.md](../../TODO.md). It covers
-`Aim/SetTheory/`. The list of main theorems is Claude's proposal, for William
-to confirm or change.
+`Aim/SetTheory/`. Entries 1 to 10 of the main theorems were proposed by Claude;
+William added the subjects of 11 to 13 the same day, and Claude chose the
+theorems for them.
 
 ## Where the subject stands
 
@@ -29,7 +30,7 @@ The open proofs are in five files:
 ## The main theorems
 
 His rule: "think like a book the main ones are the ones that are important to
-dissect. not every little one." So there are ten entries. Where a theorem has
+dissect. not every little one." So there are thirteen entries. Where a theorem has
 several forms, the most general one is listed and stands for the rest.
 
 | # | Theorem | In English | Proof |
@@ -44,6 +45,29 @@ several forms, the most general one is listed and stands for the rest.
 | 8 | `pair_eq_pair_iff` | When two unordered pairs are equal. | done |
 | 9 | `kuratowskiPair_eq_iff` | The set `{ {a}, {a, b} }` remembers the order of `a` and `b`. | open |
 | 10 | `Finite.induction_on` | Induction on finite sets, adding one new element at a time. | open |
+| 11 | `mem_powerset_iff`, `subset_sUnion`, `subset_powerset_iff_sUnion_subset` | How ∈ and ⊆ turn into each other (see below). | done |
+| 12 | `sUnion_mono`, `sInter_anti` | More sets in the collection: a larger union, a smaller intersection. | done |
+| 13 | `Covers.mono`, `Covers.subset`, `Covers.trans` | A larger collection still covers; a smaller set is still covered; covers can be chained. | open |
+
+### Entry 11: member, subset and inclusion
+
+"Subset" and "inclusion" are two words for the one relation ⊆. The interplay is
+between ⊆ and ∈, and it is easy to lose because a set can be a member of a
+collection and a subset of a set at the same time.
+
+| From | To | Theorem |
+|---|---|---|
+| `S ⊆ T` | `S ∈ 𝒫 T` | `mem_powerset_iff`, both ways |
+| `S ∈ C` | `S ⊆ ⋃₀ C` | `subset_sUnion`, one way |
+| `S ∈ C` | `⋂₀ C ⊆ S` | `sInter_subset`, one way |
+| `C ⊆ 𝒫 S` | `⋃₀ C ⊆ S` | `subset_powerset_iff_sUnion_subset`, both ways |
+| `x ∈ S` and `S ⊆ T` | `x ∈ T` | `mem_of_mem_of_subset` |
+
+### How 11, 12 and 13 fit together
+
+`C.Covers S` is defined as `S ⊆ ⋃₀ C`. So a cover is an inclusion into a
+union, and monotonicity can act on either side of it: on the collection or on
+the set.
 
 ## What to dissect, and what is already written
 
@@ -59,6 +83,9 @@ several forms, the most general one is listed and stands for the rest.
 | 8 | What if `a = b`? | Q509, on the proof | the analysis |
 | 9 | What does `{ {a}, {a, b} }` become when `a = b`, and does the law survive? | nothing | the proof, then the analysis |
 | 10 | Why ask that the new element is not already in the set? | the comment on the theorem; Q364 | the proof, then the analysis |
+| 11 | From `x ∈ S` and `S ∈ C`, why not `x ∈ C`? Which of the one-way rows have a converse that fails? | Q528, on the first question; Q512, on the word "subset" | examples for the second |
+| 12 | Why does the union grow while the intersection shrinks? If the unions are included, are the collections? | Q530, on the proofs | the analysis |
+| 13 | Which side of the cover does each law change? Why need a member of `C` not lie inside `S`? | the header of `Cover.lean`, on the second question | the proofs, then the analysis; the link to compactness on ℝ |
 
 The questions are left as questions. Answering them is stage 2.
 
@@ -67,14 +94,15 @@ drop, and 6 has a converse to break.
 
 ## Left out on purpose
 
-- Membership lemmas, and the laws for `∅` and `univ`.
+- Membership lemmas, except `mem_powerset_iff`, and the laws for `∅` and
+  `univ`.
 - The finite forms of 3 and 4, and the forms over a set of indices or over a
   collection.
 - `Class.lean`, `Collection.lean` and `Family.lean`, which mostly repeat the
   set laws for other kinds of object: 156 of the 401 theorems.
 - The symmetric difference. Its laws matter as an example of a ring, so
   `symmDiff_assoc` could be taken up again with algebra.
-- Covers, until compactness needs them.
+- The other seven cover statements, which are quick uses of the three in 13.
 
 ## Two theorems a book has and the project does not
 
