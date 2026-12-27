@@ -31983,3 +31983,14 @@ first. It does not. The statements can be written with elements, as in
 
 **`compl_eq_compl_iff`.** Only the direction from equal complements to equal
 sets is injectivity. The other direction holds for every function.
+
+### Q626. Does Lean define involutive? (27 December 2026)
+
+Lean itself does not: the word is nowhere in the source of Lean 4.32.1. It has
+`Function.Injective`, `Function.Surjective`, `Function.LeftInverse` and
+`Function.RightInverse`, in `Init/Data/Function.lean`.
+
+Mathlib does: `Function.Involutive f` is `∀ x, f (f x) = x`, in
+`Mathlib/Logic/Function/Basic.lean`. The project does not take definitions
+from Mathlib, so it would write its own `Aim.Involutive`, with the same name
+and the same meaning.
