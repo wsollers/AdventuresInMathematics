@@ -32225,3 +32225,18 @@ hypothesis is dropped.
 
 **What he decided.** The habit goes in the backlog as CHAL-001, to start with
 a retrospective of the Lean files and then a rubric for challenging a theorem.
+
+### Q638. Which set theorems are worth dissecting (27 December 2026)
+
+**His words.** "we don't need every single thm and lemma. because I am rather
+extensive and complete ... think like a book the main ones are the ones that
+are important to dissect. not every little one."
+
+**The answer.** Ten entries out of 401 theorems, in the
+[set theory retrospective](../../../notes/retrospective/set-theory.md). Each
+has the question worth asking and what the notes already say about it.
+
+**Where to begin.** `sdiff_iUnion` has a hypothesis to drop, and
+`iUnion_iInter_subset` has a converse to break.
+
+**Status.** The list waits for him to confirm it.

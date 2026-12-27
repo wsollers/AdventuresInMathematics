@@ -5186,7 +5186,10 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## CHAL-001 — Challenge every theorem: a retrospective, then a rubric
 
-- **Status:** planned (27 December 2026). Nothing is started.
+- **Status:** active (started 27 December 2026 with set theory).
+- **Progress:** stage 1 for set theory is written:
+  [retrospective](notes/retrospective/set-theory.md). It proposes ten main
+  theorems, waiting for the user to confirm. No other subject is started.
 - **Requested by the user (27 December 2026):** "Add to the todo list. We
   will start this with a retrospective of the lean repo and ensure notes and
   theorem analysis are are all caught up and develop a theorem challenging
@@ -5220,7 +5223,8 @@ Listing an item does not authorize work on it in an unrelated task.
   main theorems get the analysis; membership lemmas get none. On that day
   `python scripts/proof_status.py` counted 1,014 of 1,923 proved. Stage 1
   proposes which theorems are the main ones in each subject, for him to
-  confirm.
+  confirm. His rule, the same day: "think like a book the main ones are the
+  ones that are important to dissect. not every little one."
 - **Not decided:**
   - what takes the place of question 2 for sets, relations and orders,
     where there is often no theorem about ℝ behind the statement;
