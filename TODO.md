@@ -5195,13 +5195,13 @@ Listing an item does not authorize work on it in an unrelated task.
   theorem about ℝ it generalizes, and one example where it fails when a
   hypothesis is dropped.
 - **Stage 1, the retrospective:** go through the Lean files under `Aim/` and
-  list, subject by subject, what is proved, what is open, and which theorems
-  have no notes or no analysis. "Analysis" is read here as the two items of
+  list, subject by subject, what is proved, what is open, and which main
+  theorems have no notes or no analysis. "Analysis" is read here as the two items of
   the habit; the user has not defined it.
 - **Stage 2, catching up:** fill the gaps in the notes and the analysis that
   stage 1 lists.
 - **Stage 3, the rubric:** a short fixed list of questions to put to any
-  theorem, tried on a few theorems before it is used on the rest.
+  theorem, tried on a few theorems before it is used on the other main ones.
   Candidate questions (Claude's proposal, to be confirmed):
   1. What does it say in one English sentence?
   2. Which theorem about ℝ, or which concrete case, does it generalize?
@@ -5215,11 +5215,13 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Completion condition (proposed by Claude, to be confirmed):** the
   retrospective is written, every gap it lists is filled or deferred with a
   reason, and the rubric is agreed and has been applied to at least one
-  theorem in each subject that has proved theorems.
+  main theorem in each subject that has proved theorems.
+- **Decided by the user (27 December 2026): "Main ones only".** Only the
+  main theorems get the analysis; membership lemmas get none. On that day
+  `python scripts/proof_status.py` counted 1,014 of 1,923 proved. Stage 1
+  proposes which theorems are the main ones in each subject, for him to
+  confirm.
 - **Not decided:**
-  - which theorems get the analysis: all, or only the main ones. On 27
-    December 2026 `python scripts/proof_status.py` counted 1,014 of 1,923
-    proved, and many are one-line membership lemmas;
   - what takes the place of question 2 for sets, relations and orders,
     where there is often no theorem about ℝ behind the statement;
   - where the analysis is kept: the working notes, the
