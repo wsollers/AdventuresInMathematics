@@ -5184,6 +5184,53 @@ Listing an item does not authorize work on it in an unrelated task.
   [Predicates.lean](Aim/SetTheory/Theorems/Predicates.lean) and
   [MetricSpaces.lean](Aim/MetricSpaces/Spaces/MetricSpaces.lean).
 
+## CHAL-001 — Challenge every theorem: a retrospective, then a rubric
+
+- **Status:** planned (27 December 2026). Nothing is started.
+- **Requested by the user (27 December 2026):** "Add to the todo list. We
+  will start this with a retrospective of the lean repo and ensure notes and
+  theorem analysis are are all caught up and develop a theorem challenging
+  rubric".
+- **The habit it serves:** for each abstract theorem, write down which
+  theorem about ℝ it generalizes, and one example where it fails when a
+  hypothesis is dropped.
+- **Stage 1, the retrospective:** go through the Lean files under `Aim/` and
+  list, subject by subject, what is proved, what is open, and which theorems
+  have no notes or no analysis. "Analysis" is read here as the two items of
+  the habit; the user has not defined it.
+- **Stage 2, catching up:** fill the gaps in the notes and the analysis that
+  stage 1 lists.
+- **Stage 3, the rubric:** a short fixed list of questions to put to any
+  theorem, tried on a few theorems before it is used on the rest.
+  Candidate questions (Claude's proposal, to be confirmed):
+  1. What does it say in one English sentence?
+  2. Which theorem about ℝ, or which concrete case, does it generalize?
+  3. Where does the proof use each hypothesis?
+  4. For each hypothesis, what example breaks the theorem without it? If
+     there is none, can the hypothesis go?
+  5. Is the converse true? If the theorem is an inclusion or a one-way
+     implication, what example shows it is not an equality or an "if and
+     only if"?
+  6. What is the least structure on which it still holds?
+- **Completion condition (proposed by Claude, to be confirmed):** the
+  retrospective is written, every gap it lists is filled or deferred with a
+  reason, and the rubric is agreed and has been applied to at least one
+  theorem in each subject that has proved theorems.
+- **Not decided:**
+  - which theorems get the analysis: all, or only the main ones. On 27
+    December 2026 `python scripts/proof_status.py` counted 1,014 of 1,923
+    proved, and many are one-line membership lemmas;
+  - what takes the place of question 2 for sets, relations and orders,
+    where there is often no theorem about ℝ behind the statement;
+  - where the analysis is kept: the working notes, the
+    [proof log](notes/proof-log/README.md), or a file of its own;
+  - whether counterexamples are also written in Lean. If they are, they are
+    learner exercises unless he asks otherwise.
+- **Context:** [working notes](Aim/Topology/Topology/NOTES.md), Q636 and
+  Q637; [proof order](architecture/proof-order.md);
+  [arithmetic structure ladder](architecture/arithmetic-structure-ladder.md),
+  which already sorts the laws of arithmetic by the structure they need.
+
 ## TRACK-001 — Lightweight TODO policy and proof reporting
 
 - **Status:** done (28 November 2026).

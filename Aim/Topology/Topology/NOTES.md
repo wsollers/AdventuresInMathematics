@@ -32179,3 +32179,49 @@ the goal because `Set.prod` is defined by a condition.
 
 **What to do.** Nothing: `hxy : xy ∈ G` is already in its simplest form. It is
 the fact that answers the two existence questions in the goal.
+
+### Q636. How much analysis Lee's *Topological Manifolds* needs (27 December 2026)
+
+**The question.** Is John Lee's *Introduction to Topological Manifolds* heavy
+on derivatives, integrals, measures or linear algebra? It looked to him like
+"Point Set topology part 2", with light requirements next to analysis.
+
+**The answer.** He is right about the analysis: almost no derivatives or
+integrals, no measure theory, and light linear algebra. The real prerequisite
+is group theory, from chapter 7 on. Chapters 2 to 4 build point-set topology
+from the start, so they are part 1; the later chapters are surfaces and
+algebraic topology. The calculus comes in Lee's next book, *Introduction to
+Smooth Manifolds*. This was answered from memory; the book was not opened.
+
+**What stands before chapter 2.** Images and preimages, equivalence relations
+and maps on their classes, and some metric spaces for motivation.
+
+**His remark.** "That book is much closer than I had imagined."
+
+### Q637. His remark: analysis alone seems like a collection of facts (27 December 2026)
+
+**What he said.** This time he is doing analysis "more in the european style",
+and it "seems much more motivated. analysis just by itself seems like a
+collection of facts without all the supporting things".
+
+**The answer.** On ℝ the order, the metric, completeness and the algebra are
+all present at once, so a proof does not show which one does the work.
+
+| Theorem on ℝ | What it is about |
+|---|---|
+| Intermediate value | a continuous image of a connected set is connected |
+| Extreme value | a continuous image of a compact set is compact |
+| Uniform continuity on `[a, b]` | compactness, with a metric |
+| Cauchy sequences converge | completeness of the metric |
+| Limit laws | addition and multiplication are continuous |
+
+That `[a, b]` is connected and compact still has to be proved, and both rest
+on the least upper bound property.
+
+**The danger of the other way.** A definition met without its examples looks
+arbitrary. The habit against it: for each abstract theorem, write down which
+theorem about ℝ it generalizes, and one example where it fails when a
+hypothesis is dropped.
+
+**What he decided.** The habit goes in the backlog as CHAL-001, to start with
+a retrospective of the Lean files and then a rubric for challenging a theorem.
