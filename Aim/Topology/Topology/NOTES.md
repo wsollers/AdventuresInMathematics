@@ -32061,3 +32061,15 @@ first coordinate, and `h` serves for the second. `id` does nothing.
 `(second, second)`, and `rw` closes the goal.
 
 **Names.** `swap_eq_pair` and `first_eq_second` say what each fact is.
+
+### Q631. What follows Product (27 December 2026)
+
+**What he proved.** `productSymmetry_twice` and `productSymmetry_eq_self_iff`,
+numbers 1 and 2 of the proof path. The first cites `Prod.swap_swap`, which is
+in Lean itself.
+
+**What is next.** `Aim/Relations/Graph/Theorems/Graph.lean`, numbers 3 to 14.
+The other theorems in that file are extra practice and can wait.
+
+**The pattern.** Most of the twelve ask what it means to belong to a set given
+by a condition. The law for that is `Set.mem_setOf_iff`, as in `Membership.lean`.

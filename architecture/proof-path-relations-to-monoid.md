@@ -55,8 +55,8 @@ A graph is a set of pairs. These say what it means to belong to each thing built
 
 In [Product](../Aim/Relations/Product/Theorems/Product.lean):
 
-- [ ] **1.** `productSymmetry_twice`: swapping a pair twice gives it back.
-- [ ] **2.** `productSymmetry_eq_self_iff`: a pair equals its swap exactly when its coordinates are equal.
+- [x] **1.** `productSymmetry_twice`: swapping a pair twice gives it back.
+- [x] **2.** `productSymmetry_eq_self_iff`: a pair equals its swap exactly when its coordinates are equal.
 
 In [Graph](../Aim/Relations/Graph/Theorems/Graph.lean):
 
