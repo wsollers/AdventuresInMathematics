@@ -32138,3 +32138,16 @@ is what a proof can use, not the only way to do it.
 **The shape.** Ten theorems use nothing earlier: 1, 4, 5, 14, 25, 26, 27, 28,
 40 and 45. Each says what it means to belong to one construction, and the
 rest are built on them.
+
+### Q633. Shrinking `toPredicate_ofPredicate` (27 December 2026)
+
+**His proof.** `apply funext`, `intro xy`, then
+`rw [ofPredicate, toPredicate, Set.mem_setOf_iff]`. It is correct.
+
+**How to shrink it.** The tactic `funext xy` does the first two lines at once.
+The theorem before it, `mem_ofPredicate_iff`, already deals with
+`ofPredicate`, so it takes the place of unfolding.
+
+**`↔` and `=`.** The goal after `funext` is an equality of two propositions,
+and the lemma is an `↔`. `propext` turns the one into the other, and `rw`
+uses it without saying so.
