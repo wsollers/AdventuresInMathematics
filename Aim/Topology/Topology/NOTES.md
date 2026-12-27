@@ -32047,3 +32047,17 @@ directions, so the statement keeps only `p.1 = p.2`.
 **The names.** `p` is the whole pair; `p.1` and `p.2` are its coordinates.
 Splitting `p` at the start of the proof gives the coordinates names of their
 own: `obtain ⟨first, second⟩ := p`.
+
+### Q630. Tidying the proof of `productSymmetry_eq_self_iff` (27 December 2026)
+
+**His proof.** Both halves were correct. The last line was
+`exact Prod.ext (id (Eq.symm h)) h`, and both hypotheses were called `h`.
+
+**What the line says.** `Prod.ext` proves two pairs equal from two equations,
+one for each coordinate. `Eq.symm h` turns `first = second` round for the
+first coordinate, and `h` serves for the second. `id` does nothing.
+
+**Shorter.** Rewriting with `first = second` turns both sides into
+`(second, second)`, and `rw` closes the goal.
+
+**Names.** `swap_eq_pair` and `first_eq_second` say what each fact is.
