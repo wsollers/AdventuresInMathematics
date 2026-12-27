@@ -1,5 +1,5 @@
 import Aim.SetTheory.Theorems.Membership
-
+import Aim.Common.Tactics
 /-!
 # Set inclusion
 
@@ -44,13 +44,17 @@ instance :
 comes first. -/
 theorem mem_of_mem_of_subset {S T : Set X} {x : X}
     (hx : x ∈ S) (hST : S ⊆ T) : x ∈ T := by
-    sorry
+    rw [Set.subset_def] at hST
+    have hans := hST x hx
+    exact hans
 
 /-- An element of a set belongs to every set that includes it. The inclusion
 comes first. -/
 theorem mem_of_subset_of_mem {S T : Set X} {x : X}
     (hST : S ⊆ T) (hx : x ∈ S) : x ∈ T := by
-    sorry
+    rw [Set.subset_def] at hST
+    have hans := hST x hx
+    exact hans
 
 /-- Mutual inclusion gives equality. -/
 theorem subset_antisymm {S T : Set X} (hST : S ⊆ T) (hTS : T ⊆ S) :
@@ -83,7 +87,6 @@ theorem eq_iff_subset_and_subset {S T : Set X} :
             rw [← hset.symm]
             exact hxT
     . -- (⇐) antisymmetry of inclusion
-        --rw [subset_def]
         intro hboth
         obtain ⟨hST, hTS⟩ := hboth
         have heq := subset_antisymm hST hTS
@@ -92,12 +95,49 @@ theorem eq_iff_subset_and_subset {S T : Set X} :
 /-- Inclusion fails exactly when some element of S does not belong to T. -/
 theorem not_subset_iff_exists_mem_notMem {S T : Set X} :
     ¬ (S ⊆ T) ↔ ∃ x : X, x ∈ S ∧ x ∉ T := by
-    sorry
+    constructor
+    . --
+        intro hST
+        rw [Set.subset_def] at hST
+        push_neg at hST
+        exact hST
+    . --
+        intro hx
+        rw [Set.subset_def]
+        push_neg
+        exact hx
 
 /-- Two sets are unequal exactly when some element belongs to just one of them. -/
 theorem ne_iff_exists_distinguishing_element {S T : Set X} :
     S ≠ T ↔ ∃ x : X, (x ∈ S ∧ x ∉ T) ∨ (x ∈ T ∧ x ∉ S) := by
-    sorry
+    constructor
+    . --
+        intro hNE
+        rw [Ne] at hNE
+        rw [eq_iff_subset_and_subset] at hNE
+        push_neg +distrib at hNE
+        rw [Set.subset_def] at hNE
+        rw [Set.subset_def] at hNE
+        push_neg at hNE
+        obtain ⟨x, hx⟩ | ⟨x, hx⟩ := hNE
+        . exact ⟨x, Or.inl hx⟩
+        . exact ⟨x, Or.inr hx⟩
+    . --
+        intro hNE
+        rw [Ne]
+        rw [eq_iff_subset_and_subset]
+        --push_neg +distrib
+        rw [Set.subset_def]
+        rw [Set.subset_def]
+        intro hDis
+        obtain ⟨x, hx⟩ := hNE
+        obtain ⟨hxS, hxnT⟩ | ⟨hxT, hxnS⟩ := hx
+        . --
+            have hans := hDis.1 x hxS
+            contradiction
+        . --
+            have hans := hDis.2 x hxT
+            contradiction
 
 /-- The empty set is a subset of every set. -/
 theorem empty_subset (S : Set X) :
