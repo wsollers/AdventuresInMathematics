@@ -32165,3 +32165,17 @@ stands for "set".
 
 **Reading `G ⊆ π₁ G ×ˢ π₂ G`.** The projections bind first, so it is
 `G ⊆ (π₁ G) ×ˢ (π₂ G)`. The lemma for it is `Set.mem_prod_iff`.
+
+### Q635. Why `mem_setOf_iff` fails at `hxy : xy ∈ G` (27 December 2026)
+
+**The trouble.** In `subset_domain_prod_range`,
+`rw [Set.mem_setOf_iff] at hxy` fails with "did not find an occurrence of the
+pattern".
+
+**The reason.** The lemma reads `x ∈ {y | p y}`, membership in a set given by
+a condition. `G` is a variable. It was handed over as a whole, with no
+condition behind it, so there is nothing to unfold. The same rewrite worked on
+the goal because `Set.prod` is defined by a condition.
+
+**What to do.** Nothing: `hxy : xy ∈ G` is already in its simplest form. It is
+the fact that answers the two existence questions in the goal.
