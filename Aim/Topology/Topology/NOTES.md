@@ -32151,3 +32151,17 @@ The theorem before it, `mem_ofPredicate_iff`, already deals with
 **`↔` and `=`.** The goal after `funext` is an equality of two propositions,
 and the lemma is an `↔`. `propext` turns the one into the other, and `rw`
 uses it without saying so.
+
+### Q634. The symbol `×ˢ` (27 December 2026)
+
+**The question.** What is the symbol in `π₁ G ×ˢ π₂ G`?
+
+**The answer.** The product of two sets: `A ×ˢ B` is `Set.prod A B`, the set of
+pairs `(x, y)` with `x ∈ A` and `y ∈ B`. A book writes `A × B`. The raised `s`
+stands for "set".
+
+**Why a second symbol.** Lean uses plain `×` for the product of two types:
+`X × Y` is the type of all pairs. `A ×ˢ B` is a set of elements of that type.
+
+**Reading `G ⊆ π₁ G ×ˢ π₂ G`.** The projections bind first, so it is
+`G ⊆ (π₁ G) ×ˢ (π₂ G)`. The lemma for it is `Set.mem_prod_iff`.
