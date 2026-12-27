@@ -32073,3 +32073,68 @@ The other theorems in that file are extra practice and can wait.
 
 **The pattern.** Most of the twelve ask what it means to belong to a set given
 by a condition. The law for that is `Set.mem_setOf_iff`, as in `Membership.lean`.
+
+### Q632. The whole of Graph.lean in dependency order (27 December 2026)
+
+**The question.** He will do every theorem in
+`Aim/Relations/Graph/Theorems/Graph.lean`. Which is first?
+
+**The answer.** `Graph.mem_ofPredicate_iff`, then down the file. The file is
+already in dependency order. The last column was read from the statements: it
+is what a proof can use, not the only way to do it.
+
+| # | Theorem | Line | Can use |
+|---:|---|---:|---|
+| 1 | `mem_ofPredicate_iff` | 13 | nothing |
+| 2 | `toPredicate_ofPredicate` | 18 | 1 |
+| 3 | `ofPredicate_toPredicate` | 23 | 1 |
+| 4 | `mem_domain_iff` | 31 | nothing |
+| 5 | `mem_range_iff` | 37 | nothing |
+| 6 | `subset_domain_prod_range` | 42 | 4, 5 |
+| 7 | `subset_prod_iff` | 48 | 4, 5, 6 |
+| 8 | `domain_union` | 56 | 4 |
+| 9 | `range_union` | 61 | 5 |
+| 10 | `domain_inter_subset` | 66 | 4 |
+| 11 | `range_inter_subset` | 71 | 5 |
+| 12 | `subset_domain_sdiff` | 76 | 4 |
+| 13 | `subset_range_sdiff` | 81 | 5 |
+| 14 | `mem_inverse_iff` | 92 | nothing |
+| 15 | `productSymmetry_mem_inverse_iff` | 97 | 14 |
+| 16 | `inverse_inverse` | 102 | 14 |
+| 17 | `domain_inverse` | 107 | 4, 5, 14 |
+| 18 | `range_inverse` | 112 | 4, 5, 14 |
+| 19 | `inverse_prod` | 118 | 14 |
+| 20 | `inverse_subset_inverse_iff` | 123 | 14 |
+| 21 | `inverse_order_isomorphism` | 129 | 16, 20 |
+| 22 | `inverse_union` | 136 | 14 |
+| 23 | `inverse_inter` | 141 | 14 |
+| 24 | `inverse_sdiff` | 146 | 14 |
+| 25 | `mem_image_iff` | 156 | nothing |
+| 26 | `mem_preimage_iff` | 162 | nothing |
+| 27 | `mem_sectionAt_iff` | 167 | nothing |
+| 28 | `mem_fiber_iff` | 172 | nothing |
+| 29 | `sectionAt_eq_image_singleton` | 177 | 25, 27 |
+| 30 | `fiber_eq_preimage_singleton` | 182 | 26, 28 |
+| 31 | `preimage_eq_image_inverse` | 188 | 14, 25, 26 |
+| 32 | `preimage_fun_eq_image_inverse` | 195 | 31 |
+| 33 | `preimage_inverse_eq_image` | 201 | 14, 25, 26 |
+| 34 | `fiber_eq_sectionAt_inverse` | 207 | 14, 27, 28 |
+| 35 | `range_eq_image_univ` | 213 | 5, 25 |
+| 36 | `domain_eq_preimage_univ` | 218 | 4, 26 |
+| 37 | `image_eq_range_inter_prod` | 224 | 5, 25 |
+| 38 | `preimage_eq_domain_inter_prod` | 231 | 4, 26 |
+| 39 | `subset_preimage_image` | 240 | 4, 25, 26 |
+| 40 | `mem_comp_iff` | 248 | nothing |
+| 41 | `image_comp` | 256 | 25, 40 |
+| 42 | `preimage_comp` | 262 | 26, 40 |
+| 43 | `domain_comp` | 269 | 4, 26, 40 |
+| 44 | `range_comp` | 276 | 5, 25, 40 |
+| 45 | `mem_restrict_iff` | 285 | nothing |
+| 46 | `domain_restrict` | 289 | 4, 45 |
+| 47 | `range_restrict` | 293 | 5, 25, 45 |
+| 48 | `mem_kernel_iff` | 303 | 14, 40 |
+| 49 | `domain_kernel` | 307 | 4, 48 |
+
+**The shape.** Ten theorems use nothing earlier: 1, 4, 5, 14, 25, 26, 27, 28,
+40 and 45. Each says what it means to belong to one construction, and the
+rest are built on them.
