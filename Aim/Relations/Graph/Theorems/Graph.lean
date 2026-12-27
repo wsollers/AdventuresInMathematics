@@ -12,17 +12,22 @@ variable {X : Type u} {Y : Type v} [SetModel (X × Y)]
 /-- A pair belongs to the graph of `P` exactly when it satisfies `P`. -/
 theorem mem_ofPredicate_iff {P : X × Y → Prop} {p : X × Y} :
     p ∈ ofPredicate P ↔ P p := by
-    sorry
+    exact Set.mem_setOf_iff
+
 
 /-- Reading the graph of a predicate on pairs recovers that predicate. -/
 theorem toPredicate_ofPredicate (P : X × Y → Prop) :
     (ofPredicate P).toPredicate = P := by
-    sorry
+    funext xy
+    rw [toPredicate, mem_ofPredicate_iff]
 
 /-- The graph of the membership predicate of `G` is `G` itself. -/
 theorem ofPredicate_toPredicate (G : Graph X Y) :
     ofPredicate G.toPredicate = G := by
-    sorry
+    rw [ofPredicate]
+    apply Set.ext
+    intro xy
+    rw [Set.mem_setOf_iff]
 
 -- Projections and the smallest product containing a graph
 
@@ -30,7 +35,7 @@ theorem ofPredicate_toPredicate (G : Graph X Y) :
 the first coordinate of a pair in `G`. -/
 theorem mem_domain_iff [SetModel X] {G : Graph X Y} {x : X} :
     x ∈ π₁ G ↔ ∃ y : Y, (x, y) ∈ G := by
-    sorry
+     rw [Graph.domain, Set.mem_setOf_iff]
 
 /-- An element belongs to the range of `G` exactly when it occurs as
 the second coordinate of a pair in `G`. -/

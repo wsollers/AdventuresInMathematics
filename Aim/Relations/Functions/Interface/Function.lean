@@ -1,3 +1,4 @@
+import Aim.Relations.Functions.Interface.Involutive
 import Aim.Relations.Relation.Interface.Relation
 import Aim.Relations.Correspondence.Interface.Correspondence
 import Aim.SetTheory.Theorems.Product
@@ -92,6 +93,18 @@ def Bijective : Prop := f.Injective ∧ f.Surjective
 abbrev toSubtype := f.toFun
 
 end Views
+
+/-- A self-map of A is involutive when its evaluator is an involution
+on the elements of A. No values outside A are needed. -/
+def Involutive [SetModel (X × X)] (f : Function A A) : Prop :=
+    Aim.Involutive f.toSubtype
+
+/-- Pull a relation on outputs back to the source of a certified function.
+Both inputs must occur in the graph, so both belong to A. -/
+def pullback [SetModel (X × X)] [SetModel (Y × Y)] (f : Function A B)
+    (R : Relation Y Y) : Relation X X :=
+    Relation.ofPredicate fun x y =>
+        ∃ a b : Y, (x, a) ∈ f.graph ∧ (y, b) ∈ f.graph ∧ (a, b) ∈ R
 
 /-- Keep a supplied evaluator for a certified graph. -/
 def ofCertified (G : Graph X Y) (h : G.IsFunctionGraph A B)

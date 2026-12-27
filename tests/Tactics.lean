@@ -56,6 +56,12 @@ example (P Q : Prop) (h : ¬ P → Q) : ¬ P → Q := by
   contrapositive
   exact h
 
+-- Both double negations must be visible to push_neg without a change step.
+example (P Q : Prop) (h : ¬ Q → ¬ P) : P → Q := by
+  contrapositive at h
+  push_neg at h
+  exact h
+
 -- Quantified statements work after introducing the quantified variable.
 example (P Q : Nat → Prop) (h : ∀ n, ¬ Q n → ¬ P n) : ∀ n, P n → Q n := by
   fail_if_success contrapositive

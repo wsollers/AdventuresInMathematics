@@ -92,7 +92,9 @@ elab_rules : tactic
     let proof ← withLocalDeclD `hnq (mkNot q) fun hnq =>
       withLocalDeclD `hp p fun hp =>
         mkLambdaFVars #[hnq, hp] (mkApp hnq (mkApp (mkFVar fvarId) hp))
-    let (_, newGoal) ← goal.note decl.userName proof
+    -- Inference gives the lambda type ¬ Q → P → False, hiding ¬ P from push_neg.
+    let contraType ← mkArrow (mkNot q) (mkNot p)
+    let (_, newGoal) ← goal.note decl.userName proof (some contraType)
     -- Clearing must succeed: silently retaining the original would not replace it.
     let newGoal ← newGoal.clear fvarId
     replaceMainGoal [newGoal]

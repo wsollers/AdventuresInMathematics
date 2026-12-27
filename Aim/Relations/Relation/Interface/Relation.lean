@@ -30,6 +30,12 @@ def ofPredicate (P : X → Y → Prop) : Relation X Y :=
 def toPredicate (R : Relation X Y) : X → Y → Prop :=
     Function.curry (Graph.toPredicate R)
 
+/-- Pull a relation back along a function by applying the function to
+both coordinates before testing membership. -/
+def pullback {X : Type u} {Y : Type v} [SetModel (X × X)] [SetModel (Y × Y)]
+    (R : Relation Y Y) (f : X → Y) : Relation X X :=
+    ofPredicate (fun x y => (f x, f y) ∈ R)
+
 end Relation
 
 end Aim

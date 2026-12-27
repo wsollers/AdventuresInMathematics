@@ -1,3 +1,4 @@
+import Aim.Relations.Functions.Interface.Involutive
 import Aim.SetTheory.Theorems.Product
 import Aim.SetTheory.Theorems.Membership
 import Aim.Relations.Graph.Theorems.Composition
@@ -61,6 +62,11 @@ theorem toPredicate_union (R S : Relation X Y) :
 /-- Intersection corresponds to pointwise conjunction. -/
 theorem toPredicate_inter (R S : Relation X Y) :
     (R ∩ S).toPredicate = fun x y => R.toPredicate x y ∧ S.toPredicate x y := by
+    sorry
+
+/-- Taking the converse is an involution on relations from X to itself. -/
+theorem inverse_involutive {X : Type u} [SetModel (X × X)] :
+    Involutive (fun R : Relation X X => R.inverse) := by
     sorry
 
 end Relation

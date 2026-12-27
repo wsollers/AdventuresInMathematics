@@ -908,6 +908,17 @@ Listing an item does not authorize work on it in an unrelated task.
   [Property exercises](Aim/Relations/Relation/Theorems/Properties.lean)
   distinguish a tolerance on the domain from the equivalence obtained
   for a single-valued graph. Quotient constructions remain separate.
+- **Involutions and pullbacks.** The [involution predicate](Aim/Relations/Functions/Interface/Involutive.lean)
+  has no imports. Its [elementary laws](Aim/Relations/Functions/Theorems/Involutive.lean)
+  precede the bijectivity exercise in the mapping layer. Set theory keeps
+  [double complement](Aim/SetTheory/Theorems/Complement.lean) independent
+  of Relations. Applications of the predicate include the
+  [opposite law](Aim/Algebra/Operations/Theorems/OppositeLaw.lean) and
+  [pullback of binary relations](Aim/Relations/Relation/Theorems/Pullback.lean).
+  Certified functions and mappings share [involutions on sets](Aim/Relations/Functions/Theorems/Function.lean)
+  and [pullbacks on their sources](Aim/Relations/Functions/Theorems/Pullback.lean).
+  The [interface checks](validation/lean/FunctionPullbacks.lean) cover
+  arbitrary endpoints. The new proofs remain exercises.
 - **Earlier design:** the [parked prototype](Parked/FunctionsTranslationsConverse.patch)
   and [Q235–Q241](Aim/Topology/Topology/NOTES.md) record the alternative
   contract and implementation experiments.

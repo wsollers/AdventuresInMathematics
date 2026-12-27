@@ -1,11 +1,13 @@
 import Aim.Relations.Mappings.Interface.Mapping
+import Aim.Relations.Functions.Theorems.Involutive
 
 /-! # Native functions as mappings: identity, composition and bijectivity -/
 
 namespace Aim
-namespace Mapping
 
 universe u v w
+
+namespace Mapping
 
 variable {X : Type u} [SetModel X]
 
@@ -29,4 +31,10 @@ theorem ofLean_bijective_iff {Y : Type v} [SetModel Y] [SetModel (X × Y)] (f : 
     sorry
 
 end Mapping
+
+/-- An involution gives a bijection of the universal set with itself. -/
+theorem Involutive.bijective {X : Type u} [SetModel X] [SetModel (X × X)]
+    {f : X → X} (hf : Involutive f) : (Mapping.ofLean f).Bijective := by
+    sorry
+
 end Aim

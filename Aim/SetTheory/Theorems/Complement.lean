@@ -1,6 +1,7 @@
 import Aim.SetTheory.Theorems.Algebra
 import Aim.Common.DeMorgan
-
+import Aim.Common.Tactics
+import Aim.Common.AimTactic
 /-!
 # Complements and set duality
 
@@ -132,22 +133,74 @@ theorem compl_subset_compl {S T : Set X} (hST : S ⊆ T) :
 /-- Complement transfers inclusion to the reversed inclusion (classical). -/
 theorem subset_iff_compl_subset_compl {S T : Set X} :
     S ⊆ T ↔ Tᶜ ⊆ Sᶜ := by
-  sorry
+  constructor
+  . --
+    intro hST
+    have hST := compl_subset_compl hST
+    exact hST
+  . --
+    intro hTSc
+    rw [Set.subset_def]
+    intro x hx
+    rw [Set.subset_def] at hTSc
+    have gg := hTSc x
+    rw [mem_compl_iff, mem_compl_iff] at gg
+    contrapositive at gg
+    push_neg at gg
+    have gg := gg hx
+    exact gg
 
 /-- Complement reflects equality (classical). -/
 theorem compl_eq_compl_iff {S T : Set X} :
     Sᶜ = Tᶜ ↔ S = T := by
-  sorry
+  constructor
+  . -- (⇒) double complement
+    intro hs
+    rw [← compl_compl S, hs, compl_compl]
+  . -- (⇐) substitution of equals
+    intro hs
+    rw [hs]
 
 /-- A set and its complement have empty intersection. -/
 theorem inter_compl_self (S : Set X) :
     S ∩ Sᶜ = ∅ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    rw [mem_inter_iff] at hx
+    rw [mem_compl_iff] at hx
+    obtain ⟨lhs, rhs⟩ := hx
+    have hFalse := rhs lhs
+    exact False.elim hFalse
+  . --
+    intro hx
+    rw [mem_inter_iff]
+    rw [mem_compl_iff]
+    constructor
+    . --
+      have hFalse := notMem_empty hx
+      exact False.elim hFalse
+    . --
+      intro hs
+      have hFalse := notMem_empty hx
+      exact False.elim hFalse
 
 /-- A set and its complement cover the ambient type (classical). -/
 theorem union_compl_self (S : Set X) :
     S ∪ Sᶜ = univ := by
-  sorry
+  apply Set.ext
+  intro x
+  constructor
+  . --
+    intro hx
+    exact mem_univ
+  . --
+    intro hu
+    rw [mem_union_iff]
+    rw [mem_compl_iff]
+    exact Classical.em (x ∈ S)
 
 end Set
 end Aim

@@ -1,3 +1,4 @@
+import Aim.Relations.Functions.Theorems.Involutive
 import Aim.Relations.Functions.Interface.Function
 import Aim.Relations.Relation.Interface.Properties
 
@@ -109,6 +110,35 @@ theorem comp_inverse [SetModel (Y × Y)] (h : f.Bijective) :
     sorry
 
 end Inverses
+
+section Involutions
+
+variable [SetModel (X × X)] {f : Function A A}
+
+/-- On the whole type the certificate agrees with the original rule. -/
+theorem ofLean_involutive_iff (g : X → X) :
+    (ofLean g).Involutive ↔ Aim.Involutive g := by
+    sorry
+
+theorem involutive_iff_comp_self :
+    f.Involutive ↔ f.comp f = id A := by
+    sorry
+
+theorem Involutive.injective (hf : f.Involutive) : f.Injective := by
+    sorry
+
+theorem Involutive.surjective (hf : f.Involutive) : f.Surjective := by
+    sorry
+
+theorem Involutive.bijective (hf : f.Involutive) : f.Bijective := by
+    sorry
+
+/-- An involution supplies its own bijectivity certificate for inversion. -/
+theorem Involutive.inverse_eq_self (hf : f.Involutive) :
+    f.inverse hf.bijective = f := by
+    sorry
+
+end Involutions
 
 section Kernels
 

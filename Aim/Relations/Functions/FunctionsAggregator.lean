@@ -1,12 +1,16 @@
+import Aim.Relations.Functions.Interface.Involutive
+import Aim.Relations.Functions.Theorems.Involutive
 import Aim.Relations.Functions.Interface.Function
 import Aim.Relations.Functions.Theorems.Function
+import Aim.Relations.Functions.Theorems.Pullback
 import Aim.Relations.Functions.Theorems.Graph
 import Aim.Relations.Functions.Theorems.Image
 
 /-!
 # Functions Module Aggregator
 
-Exports certified functions between sets, conversions to and from Lean,
+Exports involutions of types and sets, certified functions and their
+pullbacks of relations, conversions to and from Lean,
 the graph of an arrow and the theorem that the total
 single-valued relations are exactly the graphs of functions; and the range
 of a function, the image of a set and the preimage of a set, with their
