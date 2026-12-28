@@ -1,5 +1,5 @@
 import Aim.Algebra.Theorems.Divisibility
-import Aim.Algebra.Theorems.Field
+import Aim.Algebra.Arithmetic.Division.Field
 import Aim.NumberSystems.NaturalNumbers.Theorems.Division
 import Aim.NumberSystems.NaturalNumbers.Theorems.GCD
 import Aim.Sequences.FiniteSequences

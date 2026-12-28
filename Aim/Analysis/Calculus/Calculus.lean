@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Structures.Field
-import Aim.Algebra.Theorems.Field
+import Aim.Algebra.Arithmetic.Division.Field
 import Aim.Algebra.Numerals
 import Aim.Borrowed.Power
 import Aim.Borrowed.SquareRoot

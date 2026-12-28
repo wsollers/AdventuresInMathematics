@@ -299,7 +299,7 @@ macro "add_both_sides_step " c:term " at " h:ident : tactic =>
     | replace $h := $(Lean.mkIdent `Aim.add_le_add_left) $h $c
     | replace $h := $(Lean.mkIdent `Aim.add_lt_add_left) $h $c
     | replace $h := congrArg (· + $c) $h
-    | replace $h := fun e => $h (($(Lean.mkIdent `Aim.add_eq_add_iff_right) _ _ $c).mp e)
+    | replace $h := fun e => $h (($(Lean.mkIdent `Aim.add_left_inj) $c).mp e)
     aim_tidy_sum $h))
 
 open Lean Elab Tactic in
@@ -563,13 +563,13 @@ macro "divide_both_sides " c:term " at " h:ident : tactic => do
         (show $c ≠ 0 from by aim_side_condition)).mpr $h)
     | replace $h := fun e => $h (($(Lean.mkIdent `Aim.div_left_inj')
         (show $c ≠ 0 from by aim_side_condition)).mp e)
-    | replace $h := (($(Lean.mkIdent `Aim.div_same_lt_iff_pos)
+    | replace $h := (($(Lean.mkIdent `Aim.div_lt_div_iff_of_pos_right)
         (show 0 < $c from by aim_side_condition)).mpr $h)
-    | replace $h := (($(Lean.mkIdent `Aim.div_same_lt_iff_neg)
+    | replace $h := (($(Lean.mkIdent `Aim.div_lt_div_right_of_neg)
         (show $c < 0 from by aim_side_condition)).mpr $h)
-    | replace $h := (($(Lean.mkIdent `Aim.div_same_le_iff_pos)
+    | replace $h := (($(Lean.mkIdent `Aim.div_le_div_iff_of_pos_right)
         (show 0 < $c from by aim_side_condition)).mpr $h)
-    | replace $h := (($(Lean.mkIdent `Aim.div_same_le_iff_neg)
+    | replace $h := (($(Lean.mkIdent `Aim.div_le_div_right_of_neg)
         (show $c < 0 from by aim_side_condition)).mpr $h)
     | fail "division needs a nonzero denominator for equality or a strict sign for order"
     try simp (disch := aim_side_condition) only [aim_fraction] at $h:ident))

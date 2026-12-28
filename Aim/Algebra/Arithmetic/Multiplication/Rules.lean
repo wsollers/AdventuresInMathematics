@@ -8,15 +8,6 @@ namespace Aim
 
 universe u
 
-/-- The first two factors of a product of three can change places. The
-name is Mathlib's.
-
-  ∀ a b c : F,  a * (b * c) = b * (a * c) -/
-theorem mul_left_comm {F : Type u}
-    [Mul F] [IsMulAssoc F] [IsMulComm F]
-    (a b c : F) : a * (b * c) = b * (a * c) := by
-  ac_rfl
-
 /-- A numeral from `2` upward is the numeral before it, plus `1`. With
 distributivity this expands a coefficient such as `3` into three copies.
 
@@ -33,10 +24,6 @@ attribute [aim_product] IsMulAssoc.mul_assoc mul_left_comm IsMulComm.mul_comm
 
 attribute [aim_expand] IsMulAdd.mul_add IsAddMul.add_mul mul_sub sub_mul
 
-theorem mul_left_inj' {F : Type u} [Field F] {a b c : F} (hc : c ≠ 0) :
-    a * c = b * c ↔ a = b :=
-  ⟨mul_right_cancel₀ c a b hc, congrArg (· * c)⟩
-
 section
 variable {F : Type u} [OrderedField F] {a b c : F}
 
@@ -50,13 +37,6 @@ theorem mul_le_mul_right_of_neg (hc : c < 0) : a * c ≤ b * c ↔ b ≤ a :=
 
 theorem mul_le_mul_iff_of_pos_right (hc : 0 < c) : a * c ≤ b * c ↔ a ≤ b :=
   le_iff_of_reverse_lt_iff (mul_lt_mul_iff_of_pos_right hc)
-
-/-- A nonzero factor on the left can be cancelled from an equation, and put
-back. The name is Mathlib's; `mul_left_inj'` is the same for a factor on the
-right. -/
-theorem mul_right_inj' {K : Type u} [Field K] {a b c : K} (ha : a ≠ 0) :
-    a * b = a * c ↔ b = c :=
-  ⟨mul_left_cancel₀ a b c ha, congrArg (a * ·)⟩
 
 end
 

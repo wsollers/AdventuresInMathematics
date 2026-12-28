@@ -6,7 +6,7 @@ import Aim.Algebra.Structures.Field
 import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Arithmetic.Subtraction.Basic
 import Aim.Algebra.Arithmetic.Division.Basic
-import Aim.Algebra.Theorems.Field
+import Aim.Algebra.Arithmetic.Division.Field
 
 /-!
 # Sketch: the star format

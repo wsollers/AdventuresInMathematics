@@ -63,7 +63,7 @@
               "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
               "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
               "Aim/Algebra/Arithmetic/Division/Basic.lean",
-              "Aim/Algebra/Theorems/Field.lean",
+              "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
             "Aim/Algebra/Arithmetic/Addition/Basic.lean",
             "Aim/Algebra/Arithmetic/Addition/Cancellation.lean",
             "Aim/Algebra/Arithmetic/Addition/Order.lean",

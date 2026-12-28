@@ -13,7 +13,7 @@ the bundles of `Aim/Algebra/Structures/Monoid.lean`.
 |---|---|
 | group | a monoid in which every element has an inverse, on both sides |
 | abelian group | a group whose operation is commutative |
-| commutative group with zero | a commutative monoid with an absorbing zero in which every element other than `0` has an inverse |
+| commutative group with zero | a commutative monoid with an absorbing zero and `0 ≠ 1`, in which every element other than `0` has an inverse |
 
 Each noun is written twice, as the monoids are. `AddGroup` is the group
 written with `+`, identity `0` and inverse `-a`. `Group` is the group
@@ -48,16 +48,19 @@ number system supplies `-x` and never its own `Sub`.
 
 Not here:
 
-* Division. No `Div` is defined for a group written with `*`; `a / b` is
-  defined for a field in `Aim/Algebra/Structures/Field.lean`.
+* Division for a group written with `*`. `a / b` is defined for the
+  commutative group with zero only, at the end of this file.
 * That an abelian group has cancellation. The instance needs the two
   cancellation laws proved from negation, so it is in
   `Aim/Algebra/Theorems/Group.lean`.
 
-A field is an abelian group under `+`. `Field` is not built from these
-classes, so this is an instance, declared with the class in
-`Aim/Algebra/Structures/Field.lean`. The two laws a field is not given are
-instances proved in `Aim/Algebra/Arithmetic/`.
+A field is built from these classes: it extends the commutative ring,
+which is an abelian group under `+`, and the commutative group with zero
+(`Aim/Algebra/Structures/Field.lean`).
+
+Division is defined here, once, as subtraction is: `a / b` is `a * b⁻¹` in
+a commutative group with zero. A field has no `Div` of its own. A
+construction of a number system supplies `x⁻¹` and never its own `Div`.
 
 Throughout, `X` is a type with the operations named.
 -/
@@ -103,16 +106,28 @@ class CommGroup (X : Type u)
 -- ## Written with `*`, with a zero
 
 /-- A commutative group with zero: a commutative monoid written with `*`,
-with a zero that absorbs on both sides, in which every element other than
-`0` has an inverse: `a ≠ 0 → a * a⁻¹ = 1`. The elements other than `0` of a
-field are the example.
+with a zero that absorbs on both sides and is not `1`, in which every
+element other than `0` has an inverse: `a ≠ 0 → a * a⁻¹ = 1`. A field under
+`*` is the example.
 
 The name is Mathlib's; Bourbaki has no name for it. Mathlib's class asks for
-three things more: `0⁻¹ = 0`, `0 ≠ 1`, and a division of its own. None is
-asked here. `Field` has no law for `0⁻¹`, and no lemma stated for this
-class uses `0 ≠ 1`. A lemma about `a / b` asks for
-`[Div X] [IsDivEqMulInv X]` beside this class. -/
+one thing more, `0⁻¹ = 0`. It is not asked here: no law of the project gives
+a value to `0⁻¹`. Until 27 December 2026 the class did not ask for `0 ≠ 1`
+either. It does now, because `1⁻¹ = 1` and `a⁻¹ ≠ 0` need it, and because a
+field is then exactly a commutative ring that is a commutative group with
+zero. -/
 class CommGroupWithZero (X : Type u)
-    extends CommMonoid X, MagmaWithZero X, Inv X, IsMulInvCancel X
+    extends CommMonoid X, MagmaWithZero X, Inv X, IsMulInvCancel X,
+      IsZeroNeOne X
+
+/-- Division in a commutative group with zero: `a / b` is `a * b⁻¹`. A
+field has this division through the group with zero it is. -/
+instance {X : Type u} [CommGroupWithZero X] : Div X :=
+  ⟨fun a b => a * b⁻¹⟩
+
+/-- Division in a commutative group with zero is multiplication by the
+inverse. It holds by the definition. -/
+instance {X : Type u} [CommGroupWithZero X] : IsDivEqMulInv X :=
+  ⟨fun _ _ => rfl⟩
 
 end Aim

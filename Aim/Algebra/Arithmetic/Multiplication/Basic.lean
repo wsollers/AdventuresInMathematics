@@ -4,17 +4,20 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 import Aim.Common.Common
 import Aim.Algebra.Arithmetic.Multiplication.Properties
 import Aim.Algebra.Structures.Monoid
+import Aim.Algebra.Arithmetic.Subtraction.Basic
 
 /-!
-# Identity and distributivity for abstract multiplication
+# Multiplication: identity, zero, distributivity and rearrangement
 
 Each statement asks for the structure it works over, and no more.
 
 | Kind | Statements | It asks for |
 |---|---|---|
-| a law | `mul_assoc`, `mul_comm`, `one_mul`, `mul_one`, `mul_add`, `add_mul` | its own class |
-| a derivation: one law proved from others, followed by the instance | `mul_one_of_mul_comm`, `add_mul_of_mul_comm` | exactly the laws its proof uses |
+| a law | `mul_assoc`, `mul_comm`, `one_mul`, `mul_one`, `mul_add`, `add_mul`, `mul_zero`, `zero_mul` | its own class |
+| a derivation: one law proved from others, followed by the instance | `mul_one_of_mul_comm`, `add_mul_of_mul_comm`, `mul_zero_of_mul_add`, `zero_mul_of_mul_comm` | exactly the laws its proof uses |
 | a derived lemma | `one_unique`, `one_unique_left` | a unital magma, `[UnitalMagma R]` |
+| a derived lemma | `mul_left_comm`, `mul_right_comm`, `mul_mul_mul_comm` | a commutative associative magma, `[CommAssocMagma R]` |
+| a derived lemma | `mul_eq_zero_of_left`, `mul_eq_zero_of_right` | a magma with zero, `[MagmaWithZero R]` |
 
 The short name of a law asks for the law's class and nothing else, so it
 holds in every structure that has the law, however the structure came to
@@ -23,7 +26,15 @@ have it. The names are Mathlib's.
 A derivation is named for what it is derived from. Its instance cites it, so
 no instance is defined through a name that needs the instance.
 
-The lemmas of `x⁻¹` and `a / b` are in `Aim/Algebra/Arithmetic/Division/`.
+`mul_zero_of_mul_add` is why a ring or a field can be certified from the
+textbook axioms. A commutative semiring asks that `0` absorbs, because
+without negation it cannot be proved. Where `+` has negatives it follows
+from distributivity, and the instance says so. Until 27 December 2026 the
+proof was the lemma `mul_zero` of a field.
+
+Multiplication with negation is in `Ring.lean`, products that are zero in
+`ZeroDivisors.lean`, and the lemmas of `x⁻¹` and `a / b` in
+`Aim/Algebra/Arithmetic/Division/`.
 -/
 
 namespace Aim
@@ -121,5 +132,94 @@ corollary add_mul {R : Type u}
   [Add R] [Mul R] [IsAddMul R]
   (a b c : R) : (a + b) * c = a * c + b * c := by
   exact IsAddMul.add_mul a b c
+
+-- ## Zero
+
+/-- `a * 0 = 0`, in every structure where zero absorbs on the right.
+
+  ∀ a : R,  a * 0 = 0 -/
+proposition mul_zero {R : Type u} [Zero R] [Mul R] [IsMulZero R] (a : R) :
+    a * 0 = 0 := by
+  exact IsMulZero.mul_zero a
+
+/-- Multiplication by zero gives zero, where `+` is associative with a
+left identity and a left inverse and `*` distributes over it from the left.
+This derives the law; to use the law, cite `mul_zero`. -/
+proposition mul_zero_of_mul_add {R : Type u} [Zero R] [Add R] [Neg R] [Mul R]
+    [IsAddAssoc R] [IsZeroAdd R] [IsNegAddCancel R] [IsMulAdd R]
+    (a : R) : a * 0 = 0 := by
+  have hdist := IsMulAdd.mul_add a (0 : R) 0
+  have hdist := hdist.symm
+  rw [IsZeroAdd.zero_add] at hdist
+  have heq := congrArg (fun x => -(a * 0) + x) hdist
+  rw [← IsAddAssoc.add_assoc] at heq
+  rw [neg_add_cancel (a * 0)] at heq
+  rw [IsZeroAdd.zero_add] at heq
+  exact heq
+
+/-- Where `+` has negatives and `*` distributes over it, zero absorbs on the
+right. `mul_zero_of_mul_add` is the proof. -/
+instance {R : Type u} [Zero R] [Add R] [Neg R] [Mul R]
+    [IsAddAssoc R] [IsZeroAdd R] [IsNegAddCancel R] [IsMulAdd R] :
+    IsMulZero R :=
+  ⟨mul_zero_of_mul_add⟩
+
+/-- Zero absorbs on the left when it absorbs on the right and
+multiplication is commutative. This derives the law; to use the law, cite
+`zero_mul`. -/
+proposition zero_mul_of_mul_comm {R : Type u} [Zero R] [Mul R] [IsMulComm R] [IsMulZero R] (a : R) : 0 * a = 0 := by
+  rw [IsMulComm.mul_comm]
+  exact mul_zero a
+
+/-- With commutativity, a zero that absorbs on the right absorbs on the
+left. `zero_mul_of_mul_comm` is the proof. -/
+instance {R : Type u} [Zero R] [Mul R] [IsMulComm R] [IsMulZero R] :
+    IsZeroMul R :=
+  ⟨zero_mul_of_mul_comm⟩
+
+/-- `0 * a = 0`, in every structure where zero absorbs on the left.
+
+  ∀ a : R,  0 * a = 0 -/
+proposition zero_mul {R : Type u} [Zero R] [Mul R] [IsZeroMul R] (a : R) :
+    0 * a = 0 := by
+  exact IsZeroMul.zero_mul a
+
+/-- A product whose first factor is zero is zero.
+
+  ∀ a b : R,  a = 0 → a * b = 0 -/
+lemma mul_eq_zero_of_left {R : Type u} [MagmaWithZero R]
+    {a : R} (h : a = 0) (b : R) : a * b = 0 := by
+  sorry
+
+/-- A product whose second factor is zero is zero.
+
+  ∀ a b : R,  b = 0 → a * b = 0 -/
+lemma mul_eq_zero_of_right {R : Type u} [MagmaWithZero R] (a : R) {b : R}
+    (h : b = 0) : a * b = 0 := by
+  sorry
+
+-- ## Reordering multiplication
+
+/-- The first two factors of a product of three can change places. The
+name is Mathlib's.
+
+  ∀ a b c : R,  a * (b * c) = b * (a * c) -/
+theorem mul_left_comm {R : Type u} [CommAssocMagma R]
+    (a b c : R) : a * (b * c) = b * (a * c) := by
+  ac_rfl
+
+/-- The last two of three factors exchange.
+
+  ∀ a b c : R,  a * b * c = a * c * b -/
+lemma mul_right_comm {R : Type u} [CommAssocMagma R] (a b c : R) :
+    a * b * c = a * c * b := by
+  sorry
+
+/-- The two middle factors of a product of two products exchange.
+
+  ∀ a b c d : R,  a * b * (c * d) = a * c * (b * d) -/
+lemma mul_mul_mul_comm {R : Type u} [CommAssocMagma R] (a b c d : R) :
+    a * b * (c * d) = a * c * (b * d) := by
+  sorry
 
 end Aim

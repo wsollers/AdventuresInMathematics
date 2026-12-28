@@ -27,7 +27,7 @@ import Aim.Algebra.Theorems.Group
 import Aim.Algebra.Theorems.Divisibility
 import Aim.Algebra.Theorems.Identities.IdentitiesAggregator
 import Aim.Algebra.Theorems.Ordered
-import Aim.Algebra.Theorems.Field
+import Aim.Algebra.Arithmetic.Division.Field
 import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
 import Aim.Algebra.Theorems.CompleteOrderedField
 import Aim.Algebra.Theorems.PositiveCone

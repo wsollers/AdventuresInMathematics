@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Arithmetic.Division.Inverse
-import Aim.Algebra.Arithmetic.Division.Rules
+import Aim.Algebra.Arithmetic.Multiplication.Rules
 
 /-!
 # Division and comparison
@@ -26,45 +26,33 @@ lemma div_nonneg {F : Type u} [OrderedField F] {a b : F}
     (ha : 0 ≤ a) (hb : 0 < b) : 0 ≤ a / b := by
   sorry
 
-/-- Division by a positive element preserves and reflects non-strict order. -/
-lemma div_le_div_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
-    (hc : 0 < c) : a / c ≤ b / c ↔ a ≤ b := by
-  sorry
-
-/-- Division by a positive element preserves and reflects strict order. -/
-lemma div_lt_div_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
-    (hc : 0 < c) : a / c < b / c ↔ a < b := by
-  sorry
-
-/-- Division by a negative element reverses non-strict order. -/
-lemma div_le_div_right_of_neg {F : Type u} [OrderedField F] {a b c : F}
-    (hc : c < 0) : a / c ≤ b / c ↔ b ≤ a := by
-  sorry
-
-/-- Division by a negative element reverses strict order. -/
-lemma div_lt_div_right_of_neg {F : Type u} [OrderedField F] {a b c : F}
-    (hc : c < 0) : a / c < b / c ↔ b < a := by
-  sorry
-
 /-- A positive denominator can be moved across a non-strict inequality. -/
 lemma div_le_iff₀ {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a / c ≤ b ↔ a ≤ b * c := by
-  sorry
+  calc
+    _ ↔ a / c * c ≤ b * c := (mul_le_mul_iff_of_pos_right hc).symm
+    _ ↔ _ := by rw [div_mul_cancel₀ a c (Ne.symm (ne_of_lt hc))]
 
 /-- A positive denominator can be moved across a strict inequality. -/
 lemma div_lt_iff₀ {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a / c < b ↔ a < b * c := by
-  sorry
+  calc
+    _ ↔ a / c * c < b * c := (mul_lt_mul_iff_of_pos_right hc).symm
+    _ ↔ _ := by rw [div_mul_cancel₀ a c (Ne.symm (ne_of_lt hc))]
 
 /-- A positive denominator on the right can be moved across non-strict order. -/
 lemma le_div_iff₀ {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a ≤ b / c ↔ a * c ≤ b := by
-  sorry
+  calc
+    _ ↔ a * c ≤ b / c * c := (mul_le_mul_iff_of_pos_right hc).symm
+    _ ↔ _ := by rw [div_mul_cancel₀ b c (Ne.symm (ne_of_lt hc))]
 
 /-- A positive denominator on the right can be moved across strict order. -/
 lemma lt_div_iff₀ {F : Type u} [OrderedField F] {a b c : F}
     (hc : 0 < c) : a < b / c ↔ a * c < b := by
-  sorry
+  calc
+    _ ↔ a * c < b / c * c := (mul_lt_mul_iff_of_pos_right hc).symm
+    _ ↔ _ := by rw [div_mul_cancel₀ b c (Ne.symm (ne_of_lt hc))]
 
 -- ## A negative quotient
 
@@ -182,28 +170,61 @@ lemma div_lt_iff₀' {F : Type u} [OrderedField F] {a b c : F}
   ∀ a b c : F,  c < 0 → (a ≤ b / c ↔ b ≤ a * c) -/
 lemma le_div_iff_of_neg {F : Type u} [OrderedField F] {a b c : F}
     (hc : c < 0) : a ≤ b / c ↔ b ≤ a * c := by
-  sorry
+  calc
+    _ ↔ b / c * c ≤ a * c := (mul_le_mul_right_of_neg hc).symm
+    _ ↔ _ := by rw [div_mul_cancel₀ b c (ne_of_lt hc)]
 
 /-- A negative denominator on the left of `≤` moves across as a factor and reverses the inequality.
 
   ∀ a b c : F,  c < 0 → (b / c ≤ a ↔ a * c ≤ b) -/
 lemma div_le_iff_of_neg {F : Type u} [OrderedField F] {a b c : F}
     (hc : c < 0) : b / c ≤ a ↔ a * c ≤ b := by
-  sorry
+  calc
+    _ ↔ a * c ≤ b / c * c := (mul_le_mul_right_of_neg hc).symm
+    _ ↔ _ := by rw [div_mul_cancel₀ b c (ne_of_lt hc)]
 
 /-- A negative denominator on the right of `<` moves across as a factor and reverses the inequality.
 
   ∀ a b c : F,  c < 0 → (a < b / c ↔ b < a * c) -/
 lemma lt_div_iff_of_neg {F : Type u} [OrderedField F] {a b c : F}
     (hc : c < 0) : a < b / c ↔ b < a * c := by
-  sorry
+  calc
+    _ ↔ b / c * c < a * c := (mul_lt_mul_right_of_neg hc).symm
+    _ ↔ _ := by rw [div_mul_cancel₀ b c (ne_of_lt hc)]
 
 /-- A negative denominator on the left of `<` moves across as a factor and reverses the inequality.
 
   ∀ a b c : F,  c < 0 → (b / c < a ↔ a * c < b) -/
 lemma div_lt_iff_of_neg {F : Type u} [OrderedField F] {a b c : F}
     (hc : c < 0) : b / c < a ↔ a * c < b := by
-  sorry
+  calc
+    _ ↔ a * c < b / c * c := (mul_lt_mul_right_of_neg hc).symm
+    _ ↔ _ := by rw [div_mul_cancel₀ b c (ne_of_lt hc)]
+
+-- ## Dividing both sides by the same element
+--
+-- These four come after the lemmas that move a denominator across, because
+-- their proofs cite them.
+
+/-- Division by a positive element preserves and reflects non-strict order. -/
+lemma div_le_div_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
+    (hc : 0 < c) : a / c ≤ b / c ↔ a ≤ b := by
+  rw [div_le_iff₀ hc, div_mul_cancel₀ b c (Ne.symm (ne_of_lt hc))]
+
+/-- Division by a positive element preserves and reflects strict order. -/
+lemma div_lt_div_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
+    (hc : 0 < c) : a / c < b / c ↔ a < b := by
+  rw [div_lt_iff₀ hc, div_mul_cancel₀ b c (Ne.symm (ne_of_lt hc))]
+
+/-- Division by a negative element reverses non-strict order. -/
+lemma div_le_div_right_of_neg {F : Type u} [OrderedField F] {a b c : F}
+    (hc : c < 0) : a / c ≤ b / c ↔ b ≤ a := by
+  rw [div_le_iff_of_neg hc, div_mul_cancel₀ b c (ne_of_lt hc)]
+
+/-- Division by a negative element reverses strict order. -/
+lemma div_lt_div_right_of_neg {F : Type u} [OrderedField F] {a b c : F}
+    (hc : c < 0) : a / c < b / c ↔ b < a := by
+  rw [div_lt_iff_of_neg hc, div_mul_cancel₀ b c (ne_of_lt hc)]
 
 -- ## A quotient compared with one, and with its numerator
 

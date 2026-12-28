@@ -399,7 +399,7 @@
     "back": "For all $a \\in F,\\; a \\cdot 0 = 0$ \\; and \\; $0 \\cdot a = 0$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "mul_zero"
     },
     "prerequisites": [],
@@ -418,7 +418,7 @@
     "back": "For all $a, b \\in F,\\; (-a) \\cdot b = -(a \\cdot b)$ \\; and \\; $a \\cdot (-b) = -(a \\cdot b)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "neg_mul"
     },
     "prerequisites": [],
@@ -437,7 +437,7 @@
     "back": "For all $a, b, c \\in F,\\; a \\cdot (b - c) = a \\cdot b - a \\cdot c$ \\; and \\; $(a - b) \\cdot c = a \\cdot c - b \\cdot c$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "mul_sub"
     },
     "prerequisites": [],
@@ -456,7 +456,7 @@
     "back": "$a - b = a + -b$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "sub_eq_add_neg"
     },
     "prerequisites": [],
@@ -496,7 +496,7 @@
     "back": "$a / b = a * b^{-1}$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "div_eq_mul_inv"
     },
     "prerequisites": [],
@@ -1621,7 +1621,7 @@
     "back": "$a * 0 = 0$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "mul_zero"
     },
     "prerequisites": [],
@@ -1640,7 +1640,7 @@
     "back": "$0 * a = 0$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "zero_mul"
     },
     "prerequisites": [],
@@ -1659,7 +1659,7 @@
     "back": "$(-a) * b = -(a * b)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "neg_mul"
     },
     "prerequisites": [],
@@ -1678,7 +1678,7 @@
     "back": "$a * (-b) = -(a * b)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "mul_neg"
     },
     "prerequisites": [],
@@ -1697,7 +1697,7 @@
     "back": "$a * (b - c) = a * b - a * c$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "mul_sub"
     },
     "prerequisites": [],
@@ -1716,7 +1716,7 @@
     "back": "$(a - b) * c = a * c - b * c$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "sub_mul"
     },
     "prerequisites": [],

@@ -2,7 +2,7 @@ import Aim.Algebra.Structures.Semiring
 import Aim.Algebra.Structures.Group
 import Aim.Algebra.Structures.Ring
 import Aim.Algebra.Structures.Ordered
-import Aim.Algebra.Theorems.Field
+import Aim.Algebra.Arithmetic.Division.Field
 import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Arithmetic.ArithmeticAggregator
 import Aim.Algebra.Theorems.Ordered
@@ -88,7 +88,7 @@ example {F : Type u} [Aim.Field F] (a b c : F) : b + a = c + a → b = c := by
   exact Aim.IsAddRightCancel.add_right_cancel a b c
 
 -- Every law of a commutative semiring. No field is filled in by hand: each
--- law is either an axiom of `Field` or an instance proved from the axioms.
+-- law is a law of the commutative ring that `Field` extends.
 example {F : Type u} [Aim.Field F] : Aim.CommSemiring F :=
   { }
 
@@ -187,7 +187,7 @@ example {X : Type u} [inst : Aim.AddCommGroup X] :
 
 -- ## A field is an abelian group under `+`
 
--- Declared in `Aim/Algebra/Structures/Field.lean`, so it is found.
+-- `Field` extends the commutative ring, which is one, so it is found.
 example {F : Type u} [Aim.Field F] : Aim.AddCommGroup F :=
   inferInstance
 
@@ -869,10 +869,120 @@ example {G : Type u} [inst : Aim.CommGroupWithZero G] :
     inst.toCommMonoid.toMonoid.toAssocMagma.toMul = inst.toMagmaWithZero.toMul := by
     rfl
 
--- A lemma of `a / b` asks for the division beside it.
-example {G : Type u} [Aim.CommGroupWithZero G] [Div G] [Aim.IsDivEqMulInv G]
+-- It has a division of its own, `a * b⁻¹`, so a lemma of `a / b` asks for
+-- the structure and nothing beside it.
+example {G : Type u} [Aim.CommGroupWithZero G] (x y : G) : x / y = x * y⁻¹ := by
+    rfl
+
+example {G : Type u} [Aim.CommGroupWithZero G]
     (x y : G) (y_ne_zero : y ≠ 0) : x * y / y = x := by
     exact Aim.mul_div_cancel_right₀ x y y_ne_zero
+
+example {G : Type u} [Aim.CommGroupWithZero G] (x y : G) : x / y = x * y⁻¹ := by
+    exact Aim.div_eq_mul_inv x y
+
+-- It has `0 ≠ 1`.
+example {G : Type u} [Aim.CommGroupWithZero G] : (0 : G) ≠ 1 := by
+    exact Aim.IsZeroNeOne.zero_ne_one
+
+-- The proofs that moved to Mathlib's names on 27 December 2026.
+example {G : Type u} [Aim.CommGroupWithZero G] {x y z : G} (y_ne_zero : y ≠ 0) :
+    x / y = z ↔ x = z * y := by
+    exact Aim.div_eq_iff y_ne_zero
+
+example {G : Type u} [Aim.CommGroupWithZero G] (x y z : G) : x / y * z = x * z / y := by
+    exact Aim.div_mul_eq_mul_div x y z
+
+/-- info: 'Aim.div_eq_iff' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Aim.div_eq_iff
+
+example {F : Type u} [Aim.OrderedField F] {x y z : F} (z_pos : 0 < z) :
+    x / z ≤ y ↔ x ≤ y * z := by
+    exact Aim.div_le_iff₀ z_pos
+
+example {F : Type u} [Aim.OrderedField F] {x y z : F} (z_neg : z < 0) :
+    x / z < y / z ↔ y < x := by
+    exact Aim.div_lt_div_right_of_neg z_neg
+
+example {M : Type u} [Add M] [Aim.IsAddRightCancel M] (x y z : M) :
+    y + x = z + x ↔ y = z := by
+    exact Aim.add_left_inj x
+
+example {M : Type u} [Aim.AddCommAssocMagma M] (x y z : M) :
+    x + (y + z) = y + (x + z) := by
+    exact Aim.add_left_comm x y z
+
+example {G : Type u} [Aim.AddGroup G] (x y : G) : x + (-x + y) = y := by
+    exact Aim.add_neg_cancel_left x y
+
+-- ## A field is a commutative ring and a commutative group with zero
+
+-- `Field` extends the two, so no instance is written, and the two paths to
+-- `*`, to `1` and to `0` agree.
+example {F : Type u} [inst : Aim.Field F] :
+    inst.toCommRing.toCommSemiring.toCommMonoid = inst.toCommGroupWithZero.toCommMonoid := by
+    rfl
+
+example {F : Type u} [inst : Aim.Field F] :
+    inst.toCommRing.toCommSemiring.toMagmaWithZero
+      = inst.toCommGroupWithZero.toMagmaWithZero := by
+    rfl
+
+-- A type with the six operations and the ten laws of a textbook is a
+-- field. No law is written: the five laws the ladder asks for beyond the
+-- ten are found by the derivation instances.
+example {P : Type u} [Zero P] [One P] [Add P] [Mul P] [Neg P] [Inv P]
+    [Aim.IsZeroNeOne P]
+    [Aim.IsAddAssoc P] [Aim.IsAddComm P] [Aim.IsZeroAdd P] [Aim.IsAddNegCancel P]
+    [Aim.IsMulAssoc P] [Aim.IsMulComm P] [Aim.IsOneMul P] [Aim.IsMulInvCancel P]
+    [Aim.IsMulAdd P] : Aim.Field P := by
+    exact { }
+
+-- Without negation the same list is not a commutative semiring: nothing
+-- proves that `0` absorbs.
+/--
+error: failed to synthesize instance of type class
+  Aim.IsMulZero P
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+-/
+#guard_msgs in
+example {P : Type u} [Zero P] [One P] [Add P] [Mul P]
+    [Aim.IsAddAssoc P] [Aim.IsAddComm P] [Aim.IsZeroAdd P]
+    [Aim.IsMulAssoc P] [Aim.IsMulComm P] [Aim.IsOneMul P]
+    [Aim.IsMulAdd P] (a : P) : a * 0 = 0 := by
+    exact Aim.mul_zero a
+
+-- That `0` absorbs is proved from distributivity and the negative.
+/-- info: 'Aim.mul_zero_of_mul_add' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Aim.mul_zero_of_mul_add
+
+-- The lemmas that were stated for a field, each at its structure.
+example {R : Type u} [Aim.CommRing R] (a b : R) : -a * b = -(a * b) := by
+    exact Aim.neg_mul a b
+
+example {R : Type u} [Aim.CommRing R] (a b c : R) : a * (b - c) = a * b - a * c := by
+    exact Aim.mul_sub a b c
+
+example {R : Type u} [Aim.CommRing R] (a : R) : a * 0 = 0 := by
+    exact Aim.mul_zero a
+
+example {M : Type u} [Aim.CommAssocMagma M] (a b c : M) : a * (b * c) = b * (a * c) := by
+    exact Aim.mul_left_comm a b c
+
+example {G : Type u} [Aim.CommGroupWithZero G] {a : G} (a_ne_zero : a ≠ 0) : a⁻¹ ≠ 0 := by
+    exact Aim.inv_ne_zero a_ne_zero
+
+example {G : Type u} [Aim.AddGroup G] (a b : G) : a - b = a + -b := by
+    exact Aim.sub_eq_add_neg a b
+
+example {F : Type u} [Aim.Field F] (a b : F) : -a * b = -(a * b) := by
+    exact Aim.neg_mul a b
+
+example {F : Type u} [Aim.Field F] {a : F} (a_ne_zero : a ≠ 0) : a⁻¹ ≠ 0 := by
+    exact Aim.inv_ne_zero a_ne_zero
 
 -- A field is one. Its `*`, `0`, `1` and inverse are the field's own, and
 -- its `/` is `a * b⁻¹`.

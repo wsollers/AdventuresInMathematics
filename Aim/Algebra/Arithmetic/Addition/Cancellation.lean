@@ -10,8 +10,8 @@ Each statement asks for the structure it works over, and no more.
 
 | Statements | Structure | Binder |
 |---|---|---|
-| `add_left_cancel`, `add_right_inj`, `add_eq_add_iff_left` | a magma with cancellation on the left | `[Add R] [IsAddLeftCancel R]` |
-| `add_right_cancel`, `add_left_inj`, `add_eq_add_iff_right` | a magma with cancellation on the right | `[Add R] [IsAddRightCancel R]` |
+| `add_left_cancel`, `add_right_inj` | a magma with cancellation on the left | `[Add R] [IsAddLeftCancel R]` |
+| `add_right_cancel`, `add_left_inj` | a magma with cancellation on the right | `[Add R] [IsAddRightCancel R]` |
 
 No statement of the table assumes negation. `add_left_cancel_of_add_neg` and
 `add_right_cancel_of_add_neg` are of another kind: each proves the law of
@@ -20,9 +20,9 @@ exactly the laws its proof uses. Through those two instances every structure
 with negation has the lemmas of the table. The natural numbers have them
 through their own proofs of cancellation.
 
-`add_left_inj` and `add_eq_add_iff_right` are one statement under two names,
-and so are `add_right_inj` and `add_eq_add_iff_left`. The first of each pair
-is Mathlib's name. The second is the one the arithmetic tactics cite.
+`add_left_inj` and `add_right_inj` are Mathlib's names, and the arithmetic
+tactics cite them. Until 27 December 2026 each had a proved copy under the
+name `add_eq_add_iff_right` or `add_eq_add_iff_left`.
 -/
 
 namespace Aim
@@ -96,7 +96,7 @@ proposition add_right_cancel {R : Type u}
 lemma add_left_inj {R : Type u}
   [Add R] [IsAddRightCancel R]
   (x : R) {y z : R} : y + x = z + x ↔ y = z := by
-  sorry
+  exact ⟨add_right_cancel x y z, congrArg (· + x)⟩
 
 -- | `lemma` | `add_right_inj` | `x + y = x + z ↔ y = z` | — | — |
 /-- A summand on the left cancels from both sides of `=`, as an equivalence.
@@ -105,14 +105,6 @@ lemma add_left_inj {R : Type u}
 lemma add_right_inj {R : Type u}
   [Add R] [IsAddLeftCancel R]
   (x : R) {y z : R} : x + y = x + z ↔ y = z := by
-  sorry
-
-theorem add_eq_add_iff_right {X : Type u} [Add X] [IsAddRightCancel X] (a b c : X) :
-    a + c = b + c ↔ a = b :=
-  ⟨add_right_cancel c a b, congrArg (· + c)⟩
-
-theorem add_eq_add_iff_left {X : Type u} [Add X] [IsAddLeftCancel X] (a b c : X) :
-    c + a = c + b ↔ a = b :=
-  ⟨add_left_cancel c a b, congrArg (c + ·)⟩
+  exact ⟨add_left_cancel x y z, congrArg (x + ·)⟩
 
 end Aim

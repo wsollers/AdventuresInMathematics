@@ -219,7 +219,7 @@
     "back": "Use $0+0=0$, distributivity, and additive cancellation to deduce $a\\cdot0=0$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "mul_zero"
     },
     "prerequisites": [
@@ -240,7 +240,7 @@
     "back": "$a0=a(0+0)=a0+a0$; cancel the first $a0$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "mul_zero"
     },
     "prerequisites": [
@@ -1817,7 +1817,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "zero_mul"
     },
     "prerequisites": [
@@ -1839,7 +1839,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "zero_mul"
     },
     "prerequisites": [
@@ -1862,7 +1862,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "neg_mul"
     },
     "prerequisites": [
@@ -1884,7 +1884,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "neg_mul"
     },
     "prerequisites": [
@@ -1907,7 +1907,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "mul_neg"
     },
     "prerequisites": [
@@ -1929,7 +1929,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "mul_neg"
     },
     "prerequisites": [
@@ -1952,7 +1952,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "mul_sub"
     },
     "prerequisites": [
@@ -1974,7 +1974,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "mul_sub"
     },
     "prerequisites": [
@@ -1997,7 +1997,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "sub_mul"
     },
     "prerequisites": [
@@ -2019,7 +2019,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Field.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Ring.lean",
       "declaration": "sub_mul"
     },
     "prerequisites": [

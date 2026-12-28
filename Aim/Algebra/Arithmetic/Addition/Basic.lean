@@ -114,7 +114,7 @@ proposition zero_unique_right {R : Type u}
   ∀ x y z : R,  x + (y + z) = y + (x + z) -/
 lemma add_left_comm {R : Type u} [AddCommAssocMagma R]
   (x y z : R) : x + (y + z) = y + (x + z) := by
-  sorry
+  rw [← IsAddAssoc.add_assoc, IsAddComm.add_comm x y, IsAddAssoc.add_assoc]
 
 -- | `lemma` | `add_right_comm` | `x + y + z = x + z + y` | — | — |
 /-- The last two of three summands exchange.

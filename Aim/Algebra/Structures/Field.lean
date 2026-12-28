@@ -4,7 +4,8 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 import Aim.Algebra.Laws.Operation
 import Aim.Algebra.Laws.Ordered
 import Aim.Algebra.Structures.Group
-import Aim.Algebra.Arithmetic.Subtraction.Basic
+import Aim.Algebra.Structures.Ring
+import Aim.Algebra.Arithmetic.Multiplication.Basic
 import Aim.Algebra.Arithmetic.Division.Basic
 import Aim.OrderTheory.Orders.TotalOrder
 import Aim.OrderTheory.Orders.LinearOrder
@@ -15,82 +16,78 @@ import Aim.OrderTheory.Bounds.Completeness
 # Fields
 
 The noun `Field` and its adjectives: an ordered field and a complete ordered
-field. Each is a bundle of the law classes in `Aim/Algebra/Laws/`, so Lean
-generates the projection instances automatically.
+field.
 
-* `Field`: the field axioms, with division as the derived operation
-  `a * b⁻¹`. Subtraction, `a + -b`, is the subtraction of a group
-  (`Aim/Algebra/Structures/Group.lean`). A field has it because it is an
-  abelian group under `+`, and that is declared here, straight after the
-  class, so that every file that has a field can write `a - b`.
-* `OrderedField`: a field with a compatible total order and decidable
-  comparison, with absolute value as a derived operation.
+* `Field`: a commutative ring that is a commutative group with zero under
+  `*`. It has no law of its own. Its subtraction is that of the group under
+  `+`, and its division is that of the group with zero
+  (`Aim/Algebra/Structures/Group.lean`).
+* `OrderedField`: a field with a linear order and the two laws that join
+  the order to `+` and to `*`, with absolute value as a derived operation.
 * `CompleteOrderedField`: an ordered field that is order complete. This is
   the axiomatic interface for the real numbers. Order completeness itself is
   a property of the order and is defined in `Aim/OrderTheory/Bounds/Completeness.lean`.
 
-The lemmas derived from these axioms are in `Aim/Algebra/Theorems/`.
+## The textbook axioms
 
-This file imports `Aim/Algebra/Arithmetic/Subtraction/Basic.lean` and
-`Aim/Algebra/Arithmetic/Division/Basic.lean`, the theorem files a structure
-file imports. A field is given the identity on the left
-and the inverse on the right; a group asks for both sides, and the other
-two are the instances proved there from commutativity.
+Until 27 December 2026 `Field` listed sixteen parents: the six operations
+and the ten laws of a textbook. It now extends the two structures, which
+between them ask for five laws more:
+
+| Law | A textbook proves it from | The derivation |
+|---|---|---|
+| `a + 0 = a` | `0 + a = a` and commutativity | `add_zero_of_add_comm` |
+| `-a + a = 0` | `a + -a = 0` and commutativity | `neg_add_cancel_of_add_comm` |
+| `a * 1 = a` | `1 * a = a` and commutativity | `mul_one_of_mul_comm` |
+| `(a + b) * c = a * c + b * c` | distributivity from the left and commutativity | `add_mul_of_mul_comm` |
+| `a * 0 = 0` and `0 * a = 0` | distributivity and the negative | `mul_zero_of_mul_add`, `zero_mul_of_mul_comm` |
+
+Each derivation is followed by an instance, in `Aim/Algebra/Arithmetic/`.
+This file imports them. So a construction of a number system proves the
+textbook laws, registers each as an instance, and certifies with
+
+    instance : Field Q := { }
+
+Lean finds the five laws by the instances. `tests/Algebra.lean` has the
+example.
+
+The lemmas of a field are in `Aim/Algebra/Arithmetic/`, each in the folder
+of its operation.
 -/
 
 namespace Aim
 
 universe u
 
--- ## The field bundle
+-- ## The field
 
-/-- A field, presented independently of Mathlib's hierarchy.
+/-- A field: a commutative ring that is a commutative group with zero under
+`*`. The ring gives `+`, `0`, `-a`, `*`, `1` and their laws; the group with
+zero gives `a⁻¹`, `a ≠ 0 → a * a⁻¹ = 1` and `0 ≠ 1`. The `*`, the `1` and
+the `0` of the two are the same.
 
-The data parents (`Zero`, `One`, …) come first so that the `Prop` mixin
-parents can find the instances they need. -/
+Mathlib's `Field` is built the same way, from `CommRing` and
+`DivisionRing`. Mathlib also asks for `0⁻¹ = 0`. -/
 class Field (F : Type u)
-    extends Zero F, One F, Add F, Mul F, Neg F, Inv F,
-      IsZeroNeOne F,
-      IsAddAssoc F, IsAddComm F, IsZeroAdd F, IsAddNegCancel F,
-      IsMulAssoc F, IsMulComm F, IsOneMul F, IsMulInvCancel F,
-      IsMulAdd F
+    extends CommRing F, CommGroupWithZero F
 
 /-- Every field is nonempty, witnessed by zero. -/
 instance {F : Type u} [Field F] : Nonempty F :=
   ⟨0⟩
 
--- ## A field is an abelian group under `+`
-
-/-- A field is an abelian group under `+`. No law is written here. Four are
-axioms of `Field`: associativity, commutativity, the identity on the left
-and the inverse on the right. The identity on the right and the inverse on
-the left are instances proved from those in `Arithmetic/`. The
-`+`, the `0` and the `-a` of the group are the field's own.
-
-This instance is also what gives a field its subtraction: `a - b` is the
-subtraction of the group, `a + -b`. -/
-instance {F : Type u} [Field F] : AddCommGroup F :=
-  { }
-
--- ## Division, the derived operation
-
-/-- Division, defined as multiplication by the inverse. -/
-instance {F : Type u} [Field F] : Div F :=
-  ⟨fun a b => a * b⁻¹⟩
-
-instance {F : Type u} [Field F] : IsDivEqMulInv F := ⟨fun _ _ => rfl⟩
-
 -- ## The ordered-field bundle
 
-/-- A field equipped with a compatible total order and decidable comparison. -/
-class OrderedField (F : Type u)
-    extends Field F, TotalOrder F, LEDecidable F,
-      IsAddLEAddLeft F, IsMulPos F
+/-- An ordered field: a field with a linear order in which adding the same
+element preserves `≤` and a product of positive elements is positive. These
+are the two laws of a textbook.
 
-/-- The order of an ordered field is a linear order: total, with `a ≤ b`
-decided. Both are parents of `OrderedField`, so no law is written here. -/
-instance {F : Type u} [OrderedField F] : LinearOrder F :=
-  { }
+Mathlib has no class of this name: it writes
+`[Field F] [LinearOrder F] [IsStrictOrderedRing F]`. An ordered field has
+all three. The first two are parents, and the third is an instance proved
+from the two laws, in `Aim/Algebra/Theorems/OrderedField/Satisfies/`. -/
+class OrderedField (F : Type u)
+    extends Field F, LinearOrder F,
+      IsAddLEAddLeft F, IsMulPos F
 
 /-- Positive elements: `{ x : R // 0 < x }` (e.g. ℝ⁺). -/
 def RPos (R : Type u) [Zero R] [LT R] : Type u :=

@@ -49,6 +49,14 @@ corollary add_neg_eq_sub {R : Type u}
   have h : a - b = a + -b := IsSubEqAddNeg.sub_eq_add_neg a b
   exact h.symm
 
+/-- Subtraction is addition of the negative, in a group. The name is
+Mathlib's; `add_neg_eq_sub` is the same law read the other way.
+
+  ∀ a b : R,  a - b = a + -b -/
+lemma sub_eq_add_neg {R : Type u} [AddGroup R] (a b : R) :
+    a - b = a + -b := by
+  rfl
+
 /-- Reflexivity of equality as a named theorem (`x = x`). -/
 theorem identity {R : Type u} (x : R) : x = x := by
   rfl
@@ -433,7 +441,7 @@ lemma sub_eq_of_eq_add {R : Type u} [AddGroup R]
   ∀ x y : R,  -x + (x + y) = y -/
 lemma neg_add_cancel_left {R : Type u} [AddGroup R]
   (x y : R) : -x + (x + y) = y := by
-  sorry
+  rw [← IsAddAssoc.add_assoc, neg_add_cancel, zero_add]
 
 -- | `lemma` | `add_neg_cancel_left` | `x + (-x + y) = y` | — | — |
 /-- An element in front cancels its negation as first summand.
@@ -441,7 +449,7 @@ lemma neg_add_cancel_left {R : Type u} [AddGroup R]
   ∀ x y : R,  x + (-x + y) = y -/
 lemma add_neg_cancel_left {R : Type u} [AddGroup R]
   (x y : R) : x + (-x + y) = y := by
-  sorry
+  rw [← IsAddAssoc.add_assoc, IsAddNegCancel.add_neg_cancel, zero_add]
 
 -- | `lemma` | `neg_add_cancel_right` | `x + -y + y = x` | — | — |
 /-- An added negation and then the element cancel.
