@@ -33726,3 +33726,22 @@ five things of Q659 and six open decisions. No Lean was written.
 5. **Smaller ones.** Whether an order embedding gets its own name;
    whether the falling strict form comes too; one file or several.
 
+### Q661. Where Tu's *An Introduction to Manifolds* goes (28 December 2026)
+
+**The question.** Does it come after Lee and multivariable analysis?
+
+**The answer.** After multivariable analysis, yes: it needs the derivative as a
+linear map, the inverse function theorem, and linear algebra. After Lee's
+*Topological Manifolds*, only in part. The point-set chapters, 2 to 4, are
+enough. The fundamental group and covering spaces are not needed first.
+
+**Tu or Lee's second book.** Both teach smooth manifolds, and Tu is the gentler
+one. Lee's *Introduction to Smooth Manifolds* does ask for general topology,
+the fundamental group and covering spaces (preface, p. v).
+
+**The order.** Metric spaces; Lee, chapters 2 to 4, beside linear algebra and
+multivariable analysis; Tu; then Riemannian geometry. The rest of Lee's first
+book can be read at any time after some group theory.
+
+**Checked.** Lee's preface is in the library. Tu's book is not, so what is said
+of it is from memory.
