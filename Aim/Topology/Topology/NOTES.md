@@ -33688,3 +33688,41 @@ the domain is totally ordered the two definitions agree.
 **Not done.** Nothing was added to the Lean sources. Whether to add the
 strict form, the three statements and the order isomorphism is his choice.
 
+### Q660. The order maps go to the TODO, with the design open (27 December 2026)
+
+**Asked.** "Add these to the TODO.", and while I was writing the entry,
+"Lets think about them a bit more".
+
+**Done.** TODO entry ORD-008, status planned, design open. It lists the
+five things of Q659 and six open decisions. No Lean was written.
+
+**What there is to think about.**
+
+1. **What a map is.** `Monotone` is stated for a Lean function
+   `f : X → Y` on whole types. The project has no `Injective` or
+   `Bijective` for such a function (it has them for a graph and for its
+   own `Function`), and no equivalence of types. Statement 3 of Q659 needs
+   "injective", and an isomorphism needs "bijective" or an inverse.
+2. **The definition of isomorphic.** Three candidates.
+
+   | Definition | Verdict |
+   |---|---|
+   | an order-preserving bijection (the paragraph) | too weak without a total order (Q659) |
+   | a bijection with `f a ≤ f b ↔ a ≤ b` | Mathlib's `OrderIso` |
+   | a monotone map with a monotone inverse | the definition category theory gives |
+
+   The second and third agree, and that is a theorem to state.
+3. **The form.** A property of one map (`f` is an isomorphism), a
+   structure holding the map and its inverse (Mathlib), or a statement
+   about two ordered sets ("there is one", which is what `M ≃ N` says in
+   the paragraph).
+4. **The link to Q657.** There the tuples `(X, <)` and `(X, ≤)` were
+   interchangeable. Their maps are not. The maps that keep `≤` are the
+   monotone ones; the maps that keep `<` are the strictly increasing ones.
+   A constant map keeps `≤` and not `<`. Statements 3 to 5 of Q659 say
+   exactly when the two kinds of map agree: on injective maps, and for a
+   totally ordered domain. So the structures are the same and the
+   morphisms differ, and the isomorphisms are the same again.
+5. **Smaller ones.** Whether an order embedding gets its own name;
+   whether the falling strict form comes too; one file or several.
+

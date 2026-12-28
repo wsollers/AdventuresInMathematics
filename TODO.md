@@ -1322,7 +1322,8 @@ Listing an item does not authorize work on it in an unrelated task.
   in [OrderTheoryAggregator.lean](Aim/OrderTheory/OrderTheoryAggregator.lean).
   `lake build Aim.OrderTheory.OrderTheoryAggregator` succeeds and
   `python scripts/check_conventions.py` passes. Not added, and not agreed:
-  the strict forms, composition, the link to `IsMonotoneOperator`, and any
+  the strict forms (now [ORD-008](#ord-008--strictly-increasing-maps-and-isomorphic-ordered-sets)),
+  composition, the link to `IsMonotoneOperator`, and any
   statement on nested intervals. A nested-interval theorem over an
   order-complete preorder was compiled in scratch that day (working notes,
   Q301); it is not in the project.
@@ -1493,6 +1494,52 @@ Listing an item does not authorize work on it in an unrelated task.
   and lower bounds, greatest and least elements, and suprema and infima.
   The tactic must exclude the current declaration, respect the available
   order assumptions and report when no applicable dual theorem is available.
+
+## ORD-008 — Strictly increasing maps and isomorphic ordered sets
+
+- **Status:** planned; the design is open (the user, 27 December 2026: "Add
+  these to the TODO", then "Lets think about them a bit more"). Nothing is
+  to be written in Lean before the decisions below are made.
+- **Scope:** what a pasted paragraph on maps between posets has and
+  [Monotone.lean](Aim/OrderTheory/Monotone.lean) has not. The paragraph's
+  order-preserving map is `Monotone`, which is there.
+  1. A strictly increasing map: `a < b → f a < f b`. Mathlib: `StrictMono`.
+  2. Isomorphic ordered sets. Mathlib: `OrderIso`.
+  3. A monotone injective map is strictly increasing. Mathlib:
+     `Monotone.strictMono_of_injective`.
+  4. A strictly increasing map is monotone. Mathlib: `StrictMono.monotone`.
+  5. A strictly increasing map on a totally ordered set is injective.
+     Mathlib: `StrictMono.injective`.
+- **Open decisions.**
+  1. *What "injective" and "bijective" are for a Lean function `f : X → Y`.*
+     The project has them for a graph and for its own
+     [Function](Aim/Relations/Functions/Interface/Function.lean), not for a
+     Lean function, and it has no equivalence of types.
+  2. *The definition of isomorphic.* The paragraph's (an order-preserving
+     bijection) is too weak for posets that are not totally ordered. The
+     candidates: a bijection with `f a ≤ f b ↔ a ≤ b`; or a monotone map
+     with a monotone inverse. A theorem should say the two agree.
+  3. *The form of an isomorphism:* a property of a map, a structure that
+     holds the map and its inverse, or a statement about two ordered sets.
+  4. *Whether an order embedding (`f a ≤ f b ↔ a ≤ b`) is defined on its
+     own.*
+  5. *Whether the falling forms come too* (Mathlib: `StrictAnti`).
+  6. *Where it goes:* `Monotone.lean`, or a file for each notion.
+- **Weakest structure for the three statements** (to be checked when they
+  are written): 3 needs a preorder on the domain and a partial order on the
+  target; 4 a partial order on the domain and a preorder on the target; 5 a
+  total order on the domain and a preorder on the target.
+- **Related:** [ORD-002](#ord-002--sets-ordered-by-inclusion-closure-systems-and-covers),
+  which added `Monotone.lean` and left the strict forms "not agreed";
+  BND-001, which puts order isomorphisms "later, by his word";
+  [ALG-004](#alg-004--the-inverse-at-zero-and-what-an-isomorphism-of-fields-must-preserve)
+  and [ALG-012](#alg-012--an-ordered-field-by--by--and-by-its-positive-elements).
+- **Completion condition:** the open decisions are recorded as made; the
+  two definitions and the three statements are in the project and exported
+  by [OrderTheoryAggregator.lean](Aim/OrderTheory/OrderTheoryAggregator.lean);
+  `lake build` succeeds and `python scripts/check_conventions.py` passes.
+  The proofs are learner exercises.
+- **Context:** the working notes, Q659 and Q660.
 
 ## BND-001 — The algebra of bounds and extrema, proved directly
 
