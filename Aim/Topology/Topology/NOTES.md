@@ -33402,7 +33402,8 @@ extensions of ordered fields, maximal ordered fields.
 | Mathlib's, as now | `IsStrictOrderedRing` | 57 lemmas, on one exercise |
 
 My recommendation is the first. It is Bourbaki's ordered field with the
-law stated strictly, which is what Rudin and Olmsted state. The second is
+law stated strictly, the form of Rudin's definition (from memory, not
+checked). The second is
 the right shape once the integral domain is a rung and the bridge is
 proved.
 
