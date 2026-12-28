@@ -1,14 +1,14 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Addition.Addition
+import Aim.Algebra.Arithmetic.Addition.Order
 
 /-!
 # Signs and sums
 
 The sign of a sum, and what adding a positive element to one side does.
 
-`Addition.lean` adds the same element to both sides of an inequality, and no
+`Order.lean` adds the same element to both sides of an inequality, and no
 sign is involved. Here an element is added to one side only, so its sign is a
 hypothesis: `a < a + b` needs `0 < b`.
 

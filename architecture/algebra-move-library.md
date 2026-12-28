@@ -108,7 +108,7 @@ compiles with no error, and his first example depends on no axioms):
   `((a + b) + c) + d`, which the term form does not regroup. The tactic
   form proves it as he grouped it, given `[IsAddAssoc X]`;
 - `0 ≤ a → 0 ≤ b → 0 ≤ a + b` and `0 ≤ a → 0 < b → 0 < a + b` in one
-  line each (today three lines in `AdditionSigns.lean`);
+  line each (today three lines in `Arithmetic/Addition/Signs.lean`);
 - `a ≤ b → c ≤ d → c + a ≤ d + b`, the sum in the other order;
 - three facts, by two steps.
 

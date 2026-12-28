@@ -1,4 +1,4 @@
-import Aim.Algebra.Theorems.OrderedField.Addition.AdditionAggregator
+import Aim.Algebra.Arithmetic.Addition.AdditionAggregator
 import Aim.Algebra.Theorems.OrderedField.Subtraction.SubtractionAggregator
 import Aim.Algebra.Theorems.OrderedField.Multiplication.MultiplicationAggregator
 import Aim.Algebra.Theorems.OrderedField.Division.DivisionAggregator

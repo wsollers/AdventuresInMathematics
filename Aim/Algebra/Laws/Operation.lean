@@ -1,27 +1,29 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Operations.Interface.BinaryOperation
-import Aim.Algebra.Elements.Interface.IdentityElement
-import Aim.Algebra.Elements.Interface.AbsorbingElement
+import Aim.Algebra.Operations.Interface.Properties
 
 /-!
 # Laws of operations
 
-This file states each law twice.
+Each law is stated twice in the project, and this file has the second.
 
 * **For any operation.** `BinaryOperation X` is the type of binary
   operations on `X`, and a law is a statement about one operation:
   `op.Associative`, `op.IsIdentity e`. This is the textbook definition, and
   it is the same statement for `+`, for `*` and for any other operation.
+  These are in `Aim/Algebra/Operations/` and `Aim/Algebra/Elements/`.
 * **At the notations `+` and `*`.** `IsAddAssoc X` is a class, so that Lean
-  finds the law by itself and a proof can rewrite with `add_assoc`.
+  finds the law by itself and a proof can rewrite with `add_assoc`. These
+  are the classes below.
 
-`BinaryOperation`, `addition X` and `multiplication X`, the operations
-written `+` and `*`, are in `Aim/Algebra/Operations/Interface/BinaryOperation.lean`. Each class says the general law of one of
-them, and `Aim/Algebra/Theorems/BinaryOperation.lean` proves that, class by
-class. Proofs cite the class laws (`add_zero`, `mul_one`): `rw` does not
-find a general law in a goal written with `+`.
+`addition X` and `multiplication X`, the operations written `+` and `*`, are
+defined in `Aim/Algebra/Arithmetic/Addition/Addition.lean` and
+`Aim/Algebra/Arithmetic/Multiplication/Multiplication.lean`. Each class says
+the general law of one of them, and the `Properties.lean` file beside each
+definition proves that, class by class. Proofs cite the class laws
+(`add_zero`, `mul_one`): `rw` does not find a general law in a goal written
+with `+`.
 
 | General law | Meaning |
 |---|---|
@@ -32,12 +34,9 @@ find a general law in a goal written with `+`.
 | `op.IsLeftAbsorbing z`, `op.IsRightAbsorbing z`, `op.IsAbsorbing z` | `op z a = z`; `op a z = z`; both |
 | `mul.LeftDistributiveOver add`, `mul.RightDistributiveOver add`, `mul.DistributiveOver add` | `mul a (add b c) = add (mul a b) (mul a c)`; `mul (add a b) c = add (mul a c) (mul b c)`; both |
 
-The notions about one element (identity, absorbing, idempotent, cancellable,
-invertible) are defined in `Aim/Algebra/Elements/`. This file imports the
-identity and the absorbing element, so `op.IsIdentity e` is available here.
-The law "`inv` gives the inverse of every element" is not written for a
-general operation yet. The design is
-`architecture/relations-functions-maps.md`, section "Operations".
+`Aim/Algebra/Operations/Interface/Properties.lean` is the entry point for
+properties of one operation. The element predicates are defined in
+`Aim/Algebra/Elements/`. The distributivity laws below connect two operations.
 
 ## The classes
 
@@ -65,14 +64,14 @@ assumes only the side it uses.
 
 `IsAddIdentity` and `IsMulIdentity` are one law, `op.IsIdentity e`, said of
 two operations: of `addition X` with `0`, and of `multiplication X` with
-`1`. `Aim/Algebra/Theorems/BinaryOperation.lean` proves that
-(`isAddIdentity_iff`, `isMulIdentity_iff`), and the same for
-`IsMulAbsorbing` (`op.IsAbsorbing z`) and `IsDistrib`
-(`mul.DistributiveOver add`). `IsCancellable X` says that every element is
-cancellable under `addition X` (`isCancellable_iff`, in
-`Aim/Algebra/Elements/Theorems/CancellableElement.lean`). The inverse laws
-have no general form written yet, so `IsAddInverse` and `IsMulInverse` have
-no such theorem.
+`1`. The two `Properties.lean` files under `Aim/Algebra/Arithmetic/` prove
+that (`isAddIdentity_iff`, `isMulIdentity_iff`), and the same for
+`IsMulAbsorbing` (`op.IsAbsorbing z`). `IsDistrib`
+(`mul.DistributiveOver add`) needs both operations and is in
+`Aim/Algebra/Theorems/BinaryOperation.lean`. `IsCancellable X` says that
+every element is cancellable under `addition X` (`isCancellable_iff`). That
+theorem and those for the one-sided cancellation and inverse laws are in
+`Aim/Algebra/Arithmetic/Addition/Properties.lean`.
 
 `Field` lists one side of each law and proves the other from
 commutativity, so it extends none of the two-sided classes.
@@ -99,11 +98,6 @@ others, the theorem and the instance it gives are in
 makes every commutative structure with a left identity an `IsAddZero`.
 The short name `add_zero` is the law for any structure that has it.
 
-This file imports only the definitions of a binary operation, an identity
-and an absorbing element, which need no sets, relations or functions. The
-natural numbers and the field files can both import it without depending on
-each other.
-
 The associativity and commutativity mixins are bridged to core Lean's
 `Std.Associative` / `Std.Commutative` so that `ac_rfl` works.
 -/
@@ -112,17 +106,9 @@ namespace Aim
 
 universe u
 
--- ## The laws of a binary operation
+-- ## Distributivity of one operation over another
 
 namespace BinaryOperation
-
-/-- The operation is associative: `op (op a b) c = op a (op b c)`. -/
-def Associative {X : Type u} (op : BinaryOperation X) : Prop :=
-    ∀ a b c : X, op (op a b) c = op a (op b c)
-
-/-- The operation is commutative: `op a b = op b a`. -/
-def Commutative {X : Type u} (op : BinaryOperation X) : Prop :=
-    ∀ a b : X, op a b = op b a
 
 /-- `mul` distributes over `add` from the left:
 `mul a (add b c) = add (mul a b) (mul a c)`. -/

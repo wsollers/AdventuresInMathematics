@@ -254,7 +254,7 @@ In [CancellableElement](../Aim/Algebra/Elements/Theorems/CancellableElement.lean
 - [ ] **90.** `BinaryOperation.isLeftCancellable_iff_injective`: left cancellable means left translation is injective.
 - [ ] **91.** `BinaryOperation.isRightCancellable_iff_injective`: the same on the right.
 - [ ] **92.** `BinaryOperation.IsLeftAbsorbing.eq_of_isLeftCancellable`: an absorbing element that is cancellable leaves room for one element only.
-- [ ] **93.** `isCancellable_iff`: addition has cancellation exactly when every element is cancellable.
+- [ ] **93.** `isCancellable_iff`: addition has cancellation exactly when every element is cancellable. It is in [Addition/Properties](../Aim/Algebra/Arithmetic/Addition/Properties.lean).
 
 In [IdempotentElement](../Aim/Algebra/Elements/Theorems/IdempotentElement.lean):
 

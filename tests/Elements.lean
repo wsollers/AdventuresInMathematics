@@ -1,5 +1,6 @@
 import Aim.Algebra.Elements.ElementsAggregator
 import Aim.Algebra.Structures.PointedMagmaData
+import Aim.Algebra.Arithmetic.ArithmeticAggregator
 
 /-! Checks for the special elements of `Aim/Algebra/Elements`, on the natural
 numbers with addition and with multiplication. These check definitions, not

@@ -12,7 +12,7 @@ import Aim.NumberSystems.NaturalNumbers.Theorems.Multiplication
 The twin of `Satisfies/NaturalNumberAddition.lean`. This is the one file to
 open to see what the multiplication of the natural numbers is and which
 general laws it has. `multiplication N` is the `*` of `N` named as a binary
-operation (`Aim/Algebra/Operations/Interface/BinaryOperation.lean`).
+operation (`Aim/Algebra/Arithmetic/Multiplication/Multiplication.lean`).
 
 This file and the class `NaturalNumberMultiplication` have the same name and
 are different things. The class, in `Interface/NaturalNumbers.lean`, holds

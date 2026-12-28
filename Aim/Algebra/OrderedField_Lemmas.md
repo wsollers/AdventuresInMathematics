@@ -5,7 +5,7 @@ axiom mixins in those files; nothing here needs `IsOrderComplete` or `Archimedea
 
 The ordered-field lemmas are split by topic in `Theorems/OrderedField/`:
 
-- [Addition](Theorems/OrderedField/Addition/Addition.lean)
+- [Addition](Arithmetic/Addition/AdditionAggregator.lean)
 - [Negation](Theorems/OrderedField/Subtraction/Negation.lean)
 - [Subtraction](Theorems/OrderedField/Subtraction/Subtraction.lean)
 - [Multiplication](Theorems/OrderedField/Multiplication/Multiplication.lean)

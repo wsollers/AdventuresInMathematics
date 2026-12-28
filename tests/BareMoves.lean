@@ -1,4 +1,4 @@
-import Aim.Algebra.Theorems.OrderedField.Addition.AdditionSigns
+import Aim.Algebra.Arithmetic.Addition.Signs
 
 /-! # The adding and subtracting moves where no `Rules.lean` is imported
 

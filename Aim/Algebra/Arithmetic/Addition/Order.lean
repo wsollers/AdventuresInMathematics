@@ -1,8 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.Field
-import Aim.Algebra.Theorems.OrderedField.Satisfies.IsOrderedAddMonoid
+import Aim.Algebra.Theorems.Ordered
 
 /-!
 # Addition and order
@@ -14,7 +13,7 @@ Results for an ordered commutative monoid with cancellation, in namespace
 
 There is no `-c` here, so the natural numbers have every lemma of this
 file. An abelian group has cancellation, and an ordered field is an ordered
-abelian group by the certificate imported above, so the lemmas apply to
+abelian group by its own certificate, so the lemmas apply to
 both under the same names.
 
 Where a proof over an ordered field would add `-c` to both sides, the proof

@@ -1,6 +1,6 @@
 import Aim.Algebra.Structures.Monoid
-import Aim.Algebra.Structures.PointedMagmaData
-import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
+import Aim.Algebra.Arithmetic.Addition.PointedMagma
+import Aim.NumberSystems.NaturalNumbers.Satisfies.NaturalNumberAddition
 
 /-!
 # The natural numbers are a commutative monoid with cancellation
@@ -44,13 +44,26 @@ which a summand can be cancelled on the left and on the right. -/
 instance {N : Type u} [NaturalNumberAddition N] : AddCancelCommMonoid N :=
     { }
 
-/-- The same zero and addition displayed as a tuple. -/
+/-- The same zero and addition displayed as a tuple: `(N, 0, addition N)`,
+the pointed magma of any type with `0` and `+`, taken at `N`. Its law is
+`addition N`, so the theorems of `Satisfies/NaturalNumberAddition.lean` are
+statements about this tuple. -/
 def naturalAdditiveMonoid (N : Type u) [NaturalNumberAddition N] : PointedMagmaData :=
-    PointedMagmaData.ofTuple ⟨N, 0, (· + ·)⟩
+    additivePointedMagma N
 
 /-- Transfer the existing laws of natural number addition to the tuple. -/
 theorem naturalAdditiveMonoid_isMonoid (N : Type u) [NaturalNumberAddition N] :
     (naturalAdditiveMonoid N).IsMonoid := by
+    sorry
+
+/-- The law of the tuple `(N, 0, +)` is commutative. -/
+theorem naturalAdditiveMonoid_isCommutative (N : Type u) [NaturalNumberAddition N] :
+    (naturalAdditiveMonoid N).IsCommutative := by
+    sorry
+
+/-- The law of the tuple `(N, 0, +)` is cancellative. -/
+theorem naturalAdditiveMonoid_isCancellative (N : Type u) [NaturalNumberAddition N] :
+    (naturalAdditiveMonoid N).op.Cancellative := by
     sorry
 
 end Aim

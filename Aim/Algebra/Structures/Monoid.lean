@@ -1,37 +1,42 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Laws.Operation
+import Aim.Algebra.Structures.Magma
 
 /-!
-# Semigroups and monoids
+# Monoids
 
-The nouns for one operation. Each is a bundle of the law classes in
-`Aim/Algebra/Laws/Operation.lean`: the operation, then its adjectives.
+A monoid is an associative unital magma (Bourbaki, Algebra I, Chapter I,
+§2, no. 1, Definition 2, p. 12). The magmas it is built from are in
+`Aim/Algebra/Structures/Magma.lean`.
 
-| Noun | Operation and laws |
-|---|---|
-| semigroup | an associative operation |
-| monoid | a semigroup with an identity element, on both sides |
-| commutative monoid | a monoid whose operation is commutative |
-| commutative monoid with cancellation | a commutative monoid in which a summand can be cancelled, on both sides |
+| Bourbaki | Written `+` | Written `*` | Built from |
+|---|---|---|---|
+| monoid | `AddMonoid` | `Monoid` | associative magma, unital magma |
+| commutative monoid | `AddCommMonoid` | `CommMonoid` | monoid, commutative associative magma |
+| commutative monoid with cancellation | `AddCancelCommMonoid` | | commutative monoid, `IsCancellable` |
 
-Each noun is written twice, once for an operation written `+` with identity
-`0` and once for an operation written `*` with identity `1`. The laws are
-stated at a notation, so the bundles are too. `AddMonoid` is the monoid
-written with `+`, and `Monoid` is the monoid written with `*`.
+These names are Bourbaki's and Mathlib's alike, so no `abbrev` is needed.
 
-A magma is a type with one operation and no laws. It needs no class here:
-`Add X` and `Mul X` are already that.
+Each structure extends the ones it is built from. An instance of
+`AddCommMonoid X` therefore gives `AddMonoid X`, `AddUnitalMagma X`,
+`AddCommAssocMagma X`, `AddAssocMagma X` and `AddCommMagma X` with nothing
+more stated, and a lemma stated for any of them applies.
 
-These are the nouns the natural numbers certify against. The nouns with an
-inverse, group and abelian group, are in `Aim/Algebra/Structures/Group.lean`. The natural numbers are a commutative monoid with cancellation
-under `+` and a commutative monoid under `*`. The natural-number contract
-does not extend these classes. Each is a certificate proved from the
-contract, as planned in `architecture/natural-numbers.md`.
+Cancellation is a property beside the ladder, not a rung of it. A lemma
+that needs it asks for it next to the structure, for example
+`[Add R] [IsAddRightCancel R]`. `AddCancelCommMonoid` is the one bundle
+that includes it, because the natural numbers certify against it.
 
-A noun names the two-sided law. `AddMonoid` extends `IsAddIdentity`, which
-is `IsZeroAdd` and `IsAddZero` together; `Monoid` extends `IsMulIdentity`;
+These are the structures the natural numbers certify against. Group and
+commutative group are in `Aim/Algebra/Structures/Group.lean`. The natural
+numbers are a commutative monoid with cancellation under `+` and a
+commutative monoid under `*`. The natural-number contract does not extend
+these classes. Each is a certificate proved from the contract, as planned
+in `architecture/natural-numbers.md`.
+
+A structure names the two-sided law. `AddMonoid` gets `IsAddIdentity`
+through `AddUnitalMagma`, which is `IsZeroAdd` and `IsAddZero` together;
 `AddCancelCommMonoid` extends `IsCancellable`, which is `IsAddLeftCancel`
 and `IsAddRightCancel` together. A two-sided law has no field of its own,
 so a certificate still gives the two sides. In a commutative monoid one
@@ -47,18 +52,14 @@ universe u
 
 -- ## Written with `+`
 
-/-- A semigroup written with `+`: addition is associative. -/
-class AddSemigroup (X : Type u)
-    extends Add X, IsAddAssoc X
-
-/-- A monoid written with `+`: a semigroup with a zero that is an identity
-on the left and on the right. -/
+/-- A monoid written with `+`: an associative unital magma. Addition is
+associative and `0` is an identity on the left and on the right. -/
 class AddMonoid (X : Type u)
-    extends AddSemigroup X, Zero X, IsAddIdentity X
+    extends AddAssocMagma X, AddUnitalMagma X
 
 /-- A commutative monoid written with `+`. -/
 class AddCommMonoid (X : Type u)
-    extends AddMonoid X, IsAddComm X
+    extends AddMonoid X, AddCommAssocMagma X
 
 /-- A commutative monoid written with `+` that is cancellative: a summand
 can be cancelled on the left and on the right (`IsCancellable`). No
@@ -68,17 +69,13 @@ class AddCancelCommMonoid (X : Type u)
 
 -- ## Written with `*`
 
-/-- A semigroup written with `*`: multiplication is associative. -/
-class Semigroup (X : Type u)
-    extends Mul X, IsMulAssoc X
-
-/-- A monoid written with `*`: a semigroup with a one that is an identity
-on the left and on the right. -/
+/-- A monoid written with `*`: an associative unital magma. Multiplication
+is associative and `1` is an identity on the left and on the right. -/
 class Monoid (X : Type u)
-    extends Semigroup X, One X, IsMulIdentity X
+    extends AssocMagma X, UnitalMagma X
 
 /-- A commutative monoid written with `*`. -/
 class CommMonoid (X : Type u)
-    extends Monoid X, IsMulComm X
+    extends Monoid X, CommAssocMagma X
 
 end Aim

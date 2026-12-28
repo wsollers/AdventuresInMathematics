@@ -19,6 +19,7 @@ import Aim.Algebra.Structures.PositiveCone
 import Aim.Algebra.Structures.VectorSpace
 import Aim.Algebra.Numerals
 import Aim.Algebra.Divisibility
+import Aim.Algebra.Arithmetic.ArithmeticAggregator
 import Aim.Algebra.Theorems.Operation
 import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Theorems.Group
@@ -44,11 +45,12 @@ analysis is stated over. The layout was settled with the user on
 
 | Folder | Holds | Today |
 |---|---|---|
-| `Operations/` | operations before any structure, after Bourbaki, *Algebra I*, chapter I | `BinaryOperation`, `addition`, `multiplication`; laws of composition, opposite, induced and quotient laws, translations, laws of action. Its aggregator has the page references |
+| `Operations/` | operations before any structure, after Bourbaki, *Algebra I*, chapter I | `BinaryOperation` and the laws of one operation (`Properties`); laws of composition, opposite, induced and quotient laws, translations, laws of action. Its aggregator has the page references |
 | `Elements/` | the properties an element can have under one operation | identity, absorbing, idempotent, cancellable and invertible elements |
-| `Laws/` | one class per law, and one per side where a law has two; the same laws stated for any binary operation | `Operation.lean`: the general laws of a `BinaryOperation` (associative, commutative, identity, absorbing element, distributivity); the classes for associativity, commutativity, identity, absorbing element, inverse, distributivity, cancellation. `Ordered.lean`: the order compatible with `+` and `*` |
-| `Structures/` | the bundles of laws | `Monoid.lean`: semigroup, monoid and commutative monoid, written with `+` and with `*`. `Group.lean`: group and abelian group, written with `+` and with `*`, and subtraction. `Semiring.lean`: `CommSemiring`. `Ring.lean`: `CommRing`. `Ordered.lean`: `IsOrderedAddMonoid`, `IsOrderedCancelAddMonoid`, `IsStrictOrderedRing`, the classes that say an order agrees with `+` and `*`. `Field.lean`: `Field`, `OrderedField`, `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
-| `Theorems/` | the lemmas derived from the laws | `Operation`, `BinaryOperation` (the theorems proved once for any operation, and each class as a general law of `addition` or `multiplication`), `Group` (an abelian group has cancellation), `Ordered` (the law of ordered structures that follows from the others), `Field`, `OrderedField/` (split by topic, and `Satisfies/`, what an ordered field satisfies), `AbsoluteValue`, `CompleteOrderedField`, `PositiveCone` |
+| `Laws/` | one class per law of `+` or `*`, and one per side where a law has two | `Operation.lean`: distributivity of one operation over another; the classes for associativity, commutativity, identity, absorbing element, inverse, distributivity, cancellation. `Ordered.lean`: the order compatible with `+` and `*` |
+| `Structures/` | the bundles of laws | `Magma.lean`: commutative magma, associative magma and unital magma, written with `+` and with `*`, under Bourbaki's names with Mathlib's as `abbrev`s. `Monoid.lean`: monoid and commutative monoid, built from them. `Group.lean`: group and abelian group, written with `+` and with `*`, and subtraction. `Semiring.lean`: `CommSemiring`. `Ring.lean`: `CommRing`. `Ordered.lean`: `IsOrderedAddMonoid`, `IsOrderedCancelAddMonoid`, `IsStrictOrderedRing`, the classes that say an order agrees with `+` and `*`. `Field.lean`: `Field`, `OrderedField`, `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
+| `Arithmetic/` | one folder for each operation: the operation for any type that has the symbol, its classes as laws of that operation, and the lemmas derived from them | `Addition/`: `addition X`, its properties, identity and rearrangement, cancellation, order, signs, and arithmetic tactic rules. `Multiplication/`: `multiplication X` and its properties |
+| `Theorems/` | the lemmas derived from the laws | `Operation`, `BinaryOperation` (distributivity: the theorem proved once for two operations, and the classes as general laws of `multiplication` over `addition`), `Group` (an abelian group has cancellation), `Ordered` (the law of ordered structures that follows from the others), `Field`, `OrderedField/` (split by topic, and `Satisfies/`, what an ordered field satisfies), `AbsoluteValue`, `CompleteOrderedField`, `PositiveCone` |
 
 An ordered structure is written as Mathlib writes it, with three classes:
 the structure, the order `LinearOrder`, and the class that says they
@@ -70,9 +72,9 @@ A law with a left and a right form is two classes. Where one side follows
 from other laws, `Theorems/` proves it and gives the instance, so a lemma
 may assume either side.
 
-A lemma assumes only the laws it uses. `Theorems/Operation.lean` holds the
-lemmas that need no whole structure, so they hold for the natural numbers
-and the integers as well as for a field.
+The elementary laws of addition in `Arithmetic/Addition/` apply to each number
+system through its own algebra certificates. `Theorems/Operation.lean` also
+supplies identities for negation, subtraction, multiplication and division.
 
 "Ordered" has two bases. `OrderedField`, stated with `≤`, is the contract the
 rest of the project uses. The positive cone starts from a set of positive

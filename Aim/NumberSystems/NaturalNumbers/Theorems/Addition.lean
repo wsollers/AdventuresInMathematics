@@ -37,8 +37,8 @@ the theorem. With the right identity, which the contract gives, they make
 the natural numbers a commutative monoid with cancellation:
 `Aim/NumberSystems/NaturalNumbers/Satisfies/AddCancelCommMonoid.lean`.
 
-Not in this file: Theorem 4 (there is exactly one operation satisfying
-the two equations), Theorem 7 and Theorem 9.
+`AdditionCharacterization.lean` states the existence and uniqueness parts of
+Theorem 4. Theorem 7 and Theorem 9 are outside this file.
 
 Statements are exercises for the learner.
 

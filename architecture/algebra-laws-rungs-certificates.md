@@ -44,7 +44,7 @@ may assume and where it lives.
 |---|---|---|---|
 | **Law** | one equation or inequality that a structure is asked to have | exactly its own class | `add_comm` asks `[Add X] [IsAddComm X]` |
 | **Derivation** | a proof of one law from other laws, followed by the instance | exactly what its proof uses | `add_zero_of_add_comm`, then `instance : IsAddZero X` |
-| **Derived lemma** | everything else | its rung, as Mathlib spells it | `add_left_comm` asks `[AddCommMonoid X]` |
+| **Derived lemma** | everything else | the weakest structure that proves it, under Bourbaki's name | `add_left_comm` asks `[AddCommAssocMagma X]`, which Mathlib spells `[AddCommSemigroup X]` (since 27 December 2026; before that the example read `[AddCommMonoid X]`) |
 
 A **rung** is a bundle in `Structures/`: a class that `extends` law classes
 and lower rungs and has no field of its own.
@@ -131,7 +131,55 @@ a comment says which law forced it.
 
 Mathlib files many lemmas lower than this. Its `sub_nonneg` asks
 `[AddGroup α] [LE α] [AddRightMono α]`. The project's rule is coarser on
-purpose: six algebra rungs, one order, three mixins. Where Mathlib is at
+purpose: six algebra rungs, one order, three mixins. A seventh algebra
+rung, `AddCommSemigroup` (now `AddCommAssocMagma`, see below), was added on 27 December 2026 at the user's word,
+for the lemmas that rearrange a sum and use no zero (`add_add_rev`,
+`add_left_comm`, `add_right_comm`, `add_add_add_comm`). It is Mathlib's
+binder for them. `AddCommMonoid` does not extend it; an instance in
+`Structures/Monoid.lean` says a commutative monoid is one.
+
+Decided the same day, for `Arithmetic/Addition/Basic.lean` and
+`Cancellation.lean`: a derived lemma that needs one law asks for the magma
+and that law (`[Add R] [IsAddRightCancel R]` for `add_left_inj`,
+`[Add R] [Zero R] [IsAddZero R]` for `zero_unique`), and a lemma that needs
+two or more asks for the bundle that has them. `Add R` is the magma, and a
+law class is one property of it. Each file's docstring has the table.
+
+Superseded in part later the same day, at the user's word: "We should use
+the weakest structure that we can to prove something", "We should focus on
+how bourbaki develops things", and then "We will use Bourbaki names (with an
+Abbrev and comment to the mathlib name), but keep things in the proper
+namespaces so they don't clash in validation/". The ladder of one operation
+is now built by `extends`, under Bourbaki's names:
+
+| Bourbaki (Algebra I, Chapter I) | Written `+` | Written `*` | Mathlib's name, an `abbrev` |
+|---|---|---|---|
+| commutative magma, §1, no. 5, p. 7 | `AddCommMagma` | `CommMagma` | the same |
+| associative magma, §1, no. 3, p. 4 | `AddAssocMagma` | `AssocMagma` | `AddSemigroup`, `Semigroup` |
+| commutative associative magma | `AddCommAssocMagma` | `CommAssocMagma` | `AddCommSemigroup`, `CommSemigroup` |
+| unital magma, §2, no. 1, p. 12 | `AddUnitalMagma` | `UnitalMagma` | `AddZeroClass`, `MulOneClass` |
+| magma with zero, not named by Bourbaki | | `MagmaWithZero` | `MulZeroClass` |
+| monoid, §2, no. 1, p. 12 | `AddMonoid` | `Monoid` | the same |
+| commutative monoid | `AddCommMonoid` | `CommMonoid` | the same |
+
+The first five are in `Structures/Magma.lean`; `CommSemiring` extends the
+magma with zero. The monoids are in
+`Structures/Monoid.lean`. `AddMonoid` extends `AddAssocMagma` and
+`AddUnitalMagma`; `AddCommMonoid` extends `AddMonoid` and
+`AddCommAssocMagma`, so the instance that joined them is gone. A derived
+lemma asks for the weakest of these that proves it: `add_eq_iff_swap` asks
+`[AddCommMagma X]`, `zero_unique` asks `[AddUnitalMagma R]`. Cancellation
+stays a property beside the ladder (`[Add R] [IsAddRightCancel R]`), as in
+Mathlib. A law still asks for its own class, so that a statement which lists
+its laws can cite it. An `abbrev` gives the class a second name for binders,
+instances and `extends`; it does not give the projections a second name, so
+`AddSemigroup.toAdd` is written `AddAssocMagma.toAdd`. The comparison of the
+two sources is in the working notes, Q644.
+
+`Theorems/Operation.lean` was restated the same way, at the user's word:
+its lemmas of `-x` and `a - b` ask `[AddGroup R]` or `[AddCommGroup R]`,
+and its lemmas of `x⁻¹` and `a / b` ask `[CommGroupWithZero R]`, a class in
+`Structures/Group.lean` that a field is an instance of. Its docstring has the table. Where Mathlib is at
 the same height the binders agree word for word, apart from Mathlib's
 `PartialOrder` where it does not need totality:
 `neg_le_neg` is `[AddCommGroup α] [PartialOrder α] [IsOrderedAddMonoid α]`.
@@ -355,7 +403,7 @@ The integers will prove these and `add_neg_cancel`. The rationals add
 | `OrderTheory/Orders/` | `LinearOrder` |
 | `Theorems/Operation.lean` | the law short names that are missing (`add_comm`, `add_assoc`, `mul_comm`, `mul_assoc`, `one_mul`, `mul_add`, `add_neg_cancel`, `mul_inv_cancel₀`); E-01 finished for `mul_one`, `add_mul`, `neg_add_cancel`; each derived lemma's list of classes replaced by its rung |
 | `Theorems/Field.lean` | `mul_zero`, `neg_mul`, `mul_sub` and the like to `[CommRing X]`; inverse and division lemmas stay |
-| `OrderedField/Addition/` | `[AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X]` |
+| `OrderedField/Addition/` (since 27 December 2026 `Arithmetic/Addition/`) | `[AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X]` |
 | `OrderedField/Subtraction/`, `AbsoluteValue/` | `[AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]`; `abs_mul` at the ring, `abs_inv` and `abs_div` at the field |
 | `OrderedField/Multiplication/` | `[CommSemiring X]` or `[CommRing X]`, then `[LinearOrder X] [IsStrictOrderedRing X]` |
 | `OrderedField/Division/` | no change |
@@ -487,7 +535,8 @@ The user: "Yes, change them", to "Should I change the binders in
 Addition/ and Subtraction/ now?"
 
 **What changed.** The 117 lemmas of the two folders (`Addition.lean` 16,
-`AdditionSigns.lean` 36, `Negation.lean` 34, `Subtraction.lean` 31) and the
+`AdditionSigns.lean` 36; these two are now `Order.lean` and `Signs.lean`
+under `Arithmetic/Addition/`; `Negation.lean` 34, `Subtraction.lean` 31) and the
 two rule sections of their `Rules.lean` files:
 
 ```lean
@@ -660,3 +709,137 @@ certificate shows `sorryAx` until the last law is proved, and a line in
 6. **The natural numbers' three theorems** in step 5 (`zero_le_one`,
    `zero_ne_one`, `mul_lt_mul_of_pos_left`): who states them and who
    proves them.
+
+## Addition through the number systems
+
+The user, 27 December 2026: "I want the bourbaki laws hooked up to generic *
+operation. Then in arithmetic we define the various operations like addition.
+But this is a generic addition. then we have addition on N which proves that
+it's addition satisfies things. the generic addition is used in the magma
+with certain properties and elements attached to it."
+
+| Layer | Where | What it has |
+| --- | --- | --- |
+| 1. Laws of one operation | `Aim/Algebra/Operations/`, `Aim/Algebra/Elements/` | Bourbaki's laws of any `op : BinaryOperation X`. No `+`, no `*`, and no import of the classes of `+` and `*`. |
+| 2. The generic operation | `Aim/Algebra/Arithmetic/Addition/Addition.lean` | `addition X`, the `op` that any type with `Add X` writes `+`. `Properties.lean` beside it proves that each class of `+` is a law of `addition X`. |
+| 3. The magma | `Aim/Algebra/Arithmetic/Addition/PointedMagma.lean` | `additivePointedMagma X`, the tuple `(X, 0, addition X)` for any type with `0` and `+`. Its laws are the certificates of `Aim/Algebra/Structures/PointedMagmaData.lean` (`IsUnital`, `IsMonoid`, `IsCommutative`). `naturalAdditiveMonoid N` is this tuple at `N`. |
+| 4. A number system | `Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean` | The proof that `addition N` has the laws of layer 1. |
+
+All four layers are in place for addition, and for multiplication
+(`Aim/Algebra/Arithmetic/Multiplication/`, with `multiplicativePointedMagma X`
+and `naturalMultiplicativeMonoid N`). No theorem is stated about the generic
+tuples.
+
+The natural-number and abstract-addition layout below is implemented. The
+later constructions illustrate how to reuse it. Each number system introduces
+its own addition, proves that the operation satisfies its defining rule, and
+earns the applicable algebraic and order laws. The generic arithmetic library
+gives the consequences of those laws.
+
+### The natural-number chapter
+
+| Step | Home under `Aim/NumberSystems/NaturalNumbers/` | Content |
+| --- | --- | --- |
+| State what characterizes addition | `Interface/NaturalNumbers.lean` | Keep `NaturalNumberAddition` as the Peano system equipped with `+`, `add_base`, and `add_succ`. |
+| Establish existence and uniqueness | `Theorems/AdditionCharacterization.lean` | On a Peano carrier `N`, state the two equations for a candidate `op : N → N → N`. Existence and uniqueness are learner exercises. Both statements start from `[PeanoSystem N]`. |
+| Supply and certify the operation on a model | `Constructions/<Model>/` and `Constructions/<Model>/Satisfies/` | Define addition on the model, or identify the operation already supplied by an adapter such as `LeanNat`. Prove its defining equations in the model's certificate. An addition-only certificate can be exposed before multiplication, with the full `NaturalNumbers` certificate reusing that same addition data. |
+| Prove the natural-number laws | `Theorems/Addition.lean` | From the two equations and induction, establish left identity, the successor equation in the first argument, associativity, commutativity, and left and right cancellation. Keep the existing one-law instances with their proofs. |
+| State the properties of the operation | `Satisfies/NaturalNumberAddition.lean` | Connect `addition N` to the general identity and cancellation predicates on each side. The special-element exercises characterize idempotence and invertibility and record the absence of absorbing elements. |
+| Certify the additive monoid | `Satisfies/AddCancelCommMonoid.lean` | Assemble the one-law instances into `AddCancelCommMonoid N`. Present `(N, 0, +)` as `naturalAdditiveMonoid` and certify the laws on that same tuple. |
+| Add order compatibility | `Theorems/Ordering.lean` and `Satisfies/IsOrderedAddMonoid.lean` | Prove from the natural-number order characterization that adding a common summand preserves `≤`. Register `IsOrderedAddMonoid` after the additive and order certificates are available. |
+
+For existence, fix `a` and use iteration from `a` with step `succ` to
+obtain `b ↦ op a b`, or use the direct existence argument from the
+natural-number plan. For uniqueness, fix `a` and compare two candidate
+operations by induction on `b`. The existence witness can be shared by
+constructions that choose to use it. A model with its own addition can prove
+the same two equations, and uniqueness identifies its operation with the
+witness on that carrier. No new canonical addition instance is needed to state
+the characterization. A graph implementation can establish totality and
+single-valuedness while producing its candidate function. Uniqueness then
+compares whole candidate functions satisfying the defining equations.
+
+The two certificate locations have different inputs. The model's certificate
+starts from its representation and supplies the operation and equations. The
+number-system certificate starts from the operation and equations and records
+the abstract laws proved from them. When a proof is still a learner exercise,
+its certificate inherits that proof dependency.
+
+The additive monoid is the first checkpoint and needs only
+`NaturalNumberAddition`. The current order certificate uses `NaturalNumbers`,
+which also carries multiplication and exponentiation. If the chapter needs
+ordered addition before those operations, the order interface it uses should
+extend the addition layer with order data and the order characterization by
+addition. The full natural-number contract would reuse that order data.
+
+### The generic addition library
+
+Keep individual law classes in `Aim/Algebra/Laws/Operation.lean` and structure
+classes in `Aim/Algebra/Structures/`. File derived additive lemmas as follows.
+
+| File under `Aim/Algebra/Arithmetic/Addition/` | Content |
+| --- | --- |
+| `Addition.lean` | The definition of `addition X`. |
+| `Properties.lean` | Connect the additive law classes and elementary equations written using `+` to the properties of `addition X`. |
+| `PointedMagma.lean` | The tuple `(X, 0, addition X)`. |
+| `Basic.lean` | Identity and rearrangement lemmas, with the monoid or individual laws each family uses. |
+| `Cancellation.lean` | Equality cancellation and its `↔` forms, using the relevant cancellation law or a structure that supplies it. |
+| `Order.lean` | Translation of inequalities and its converse. Use the order and additive compatibility hypotheses needed by each family. |
+| `Signs.lean` | Consequences involving the sign of a sum. Where the proof genuinely uses an additive inverse, use the group lemmas from the negation or subtraction family. |
+| `Rules.lean` | Registrations and helper lemmas for the arithmetic tactics. |
+| `AdditionAggregator.lean` | Imports and a module docstring explaining the order of the files. |
+
+Generic arithmetic imports the relevant laws and structures. A specific model
+or number-system certificate supplies instances at the point of use. For
+example, the natural-number proof of associativity earns `IsAddAssoc N`.
+`AddCancelCommMonoid N` packages that law with the others, and a generic
+rearrangement lemma then applies to `N`. Likewise, the proof in
+`Theorems/Ordering.lean` supplies the compatibility used by a generic lemma
+such as `add_le_add_iff_right`. This dependency direction lets `Order.lean`
+serve natural numbers, ordered groups, and ordered fields through the same
+interface. An algebra certificate that builds a stronger interface from
+existing ones belongs with the source structure's theorem or certificate files.
+
+The entry point `Aim/Algebra/Operations/Interface/Properties.lean` imports
+the predicates about one element from `Elements/Interface/` and defines the
+laws of the whole operation: `Associative`, `Commutative`, `HasIdentity`,
+the three `Cancellative` laws and the three `InverseOperation` laws. Between
+them they have left, right, and two-sided forms of identity, absorption,
+cancellability (regularity), and inversion. The inverse-operation predicate takes both a specified identity
+element and a specified unary inverse function. For a fact about a single
+operation, state the general theorem on that operation. For example,
+`BinaryOperation.Commutative.apply_eq_iff_swap` takes `op.Commutative` and
+states `op a b = c ↔ op b a = c`. The addition statement `add_eq_iff_swap`
+is its specialization. Both proofs are learner exercises. A magma can pass its
+`M.IsCommutative` certificate directly, since it says `M.op.Commutative`.
+The element predicates live under `Elements/Interface/` and apply to that same
+`op`. Whole-operation cancellation quantifies over the cancellability of each
+element. The theorem files of `Operations/` and `Elements/` import
+`Operations/Interface/Properties.lean` and not `Laws/Operation.lean`, so a
+theorem about any `op` cannot use a class of `+` by accident. The new addition bridges and natural-number certificates are learner
+exercises.
+
+### Apply the same sequence to later constructions
+
+| Number system | Characterization of the proposed sum | Where the proofs go |
+| --- | --- | --- |
+| Integers built from pairs | The sum of the classes of `(a, b)` and `(c, d)` is the class of `(a + c, b + d)`. Show that changing the representatives preserves the output class. Every class has a representative, so this rule determines addition on the quotient. | Definition, proof of descent, and uniqueness for this presentation under `Integers/Constructions/<Model>/`. Prove the additive group laws using that rule and register the resulting structure in the model's `Satisfies/` files. |
+| Rationals built from fractions | Use the common-denominator formula. Show that the resulting denominator is admissible and that equivalent representatives yield the same sum. The formula on all representatives determines addition. | The corresponding construction and its algebra certificates under `RationalNumbers/Constructions/<Model>/`. |
+| Reals built from Cauchy sequences | Add representatives termwise. Show that the sum is Cauchy and that equivalent sequences yield equivalent sums. The rule on all representatives determines addition in this model. | The corresponding construction and its algebra certificates under `RealNumbers/Constructions/<Model>/`. A cut model gives its own defining rule and proofs. |
+
+These rows illustrate possible constructions. A shared number-system contract
+can support proofs in `Theorems/` and `Satisfies/` whenever it already exposes
+the hypotheses those proofs need. If the contract already extends an algebraic
+structure, as `RealNumbers` extends `CompleteOrderedField`, the construction
+must earn the required laws before it can certify the number-system contract.
+When relating two presentations, put the proof that the comparison preserves
+addition beside the comparison map. Uniqueness on a fixed carrier and
+preservation across two carriers are distinct statements. The same placement
+applies to the embedding into the next number system, for example the theorem
+that the embedding from naturals to integers sends `a + b` to the sum of the
+images of `a` and `b`.
+
+Use the number-system aggregator's module docstring as the reading guide.
+Link to characterization, model certificate, law proofs, algebra certificate,
+and the generic results available at that stage. The proof worklist can follow
+that same sequence while each Lean declaration has one home.

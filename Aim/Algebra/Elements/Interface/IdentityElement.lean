@@ -38,10 +38,6 @@ identity. -/
 def IsIdentity {X : Type u} (op : BinaryOperation X) (e : X) : Prop :=
     op.IsLeftIdentity e ∧ op.IsRightIdentity e
 
-/-- The operation has an identity. -/
-def HasIdentity {X : Type u} (op : BinaryOperation X) : Prop :=
-    ∃ e : X, op.IsIdentity e
-
 end BinaryOperation
 
 end Aim

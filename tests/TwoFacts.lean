@@ -1,4 +1,5 @@
 import Aim.Algebra.Theorems.OrderedField.Subtraction.Subtraction
+import Aim.Algebra.Theorems.OrderedField.Satisfies.IsOrderedAddMonoid
 
 /-! # Two facts into one
 
@@ -7,7 +8,7 @@ import Aim.Algebra.Theorems.OrderedField.Subtraction.Subtraction
 
 open Aim
 
--- ## Adding, where there is no negation: the setting of `AdditionSigns.lean`
+-- ## Adding, where there is no negation: the setting of `Addition/Signs.lean`
 
 section
 variable {X : Type} [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] (a b c d : X)

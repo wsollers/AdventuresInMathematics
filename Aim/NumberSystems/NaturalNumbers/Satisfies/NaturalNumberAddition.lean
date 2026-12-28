@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.BinaryOperation
+import Aim.Algebra.Arithmetic.Addition.Properties
 import Aim.Algebra.Operations.Theorems.LawOfComposition
 import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
 
@@ -11,7 +11,7 @@ import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
 This is the one file to open to see what the addition of the natural
 numbers is and which general laws it has. `addition N` is the `+` of `N`
 named as a binary operation
-(`Aim/Algebra/Operations/Interface/BinaryOperation.lean`). It exists
+(`Aim/Algebra/Arithmetic/Addition/Addition.lean`). It exists
 for every system of natural numbers because the class
 `NaturalNumberAddition N`, the addition layer of the contract, extends
 `Add N`.
@@ -20,10 +20,9 @@ This file and that class have the same name and are different things. The
 class, in `Interface/NaturalNumbers.lean`, holds `+` and the two equations
 that define it. This file states the laws that follow.
 
-Each statement here is a general law of a binary operation, said of
-`addition N`. None is proved again. Each law is already an instance, and
-the joining theorem of `Aim/Algebra/Theorems/BinaryOperation.lean` turns
-the instance into the general law.
+Each statement here is a property of `addition N`. The bridges in
+`Aim/Algebra/Arithmetic/Addition/Properties.lean` express the additive law
+classes as properties of that operation.
 
 | Here | General law | Instance | Theorem behind the instance |
 |---|---|---|---|
@@ -33,17 +32,16 @@ the instance into the general law.
 | `addition_isRightIdentity_zero` | `(addition N).IsRightIdentity 0` | `IsAddZero N` | the contract's equation `a + 0 = a` |
 | `addition_isIdentity_zero` | `(addition N).IsIdentity 0` | the two above | |
 | `addition_hasIdentity` | `(addition N).HasIdentity` | the one above | |
+| `addition_leftCancellative` | `(addition N).LeftCancellative` | `IsAddLeftCancel N` | `NaturalNumbers.add_left_cancel` |
+| `addition_rightCancellative` | `(addition N).RightCancellative` | `IsAddRightCancel N` | `NaturalNumbers.add_right_cancel` |
+| `addition_cancellative` | `(addition N).Cancellative` | the two cancellation laws | |
 
-The last two statements are the operation certificate: read as a relation
+The graph certificates express that, read as a relation
 from pairs to elements, the addition is total and single-valued. They hold
-of every binary operation and are restated here so that this file is
-complete.
-
-Not here: cancellation. The natural numbers have `IsAddLeftCancel N` and
-`IsAddRightCancel N`, and `isCancellable_iff`
-(`Aim/Algebra/Elements/Theorems/CancellableElement.lean`) says that together
-they make every element cancellable for `addition N`. The twin of this file
-for multiplication is `Satisfies/NaturalNumberMultiplication.lean`.
+of every binary operation. The element certificates also state which natural
+numbers are invertible relative to zero and whether addition has an absorbing
+element. The twin of this file for multiplication is
+`Satisfies/NaturalNumberMultiplication.lean`.
 
 A construction states none of this. It gives one certificate that it
 satisfies the contract, and every statement here is then true of it.
@@ -91,6 +89,68 @@ theorem addition_isIdentity_zero {N : Type u} [NaturalNumberAddition N] :
 theorem addition_hasIdentity {N : Type u} [NaturalNumberAddition N] :
     (addition N).HasIdentity := by
     exact ⟨0, addition_isIdentity_zero⟩
+
+/-- The addition of the natural numbers has a left identity. -/
+theorem addition_hasLeftIdentity {N : Type u} [NaturalNumberAddition N] :
+    (addition N).HasLeftIdentity := by
+    sorry
+
+/-- The addition of the natural numbers has a right identity. -/
+theorem addition_hasRightIdentity {N : Type u} [NaturalNumberAddition N] :
+    (addition N).HasRightIdentity := by
+    sorry
+
+/-- Every natural number is left cancellable under addition. -/
+theorem addition_leftCancellative {N : Type u} [NaturalNumberAddition N] :
+    (addition N).LeftCancellative := by
+    sorry
+
+/-- Every natural number is right cancellable under addition. -/
+theorem addition_rightCancellative {N : Type u} [NaturalNumberAddition N] :
+    (addition N).RightCancellative := by
+    sorry
+
+/-- The addition of the natural numbers is cancellative on both sides. -/
+theorem addition_cancellative {N : Type u} [NaturalNumberAddition N] :
+    (addition N).Cancellative := by
+    sorry
+
+-- ## Special elements
+
+/-- Zero is the only idempotent element of natural-number addition. -/
+theorem addition_isIdempotent_iff_eq_zero {N : Type u} [NaturalNumberAddition N]
+    (a : N) : (addition N).IsIdempotent a ↔ a = 0 := by
+    sorry
+
+/-- Zero is the only natural number with a left additive inverse. -/
+theorem addition_isLeftInvertible_iff_eq_zero {N : Type u} [NaturalNumberAddition N]
+    (a : N) : (addition N).IsLeftInvertible 0 a ↔ a = 0 := by
+    sorry
+
+/-- Zero is the only natural number with a right additive inverse. -/
+theorem addition_isRightInvertible_iff_eq_zero {N : Type u} [NaturalNumberAddition N]
+    (a : N) : (addition N).IsRightInvertible 0 a ↔ a = 0 := by
+    sorry
+
+/-- Zero is the only natural number with a two-sided additive inverse. -/
+theorem addition_isInvertible_iff_eq_zero {N : Type u} [NaturalNumberAddition N]
+    (a : N) : (addition N).IsInvertible 0 a ↔ a = 0 := by
+    sorry
+
+/-- Natural-number addition has no left absorbing element. -/
+theorem addition_not_hasLeftAbsorbing {N : Type u} [NaturalNumberAddition N] :
+    ¬ (addition N).HasLeftAbsorbing := by
+    sorry
+
+/-- Natural-number addition has no right absorbing element. -/
+theorem addition_not_hasRightAbsorbing {N : Type u} [NaturalNumberAddition N] :
+    ¬ (addition N).HasRightAbsorbing := by
+    sorry
+
+/-- Natural-number addition has no two-sided absorbing element. -/
+theorem addition_not_hasAbsorbing {N : Type u} [NaturalNumberAddition N] :
+    ¬ (addition N).HasAbsorbing := by
+    sorry
 
 -- ## The operation certificate
 

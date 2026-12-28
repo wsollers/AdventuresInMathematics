@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Operations.Interface.OppositeLaw
-import Aim.Algebra.Laws.Operation
+import Aim.Algebra.Operations.Interface.Properties
 import Aim.Relations.Functions.Theorems.Involutive
 
 /-!

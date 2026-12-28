@@ -1,5 +1,6 @@
 import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
 import Aim.NumberSystems.NaturalNumbers.Theorems.Axioms
+import Aim.NumberSystems.NaturalNumbers.Theorems.AdditionCharacterization
 import Aim.NumberSystems.NaturalNumbers.Theorems.Addition
 import Aim.NumberSystems.NaturalNumbers.Theorems.Ordering
 import Aim.NumberSystems.NaturalNumbers.Theorems.Multiplication
@@ -31,7 +32,13 @@ The certificate that the natural numbers are a commutative semiring is in
 
 The theorems follow Landau, *Foundations of Analysis*, Chapter I, one file
 for each of his sections. `Theorems/Axioms.lean` is §1,
-`Theorems/Addition.lean` is §2, `Theorems/Ordering.lean` is §3 and
+`Theorems/AdditionCharacterization.lean` states existence and uniqueness on a
+Peano carrier. The `LeanNat` construction supplies `+` and its recursion
+equations in `Constructions/LeanNat/Satisfies/NaturalNumberAddition.lean`.
+`Theorems/Addition.lean` proves the laws of §2 from those equations, and
+`Satisfies/AddCancelCommMonoid.lean` packages them for use with the abstract
+lemmas in `Aim/Algebra/Arithmetic/Addition/`.
+`Theorems/Ordering.lean` is §3 and
 `Theorems/Multiplication.lean` is §4.
 `Theorems/Exponentiation.lean` is not from Landau, whose Chapter I has no
 exponentiation. It has no certificate of its own: `^` is no part of a
@@ -55,9 +62,10 @@ principle, which those proofs cite (Landau's Theorem 27). The relation
 `Aim/Sequences/PartialSums.lean` for the product of the first
 terms of a sequence.
 `Satisfies/` holds what the contract satisfies.
-`Satisfies/NaturalNumberAddition.lean` states the general laws of a binary
-operation for the addition, and `Satisfies/NaturalNumberMultiplication.lean`
-for the multiplication. `Satisfies/AddCancelCommMonoid.lean` and
+`Satisfies/NaturalNumberAddition.lean` states the properties of addition as a
+binary operation and links them to the additive law classes.
+`Satisfies/NaturalNumberMultiplication.lean` does this for multiplication.
+`Satisfies/AddCancelCommMonoid.lean` and
 `Satisfies/CommMonoid.lean` have the tuples `(N, 0, +)` and `(N, 1, *)`. The plan and the order
 of work are in `architecture/natural-numbers.md`.
 -/

@@ -4,7 +4,7 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 import Aim.Algebra.Elements.Interface.AbsorbingElement
 import Aim.Algebra.Elements.Interface.CancellableElement
 import Aim.Algebra.Operations.Interface.InducedLaw
-import Aim.Algebra.Laws.Operation
+import Aim.Algebra.Operations.Interface.Properties
 
 /-!
 # Theorems about cancellable elements
@@ -66,11 +66,5 @@ theorem Associative.isStable_cancellable {X : Type u} [SetModel X]
     sorry
 
 end BinaryOperation
-
-/-- The class `IsCancellable X` says that every element of `X` is cancellable
-under addition. -/
-theorem isCancellable_iff {X : Type u} [Add X] :
-    IsCancellable X ↔ ∀ a : X, (addition X).IsCancellable a := by
-    sorry
 
 end Aim

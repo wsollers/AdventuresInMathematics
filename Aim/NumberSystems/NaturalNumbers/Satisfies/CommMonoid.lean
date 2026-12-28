@@ -1,5 +1,5 @@
 import Aim.Algebra.Structures.Monoid
-import Aim.Algebra.Structures.PointedMagmaData
+import Aim.Algebra.Arithmetic.Multiplication.PointedMagma
 import Aim.NumberSystems.NaturalNumbers.Theorems.Multiplication
 
 /-!
@@ -35,10 +35,12 @@ universe u
 instance {N : Type u} [NaturalNumberMultiplication N] : CommMonoid N :=
     { }
 
-/-- The same one and multiplication displayed as a tuple. -/
+/-- The same one and multiplication displayed as a tuple:
+`(N, 1, multiplication N)`, the pointed magma of any type with `1` and `*`,
+taken at `N`. -/
 def naturalMultiplicativeMonoid (N : Type u) [NaturalNumberMultiplication N] :
     PointedMagmaData :=
-    PointedMagmaData.ofTuple ⟨N, 1, (· * ·)⟩
+    multiplicativePointedMagma N
 
 /-- Transfer the existing laws of natural number multiplication to the
 tuple. -/

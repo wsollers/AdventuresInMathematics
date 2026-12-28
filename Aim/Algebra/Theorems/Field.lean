@@ -71,6 +71,12 @@ just above. -/
 instance {F : Type u} [Field F] : CommRing F :=
   { }
 
+/-- A field is a commutative group with zero under `*`. No law is written
+here. The commutative monoid and the absorbing zero are those of the
+commutative ring above, and the inverse off zero is an axiom of `Field`. -/
+instance {F : Type u} [Field F] : CommGroupWithZero F :=
+  { }
+
 /-- A negated left factor negates the product. -/
 lemma neg_mul {F : Type u} [Field F] (a b : F) : (-a) * b = -(a * b) := by
   have h : b * 0 = 0 := mul_zero b

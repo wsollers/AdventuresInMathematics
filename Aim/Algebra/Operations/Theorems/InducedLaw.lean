@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Operations.Interface.InducedLaw
-import Aim.Algebra.Laws.Operation
+import Aim.Algebra.Operations.Interface.Properties
 import Aim.SetTheory.Collection
 
 /-!

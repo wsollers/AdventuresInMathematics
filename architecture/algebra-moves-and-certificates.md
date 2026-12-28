@@ -852,7 +852,7 @@ the count in the book proofs.
 
 One more is a route and not a lemma. The strict form of a `≤` lemma took
 15 steps in `add_lt_add_left`, and nine open strict lemmas in
-[Addition.lean](../Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean) need
+[Order.lean](../Aim/Algebra/Arithmetic/Addition/Order.lean) need
 the same. With `lt_of_le_of_ne`, which is proved in
 [PartialOrder.lean](../Aim/OrderTheory/Orders/PartialOrder.lean), each is three
 steps: the `≤` lemma, `≠` by cancellation, then `lt_of_le_of_ne`.

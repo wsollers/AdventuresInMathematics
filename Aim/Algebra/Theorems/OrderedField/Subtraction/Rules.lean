@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Addition.Rules
+import Aim.Algebra.Arithmetic.Addition.Rules
 
 /-!
 # Ordered-group rules for `aim_sub_order`

@@ -1,4 +1,5 @@
-import Aim.Algebra.Theorems.OrderedField.Addition.Addition
+import Aim.Algebra.Arithmetic.Addition.Order
+import Aim.Algebra.Theorems.Operation
 
 /-! # Adding and cancelling a summand on both sides -/
 
@@ -30,18 +31,9 @@ end
 is Mathlib's.
 
   ∀ a b : X,  a + (b + -a) = b -/
-theorem add_neg_cancel_comm_assoc {X : Type u}
-    [Add X] [IsAddComm X] [IsAddAssoc X] [Neg X] [Zero X] [IsZeroAdd X] [IsAddNegCancel X]
+theorem add_neg_cancel_comm_assoc {X : Type u} [AddCommGroup X]
     (a b : X) : a + (b + -a) = b := by
   rw [addLeftComm, IsAddNegCancel.add_neg_cancel, add_zero]
-
-theorem add_eq_add_iff_right {X : Type u} [Add X] [IsAddRightCancel X] (a b c : X) :
-    a + c = b + c ↔ a = b :=
-  ⟨add_right_cancel c a b, congrArg (· + c)⟩
-
-theorem add_eq_add_iff_left {X : Type u} [Add X] [IsAddLeftCancel X] (a b c : X) :
-    c + a = c + b ↔ a = b :=
-  ⟨add_left_cancel c a b, congrArg (c + ·)⟩
 
 attribute [aim_order_cancel] add_eq_add_iff_right add_eq_add_iff_left
 attribute [aim_order_sum] cancelPos cancelNeg add_neg_cancel_comm_assoc addLeftComm IsAddComm.add_comm

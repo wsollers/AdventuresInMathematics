@@ -2204,6 +2204,10 @@ Listing an item does not authorize work on it in an unrelated task.
   Analysis*, Chapter I, exactly, at his base 1, on a one-based system of
   its own, the counting numbers; the zero-based natural numbers are kept
   beside it.**
+- **Addition characterization (27 December 2026):** [existence and uniqueness](Aim/NumberSystems/NaturalNumbers/Theorems/AdditionCharacterization.lean)
+  are stated on a Peano system and remain learner exercises. The
+  [LeanNat addition certificate](Aim/NumberSystems/NaturalNumbers/Constructions/LeanNat/Satisfies/NaturalNumberAddition.lean)
+  supplies the operation and its equations before the full contract.
 - **Scope:** eleven stages, numbered 0 to 9 with 1b. The Peano system shown
   to be sound (it exists, its axioms are independent). Induction and the
   successor. Order and well order from the successor, with strong induction
@@ -3098,7 +3102,7 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Added on 7 December 2026, for parity with Mathlib on strict order:**
   68 statements with open proofs, placed by topic. In the ordered-field
   folder: the new file
-  [AdditionSigns.lean](Aim/Algebra/Theorems/OrderedField/Addition/AdditionSigns.lean)
+  [AdditionSigns.lean](Aim/Algebra/Arithmetic/Addition/Signs.lean)
   (it sits between Addition and Negation in the import chain) and further
   statements in Addition, Negation, Subtraction, Multiplication, Signs,
   Division and Halves. In order theory:
@@ -3208,7 +3212,7 @@ Listing an item does not authorize work on it in an unrelated task.
   ("Yes, change them"). The rest of step 4, and steps 5 and 6, are not
   started and not authorized.
 - **Done in part, step 4 (15 December 2026):** the 117 lemmas of
-  [Addition/](Aim/Algebra/Theorems/OrderedField/Addition/AdditionAggregator.lean)
+  [Addition/](Aim/Algebra/Arithmetic/Addition/AdditionAggregator.lean)
   and [Subtraction/](Aim/Algebra/Theorems/OrderedField/Subtraction/SubtractionAggregator.lean),
   and the two rule sections of their `Rules.lean` files, no longer ask
   `{F : Type u} [OrderedField F]`. The binders are the design's:
@@ -3277,6 +3281,102 @@ Listing an item does not authorize work on it in an unrelated task.
   - *Not fully proved:* the certificate that an ordered field is an
     `IsStrictOrderedRing` rests on `sorryAx`, through `sub_pos` and
     `mul_self_nonneg`, which are open exercises.
+- **Done in part, step 4 (27 December 2026):** his word, of
+  `add_add_add_comm`: "This would require an additive associative commutative
+  magma", and then "Add AddCommSemigroup". The class
+  `AddCommSemigroup` is in [Structures/Monoid.lean](Aim/Algebra/Structures/Monoid.lean),
+  with an instance from `AddCommMonoid`. Four lemmas of
+  [Basic.lean](Aim/Algebra/Arithmetic/Addition/Basic.lean) ask for it in
+  place of `[Add R] [IsAddAssoc R] [IsAddComm R]`: `add_add_rev` (proved)
+  and `add_left_comm`, `add_right_comm`, `add_add_add_comm` (open). No
+  proof was edited. `lake build` passes (400 jobs); checks in
+  [tests/Algebra.lean](tests/Algebra.lean) and
+  [tests/NaturalNumbers.lean](tests/NaturalNumbers.lean).
+  Then, on his word ("Restate the rest of Basic.lean and Cancellation.lean;
+  leave Operation.lean"), four more: `zero_unique` asks
+  `[Add R] [Zero R] [IsAddZero R]` and `zero_unique_right` asks
+  `[Add R] [Zero R] [IsZeroAdd R]` (both proved, proofs unchanged);
+  `add_left_inj` asks `[Add R] [IsAddRightCancel R]` and `add_right_inj`
+  asks `[Add R] [IsAddLeftCancel R]` (both open) in
+  [Cancellation.lean](Aim/Algebra/Arithmetic/Addition/Cancellation.lean).
+  A lemma that needs one law asks for the magma and that law. The three
+  derivations (`add_zero_of_add_comm`, `add_left_cancel_of_add_neg`,
+  `add_right_cancel_of_add_neg`) keep their lists, as the design says.
+  Still listing laws one by one:
+  [Operation.lean](Aim/Algebra/Theorems/Operation.lean), left at his word.
+  Notes Q641 to Q643.
+- **Done in part, step 5 (27 December 2026), the ladder:** his words: "We
+  should use the weakest structure that we can to prove something", "Build
+  the ladder", and "We will use Bourbaki names (with an Abbrev and comment
+  to the mathlib name), but keep things in the proper namespaces so they
+  don't clash in validation/".
+  - *Classes:* [Structures/Magma.lean](Aim/Algebra/Structures/Magma.lean)
+    has `AddCommMagma`, `AddAssocMagma`, `AddCommAssocMagma`,
+    `AddUnitalMagma` and the four written with `*`.
+    [Structures/Monoid.lean](Aim/Algebra/Structures/Monoid.lean) builds
+    `AddMonoid` and `AddCommMonoid` (and `Monoid`, `CommMonoid`) from them
+    by `extends`. The instance from `AddCommMonoid` to the commutative
+    semigroup is removed; `extends` gives it.
+  - *Mathlib's names:* `AddSemigroup`, `AddCommSemigroup`, `AddZeroClass`,
+    `Semigroup`, `CommSemigroup`, `MulOneClass` are `abbrev`s in
+    `namespace Aim`. Projections exist under Bourbaki's name only
+    (`AddAssocMagma.toAdd`).
+  - *Lemmas restated, no proof edited:* `add_eq_iff_swap` asks
+    `[AddCommMagma X]`; `zero_unique` and `zero_unique_right` ask
+    `[AddUnitalMagma R]`; the four rearrangement lemmas ask
+    `[AddCommAssocMagma R]`; `eq_zero_of_isIdentity` in
+    [Properties.lean](Aim/Algebra/Arithmetic/Addition/Properties.lean) asks
+    `[AddUnitalMagma X]`; `add_neg_cancel_comm_assoc` in
+    [Rules.lean](Aim/Algebra/Arithmetic/Addition/Rules.lean) asks
+    `[AddCommGroup X]`. Cancellation lemmas keep
+    `[Add R] [IsAddRightCancel R]`: a property beside the ladder.
+  - *Multiplication, on his word ("Restate the lemmas of
+    Arithmetic/Multiplication over the ladder; leave Operation.lean"):* the
+    folder has 13 theorems, all in
+    [Properties.lean](Aim/Algebra/Arithmetic/Multiplication/Properties.lean),
+    and 10 are bridges about one law class, which stay. Three were
+    restated, no proof edited: `eq_one_of_isIdentity` asks
+    `[UnitalMagma X]`; `eq_zero_of_isAbsorbing` asks
+    `[MagmaWithZero X]`; `not_isAbsorbing_one` asks
+    `[MagmaWithZero X] [One X] [IsZeroNeOne X]`.
+  - *Magma with zero, on his word ("Add the class"):* `MagmaWithZero` in
+    [Structures/Magma.lean](Aim/Algebra/Structures/Magma.lean) is `*`, `0`
+    and `IsMulAbsorbing`, with the `abbrev` `MulZeroClass` for Mathlib's
+    name. Bourbaki has no name for it; the name follows `MonoidWithZero`.
+    `CommSemiring` in
+    [Structures/Semiring.lean](Aim/Algebra/Structures/Semiring.lean) now
+    extends it in place of `IsMulAbsorbing`, so a commutative ring, a field
+    and the natural numbers are magmas with zero with nothing more
+    written. Notes Q647.
+  - *Operation.lean, on his word ("Restate its derived lemmas over the
+    ladder and fix what breaks"):* 57 derived lemmas of
+    [Operation.lean](Aim/Algebra/Theorems/Operation.lean) restated, no
+    proof edited. 29 ask `[AddGroup R]`, 15 `[AddCommGroup R]`, 2
+    `[UnitalMagma R]`, 11 a commutative magma or monoid with
+    `[Zero R] [Inv R] [IsMulInvCancel R]` beside it. The 12 laws and 4
+    derivations keep their classes. Nothing downstream broke. Notes Q648.
+  - *Open from that step:* five lemmas hold in any group and sit at
+    `[AddCommGroup R]` because the written proof commutes
+    (`eq_neg_of_add_eq_zero_right`, `neg_neg`, `neg_eq_iff_eq_neg`,
+    `add_eq_iff_eq_sub`, `neg_sub`).
+  - *Commutative group with zero, on his word ("Add a commutative
+    group-with-zero class and restate the eleven inverse lemmas"):*
+    `CommGroupWithZero` in
+    [Structures/Group.lean](Aim/Algebra/Structures/Group.lean) is a
+    commutative monoid, a magma with zero, `x⁻¹` and `IsMulInvCancel`. A
+    field is one, by an instance in
+    [Theorems/Field.lean](Aim/Algebra/Theorems/Field.lean). Five lemmas ask
+    `[CommGroupWithZero R]` and six ask it with
+    `[Div R] [IsDivEqMulInv R]` beside. It is weaker than Mathlib's class
+    of the same name: no `0⁻¹ = 0`, no `0 ≠ 1`, no division of its own.
+    Notes Q649.
+  - *Not done:* `AddCancelCommMonoid` keeps Mathlib's name; Bourbaki has
+    no one word for it. `Arithmetic/Addition/Rules.lean` keeps three
+    private helper lemmas on listed laws, for the tactics.
+  - *Evidence:* `lake build` passes; 35 test and validation files pass,
+    with the ladder checks in [tests/Algebra.lean](tests/Algebra.lean) and
+    [tests/NaturalNumbers.lean](tests/NaturalNumbers.lean). Notes Q644 to
+    Q649.
 - **The point:** an arithmetic lemma is stated for a list of law classes
   (`Theorems/Operation.lean`), for `[Field F]` or `[OrderedField F]` (389
   lemmas), or for the natural numbers, and no lemma is stated for a middle
@@ -3651,7 +3751,29 @@ Listing an item does not authorize work on it in an unrelated task.
 
 - **Status:** deferred (the user, 16 December 2026: "Lets fully design it
   and add it as a todo design for once we start sequences. Lets focus on
-  getting proof debt complete"). Nothing under `Aim/` is changed.
+  getting proof debt complete").
+- **Addition pilot (27 December 2026):** the layers are the user's, in
+  his words in the [design](architecture/algebra-laws-rungs-certificates.md#addition-through-the-number-systems).
+  [Operation properties](Aim/Algebra/Operations/Interface/Properties.lean)
+  is the entry point for the laws of one operation, and no theorem file of
+  `Operations/` or `Elements/` imports the classes of `+` and `*`.
+  [Addition.lean](Aim/Algebra/Arithmetic/Addition/Addition.lean) defines
+  `addition X`, [Addition properties](Aim/Algebra/Arithmetic/Addition/Properties.lean)
+  relates the operation laws to `+`, and the
+  [natural-number certificate](Aim/NumberSystems/NaturalNumbers/Satisfies/NaturalNumberAddition.lean)
+  states the properties of `addition N`. Multiplication has the same two
+  files under [Arithmetic/Multiplication](Aim/Algebra/Arithmetic/Multiplication/MultiplicationAggregator.lean).
+  The 28 new bridge and certificate statements are learner exercises. The
+  full star-format migration is deferred.
+- **The magma (27 December 2026, his choice "Generic tuple"):**
+  [additivePointedMagma X](Aim/Algebra/Arithmetic/Addition/PointedMagma.lean)
+  is `(X, 0, addition X)` for any type with `0` and `+`, and
+  `naturalAdditiveMonoid N` is that tuple at `N`. Multiplication has
+  [multiplicativePointedMagma X](Aim/Algebra/Arithmetic/Multiplication/PointedMagma.lean).
+  Definitions only; no theorem about the generic tuples is stated. Checks in
+  [tests/NaturalNumbers.lean](tests/NaturalNumbers.lean).
+- **Open from the pilot:** the [sketch](architecture/sketches/Star.lean)
+  no longer compiles, because the library now has four of its names.
 - **The point:** a basic lemma of one operation is proved once, for any
   operation `op`, written `a ⋆ b`; addition and multiplication are two
   cases, each one line. His words: "I'd love to just have the theorems in
@@ -3699,7 +3821,22 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ALG-008 — Reorganize the arithmetic lemmas by operation
 
-- **Status:** planned (25 December 2026).
+- **Status:** active. The addition pilot is in
+  [Arithmetic/Addition](Aim/Algebra/Arithmetic/Addition/AdditionAggregator.lean),
+  with the definition of `addition X`, its properties, basic identities,
+  cancellation, order, signs, and tactic registrations.
+  [Arithmetic/Multiplication](Aim/Algebra/Arithmetic/Multiplication/MultiplicationAggregator.lean)
+  has the definition of `multiplication X` and its properties only.
+  The [proof worklist](Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md) points
+  to the new files. The natural-number addition and monoid certificates are
+  described in [NAT-001](#nat-001--peano-systems-iteration-and-arithmetic-on-the-natural-numbers).
+  For the addition pilot, `lake build` (398 jobs), all 28 Lean test files
+  and the 7 files under `validation/lean/`, the conventions check, and the
+  ordered-field flashcard validator pass (27 December 2026).
+  Still under `Theorems/`: the derived lemmas of negation, subtraction,
+  multiplication and division. In `Addition/`, negation is assumed only by
+  the two derivations of cancellation in `Cancellation.lean` and by the
+  tactic registrations of `Rules.lean`.
 - **Scope:** Carry out the folder move agreed in
   [ALG-005](#alg-005--arithmetic-lemmas-filed-by-law-and-by-rung) one
   operation at a time. Group the derived arithmetic lemmas now spread
@@ -3773,6 +3910,10 @@ Listing an item does not authorize work on it in an unrelated task.
   by arity, [model theory](architecture/logic-foundations.md) to distinguish
   the data from the laws they satisfy, and category theory to ask what
   mappings preserve. These are design guides for the algebra.
+- **Changed 27 December 2026.** `(N, 0, +)` is now
+  `additivePointedMagma N`, which is `PointedMagmaData.ofTuple ⟨N, 0, addition N⟩`;
+  see [ALG-007](#alg-007--the-star-format-basic-lemmas-of-one-operation-proved-once).
+  It equals the declaration below by definition.
 - **Agreed declaration.** Use `PointedMagmaData.ofTuple ⟨N, 0, (· + ·)⟩` for
   `(N, 0, +)`, following the [metric pairs](Aim/MetricSpaces/Spaces/MetricCoordinateSpaces.lean).
   The [constructor and conversion conventions](architecture/algebra-redesign-notes.md#agreed-declaration-style)

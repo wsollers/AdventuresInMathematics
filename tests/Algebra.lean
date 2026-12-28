@@ -4,6 +4,7 @@ import Aim.Algebra.Structures.Ring
 import Aim.Algebra.Structures.Ordered
 import Aim.Algebra.Theorems.Field
 import Aim.Algebra.Theorems.BinaryOperation
+import Aim.Algebra.Arithmetic.ArithmeticAggregator
 import Aim.Algebra.Theorems.Ordered
 import Aim.Algebra.Theorems.OrderedField.Satisfies.SatisfiesAggregator
 
@@ -49,7 +50,7 @@ instance : Aim.CommSemiring M where
   mul_zero := Nat.mul_zero
 
 -- The `+` inside the bundle is the `+` that `M` already had.
-example (a b : M) : (Aim.AddSemigroup.toAdd.add a b : M) = a + b := by
+example (a b : M) : (Aim.AddAssocMagma.toAdd.add a b : M) = a + b := by
   rfl
 
 -- ## A bundle supplies each of its laws
@@ -199,7 +200,7 @@ example {F : Type u} [Aim.OrderedField F] : Aim.AddGroup F :=
 
 -- The `+`, the `0` and the `-a` of the group are the field's own.
 example {F : Type u} [inst : Aim.Field F] :
-    (inferInstance : Aim.AddCommGroup F).toAddGroup.toAddMonoid.toAddSemigroup.toAdd
+    (inferInstance : Aim.AddCommGroup F).toAddGroup.toAddMonoid.toAddAssocMagma.toAdd
       = inst.toAdd := by
   rfl
 
@@ -462,7 +463,7 @@ example {X : Type u} [Aim.CommRing X] (a b : X) : a - b = a + -b := by
 
 -- The ring of a field has the field's own `+` and `*`.
 example {F : Type u} [inst : Aim.Field F] :
-    (inferInstance : Aim.CommRing F).toCommSemiring.toCommMonoid.toMonoid.toSemigroup.toMul
+    (inferInstance : Aim.CommRing F).toCommSemiring.toCommMonoid.toMonoid.toAssocMagma.toMul
       = inst.toMul := by
   rfl
 
@@ -593,3 +594,312 @@ example {F : Type u} [Aim.OrderedField F] (f : F → F)
   push_neg at h
   guard_hyp h : ∃ ε : F, 0 < ε ∧ ∀ δ : F, 0 < δ → ∃ x : F, x < δ ∧ ε ≤ f x
   exact h
+
+-- ## The ladder of structures of one operation (Bourbaki's names)
+
+-- Each structure gives every one below it, with no instance written.
+example {X : Type u} [Aim.AddCommAssocMagma X] : Aim.AddAssocMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.AddCommAssocMagma X] : Aim.AddCommMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.AddMonoid X] : Aim.AddAssocMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.AddMonoid X] : Aim.AddUnitalMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.AddCommMonoid X] : Aim.AddCommAssocMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.AddCommMonoid X] : Aim.AddCommMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.AddCommGroup X] : Aim.AddUnitalMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.AddCommGroup X] : Aim.AddCommAssocMagma X := by
+    exact inferInstance
+example {F : Type u} [Aim.Field F] : Aim.AddUnitalMagma F := by
+    exact inferInstance
+example {F : Type u} [Aim.Field F] : Aim.AddCommMagma F := by
+    exact inferInstance
+example {X : Type u} [Aim.CommAssocMagma X] : Aim.AssocMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.CommAssocMagma X] : Aim.CommMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.Monoid X] : Aim.UnitalMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.CommMonoid X] : Aim.CommAssocMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.CommMonoid X] : Aim.CommMagma X := by
+    exact inferInstance
+
+-- The paths through the ladder reach one `+`, one `0`, one `*` and one `1`.
+example {X : Type u} [inst : Aim.AddCommMonoid X] :
+    inst.toAddMonoid.toAddAssocMagma.toAdd
+      = inst.toAddCommAssocMagma.toAddCommMagma.toAdd := by
+    rfl
+
+example {X : Type u} [inst : Aim.AddCommMonoid X] :
+    inst.toAddMonoid.toAddAssocMagma.toAdd
+      = inst.toAddMonoid.toAddUnitalMagma.toAdd := by
+    rfl
+
+example {X : Type u} [inst : Aim.AddCommMonoid X] :
+    inst.toAddCommAssocMagma.toAddAssocMagma
+      = inst.toAddMonoid.toAddAssocMagma := by
+    rfl
+
+example {X : Type u} [inst : Aim.CommMonoid X] :
+    inst.toMonoid.toAssocMagma.toMul
+      = inst.toCommAssocMagma.toCommMagma.toMul := by
+    rfl
+
+example {X : Type u} [inst : Aim.CommMonoid X] :
+    inst.toMonoid.toAssocMagma.toMul
+      = inst.toMonoid.toUnitalMagma.toMul := by
+    rfl
+
+-- Mathlib's name and Bourbaki's name are one class.
+example {X : Type u} : Aim.AddSemigroup X = Aim.AddAssocMagma X := by
+    rfl
+example {X : Type u} : Aim.AddCommSemigroup X = Aim.AddCommAssocMagma X := by
+    rfl
+example {X : Type u} : Aim.AddZeroClass X = Aim.AddUnitalMagma X := by
+    rfl
+example {X : Type u} : Aim.Semigroup X = Aim.AssocMagma X := by
+    rfl
+example {X : Type u} : Aim.CommSemigroup X = Aim.CommAssocMagma X := by
+    rfl
+example {X : Type u} : Aim.MulOneClass X = Aim.UnitalMagma X := by
+    rfl
+
+-- A binder under either name supplies the other.
+example {X : Type u} [Aim.AddSemigroup X] : Aim.AddAssocMagma X := by
+    exact inferInstance
+example {X : Type u} [Aim.AddUnitalMagma X] : Aim.AddZeroClass X := by
+    exact inferInstance
+example {X : Type u} [Aim.AddCommMonoid X] : Aim.AddCommSemigroup X := by
+    exact inferInstance
+example {X : Type u} [Aim.Monoid X] : Aim.MulOneClass X := by
+    exact inferInstance
+
+-- A unital magma is Bourbaki's: its tuple `(X, 0, +)` is unital. A monoid's
+-- tuple is a monoid.
+example {X : Type u} [Aim.AddUnitalMagma X] : (Aim.additivePointedMagma X).IsUnital := by
+    have zero_is_identity : (Aim.addition X).IsIdentity 0 :=
+        Aim.isIdentity_zero_iff.mpr ⟨inferInstance, inferInstance⟩
+    exact zero_is_identity
+
+example {X : Type u} [Aim.AddMonoid X] : (Aim.additivePointedMagma X).IsMonoid := by
+    have addition_associative : (Aim.addition X).Associative :=
+        Aim.isAddAssoc_iff.mp inferInstance
+    have zero_is_identity : (Aim.addition X).IsIdentity 0 :=
+        Aim.isIdentity_zero_iff.mpr ⟨inferInstance, inferInstance⟩
+    exact ⟨addition_associative, zero_is_identity⟩
+
+-- A lemma stated for a weak structure applies to every stronger one.
+-- A unital magma: `zero_unique`, with no associativity assumed.
+example {M : Type u} [Aim.AddUnitalMagma M] (z : M) (h : ∀ x, z + x = x) : z = 0 := by
+    exact Aim.zero_unique z h
+
+example {G : Type u} [Aim.AddCommGroup G] (z : G) (h : ∀ x, x + z = x) : z = 0 := by
+    exact Aim.zero_unique_right z h
+
+example {F : Type u} [Aim.Field F] (z : F) (h : ∀ x, z + x = x) : z = 0 := by
+    exact Aim.zero_unique z h
+
+example {M : Type u} [Aim.AddUnitalMagma M] {e : M}
+    (e_identity : (Aim.addition M).IsIdentity e) : e = 0 := by
+    exact Aim.eq_zero_of_isIdentity e_identity
+
+-- A commutative magma: `add_eq_iff_swap`, with no associativity assumed.
+example {M : Type u} [Aim.AddCommMagma M] (a b c : M) : a + b = c ↔ b + a = c := by
+    exact Aim.add_eq_iff_swap a b c
+
+example {F : Type u} [Aim.Field F] (a b c : F) : a + b = c ↔ b + a = c := by
+    exact Aim.add_eq_iff_swap a b c
+
+-- A commutative associative magma: the lemmas that rearrange a sum.
+example {M : Type u} [Aim.AddCommAssocMagma M] (a b c : M) :
+    a + b + c = c + (b + a) := by
+    exact Aim.add_add_rev a b c
+
+example {F : Type u} [Aim.Field F] (a b c : F) : a + b + c = c + (b + a) := by
+    exact Aim.add_add_rev a b c
+
+-- A commutative group: the lemma with negation.
+example {G : Type u} [Aim.AddCommGroup G] (a b : G) : a + (b + -a) = b := by
+    exact Aim.add_neg_cancel_comm_assoc a b
+
+example {F : Type u} [Aim.Field F] (a b : F) : a + (b + -a) = b := by
+    exact Aim.add_neg_cancel_comm_assoc a b
+
+-- Cancellation is a property beside the ladder.
+example {M : Type u} [Aim.AddMonoid M] [Aim.IsAddLeftCancel M] (a b c : M)
+    (sums_equal : a + b = a + c) : b = c := by
+    exact Aim.add_left_cancel a b c sums_equal
+
+-- A type with the laws listed has a lemma once it has the certificate.
+example {P : Type u} [Add P] [Aim.IsAddAssoc P] [Aim.IsAddComm P] (a b c : P) :
+    a + b + c = c + (b + a) := by
+    letI : Aim.AddCommAssocMagma P := { }
+    exact Aim.add_add_rev a b c
+
+example {P : Type u} [Add P] [Zero P] [Aim.IsZeroAdd P] [Aim.IsAddZero P] (z : P)
+    (h : ∀ x, z + x = x) : z = 0 := by
+    letI : Aim.AddUnitalMagma P := { }
+    exact Aim.zero_unique z h
+
+-- ## The same for `*`: the derived lemmas of `Arithmetic/Multiplication`
+
+-- A unital magma: the identity of multiplication is unique.
+example {M : Type u} [Aim.UnitalMagma M] {e : M}
+    (e_identity : (Aim.multiplication M).IsIdentity e) : e = 1 := by
+    exact Aim.eq_one_of_isIdentity e_identity
+
+example {F : Type u} [Aim.Field F] {e : F}
+    (e_identity : (Aim.multiplication F).IsIdentity e) : e = 1 := by
+    exact Aim.eq_one_of_isIdentity e_identity
+
+-- A unital magma's tuple `(X, 1, *)` is unital.
+example {X : Type u} [Aim.UnitalMagma X] : (Aim.multiplicativePointedMagma X).IsUnital := by
+    have one_is_identity : (Aim.multiplication X).IsIdentity 1 :=
+        Aim.isIdentity_one_iff.mpr ⟨inferInstance, inferInstance⟩
+    exact one_is_identity
+
+-- A magma with zero: the absorbing element is unique.
+example {M : Type u} [Aim.MagmaWithZero M] {z : M}
+    (z_absorbing : (Aim.multiplication M).IsAbsorbing z) : z = 0 := by
+    exact Aim.eq_zero_of_isAbsorbing z_absorbing
+
+example {F : Type u} [Aim.Field F] {z : F}
+    (z_absorbing : (Aim.multiplication F).IsAbsorbing z) : z = 0 := by
+    exact Aim.eq_zero_of_isAbsorbing z_absorbing
+
+example {F : Type u} [Aim.Field F] : ¬ (Aim.multiplication F).IsAbsorbing 1 := by
+    exact Aim.not_isAbsorbing_one
+
+-- A commutative semiring, a commutative ring and a field are magmas with
+-- zero, with no instance written, and Mathlib's name is the same class.
+example {X : Type u} [Aim.CommSemiring X] : Aim.MagmaWithZero X := by
+    exact inferInstance
+
+example {X : Type u} [Aim.CommRing X] : Aim.MagmaWithZero X := by
+    exact inferInstance
+
+example {F : Type u} [Aim.Field F] : Aim.MagmaWithZero F := by
+    exact inferInstance
+
+example {X : Type u} : Aim.MulZeroClass X = Aim.MagmaWithZero X := by
+    rfl
+
+-- The paths through a commutative semiring reach one `*` and one `0`.
+example {X : Type u} [inst : Aim.CommSemiring X] :
+    inst.toMagmaWithZero.toMul = inst.toCommMonoid.toMonoid.toAssocMagma.toMul := by
+    rfl
+
+example {X : Type u} [inst : Aim.CommSemiring X] :
+    inst.toMagmaWithZero.toZero
+      = inst.toAddCommMonoid.toAddMonoid.toAddUnitalMagma.toZero := by
+    rfl
+
+-- A type that lists the two sides has the lemma once it has the certificate.
+example {P : Type u} [Zero P] [Mul P] [Aim.IsZeroMul P] [Aim.IsMulZero P] {z : P}
+    (z_absorbing : (Aim.multiplication P).IsAbsorbing z) : z = 0 := by
+    letI : Aim.MagmaWithZero P := { }
+    exact Aim.eq_zero_of_isAbsorbing z_absorbing
+
+-- ## The lemmas of `Theorems/Operation.lean`, each at its structure
+
+-- A group written `+`, with no commutativity assumed.
+example {G : Type u} [Aim.AddGroup G] (x : G) : x - x = 0 := by
+    exact Aim.sub_self x
+
+example {G : Type u} [Aim.AddGroup G] (x y : G) : -(x + y) = -y + -x := by
+    exact Aim.neg_add_rev x y
+
+example {G : Type u} [Aim.AddGroup G] (x y : G) : x - y = 0 ↔ x = y := by
+    exact Aim.sub_eq_zero x y
+
+example {G : Type u} [Aim.AddGroup G] (x y : G) : x - y + y = x := by
+    exact Aim.sub_add_cancel x y
+
+-- A commutative group written `+`: the lemmas that swap two summands, and
+-- every lemma of a group.
+example {G : Type u} [Aim.AddCommGroup G] (x y z : G) : x - y - z = x - (y + z) := by
+    exact Aim.sub_sub x y z
+
+example {G : Type u} [Aim.AddCommGroup G] (x : G) : -(-x) = x := by
+    exact Aim.neg_neg x
+
+example {G : Type u} [Aim.AddCommGroup G] (x : G) : x - x = 0 := by
+    exact Aim.sub_self x
+
+-- A field has them all, and its `-` is the group's.
+example {F : Type u} [Aim.Field F] (x y : F) : x - y + y = x := by
+    exact Aim.sub_add_cancel x y
+
+example {F : Type u} [Aim.Field F] (x y z : F) : x - y - z = x - (y + z) := by
+    exact Aim.sub_sub x y z
+
+example {F : Type u} [Aim.Field F] (x y : F) : x - y = x + -y := by
+    rfl
+
+-- A unital magma written `*`.
+example {M : Type u} [Aim.UnitalMagma M] (e : M) (h : ∀ x, x * e = x) : e = 1 := by
+    exact Aim.one_unique e h
+
+example {M : Type u} [Aim.UnitalMagma M] (e : M) (h : ∀ x, e * x = x) : e = 1 := by
+    exact Aim.one_unique_left e h
+
+-- A commutative group with zero.
+example {G : Type u} [Aim.CommGroupWithZero G] (x y z : G) (x_ne_zero : x ≠ 0)
+    (products_equal : x * y = x * z) : y = z := by
+    exact Aim.mul_left_cancel₀ x y z x_ne_zero products_equal
+
+example {G : Type u} [Aim.CommGroupWithZero G] (x : G) (x_ne_zero : x ≠ 0) :
+    x⁻¹ * x = 1 := by
+    exact Aim.inv_mul_cancel₀ x x_ne_zero
+
+-- It is a commutative monoid and a magma with zero, with no instance
+-- written, and its two paths reach one `*`.
+example {G : Type u} [Aim.CommGroupWithZero G] : Aim.CommMonoid G := by
+    exact inferInstance
+
+example {G : Type u} [Aim.CommGroupWithZero G] : Aim.MagmaWithZero G := by
+    exact inferInstance
+
+example {G : Type u} [inst : Aim.CommGroupWithZero G] :
+    inst.toCommMonoid.toMonoid.toAssocMagma.toMul = inst.toMagmaWithZero.toMul := by
+    rfl
+
+-- A lemma of `a / b` asks for the division beside it.
+example {G : Type u} [Aim.CommGroupWithZero G] [Div G] [Aim.IsDivEqMulInv G]
+    (x y : G) (y_ne_zero : y ≠ 0) : x * y / y = x := by
+    exact Aim.mul_div_cancel_right₀ x y y_ne_zero
+
+-- A field is one. Its `*`, `0`, `1` and inverse are the field's own, and
+-- its `/` is `a * b⁻¹`.
+example {F : Type u} [Aim.Field F] : Aim.CommGroupWithZero F := by
+    exact inferInstance
+
+example {F : Type u} [inst : Aim.Field F] :
+    (inferInstance : Aim.CommGroupWithZero F).toInv = inst.toInv := by
+    rfl
+
+example {F : Type u} [inst : Aim.Field F] :
+    (inferInstance : Aim.CommGroupWithZero F).toMagmaWithZero.toZero = inst.toZero := by
+    rfl
+
+example {F : Type u} [Aim.Field F] (x y z : F) (x_ne_zero : x ≠ 0)
+    (products_equal : x * y = x * z) : y = z := by
+    exact Aim.mul_left_cancel₀ x y z x_ne_zero products_equal
+
+example {F : Type u} [Aim.Field F] (x y : F) (y_ne_zero : y ≠ 0) : x * y / y = x := by
+    exact Aim.mul_div_cancel_right₀ x y y_ne_zero
+
+example {F : Type u} [Aim.Field F] (x : F) (x_ne_zero : x ≠ 0) : x⁻¹ * x = 1 := by
+    exact Aim.inv_mul_cancel₀ x x_ne_zero
+
+-- A type that lists the laws of an abelian group has a lemma once it has
+-- the certificate.
+example {P : Type u} [Add P] [Zero P] [Neg P] [Aim.IsAddAssoc P] [Aim.IsAddComm P]
+    [Aim.IsZeroAdd P] [Aim.IsAddNegCancel P] (x y : P) : -(x + y) = -y + -x := by
+    letI : Aim.AddCommGroup P := { }
+    exact Aim.neg_add_rev x y

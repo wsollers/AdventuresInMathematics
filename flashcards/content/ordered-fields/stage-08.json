@@ -9,7 +9,7 @@
     "back": "Additive commutativity and the left additive identity axiom: $x+0=0+x=x$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Basic.lean",
       "declaration": "add_zero"
     },
     "prerequisites": [
@@ -30,7 +30,7 @@
     "back": "$x+0=0+x=x$; use commutativity then left identity.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Basic.lean",
       "declaration": "add_zero"
     },
     "prerequisites": [
@@ -135,7 +135,7 @@
     "back": "Apply congruence to add $-x$ on both sides, then use associativity, the inverse law, and the additive identity.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Cancellation.lean",
       "declaration": "add_left_cancel"
     },
     "prerequisites": [
@@ -156,7 +156,7 @@
     "back": "From $x+y=x+z$, add $-x$ to both sides; reassociate and simplify to $y=z$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Cancellation.lean",
       "declaration": "add_left_cancel"
     },
     "prerequisites": [
@@ -467,7 +467,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Basic.lean",
       "declaration": "zero_add"
     },
     "prerequisites": [
@@ -489,7 +489,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Basic.lean",
       "declaration": "zero_add"
     },
     "prerequisites": [
@@ -512,7 +512,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Basic.lean",
       "declaration": "zero_unique"
     },
     "prerequisites": [
@@ -534,7 +534,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Basic.lean",
       "declaration": "zero_unique"
     },
     "prerequisites": [
@@ -557,7 +557,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Basic.lean",
       "declaration": "zero_unique_right"
     },
     "prerequisites": [
@@ -579,7 +579,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Basic.lean",
       "declaration": "zero_unique_right"
     },
     "prerequisites": [
@@ -692,7 +692,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Cancellation.lean",
       "declaration": "add_right_cancel"
     },
     "prerequisites": [
@@ -714,7 +714,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Cancellation.lean",
       "declaration": "add_right_cancel"
     },
     "prerequisites": [
@@ -2357,7 +2357,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_le_add_left"
     },
     "prerequisites": [
@@ -2379,7 +2379,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_le_add_left"
     },
     "prerequisites": [
@@ -2402,7 +2402,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_le_add_right"
     },
     "prerequisites": [
@@ -2424,7 +2424,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_le_add_right"
     },
     "prerequisites": [
@@ -2447,7 +2447,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "le_of_add_le_add_right"
     },
     "prerequisites": [
@@ -2469,7 +2469,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "le_of_add_le_add_right"
     },
     "prerequisites": [
@@ -2492,7 +2492,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "le_of_add_le_add_left"
     },
     "prerequisites": [
@@ -2514,7 +2514,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "le_of_add_le_add_left"
     },
     "prerequisites": [
@@ -2537,7 +2537,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_le_add"
     },
     "prerequisites": [
@@ -2559,7 +2559,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_le_add"
     },
     "prerequisites": [
@@ -2582,7 +2582,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_lt_add_left"
     },
     "prerequisites": [
@@ -2604,7 +2604,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_lt_add_left"
     },
     "prerequisites": [
@@ -2627,7 +2627,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_lt_add_right"
     },
     "prerequisites": [
@@ -2649,7 +2649,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_lt_add_right"
     },
     "prerequisites": [
@@ -2672,7 +2672,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "lt_of_add_lt_add_right"
     },
     "prerequisites": [
@@ -2694,7 +2694,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "lt_of_add_lt_add_right"
     },
     "prerequisites": [
@@ -2717,7 +2717,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "lt_of_add_lt_add_left"
     },
     "prerequisites": [
@@ -2739,7 +2739,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "lt_of_add_lt_add_left"
     },
     "prerequisites": [
@@ -2762,7 +2762,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_lt_add"
     },
     "prerequisites": [
@@ -2784,7 +2784,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean",
+      "lean": "Aim/Algebra/Arithmetic/Addition/Order.lean",
       "declaration": "add_lt_add"
     },
     "prerequisites": [

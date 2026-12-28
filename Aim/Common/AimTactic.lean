@@ -465,7 +465,7 @@ in the goal or `at h`: `a + c ≤ a + b` becomes `c ≤ b`.
 `a ≤ a + b` becomes `0 ≤ b`, and `b + a < a` becomes `b < 0`.
 
 It uses the rules tagged `aim_order_cancel`. In a file that imports no
-`Rules.lean` it cites the four lemmas of `Addition/Addition.lean` itself:
+`Rules.lean` it cites the four lemmas of `Arithmetic/Addition/Order.lean` itself:
 `add_le_add_iff_left`, `add_le_add_iff_right`, `add_lt_add_iff_left`,
 `add_lt_add_iff_right`. Cancelling needs no negation, so it works in an
 `AddCancelCommMonoid`, where nothing can be subtracted. -/

@@ -32243,3 +32243,643 @@ has the question worth asking and what the notes already say about it.
 and inclusion." Three entries, so thirteen in all. A cover is an inclusion
 into a union, `S ⊆ ⋃₀ C`, which is why the three belong together. "Subset" and
 "inclusion" are the same relation ⊆; the interplay is between ⊆ and ∈.
+
+### Q639. Where addition is defined, and the four layers (27 December 2026)
+
+**His words.** "I want the bourbaki laws hooked up to generic * operation.
+Then in arightmetic we define the various operations like addition. But this
+is a genric addition. then we have addition on N which proves that it 's
+addition satisfies things. the generic addition is used in the magma with
+certain properties and elements attached to it." And of the first attempt, by
+another model: "the other model didn't quite undertsand. it was close tho."
+
+**The four layers.**
+
+| Layer | Where | What it has |
+|---|---|---|
+| 1. Laws of one operation | `Aim/Algebra/Operations/`, `Aim/Algebra/Elements/` | a law of any `op`, with no `+` and no `*` |
+| 2. The generic operation | `Aim/Algebra/Arithmetic/Addition/Addition.lean` | `addition X`, for any type that has `+` |
+| 3. The magma | `Aim/Algebra/Structures/PointedMagmaData.lean` | the tuple `(X, e, ⋆)` and its certificates |
+| 4. A number system | `NaturalNumbers/Satisfies/NaturalNumberAddition.lean` | the proof that `addition N` has the laws |
+
+**What the first attempt had wrong.**
+
+- `addition X` and `multiplication X` were defined in layer 1, in
+  `Operations/Interface/BinaryOperation.lean`. Layer 2 had only the theorems
+  about them.
+- Ten theorem files of layer 1 imported `Laws/Operation.lean`, the classes
+  of `+` and `*`. A theorem about any `op` could have used a class of `+`.
+- `isCancellable_iff`, a statement about `+`, was in `Elements/`.
+- The laws of the whole operation were in two places: `Cancellative` in
+  `Elements/`, `Associative` in `Operations/`.
+
+**What it had right.** The lemmas of `+` moved to `Arithmetic/Addition/` with
+no proof lost, and the build and the tests passed.
+
+**Changed.** The two definitions are in `Arithmetic/`, one folder each, with
+the theorems that say a class is a law of the operation (`Properties.lean`).
+Layer 1 imports `Operations/Interface/Properties.lean` and nothing about `+`.
+The laws of the whole operation (`Associative`, `Commutative`, `HasIdentity`,
+`Cancellative`, `IsInverseOperation`) are in that one file. A predicate about
+one element stays in `Elements/`.
+
+**Not done.** Layer 3 does not use layer 2. No tuple is built from
+`addition X` for a general `X`. `naturalAdditiveMonoid N` writes its law as
+`(· + ·)`, the declaration agreed on 26 December 2026. The two are equal by
+definition, so nothing is false. It is his decision whether to write a
+generic tuple `(X, 0, addition X)`.
+
+**Also open.** Two files of `Arithmetic/Addition/` still have lemmas that
+assume negation: `Cancellation.lean` (cancellation derived from `-x`) and
+`Rules.lean`. `add_left_inj` (open, assumes negation) and
+`add_eq_add_iff_right` (proved, assumes only cancellation) say the same
+thing. The design sketch `architecture/sketches/Star.lean` does not compile:
+it declares four names the library now has.
+
+**Status.** Layers 1, 2 and 4 in place. `lake build`, the 28 test files and
+the conventions check pass. The first attempt added 28 statements with open
+proofs; they are learner exercises.
+
+### Q640. The magma built from the generic addition (27 December 2026)
+
+**His choice.** Of the three ways to close the gap in Q639, "Generic tuple":
+define `(X, 0, addition X)` in `Arithmetic/Addition` and make the tuple of
+`N` a case of it.
+
+**Built.**
+
+| Name | It is | File |
+|---|---|---|
+| `additivePointedMagma X` | `(X, 0, addition X)`, for any `X` with `0` and `+` | `Arithmetic/Addition/PointedMagma.lean` |
+| `multiplicativePointedMagma X` | `(X, 1, multiplication X)`, for any `X` with `1` and `*` | `Arithmetic/Multiplication/PointedMagma.lean` |
+| `naturalAdditiveMonoid N` | `additivePointedMagma N` | `Satisfies/AddCancelCommMonoid.lean` |
+| `naturalMultiplicativeMonoid N` | `multiplicativePointedMagma N` | `Satisfies/CommMonoid.lean` |
+
+**Why "pointed magma" and not "monoid" in the generic name.** Nothing is
+asked of `0` or `+`, so `(X, 0, addition X)` is a pointed magma for every
+`X`. It is a monoid only where `X` has the laws. For `N` the laws are proved,
+so the name `naturalAdditiveMonoid` is kept.
+
+**What it buys.** The law of the tuple of `N` is now `addition N` itself. So
+`(naturalAdditiveMonoid N).IsCommutative` and `(addition N).Commutative` are
+one statement, by `rfl`, and the theorems of
+`Satisfies/NaturalNumberAddition.lean` are statements about the tuple.
+
+**Multiplication.** He asked for addition. The twin for `*` was added with
+it, on his word of 26 December 2026 that multiplication stays level with
+addition (Q620).
+
+**Status.** Definitions only. No theorem about the generic tuples is stated.
+`lake build` passes, and five checks in `tests/NaturalNumbers.lean` pass by
+`rfl`.
+
+### Q641. Should an addition lemma name the magma it works over? (27 December 2026)
+
+**His question.** Of `add_add_add_comm`, stated with
+`[Add R] [IsAddAssoc R] [IsAddComm R]`: "the individual addition thms should
+be stated in terms of the magma it is working over ... This would require an
+additive associative commutative magma. Is the current definition sufficient
+or should we take that next step".
+
+**The name.** An associative commutative magma is a commutative semigroup.
+Mathlib states this lemma for `[AddCommSemigroup G]`.
+
+**Is the current definition sufficient?** No, in two ways.
+
+- `additivePointedMagma X` is a value, the tuple `(X, 0, addition X)`. A
+  lemma stated over it speaks of `M.op x y`, and `rw` does not find that in
+  a goal written `x + y`. It also needs a `0` that this lemma does not use.
+- The classes in `Structures/Monoid.lean` have no commutative semigroup. The
+  lowest class with both laws is `AddCommMonoid`, which asks for `0`.
+
+**Four ways to state it, each compiled in a scratch file.**
+
+| Way | Binder | N and a field | A type with `+` and no `0` | `rw` in a goal with `+` |
+|---|---|---|---|---|
+| today | `[Add R] [IsAddAssoc R] [IsAddComm R]` | yes | yes | yes |
+| existing rung | `[AddCommMonoid R]` | yes | refused | yes |
+| new rung | `[AddCommSemigroup R]` | yes | yes | yes |
+| over the tuple | `(M : PointedMagmaData)` and two certificates | needs a `0`, and help with types | cannot be formed | fails |
+
+**Already agreed, and not yet done.** The design of 15 December 2026
+(ALG-005) says a derived lemma asks for its rung, and gives
+`add_left_comm` asks `[AddCommMonoid X]` as its example. Step 4 changed the
+lemmas of `Addition/` and `Subtraction/` and left `Operation.lean`. So the
+step he describes is the rest of step 4.
+
+**The answer.** Take the step, with a class and not with the tuple. The
+tuple shows the structure as data; the class is what a lemma can ask for.
+The one choice is the rung: `AddCommMonoid`, which exists and is the coarse
+ladder agreed on 15 December, or a new `AddCommSemigroup`, which is exact
+and is Mathlib's binder. The counting numbers (Landau, base 1) have `+` and
+no `0`, so only the second would reach them.
+
+**Status.** Answered. No Lean changed. His to decide: which rung, and
+whether the binders of his open exercises change.
+
+### Q642. `AddCommSemigroup`, and four lemmas that ask for it (27 December 2026)
+
+**His choice.** Of the four answers to Q641: "Add AddCommSemigroup. Add the
+class and restate the four lemmas of Basic.lean with it".
+
+**The class.** In `Aim/Algebra/Structures/Monoid.lean`:
+
+```lean
+class AddCommSemigroup (X : Type u)
+    extends AddSemigroup X, IsAddComm X
+```
+
+It has `+`, associativity and commutativity, and no zero.
+
+**How a commutative monoid gets it.** `AddCommMonoid` extends `AddMonoid` and
+`IsAddComm`, and not this class. One instance says a commutative monoid is a
+commutative semigroup. The class `AddCommMonoid` itself was left alone, so
+the checks in `tests/Algebra.lean` that compare the paths through the
+bundles still pass.
+
+**The four lemmas.** Each had `[Add R] [IsAddAssoc R] [IsAddComm R]` and now
+has `[AddCommSemigroup R]`:
+
+| Lemma | Statement | Proof |
+|---|---|---|
+| `add_add_rev` | `a + b + c = c + (b + a)` | written, unchanged (`ac_rfl`) |
+| `add_left_comm` | `x + (y + z) = y + (x + z)` | open |
+| `add_right_comm` | `x + y + z = x + z + y` | open |
+| `add_add_add_comm` | `x + y + (z + w) = x + z + (y + w)` | open |
+
+**In a proof.** Nothing changes. `rw [add_comm]` and
+`rw [IsAddAssoc.add_assoc]` still work under `[AddCommSemigroup R]`: Lean
+finds each law inside the bundle.
+
+**A type with the laws and no certificate.** It is refused until it has one.
+The line is `letI : AddCommSemigroup P := { }`, or an instance.
+
+**Not changed.** The laws themselves (`add_assoc`, `add_comm`, `add_zero`,
+`zero_add`) still ask for their own class. `zero_unique`, the cancellation
+lemmas and the lemmas of `Operation.lean` still list their laws.
+
+**Status.** Built. `lake build` passes, and the natural numbers, a field and
+a type with no zero reach `add_add_rev` in the tests.
+
+### Q643. The rest of Basic and Cancellation, each by its structure (27 December 2026)
+
+**His word.** "Restate the rest of Basic.lean and Cancellation.lean; leave
+Operation.lean".
+
+**The rule used.** A lemma that needs one law asks for the magma and that
+law. `Add R` is the magma, and a law class is one property of it. A lemma
+that needs two or more laws asks for the bundle that has them.
+
+**Changed.**
+
+| Lemma | Before | Now | Proof |
+|---|---|---|---|
+| `zero_unique` | left identity and commutativity | `[Add R] [Zero R] [IsAddZero R]` | written, unchanged |
+| `zero_unique_right` | left identity and commutativity | `[Add R] [Zero R] [IsZeroAdd R]` | written, unchanged |
+| `add_left_inj` | seven classes of an abelian group | `[Add R] [IsAddRightCancel R]` | open |
+| `add_right_inj` | seven classes of an abelian group | `[Add R] [IsAddLeftCancel R]` | open |
+
+**Why `zero_unique` asks for the right identity.** Its hypothesis says `z`
+acts as a left identity. Putting `x = 0` gives `z + 0 = 0`, and `z + 0 = z`
+is the right identity law. So it is the theorem "a left identity and a right
+identity are equal", with `0` as the right one. Commutativity was there only
+to get `add_zero` from `zero_add`. The flashcard already said "Right additive
+identity; substitution at zero".
+
+**Why `add_left_inj` needs no negation.** The statement
+`y + x = z + x ↔ y = z` is cancellation on the right, and the other direction
+is substitution. Negation was one way to prove cancellation. The natural
+numbers prove it by induction and now have the lemma too.
+
+**Left as they were.**
+
+- The laws: `add_assoc`, `add_comm`, `add_zero`, `zero_add`,
+  `add_left_cancel`, `add_right_cancel`. Each asks for its own class.
+- `add_eq_iff_swap`, `add_eq_add_iff_right`, `add_eq_add_iff_left`. Each
+  already asked for the magma and one law.
+- The three derivations: `add_zero_of_add_comm`,
+  `add_left_cancel_of_add_neg`, `add_right_cancel_of_add_neg`. Each proves a
+  law from other laws and feeds an instance, so it lists what its proof uses.
+
+**A duplicate to know about.** `add_left_inj` (open) and
+`add_eq_add_iff_right` (proved) now have the same statement and the same
+binder; only the names and which arguments are explicit differ. The same
+holds for `add_right_inj` and `add_eq_add_iff_left`.
+
+**Status.** Built. `lake build` passes; the tests, the conventions check and
+the flashcard validator pass.
+
+### Q644. How Lean and Bourbaki name the structure a theorem works over (27 December 2026)
+
+**His words.** "We should focus on operations on structures. We should use
+the weakest structure that we can to prove something when we are doing the
+buildout. We should focus on how bourbaki develops things. I think though we
+run into a combinatorial explosion without proper polymorphism ... I am not
+sure that [Zero] [Add] [IsAddZero] captures things as well as
+[AdditiveMagmaWithIdentity] or what ever we go with. I guess we should focus
+on: How does Lean handle this, and how does Bourbaki handle this".
+
+**Status.** Answered. Nothing built. The ladder below was tested in a
+scratch file only.
+
+**Bourbaki** (Algebra I, Chapter I; pages read in his copy).
+
+| Structure | Where |
+|---|---|
+| magma: a set with a law of composition | §1, no. 1, Definition 1, p. 1 |
+| associative magma | §1, no. 3, p. 4 |
+| commutative magma | §1, no. 5, Definition 8, p. 7 |
+| unital magma: a magma with an identity element | §2, no. 1, Definition 2, p. 12 |
+| monoid: an associative unital magma | §2, no. 1, Definition 2, p. 12 |
+
+- The general arguments of §1 to §3 are written for an arbitrary law `⊤`.
+  `+` and `.` are two ways of writing a law (p. 1). So each theorem is proved
+  once, and no theorem is repeated for `+` and `*`.
+- A theorem names its structure in words: "Let E be an associative magma"
+  (Proposition 2, p. 7). Adjectives combine freely, so no list of
+  combinations is needed.
+- The identity element is two-sided (§2, no. 1, Definition 1, p. 12). The
+  uniqueness proof is one line: two identities `e`, `e'` give
+  `e = e ⊤ e' = e'`.
+- A commutative monoid is written additively as a general rule (§2, no. 8,
+  p. 23).
+
+**Lean core.** Laws are classes on the operation itself:
+`Std.Associative op`, `Std.Commutative op`, `Std.LawfulIdentity op o`
+(`Init/Core.lean`). This is Bourbaki's `⊤` form, and `ac_rfl` reads these.
+The project's `op.Associative` is the same idea written as a definition.
+
+**Mathlib** (`Mathlib/Algebra/Group/Defs.lean`, the copy pinned under
+`validation/mathlib`).
+
+| Bourbaki | Mathlib, additive | Built from |
+|---|---|---|
+| magma | `Add` | |
+| commutative magma | `AddCommMagma` | `Add` |
+| associative magma | `AddSemigroup` | `Add` |
+| commutative associative magma | `AddCommSemigroup` | `AddSemigroup`, `AddCommMagma` |
+| unital magma | `AddZeroClass` | `AddZero` (the data `0` and `+`) |
+| monoid | `AddMonoid` | `AddSemigroup`, `AddZeroClass` |
+| commutative monoid | `AddCommMonoid` | `AddMonoid`, `AddCommSemigroup` |
+| cancellation | `IsLeftCancelAdd`, `IsRightCancelAdd`, `IsCancelAdd` | a property over `[Add G]` |
+
+- A lemma opens with one binder naming the weakest structure:
+  `[CommSemigroup G]` for `mul_left_comm` and `mul_mul_mul_comm`,
+  `[CommMagma G]` for `mul_comm`, `[MulOneClass M]` for `one_mul`.
+- Three things keep the count down.
+  1. `extends` makes every higher structure an instance of each lower one,
+     so a lemma stated low applies to everything above it. This is the
+     polymorphism.
+  2. A property that cuts across the ladder is a separate class beside it,
+     so a lemma can ask `[Monoid M] [IsLeftCancelMul M]`. Then n structures
+     and m properties need n + m classes, not n times m.
+  3. `to_additive` writes the `+` copy of each `*` lemma.
+- Mathlib has no structure for a left identity alone. Its weakest is the
+  two-sided `MulOneClass`.
+
+**The count.** Three laws (associative, commutative, unital) give eight
+combinations. Bourbaki can say all eight. Mathlib names seven. Adding
+negation gives group and commutative group. Cancellation stays a property
+beside the ladder. So one notation needs about nine classes.
+
+**Where the project stands.** Between the two.
+
+- It has Bourbaki's form: the laws on an arbitrary `op`.
+- It has Mathlib's form in part: `AddSemigroup`, `AddCommSemigroup`,
+  `AddMonoid`, `AddCommMonoid`, `AddCancelCommMonoid`.
+- Missing: the commutative magma and the unital magma. `AddCommMonoid` does
+  not extend `AddCommSemigroup`; an instance joins them.
+- No `to_additive`. The `+` and `*` copies are written twice, as intended
+  ([[duplication-for-learning]]).
+
+**On his example.** A named class is what both sources do for a two-sided
+identity: Bourbaki's unital magma, Mathlib's `AddZeroClass`. Neither names a
+structure with a one-sided identity. So `zero_unique`, restated in Q643 with
+`[Add R] [Zero R] [IsAddZero R]`, is weaker than either source goes. In
+Bourbaki's form it is a statement about a unital magma.
+
+**Tested in scratch, not in the repo.** Seven classes from commutative magma
+to commutative group, each extending the ones below. A lemma stated at the
+unital magma, one at the commutative magma and one at the commutative
+semigroup all apply to the commutative group with no instance written. The
+two paths to `+` agree by `rfl`. A bundle with a cancellation property
+beside it works.
+
+**Open, his to decide.** Whether to build the ladder; the name of the unital
+magma (`AddZeroClass` is Mathlib's; `AddUnitalMagma` follows Bourbaki).
+
+### Q645. The ladder is built, under Bourbaki's names (27 December 2026)
+
+**His words.** "Build the ladder. Add commutative magma and unital magma
+classes, then restate the Addition lemmas", and during the work: "We will
+use Bourbaki names (with an Abbrev and comment to the mathlib name), but
+keep things in the proper namespaces so they don't clash in validation/".
+
+**Status.** Built. `lake build` passes (400 jobs); 35 test and validation
+files pass; the conventions check passes; the Mathlib validation project
+builds (511 jobs).
+
+**The classes.**
+
+| Bourbaki | Written `+` | Written `*` | Mathlib's name, an `abbrev` | File |
+|---|---|---|---|---|
+| commutative magma | `AddCommMagma` | `CommMagma` | the same | `Structures/Magma.lean` |
+| associative magma | `AddAssocMagma` | `AssocMagma` | `AddSemigroup`, `Semigroup` | `Structures/Magma.lean` |
+| commutative associative magma | `AddCommAssocMagma` | `CommAssocMagma` | `AddCommSemigroup`, `CommSemigroup` | `Structures/Magma.lean` |
+| unital magma | `AddUnitalMagma` | `UnitalMagma` | `AddZeroClass`, `MulOneClass` | `Structures/Magma.lean` |
+| monoid | `AddMonoid` | `Monoid` | the same | `Structures/Monoid.lean` |
+| commutative monoid | `AddCommMonoid` | `CommMonoid` | the same | `Structures/Monoid.lean` |
+
+- `AddMonoid` extends `AddAssocMagma` and `AddUnitalMagma`. `AddCommMonoid`
+  extends `AddMonoid` and `AddCommAssocMagma`. The instance that joined the
+  commutative monoid to the commutative semigroup is gone.
+- My choices, not his words: `Assoc` and `Comm` are shortened as the law
+  classes shorten them (`IsAddAssoc`, `IsAddComm`); the classes written with
+  `*` were built too, so that one file does not hold two naming schemes.
+
+**The lemmas restated.** No proof was edited.
+
+| Lemma | Now asks | Proof |
+|---|---|---|
+| `add_eq_iff_swap` | `[AddCommMagma X]` | open |
+| `zero_unique`, `zero_unique_right` | `[AddUnitalMagma R]` | written |
+| `add_add_rev` | `[AddCommAssocMagma R]` | written |
+| `add_left_comm`, `add_right_comm`, `add_add_add_comm` | `[AddCommAssocMagma R]` | open |
+| `eq_zero_of_isIdentity` | `[AddUnitalMagma X]` | written |
+| `add_neg_cancel_comm_assoc` | `[AddCommGroup X]` | written |
+
+**Left as they were, and why.**
+
+- The laws (`add_assoc`, `add_comm`, `add_zero`, `zero_add`,
+  `add_left_cancel`, `add_right_cancel`) ask for their own class. The 73
+  lemmas of `Theorems/Operation.lean` list their laws and cite these. If
+  `add_assoc` asked for `[AddAssocMagma R]` they would stop compiling.
+- The cancellation lemmas keep `[Add R] [IsAddRightCancel R]`. Cancellation
+  is a property beside the ladder, as in Mathlib.
+- The three derivations keep their lists of laws.
+- The bridges of `Properties.lean` (`isAddAssoc_iff` and the like) are
+  statements about one law class.
+
+**Three things he may trip on.**
+
+1. An `abbrev` names the class, not its projections. `[AddSemigroup X]`
+   works as a binder, as an instance target and after `extends`. But
+   `AddSemigroup.toAdd` does not exist; it is `AddAssocMagma.toAdd`. Three
+   tests were changed for this.
+2. The InfoView shows Bourbaki's name. A hypothesis written
+   `[AddSemigroup X]` is displayed as `AddAssocMagma X`.
+3. A type that only lists its laws does not reach a restated lemma. It
+   needs the certificate first: `letI : AddUnitalMagma P := { }`.
+
+**The clash he asked about.** Every class and `abbrev` is in
+`namespace Aim`. A scratch file that imports the project and Mathlib names
+`AddZeroClass Nat` and `Aim.AddZeroClass Nat`, and the same for
+`AddSemigroup`, `CommMagma`, `MulOneClass`, with no error. A file that says
+`open Aim` beside Mathlib would make the short names ambiguous. No file in
+`validation/mathlib` does that.
+
+**Tests added.** `tests/Algebra.lean`: each structure gives the ones below
+it; the paths reach one `+`, one `0`, one `*`, one `1` by `rfl`; each
+`abbrev` equals its class by `rfl`; the tuple `(X, 0, +)` of a unital magma
+is unital and that of a monoid is a monoid; each restated lemma at its own
+structure and at a field or commutative group. `tests/NaturalNumbers.lean`:
+the natural numbers have each structure and reach `zero_unique` and
+`add_left_inj`.
+
+**Not done.** The lemmas of `Arithmetic/Multiplication/` and of
+`Theorems/Operation.lean` still list their laws. Nothing is committed.
+
+### Q646. The Multiplication lemmas over the ladder (27 December 2026)
+
+**His word.** "Restate the lemmas of Arithmetic/Multiplication over the
+ladder; leave Operation.lean".
+
+**Status.** Built. `lake build` passes (400 jobs); 35 test and validation
+files pass; the conventions check and the flashcard validator pass.
+
+**What the folder holds.** 13 theorems, all in `Properties.lean`. Ten end in
+`_iff` and say that a law class is a law of `multiplication X`. Each is a
+statement about one law class, so it assumes only the operation, and stays.
+Three are derived lemmas.
+
+| Lemma | Before | Now asks | Proof |
+|---|---|---|---|
+| `eq_one_of_isIdentity` | `[One X] [Mul X] [IsOneMul X] [IsMulOne X]` | `[UnitalMagma X]` | written, unchanged |
+| `eq_zero_of_isAbsorbing` | `[Zero X] [Mul X] [IsZeroMul X] [IsMulZero X]` | `[Zero X] [Mul X] [IsMulAbsorbing X]` | written, unchanged |
+| `not_isAbsorbing_one` | the same and `[One X] [IsZeroNeOne X]` | `[Zero X] [One X] [Mul X] [IsMulAbsorbing X] [IsZeroNeOne X]` | written, unchanged |
+
+**The absorbing zero has no rung.** The ladder has no structure "magma with
+an absorbing zero". Mathlib has one, `MulZeroClass`. In Bourbaki, Algebra I,
+Chapter I, `x.0 = 0.x = 0` is formula (10) of the section on rings, p. 97,
+derived from the ring axioms; I searched his copy and found no name for the
+magma. So the two lemmas ask for the magma, the zero and the two-sided law
+`IsMulAbsorbing`, as the cancellation lemmas ask for the magma and
+`IsAddRightCancel`. No class was added.
+
+**Tests added.** `tests/Algebra.lean`: each of the three at its own
+structure and at a field; the tuple `(X, 1, *)` of a unital magma is unital;
+a type that lists the two sides gets the lemma by
+`letI : IsMulAbsorbing P := { }`. `tests/NaturalNumbers.lean`: the natural
+numbers reach `eq_one_of_isIdentity`.
+
+**Not done.** `Theorems/Operation.lean`, left at his word. The Mathlib
+validation project was not rebuilt after this step; no name was added.
+Nothing is committed.
+
+### Q647. A class for the magma with zero (27 December 2026)
+
+**His word.** "Add the class. Add a magma-with-zero class, Mathlib's
+MulZeroClass as abbrev, and restate the two lemmas".
+
+**Status.** Built. `lake build` passes (400 jobs); 35 test and validation
+files pass; the conventions check and the flashcard validator pass.
+
+**The class.** In `Aim/Algebra/Structures/Magma.lean`:
+
+```lean
+class MagmaWithZero (X : Type u)
+    extends Mul X, Zero X, IsMulAbsorbing X
+
+/-- Mathlib's name for `MagmaWithZero`. -/
+abbrev MulZeroClass (X : Type u) : Type u :=
+    MagmaWithZero X
+```
+
+- It is `*`, an element `0`, and `0 * a = 0`, `a * 0 = 0`. No
+  associativity and no `1`.
+- The name is not Bourbaki's. Bourbaki names no such magma; the name
+  follows `MonoidWithZero`, Mathlib's name for a monoid with such a zero.
+  This choice is mine.
+- It is written with `*` only. Nothing in the project has an absorbing
+  element for `+`.
+
+**How the structures above get it.** `CommSemiring` now extends
+`MagmaWithZero X` in place of `IsMulAbsorbing X`. A commutative ring, a
+field and the natural numbers already reach `CommSemiring`, so they are
+magmas with zero with nothing more written. The paths to `*` and to `0`
+agree by `rfl`.
+
+**The two lemmas.** No proof was edited.
+
+| Lemma | Now asks |
+|---|---|
+| `eq_zero_of_isAbsorbing` | `[MagmaWithZero X]` |
+| `not_isAbsorbing_one` | `[MagmaWithZero X] [One X] [IsZeroNeOne X]` |
+
+`not_isAbsorbing_one` says `1` is not absorbing where `0 ≠ 1`. Its proof
+does not use that `1` is an identity, so it asks for the element `1` and
+the law `0 ≠ 1` beside the magma with zero. Mathlib's nearest structure,
+`MulZeroOneClass`, also assumes `1` is an identity, which is more than the
+proof needs.
+
+**Tests added.** `tests/Algebra.lean`: the two lemmas at a magma with zero
+and at a field; a commutative semiring, a commutative ring and a field are
+magmas with zero; the `abbrev` equals the class; the two paths agree; a
+type that lists the two sides gets the lemma by
+`letI : MagmaWithZero P := { }`. `tests/NaturalNumbers.lean`: the natural
+numbers are a magma with zero and reach `eq_zero_of_isAbsorbing`.
+
+**Not done.** `Theorems/Operation.lean` still lists its laws. Nothing is
+committed.
+
+### Q648. Operation.lean over the ladder (27 December 2026)
+
+**His word.** "Restate its derived lemmas over the ladder and fix what
+breaks".
+
+**Status.** Built. `lake build` passes (400 jobs); 35 test and validation
+files pass; the conventions, notation and flashcard checks pass. Nothing
+downstream broke, so nothing needed fixing.
+
+**What the file holds.** 73 statements.
+
+| Kind | Count | What was done |
+|---|---|---|
+| a law (`mul_assoc`, `mul_one`, `add_neg_cancel`, ...) and `identity` | 12 | left: each asks for its own class |
+| a derivation with its instance (`neg_add_cancel_of_add_comm`, `mul_one_of_mul_comm`, `inv_mul_cancel`, `add_mul_of_mul_comm`) | 4 | left: each lists what its proof uses |
+| a derived lemma | 57 | restated, binder line only |
+
+**The 57, by structure.**
+
+| Structure | Binder | Count |
+|---|---|---|
+| unital magma | `[UnitalMagma R]` | 2 |
+| group written `+` | `[AddGroup R]` | 29 |
+| commutative group written `+` | `[AddCommGroup R]` | 15 |
+| commutative magma with `0`, `1`, inverse off zero | `[CommMagma R] [Zero R] [One R] [Inv R] [IsMulInvCancel R]` | 1 |
+| commutative monoid with `0`, inverse off zero | `[CommMonoid R] [Zero R] [Inv R] [IsMulInvCancel R]` | 4 |
+| the same with division | and `[Div R] [IsDivEqMulInv R]` | 6 |
+
+**How each height was chosen.**
+
+- An open lemma sits at the weakest structure in which the statement is
+  true. Ten statements swap two summands and need commutativity:
+  `add_eq_iff_eq_sub_left`, `add_sub_cancel_left`, `add_sub_cancel`,
+  `sub_sub`, `neg_add_eq_sub`, `sub_eq_neg_add`, `sub_sub_cancel`,
+  `sub_sub_cancel_left`, `sub_add_eq_sub_sub`, `sub_add_eq_add_sub`.
+- A proved lemma sits at the weakest structure in which the proof he wrote
+  compiles. I tried `[AddGroup R]` first and raised a lemma only when Lean
+  refused the proof.
+
+**Five lemmas that could move down.** Each is true in every group. Each is
+at `[AddCommGroup R]` because the written proof uses commutativity.
+
+| Lemma | Why |
+|---|---|
+| `eq_neg_of_add_eq_zero_right` | its proof opens with `rw [IsAddComm.add_comm] at h` |
+| `neg_neg` | cites `eq_neg_of_add_eq_zero_right` |
+| `neg_eq_iff_eq_neg` | cites `neg_neg` |
+| `add_eq_iff_eq_sub` | Lean refuses its proof without commutativity; I did not trace which step |
+| `neg_sub` | cites `neg_neg` |
+
+A proof of the first that does not commute: from `x + y = 0`, add `-x` on
+the left of both sides. I did not write it.
+
+**Subtraction.** A group written `+` has `a - b` as `a + -b`, defined once
+in `Structures/Group.lean`. So `[AddGroup R]` replaces the three binders
+`[Sub R] [Neg R] [IsSubEqAddNeg R]` as well as the laws. A field's `-` is
+that one; `x - y = x + -y` holds by `rfl` in a field.
+
+**Statements that now assume more than before.** `neg_zero` assumed a left
+identity and `a + -a = 0`, with no associativity. `sub_self` assumed only
+`a + -a = 0`. `one_unique` assumed only a left identity. Each now asks for
+the nearest structure of the ladder, which has more. No caller needed the
+weaker form.
+
+**The inverse off zero.** The eleven lemmas of `x⁻¹` and `a / b` need
+`a ≠ 0 → a * a⁻¹ = 1`. No class in the project says "commutative group with
+zero" (Mathlib's `CommGroupWithZero`). They ask for the commutative monoid
+and the law `IsMulInvCancel` beside it. A field has both.
+
+**Tests added.** `tests/Algebra.lean`: lemmas at a group with no
+commutativity, at a commutative group, at a field; `x - y = x + -y` in a
+field by `rfl`; `one_unique` at a unital magma; `mul_left_cancel₀` at a
+commutative monoid with an inverse off zero and at a field; a type that
+lists the laws of an abelian group gets a lemma by
+`letI : AddCommGroup P := { }`. `tests/NaturalNumbers.lean`: `one_unique`.
+
+**Not done.** `Arithmetic/Addition/Rules.lean` keeps three private helper
+lemmas on listed laws; the arithmetic tactics cite them. The Mathlib
+validation project was not rebuilt after this step; no name was added.
+Nothing is committed.
+
+### Q649. A class for the commutative group with zero (27 December 2026)
+
+**His word.** "Add a commutative group-with-zero class and restate the
+eleven inverse lemmas".
+
+**Status.** Built. `lake build` passes (400 jobs); 35 test and validation
+files pass; the conventions, notation and flashcard checks pass.
+
+**The class.** In `Aim/Algebra/Structures/Group.lean`:
+
+```lean
+class CommGroupWithZero (X : Type u)
+    extends CommMonoid X, MagmaWithZero X, Inv X, IsMulInvCancel X
+```
+
+It is a commutative monoid written `*`, with a zero that absorbs on both
+sides, in which `a ≠ 0 → a * a⁻¹ = 1`. The name is Mathlib's. Bourbaki has
+no name for it.
+
+**How it differs from Mathlib's class of the same name.** Mathlib asks for
+three things more.
+
+| Mathlib asks | Here | Why |
+|---|---|---|
+| `0⁻¹ = 0` | not asked | `Field` in the project has no law for `0⁻¹` |
+| `0 ≠ 1` | not asked | no lemma stated for the class uses it |
+| a division of its own | not asked | see below |
+
+**A field is one.** `instance [Field F] : CommGroupWithZero F` is in
+`Aim/Algebra/Theorems/Field.lean`, right after the instance that a field is
+a commutative ring. It could not go earlier: the absorbing zero of a field
+is the theorem `mul_zero`, proved in that file.
+
+**Why division stays beside the class.** For subtraction, the group defines
+`a - b` once and a field gets it from there. The same was not possible
+here. A field's `/` is defined in `Structures/Field.lean` and is used in
+`Theorems/Field.lean` before `mul_zero` is proved. If the class defined `/`
+too, a field would have two divisions. So the six lemmas of `a / b` ask
+`[CommGroupWithZero R] [Div R] [IsDivEqMulInv R]`.
+
+**The eleven lemmas.** No proof was edited.
+
+| Binder | Lemmas |
+|---|---|
+| `[CommGroupWithZero R]` | `inv_mul_cancel₀`, `inv_unique`, `inv_unique_left`, `mul_left_cancel₀`, `mul_right_cancel₀` |
+| `[CommGroupWithZero R] [Div R] [IsDivEqMulInv R]` | `mul_div_cancel_right₀`, `mul_div_cancel_left₀`, `div_mul_cancel₀`, `mul_div_cancel₀`, `mul_eq_iff_eq_div`, `mul_eq_iff_eq_div_right` |
+
+**More than the proofs need.** None of the eleven proofs uses that `0`
+absorbs. `inv_mul_cancel₀` uses only commutativity and the inverse. They
+are stated for the class as the nearest structure the ladder has. The
+absorbing zero is in the class so that "with zero" means the same here as
+in `MagmaWithZero` and in Mathlib. This choice is mine.
+
+**Tests added.** `tests/Algebra.lean`: lemmas at the class and at a field;
+the class gives `CommMonoid` and `MagmaWithZero`; its two paths to `*`
+agree by `rfl`; a field's instance has the field's own `0` and inverse by
+`rfl`; a lemma of `a / b` with the division beside the class.
+
+**Not done.** No class for the group with zero that is not commutative.
+Nothing is committed.

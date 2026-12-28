@@ -1098,7 +1098,7 @@ Caveats:
 
 - `#print axioms` on the ball statement reports `sorryAx`: its steps check,
   but `add_lt_add_of_lt_of_le` in
-  [Addition.lean](../Aim/Algebra/Theorems/OrderedField/Addition/Addition.lean) is
+  [Order.lean](../Aim/Algebra/Arithmetic/Addition/Order.lean) is
   still a hole. The two statements about `(0, 1]` marked proved rest on the
   stated rows they cite.
 - The user's last item read "the diameter of the ball B (r < 2)" and was
@@ -1172,7 +1172,7 @@ import Aim.OrderTheory.MinMax
 import Aim.OrderTheory.Bounds.Bounds
 import Aim.OrderTheory.Orders.Preorder
 import Aim.Algebra.Numerals
-import Aim.Algebra.Theorems.OrderedField.Addition.Addition
+import Aim.Algebra.Arithmetic.Addition.Order
 import Aim.SetTheory.Predicates
 import Aim.SetTheory.Set
 import Aim.SetTheory.Collection
@@ -1349,7 +1349,7 @@ example : (NormedSpace.toMetricSpace : MetricSpace F F) = MetricSpace.line := by
   with_reducible_and_instances rfl
 
 -- 2. the group `+` on `F` is the field's `+`
-example : (AddSemigroup.toAdd : Add F) = (Field.toAdd : Add F) := by
+example : (AddAssocMagma.toAdd : Add F) = (Field.toAdd : Add F) := by
   with_reducible_and_instances rfl
 
 -- 3. normed-space theorems prove statements about `abs` and the usual distance

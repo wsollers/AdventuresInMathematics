@@ -7,6 +7,16 @@ changed for it. Backlog item:
 The code of this design compiles today as a sketch:
 [sketches/Star.lean](sketches/Star.lean).
 
+**Moved since, 27 December 2026.** The general laws are now in
+[Operations/Interface/Properties.lean](../Aim/Algebra/Operations/Interface/Properties.lean)
+and `Aim/Algebra/Elements/`. `addition X` and `multiplication X`, and the
+theorems that say a law class is a general law, are in
+[Aim/Algebra/Arithmetic/](../Aim/Algebra/Arithmetic/ArithmeticAggregator.lean).
+The sketch does not compile against the library as it is now: it declares
+`IsLeftInverse`, `IsRightInverse`, `IsInverse` and `IsCancellable`, and the
+library has had those names since 26 December 2026. The text below is as
+written on 16 December 2026.
+
 It builds on two files of the library and repeats neither:
 
 - [Aim/Algebra/Laws/Operation.lean](../Aim/Algebra/Laws/Operation.lean):

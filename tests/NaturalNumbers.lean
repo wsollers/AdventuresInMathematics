@@ -7,8 +7,8 @@ import Aim.NumberSystems.NaturalNumbers.Satisfies.TotalOrder
 import Aim.NumberSystems.NaturalNumbers.Satisfies.LinearOrder
 import Aim.NumberSystems.NaturalNumbers.Satisfies.IsOrderedAddMonoid
 import Aim.OrderTheory.MinMax
-import Aim.Algebra.Theorems.Operation
-import Aim.Algebra.Theorems.OrderedField.Addition.AdditionSigns
+import Aim.Algebra.Arithmetic.Addition.Cancellation
+import Aim.Algebra.Arithmetic.Addition.Signs
 import Aim.NumberSystems.NaturalNumbers.Constructions.LeanNat.Satisfies.NaturalNumbers
 
 /-! Checks for the natural-number contract: that `0`, `1` and the larger
@@ -73,7 +73,7 @@ example {N : Type u} [Aim.NaturalNumbers N] : Aim.AddSemigroup N :=
 
 -- The `+` and the `0` inside the bundle are the contract's own.
 example {N : Type u} [Aim.NaturalNumbers N] (a b : N) :
-    (Aim.AddSemigroup.toAdd.add a b : N) = a + b := by
+    (Aim.AddAssocMagma.toAdd.add a b : N) = a + b := by
     rfl
 
 example {N : Type u} [Aim.NaturalNumbers N] :
@@ -103,10 +103,69 @@ example {N : Type u} [Aim.NaturalNumbers N] : Aim.CommMonoid N :=
 
 -- The `*` and the `1` inside the bundle are the contract's own.
 example {N : Type u} [Aim.NaturalNumbers N] (a b : N) :
-    (Aim.Semigroup.toMul.mul a b : N) = a * b := by
+    (Aim.AssocMagma.toMul.mul a b : N) = a * b := by
     rfl
 
 example {N : Type u} [Aim.NaturalNumbers N] : (Aim.Monoid.toOne.one : N) = 1 := by
+    rfl
+
+-- The natural numbers have every structure of the ladder below their own, so
+-- a lemma stated for any of them applies.
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.AddCommAssocMagma N := by
+    exact inferInstance
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.AddUnitalMagma N := by
+    exact inferInstance
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.AddCommMagma N := by
+    exact inferInstance
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.CommAssocMagma N := by
+    exact inferInstance
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.UnitalMagma N := by
+    exact inferInstance
+
+example {N : Type u} [Aim.NaturalNumbers N] (a b c : N) : a + b + c = c + (b + a) := by
+    exact Aim.add_add_rev a b c
+
+example {N : Type u} [Aim.NaturalNumbers N] (z : N) (h : ∀ x, z + x = x) : z = 0 := by
+    exact Aim.zero_unique z h
+
+example {N : Type u} [Aim.NaturalNumbers N] (x y z : N) : y + x = z + x ↔ y = z := by
+    exact Aim.add_left_inj x
+
+example {N : Type u} [Aim.NaturalNumbers N] {e : N}
+    (e_identity : (Aim.multiplication N).IsIdentity e) : e = 1 := by
+    exact Aim.eq_one_of_isIdentity e_identity
+
+example {N : Type u} [Aim.NaturalNumbers N] (e : N) (h : ∀ x, x * e = x) : e = 1 := by
+    exact Aim.one_unique e h
+
+example {N : Type u} [Aim.NaturalNumbers N] : Aim.MagmaWithZero N := by
+    exact inferInstance
+
+example {N : Type u} [Aim.NaturalNumbers N] {z : N}
+    (z_absorbing : (Aim.multiplication N).IsAbsorbing z) : z = 0 := by
+    exact Aim.eq_zero_of_isAbsorbing z_absorbing
+
+-- Each tuple is the generic tuple taken at `N`, and its law is the generic
+-- operation.
+example {N : Type u} [Aim.NaturalNumbers N] :
+    Aim.naturalAdditiveMonoid N = Aim.additivePointedMagma N := by
+    rfl
+
+example {N : Type u} [Aim.NaturalNumbers N] :
+    (Aim.naturalAdditiveMonoid N).op = Aim.addition N := by
+    rfl
+
+example {N : Type u} [Aim.NaturalNumbers N] :
+    (Aim.naturalAdditiveMonoid N).toTuple = ⟨N, 0, (· + ·)⟩ := by
+    rfl
+
+example {N : Type u} [Aim.NaturalNumbers N] :
+    Aim.naturalMultiplicativeMonoid N = Aim.multiplicativePointedMagma N := by
+    rfl
+
+-- A law of the generic operation is a certificate on the tuple.
+example {N : Type u} [Aim.NaturalNumbers N] :
+    (Aim.naturalAdditiveMonoid N).IsCommutative = (Aim.addition N).Commutative := by
     rfl
 
 -- The two tuples have one carrier, and each has its own element and law.
@@ -236,7 +295,7 @@ example {N : Type u} [Aim.NaturalNumbers N] {a b c : N} (h : a + b ≤ a + c) :
 example (a b c : Aim.LeanNat) (h : a + b ≤ a + c) : b ≤ c := by
     exact le_of_add_le_add_left_test h
 
--- The lemmas of `Aim/Algebra/Theorems/OrderedField/Addition/` are stated
+-- The lemmas of `Aim/Algebra/Arithmetic/Addition/` are stated
 -- with the same three binders, so the natural numbers have them.
 example {N : Type u} [Aim.NaturalNumbers N] {a b : N} (h : a < b) (c : N) :
     a + c < b + c := by

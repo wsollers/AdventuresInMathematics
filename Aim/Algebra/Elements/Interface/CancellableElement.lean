@@ -11,9 +11,9 @@ cancellable when left translation by it is injective, right cancellable when
 right translation by it is injective, and cancellable when it is both.
 Bourbaki's other word for cancellable is regular.
 
-This is a property of one element. The class `Aim.IsCancellable X`, in
-`Aim/Algebra/Laws/Operation.lean`, says that every element of `X` is
-cancellable under `+`.
+This is a property of one element. That every element is cancellable is a
+law of the operation: `op.Cancellative`, in
+`Aim/Algebra/Operations/Interface/Properties.lean`.
 -/
 
 namespace Aim

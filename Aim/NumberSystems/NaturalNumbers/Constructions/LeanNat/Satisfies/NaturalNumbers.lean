@@ -1,12 +1,12 @@
-import Aim.NumberSystems.NaturalNumbers.Interface.NaturalNumbers
-import Aim.NumberSystems.NaturalNumbers.Constructions.LeanNat.LeanNat
+import Aim.NumberSystems.NaturalNumbers.Constructions.LeanNat.Satisfies.NaturalNumberAddition
 import Aim.PeanoSystem.Theorems.Existence
 
 /-!
 # Lean's natural numbers satisfy the contract
 
 This is the certificate that `LeanNat`, which is Lean's `Nat` inside,
-satisfies `NaturalNumbers`. It is the one place that may use what `Nat` is.
+satisfies `NaturalNumbers`. It reuses the Peano data and addition from
+`NaturalNumberAddition.lean`.
 
 The fields are exercises for the learner.
 
@@ -41,57 +41,8 @@ theorem. The third cites only the certificate.
 namespace Aim
 
 /-- Lean's `Nat` construction satisfies the project natural-number contract. -/
-instance : NaturalNumbers LeanNat where
-  base := Nat.zero
-  succ := Nat.succ
-
-  base_not_succ := by
-    intro n
-    exact (Nat.succ_ne_zero n).symm
-
-  succ_injective := by
-    intro m n hSuccEqual
-    induction m generalizing n with
-    | zero =>
-      cases n with
-      | zero =>
-        rfl
-      | succ j =>
-        injection hSuccEqual with h
-    | succ k ih =>
-      cases n with
-      | zero =>
-        injection hSuccEqual with h
-      | succ j =>
-        injection hSuccEqual with h
-
-  induction := by
-    intro P hBase step
-    intro num
-    have hstep := (step num)
-    --exact
-    induction num with
-    | zero =>
-      exact hBase
-    | succ j ih =>
-      have hstepj := step j
-      have hPj := ih hstepj
-      exact hstepj hPj
-
-  add := Nat.add
+instance : NaturalNumbers LeanNat := { LeanNat.instNaturalNumberAddition with
   mul := Nat.mul
-
-  add_base := by
-    intro a
-    induction a with
-    | zero =>
-      rfl
-    | succ j ih =>
-      congr 1
-
-  add_succ := by
-    intro a b
-    rfl
 
   mul_base := by
     intro a
@@ -137,6 +88,7 @@ instance : NaturalNumbers LeanNat where
     . -- (⇐) not b ≤ a gives a < b
       intro hboth
       exact Nat.lt_of_not_le hboth.2
+}
 
 /-- **The Peano certificate of `LeanNat`, as a triple.** All of `LeanNat`,
 with `Nat.succ` as the step and `Nat.zero` as the start, is a Peano

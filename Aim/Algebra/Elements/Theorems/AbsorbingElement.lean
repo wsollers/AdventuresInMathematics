@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Elements.Interface.AbsorbingElement
-import Aim.Algebra.Laws.Operation
+import Aim.Algebra.Operations.Interface.Properties
 
 /-!
 # Theorems about absorbing elements

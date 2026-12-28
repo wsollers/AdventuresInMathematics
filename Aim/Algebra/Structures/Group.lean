@@ -13,6 +13,7 @@ the bundles of `Aim/Algebra/Structures/Monoid.lean`.
 |---|---|
 | group | a monoid in which every element has an inverse, on both sides |
 | abelian group | a group whose operation is commutative |
+| commutative group with zero | a commutative monoid with an absorbing zero in which every element other than `0` has an inverse |
 
 Each noun is written twice, as the monoids are. `AddGroup` is the group
 written with `+`, identity `0` and inverse `-a`. `Group` is the group
@@ -22,6 +23,7 @@ written with `*`, identity `1` and inverse `a⁻¹`.
 |---|---|
 | `AddGroup` | `Group` |
 | `AddCommGroup` | `CommGroup` |
+| | `CommGroupWithZero` |
 
 A group names the two-sided inverse law. `AddGroup` extends `IsAddInverse`,
 which is `IsNegAddCancel` (`-a + a = 0`) and `IsAddNegCancel`
@@ -97,5 +99,20 @@ class Group (X : Type u)
 commutative. -/
 class CommGroup (X : Type u)
     extends Group X, CommMonoid X
+
+-- ## Written with `*`, with a zero
+
+/-- A commutative group with zero: a commutative monoid written with `*`,
+with a zero that absorbs on both sides, in which every element other than
+`0` has an inverse: `a ≠ 0 → a * a⁻¹ = 1`. The elements other than `0` of a
+field are the example.
+
+The name is Mathlib's; Bourbaki has no name for it. Mathlib's class asks for
+three things more: `0⁻¹ = 0`, `0 ≠ 1`, and a division of its own. None is
+asked here. `Field` has no law for `0⁻¹`, and no lemma stated for this
+class uses `0 ≠ 1`. A lemma about `a / b` asks for
+`[Div X] [IsDivEqMulInv X]` beside this class. -/
+class CommGroupWithZero (X : Type u)
+    extends CommMonoid X, MagmaWithZero X, Inv X, IsMulInvCancel X
 
 end Aim

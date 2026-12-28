@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Addition.AdditionSigns
+import Aim.Algebra.Arithmetic.Addition.Signs
 
 /-!
 # Negation and order
