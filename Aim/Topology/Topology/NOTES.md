@@ -33285,6 +33285,8 @@ question.
 Chapter VI (ordered groups and fields) is in *Algebra II*, which is not in
 the library. From memory, not checked: an ordered ring there is an ordered
 group under `+` in which a product of two elements `≥ 0` is `≥ 0`.
+(Checked the same day against the text he pasted: see Q655. The law is
+right; it is the law with `≤`, not the textbook's with `<`.)
 
 **Counted.** 511 statements under `Arithmetic/`, 54 different binder lists.
 
@@ -33322,4 +33324,85 @@ most places. A statement is made once.
 as five already do, under one named class for Bourbaki's ordered ring. No
 proof changes, nothing rests on the open exercise, and it stays as the
 bridge from Mathlib's class.
+
+### Q655. Bourbaki, chapter VI, against the project (27 December 2026)
+
+**Given.** He pasted *Algebra*, chapter VI, "Ordered groups and fields",
+§1 and §2 (pages A.VI.1 to A.VI.29), with no words. It is the chapter Q654
+said I could not check. Nothing in the Lean sources was changed.
+
+**What I said from memory in Q654 was right, and incomplete.** The law of
+an ordered ring is (OR), §2 no. 1, Definition 1, p. A.VI.19:
+
+    0 ≤ x  and  0 ≤ y  give  0 ≤ x * y
+
+It is the law with `≤`. I called it "positive products" and proposed the
+project's `IsMulPos`, which is the law with `<`. Those are two laws.
+
+**Bourbaki's words for signs** (§1 no. 3, Definition 3, p. A.VI.4):
+"positive" is `0 ≤ x`, "strictly positive" is `0 < x`. The project uses
+Mathlib's: `nonneg` and `pos`.
+
+**Three laws for `*` and order.**
+
+| Law | Whose | In the project |
+|---|---|---|
+| `0 ≤ a → 0 ≤ b → 0 ≤ a * b` | Bourbaki's (OR) | the proved lemma `mul_nonneg` |
+| `0 < a → 0 < b → 0 < a * b` | a textbook's | the class `IsMulPos`; his proofs start here; the axiom until Q652 |
+| `0 < a → b < c → a * b < a * c` | Mathlib's | a law of `IsStrictOrderedRing`; the axiom since Q652 |
+
+In an ordered field the three say the same. In a ring they do not.
+Bourbaki's is the weakest: the product of two ordered rings is an ordered
+ring (his Example 2), and in `Z × Z` the elements `(1, 0)` and `(0, 1)` are
+`> 0` with product `0`, so the second law fails there. To get the second
+from the first one needs "no zero divisors".
+
+**The chapter, result by result.**
+
+| Bourbaki | Page | The project | Same? |
+|---|---|---|---|
+| ordered monoid, ordered group: (OM) `x ≤ y → x + z ≤ y + z`, for an order | A.VI.1 | `IsOrderedAddMonoid`, the same law | the law yes; every lemma also asks `[LinearOrder X]` |
+| Prop. 1, addition of inequalities; strict when cancellable | A.VI.2 | `add_le_add`, `add_lt_add`, proved | asks a total order; Bourbaki does not |
+| Prop. 2, `x ≤ y ↔ x + z ≤ y + z` in a group | A.VI.2 | `add_le_add_iff_right`, proved | the same |
+| Corollary, `x ≤ y ↔ 0 ≤ y - x ↔ x - y ≤ 0 ↔ -y ≤ -x` | A.VI.3 | `sub_nonneg`, `sub_nonpos`, `neg_le_neg_iff`, proved | the same |
+| Prop. 3, an order from its set `P` of elements `≥ 0`: `P + P ⊂ P`, `P ∩ -P = {0}`, `P ∪ -P = G` | A.VI.3 | `IsPositiveCone` | no: his `P` holds `0`; the project's has `zero_notMem` |
+| Def. 4, `|x| = sup(x, -x)` in a lattice ordered group | A.VI.12 | `abs x = max x (-x)` for a group with a linear order | a case of his |
+| Prop. 9 d), `|x| ≥ 0`; e), `|x + y| ≤ |x| + |y|`; Remark, `|x| = 0 → x = 0` | A.VI.12, 13 | `abs_nonneg`, `abs_add_le`, `abs_eq_zero`, proved | yes |
+| Prop. 9 f), `||x| - |y|| ≤ |x - y|` | A.VI.12 | `abs_sub_abs_le_abs_sub` (one side), open | part |
+| ordered ring: commutative ring, ordered group under `+`, (OR) | A.VI.19 | no class; `IsStrictOrderedRing` is Mathlib's | no |
+| from (OR): `x ≥ y`, `z ≥ 0` give `xz ≥ yz`; the sign rules | A.VI.19 | `mul_le_mul_of_nonneg_right`, the lemmas of `Signs.lean`, proved | yes, proved from the law with `<` |
+| in a totally ordered ring a square is `≥ 0`, and `1 ≥ 0` | A.VI.19 | `mul_self_nonneg`, `zero_le_one`, proved | yes |
+| ordered field: commutative field, total order, compatible | A.VI.20 | `OrderedField` | the same object, another axiom |
+| `sgn`; `|xy| = |x| |y|` | A.VI.20 | no `sgn`; `abs_mul` open | no |
+
+Not in the project at all: pre-ordered monoids, filtered groups, lattice
+ordered groups, the decomposition theorem, coprime and irreducible
+elements, divisibility as an ordered group, increasing homomorphisms,
+extensions of ordered fields, maximal ordered fields.
+
+**Two findings the text adds to Q654.**
+
+1. **The project asks for a total order where Bourbaki asks for an order.**
+   All 162 lemmas of `+`, `-x` and order have `[LinearOrder X]`. His
+   Propositions 1 and 2 and the Corollary are for any ordered group. Only
+   the absolute value (a lattice) and the ordered field (total) need more.
+   I have not measured how many of his proofs use totality.
+2. **Taking (OR) as the axiom has a cost here.** His proof of `mul_nonneg`
+   goes from the law with `<` to the law with `≤`. With (OR) as the axiom
+   that proof has nothing to prove, and every lemma with `<` needs the
+   converse, which needs "no zero divisors": `mul_ne_zero` (open) and one
+   new exercise. So most of the 57 would rest on two open exercises.
+
+**So Q654's suggestion is corrected.** Three choices for the axiom:
+
+| Choice | Axiom | What rests on open exercises |
+|---|---|---|
+| the textbook's law | `0 < a → 0 < b → 0 < a * b`, as before Q652 | nothing proved; (OR) is his theorem `mul_nonneg` |
+| Bourbaki's, to the letter | (OR), on a new class for the ordered ring | the lemmas with `<`, on two exercises |
+| Mathlib's, as now | `IsStrictOrderedRing` | 57 lemmas, on one exercise |
+
+My recommendation is the first. It is Bourbaki's ordered field with the
+law stated strictly, which is what Rudin and Olmsted state. The second is
+the right shape once the integral domain is a rung and the bridge is
+proved.
 
