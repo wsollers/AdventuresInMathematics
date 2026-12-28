@@ -35,25 +35,46 @@ theorem ofPredicate_toPredicate (G : Graph X Y) :
 the first coordinate of a pair in `G`. -/
 theorem mem_domain_iff [SetModel X] {G : Graph X Y} {x : X} :
     x ∈ π₁ G ↔ ∃ y : Y, (x, y) ∈ G := by
-     rw [Graph.domain, Set.mem_setOf_iff]
+    rw [Graph.domain, Set.mem_setOf_iff]
 
 /-- An element belongs to the range of `G` exactly when it occurs as
 the second coordinate of a pair in `G`. -/
 theorem mem_range_iff [SetModel Y] {G : Graph X Y} {y : Y} :
     y ∈ π₂ G ↔ ∃ x : X, (x, y) ∈ G := by
-    sorry
+    rw [Graph.range, Set.mem_setOf_iff]
 
 /-- Every graph lies in the product of its domain and range. -/
 theorem subset_domain_prod_range [SetModel X] [SetModel Y] (G : Graph X Y) :
     G ⊆ π₁ G ×ˢ π₂ G := by
-    sorry
+    rw [Set.subset_def]
+    intro xy hxy
+    obtain ⟨x, y⟩ := xy
+    rw [Set.mem_prod_iff]
+    constructor
+    . --
+        rw[Graph.domain]
+        rw [Set.mem_setOf_iff]
+        refine ⟨y, hxy⟩
+    . --
+        rw[Graph.range]
+        rw [Set.mem_setOf_iff]
+        refine ⟨x, hxy⟩
 
 /-- A product contains `G` exactly when its first factor contains the
 domain of `G` and its second factor contains the range of `G`. -/
 theorem subset_prod_iff [SetModel X] [SetModel Y] {G : Graph X Y}
     {A : Set X} {B : Set Y} :
     G ⊆ A ×ˢ B ↔ π₁ G ⊆ A ∧ π₂ G ⊆ B := by
-    sorry
+    constructor
+    . --
+        intro hG
+        rw [Set.subset_def] at hG
+        rw [Set.subset_def]
+
+        sorry
+    . --
+        intro hP
+        sorry
 
 -- Projections of unions, intersections and differences
 
