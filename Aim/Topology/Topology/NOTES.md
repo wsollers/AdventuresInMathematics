@@ -33265,3 +33265,61 @@ first.
 validator; `lake build` in `validation/mathlib`. Open proofs under
 `Aim/Algebra`: 315, unchanged.
 
+### Q654. Is the rework structured like a Bourbaki book? (27 December 2026)
+
+**Asked.** "are you satisfied with the rework. that things are sufficiently
+structured like a bourbaki book?"
+
+**Answer.** In part. The objects are Bourbaki's. The filing is not, and the
+ordered ring is Mathlib's, not Bourbaki's. Nothing was changed for this
+question.
+
+**Checked in his copy** (Bourbaki, *Algebra Part 1*, chapters I to III):
+
+| Bourbaki | Where | The project |
+|---|---|---|
+| a magma with an identity element is a unital magma; an associative unital magma is a monoid | I §2 no. 1, Definition 2, p. 12 | `UnitalMagma`, `Monoid` |
+| a field is a ring, not only `0`, in which every non-zero element is invertible; "commutative field" is the commutative case | I §9 no. 1, Definition 1, p. 114 | `Field extends CommRing, CommGroupWithZero`: the commutative case only |
+| an ordered group is a commutative group with an order in which `a ≤ b` gives `a + c ≤ b + c` | III, p. 371; studied in VI §1 | `IsOrderedAddMonoid`, the same law |
+
+Chapter VI (ordered groups and fields) is in *Algebra II*, which is not in
+the library. From memory, not checked: an ordered ring there is an ordered
+group under `+` in which a product of two elements `≥ 0` is `≥ 0`.
+
+**Counted.** 511 statements under `Arithmetic/`, 54 different binder lists.
+
+**Where it matches.** Each object is built from the one below it, under
+Bourbaki's name. A lemma asks for the weakest object that proves it, in
+most places. A statement is made once.
+
+**Where it does not.**
+
+1. **Filed by operation, not by structure.** Bourbaki's section is "monoids"
+   and holds what is true of monoids. Here `Addition/Basic.lean` holds
+   lemmas for a magma, a monoid and a group; the structure shows only in
+   the binder line. This is the four-layer decision, not an accident.
+2. **Every additive statement has a multiplicative twin written by hand.**
+   Bourbaki states once for a law `⊤`. Layer 1 has the laws on a generic
+   `op`; the lemmas above it do not use them. Mathlib generates the twin.
+3. **The ordered ring is Mathlib's.** `IsStrictOrderedRing` has
+   `0 < a → b < c → a * b < a * c`. Bourbaki's law (from memory) and every
+   textbook's is positive products. Until Q652 that was the axiom here.
+   Because of Q652, 57 proved lemmas rest on an open exercise and two
+   instances point at each other. This is the part I am least satisfied
+   with, and it is my doing.
+4. **An ordered structure is three binders, not one name.** 110 statements
+   ask `[AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]`, 52 the
+   cancellative monoid, 61 the ring. Bourbaki says "ordered group". It is
+   his earlier worry about `[Zero] [Add] [IsAddZero]`, one level up.
+5. **Rungs missing.** No ring that is not commutative, no integral domain.
+   Five lemmas on zero divisors ask for `[CommGroupWithZero R]` and are
+   true in the integers.
+6. **No morphisms, sub-objects, quotients or products.** Bourbaki defines
+   them with each structure (p. 12 and 13 for unital magmas). Out of scope
+   by his decision of 26 December 2026 (ALG-011).
+
+**Suggested, not done.** For point 3: let the 57 ask for positive products,
+as five already do, under one named class for Bourbaki's ordered ring. No
+proof changes, nothing rests on the open exercise, and it stays as the
+bridge from Mathlib's class.
+
