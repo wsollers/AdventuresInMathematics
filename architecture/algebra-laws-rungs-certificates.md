@@ -606,6 +606,27 @@ That layout puts a node in one of four columns by its data-flow kind. It
 does not compute the layers from the arrows. The ladder is five deep, so
 `AddCommMonoid` and `AddCancelCommMonoid` share the first column.
 
+## Done: step 6 for four folders, 27 December 2026
+
+The files of `Theorems/OrderedField/Subtraction/`, `Multiplication/`,
+`Division/` and `AbsoluteValue/` moved whole to `Aim/Algebra/Arithmetic/`.
+`Theorems/Operation.lean` was split by operation and deleted.
+
+| Folder | `Basic.lean`, from `Operation.lean` | The files that moved |
+|---|---|---|
+| `Subtraction/` | 49 statements of `-x` and `a - b` | `Negation.lean`, `Order.lean` (was `Subtraction.lean`), `Rules.lean` |
+| `Multiplication/` | 10 statements: the laws of `*`, the two derivations, the uniqueness of `1` | `Order.lean` (was `Multiplication.lean`), `Signs.lean`, `Rules.lean`, `NumeralRules.lean` |
+| `Division/` | 14 statements of `x⁻¹` and `a / b` | `Inverse.lean`, `Order.lean` (was `Division.lean`), `Halves.lean`, `Rules.lean` |
+| `AbsoluteValue/` | none | `AbsoluteValue.lean`, `Rules.lean` |
+
+This went ahead of the rule "a lemma moves after its binders have changed"
+for `Multiplication/`, `Division/` and `AbsoluteValue/`, whose lemmas still
+ask `[OrderedField F]`. The user asked on 27 December 2026 for the
+arithmetic to be in one place. The binders change in place from here.
+
+Not moved: `Theorems/Field.lean`. Its lemmas are stated for a field and it
+holds the derivations that make a field a commutative ring.
+
 ## The layout he proposed
 
 The user, 15 December 2026: "These let the operations be defined on the

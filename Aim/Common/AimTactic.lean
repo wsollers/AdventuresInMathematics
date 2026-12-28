@@ -18,7 +18,7 @@ works only in a file that imports the rules it names; the simp sets
 (`aim_ring`, `aim_order_cancel` and the others) are filled there too.
 
 `aim_sub_order` proves additive order shifts using the ordered-field rules in
-`Aim.Algebra.Theorems.OrderedField.Subtraction.Rules`.
+`Aim.Algebra.Arithmetic.Subtraction.Rules`.
 
 `aim_order` joins the comparisons in the context into a chain of any
 length. A numeral such as `2` is known to be positive, and so nonzero, in

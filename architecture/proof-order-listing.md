@@ -455,7 +455,7 @@ Not top to bottom: `inv_one` comes after `inv_eq_of_mul_eq_one_right`; `inv_inv`
 331. `Vector.mul_smul`, line 112
 332. `Vector.one_smul`, line 118
 
-### [Division/Inverse](../Aim/Algebra/Theorems/OrderedField/Division/Inverse.lean) (26)
+### [Division/Inverse](../Aim/Algebra/Arithmetic/Division/Inverse.lean) (26)
 
 333. `inv_pos_of_pos`, line 16
 334. `inv_neg_of_neg`, line 21
@@ -484,7 +484,7 @@ Not top to bottom: `inv_one` comes after `inv_eq_of_mul_eq_one_right`; `inv_inv`
 357. `mul_inv_lt_iff₀`, line 188
 358. `lt_mul_inv_iff₀`, line 195
 
-### [Division/Division](../Aim/Algebra/Theorems/OrderedField/Division/Division.lean) (38)
+### [Division/Division](../Aim/Algebra/Arithmetic/Division/Order.lean) (38)
 
 359. `div_pos`, line 19
 360. `div_nonneg`, line 24
@@ -525,7 +525,7 @@ Not top to bottom: `inv_one` comes after `inv_eq_of_mul_eq_one_right`; `inv_inv`
 395. `div_le_div_of_pos_right`, line 274
 396. `one_div_pos_of_pos`, line 281
 
-### [Division/Halves](../Aim/Algebra/Theorems/OrderedField/Division/Halves.lean) (15)
+### [Division/Halves](../Aim/Algebra/Arithmetic/Division/Halves.lean) (15)
 
 Not top to bottom: `two_mul` and `mul_two` come before `add_halves`.
 
@@ -545,7 +545,7 @@ Not top to bottom: `two_mul` and `mul_two` come before `add_halves`.
 410. `exists_between`, line 124
 411. `le_of_forall_pos_lt_add`, line 133
 
-### [AbsoluteValue/AbsoluteValue](../Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean) (40)
+### [AbsoluteValue/AbsoluteValue](../Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean) (40)
 
 Not top to bottom: `abs_sub_abs_le_abs_sub` comes before `abs_abs_sub_abs_le_abs_sub`. `lt_abs`, `le_abs` and `abs_le_max_abs_abs` want `lt_max_iff` and `le_max_iff` of `MinMaxComparisons`, which this file does not import.
 

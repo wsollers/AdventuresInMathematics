@@ -275,7 +275,7 @@
     "back": "For all $a, b \\in F,\\; (0 \\le a - b \\leftrightarrow b \\le a)$ \\; and \\; $(0 < a - b \\leftrightarrow b < a)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Order.lean",
       "declaration": "sub_nonneg"
     },
     "prerequisites": [],
@@ -294,7 +294,7 @@
     "back": "For all $a, b \\in F,\\; (-a \\le -b \\leftrightarrow b \\le a),\\;\\; (-a < -b \\leftrightarrow b < a),\\;\\; (a < 0 \\to 0 < -a)$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Negation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Negation.lean",
       "declaration": "neg_le_neg_iff"
     },
     "prerequisites": [],
@@ -313,7 +313,7 @@
     "back": "For all $a, b \\in F,\\; 0 \\le a \\to 0 \\le b \\to 0 \\le a \\cdot b$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_nonneg"
     },
     "prerequisites": [],
@@ -750,7 +750,7 @@
     "back": "$0\\le a-b\\Leftrightarrow b\\le a$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Order.lean",
       "declaration": "sub_nonneg"
     },
     "prerequisites": [],
@@ -769,7 +769,7 @@
     "back": "$0<a-b\\Leftrightarrow b<a$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Order.lean",
       "declaration": "sub_pos"
     },
     "prerequisites": [],
@@ -788,7 +788,7 @@
     "back": "$-a\\le-b\\Leftrightarrow b\\le a$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Negation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Negation.lean",
       "declaration": "neg_le_neg_iff"
     },
     "prerequisites": [],
@@ -807,7 +807,7 @@
     "back": "$-a<-b\\Leftrightarrow b<a$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Negation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Negation.lean",
       "declaration": "neg_lt_neg_iff"
     },
     "prerequisites": [],
@@ -826,7 +826,7 @@
     "back": "$a<0\\Rightarrow 0<-a$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Negation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Negation.lean",
       "declaration": "neg_pos_of_neg"
     },
     "prerequisites": [],
@@ -845,7 +845,7 @@
     "back": "$0\\le a\\land0\\le b\\Rightarrow0\\le ab$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_nonneg"
     },
     "prerequisites": [],
@@ -864,7 +864,7 @@
     "back": "$a<b\\land0<c\\Rightarrow ac<bc$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_pos_right"
     },
     "prerequisites": [],
@@ -883,7 +883,7 @@
     "back": "$a<b\\land0<c\\Rightarrow ca<cb$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_pos_left"
     },
     "prerequisites": [],
@@ -902,7 +902,7 @@
     "back": "$a\\le b\\land0\\le c\\Rightarrow ac\\le bc$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonneg_right"
     },
     "prerequisites": [],
@@ -921,7 +921,7 @@
     "back": "$a\\le b\\land0\\le c\\Rightarrow ca\\le cb$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonneg_left"
     },
     "prerequisites": [],
@@ -940,7 +940,7 @@
     "back": "$a<b\\land c<0\\Rightarrow bc<ac$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_neg_right"
     },
     "prerequisites": [],
@@ -959,7 +959,7 @@
     "back": "$a<b\\land c<0\\Rightarrow cb<ca$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_neg_left"
     },
     "prerequisites": [],
@@ -978,7 +978,7 @@
     "back": "$a\\le b\\land c\\le0\\Rightarrow bc\\le ac$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonpos_right"
     },
     "prerequisites": [],
@@ -997,7 +997,7 @@
     "back": "$a\\le b\\land c\\le0\\Rightarrow cb\\le ca$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonpos_left"
     },
     "prerequisites": [],
@@ -1035,7 +1035,7 @@
     "back": "$|x+y|\\le|x|+|y|$",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean",
+      "lean": "Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean",
       "declaration": "abs_add_le"
     },
     "prerequisites": [],

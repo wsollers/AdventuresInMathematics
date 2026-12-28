@@ -1,8 +1,8 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Subtraction.Rules
-import Aim.Algebra.Theorems.OrderedField.Subtraction.Negation
+import Aim.Algebra.Arithmetic.Subtraction.Rules
+import Aim.Algebra.Arithmetic.Subtraction.Negation
 
 /-!
 # Subtraction and order

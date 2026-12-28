@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Multiplication.Multiplication
+import Aim.Algebra.Arithmetic.Multiplication.Order
 
 /-!
 # Signs and squares

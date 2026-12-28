@@ -18,7 +18,7 @@ to the class that asks for it:
 * four laws of addition give `IsAddComm`, `IsAddAssoc`, `IsZeroAdd` and
   `IsAddNegCancel` on `R2 F`;
 * from those Lean assembles `AddCommGroup (R2 F)`, with the other laws of a
-  group derived in `Aim/Algebra/Theorems/Operation.lean`;
+  group derived in `Aim/Algebra/Arithmetic/Subtraction/Basic.lean`;
 * four laws of scalar multiplication give `VectorSpaces.R2`.
 
 So "let `v` and `w` be vectors of `R2`" is `(v w : R2 F)`, the theorems

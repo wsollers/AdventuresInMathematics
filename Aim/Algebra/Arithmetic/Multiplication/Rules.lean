@@ -1,4 +1,4 @@
-import Aim.Algebra.Theorems.OrderedField.Multiplication.Multiplication
+import Aim.Algebra.Arithmetic.Multiplication.Order
 import Aim.Algebra.Theorems.OrderedField.Order.Rules
 import Aim.Algebra.Numerals
 
@@ -58,25 +58,11 @@ theorem mul_right_inj' {K : Type u} [Field K] {a b c : K} (ha : a ≠ 0) :
     a * b = a * c ↔ b = c :=
   ⟨mul_left_cancel₀ a b c ha, congrArg (a * ·)⟩
 
-private theorem cancel_lt_neg_left (hc : c < 0) :
-    c * a < c * b ↔ b < a := by
-  rw [IsMulComm.mul_comm c a, IsMulComm.mul_comm c b]
-  exact mul_lt_mul_right_of_neg hc
-
-private theorem cancel_le_neg_left (hc : c < 0) :
-    c * a ≤ c * b ↔ b ≤ a := by
-  rw [IsMulComm.mul_comm c a, IsMulComm.mul_comm c b]
-  exact mul_le_mul_right_of_neg hc
-
-private theorem cancel_le_pos_left (hc : 0 < c) :
-    c * a ≤ c * b ↔ a ≤ b := by
-  rw [IsMulComm.mul_comm c a, IsMulComm.mul_comm c b]
-  exact mul_le_mul_iff_of_pos_right hc
-
 end
 
 attribute [aim_factor_cancel] mul_left_inj' mul_lt_mul_iff_of_pos_right
   mul_lt_mul_right_of_neg mul_le_mul_iff_of_pos_right mul_le_mul_right_of_neg
-  mul_right_inj' mul_lt_mul_iff_of_pos_left cancel_lt_neg_left cancel_le_neg_left cancel_le_pos_left
+  mul_right_inj' mul_lt_mul_iff_of_pos_left mul_lt_mul_left_of_neg mul_le_mul_left_of_neg
+  mul_le_mul_iff_of_pos_left
 
 end Aim

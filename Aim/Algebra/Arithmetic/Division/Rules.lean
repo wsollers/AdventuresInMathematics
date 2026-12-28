@@ -1,4 +1,4 @@
-import Aim.Algebra.Theorems.OrderedField.Multiplication.Rules
+import Aim.Algebra.Arithmetic.Multiplication.Rules
 
 /-! # Clearing denominators in equations and inequalities -/
 

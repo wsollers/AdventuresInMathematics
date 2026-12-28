@@ -15,9 +15,8 @@ To say a law of `*`, say it of `multiplication X`:
 `Properties.lean` proves that each class of
 `Aim/Algebra/Laws/Operation.lean` is such a statement.
 
-The derived lemmas of multiplication are still in
-`Aim/Algebra/Theorems/Operation.lean`, `Aim/Algebra/Theorems/Field.lean` and
-`Aim/Algebra/Theorems/OrderedField/Multiplication/`.
+The derived lemmas of multiplication are in the other files of this folder.
+Those stated for a field are still in `Aim/Algebra/Theorems/Field.lean`.
 -/
 
 namespace Aim

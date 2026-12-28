@@ -5,13 +5,14 @@ import Aim.Algebra.Structures.Field
 import Aim.Algebra.Structures.Group
 import Aim.Algebra.Structures.Ring
 import Aim.Algebra.Theorems.Group
-import Aim.Algebra.Theorems.Operation
+import Aim.Algebra.Arithmetic.Subtraction.Basic
+import Aim.Algebra.Arithmetic.Division.Basic
 
 /-!
 # Lemmas about fields
 
 The lemmas that assume a whole field. Those that need only some of the laws
-are in `Theorems/Operation.lean`.
+are in `Aim/Algebra/Arithmetic/`, in the `Basic.lean` of each operation.
 
 This file also declares that a field is a commutative ring, so a statement
 made for `[CommRing X]` applies to a field. That a field is an abelian
@@ -66,8 +67,8 @@ group under `+` is the instance above. Of the laws of a commutative
 semiring, associativity and commutativity of `*`, the identity on the left
 and distributivity from the left are axioms of `Field`; the identity on the
 right and distributivity from the right are instances proved in
-`Theorems/Operation.lean`; and that zero is absorbing is the two instances
-just above. -/
+`Arithmetic/Multiplication/Basic.lean`; and that zero is absorbing is the
+two instances just above. -/
 instance {F : Type u} [Field F] : CommRing F :=
   { }
 

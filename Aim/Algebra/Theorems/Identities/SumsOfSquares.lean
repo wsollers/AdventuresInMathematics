@@ -2,7 +2,8 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Structures.Ring
-import Aim.Algebra.Theorems.Operation
+import Aim.Algebra.Arithmetic.Subtraction.Basic
+import Aim.Algebra.Arithmetic.Division.Basic
 
 /-!
 # Products of sums of two squares

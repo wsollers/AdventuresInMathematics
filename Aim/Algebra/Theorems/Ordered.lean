@@ -24,7 +24,7 @@ every ordered abelian group, because a group has cancellation
 (`Aim/Algebra/Theorems/Group.lean`).
 
 The derivation is named for what it is derived from, as in
-`Aim/Algebra/Theorems/Operation.lean`. The short name
+`Aim/Algebra/Arithmetic/Subtraction/Basic.lean`. The short name
 `le_of_add_le_add_left` is the lemma of an ordered field today.
 -/
 

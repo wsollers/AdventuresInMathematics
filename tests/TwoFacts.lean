@@ -1,4 +1,4 @@
-import Aim.Algebra.Theorems.OrderedField.Subtraction.Subtraction
+import Aim.Algebra.Arithmetic.Subtraction.Order
 import Aim.Algebra.Theorems.OrderedField.Satisfies.IsOrderedAddMonoid
 
 /-! # Two facts into one

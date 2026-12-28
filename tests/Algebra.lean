@@ -805,7 +805,7 @@ example {P : Type u} [Zero P] [Mul P] [Aim.IsZeroMul P] [Aim.IsMulZero P] {z : P
     letI : Aim.MagmaWithZero P := { }
     exact Aim.eq_zero_of_isAbsorbing z_absorbing
 
--- ## The lemmas of `Theorems/Operation.lean`, each at its structure
+-- ## The lemmas of negation, subtraction, inverse and division, each at its structure
 
 -- A group written `+`, with no commutativity assumed.
 example {G : Type u} [Aim.AddGroup G] (x : G) : x - x = 0 := by

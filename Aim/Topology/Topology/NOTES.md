@@ -32883,3 +32883,106 @@ agree by `rfl`; a field's instance has the field's own `0` and inverse by
 
 **Not done.** No class for the group with zero that is not commutative.
 Nothing is committed.
+
+### Q650. One place for each operation's lemmas (27 December 2026)
+
+**Asked.** "we need to clean up the legacy things like field, ordered field
+and complete ordered field, and all the places where we have arithmetic
+that isn't in the arithmetic. That would be div and sub as well.
+Essentially state things one place. We have dupes"
+
+**What was found.** Of 702 theorem statements under `Aim/Algebra`, about
+400 were arithmetic outside `Arithmetic/`: `Theorems/Operation.lean` (73),
+`Theorems/Field.lean` (66) and the four operation folders of
+`Theorems/OrderedField/` (about 290). 32 groups of statements were word for
+word the same under two names.
+
+**Done: the move.** Step 6 of the design note, for four folders. No
+statement and no proof was edited.
+
+| Folder under `Arithmetic/` | `Basic.lean`, cut from `Operation.lean` | Files moved from `Theorems/OrderedField/` |
+|---|---|---|
+| `Subtraction/` | 49 statements of `-x` and `a - b` | `Negation.lean`, `Order.lean` (was `Subtraction.lean`), `Rules.lean` |
+| `Multiplication/` | 10 statements | `Order.lean` (was `Multiplication.lean`), `Signs.lean`, `Rules.lean`, `NumeralRules.lean` |
+| `Division/` | 14 statements of `x⁻¹` and `a / b` | `Inverse.lean`, `Order.lean` (was `Division.lean`), `Halves.lean`, `Rules.lean` |
+| `AbsoluteValue/` | none | `AbsoluteValue.lean`, `Rules.lean` |
+
+`Theorems/Operation.lean` is deleted. An import of it is now the two
+imports `Arithmetic.Subtraction.Basic` and `Arithmetic.Division.Basic`.
+31 Lean files had imports rewritten. The flashcard sources were repointed
+card by card, by the name of the declaration (5 JSON files). The proof
+worklist `WORK_ORDER.md` links to the new files.
+
+**The file name `Order.lean`.** In each folder the file that had the
+folder's name (`Subtraction/Subtraction.lean`) holds the lemmas of the
+operation and order. In `Arithmetic/` the file with the folder's name is
+the definition of the operation (`Addition/Addition.lean`), and
+`Addition/Order.lean` is the order file. So the three were renamed
+`Order.lean`. This choice is mine.
+
+**Done: duplicates that needed no decision.** Four private copies of
+proved, named lemmas, kept only so that a tactic could cite them:
+
+| Removed | The tactic now cites |
+|---|---|
+| `ltLeftIff` (`Addition/Rules.lean`) | `add_lt_add_iff_left` |
+| `cancel_le_pos_left` (`Multiplication/Rules.lean`) | `mul_le_mul_iff_of_pos_left` |
+| `cancel_le_neg_left` | `mul_le_mul_left_of_neg` |
+| `cancel_lt_neg_left` | `mul_lt_mul_left_of_neg` |
+
+The comment on `ltLeftIff` said it stood in while `add_lt_add_iff_left`
+rested on an open proof. `#print axioms` shows it no longer does.
+
+**Not duplicates after all.** A law and its derivation have the same
+statement on purpose (`add_zero` and `add_zero_of_add_comm`;
+`le_of_add_le_add_left` and `le_of_add_le_add_left_of_cancel`). `one_pos`
+and `zero_lt_one` are two names Mathlib also has, each with his proof.
+`add_neg` in `CoordinateSpace/` is about vectors.
+
+**Duplicates that wait for him.** In each pair one side is a proved copy
+under a project name and the other is an open exercise under Mathlib's
+name. To keep one statement, either the exercise is deleted, or the copy
+is deleted once he has proved the exercise. Putting the copy's proof under
+Mathlib's name would be solving the exercise, so it was not done.
+
+| Proved copy | Open exercise, same statement |
+|---|---|
+| `add_eq_add_iff_right`, `add_eq_add_iff_left` (`Addition/Cancellation.lean`) | `add_left_inj`, `add_right_inj` (same file) |
+| `addLeftComm` (private, `Addition/Rules.lean`) | `add_left_comm` (`Addition/Basic.lean`) |
+| `cancelPos`, `cancelNeg` (private, `Addition/Rules.lean`) | `add_neg_cancel_left`, `neg_add_cancel_left` (`Subtraction/Basic.lean`) |
+| `clear_div_eq_left_nonzero`, `clear_div_eq_right_nonzero` (private, `Division/Rules.lean`) | `div_eq_iff`, `eq_div_iff` (`Theorems/Field.lean`) |
+| the eight `clear_div_le_…` and `clear_div_lt_…` (private, `Division/Rules.lean`) | `div_le_iff₀`, `div_lt_iff₀`, `le_div_iff₀`, `lt_div_iff₀`, `le_div_iff_of_neg`, `div_le_iff_of_neg`, `lt_div_iff_of_neg`, `div_lt_iff_of_neg` (`Division/Order.lean`) |
+| `div_same_le_iff_pos`, `div_same_lt_iff_pos`, `div_same_le_iff_neg`, `div_same_lt_iff_neg` (`Division/Rules.lean`) | `div_le_div_iff_of_pos_right`, `div_lt_div_iff_of_pos_right`, `div_le_div_right_of_neg`, `div_lt_div_right_of_neg` (`Division/Order.lean`) |
+
+**Not done: the field classes.** `Field`, `OrderedField` and
+`CompleteOrderedField` are as they were. Three things are still stated for
+them:
+
+1. `Theorems/Field.lean`: 66 statements for `[Field F]`, 56 open. It did
+   not move, because a lemma moves once, after its binders change, and
+   because the file also holds the derivations that make a field a
+   commutative ring (`mul_zero`, then the instances).
+2. About 220 lemmas for `[OrderedField F]` in `Multiplication/`,
+   `Division/` and `AbsoluteValue/`. They are in the right folder with the
+   old binders. `Subtraction/` and `Addition/` already ask for the ordered
+   group or monoid.
+3. The class `Field` lists its sixteen laws itself and reaches the ladder
+   by instances. Whether it should instead extend `CommRing` and
+   `CommGroupWithZero` is his decision: then a construction of ℚ or ℝ
+   proves `mul_zero` as an axiom, which the textbook list does not ask.
+   The design note recommends keeping `OrderedField` as the contract a
+   construction certifies against ("Not decided", point 2).
+
+**Departure from the design note.** The note says a lemma moves after its
+binders change. For `Multiplication/`, `Division/` and `AbsoluteValue/`
+the move came first, because he asked for one place. The note records it.
+
+**Checked.** `lake build` (401 jobs); 35 test and validation files;
+`check_conventions.py` (434 files); `build_notation.py --check`; the
+flashcard validator (385 cards); `lake build` in `validation/mathlib`
+(513 jobs). Open proofs under `Aim/Algebra`: 334 before, 334 after. The
+names of the statements before and after differ only by the four removed
+copies.
+
+**Committed.** The earlier work of the day is commit `12c2aa8` on `main`.
+Nothing is pushed.

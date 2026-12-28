@@ -31,7 +31,7 @@ which is `IsNegAddCancel` (`-a + a = 0`) and `IsAddNegCancel`
 (`a⁻¹ * a = 1`) and `IsMulInv` (`a * a⁻¹ = 1`) together. A two-sided law has
 no field of its own, so a certificate still gives the two sides. In an
 abelian group one side follows from the other, and
-`Aim/Algebra/Theorems/Operation.lean` gives the instance, so a certificate
+`Aim/Algebra/Arithmetic/Subtraction/Basic.lean` gives the instance, so a certificate
 may prove one side only.
 
 An abelian group extends the group and the commutative monoid. So an
@@ -57,7 +57,7 @@ Not here:
 A field is an abelian group under `+`. `Field` is not built from these
 classes, so this is an instance, declared with the class in
 `Aim/Algebra/Structures/Field.lean`. The two laws a field is not given are
-instances proved in `Aim/Algebra/Theorems/Operation.lean`.
+instances proved in `Aim/Algebra/Arithmetic/`.
 
 Throughout, `X` is a type with the operations named.
 -/

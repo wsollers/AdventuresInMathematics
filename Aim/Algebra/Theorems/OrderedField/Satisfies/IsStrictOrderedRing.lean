@@ -3,7 +3,7 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Structures.Ordered
 import Aim.Algebra.Theorems.OrderedField.Satisfies.IsOrderedAddMonoid
-import Aim.Algebra.Theorems.OrderedField.Multiplication.Signs
+import Aim.Algebra.Arithmetic.Multiplication.Signs
 
 /-!
 # An ordered field is a strictly ordered ring

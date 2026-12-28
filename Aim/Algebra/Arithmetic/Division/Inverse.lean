@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Multiplication.Signs
+import Aim.Algebra.Arithmetic.Multiplication.Signs
 
 /-!
 # Inverses and order

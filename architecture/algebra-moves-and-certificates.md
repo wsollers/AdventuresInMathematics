@@ -756,7 +756,7 @@ lemma already in `Aim/` with the same content.
 
 The existing lemmas are in
 [Operation.lean](../Aim/Algebra/Theorems/Operation.lean),
-[AbsoluteValue.lean](../Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean) and the
+[AbsoluteValue.lean](../Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean) and the
 files of
 [Theorems/OrderedField/](../Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean).
 

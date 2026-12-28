@@ -1,8 +1,8 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Division.Inverse
-import Aim.Algebra.Theorems.OrderedField.Division.Rules
+import Aim.Algebra.Arithmetic.Division.Inverse
+import Aim.Algebra.Arithmetic.Division.Rules
 
 /-!
 # Division and comparison

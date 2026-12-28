@@ -4,7 +4,8 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 import Aim.Algebra.Structures.Group
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Theorems.BinaryOperation
-import Aim.Algebra.Theorems.Operation
+import Aim.Algebra.Arithmetic.Subtraction.Basic
+import Aim.Algebra.Arithmetic.Division.Basic
 import Aim.Algebra.Theorems.Field
 
 /-!

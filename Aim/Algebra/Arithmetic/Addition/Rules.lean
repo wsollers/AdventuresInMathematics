@@ -1,5 +1,6 @@
 import Aim.Algebra.Arithmetic.Addition.Order
-import Aim.Algebra.Theorems.Operation
+import Aim.Algebra.Arithmetic.Subtraction.Basic
+import Aim.Algebra.Arithmetic.Division.Basic
 
 /-! # Adding and cancelling a summand on both sides -/
 
@@ -38,17 +39,7 @@ theorem add_neg_cancel_comm_assoc {X : Type u} [AddCommGroup X]
 attribute [aim_order_cancel] add_eq_add_iff_right add_eq_add_iff_left
 attribute [aim_order_sum] cancelPos cancelNeg add_neg_cancel_comm_assoc addLeftComm IsAddComm.add_comm
 
-section
-variable {X : Type u}
-  [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X]
-
--- `add_lt_add_iff_left` is proved, and its proof still rests on an open
--- proof below it. This copy stands in until it does not.
-private theorem ltLeftIff (a b c : X) : c + a < c + b ↔ a < b := by
-  simp only [IsLTIffLENotLE.lt_iff_le_not_le, add_le_add_iff_left]
-
-attribute [aim_order_cancel] add_le_add_iff_left add_le_add_iff_right ltLeftIff add_lt_add_iff_right
-
-end
+attribute [aim_order_cancel] add_le_add_iff_left add_le_add_iff_right add_lt_add_iff_left
+  add_lt_add_iff_right
 
 end Aim

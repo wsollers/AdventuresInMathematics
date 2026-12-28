@@ -1,4 +1,4 @@
-import Aim.Algebra.Theorems.OrderedField.AbsoluteValue.AbsoluteValue
+import Aim.Algebra.Arithmetic.AbsoluteValue.AbsoluteValue
 
 /-! # Absolute value with known signs and bounds -/
 

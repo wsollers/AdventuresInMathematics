@@ -5,25 +5,16 @@ import Aim.Algebra.Arithmetic.Addition.Cancellation
 import Aim.Algebra.Structures.Group
 
 /-!
-# Lemmas of negation, subtraction, inverse and division
+# Negation and subtraction
 
-Each statement asks for the structure it works over, and no more. The
-structures are in `Aim/Algebra/Structures/Magma.lean`, `Monoid.lean` and
-`Group.lean`.
+Each statement asks for the structure it works over, and no more.
 
-| Kind | It asks for | Examples |
+| Kind | Statements | It asks for |
 |---|---|---|
-| a law | its own class | `mul_assoc`, `mul_comm`, `one_mul`, `mul_one`, `mul_add`, `add_mul`, `add_neg_cancel`, `neg_add_cancel`, `mul_inv_cancel₀` |
-| a derivation: one law proved from others, followed by the instance | exactly the laws its proof uses | `neg_add_cancel_of_add_comm`, `mul_one_of_mul_comm`, `inv_mul_cancel`, `add_mul_of_mul_comm` |
-| a derived lemma | the weakest structure that proves it | the table below |
-
-| Structure | Binder | Derived lemmas |
-|---|---|---|
-| unital magma | `[UnitalMagma R]` | `one_unique`, `one_unique_left` |
-| group written `+` | `[AddGroup R]` | 29: the lemmas of `-x` and `a - b` that hold without commutativity, such as `neg_add_rev`, `sub_self`, `sub_eq_zero`, `sub_add_cancel`, `neg_inj` |
-| commutative group written `+` | `[AddCommGroup R]` | 15: those that swap two summands, such as `sub_sub`, `add_sub_cancel_left`, `neg_add_eq_sub`, and five whose written proof uses commutativity |
-| commutative group with zero | `[CommGroupWithZero R]` | `inv_mul_cancel₀`, `inv_unique`, `inv_unique_left`, `mul_left_cancel₀`, `mul_right_cancel₀` |
-| the same with division | `[CommGroupWithZero R] [Div R] [IsDivEqMulInv R]` | `mul_div_cancel_right₀`, `mul_div_cancel_left₀`, `div_mul_cancel₀`, `mul_div_cancel₀`, `mul_eq_iff_eq_div`, `mul_eq_iff_eq_div_right` |
+| a law | `add_neg_cancel`, `neg_add_cancel`, `add_neg_eq_sub` | its own class |
+| a derivation, followed by the instance | `neg_add_cancel_of_add_comm` | exactly the laws its proof uses |
+| a derived lemma that holds without commutativity | 29, such as `neg_add_rev`, `sub_self`, `sub_eq_zero`, `sub_add_cancel`, `neg_inj` | a group written `+`, `[AddGroup R]` |
+| a derived lemma that swaps two summands | 15, such as `sub_sub`, `add_sub_cancel_left`, `neg_add_eq_sub` | a commutative group written `+`, `[AddCommGroup R]` |
 
 A group written `+` has subtraction: `a - b` is `a + -b`, defined once in
 `Aim/Algebra/Structures/Group.lean`. So a lemma of `a - b` asks for the
@@ -35,80 +26,21 @@ one of the others: `eq_neg_of_add_eq_zero_right`, `neg_neg`,
 `neg_eq_iff_eq_neg`, `add_eq_iff_eq_sub`, `neg_sub`. A proof that does not
 commute would let each move down to `[AddGroup R]`.
 
-A commutative group with zero is a commutative monoid with an absorbing
-zero in which every element other than `0` has an inverse. It is in
-`Aim/Algebra/Structures/Group.lean`, and a field is one. It has no division
-of its own: a field's `/` is defined in `Aim/Algebra/Structures/Field.lean`
-and used before a field is shown to be a commutative group with zero. So a
-lemma of `a / b` asks for `[Div R] [IsDivEqMulInv R]` beside the structure.
-`inv_mul_cancel₀` uses only commutativity and the inverse, and
-no lemma of this group uses that `0` absorbs; they are stated for the
-structure all the same, as the nearest one the ladder has.
+`identity` states `x = x` for any type. It assumes nothing.
 
-The short name of a law asks for the law's class and nothing else. So
-`mul_comm`, `mul_one`, `add_neg_cancel` and the rest hold in every structure
-that has the law, however the structure came to have it. The names are
-Mathlib's.
-
-A derivation is named for what it is derived from:
-`neg_add_cancel_of_add_comm`, `mul_one_of_mul_comm`, `add_mul_of_mul_comm`.
-Its instance cites it, so no instance is defined through a name that needs
-the instance.
-
-The identity, rearrangement and cancellation lemmas of addition are in
-`Aim/Algebra/Arithmetic/Addition/`.
+The lemmas of negation, subtraction and order are in the other files of
+this folder.
 -/
 
 namespace Aim
 
 universe u
 
--- ## The laws that no structure here derives
---
--- Each is a law of every structure that has it, so its short name asks for
--- its class and nothing else. The names are Mathlib's.
-
-/-- Multiplication is associative, in every structure where it is.
-
-  ∀ a b c : R,  a * b * c = a * (b * c) -/
-theorem mul_assoc {R : Type u} [Mul R] [IsMulAssoc R] (a b c : R) :
-    a * b * c = a * (b * c) := by
-  exact IsMulAssoc.mul_assoc a b c
-
-/-- Multiplication is commutative, in every structure where it is.
-
-  ∀ a b : R,  a * b = b * a -/
-theorem mul_comm {R : Type u} [Mul R] [IsMulComm R] (a b : R) :
-    a * b = b * a := by
-  exact IsMulComm.mul_comm a b
-
-/-- `1 * a = a`, in every structure where one is a left identity for
-multiplication. -/
-theorem one_mul {R : Type u} [One R] [Mul R] [IsOneMul R] (a : R) :
-    1 * a = a := by
-  exact IsOneMul.one_mul a
-
-/-- Multiplication distributes over addition from the left, in every
-structure where it does.
-
-  ∀ a b c : R,  a * (b + c) = a * b + a * c -/
-theorem mul_add {R : Type u} [Add R] [Mul R] [IsMulAdd R] (a b c : R) :
-    a * (b + c) = a * b + a * c := by
-  exact IsMulAdd.mul_add a b c
-
 /-- `a + -a = 0`, in every structure where negation is an inverse on the
 right. -/
 theorem add_neg_cancel {R : Type u} [Zero R] [Add R] [Neg R] [IsAddNegCancel R]
     (a : R) : a + -a = 0 := by
   exact IsAddNegCancel.add_neg_cancel a
-
-/-- `a * a⁻¹ = 1` for nonzero `a`, in every structure where each nonzero
-element has an inverse on the right. This is the inverse of a field. -/
-theorem mul_inv_cancel₀ {R : Type u} [Zero R] [One R] [Mul R] [Inv R]
-    [IsMulInvCancel R] (a : R) : a ≠ 0 → a * a⁻¹ = 1 := by
-  exact IsMulInvCancel.mul_inv_cancel a
-
--- ## Subtraction and division as derived operations
 
 /-- Addition of a negation is subtraction. -/
 corollary add_neg_eq_sub {R : Type u}
@@ -117,19 +49,9 @@ corollary add_neg_eq_sub {R : Type u}
   have h : a - b = a + -b := IsSubEqAddNeg.sub_eq_add_neg a b
   exact h.symm
 
-/-- Multiplication by an inverse is division. -/
-corollary mul_inv_eq_div {R : Type u}
-    [Mul R] [Inv R] [Div R] [IsDivEqMulInv R] (a b : R) :
-    a * b⁻¹ = a / b := by
-  rw [IsDivEqMulInv.div_eq_mul_inv]
-
--- ## Reflexivity of equality
-
 /-- Reflexivity of equality as a named theorem (`x = x`). -/
 theorem identity {R : Type u} (x : R) : x = x := by
   rfl
-
--- ## Additive inverses and subtraction
 
 /-- An inverse on the right for addition is an inverse on the left when
 addition is commutative. This derives the law; to use the law, cite
@@ -342,7 +264,6 @@ lemma sub_add_cancel {R : Type u} [AddGroup R]
   rw [neg_add_cancel]
   rw [add_zero]
 
-
 -- | `lemma` | `add_sub_cancel` | `y + (x - y) = x` | `sub_add_cancel` | — |
 lemma add_sub_cancel {R : Type u} [AddCommGroup R]
   (x y : R) : y + (x - y) = x := by
@@ -365,12 +286,6 @@ lemma sub_sub {R : Type u} [AddCommGroup R]
   rw [<- neg_add_rev y z] at heq
   rw [add_neg_eq_sub x (y + z)] at heq
   exact heq
-
--- ## Subtraction: the remaining identities
---
--- Added 15 December 2026. The statements are Mathlib's, and so are the
--- names. Each is stated with the nine classes the lemmas above use; a proof may
--- need fewer.
 
 -- | `lemma` | `zero_sub` | `0 - x = -x` | `sub_zero` | — |
 /-- Subtracting from zero is negation.
@@ -512,8 +427,6 @@ lemma sub_eq_of_eq_add {R : Type u} [AddGroup R]
   {x y z : R} (h : x = z + y) : x - y = z := by
   sorry
 
--- ## Addition and negation: the remaining identities
-
 -- | `lemma` | `neg_add_cancel_left` | `-x + (x + y) = y` | — | — |
 /-- A negation in front cancels the first summand.
 
@@ -593,228 +506,5 @@ lemma neg_ne_zero {R : Type u} [AddGroup R]
 lemma neg_inj {R : Type u} [AddGroup R]
   {x y : R} : -x = -y ↔ x = y := by
   sorry
-
--- ## Multiplication and division: identities, inverses, cancellation, distributivity
-
-/-- A left identity for multiplication is a right identity when
-multiplication is commutative. This derives the law; to use the law, cite
-`mul_one`. -/
-corollary mul_one_of_mul_comm {R : Type u}
-  [One R] [Mul R] [IsOneMul R] [IsMulComm R]
-  (x : R) : x * 1 = x := by
-  rw [IsMulComm.mul_comm x]
-  rw [IsOneMul.one_mul]
-
-/-- With commutativity, a left identity for multiplication is a right
-identity. `mul_one_of_mul_comm` is the proof. -/
-instance {R : Type u} [One R] [Mul R] [IsOneMul R] [IsMulComm R] :
-    IsMulOne R :=
-  ⟨mul_one_of_mul_comm⟩
-
--- | `corollary` | `mul_one` | `x * 1 = x` | `one_mul` | Z b |
-/-- `x * 1 = x`, in every structure where one is a right identity for
-multiplication. -/
-corollary mul_one {R : Type u}
-  [One R] [Mul R] [IsMulOne R]
-  (x : R) : x * 1 = x := by
-  exact IsMulOne.mul_one x
-
--- | `proposition` | `one_unique` (right) | `(∀ x, x * e = x) → e = 1` | `one_unique_left` | Z b.1° |
-proposition one_unique {R : Type u} [UnitalMagma R]
-  (e : R) : (∀ x, x * e = x) → e = 1 := by
-  intro h
-  have hx1 := h 1
-  rw [IsOneMul.one_mul] at hx1
-  exact hx1
-
--- | `proposition` | `one_unique_left` | `(∀ x, e * x = x) → e = 1` | `one_unique` | Z b.1° |
-proposition one_unique_left {R : Type u} [UnitalMagma R]
-  (e : R) : (∀ x, e * x = x) → e = 1 := by
-  intro h
-  have hx1 := h 1
-  rw [mul_one] at hx1
-  exact hx1
-
--- | `corollary` | `inv_mul_cancel₀` | `x ≠ 0 → x⁻¹ * x = 1` | `mul_inv_cancel` (ax) | — |
-corollary inv_mul_cancel₀ {R : Type u} [CommGroupWithZero R]
-  (x : R) : x ≠ 0 → x⁻¹ * x = 1 := by
-  intro hne0
-  rw [IsMulComm.mul_comm]
-  rw [IsMulInvCancel.mul_inv_cancel]
-  exact hne0
-
-/-- `x⁻¹ * x = 1`, for every `x`, when multiplication is commutative and
-every element has an inverse on the right. This is the law of a group;
-`inv_mul_cancel₀` is the law of a field, for nonzero `x`. -/
-corollary inv_mul_cancel {R : Type u}
-  [One R] [Mul R] [Inv R] [IsMulInv R] [IsMulComm R]
-  (x : R) : x⁻¹ * x = 1 := by
-  rw [IsMulComm.mul_comm]
-  rw [IsMulInv.mul_inv]
-
-/-- With commutativity, an inverse on the right for multiplication is an
-inverse on the left. `inv_mul_cancel` is the proof. -/
-instance {R : Type u} [One R] [Mul R] [Inv R] [IsMulInv R] [IsMulComm R] :
-    IsInvMul R :=
-  ⟨inv_mul_cancel⟩
-
--- | `proposition` | `inv_unique` (right) | `x ≠ 0 → x * y = 1 → y = x⁻¹` | `inv_unique_left` | Z b.2° |
-proposition inv_unique {R : Type u} [CommGroupWithZero R]
-  (x y : R) : x ≠ 0 → x * y = 1 → y = x⁻¹ := by
-  intro hne0
-  intro hxy
-  have heq : x⁻¹ * (x * y) = x⁻¹ * 1 := congrArg (x⁻¹ * ·) hxy
-  rw [<-IsMulAssoc.mul_assoc] at heq
-  rw [inv_mul_cancel₀ x hne0] at heq
-  rw [IsOneMul.one_mul] at heq
-  rw [mul_one] at heq
-  exact heq
-
--- | `proposition` | `inv_unique_left` | `x ≠ 0 → y * x = 1 → y = x⁻¹` | `inv_unique` | Z b.2° |
-proposition inv_unique_left {R : Type u} [CommGroupWithZero R]
-  (x y : R) : x ≠ 0 → y * x = 1 → y = x⁻¹ := by
-  intro hxne0
-  intro hyx
-  have heq : (y * x) * x⁻¹ = 1 * x⁻¹ := congrArg (· * x⁻¹) hyx
-  rw [IsMulAssoc.mul_assoc] at heq
-  rw [IsMulComm.mul_comm x x⁻¹] at heq
-  rw [inv_mul_cancel₀ x hxne0] at heq
-  rw [mul_one] at heq
-  rw [IsOneMul.one_mul] at heq
-  exact heq
-
--- | `proposition` | `mul_left_cancel₀` | `x ≠ 0 → x * y = x * z → y = z` | `mul_right_cancel₀` | Z b.3° |
-proposition mul_left_cancel₀ {R : Type u} [CommGroupWithZero R]
-  (x y z : R) : x ≠ 0 → x * y = x * z → y = z := by
-  intro hxne0
-  intro hxy
-  have heq : x⁻¹ * (x * y) = x⁻¹ * (x * z) := congrArg (x⁻¹ * ·) hxy
-  rw [<-IsMulAssoc.mul_assoc] at heq
-  rw [inv_mul_cancel₀ x hxne0] at heq
-  rw [IsOneMul.one_mul] at heq
-  rw [<-IsMulAssoc.mul_assoc] at heq
-  rw [IsMulComm.mul_comm] at heq
-  rw [inv_mul_cancel₀ x hxne0] at heq
-  rw [mul_one] at heq
-  exact heq
-
--- | `proposition` | `mul_right_cancel₀` | `x ≠ 0 → y * x = z * x → y = z` | `mul_left_cancel₀` | Z b.3° |
-proposition mul_right_cancel₀ {R : Type u} [CommGroupWithZero R]
-  (x y z : R) : x ≠ 0 → y * x = z * x → y = z := by
-  intro hxne0
-  intro hxy
-  apply mul_left_cancel₀ x y z hxne0
-  rw [IsMulComm.mul_comm x y, IsMulComm.mul_comm x z]
-  exact hxy
-
--- | `lemma` | `mul_div_cancel_right₀` | `y ≠ 0 → x * y / y = x` | `mul_div_cancel_left₀` | — |
-lemma mul_div_cancel_right₀ {R : Type u}
-  [CommGroupWithZero R] [Div R] [IsDivEqMulInv R]
-  (x y : R) (hy : y ≠ 0) : x * y / y = x := by
-  rw [IsDivEqMulInv.div_eq_mul_inv]
-  rw [IsMulAssoc.mul_assoc]
-  rw [IsMulInvCancel.mul_inv_cancel y hy]
-  rw [mul_one]
-
--- | `lemma` | `mul_div_cancel_left₀` | `y ≠ 0 → y * x / y = x` | `mul_div_cancel_right₀` | — |
-lemma mul_div_cancel_left₀ {R : Type u}
-  [CommGroupWithZero R] [Div R] [IsDivEqMulInv R]
-    (x y : R) (hy : y ≠ 0) : y * x / y = x := by
-  rw [IsMulComm.mul_comm y x]
-  rw [IsDivEqMulInv.div_eq_mul_inv]
-  rw [IsMulAssoc.mul_assoc]
-  rw [IsMulInvCancel.mul_inv_cancel y hy]
-  rw [mul_one]
-
--- | `lemma` | `div_mul_cancel₀` | `y ≠ 0 → x / y * y = x` | `mul_div_cancel₀` | — |
-lemma div_mul_cancel₀ {R : Type u}
-  [CommGroupWithZero R] [Div R] [IsDivEqMulInv R]
-  (x y : R) (hy : y ≠ 0) : x / y * y = x := by
-  rw [IsDivEqMulInv.div_eq_mul_inv]
-  rw [IsMulAssoc.mul_assoc]
-  rw [IsMulComm.mul_comm y⁻¹ y]
-  rw [IsMulInvCancel.mul_inv_cancel y hy]
-  rw [mul_one]
-
--- | `lemma` | `mul_div_cancel₀` | `y ≠ 0 → y * (x / y) = x` | `div_mul_cancel₀` | — |
-lemma mul_div_cancel₀ {R : Type u}
-  [CommGroupWithZero R] [Div R] [IsDivEqMulInv R]
-  (x y : R) (hy : y ≠ 0) : y * (x / y) = x := by
-  rw [IsDivEqMulInv.div_eq_mul_inv]
-  rw [<-IsMulAssoc.mul_assoc]
-  rw [IsMulComm.mul_comm y x]
-  rw [IsMulAssoc.mul_assoc]
-  rw [IsMulInvCancel.mul_inv_cancel y hy]
-  rw [mul_one]
-
--- | `proposition` | `mul_eq_iff_eq_div` (left) | `a ≠ 0 → (a * x = b ↔ x = b / a)` | `mul_eq_iff_eq_div_right` | Z b.3° |
-proposition mul_eq_iff_eq_div {R : Type u}
-  [CommGroupWithZero R] [Div R] [IsDivEqMulInv R]
-  (a x b : R) : a ≠ 0 → (a * x = b ↔ x = b / a) := by
-  intro hane0
-  constructor
-  . -- (⇒) divide both sides by a
-    intro h
-    have heq : a * x / a = b / a := congrArg (· / a) h
-    rw [IsDivEqMulInv.div_eq_mul_inv] at heq
-    rw [IsMulComm.mul_comm a x] at heq
-    rw [IsMulAssoc.mul_assoc] at heq
-    rw [IsMulInvCancel.mul_inv_cancel a hane0] at heq
-    rw [mul_one] at heq
-    exact heq
-  . -- (⇐) multiply both sides by a
-    intro h
-    have heq : a * x = a * (b / a) := congrArg (fun t => a * t) h
-    rw [mul_div_cancel₀ b a hane0] at heq
-    exact heq
-
--- | `proposition` | `mul_eq_iff_eq_div_right` | `a ≠ 0 → (x * a = b ↔ x = b / a)` | `mul_eq_iff_eq_div` | Z b.3° |
-proposition mul_eq_iff_eq_div_right {R : Type u}
-  [CommGroupWithZero R] [Div R] [IsDivEqMulInv R]
-  (a x b : R) : a ≠ 0 → (x * a = b ↔ x = b / a) := by
-  intro hane0
-  constructor
-  . -- (⇒) multiply both sides by a⁻¹
-    intro hxa
-    have heq : x * a * a⁻¹ = b * a⁻¹ := congrArg (· * a⁻¹) hxa
-    rw [IsMulAssoc.mul_assoc] at heq
-    rw [IsMulInvCancel.mul_inv_cancel a hane0] at heq
-    rw [mul_one] at heq
-    rw [mul_inv_eq_div b a] at heq
-    exact heq
-  . -- (⇐) multiply both sides by a
-    intro h
-    have heq : x * a = b / a * a := congrArg (· * a) h
-    rw [IsDivEqMulInv.div_eq_mul_inv b a] at heq
-    rw [IsMulAssoc.mul_assoc] at heq
-    rw [inv_mul_cancel₀ a hane0] at heq
-    rw [mul_one] at heq
-    exact heq
-
-
-/-- Distributivity from the left gives distributivity from the right when
-multiplication is commutative. This derives the law; to use the law, cite
-`add_mul`. -/
-corollary add_mul_of_mul_comm {R : Type u}
-  [Add R] [Mul R] [IsMulComm R] [IsMulAdd R]
-  (a b c : R) : (a + b) * c = a * c + b * c := by
-  rw [IsMulComm.mul_comm]
-  rw [IsMulAdd.mul_add]
-  rw [IsMulComm.mul_comm]
-  rw [IsMulComm.mul_comm b c]
-
-/-- With commutativity, distributivity from the left gives distributivity
-from the right. `add_mul_of_mul_comm` is the proof. -/
-instance {R : Type u} [Add R] [Mul R] [IsMulComm R] [IsMulAdd R] :
-    IsAddMul R :=
-  ⟨add_mul_of_mul_comm⟩
-
--- | `corollary` | `add_mul` | `(a + b) * c = a * c + b * c` | `mul_add` | — |
-/-- Multiplication distributes over addition from the right, in every
-structure where it does. -/
-corollary add_mul {R : Type u}
-  [Add R] [Mul R] [IsAddMul R]
-  (a b c : R) : (a + b) * c = a * c + b * c := by
-  exact IsAddMul.add_mul a b c
 
 end Aim

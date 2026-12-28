@@ -23,7 +23,7 @@ What the imports give:
 | Import | Gives |
 |---|---|
 | `Aim/Algebra/Structures/Field.lean` | `Field`, `OrderedField`, `CompleteOrderedField`, `a - b`, `a / b`, `abs` |
-| `Aim/Algebra/Theorems/Field.lean` | the lemmas of a field, with those of `Theorems/Operation.lean` (`mul_div_cancel_left₀`, `mul_div_cancel₀`, `add_mul`) |
+| `Aim/Algebra/Theorems/Field.lean` | the lemmas of a field, with those of `Arithmetic/Division/Basic.lean` and `Arithmetic/Multiplication/Basic.lean` (`mul_div_cancel_left₀`, `mul_div_cancel₀`, `add_mul`) |
 | `Aim/Algebra/Numerals.lean` | the literals `2`, `3`, ... in a field |
 | `Aim/Borrowed/Power.lean` | `x ^ 2` for `x` in a field, the exponent in Lean's `Nat`; `pow_zero`, `pow_succ`, `pow_two` |
 | `Aim/Borrowed/SquareRoot.lean` | `sqrtNonneg` and `sqrtNonneg_spec` |
@@ -31,7 +31,7 @@ What the imports give:
 
 Not imported: the theorems of an ordered field
 (`Aim/Algebra/Theorems/OrderedField/`) and of the absolute value
-(`Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean`).
+(`Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean`).
 
 Two theorems named `pow_two` are in reach. `pow_two` is the borrowed one,
 for `x ^ 2` in a field. `NaturalNumbers.pow_two` is for `a ^ (2 : N)`.

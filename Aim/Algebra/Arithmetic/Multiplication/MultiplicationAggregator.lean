@@ -1,15 +1,22 @@
 import Aim.Algebra.Arithmetic.Multiplication.Multiplication
 import Aim.Algebra.Arithmetic.Multiplication.Properties
 import Aim.Algebra.Arithmetic.Multiplication.PointedMagma
+import Aim.Algebra.Arithmetic.Multiplication.Basic
+import Aim.Algebra.Arithmetic.Multiplication.Order
+import Aim.Algebra.Arithmetic.Multiplication.Rules
+import Aim.Algebra.Arithmetic.Multiplication.Signs
+import Aim.Algebra.Arithmetic.Multiplication.NumeralRules
 
 /-!
-# Abstract multiplication
+# Multiplication
 
-`Multiplication.lean` defines `multiplication X`, the binary operation that
-`X` writes `*`. `Properties.lean` relates the classes of `*` to the laws of
-that operation. `PointedMagma.lean` has the tuple
-`(X, 1, multiplication X)`. The derived lemmas of multiplication have not moved here:
-they are in `Aim/Algebra/Theorems/Operation.lean`,
-`Aim/Algebra/Theorems/Field.lean` and
-`Aim/Algebra/Theorems/OrderedField/Multiplication/`.
+| File | Holds |
+|---|---|
+| `Multiplication.lean` | `multiplication X`, the operation written `*` on any type that has it |
+| `Properties.lean` | each class of `*` is a law of that operation |
+| `PointedMagma.lean` | the tuple `(X, 1, multiplication X)` |
+| `Basic.lean` | the laws under their short names, the two derivations, and the uniqueness of `1` |
+| `Order.lean` | multiplication and order |
+| `Signs.lean` | the sign of a product |
+| `Rules.lean`, `NumeralRules.lean` | registrations for the arithmetic tactics |
 -/

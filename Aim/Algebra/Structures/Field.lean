@@ -4,7 +4,8 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 import Aim.Algebra.Laws.Operation
 import Aim.Algebra.Laws.Ordered
 import Aim.Algebra.Structures.Group
-import Aim.Algebra.Theorems.Operation
+import Aim.Algebra.Arithmetic.Subtraction.Basic
+import Aim.Algebra.Arithmetic.Division.Basic
 import Aim.OrderTheory.Orders.TotalOrder
 import Aim.OrderTheory.Orders.LinearOrder
 import Aim.OrderTheory.MinMax
@@ -30,8 +31,9 @@ generates the projection instances automatically.
 
 The lemmas derived from these axioms are in `Aim/Algebra/Theorems/`.
 
-This file imports `Aim/Algebra/Theorems/Operation.lean`, the one theorem
-file a structure file imports. A field is given the identity on the left
+This file imports `Aim/Algebra/Arithmetic/Subtraction/Basic.lean` and
+`Aim/Algebra/Arithmetic/Division/Basic.lean`, the theorem files a structure
+file imports. A field is given the identity on the left
 and the inverse on the right; a group asks for both sides, and the other
 two are the instances proved there from commutativity.
 -/
@@ -62,7 +64,7 @@ instance {F : Type u} [Field F] : Nonempty F :=
 /-- A field is an abelian group under `+`. No law is written here. Four are
 axioms of `Field`: associativity, commutativity, the identity on the left
 and the inverse on the right. The identity on the right and the inverse on
-the left are instances proved from those in `Theorems/Operation.lean`. The
+the left are instances proved from those in `Arithmetic/`. The
 `+`, the `0` and the `-a` of the group are the field's own.
 
 This instance is also what gives a field its subtraction: `a - b` is the

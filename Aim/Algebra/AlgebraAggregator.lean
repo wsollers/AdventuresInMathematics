@@ -20,7 +20,8 @@ import Aim.Algebra.Structures.VectorSpace
 import Aim.Algebra.Numerals
 import Aim.Algebra.Divisibility
 import Aim.Algebra.Arithmetic.ArithmeticAggregator
-import Aim.Algebra.Theorems.Operation
+import Aim.Algebra.Arithmetic.Subtraction.Basic
+import Aim.Algebra.Arithmetic.Division.Basic
 import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Theorems.Group
 import Aim.Algebra.Theorems.Divisibility
@@ -73,8 +74,9 @@ from other laws, `Theorems/` proves it and gives the instance, so a lemma
 may assume either side.
 
 The elementary laws of addition in `Arithmetic/Addition/` apply to each number
-system through its own algebra certificates. `Theorems/Operation.lean` also
-supplies identities for negation, subtraction, multiplication and division.
+system through its own algebra certificates. `Arithmetic/Subtraction/`,
+`Arithmetic/Multiplication/` and `Arithmetic/Division/` supply the
+identities for negation, subtraction, multiplication and division.
 
 "Ordered" has two bases. `OrderedField`, stated with `≤`, is the contract the
 rest of the project uses. The positive cone starts from a set of positive

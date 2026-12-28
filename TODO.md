@@ -1540,7 +1540,7 @@ Listing an item does not authorize work on it in an unrelated task.
   [Operation.lean](Aim/Algebra/Theorems/Operation.lean) and every use;
   the flashcards show the new names and keep their card ids. Stated,
   all open, his to prove: 22 order lemmas in
-  [Subtraction.lean](Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean)
+  [Subtraction.lean](Aim/Algebra/Arithmetic/Subtraction/Order.lean)
   (now 31) and 17 identities in `Operation.lean` (now 54 of 71). Each
   statement is Mathlib's. The 22 are numbers 89 to 110 of
   [WORK_ORDER.md](Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md).
@@ -1557,7 +1557,7 @@ Listing an item does not authorize work on it in an unrelated task.
   found.
 - **Subtraction proofs verified (15 December 2026).** The targeted Lake build
   succeeds. Lean reports only `propext` for each of the 31 subtraction lemmas,
-  including the strict inequalities. See [the proofs](Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean).
+  including the strict inequalities. See [the proofs](Aim/Algebra/Arithmetic/Subtraction/Order.lean).
 - **Elementary algebra moves (15 December 2026).** The [ordered-field modules](Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean) group theorems and rules by operation. [Lean examples](tests/PlainAlgebra.lean) cover expansion and factoring, collecting terms, isolating a variable, absolute values, signed comparisons and clearing denominators.
 - **The project's own tactics moved to their own file (15 December
   2026), at the user's word.** The arithmetic tactics and `help?` are
@@ -1571,7 +1571,7 @@ Listing an item does not authorize work on it in an unrelated task.
   context; `aim_order` proves chains of any length; `add_both_sides`
   cancels a term wherever it stands; numerals are known positive in an
   ordered field
-  ([NumeralRules.lean](Aim/Algebra/Theorems/OrderedField/Multiplication/NumeralRules.lean),
+  ([NumeralRules.lean](Aim/Algebra/Arithmetic/Multiplication/NumeralRules.lean),
   resting on the open `zero_lt_one` and `add_pos`). Evidence: `lake
   build` succeeds (254 jobs), [PlainAlgebra.lean](tests/PlainAlgebra.lean)
   compiles with 32 new examples. **Left as they are:** subtraction is
@@ -1595,7 +1595,7 @@ Listing an item does not authorize work on it in an unrelated task.
   word** ("when I had the tactic created it got accidently completed.
   Could you sorry those inadvertent compl3tions"). The tactic work had
   filled in all 31 proofs of
-  [Subtraction.lean](Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean)
+  [Subtraction.lean](Aim/Algebra/Arithmetic/Subtraction/Order.lean)
   (29 by `aim_sub_order`, 2 by `calc`); none was the user's. Each is
   `sorry` again, his to prove; the statements, the tactic and
   `Subtraction/Rules.lean` are unchanged. The tactic proofs remain in
@@ -1993,7 +1993,7 @@ Listing an item does not authorize work on it in an unrelated task.
     `lt_or_ge`;
   - part 2 needs a `DenselyOrdered` instance for an ordered field (from
     `midpoint_between` in
-    [Halves.lean](Aim/Algebra/Theorems/OrderedField/Division/Halves.lean)) and a
+    [Halves.lean](Aim/Algebra/Arithmetic/Division/Halves.lean)) and a
     class saying "no greatest element" with an instance (from
     `lt_add_one`). Neither exists. Both sit in the algebra folder.
 - **Constraints:**
@@ -2770,7 +2770,7 @@ Listing an item does not authorize work on it in an unrelated task.
   `(2 : LeanNat) ^ (3 : LeanNat) = 8` by `rfl` in scratch;
   `python scripts/proof_status.py` counts `NumberSystems` at 78 of 85 with
   no hole. Not verified: the root `lake build`, which fails at line 98 of
-  `Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean`, a file with
+  `Aim/Algebra/Arithmetic/Multiplication/Order.lean`, a file with
   changes of the user's not yet committed; the validation package. Notes
   Q144.
 - **Consumers:** CARD-001 layers 2 and 3, ANA-001, the cast and the Archimedean
@@ -3092,7 +3092,7 @@ Listing an item does not authorize work on it in an unrelated task.
   each topic; flashcard sources and their schema use the new paths.
   Follow-up: smoke tests are now named evaluation lemmas in
   [MinMax.lean](Aim/OrderTheory/MinMax.lean) and
-  [AbsoluteValue.lean](Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean), with
+  [AbsoluteValue.lean](Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean), with
   `add_add_rev` in [Operation.lean](Aim/Algebra/Theorems/Operation.lean).
   Redundant associativity, reflexivity, and decidability checks were removed
   in favor of the existing law, `le_refl`, and comparison instance.
@@ -3110,7 +3110,7 @@ Listing an item does not authorize work on it in an unrelated task.
   [PartialOrder.lean](Aim/OrderTheory/Orders/PartialOrder.lean),
   [TotalOrder.lean](Aim/OrderTheory/Orders/TotalOrder.lean) and the new file
   [MinMaxComparisons.lean](Aim/OrderTheory/MinMaxComparisons.lean). Four in
-  [AbsoluteValue.lean](Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean). Ten
+  [AbsoluteValue.lean](Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean). Ten
   lemmas were renamed to the names the pinned Mathlib uses
   (`not_le_of_gt`, `not_lt_of_ge`, `div_le_div_iff_of_pos_right`,
   `div_lt_div_iff_of_pos_right`, `div_le_iff₀`, `div_lt_iff₀`,
@@ -3146,7 +3146,7 @@ Listing an item does not authorize work on it in an unrelated task.
 - **State on 6 December 2026:** `abs` is defined for `[OrderedField F]` in
   [Structures/Field.lean](Aim/Algebra/Structures/Field.lean), and every
   statement in
-  [Theorems/AbsoluteValue.lean](Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean)
+  [Theorems/AbsoluteValue.lean](Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean)
   assumes the same. So do the order lemmas their proofs cite, in
   [Theorems/OrderedField/OrderedFieldAggregator.lean](Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean). No
   ordered class exists between `TotalOrder` and `OrderedField` (ALG-001,
@@ -3213,7 +3213,7 @@ Listing an item does not authorize work on it in an unrelated task.
   started and not authorized.
 - **Done in part, step 4 (15 December 2026):** the 117 lemmas of
   [Addition/](Aim/Algebra/Arithmetic/Addition/AdditionAggregator.lean)
-  and [Subtraction/](Aim/Algebra/Theorems/OrderedField/Subtraction/SubtractionAggregator.lean),
+  and [Subtraction/](Aim/Algebra/Arithmetic/Subtraction/SubtractionAggregator.lean),
   and the two rule sections of their `Rules.lean` files, no longer ask
   `{F : Type u} [OrderedField F]`. The binders are the design's:
   `Addition/` (52 lemmas) asks
@@ -3826,21 +3826,53 @@ Listing an item does not authorize work on it in an unrelated task.
   with the definition of `addition X`, its properties, basic identities,
   cancellation, order, signs, and tactic registrations.
   [Arithmetic/Multiplication](Aim/Algebra/Arithmetic/Multiplication/MultiplicationAggregator.lean)
-  has the definition of `multiplication X` and its properties only.
+  has the definition of `multiplication X` and its properties.
   The [proof worklist](Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md) points
   to the new files. The natural-number addition and monoid certificates are
   described in [NAT-001](#nat-001--peano-systems-iteration-and-arithmetic-on-the-natural-numbers).
   For the addition pilot, `lake build` (398 jobs), all 28 Lean test files
   and the 7 files under `validation/lean/`, the conventions check, and the
   ordered-field flashcard validator pass (27 December 2026).
-  Still under `Theorems/`: the derived lemmas of negation, subtraction,
-  multiplication and division. In `Addition/`, negation is assumed only by
-  the two derivations of cancellation in `Cancellation.lean` and by the
-  tactic registrations of `Rules.lean`.
+  In `Addition/`, negation is assumed only by the two derivations of
+  cancellation in `Cancellation.lean` and by the tactic registrations of
+  `Rules.lean`.
+- **The other four folders (27 December 2026).**
+  [Subtraction/](Aim/Algebra/Arithmetic/Subtraction/SubtractionAggregator.lean),
+  [Multiplication/](Aim/Algebra/Arithmetic/Multiplication/MultiplicationAggregator.lean),
+  [Division/](Aim/Algebra/Arithmetic/Division/DivisionAggregator.lean) and
+  [AbsoluteValue/](Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValueAggregator.lean)
+  now hold the files that were under `Theorems/OrderedField/`, whole and
+  unedited. In each folder the file named after its folder became
+  `Order.lean`. `Theorems/Operation.lean` is gone: its 73 statements are
+  split by operation into `Subtraction/Basic.lean` (49),
+  `Multiplication/Basic.lean` (10) and `Division/Basic.lean` (14), with
+  every proof and open exercise as it was. Imports, aggregators, the
+  [proof worklist](Aim/Algebra/Theorems/OrderedField/WORK_ORDER.md), the
+  flashcard sources and the documents point to the new files. Four private
+  copies of proved lemmas were removed from the two `Rules.lean` files and
+  the tactics now cite the named lemmas. Checked: `lake build` (401 jobs),
+  35 test and validation files, the conventions check, the notation check,
+  the flashcard validator, and `lake build` in `validation/mathlib` (513
+  jobs). Open proofs under `Aim/Algebra`: 334 before and after.
+- **Still to do.**
+  1. [Field.lean](Aim/Algebra/Theorems/Field.lean): 66 statements for
+     `[Field F]`, 56 open. Restate each for its structure and move it to its
+     operation's folder. The file keeps the derivations that make a field a
+     commutative ring and a commutative group with zero.
+  2. The lemmas for `[OrderedField F]` in `Multiplication/`, `Division/`
+     and `AbsoluteValue/` (about 220): restate for the ordered structure
+     each needs. `Subtraction/` is done.
+  3. Duplicates that wait for a decision, because one side is an open
+     exercise and the other a proved copy under another name: `add_left_inj`
+     and `add_right_inj` in `Addition/Cancellation.lean`; the three private
+     helpers of `Addition/Rules.lean`; the 14 helpers of
+     `Division/Rules.lean`. The table is in Notes Q650.
+  4. `Theorems/OrderedField/` still holds `Order/`, `Satisfies/`, the
+     aggregator and the worklist.
 - **Scope:** Carry out the folder move agreed in
   [ALG-005](#alg-005--arithmetic-lemmas-filed-by-law-and-by-rung) one
-  operation at a time. Group the derived arithmetic lemmas now spread
-  across [Operation.lean](Aim/Algebra/Theorems/Operation.lean),
+  operation at a time. Group the derived arithmetic lemmas that were spread
+  across `Theorems/Operation.lean`,
   [Field.lean](Aim/Algebra/Theorems/Field.lean) and
   [OrderedField/](Aim/Algebra/Theorems/OrderedField/) under
   `Aim/Algebra/Arithmetic/` as their hypotheses are updated. Follow the
@@ -4585,7 +4617,7 @@ Listing an item does not authorize work on it in an unrelated task.
   Aim.Analysis.AnalysisAggregator` (84 jobs), `check_conventions.py`
   PASS (260 files), `build_notation.py --check`. Notes Q329.
   **Start recommended, not confirmed:** the 9 open lemmas of
-  [Subtraction.lean](Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean),
+  [Subtraction.lean](Aim/Algebra/Arithmetic/Subtraction/Order.lean),
   then the ε form of the supremum in `RealLine/Bounds/BoundsAlgebra.lean`, which
   compiles in scratch from `sub_lt_iff_lt_add`, `sub_pos`, lemmas already
   proved, and one identity not stated (`a - (a - b) = b`). Notes Q328. Seen that day: the ordered-field files the
@@ -4838,7 +4870,7 @@ Listing an item does not authorize work on it in an unrelated task.
     ([Group.lean](Aim/Algebra/Structures/Group.lean), "Not here"), so the
     induced distance is written `norm (x + -y)`.
   - `zero_le_one` in
-    [Signs.lean](Aim/Algebra/Theorems/OrderedField/Multiplication/Signs.lean) is open, and
+    [Signs.lean](Aim/Algebra/Arithmetic/Multiplication/Signs.lean) is open, and
     the third lemma above rests on it.
 - **Not checked.** The four axioms of `NormedSpaces.R2` were not proved in
   scratch.

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Algebra.Theorems.OrderedField.Division.Halves
+import Aim.Algebra.Arithmetic.Division.Halves
 
 /-!
 # Absolute Value
@@ -263,7 +263,7 @@ corollary abs_abs_sub_abs_le_abs_sub {F : Type u} [OrderedField F] (x y : F) :
 
 -- ## The ε-principle for equality
 --
--- The companion of `le_of_forall_pos_le_add` in `Theorems/OrderedField/Division/Halves.lean`.
+-- The companion of `le_of_forall_pos_le_add` in `Arithmetic/Division/Halves.lean`.
 -- That one removes an `ε` from an inequality; this one removes it from a
 -- distance. It is the last step in proving that a limit is unique.
 

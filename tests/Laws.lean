@@ -1,4 +1,4 @@
-import Aim.Algebra.Theorems.OrderedField.Subtraction.Rules
+import Aim.Algebra.Arithmetic.Subtraction.Rules
 
 /-! # `#laws`: the laws a proof rests on -/
 

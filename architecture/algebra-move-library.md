@@ -161,7 +161,7 @@ supplies it. So the structures stay, and they are what a move reads.
 What goes is the lemma name tied to one structure, written by hand in
 the proof.
 
-**The file.** `Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean`
+**The file.** `Aim/Algebra/Arithmetic/Subtraction/Order.lean`
 states 31 lemmas over `[AddCommGroup X] [LinearOrder X]
 [IsOrderedAddMonoid X]`. All 31 are open: on this day the file was found
 with every proof filled in by another session, and at his word ("can you

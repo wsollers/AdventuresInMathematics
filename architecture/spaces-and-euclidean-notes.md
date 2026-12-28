@@ -1166,7 +1166,7 @@ build.
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Structures.Monoid
 import Aim.Algebra.Theorems.Field
-import Aim.Algebra.Theorems.OrderedField.AbsoluteValue.AbsoluteValue
+import Aim.Algebra.Arithmetic.AbsoluteValue.AbsoluteValue
 import Aim.OrderTheory.Intervals
 import Aim.OrderTheory.MinMax
 import Aim.OrderTheory.Bounds.Bounds
@@ -1786,7 +1786,7 @@ How to read the list:
 
 Files: the order lemmas are in
 [Theorems/OrderedField/OrderedFieldAggregator.lean](../Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean),
-[Theorems/AbsoluteValue.lean](../Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean)
+[Theorems/AbsoluteValue.lean](../Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean)
 and [MinMax.lean](../Aim/OrderTheory/MinMax.lean), with the worklist in
 [OrderedField_Lemmas.md](../Aim/Algebra/OrderedField_Lemmas.md). The set
 lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).

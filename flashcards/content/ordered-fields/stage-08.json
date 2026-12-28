@@ -51,7 +51,7 @@
     "back": "Additive commutativity and the right additive inverse axiom: $-x+x=x+(-x)=0$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_add_cancel"
     },
     "prerequisites": [
@@ -72,7 +72,7 @@
     "back": "$-x+x=x+(-x)=0$; use commutativity and right inverse.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_add_cancel"
     },
     "prerequisites": [
@@ -93,7 +93,7 @@
     "back": "Multiplicative commutativity and the left multiplicative identity axiom: $x\\cdot1=1\\cdot x=x$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "mul_one"
     },
     "prerequisites": [
@@ -114,7 +114,7 @@
     "back": "$x1=1x=x$; use commutativity and left identity.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "mul_one"
     },
     "prerequisites": [
@@ -177,7 +177,7 @@
     "back": "Definition of subtraction and the right additive inverse: $x-x=x+(-x)=0$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "sub_self"
     },
     "prerequisites": [
@@ -198,7 +198,7 @@
     "back": "$x-x=x+(-x)=0$ by the definition of subtraction and additive inverse.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "sub_self"
     },
     "prerequisites": [
@@ -345,7 +345,7 @@
     "back": "Identify the applicable identity, inverse, associativity, or order laws.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "add_mul"
     },
     "prerequisites": [
@@ -366,7 +366,7 @@
     "back": "$(a+b)c=c(a+b)=ca+cb=ac+bc$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "add_mul"
     },
     "prerequisites": [
@@ -387,7 +387,7 @@
     "back": "Identify the applicable identity, inverse, associativity, or order laws.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "inv_mul_cancel₀"
     },
     "prerequisites": [
@@ -408,7 +408,7 @@
     "back": "For $x\\ne0$, $x^{-1}x=xx^{-1}=1$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "inv_mul_cancel₀"
     },
     "prerequisites": [
@@ -429,7 +429,7 @@
     "back": "Identify the applicable identity, inverse, associativity, or order laws.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_neg"
     },
     "prerequisites": [
@@ -450,7 +450,7 @@
     "back": "$-x+x=0$, so inverse uniqueness identifies $x$ as the inverse of $-x$.",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_neg"
     },
     "prerequisites": [
@@ -602,7 +602,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "eq_neg_of_add_eq_zero_right"
     },
     "prerequisites": [
@@ -624,7 +624,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "eq_neg_of_add_eq_zero_right"
     },
     "prerequisites": [
@@ -647,7 +647,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "eq_neg_of_add_eq_zero_left"
     },
     "prerequisites": [
@@ -669,7 +669,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "eq_neg_of_add_eq_zero_left"
     },
     "prerequisites": [
@@ -737,7 +737,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "add_eq_iff_eq_sub"
     },
     "prerequisites": [
@@ -759,7 +759,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "add_eq_iff_eq_sub"
     },
     "prerequisites": [
@@ -782,7 +782,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "add_eq_iff_eq_sub_left"
     },
     "prerequisites": [
@@ -804,7 +804,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "add_eq_iff_eq_sub_left"
     },
     "prerequisites": [
@@ -827,7 +827,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_zero"
     },
     "prerequisites": [
@@ -849,7 +849,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_zero"
     },
     "prerequisites": [
@@ -872,7 +872,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_eq_iff_eq_neg"
     },
     "prerequisites": [
@@ -894,7 +894,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_eq_iff_eq_neg"
     },
     "prerequisites": [
@@ -917,7 +917,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "sub_eq_zero"
     },
     "prerequisites": [
@@ -939,7 +939,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "sub_eq_zero"
     },
     "prerequisites": [
@@ -962,7 +962,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_add_rev"
     },
     "prerequisites": [
@@ -984,7 +984,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_add_rev"
     },
     "prerequisites": [
@@ -1007,7 +1007,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_sub"
     },
     "prerequisites": [
@@ -1029,7 +1029,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "neg_sub"
     },
     "prerequisites": [
@@ -1052,7 +1052,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "add_sub_cancel_right"
     },
     "prerequisites": [
@@ -1074,7 +1074,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "add_sub_cancel_right"
     },
     "prerequisites": [
@@ -1097,7 +1097,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "add_sub_cancel_left"
     },
     "prerequisites": [
@@ -1119,7 +1119,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "add_sub_cancel_left"
     },
     "prerequisites": [
@@ -1142,7 +1142,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "sub_add_cancel"
     },
     "prerequisites": [
@@ -1164,7 +1164,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "sub_add_cancel"
     },
     "prerequisites": [
@@ -1187,7 +1187,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "add_sub_cancel"
     },
     "prerequisites": [
@@ -1209,7 +1209,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "add_sub_cancel"
     },
     "prerequisites": [
@@ -1232,7 +1232,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "sub_sub"
     },
     "prerequisites": [
@@ -1254,7 +1254,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Basic.lean",
       "declaration": "sub_sub"
     },
     "prerequisites": [
@@ -1277,7 +1277,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "one_unique"
     },
     "prerequisites": [
@@ -1299,7 +1299,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "one_unique"
     },
     "prerequisites": [
@@ -1322,7 +1322,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "one_unique_left"
     },
     "prerequisites": [
@@ -1344,7 +1344,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Basic.lean",
       "declaration": "one_unique_left"
     },
     "prerequisites": [
@@ -1367,7 +1367,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "inv_unique"
     },
     "prerequisites": [
@@ -1389,7 +1389,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "inv_unique"
     },
     "prerequisites": [
@@ -1412,7 +1412,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "inv_unique_left"
     },
     "prerequisites": [
@@ -1434,7 +1434,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "inv_unique_left"
     },
     "prerequisites": [
@@ -1457,7 +1457,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_left_cancel₀"
     },
     "prerequisites": [
@@ -1479,7 +1479,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_left_cancel₀"
     },
     "prerequisites": [
@@ -1502,7 +1502,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_right_cancel₀"
     },
     "prerequisites": [
@@ -1524,7 +1524,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_right_cancel₀"
     },
     "prerequisites": [
@@ -1547,7 +1547,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_div_cancel_right₀"
     },
     "prerequisites": [
@@ -1569,7 +1569,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_div_cancel_right₀"
     },
     "prerequisites": [
@@ -1592,7 +1592,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_div_cancel_left₀"
     },
     "prerequisites": [
@@ -1614,7 +1614,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_div_cancel_left₀"
     },
     "prerequisites": [
@@ -1637,7 +1637,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "div_mul_cancel₀"
     },
     "prerequisites": [
@@ -1659,7 +1659,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "div_mul_cancel₀"
     },
     "prerequisites": [
@@ -1682,7 +1682,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_div_cancel₀"
     },
     "prerequisites": [
@@ -1704,7 +1704,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_div_cancel₀"
     },
     "prerequisites": [
@@ -1727,7 +1727,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_eq_iff_eq_div"
     },
     "prerequisites": [
@@ -1749,7 +1749,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_eq_iff_eq_div"
     },
     "prerequisites": [
@@ -1772,7 +1772,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_eq_iff_eq_div_right"
     },
     "prerequisites": [
@@ -1794,7 +1794,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/Operation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Division/Basic.lean",
       "declaration": "mul_eq_iff_eq_div_right"
     },
     "prerequisites": [
@@ -2807,7 +2807,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Order.lean",
       "declaration": "sub_nonneg"
     },
     "prerequisites": [
@@ -2829,7 +2829,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Order.lean",
       "declaration": "sub_nonneg"
     },
     "prerequisites": [
@@ -2852,7 +2852,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Order.lean",
       "declaration": "sub_pos"
     },
     "prerequisites": [
@@ -2874,7 +2874,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Subtraction.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Order.lean",
       "declaration": "sub_pos"
     },
     "prerequisites": [
@@ -2897,7 +2897,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Negation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Negation.lean",
       "declaration": "neg_le_neg_iff"
     },
     "prerequisites": [
@@ -2919,7 +2919,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Negation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Negation.lean",
       "declaration": "neg_le_neg_iff"
     },
     "prerequisites": [
@@ -2942,7 +2942,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Negation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Negation.lean",
       "declaration": "neg_lt_neg_iff"
     },
     "prerequisites": [
@@ -2964,7 +2964,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Negation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Negation.lean",
       "declaration": "neg_lt_neg_iff"
     },
     "prerequisites": [
@@ -2987,7 +2987,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Negation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Negation.lean",
       "declaration": "neg_pos_of_neg"
     },
     "prerequisites": [
@@ -3009,7 +3009,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Subtraction/Negation.lean",
+      "lean": "Aim/Algebra/Arithmetic/Subtraction/Negation.lean",
       "declaration": "neg_pos_of_neg"
     },
     "prerequisites": [
@@ -3032,7 +3032,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_nonneg"
     },
     "prerequisites": [
@@ -3054,7 +3054,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_nonneg"
     },
     "prerequisites": [
@@ -3077,7 +3077,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_pos_right"
     },
     "prerequisites": [
@@ -3099,7 +3099,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_pos_right"
     },
     "prerequisites": [
@@ -3122,7 +3122,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_pos_left"
     },
     "prerequisites": [
@@ -3144,7 +3144,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_pos_left"
     },
     "prerequisites": [
@@ -3167,7 +3167,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonneg_right"
     },
     "prerequisites": [
@@ -3189,7 +3189,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonneg_right"
     },
     "prerequisites": [
@@ -3212,7 +3212,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonneg_left"
     },
     "prerequisites": [
@@ -3234,7 +3234,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonneg_left"
     },
     "prerequisites": [
@@ -3257,7 +3257,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_neg_right"
     },
     "prerequisites": [
@@ -3279,7 +3279,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_neg_right"
     },
     "prerequisites": [
@@ -3302,7 +3302,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_neg_left"
     },
     "prerequisites": [
@@ -3324,7 +3324,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_lt_mul_of_neg_left"
     },
     "prerequisites": [
@@ -3347,7 +3347,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonpos_right"
     },
     "prerequisites": [
@@ -3369,7 +3369,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonpos_right"
     },
     "prerequisites": [
@@ -3392,7 +3392,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonpos_left"
     },
     "prerequisites": [
@@ -3414,7 +3414,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/Multiplication/Multiplication.lean",
+      "lean": "Aim/Algebra/Arithmetic/Multiplication/Order.lean",
       "declaration": "mul_le_mul_of_nonpos_left"
     },
     "prerequisites": [
@@ -3482,7 +3482,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean",
+      "lean": "Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean",
       "declaration": "abs_add_le"
     },
     "prerequisites": [
@@ -3504,7 +3504,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Theorems/OrderedField/AbsoluteValue/AbsoluteValue.lean",
+      "lean": "Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean",
       "declaration": "abs_add_le"
     },
     "prerequisites": [
