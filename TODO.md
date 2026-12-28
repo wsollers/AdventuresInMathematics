@@ -3276,7 +3276,8 @@ Listing an item does not authorize work on it in an unrelated task.
     law from cancellation ([Theorems/Ordered.lean](Aim/Algebra/Theorems/Ordered.lean));
     a field is a `CommRing`; an ordered field is a `LinearOrder`, an
     `IsOrderedAddMonoid` and an `IsStrictOrderedRing`
-    ([OrderedField/Satisfies/](Aim/Algebra/Theorems/OrderedField/Satisfies/SatisfiesAggregator.lean));
+    (`OrderedField/Satisfies/`, removed later on 27 December 2026: the
+    three are parents of `OrderedField` now);
     the natural numbers are a `LinearOrder` and an `IsOrderedAddMonoid`
     (`NaturalNumbers/Satisfies/`).
   - *`Sub` at the group.* Defined once in
@@ -3903,20 +3904,28 @@ Listing an item does not authorize work on it in an unrelated task.
   under `Aim/Algebra`: 334 before, 314 after; the 20 fewer are the 20
   proofs that moved.
 - **Still to do.**
-  1. The 60 proved lemmas of multiplication and order
-     (`Multiplication/Order.lean`, `Signs.lean`, `Rules.lean`) ask for
-     `[OrderedField F]`. Their proofs use no inverse. They rest on the law
-     "a product of positive elements is positive" (`IsMulPos`), which
-     `IsStrictOrderedRing` does not have as a law and nothing proves from
-     it. One proof is missing: `0 < a → 0 < b → 0 < a * b` in a strictly
-     ordered commutative ring. With it as an instance of `IsMulPos` the 60
-     can be restated. Not written: the user's instruction of 27 December
-     2026 was to add no proof.
+  1. **Open exercise:** `mul_pos_of_mul_lt_mul_of_pos_left` in
+     [Theorems/Ordered.lean](Aim/Algebra/Theorems/Ordered.lean),
+     `0 < a → 0 < b → 0 < a * b` in a strictly ordered commutative
+     semiring. Stated with `sorry` on the user's instruction of 27 December
+     2026 ("If we are adding new lemmas. Sorry them they will be good
+     practice"). It is followed by the instance of `IsMulPos`. The 62 proved
+     lemmas of multiplication and order (`Multiplication/Order.lean`,
+     `Signs.lean`, `Rules.lean`, `NumeralRules.lean`) now ask for
+     `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, with no proof
+     edited, and rest on it: `#print axioms` on any of them, and on what
+     cites them, shows `sorryAx` until it is proved.
+     `OrderedField` extends `Field`, `LinearOrder` and
+     `IsStrictOrderedRing`; `Theorems/OrderedField/Satisfies/` is removed,
+     because its two certificates are parents of the class now. A textbook's
+     two order laws no longer certify an ordered field directly: a
+     construction proves the laws of `IsStrictOrderedRing`, as the natural
+     numbers and the integers do.
   2. The lemmas of division and order (`Division/Inverse.lean`,
      `Order.lean`, `Halves.lean`) ask for `[OrderedField F]`. That is their
      structure; no change is planned.
-  3. `Theorems/OrderedField/` still holds `Order/`, `Satisfies/`, the
-     aggregator and the worklist.
+  3. `Theorems/OrderedField/` still holds `Order/`, the aggregator and the
+     worklist.
 - **Scope:** Carry out the folder move agreed in
   [ALG-005](#alg-005--arithmetic-lemmas-filed-by-law-and-by-rung) one
   operation at a time. Group the derived arithmetic lemmas that were spread

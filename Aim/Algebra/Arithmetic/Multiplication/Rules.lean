@@ -25,11 +25,11 @@ attribute [aim_product] IsMulAssoc.mul_assoc mul_left_comm IsMulComm.mul_comm
 attribute [aim_expand] IsMulAdd.mul_add IsAddMul.add_mul mul_sub sub_mul
 
 section
-variable {F : Type u} [OrderedField F] {a b c : F}
+variable {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
 
 theorem mul_lt_mul_right_of_neg (hc : c < 0) : a * c < b * c ↔ b < a := by
   have hn : 0 < -c := by aim_sub_order
-  have rev (x y : F) : -x < -y ↔ y < x := by aim_sub_order
+  have rev (x y : R) : -x < -y ↔ y < x := by aim_sub_order
   simpa only [mul_neg, rev] using (mul_lt_mul_iff_of_pos_right (a := -c) (b := b) (c := a) hn)
 
 theorem mul_le_mul_right_of_neg (hc : c < 0) : a * c ≤ b * c ↔ b ≤ a :=

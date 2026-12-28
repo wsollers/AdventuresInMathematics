@@ -1,5 +1,5 @@
 import Aim.Algebra.Arithmetic.Subtraction.Order
-import Aim.Algebra.Theorems.OrderedField.Satisfies.IsOrderedAddMonoid
+import Aim.Algebra.Structures.Field
 
 /-! # Two facts into one
 

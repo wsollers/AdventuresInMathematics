@@ -7,7 +7,7 @@ import Aim.Algebra.Arithmetic.AbsoluteValue.AbsoluteValueAggregator
 import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Arithmetic.ArithmeticAggregator
 import Aim.Algebra.Theorems.Ordered
-import Aim.Algebra.Theorems.OrderedField.Satisfies.SatisfiesAggregator
+import Aim.Algebra.Structures.Field
 
 /-! Checks for the law classes and the bundles in `Aim/Algebra`: that the
 bundles can be inhabited, that a bundle supplies each of its laws, and that
@@ -470,7 +470,40 @@ example {F : Type u} [inst : Aim.Field F] :
 
 -- ## Ordered structures, with Mathlib's three binders
 
--- An ordered field has each of the three.
+-- An ordered field has each of the three: `OrderedField` extends `Field`,
+-- `LinearOrder` and `IsStrictOrderedRing`, so none is an instance written.
+example {F : Type u} [inst : Aim.OrderedField F] :
+    (inferInstance : Aim.IsStrictOrderedRing F) = inst.toIsStrictOrderedRing := by
+  rfl
+
+-- A strictly ordered ring has positive products, through the derivation
+-- `mul_pos_of_mul_lt_mul_of_pos_left`, which is an open exercise.
+example {R : Type u} [Aim.CommRing R] [Aim.LinearOrder R] [Aim.IsStrictOrderedRing R] :
+    Aim.IsMulPos R := by
+  exact inferInstance
+
+example {F : Type u} [Aim.OrderedField F] (a b : F) (a_pos : 0 < a) (b_pos : 0 < b) :
+    0 < a * b := by
+  exact Aim.IsMulPos.mul_pos a b a_pos b_pos
+
+-- The lemmas of multiplication and order ask for the strictly ordered
+-- ring, and an ordered field has them.
+example {R : Type u} [Aim.CommRing R] [Aim.LinearOrder R] [Aim.IsStrictOrderedRing R]
+    {a b : R} (a_nonneg : 0 ≤ a) (b_nonneg : 0 ≤ b) : 0 ≤ a * b := by
+  exact Aim.mul_nonneg a_nonneg b_nonneg
+
+example {R : Type u} [Aim.CommRing R] [Aim.LinearOrder R] [Aim.IsStrictOrderedRing R] :
+    (0 : R) < 1 := by
+  exact Aim.zero_lt_one
+
+example {R : Type u} [Aim.CommRing R] [Aim.LinearOrder R] [Aim.IsStrictOrderedRing R]
+    {a b c : R} (c_neg : c < 0) : a * c < b * c ↔ b < a := by
+  exact Aim.mul_lt_mul_right_of_neg c_neg
+
+example {F : Type u} [Aim.OrderedField F] {a b : F} (a_nonneg : 0 ≤ a) (b_nonneg : 0 ≤ b) :
+    0 ≤ a * b := by
+  exact Aim.mul_nonneg a_nonneg b_nonneg
+
 example {F : Type u} [Aim.OrderedField F] : Aim.LinearOrder F :=
   inferInstance
 
@@ -544,12 +577,8 @@ example {X : Type u} [Zero X] [Add X] [Aim.IsAddAssoc X] [Aim.IsAddComm X]
     [Aim.IsZeroAdd X] [Aim.IsAddZero X] : Aim.AddCommMonoid X := by
   exact inferInstance
 
--- What is proved: the additive certificate of an ordered field and the
--- derivation of the converse law rest on no open exercise.
-/-- info: 'Aim.OrderedField.instIsOrderedAddMonoid' does not depend on any axioms -/
-#guard_msgs in
-#print axioms Aim.OrderedField.instIsOrderedAddMonoid
-
+-- What is proved: the derivation of the converse law rests on no open
+-- exercise.
 /-- info: 'Aim.le_of_add_le_add_left_of_cancel' does not depend on any axioms -/
 #guard_msgs in
 #print axioms Aim.le_of_add_le_add_left_of_cancel

@@ -33119,3 +33119,85 @@ jobs).
 
 **Committed** locally on `main`, not pushed.
 
+### Q652. The rule for proofs, and the ordered ring (27 December 2026)
+
+**Asked.** "I'm a bit confused. If we are adding new lemmas. Sorry them they
+will be good practice. If the lemmas exist and are sorry, leave them sorry.
+If the lemmas exist and are currently proven keep them proved. Now if you
+mean there will be a lemma that is essentially the same because of algebra
+requirements and it is already proved then just bring a copy of the proof
+over. Make things structurally correct but leave the proving and learning
+to me"
+
+**The rule, as four cases.**
+
+| The lemma | What I do |
+|---|---|
+| new | state it with `sorry` |
+| exists and is open | leave it open |
+| exists and is proved | keep its proof |
+| the same statement as one already proved, restated because the structure changed | copy the proof over |
+
+Saved to memory. The 20 proofs moved in Q651 are the fourth case.
+
+**What I had asked, in plain words.** The 62 proved lemmas of
+multiplication and order need one fact about the ordered ring that nobody
+had stated. Should I prove it, or state it and leave it? By the rule: state
+it with `sorry`.
+
+**Done.**
+
+1. **The new exercise**, in `Aim/Algebra/Theorems/Ordered.lean`:
+
+       theorem mul_pos_of_mul_lt_mul_of_pos_left {R : Type u}
+           [CommSemiring R] [PartialOrder R] [IsStrictOrderedRing R]
+           (a b : R) (a_pos : 0 < a) (b_pos : 0 < b) : 0 < a * b := by
+         sorry
+
+   followed by the instance `IsMulPos R`, which cites it.
+2. **`OrderedField`** is `extends Field F, LinearOrder F, IsStrictOrderedRing F`.
+   It has no law of its own. The folder `Theorems/OrderedField/Satisfies/`
+   is removed: its two certificates said an ordered field is an ordered
+   monoid and a strictly ordered ring, and both are parents now.
+3. **The 62 lemmas** of `Multiplication/Order.lean`, `Signs.lean`,
+   `Rules.lean` and `NumeralRules.lean` ask for
+   `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`. Every proof
+   compiled as written on the first build.
+
+**Why `OrderedField` had to change with them.** The old class had "a
+product of positive elements is positive" as an axiom, and a certificate
+proved from it that an ordered field is a strictly ordered ring, citing
+`zero_le_one` and `mul_lt_mul_of_pos_left`. Once those two lemmas ask for a
+strictly ordered ring, that certificate would need its own conclusion. The
+other ways out were to keep a second copy of about a dozen proofs for the
+ordered field, or to give those lemmas four law binders. Making the class
+extend the ring needs neither. This choice is mine.
+
+**The cost, stated plainly.** Before, an ordered field had positive
+products as an axiom. Now it has them through the open exercise. So until
+he proves it, `#print axioms` shows `sorryAx` on every lemma of
+multiplication and order and on what cites them, for example `mul_nonneg`
+and `div_le_iff₀`. The proofs themselves are untouched. The lemmas of `+`,
+of `-x` and of `abs` in an ordered group are not affected (`add_pos`,
+`abs_add_le` checked).
+
+**A second consequence.** A construction of ℚ or ℝ now proves the ring's
+laws, `0 ≤ 1` and `0 < a → b < c → a * b < a * c`, where a textbook gives
+`0 < a → 0 < b → 0 < a * b`. His proofs of `zero_le_one` and
+`mul_lt_mul_of_pos_left` go from the textbook's law to the ring's, but as
+lemmas of the ring they cannot serve a certificate. If the textbook route
+is wanted for ℚ, those proofs are copied over as derivations (the fourth
+case of the rule).
+
+**Two proofs of mine that stand.** `mul_zero` and `zero_mul` are the law
+names of Q651, each one line citing its class. By the letter of the rule a
+new lemma gets `sorry`. I kept them proved: `mul_zero` existed and was
+proved, its proof is now `mul_zero_of_mul_add`, and a `sorry` under the law
+name would put `sorryAx` under every proof that cites `mul_zero`.
+
+**Counts.** Open proofs under `Aim/Algebra`: 315, one more than after Q651.
+
+**Checked.** `lake build` (401 jobs); 35 test and validation files;
+`check_conventions.py` (434 files); `build_notation.py --check`; the
+flashcard validator; `lake build` in `validation/mathlib` (513 jobs).
+

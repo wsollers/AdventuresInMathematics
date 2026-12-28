@@ -2,12 +2,25 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Arithmetic.Subtraction.Order
-import Aim.Algebra.Theorems.OrderedField.Satisfies.IsOrderedAddMonoid
+import Aim.Algebra.Arithmetic.Division.Field
+import Aim.Algebra.Theorems.Ordered
 
 /-!
 # Multiplication and order
 
-Ordered-field results, in namespace `Aim`.
+Each statement asks for a strictly ordered commutative ring,
+
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+so the integers will have them, and an ordered field has them because it is
+one. No proof uses an inverse for `*`. Until 27 December 2026 each asked for
+an ordered field.
+
+The proofs cite `IsMulPos.mul_pos`: a product of positive elements is
+positive. A strictly ordered ring has that law through
+`mul_pos_of_mul_lt_mul_of_pos_left`, in `Aim/Algebra/Theorems/Ordered.lean`,
+which is an open exercise. Until it is proved, `#print axioms` on a lemma of
+this file shows `sorryAx`.
 -/
 
 namespace Aim
@@ -17,20 +30,22 @@ universe u
 -- ## Order with multiplication
 
 /-- The product of two nonnegative elements is nonnegative. -/
-lemma mul_nonneg {F : Type u} [OrderedField F] {a b : F}
+lemma mul_nonneg {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b : R}
     (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
-  by_cases ha0 : (0 : F) = a
+  by_cases ha0 : (0 : R) = a
   . rw [← ha0, zero_mul]
-    exact le_refl (0 : F)
-  . by_cases hb0 : (0 : F) = b
+    exact le_refl (0 : R)
+  . by_cases hb0 : (0 : R) = b
     . rw [← hb0, mul_zero]
-      exact le_refl (0 : F)
+      exact le_refl (0 : R)
     . have hapos : 0 < a := lt_of_le_of_ne 0 a ha ha0
       have hbpos : 0 < b := lt_of_le_of_ne 0 b hb hb0
       exact le_of_lt (IsMulPos.mul_pos a b hapos hbpos)
 
 /-- Multiplication by a positive right factor preserves `<`. -/
-proposition mul_lt_mul_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
+proposition mul_lt_mul_of_pos_right {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (hab : a < b) (hc : 0 < c) : a * c < b * c := by
   have hdiff : 0 < b - a := sub_pos.mpr hab
   have hprod := IsMulPos.mul_pos (b - a) c hdiff hc
@@ -38,7 +53,8 @@ proposition mul_lt_mul_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
   exact sub_pos.mp hprod
 
 /-- Multiplication by a positive left factor preserves `<`. -/
-proposition mul_lt_mul_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
+proposition mul_lt_mul_of_pos_left {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (hab : a < b) (hc : 0 < c) : c * a < c * b := by
   -- `a < b` says that the difference `b - a` is positive.
   have hdiff : 0 < b - a := sub_pos.mpr hab
@@ -50,7 +66,8 @@ proposition mul_lt_mul_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
   exact sub_pos.mp hprod
 
 /-- Multiplication by a nonnegative right factor preserves `≤`. -/
-proposition mul_le_mul_of_nonneg_right {F : Type u} [OrderedField F] {a b c : F}
+proposition mul_le_mul_of_nonneg_right {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (hab : a ≤ b) (hc : 0 ≤ c) : a * c ≤ b * c := by
   have hdiff : 0 ≤ b - a := sub_nonneg.mpr hab
   have hprod := mul_nonneg hdiff hc
@@ -58,7 +75,8 @@ proposition mul_le_mul_of_nonneg_right {F : Type u} [OrderedField F] {a b c : F}
   exact sub_nonneg.mp hprod
 
 /-- Multiplication by a nonnegative left factor preserves `≤`. -/
-proposition mul_le_mul_of_nonneg_left {F : Type u} [OrderedField F] {a b c : F}
+proposition mul_le_mul_of_nonneg_left {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (hab : a ≤ b) (hc : 0 ≤ c) : c * a ≤ c * b := by
   have hdiff : 0 ≤ b - a := sub_nonneg.mpr hab
   have hprod := mul_nonneg hc hdiff
@@ -66,7 +84,8 @@ proposition mul_le_mul_of_nonneg_left {F : Type u} [OrderedField F] {a b c : F}
   exact sub_nonneg.mp hprod
 
 /-- Multiplication by a negative right factor reverses `<`. -/
-proposition mul_lt_mul_of_neg_right {F : Type u} [OrderedField F] {a b c : F}
+proposition mul_lt_mul_of_neg_right {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (hab : a < b) (hc : c < 0) : b * c < a * c := by
   have hnegc := neg_pos_of_neg hc
   have hmul := mul_lt_mul_of_pos_right hab hnegc
@@ -76,14 +95,16 @@ proposition mul_lt_mul_of_neg_right {F : Type u} [OrderedField F] {a b c : F}
   exact hrev
 
 /-- Multiplication by a negative left factor reverses `<`. -/
-proposition mul_lt_mul_of_neg_left {F : Type u} [OrderedField F] {a b c : F}
+proposition mul_lt_mul_of_neg_left {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (hab : a < b) (hc : c < 0) : c * b < c * a := by
   have hmul := mul_lt_mul_of_neg_right hab hc
   rw [IsMulComm.mul_comm b c, IsMulComm.mul_comm a c] at hmul
   exact hmul
 
 /-- Multiplication by a nonpositive right factor reverses `≤`. -/
-proposition mul_le_mul_of_nonpos_right {F : Type u} [OrderedField F] {a b c : F}
+proposition mul_le_mul_of_nonpos_right {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (hab : a ≤ b) (hc : c ≤ 0) : b * c ≤ a * c := by
   have hnegc : 0 ≤ -c := by aim_sub_order
   have hmul := mul_le_mul_of_nonneg_right hab hnegc
@@ -91,7 +112,8 @@ proposition mul_le_mul_of_nonpos_right {F : Type u} [OrderedField F] {a b c : F}
   exact (show -(a * c) ≤ -(b * c) ↔ b * c ≤ a * c by aim_sub_order).mp hmul
 
 /-- Multiplication by a nonpositive left factor reverses `≤`. -/
-proposition mul_le_mul_of_nonpos_left {F : Type u} [OrderedField F] {a b c : F}
+proposition mul_le_mul_of_nonpos_left {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (hab : a ≤ b) (hc : c ≤ 0) : c * b ≤ c * a := by
   have hnegc : 0 ≤ -c := by aim_sub_order
   have hmul := mul_le_mul_of_nonneg_left hab hnegc
@@ -106,8 +128,9 @@ proposition mul_le_mul_of_nonpos_left {F : Type u} [OrderedField F] {a b c : F}
 /-- Multiplying a strict inequality by a non-strict one. The two sign
 hypotheses are on the factors that stay fixed in each step.
 
-  ∀ a b c d : F,  a < b → c ≤ d → 0 < c → 0 ≤ b → a * c < b * d -/
-lemma mul_lt_mul {F : Type u} [OrderedField F] {a b c d : F}
+  ∀ a b c d : R,  a < b → c ≤ d → 0 < c → 0 ≤ b → a * c < b * d -/
+lemma mul_lt_mul {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c d : R}
     (hab : a < b) (hcd : c ≤ d) (hc : 0 < c) (hb : 0 ≤ b) : a * c < b * d := by
   have hmul1 := mul_lt_mul_of_pos_right hab hc
   have hmul2 := mul_le_mul_of_nonneg_left hcd hb
@@ -115,8 +138,9 @@ lemma mul_lt_mul {F : Type u} [OrderedField F] {a b c d : F}
 
 /-- Multiplying a non-strict inequality by a strict one.
 
-  ∀ a b c d : F,  a ≤ b → c < d → 0 ≤ c → 0 < b → a * c < b * d -/
-lemma mul_lt_mul' {F : Type u} [OrderedField F] {a b c d : F}
+  ∀ a b c d : R,  a ≤ b → c < d → 0 ≤ c → 0 < b → a * c < b * d -/
+lemma mul_lt_mul' {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c d : R}
     (hab : a ≤ b) (hcd : c < d) (hc : 0 ≤ c) (hb : 0 < b) : a * c < b * d := by
   have hmul1 := mul_le_mul_of_nonneg_right hab hc
   have hmul2 := mul_lt_mul_of_pos_left hcd hb
@@ -124,8 +148,9 @@ lemma mul_lt_mul' {F : Type u} [OrderedField F] {a b c d : F}
 
 /-- A nonnegative left factor can be cancelled from `<`.
 
-  ∀ a b c : F,  a * b < a * c → 0 ≤ a → b < c -/
-lemma lt_of_mul_lt_mul_left {F : Type u} [OrderedField F] {a b c : F}
+  ∀ a b c : R,  a * b < a * c → 0 ≤ a → b < c -/
+lemma lt_of_mul_lt_mul_left {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (h : a * b < a * c) (ha : 0 ≤ a) : b < c := by
   rcases lt_trichotomy b c with hbc | hbc | hcb
   · exact hbc
@@ -137,8 +162,9 @@ lemma lt_of_mul_lt_mul_left {F : Type u} [OrderedField F] {a b c : F}
 
 /-- A nonnegative right factor can be cancelled from `<`.
 
-  ∀ a b c : F,  b * a < c * a → 0 ≤ a → b < c -/
-lemma lt_of_mul_lt_mul_right {F : Type u} [OrderedField F] {a b c : F}
+  ∀ a b c : R,  b * a < c * a → 0 ≤ a → b < c -/
+lemma lt_of_mul_lt_mul_right {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (h : b * a < c * a) (ha : 0 ≤ a) : b < c := by
   rcases lt_trichotomy b c with hbc | hbc | hcb
   · exact hbc
@@ -150,8 +176,9 @@ lemma lt_of_mul_lt_mul_right {F : Type u} [OrderedField F] {a b c : F}
 
 /-- A positive left factor can be cancelled from `<`, both ways.
 
-  ∀ a b c : F,  0 < a → (a * b < a * c ↔ b < c) -/
-lemma mul_lt_mul_iff_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
+  ∀ a b c : R,  0 < a → (a * b < a * c ↔ b < c) -/
+lemma mul_lt_mul_iff_of_pos_left {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (ha : 0 < a) : a * b < a * c ↔ b < c := by
   constructor
   · intro h
@@ -161,8 +188,9 @@ lemma mul_lt_mul_iff_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
 
 /-- A positive right factor can be cancelled from `<`, both ways.
 
-  ∀ a b c : F,  0 < a → (b * a < c * a ↔ b < c) -/
-lemma mul_lt_mul_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
+  ∀ a b c : R,  0 < a → (b * a < c * a ↔ b < c) -/
+lemma mul_lt_mul_iff_of_pos_right {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (ha : 0 < a) : b * a < c * a ↔ b < c := by
   constructor
   · intro h
@@ -174,8 +202,9 @@ lemma mul_lt_mul_iff_of_pos_right {F : Type u} [OrderedField F] {a b c : F}
 
 /-- Two inequalities multiply when the two factors that are used as multipliers are nonnegative.
 
-  ∀ a b c d : F,  a ≤ b → c ≤ d → 0 ≤ c → 0 ≤ b → a * c ≤ b * d -/
-lemma mul_le_mul {F : Type u} [OrderedField F] {a b c d : F}
+  ∀ a b c d : R,  a ≤ b → c ≤ d → 0 ≤ c → 0 ≤ b → a * c ≤ b * d -/
+lemma mul_le_mul {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c d : R}
     (hab : a ≤ b) (hcd : c ≤ d) (hc : 0 ≤ c) (hb : 0 ≤ b) : a * c ≤ b * d := by
   calc
     a * c ≤ b * c := mul_le_mul_of_nonneg_right hab hc
@@ -183,8 +212,9 @@ lemma mul_le_mul {F : Type u} [OrderedField F] {a b c d : F}
 
 /-- A positive factor on the left cancels from both sides of `≤`.
 
-  ∀ a b c : F,  0 < a → (a * b ≤ a * c ↔ b ≤ c) -/
-lemma mul_le_mul_iff_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
+  ∀ a b c : R,  0 < a → (a * b ≤ a * c ↔ b ≤ c) -/
+lemma mul_le_mul_iff_of_pos_left {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (ha : 0 < a) : a * b ≤ a * c ↔ b ≤ c := by
   constructor
   · intro h
@@ -196,8 +226,9 @@ lemma mul_le_mul_iff_of_pos_left {F : Type u} [OrderedField F] {a b c : F}
 
 /-- A negative factor on the left cancels from both sides of `≤` and reverses it.
 
-  ∀ a b c : F,  c < 0 → (c * a ≤ c * b ↔ b ≤ a) -/
-lemma mul_le_mul_left_of_neg {F : Type u} [OrderedField F] {a b c : F}
+  ∀ a b c : R,  c < 0 → (c * a ≤ c * b ↔ b ≤ a) -/
+lemma mul_le_mul_left_of_neg {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (hc : c < 0) : c * a ≤ c * b ↔ b ≤ a := by
   constructor
   · intro h
@@ -209,8 +240,9 @@ lemma mul_le_mul_left_of_neg {F : Type u} [OrderedField F] {a b c : F}
 
 /-- A negative factor on the left cancels from both sides of `<` and reverses it.
 
-  ∀ a b c : F,  c < 0 → (c * a < c * b ↔ b < a) -/
-lemma mul_lt_mul_left_of_neg {F : Type u} [OrderedField F] {a b c : F}
+  ∀ a b c : R,  c < 0 → (c * a < c * b ↔ b < a) -/
+lemma mul_lt_mul_left_of_neg {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (hc : c < 0) : c * a < c * b ↔ b < a := by
   constructor
   · intro h
@@ -222,15 +254,17 @@ lemma mul_lt_mul_left_of_neg {F : Type u} [OrderedField F] {a b c : F}
 
 /-- A positive factor on the left cancels from `≤`.
 
-  ∀ a b c : F,  a * b ≤ a * c → 0 < a → b ≤ c -/
-lemma le_of_mul_le_mul_left {F : Type u} [OrderedField F] {a b c : F}
+  ∀ a b c : R,  a * b ≤ a * c → 0 < a → b ≤ c -/
+lemma le_of_mul_le_mul_left {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (h : a * b ≤ a * c) (ha : 0 < a) : b ≤ c := by
   exact (mul_le_mul_iff_of_pos_left ha).mp h
 
 /-- A positive factor on the right cancels from `≤`.
 
-  ∀ a b c : F,  b * a ≤ c * a → 0 < a → b ≤ c -/
-lemma le_of_mul_le_mul_right {F : Type u} [OrderedField F] {a b c : F}
+  ∀ a b c : R,  b * a ≤ c * a → 0 < a → b ≤ c -/
+lemma le_of_mul_le_mul_right {R : Type u}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
     (h : b * a ≤ c * a) (ha : 0 < a) : b ≤ c := by
   rw [IsMulComm.mul_comm b a, IsMulComm.mul_comm c a] at h
   exact le_of_mul_le_mul_left h ha

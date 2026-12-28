@@ -502,7 +502,7 @@ and `IsMulInvCancel.mul_inv_cancel`.
 | `Theorems/Ordered.lean` | `le_of_add_le_add_left_of_cancel` and its instance |
 | `Theorems/Field.lean` | a field is a `CommRing` |
 | `Structures/Field.lean` | an ordered field is a `LinearOrder` |
-| `Theorems/OrderedField/Satisfies/` | an ordered field is an `IsOrderedAddMonoid` and an `IsStrictOrderedRing` |
+| `Theorems/OrderedField/Satisfies/` (removed later on 27 December 2026; both are parents of `OrderedField` now) | an ordered field is an `IsOrderedAddMonoid` and an `IsStrictOrderedRing` |
 | `NaturalNumbers/Satisfies/LinearOrder.lean`, `IsOrderedAddMonoid.lean` | the natural numbers are both |
 
 The three certificates of a mixin have names
@@ -636,7 +636,7 @@ object it should be with the algebra objects."
 |---|---|---|
 | `CommGroupWithZero` | commutative monoid, absorbing zero, inverse off zero | the same with `0 ≠ 1`, and it defines `a / b` as `a * b⁻¹` |
 | `Field` | sixteen parents: six operations and ten laws | `extends CommRing F, CommGroupWithZero F` |
-| `OrderedField` | `Field`, `TotalOrder`, `LEDecidable`, two laws | `Field`, `LinearOrder`, the same two laws |
+| `OrderedField` | `Field`, `TotalOrder`, `LEDecidable`, two laws | `extends Field F, LinearOrder F, IsStrictOrderedRing F` |
 
 **The textbook list still certifies.** The ladder asks a field for five
 laws a textbook proves: `a + 0 = a`, `-a + a = 0`, `a * 1 = a`,
@@ -648,9 +648,12 @@ for a type that has registered the ten textbook laws. `tests/Algebra.lean`
 has the example, and the example that the same list without negation does
 not give `a * 0 = 0`.
 
-**Point 2 of "Not decided" is settled this far:** `OrderedField` stays a
-class, the contract with the two textbook laws. `IsStrictOrderedRing` for
-an ordered field is still the instance in `Satisfies/`.
+**Point 2 of "Not decided" is settled:** `OrderedField` stays a class, and
+it is Mathlib's three binders in one: `Field`, `LinearOrder`,
+`IsStrictOrderedRing`. It has no law of its own, and the two certificates
+of `Satisfies/` are gone because they are parents. A statement made for
+`[Field F] [LinearOrder F] [IsStrictOrderedRing F]` applies to an ordered
+field, and one made for `[OrderedField F]` applies to a type with the three.
 
 **`Theorems/Field.lean` is gone.** Its statements, by the structure each
 now asks for:
@@ -670,16 +673,28 @@ now asks for:
 Step 4 is done for `AbsoluteValue/`: 45 lemmas at the ordered abelian
 group, 7 at the strictly ordered ring, 3 at the ordered field.
 
-**Not done: step 4 for `Multiplication/`.** Its 60 proved lemmas of order
-cite `IsMulPos.mul_pos`, directly or through one another. An ordered field
-has that law as an axiom. `IsStrictOrderedRing` has
-`mul_lt_mul_of_pos_left` instead, and no proof in the project gets one from
-the other in that direction. The missing statement is
+**Step 4 for `Multiplication/`, done on an open exercise.** Its 62 proved
+lemmas of order cite `IsMulPos.mul_pos`, directly or through one another.
+`IsStrictOrderedRing` has `mul_lt_mul_of_pos_left` as its law, and no proof
+in the project got the first from the second. The user, 27 December 2026:
+"If we are adding new lemmas. Sorry them they will be good practice." So
+`Theorems/Ordered.lean` states
 
-    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :  0 < a → 0 < b → 0 < a * b
+    mul_pos_of_mul_lt_mul_of_pos_left
+    [CommSemiring R] [PartialOrder R] [IsStrictOrderedRing R] :  0 < a → 0 < b → 0 < a * b
 
-With it, and the instance of `IsMulPos` it gives, the 60 binder lines can
-change with no proof edited.
+with `sorry`, followed by the instance of `IsMulPos`. All 62 binder lines
+changed to `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` and every
+proof compiled as written. Until the exercise is proved, each of them rests
+on `sorryAx`, and so does what cites them: the lemmas of division and
+order, and the positive cone of an ordered field.
+
+**What a construction of ℚ or ℝ now proves about order:**
+`a ≤ b → a + c ≤ b + c`, `0 ≤ 1` and `0 < a → b < c → a * b < a * c`. A
+textbook gives the first and `0 < a → 0 < b → 0 < a * b`. The derivation of
+the ring's two laws from the textbook's law is not written as an instance.
+His proofs of `zero_le_one` and `mul_lt_mul_of_pos_left` do exactly that,
+and they are now lemmas of the ring.
 
 ## The layout he proposed
 

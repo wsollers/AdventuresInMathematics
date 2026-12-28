@@ -40,6 +40,12 @@ Where the laws come from:
   last law follows from "a product of positive elements is positive",
   through `c - b`. The natural numbers have no `c - b` and prove it
   directly.
+* The other way, "a product of positive elements is positive" follows from
+  the last law with `b = 0`. `Aim/Algebra/Theorems/Ordered.lean` states it
+  and declares the instance of `IsMulPos`; the proof is an open exercise.
+
+An ordered field is `Field`, `LinearOrder` and `IsStrictOrderedRing` in one
+class, `OrderedField` in `Aim/Algebra/Structures/Field.lean`.
 
 Differences from Mathlib:
 

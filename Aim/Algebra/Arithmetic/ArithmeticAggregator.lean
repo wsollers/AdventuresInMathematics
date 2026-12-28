@@ -33,8 +33,7 @@ the lemmas of the operation and order. `Subtraction/`, `Division/` and
 `AbsoluteValue/` define no generic operation: `-x` and `x⁻¹` are not laws
 of composition, and `a - b` and `a / b` are defined from them.
 
-The lemmas of multiplication and order in `Multiplication/`, and those of
-division and order in `Division/`, ask for an ordered field. The first
-could ask for a strictly ordered ring once that structure is shown to have
-positive products.
+The lemmas of multiplication and order in `Multiplication/` ask for a
+strictly ordered commutative ring, and those of division and order in
+`Division/` for an ordered field.
 -/

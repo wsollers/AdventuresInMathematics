@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
+import Aim.Algebra.Laws.Ordered
 import Aim.Algebra.Structures.Ordered
 import Aim.Algebra.Theorems.Group
 import Aim.OrderTheory.Orders.LinearOrder
@@ -8,12 +9,18 @@ import Aim.OrderTheory.Orders.LinearOrder
 /-!
 # Laws of ordered structures that follow from other laws
 
-One law of `Aim/Algebra/Structures/Ordered.lean` is proved here from the
-others, and the instance follows it, so no number system has to prove it.
+Each law here is derived from others, and the instance follows it, so no
+number system has to prove it.
 
 | Law | From | Instance |
 |---|---|---|
 | `a + b ≤ a + c → b ≤ c` | cancellation for `+`, a linear order, and `a ≤ b → a + c ≤ b + c` | `IsOrderedCancelAddMonoid` |
+| `0 < a → 0 < b → 0 < a * b` | `0 < a → b < c → a * b < a * c`, with `b = 0` | `IsMulPos` |
+
+The second row is `mul_pos_of_mul_lt_mul_of_pos_left`. It is an open
+exercise, added 27 December 2026. The lemmas of multiplication and order in
+`Aim/Algebra/Arithmetic/Multiplication/` cite `IsMulPos.mul_pos`, so in a
+strictly ordered ring every one of them rests on this proof.
 
 So a structure with
 
@@ -60,5 +67,21 @@ instance {X : Type u}
     [AddCancelCommMonoid X] [LinearOrder X] [IsOrderedAddMonoid X] :
     IsOrderedCancelAddMonoid X :=
   { le_of_add_le_add_left := le_of_add_le_add_left_of_cancel }
+
+/-- In a strictly ordered commutative semiring, a product of positive
+elements is positive. This derives the law of `IsMulPos` from the law of
+`IsStrictOrderedRing`; to use the law, cite `IsMulPos.mul_pos`.
+
+  ∀ a b : R,  0 < a → 0 < b → 0 < a * b -/
+theorem mul_pos_of_mul_lt_mul_of_pos_left {R : Type u}
+    [CommSemiring R] [PartialOrder R] [IsStrictOrderedRing R]
+    (a b : R) (a_pos : 0 < a) (b_pos : 0 < b) : 0 < a * b := by
+  sorry
+
+/-- A strictly ordered commutative semiring has positive products.
+`mul_pos_of_mul_lt_mul_of_pos_left` is the proof. -/
+instance {R : Type u} [CommSemiring R] [PartialOrder R] [IsStrictOrderedRing R] :
+    IsMulPos R :=
+  ⟨mul_pos_of_mul_lt_mul_of_pos_left⟩
 
 end Aim
