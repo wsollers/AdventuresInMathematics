@@ -711,6 +711,37 @@ The two instances between `IsMulPos` and `IsStrictOrderedRing` point at
 each other. Lean's instance search records the goals it has met, so the
 pair does not loop; the build and the tests confirm it.
 
+## Done: three presentations of an ordered field, 27 December 2026
+
+The user: "The difference is really the tuple (X, *, *, 0, 1, (< or <=))".
+
+| Class | Primitive | Book | Certificate that it is an `OrderedField` |
+|---|---|---|---|
+| `OrderedFieldLT` | `<` | Rudin 1.5, 1.17 | `Theorems/OrderedFieldLT.lean`: seven statements, open |
+| `OrderedFieldLE` | `≤` | Bourbaki, *Algebra* VI §1, §2 | `Theorems/OrderedFieldLE.lean`: three statements, open |
+| `OrderedFieldCone` | a set `P` | Lang, *Algebra* XI §1; Olmsted §202 | `Theorems/PositiveCone.lean`, part 5: from lemmas already proved |
+
+**The contract stays `OrderedField`.** Its order has both relations and the
+law that joins them. No book has that tuple; Lean's order classes do, and
+the lemmas of the project ask for it.
+
+**How a certificate is built.** The presentation defines the relation it
+lacks (`LEOfLT`, `LTOfLE`, or `ConeLT` and `ConeLE`). An instance of
+`LinearOrder` takes the given relation and the defined one. Instances of
+`IsAddLEAddLeft` and `IsMulPos` follow. Then `instance : OrderedField F :=
+{ }`: the laws of a strictly ordered ring are found through
+`Theorems/OrderedRing.lean`. So every presentation is certified by the two
+textbook laws, and none proves Mathlib's law.
+
+**One presentation for one type.** Each certificate declares an order. A
+type given two presentations would have two orders, and nothing says they
+agree.
+
+**The strict and the non-strict law.** `IsMulNonneg` is Bourbaki's (OR).
+`OrderedFieldLE` has it as its law; `ltOfLE_mul_pos` gets `IsMulPos` from
+it, with "no zero divisors". The other direction is the proved lemma
+`mul_nonneg`.
+
 ## The layout he proposed
 
 The user, 15 December 2026: "These let the operations be defined on the

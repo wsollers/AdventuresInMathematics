@@ -8,6 +8,9 @@ import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Arithmetic.ArithmeticAggregator
 import Aim.Algebra.Theorems.Ordered
 import Aim.Algebra.Theorems.OrderedRing
+import Aim.Algebra.Theorems.OrderedFieldLT
+import Aim.Algebra.Theorems.OrderedFieldLE
+import Aim.Algebra.Theorems.PositiveCone
 import Aim.Algebra.Structures.Field
 
 /-! Checks for the law classes and the bundles in `Aim/Algebra`: that the
@@ -1104,4 +1107,72 @@ example {F : Type u} [Aim.Field F] (x y : F) : x / y = x * y⁻¹ := by
 example {F : Type u} [inst : Aim.OrderedField F] :
     (inferInstance : Aim.LinearOrder F) = inst.toLinearOrder := by
     rfl
+
+-- ## Three presentations of an ordered field
+
+-- By `<`: the order `≤` is defined, and the result is an ordered field.
+noncomputable example {F : Type u} [Aim.OrderedFieldLT F] : Aim.OrderedField F := by
+    exact inferInstance
+
+example {F : Type u} [Aim.OrderedFieldLT F] (a b : F) : a ≤ b ↔ a < b ∨ a = b := by
+    exact Iff.rfl
+
+-- The `<` of the ordered field is the `<` the presentation was given.
+example {F : Type u} [inst : Aim.OrderedFieldLT F] : (inferInstance : LT F) = inst.toLT := by
+    rfl
+
+-- A lemma of the project applies to a field presented by `<`.
+example {F : Type u} [Aim.OrderedFieldLT F] {a b : F} (a_nonneg : 0 ≤ a) (b_nonneg : 0 ≤ b) :
+    0 ≤ a * b := by
+    exact Aim.mul_nonneg a_nonneg b_nonneg
+
+-- By `≤`: the strict order `<` is defined, and the result is an ordered field.
+noncomputable example {F : Type u} [Aim.OrderedFieldLE F] : Aim.OrderedField F := by
+    exact inferInstance
+
+example {F : Type u} [Aim.OrderedFieldLE F] (a b : F) : a < b ↔ a ≤ b ∧ a ≠ b := by
+    exact Iff.rfl
+
+-- The `≤` of the ordered field is the `≤` the presentation was given.
+example {F : Type u} [inst : Aim.OrderedFieldLE F] : (inferInstance : LE F) = inst.toLE := by
+    rfl
+
+-- Its law for `*` is the one with `≤`.
+example {F : Type u} [Aim.OrderedFieldLE F] {a b : F} (a_nonneg : 0 ≤ a) (b_nonneg : 0 ≤ b) :
+    0 ≤ a * b := by
+    exact Aim.IsMulNonneg.mul_nonneg a b a_nonneg b_nonneg
+
+-- By `P`: both relations are defined from the cone.
+noncomputable example {F : Type u} [Aim.SetModel F] [Aim.OrderedFieldCone F] :
+    Aim.OrderedField F := by
+    exact inferInstance
+
+example {F : Type u} [Aim.SetModel F] [Aim.OrderedFieldCone F] (a b : F) :
+    a < b ↔ b - a ∈ Aim.OrderedFieldCone.cone (F := F) := by
+    exact Aim.coneLT_iff
+
+example {F : Type u} [Aim.SetModel F] [Aim.OrderedFieldCone F] (a : F) :
+    0 < a ↔ a ∈ Aim.OrderedFieldCone.cone (F := F) := by
+    exact Aim.coneLT_zero_iff
+
+-- What is proved. The certificate by `P` is assembled from proved lemmas.
+-- The certificates by `<` and by `≤` rest on the open exercises of their
+-- files.
+/--
+info: 'Aim.OrderedFieldCone.toOrderedField' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Aim.OrderedFieldCone.toOrderedField
+
+/--
+info: 'Aim.OrderedFieldLT.toOrderedField' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Aim.OrderedFieldLT.toOrderedField
+
+/--
+info: 'Aim.OrderedFieldLE.toOrderedField' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Aim.OrderedFieldLE.toOrderedField
 

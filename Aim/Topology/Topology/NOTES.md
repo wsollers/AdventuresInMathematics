@@ -33537,3 +33537,109 @@ This is the shape the positive cone already has, and the shape of the
 set constructions: a presentation, then a certificate that it satisfies
 the interface. The "bit of work" is stated once, in the certificate.
 
+### Q658. Three presentations of an ordered field, set up (27 December 2026)
+
+**Asked.** "Set up three": "Structures by <, by ≤ and by P; each
+certificate stated, new proofs left sorry".
+
+**The three classes**, in
+`Aim/Algebra/Structures/OrderedFieldPresentations.lean`:
+
+    class OrderedFieldLT (F : Type u)
+        extends Field F, LT F, IsLTTrichotomy F, IsLTTrans F,
+            IsAddLTAddLeft F, IsMulPos F
+
+    class OrderedFieldLE (F : Type u)
+        extends Field F, LE F, IsLERefl F, IsLETrans F, IsLEAntisymm F, IsLETotal F,
+            IsAddLEAddLeft F, IsMulNonneg F
+
+    class OrderedFieldCone (F : Type u) [SetModel F]
+        extends Field F where
+        cone : Set F
+        isPositiveCone : IsPositiveCone cone
+
+**New law classes.** Each asks for one relation only.
+
+| Class | Law | File |
+|---|---|---|
+| `IsLTTrans` | `a < b → b < c → a < c` | `OrderTheory/OrderRelations.lean` |
+| `IsLTTrichotomy` | exactly one of `a < b`, `a = b`, `b < a` | `OrderTheory/OrderRelations.lean` |
+| `IsAddLTAddLeft` | `a < b → a + c < b + c` | `Algebra/Laws/Ordered.lean` |
+| `IsMulNonneg` | `0 ≤ a → 0 ≤ b → 0 ≤ a * b`, Bourbaki's (OR) | `Algebra/Laws/Ordered.lean` |
+
+"Exactly one" is written as three cases, each with the other two denied,
+the form his theorem `trichotomy` for the cone already has.
+
+**The relation each presentation lacks.**
+
+| Presentation | Defined |
+|---|---|
+| by `<` | `LEOfLT a b := a < b ∨ a = b` (Rudin 1.5) |
+| by `≤` | `LTOfLE a b := a ≤ b ∧ a ≠ b` |
+| by `P` | `ConeLT`, `ConeLE`, which he had |
+
+**The certificates.** Each is three or four instances, ending in
+`instance : OrderedField F := { }`.
+
+| Presentation | File | Statements | Open |
+|---|---|---|---|
+| by `<` | `Theorems/OrderedFieldLT.lean` | `leOfLT_iff`, `leOfLT_refl`, `leOfLT_trans`, `leOfLT_antisymm`, `leOfLT_total`, `lt_iff_leOfLT_not_leOfLT`, `leOfLT_add_right` | all 7 |
+| by `≤` | `Theorems/OrderedFieldLE.lean` | `ltOfLE_iff`, `ltOfLE_iff_le_not_le`, `ltOfLE_mul_pos` | all 3 |
+| by `P` | `Theorems/PositiveCone.lean`, part 5 | none new: `coneLE_refl`, `coneLE_trans`, `coneLE_antisymm`, `coneLE_total`, `coneLT_iff_coneLE_not_coneLE`, `coneLE_add_right`, `coneLT_mul_pos` | none |
+
+So the cone's certificate is complete today: his lemmas were all proved
+already (the file's header still said every proof was `sorry`; corrected).
+`#print axioms OrderedFieldCone.toOrderedField` shows no `sorryAx`.
+
+Each open statement asks only for the laws its proof should need, not for
+the whole class: `leOfLT_trans` asks `[LT X] [IsLTTrans X]`,
+`leOfLT_antisymm` asks `[LT X] [IsLTTrichotomy X]`, `ltOfLE_mul_pos` asks
+`[CommGroupWithZero X] [LE X] [IsMulNonneg X]`. Those binder lists are my
+judgement of the proof, since I wrote no proof; if one turns out too
+short, the statement changes.
+
+**How `{ }` works.** No presentation proves `0 ≤ 1` or Mathlib's law. Each
+gives `LinearOrder`, `IsAddLEAddLeft` and `IsMulPos`; the instance of
+Q653 (`Theorems/OrderedRing.lean`) makes that a strictly ordered ring.
+
+**`ltOfLE_mul_pos` is the bridge of Q655.** It takes Bourbaki's law with
+`≤` to the law with `<`. Its proof needs `mul_ne_zero`, which is open.
+
+**Choices that are mine.**
+
+* The names `OrderedFieldLT`, `OrderedFieldLE`, `OrderedFieldCone`,
+  `LEOfLT`, `LTOfLE`, and the names of the four law classes.
+* `LTOfLE` as `a ≤ b ∧ a ≠ b`. I did not find Bourbaki's own definition of
+  `<` in the library; this is the usual one. With `a ≤ b ∧ ¬b ≤ a` the law
+  that joins the relations would hold by definition and leave nothing to
+  prove.
+* The law for `+` with the element added on the right, as
+  `IsAddLEAddLeft` has it. Rudin adds on the left.
+* The certificates are instances, so a type with a presentation has every
+  lemma of an ordered field at once. Each instance has a name
+  (`OrderedFieldLT.toLinearOrder`, `OrderedFieldLT.toOrderedField`, …):
+  unnamed, two files gave the same generated name and could not be
+  imported together.
+* The orders are `noncomputable`: `LinearOrder` asks for a decision of
+  `a ≤ b`, and none of the three tuples has one.
+
+**Trouble met.** `import … failed, environment already contains
+'Aim.instIsMulPos'`: two anonymous instances of `IsMulPos` in two files.
+Fixed by the names above.
+
+**One presentation for one type.** Two certificates on one type would
+declare two orders.
+
+**Not done.** The other direction (an `OrderedField` has each
+presentation); that the order of a cone gives the cone back; Bourbaki's
+ordered ring. `OrderedField` itself is unchanged: its axiom is still
+Mathlib's (Q652), and the 57 lemmas still rest on the open exercise.
+
+**Counts.** The word `sorry` under `Aim/Algebra`: 315 before, 324 after.
+Ten new statements add 10. The count is of the word, and the header of the
+cone file no longer has it, which takes 1 away.
+
+**Checked.** `lake build` (405 jobs); 35 test and validation files;
+`check_conventions.py`; `build_notation.py --check`; the flashcard
+validator; `lake build` in `validation/mathlib`. TODO: ALG-012.
+

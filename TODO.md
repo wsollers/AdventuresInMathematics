@@ -4049,6 +4049,45 @@ Listing an item does not authorize work on it in an unrelated task.
   ring are the elements that are not cancellable under multiplication, and
   the definitions are checked on examples in [tests/Elements.lean](tests/Elements.lean).
 
+## ALG-012 — An ordered field by `<`, by `≤` and by its positive elements
+
+- **Status:** done for the classes and the certificates (27 December 2026,
+  on the user's choice "Set up three": "Structures by <, by ≤ and by P; each
+  certificate stated, new proofs left sorry"). The proofs are learner
+  exercises.
+- **Why.** The user, the same day: "The difference is really the tuple
+  (X, *, *, 0, 1, (< or <=))". Each book adds one primitive to the field:
+  Rudin `<`, Bourbaki `≤`, Lang and Olmsted a set `P`. The survey is in
+  Notes Q655 to Q657.
+- **Result.**
+  [OrderedFieldPresentations.lean](Aim/Algebra/Structures/OrderedFieldPresentations.lean)
+  has `OrderedFieldLT`, `OrderedFieldLE` and `OrderedFieldCone`, and the
+  relations `LEOfLT` and `LTOfLE`. Four law classes are new: `IsLTTrans`
+  and `IsLTTrichotomy` in
+  [OrderRelations.lean](Aim/OrderTheory/OrderRelations.lean),
+  `IsAddLTAddLeft` and `IsMulNonneg` (Bourbaki's (OR)) in
+  [Laws/Ordered.lean](Aim/Algebra/Laws/Ordered.lean). Each class has an
+  instance of `OrderedField`:
+  - by `<`: [Theorems/OrderedFieldLT.lean](Aim/Algebra/Theorems/OrderedFieldLT.lean),
+    seven statements, all open;
+  - by `≤`: [Theorems/OrderedFieldLE.lean](Aim/Algebra/Theorems/OrderedFieldLE.lean),
+    three statements, all open; `ltOfLE_mul_pos` is where the law with `≤`
+    becomes the law with `<`;
+  - by `P`: part 5 of [Theorems/PositiveCone.lean](Aim/Algebra/Theorems/PositiveCone.lean),
+    assembled from the lemmas already proved there; it rests on no open
+    exercise.
+  `OrderedField` is unchanged. [tests/Algebra.lean](tests/Algebra.lean)
+  certifies an abstract type from each presentation.
+- **Not done.**
+  1. The other direction: that an `OrderedField` has each presentation.
+     For the cone it is the theorem `isPositiveCone_positiveCone`.
+  2. That the order of a cone gives the cone back.
+  3. Bourbaki's ordered ring, with an order that need not be total and a
+     ring that may have zero divisors. It waits for the integral domain.
+- **Completion condition:** the three classes compile, each has a compiled
+  instance of `OrderedField`, and a test certifies an abstract type from
+  each. Met on 27 December 2026.
+
 ## GRAY-001 — Four exercises from Jeremy Gray
 
 - **Status:** active. An occasional reading sequence alongside the study

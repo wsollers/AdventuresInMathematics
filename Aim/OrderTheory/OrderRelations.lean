@@ -31,6 +31,16 @@ class IsLEAntisymm (X : Type u) [LE X] : Prop where
 class IsLETotal (X : Type u) [LE X] : Prop where
   le_total : ∀ a b : X, a ≤ b ∨ b ≤ a
 
+/-- Transitivity of the strict order. -/
+class IsLTTrans (X : Type u) [LT X] : Prop where
+    lt_trans : ∀ a b c : X, a < b → b < c → a < c
+
+/-- Trichotomy of the strict order: exactly one of `a < b`, `a = b`, `b < a`
+holds. The three cases are written out, each with the other two denied. -/
+class IsLTTrichotomy (X : Type u) [LT X] : Prop where
+    lt_trichotomy : ∀ a b : X,
+        (a < b ∧ a ≠ b ∧ ¬b < a) ∨ (¬a < b ∧ a = b ∧ ¬b < a) ∨ (¬a < b ∧ a ≠ b ∧ b < a)
+
 /-- Strict order is the asymmetric part of non-strict order. -/
 class IsLTIffLENotLE (X : Type u) [LE X] [LT X] : Prop where
   lt_iff_le_not_le : ∀ a b : X, a < b ↔ a ≤ b ∧ ¬b ≤ a

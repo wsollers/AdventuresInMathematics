@@ -13,17 +13,17 @@ negative of an element of `P`. The order is then defined from `P`:
 
   a < b  :⟺  b - a ∈ P
 
-`OrderedField`, stated with `≤`, stays the contract that the rest of the
-project uses. This file holds the definitions of the other basis. The
-statements that connect the two are in `Theorems/PositiveCone.lean`, and all
-of them are exercises.
+`OrderedField` stays the contract that the rest of the project uses. This
+file holds the definitions of the other basis. The statements that connect
+the two are in `Theorems/PositiveCone.lean`.
 
 The cone needs negation, so it does not apply to the natural numbers. The
 laws in `Laws/Ordered.lean` do.
 
-Bundling a field and a positive cone into an `OrderedField` is not done here.
-It waits until the lemmas about the order defined by `P` are proved, and it
-needs classical logic to decide `≤`.
+A field bundled with a positive cone is the class `OrderedFieldCone`, in
+`Structures/OrderedFieldPresentations.lean`, beside the presentations by `<`
+and by `≤`. Its certificate, that it is an `OrderedField`, is part 5 of
+`Theorems/PositiveCone.lean`; it needs classical logic to decide `≤`.
 -/
 
 namespace Aim

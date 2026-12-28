@@ -2,15 +2,16 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Structures.PositiveCone
+import Aim.Algebra.Structures.OrderedFieldPresentations
+import Aim.Algebra.Theorems.OrderedRing
 import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
 
 /-!
 # The positive cone and the order it defines
 
-Statements are exercises for the learner, ordered by dependency. Every proof
-is `sorry`.
+Statements are ordered by dependency. Every one is proved.
 
-The definitions are in `Structures/PositiveCone.lean`. The file has four
+The definitions are in `Structures/PositiveCone.lean`. The file has five
 parts.
 
 1. **Reading the definitions.** One lemma for each definition. Later proofs
@@ -23,8 +24,16 @@ parts.
    field form a positive cone, and the order they define is the order the
    field started with.
 
+5. **The ordered field of a cone.** A field given with a positive cone,
+   `OrderedFieldCone` of
+   `Aim/Algebra/Structures/OrderedFieldPresentations.lean`, is an
+   `OrderedField`. The certificate is assembled from the lemmas of part 3;
+   no proof is added.
+
 Parts 3 and 4 together say that the two bases agree: an order gives a cone,
-a cone gives an order, and each construction undoes the other.
+a cone gives an order. One half of "each construction undoes the other" is
+proved in part 4: the cone of an order gives the order back. The other
+half, that the order of a cone gives the cone back, is not stated.
 
 Throughout, `F` is a field, `P` is a set of elements of `F`, and `a`, `b`,
 `c` are elements of `F`.
@@ -423,5 +432,45 @@ theorem coneLE_positiveCone_iff {F : Type u} [SetModel F] [OrderedField F]
     {a b : F} :
     ConeLE (positiveCone F) a b ↔ a ≤ b := by
   rw [coneLE_iff, coneLT_positiveCone_iff, le_iff_lt_or_eq]
+
+-- ## 5. The ordered field of a cone
+
+/-- The order of an ordered field given by its positive elements: `<` is
+`ConeLT` and `≤` is `ConeLE`, for the cone of the field. Each law is a lemma
+of part 3. Deciding `a ≤ b` uses classical logic, so the order is
+`noncomputable`. -/
+noncomputable instance OrderedFieldCone.toLinearOrder {F : Type u} [SetModel F]
+    [OrderedFieldCone F] : LinearOrder F :=
+    { le := ConeLE (OrderedFieldCone.cone (F := F))
+      lt := ConeLT (OrderedFieldCone.cone (F := F))
+      le_refl := coneLE_refl OrderedFieldCone.cone
+      le_trans := fun _ _ _ a_le_b b_le_c =>
+          coneLE_trans OrderedFieldCone.isPositiveCone a_le_b b_le_c
+      lt_iff_le_not_le := fun _ _ =>
+          coneLT_iff_coneLE_not_coneLE OrderedFieldCone.isPositiveCone
+      le_antisymm := fun _ _ a_le_b b_le_a =>
+          coneLE_antisymm OrderedFieldCone.isPositiveCone a_le_b b_le_a
+      le_total := coneLE_total OrderedFieldCone.isPositiveCone
+      decLE := fun _ _ => Classical.propDecidable _ }
+
+/-- In an ordered field given by its positive elements, adding an element
+preserves `≤`. `coneLE_add_right` is the proof. -/
+instance OrderedFieldCone.toIsAddLEAddLeft {F : Type u} [SetModel F]
+    [OrderedFieldCone F] : IsAddLEAddLeft F :=
+    ⟨fun _ _ a_le_b c => coneLE_add_right a_le_b c⟩
+
+/-- In an ordered field given by its positive elements, a product of
+positive elements is positive. `coneLT_mul_pos` is the proof. -/
+instance OrderedFieldCone.toIsMulPos {F : Type u} [SetModel F]
+    [OrderedFieldCone F] : IsMulPos F :=
+    ⟨fun _ _ a_pos b_pos =>
+        coneLT_mul_pos OrderedFieldCone.isPositiveCone a_pos b_pos⟩
+
+/-- An ordered field given by its positive elements is an ordered field. No
+law is written here: the order is the instance above, and the laws of a
+strictly ordered ring are found from `IsAddLEAddLeft` and `IsMulPos`. -/
+noncomputable instance OrderedFieldCone.toOrderedField {F : Type u} [SetModel F]
+    [OrderedFieldCone F] : OrderedField F :=
+    { }
 
 end Aim
