@@ -33482,3 +33482,58 @@ field with a cone, is not bundled.
 * `OrderedField` takes the strict law as its axiom again, as Rudin, Lang
   and Olmsted do. Mathlib's class comes from the copies of Q653.
 
+### Q657. The difference is the tuple (27 December 2026)
+
+**He said.** "I don't think that we can make it a mixin as you specify the
+order type as whichever relation you use. Though both are interchangeable
+with a bit of work. The difference is really the tuple (X, *, *, 0, 1,
+(< or <=))"
+
+**Answer.** Right about the books, and it is the better way to see Q656.
+Two corrections of detail. Nothing was changed.
+
+**The books' tuples.** Each book has one primitive beside the field:
+
+| Tuple | Laws | Book |
+|---|---|---|
+| `(F, +, *, 0, 1, <)` | exactly one of `x < y`, `x = y`, `y < x`; transitivity; `y < z → x + y < x + z`; `0 < x`, `0 < y` give `0 < xy` | Rudin 1.5 (p. 3) and 1.17 (p. 7); `≤` is defined after |
+| `(A, +, *, 0, 1, ≤)` | an order; (OM); (OR) | Bourbaki VI §1, §2 |
+| `(K, +, *, 0, 1, P)` | ORD 1, ORD 2 | Lang; Olmsted. Neither relation is primitive; `<` is defined from `P` |
+
+So there are three tuples, not two.
+
+**Correction 1: in the Lean as built, the type has both relations.**
+
+    class Preorder (X : Type u)
+        extends LE X, LT X, IsLERefl X, IsLETrans X, IsLTIffLENotLE X
+
+The project's tuple is `(X, ≤, <)` with a law joining the two, as in
+Mathlib. That is the only reason a mixin can be written: `IsMulPos` asks
+`[LT X]` and `IsAddLEAddLeft` asks `[LE X]`, and one type answers both. So
+a mixin is possible. It hides the choice he points at: no book has that
+tuple.
+
+**Correction 2: "interchangeable with a bit of work" has two parts.**
+
+* The relation: `<` from `≤` and back, or either from `P`. Always possible.
+* The law for `*`: with `<` or with `≤`. The same in a field, and in any
+  ring with no zero divisors. Different in a ring with zero divisors
+  (`Z × Z`, Q655). No translation of relations removes that.
+
+For an ordered field, his subject, only the first part is left, and "the
+difference is the tuple" is exactly right.
+
+**What follows, suggested and not done.** One structure per tuple, each
+with its own primitive, and one certificate from each to the contract the
+lemmas use (`OrderedField`, which has both relations):
+
+| Presentation | State |
+|---|---|
+| by `P` | `IsPositiveCone`, `ConeLT`, `ConeLE` exist; the field's elements `> 0` are a cone (proved); the bundling into `OrderedField` waits, as the file says |
+| by `<` | no structure with `<` alone; its two laws exist as classes |
+| by `≤` | no class for (OR) |
+
+This is the shape the positive cone already has, and the shape of the
+set constructions: a presentation, then a certificate that it satisfies
+the interface. The "bit of work" is stated once, in the certificate.
+
