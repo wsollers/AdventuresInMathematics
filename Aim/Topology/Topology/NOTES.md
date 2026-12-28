@@ -33402,8 +33402,83 @@ extensions of ordered fields, maximal ordered fields.
 | Mathlib's, as now | `IsStrictOrderedRing` | 57 lemmas, on one exercise |
 
 My recommendation is the first. It is Bourbaki's ordered field with the
-law stated strictly, the form of Rudin's definition (from memory, not
-checked). The second is
+law stated strictly, the form of Rudin's definition (checked in Q656). The second is
 the right shape once the integral domain is a rung and the bridge is
 proved.
+
+### Q656. Survey: how the books define an ordered ring or field (27 December 2026)
+
+**Asked.** "Survey, Aluffi, Lang, Gallian, Dummit and foote and see how they
+define it . I would be ok with have the trict and non strict versions. I
+have the positive cone defined. So do the survey"
+
+**Method.** The Librarian, on his copies. Each definition below was read on
+its page. "No definition" means the phrases "ordered field", "ordered
+ring", "ordered group", "ordered integral domain" and "positive elements"
+return nothing in the book's text; a page the text layer missed could hide
+one.
+
+**The four he named.**
+
+| Book | Defines it? | How |
+|---|---|---|
+| Aluffi, *Algebra: Chapter 0* and *Algebra: Notes from the Underground* | no | "order" there is a partial order, a well-ordering (Chapter 0, V §3.1, p. 262) or the order of an element |
+| Gallian, *Contemporary Abstract Algebra*, 7th ed. | no | chapter 13 (integral domains) has no order |
+| Dummit and Foote, *Abstract Algebra* | no | one exercise defines "formally real": `-1` is not a sum of squares (§13.2 exercises, p. 530); partial orders are in the appendix (p. 908) |
+| Lang, *Algebra*, rev. 3rd ed., XI §1, p. 449 | yes, for a field | a subset `P` |
+| Lang, *Undergraduate Algebra*, IX §1, p. 326 | yes, for an integral ring | the same subset `P` |
+
+**Lang's definition, both books.** An ordering is a subset `P` with:
+
+* ORD 1: for every `x`, exactly one of `x ∈ P`, `x = 0`, `-x ∈ P`.
+* ORD 2: if `x, y ∈ P` then `x + y ∈ P` and `x * y ∈ P`.
+
+`P` is "the set of positive elements", and `0 ∉ P`: strict. `x < y` means
+`y - x ∈ P`. He derives `1 ∈ P`, that a nonzero square is positive, and (in
+*Algebra*) `x < y`, `z > 0` give `xz < yz`.
+
+**Two more, because Q655 named them unchecked.**
+
+| Book | Where | How |
+|---|---|---|
+| Rudin, *Principles of Mathematical Analysis* | 1.17, p. 7 | an ordered set with (i) `y < z → x + y < x + z`, (ii) `x > 0`, `y > 0` give `xy > 0` |
+| Rudin | Proposition 1.18 (b), p. 8 | `x > 0`, `y < z` give `xy < xz`, as a theorem |
+| Olmsted, *The Real Number System* | §202, Axiom IV, p. 10 | a set `𝒫` closed under `+` and `*`, with exactly one of `x ∈ 𝒫`, `x = 0`, `-x ∈ 𝒫` |
+| Bourbaki, *Algebra* VI §2 | A.VI.19, A.VI.20 (Q655) | a total order with (OM) and (OR): `0 ≤ x`, `0 ≤ y` give `0 ≤ xy` |
+
+**What the survey shows.**
+
+1. Three of the four do not define it. An ordered field is a topic of
+   analysis and of real algebra, not of a first algebra course.
+2. Every book that defines it for a field or a domain uses the strict law,
+   in one of two forms: a set `P` without `0` (Lang twice, Olmsted) or a
+   relation `<` (Rudin).
+3. Only Bourbaki uses the law with `≤`, and only Bourbaki defines an
+   ordered ring that may have zero divisors and an order that need not be
+   total.
+4. No book takes Mathlib's law as an axiom. In Rudin it is Proposition
+   1.18 (b).
+
+**The project against it.**
+
+| In the project | Is |
+|---|---|
+| `IsPositiveCone` (`add_mem`, `mul_mem`, `zero_notMem`, `neg_notMem`, `mem_or_neg_mem`) | Lang's ORD 1 and ORD 2, and Olmsted's Axiom IV, with ORD 1 in three parts |
+| `IsAddLEAddLeft` with `IsMulPos` | Rudin's 1.17, with (i) stated for `≤` |
+| `IsStrictOrderedRing`, the axiom of `OrderedField` since Q652 | Rudin's Proposition 1.18 (b); nobody's axiom but Mathlib's |
+| the proved lemma `mul_nonneg` | Bourbaki's (OR) |
+
+`isPositiveCone_positiveCone` is proved: the positive elements of an
+ordered field are a cone. The other direction, an ordered field from a
+field with a cone, is not bundled.
+
+**Suggested for "strict and non-strict versions", not done.**
+
+* Two law classes side by side: `IsMulPos` (exists) and a new one for (OR).
+* Strict gives non-strict: his proof of `mul_nonneg`, copied as a
+  derivation with its instance.
+* Non-strict gives strict where there are no zero divisors: a new
+  statement, left `sorry`.
+* `OrderedField` takes the strict law as its axiom again, as Rudin, Lang
+  and Olmsted do. Mathlib's class comes from the copies of Q653.
 
