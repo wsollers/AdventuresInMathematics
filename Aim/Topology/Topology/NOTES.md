@@ -33643,3 +33643,48 @@ cone file no longer has it, which takes 1 away.
 `check_conventions.py`; `build_notation.py --check`; the flashcard
 validator; `lake build` in `validation/mathlib`. TODO: ALG-012.
 
+### Q659. Order-preserving maps, isomorphic posets, strictly increasing maps: do we have them? (27 December 2026)
+
+**Asked.** "Do we have these", with a pasted paragraph (source not given)
+that defines an order-preserving map between two posets, isomorphic
+posets, and a strictly increasing map, and states two facts.
+
+**Answer.** One of the five.
+
+| In the paragraph | In the project | Mathlib's name |
+|---|---|---|
+| order-preserving: `x ≤ y → f x ≤ f y` | `Monotone f`, `Aim/OrderTheory/Monotone.lean` | `Monotone` |
+| isomorphic posets | no | `OrderIso`, written `X ≃o Y` |
+| strictly increasing: `x < y → f x < f y` | no | `StrictMono` |
+| injective and order-preserving gives strictly increasing | no | `Monotone.strictMono_of_injective` |
+| the converse, for a totally ordered domain | no | `StrictMono.monotone`, `StrictMono.injective` |
+
+`Monotone.lean` has `Monotone`, `Antitone` and the two definitions by
+name, `monotone_iff` and `antitone_iff`, both open. Its header says the
+strict forms are not in the file. TODO (the entry that added the file, 14
+December 2026) lists the strict forms as "not added, and not agreed", and
+another entry puts order isomorphisms "later, by his word".
+
+**The converse, split by what each half needs.**
+
+| Statement | Domain | Target |
+|---|---|---|
+| monotone and injective gives strictly increasing | preorder | partial order |
+| strictly increasing gives monotone | partial order | preorder |
+| strictly increasing gives injective | total order | preorder |
+
+Only the last needs the total order. Two incomparable elements can have
+the same image under a strictly increasing map, since the hypothesis says
+nothing about them. So "may fail in general" is about injectivity alone.
+
+**One thing in the paragraph to watch.** It calls two posets isomorphic
+when there is an order-preserving bijection. For posets in general that is
+too weak: the inverse must preserve the order too. Take `{a, b}` with no
+relation between `a` and `b`, and `{0, 1}` with `0 ≤ 1`. The map `a ↦ 0`,
+`b ↦ 1` is a bijection and preserves the order, and the two posets are
+not the same order. Mathlib's `OrderIso` asks for `f a ≤ f b ↔ a ≤ b`. If
+the domain is totally ordered the two definitions agree.
+
+**Not done.** Nothing was added to the Lean sources. Whether to add the
+strict form, the three statements and the order isomorphism is his choice.
+
