@@ -33201,3 +33201,67 @@ name would put `sorryAx` under every proof that cites `mul_zero`.
 `check_conventions.py` (434 files); `build_notation.py --check`; the
 flashcard validator; `lake build` in `validation/mathlib` (513 jobs).
 
+### Q653. The textbook's order laws certify again (27 December 2026)
+
+**Asked.** "Copy them over", in answer to: should I copy his two proofs
+over so that a textbook's order laws still certify an ordered field?
+
+**Done.** New file `Aim/Algebra/Theorems/OrderedRing.lean`.
+
+| Law of `IsStrictOrderedRing` | Derivation | Copy of his proof of |
+|---|---|---|
+| `0 ≤ 1` | `zero_le_one_of_mul_pos` | `zero_le_one` (`Multiplication/Signs.lean`) |
+| `0 < a → b < c → a * b < a * c` | `mul_lt_mul_of_pos_left_of_mul_pos` | `mul_lt_mul_of_pos_left` (`Multiplication/Order.lean`) |
+
+Each copy is his text, line for line. Only the binder line differs: the
+laws the proof uses, `[CommRing R] [LinearOrder R] [IsOrderedAddMonoid R]
+[IsMulPos R]`, and `[IsZeroNeOne R]` for the first. The instance of
+`IsStrictOrderedRing` follows them. The originals are untouched.
+
+**What I had not seen when I asked: the first proof does not stand alone.**
+`zero_le_one` cites `mul_self_nonneg`, and that rests on four more:
+
+    mul_lt_mul_of_pos_right → mul_lt_mul_of_neg_right → mul_pos_of_neg_of_neg
+        → mul_self_pos → mul_self_nonneg → zero_le_one
+
+All five asked for a strictly ordered ring, so the copy could not cite them:
+it would use the structure it is proving. Two ways out: copy the five as
+well (seven duplicates), or let the five ask for the laws their proofs use.
+I did the second. Their binder line is now
+`[CommRing R] [LinearOrder R] [IsOrderedAddMonoid R] [IsMulPos R]`; no proof
+changed; each is stated once. A strictly ordered ring has those laws, so
+every earlier use still compiles. This choice is mine. It leaves five of the
+62 lemmas with a different binder line; the headers of `Order.lean` and
+`Signs.lean` say which and why.
+
+**One more instance**, in `Theorems/Ordered.lean`: a commutative monoid
+with a preorder and `IsAddLEAddLeft` is an `IsOrderedAddMonoid`. The law
+class and the mixin state the same law; the proof is the citation
+`⟨IsAddLEAddLeft.add_le_add_left⟩`, which the removed certificate of the
+ordered field had. The natural numbers' certificate
+`NaturalNumbers/Satisfies/IsOrderedAddMonoid.lean` says the same for N and
+is now a case of it; I left it.
+
+**Result.** A field with a linear order, `IsAddLEAddLeft` and `IsMulPos`
+is an ordered field by `{ }`. `tests/Algebra.lean` has the example.
+
+**What rests on the open exercise now.** `#print axioms`:
+
+| Lemma | `sorryAx` |
+|---|---|
+| `zero_le_one_of_mul_pos`, `mul_lt_mul_of_pos_left_of_mul_pos` | no |
+| the five restated lemmas, e.g. `mul_self_nonneg` | no |
+| `zero_le_one`, `mul_nonneg` and the other 55 of the ring | yes, until `mul_pos_of_mul_lt_mul_of_pos_left` is proved |
+
+**The two instances point at each other.** `IsStrictOrderedRing` gives
+`IsMulPos` (through the open exercise), and `IsMulPos` gives
+`IsStrictOrderedRing` (through the copies). Lean's instance search records
+the goals it has met, so it does not loop. A type certified by the
+textbook's laws registers its own `IsMulPos`, and that instance is found
+first.
+
+**Checked.** `lake build` (402 jobs); 35 test and validation files;
+`check_conventions.py`; `build_notation.py --check`; the flashcard
+validator; `lake build` in `validation/mathlib`. Open proofs under
+`Aim/Algebra`: 315, unchanged.
+

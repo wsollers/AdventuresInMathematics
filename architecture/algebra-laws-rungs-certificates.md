@@ -689,12 +689,27 @@ proof compiled as written. Until the exercise is proved, each of them rests
 on `sorryAx`, and so does what cites them: the lemmas of division and
 order, and the positive cone of an ordered field.
 
-**What a construction of ℚ or ℝ now proves about order:**
-`a ≤ b → a + c ≤ b + c`, `0 ≤ 1` and `0 < a → b < c → a * b < a * c`. A
-textbook gives the first and `0 < a → 0 < b → 0 < a * b`. The derivation of
-the ring's two laws from the textbook's law is not written as an instance.
-His proofs of `zero_le_one` and `mul_lt_mul_of_pos_left` do exactly that,
-and they are now lemmas of the ring.
+**What a construction of ℚ or ℝ proves about order.** Either list
+certifies:
+
+| List | Laws | How it becomes `IsStrictOrderedRing` |
+|---|---|---|
+| the ring's | `a ≤ b → a + c ≤ b + c`, `0 ≤ 1`, `0 < a → b < c → a * b < a * c` | it is the class |
+| a textbook's | `a ≤ b → a + c ≤ b + c` (`IsAddLEAddLeft`), `0 < a → 0 < b → 0 < a * b` (`IsMulPos`) | the instance of `Theorems/OrderedRing.lean` |
+
+The user, 27 December 2026: "Copy them over". `Theorems/OrderedRing.lean`
+has `zero_le_one_of_mul_pos` and `mul_lt_mul_of_pos_left_of_mul_pos`, copies
+of his proofs of `zero_le_one` and `mul_lt_mul_of_pos_left`, with the laws
+each uses as binders, and the instance after them. `zero_le_one` cites
+`mul_self_nonneg`, which rests on four more lemmas. Those five ask for
+`[CommRing R] [LinearOrder R] [IsOrderedAddMonoid R] [IsMulPos R]` in place
+of `[IsStrictOrderedRing R]`, with no proof edited, so the derivation can
+cite them and they are stated once. `Theorems/Ordered.lean` has the
+instance that passes `IsAddLEAddLeft` to `IsOrderedAddMonoid`.
+
+The two instances between `IsMulPos` and `IsStrictOrderedRing` point at
+each other. Lean's instance search records the goals it has met, so the
+pair does not loop; the build and the tests confirm it.
 
 ## The layout he proposed
 

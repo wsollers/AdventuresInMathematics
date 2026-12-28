@@ -96,7 +96,12 @@ The laws it asks for are those of `IsStrictOrderedRing`
 a field has cancellation. Until 27 December 2026 the class asked for the
 two laws of a textbook, the first of these and
 `0 < a → 0 < b → 0 < a * b`. The textbook law about `*` is now derived:
-`mul_pos_of_mul_lt_mul_of_pos_left`, in `Aim/Algebra/Theorems/Ordered.lean`. -/
+`mul_pos_of_mul_lt_mul_of_pos_left`, in `Aim/Algebra/Theorems/Ordered.lean`.
+
+A construction may still certify with the textbook's two laws. With
+`Aim/Algebra/Theorems/OrderedRing.lean` imported, a field with a linear
+order, `IsAddLEAddLeft` and `IsMulPos` is a strictly ordered ring, and
+`instance : OrderedField Q := { }` compiles. -/
 class OrderedField (F : Type u)
     extends Field F, LinearOrder F, IsStrictOrderedRing F
 

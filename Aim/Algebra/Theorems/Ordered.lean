@@ -17,6 +17,13 @@ number system has to prove it.
 | `a + b ≤ a + c → b ≤ c` | cancellation for `+`, a linear order, and `a ≤ b → a + c ≤ b + c` | `IsOrderedCancelAddMonoid` |
 | `0 < a → 0 < b → 0 < a * b` | `0 < a → b < c → a * b < a * c`, with `b = 0` | `IsMulPos` |
 
+The last instance of the file is not a derivation: the law class
+`IsAddLEAddLeft` and the mixin `IsOrderedAddMonoid` state the same law, and
+the instance passes it from one to the other.
+
+The derivations the other way, from positive products to the two laws of a
+strictly ordered ring, are in `Aim/Algebra/Theorems/OrderedRing.lean`.
+
 The second row is `mul_pos_of_mul_lt_mul_of_pos_left`. It is an open
 exercise, added 27 December 2026. The lemmas of multiplication and order in
 `Aim/Algebra/Arithmetic/Multiplication/` cite `IsMulPos.mul_pos`, so in a
@@ -83,5 +90,12 @@ theorem mul_pos_of_mul_lt_mul_of_pos_left {R : Type u}
 instance {R : Type u} [CommSemiring R] [PartialOrder R] [IsStrictOrderedRing R] :
     IsMulPos R :=
   ⟨mul_pos_of_mul_lt_mul_of_pos_left⟩
+
+/-- A commutative monoid with a preorder and the law
+`a ≤ b → a + c ≤ b + c` is an ordered monoid under `+`: the law class and
+the mixin state the same law. -/
+instance {X : Type u} [AddCommMonoid X] [Preorder X] [IsAddLEAddLeft X] :
+    IsOrderedAddMonoid X :=
+  ⟨IsAddLEAddLeft.add_le_add_left⟩
 
 end Aim

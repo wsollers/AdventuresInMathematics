@@ -21,6 +21,12 @@ positive. A strictly ordered ring has that law through
 `mul_pos_of_mul_lt_mul_of_pos_left`, in `Aim/Algebra/Theorems/Ordered.lean`,
 which is an open exercise. Until it is proved, `#print axioms` on a lemma of
 this file shows `sorryAx`.
+
+Two lemmas ask for less, `[IsOrderedAddMonoid R] [IsMulPos R]` in place of
+`[IsStrictOrderedRing R]`: `mul_lt_mul_of_pos_right` and
+`mul_lt_mul_of_neg_right`. The derivation of `0 ≤ 1` from positive products
+(`Aim/Algebra/Theorems/OrderedRing.lean`) cites them, so they cannot ask for
+the structure it proves. They do not rest on the open exercise.
 -/
 
 namespace Aim
@@ -45,7 +51,7 @@ lemma mul_nonneg {R : Type u}
 
 /-- Multiplication by a positive right factor preserves `<`. -/
 proposition mul_lt_mul_of_pos_right {R : Type u}
-    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
+    [CommRing R] [LinearOrder R] [IsOrderedAddMonoid R] [IsMulPos R] {a b c : R}
     (hab : a < b) (hc : 0 < c) : a * c < b * c := by
   have hdiff : 0 < b - a := sub_pos.mpr hab
   have hprod := IsMulPos.mul_pos (b - a) c hdiff hc
@@ -85,7 +91,7 @@ proposition mul_le_mul_of_nonneg_left {R : Type u}
 
 /-- Multiplication by a negative right factor reverses `<`. -/
 proposition mul_lt_mul_of_neg_right {R : Type u}
-    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R}
+    [CommRing R] [LinearOrder R] [IsOrderedAddMonoid R] [IsMulPos R] {a b c : R}
     (hab : a < b) (hc : c < 0) : b * c < a * c := by
   have hnegc := neg_pos_of_neg hc
   have hmul := mul_lt_mul_of_pos_right hab hnegc

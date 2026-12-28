@@ -27,6 +27,7 @@ import Aim.Algebra.Theorems.Group
 import Aim.Algebra.Theorems.Divisibility
 import Aim.Algebra.Theorems.Identities.IdentitiesAggregator
 import Aim.Algebra.Theorems.Ordered
+import Aim.Algebra.Theorems.OrderedRing
 import Aim.Algebra.Arithmetic.Division.Field
 import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
 import Aim.Algebra.Theorems.CompleteOrderedField
@@ -51,7 +52,7 @@ analysis is stated over. The layout was settled with the user on
 | `Laws/` | one class per law of `+` or `*`, and one per side where a law has two | `Operation.lean`: distributivity of one operation over another; the classes for associativity, commutativity, identity, absorbing element, inverse, distributivity, cancellation. `Ordered.lean`: the order compatible with `+` and `*` |
 | `Structures/` | the bundles of laws | `Magma.lean`: commutative magma, associative magma and unital magma, written with `+` and with `*`, under Bourbaki's names with Mathlib's as `abbrev`s. `Monoid.lean`: monoid and commutative monoid, built from them. `Group.lean`: group and abelian group, written with `+` and with `*`, the commutative group with zero, subtraction and division. `Semiring.lean`: `CommSemiring`. `Ring.lean`: `CommRing`. `Ordered.lean`: `IsOrderedAddMonoid`, `IsOrderedCancelAddMonoid`, `IsStrictOrderedRing`, the classes that say an order agrees with `+` and `*`. `Field.lean`: `Field`, a commutative ring that is a commutative group with zero; `OrderedField`, a field with a linear order that is a strictly ordered ring; `CompleteOrderedField`. `PositiveCone.lean`: the positive cone, a second basis for "ordered" |
 | `Arithmetic/` | one folder for each operation: the operation for any type that has the symbol, its classes as laws of that operation, and the lemmas derived from them | `Addition/`: `addition X`, its properties, identity and rearrangement, cancellation, order, signs, and arithmetic tactic rules. `Subtraction/`: `-x` and `a - b`. `Multiplication/`: `multiplication X`, its properties, zero, negation, order and signs. `Division/`: `x⁻¹` and `a / b`. `AbsoluteValue/`: `abs` and its lemmas |
-| `Theorems/` | what is not the arithmetic of one operation | `BinaryOperation` (distributivity: the theorem proved once for two operations, and the classes as general laws of `multiplication` over `addition`), `Group` (an abelian group has cancellation), `Ordered` (the laws of ordered structures that follow from the others), `OrderedField/` (`Order/`, the aggregator and the proof worklist), `CompleteOrderedField`, `PositiveCone`, `Divisibility`, `Identities/` |
+| `Theorems/` | what is not the arithmetic of one operation | `BinaryOperation` (distributivity: the theorem proved once for two operations, and the classes as general laws of `multiplication` over `addition`), `Group` (an abelian group has cancellation), `Ordered` (the laws of ordered structures that follow from the others), `OrderedRing` (a strictly ordered ring from the textbook's law of positive products), `OrderedField/` (`Order/`, the aggregator and the proof worklist), `CompleteOrderedField`, `PositiveCone`, `Divisibility`, `Identities/` |
 
 An ordered structure is written as Mathlib writes it, with three classes:
 the structure, the order `LinearOrder`, and the class that says they

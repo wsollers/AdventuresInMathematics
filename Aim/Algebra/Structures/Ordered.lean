@@ -43,6 +43,10 @@ Where the laws come from:
 * The other way, "a product of positive elements is positive" follows from
   the last law with `b = 0`. `Aim/Algebra/Theorems/Ordered.lean` states it
   and declares the instance of `IsMulPos`; the proof is an open exercise.
+* `Aim/Algebra/Theorems/OrderedRing.lean` derives `0 ≤ 1` and the last law
+  from positive products in a commutative ring, and declares the instance
+  of `IsStrictOrderedRing`. A construction that proves the two order laws
+  of a textbook is certified through it.
 
 An ordered field is `Field`, `LinearOrder` and `IsStrictOrderedRing` in one
 class, `OrderedField` in `Aim/Algebra/Structures/Field.lean`.

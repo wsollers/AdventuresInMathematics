@@ -7,6 +7,7 @@ import Aim.Algebra.Arithmetic.AbsoluteValue.AbsoluteValueAggregator
 import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Arithmetic.ArithmeticAggregator
 import Aim.Algebra.Theorems.Ordered
+import Aim.Algebra.Theorems.OrderedRing
 import Aim.Algebra.Structures.Field
 
 /-! Checks for the law classes and the bundles in `Aim/Algebra`: that the
@@ -968,6 +969,28 @@ example {P : Type u} [Zero P] [One P] [Add P] [Mul P] [Neg P] [Inv P]
     [Aim.IsMulAssoc P] [Aim.IsMulComm P] [Aim.IsOneMul P] [Aim.IsMulInvCancel P]
     [Aim.IsMulAdd P] : Aim.Field P := by
     exact { }
+
+-- A field with a linear order and the two order laws of a textbook is an
+-- ordered field. No law is written: `0 ≤ 1` and
+-- `0 < a → b < c → a * b < a * c` are found by the derivations of
+-- `Theorems/OrderedRing.lean`.
+example {P : Type u} [Aim.Field P] [Aim.LinearOrder P]
+    [Aim.IsAddLEAddLeft P] [Aim.IsMulPos P] : Aim.OrderedField P := by
+    exact { }
+
+example {R : Type u} [Aim.CommRing R] [Aim.LinearOrder R]
+    [Aim.IsAddLEAddLeft R] [Aim.IsZeroNeOne R] [Aim.IsMulPos R] :
+    Aim.IsStrictOrderedRing R := by
+    exact inferInstance
+
+-- The two derivations rest on no open exercise.
+/-- info: 'Aim.zero_le_one_of_mul_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Aim.zero_le_one_of_mul_pos
+
+/-- info: 'Aim.mul_lt_mul_of_pos_left_of_mul_pos' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms Aim.mul_lt_mul_of_pos_left_of_mul_pos
 
 -- Without negation the same list is not a commutative semiring: nothing
 -- proves that `0` absorbs.

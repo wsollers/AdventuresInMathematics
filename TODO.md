@@ -3918,9 +3918,18 @@ Listing an item does not authorize work on it in an unrelated task.
      `OrderedField` extends `Field`, `LinearOrder` and
      `IsStrictOrderedRing`; `Theorems/OrderedField/Satisfies/` is removed,
      because its two certificates are parents of the class now. A textbook's
-     two order laws no longer certify an ordered field directly: a
-     construction proves the laws of `IsStrictOrderedRing`, as the natural
-     numbers and the integers do.
+     two order laws certify an ordered field through
+     [Theorems/OrderedRing.lean](Aim/Algebra/Theorems/OrderedRing.lean)
+     (27 December 2026, on the user's "Copy them over"):
+     `zero_le_one_of_mul_pos` and `mul_lt_mul_of_pos_left_of_mul_pos` are
+     copies of his proofs of `zero_le_one` and `mul_lt_mul_of_pos_left`,
+     followed by the instance of `IsStrictOrderedRing`. The five lemmas the
+     first copy cites (`mul_lt_mul_of_pos_right`, `mul_lt_mul_of_neg_right`,
+     `mul_pos_of_neg_of_neg`, `mul_self_pos`, `mul_self_nonneg`) ask for
+     `[CommRing R] [LinearOrder R] [IsOrderedAddMonoid R] [IsMulPos R]`,
+     proofs unchanged. `tests/Algebra.lean` certifies an ordered field from
+     `IsAddLEAddLeft` and `IsMulPos` with `{ }`, and the two derivations
+     rest on no open exercise.
   2. The lemmas of division and order (`Division/Inverse.lean`,
      `Order.lean`, `Halves.lean`) ask for `[OrderedField F]`. That is their
      structure; no change is planned.

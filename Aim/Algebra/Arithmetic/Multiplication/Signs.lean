@@ -21,6 +21,12 @@ positive. A strictly ordered ring has that law through
 `mul_pos_of_mul_lt_mul_of_pos_left`, in `Aim/Algebra/Theorems/Ordered.lean`,
 which is an open exercise. Until it is proved, `#print axioms` on a lemma of
 this file shows `sorryAx`.
+
+Three lemmas ask for less, `[IsOrderedAddMonoid R] [IsMulPos R]` in place of
+`[IsStrictOrderedRing R]`: `mul_pos_of_neg_of_neg`, `mul_self_pos` and
+`mul_self_nonneg`. The derivation of `0 ≤ 1` from positive products
+(`Aim/Algebra/Theorems/OrderedRing.lean`) cites them, so they cannot ask for
+the structure it proves. They do not rest on the open exercise.
 -/
 
 namespace Aim
@@ -36,7 +42,7 @@ universe u
 
   ∀ a b : R,  a < 0 → b < 0 → 0 < a * b -/
 lemma mul_pos_of_neg_of_neg {R : Type u}
-    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b : R}
+    [CommRing R] [LinearOrder R] [IsOrderedAddMonoid R] [IsMulPos R] {a b : R}
     (ha : a < 0) (hb : b < 0) : 0 < a * b := by
   have hlt := mul_lt_mul_of_neg_right  ha hb
   rw [zero_mul] at hlt
@@ -70,7 +76,7 @@ lemma mul_neg_of_neg_of_pos {R : Type u}
 
 /-- The square of a nonzero element is strictly positive. -/
 lemma mul_self_pos {R : Type u}
-    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a : R}
+    [CommRing R] [LinearOrder R] [IsOrderedAddMonoid R] [IsMulPos R] {a : R}
     (ha : a ≠ 0) : 0 < a * a := by
   by_cases hpos : 0 < a
   . -- hpos : 0 < a
@@ -84,7 +90,7 @@ lemma mul_self_pos {R : Type u}
 
 /-- The square of any element is nonnegative. -/
 lemma mul_self_nonneg {R : Type u}
-    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (a : R) :
+    [CommRing R] [LinearOrder R] [IsOrderedAddMonoid R] [IsMulPos R] (a : R) :
     (0 : R) ≤ a * a := by
   by_cases ha : a = (0 : R)
   . rw [ha, mul_zero]
