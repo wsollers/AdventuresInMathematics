@@ -13,7 +13,7 @@ asks for `[CommRing R]`.
 | Statements | State |
 |---|---|
 | `neg_mul`, `mul_neg`, `neg_mul_neg`, `mul_sub`, `sub_mul` | proved |
-| `neg_one_mul`, `mul_neg_one`, `neg_eq_neg_one_mul`, `neg_mul_eq_neg_mul`, `neg_mul_eq_mul_neg`, `neg_mul_comm` | open |
+| `neg_one_mul`, `mul_neg_one`, `neg_eq_neg_one_mul`, `neg_one_mul_neg`, `neg_mul_eq_neg_mul`, `neg_mul_eq_mul_neg`, `neg_mul_comm` | open |
 
 Until 27 December 2026 these were stated for a field, in
 `Aim/Algebra/Theorems/Field.lean`. No proof uses an inverse for `*`. The
@@ -90,6 +90,14 @@ lemma mul_neg_one {R : Type u} [CommRing R] (a : R) :
 lemma neg_eq_neg_one_mul {R : Type u} [CommRing R] (a : R) :
     -a = (-1) * a := by
   sorry
+
+/-- Minus one times a negation is the element. Zorich, *Mathematical
+Analysis I*, §2.1.2 c.4°.
+
+  ∀ a : R,  (-1) * (-a) = a -/
+lemma neg_one_mul_neg {R : Type u} [CommRing R] (a : R) :
+    (-1) * (-a) = a := by
+    sorry
 
 /-- The negation of a product is the product with the first factor negated.
 

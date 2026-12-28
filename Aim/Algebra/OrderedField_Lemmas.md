@@ -76,7 +76,8 @@ Conventions
 | `theorem` | `mul_eq_zero_iff` | `x * y = 0 ↔ x = 0 ∨ y = 0` | `mul_ne_zero` | Z c.2° |
 | `proposition` | `neg_one_mul` | `-1 * x = -x` | `mul_neg_one` | Z c.3° |
 | `lemma` | `neg_mul` | `-x * y = -(x * y)` | `mul_neg` | — |
-| `proposition` | `neg_mul_neg` | `-x * -y = x * y` | `neg_mul_eq_neg_mul`, `(-1)*(-1) = 1` | Z c.4°, c.5° |
+| `lemma` | `neg_one_mul_neg` | `-1 * -x = x` | `neg_one_mul`, `neg_mul_neg` | Z c.4° |
+| `proposition` | `neg_mul_neg` | `-x * -y = x * y` | `neg_mul_eq_neg_mul`, `(-1)*(-1) = 1` | Z c.5° |
 | `corollary` | `add_mul` | `(x + y) * z = x * z + y * z` | `mul_add` (ax) | — |
 | `lemma` | `mul_sub` | `x * (y - z) = x * y - x * z` | `sub_mul` | — |
 | `lemma` | `neg_inv` | `x ≠ 0 → (-x)⁻¹ = -x⁻¹` | `neg_div`, `div_neg` | — |
@@ -93,7 +94,8 @@ Conventions
 | `proposition` | `lt_trans` | `x < y → y < z → x < z` | `lt_of_le_of_lt`, `lt_of_lt_of_le` | Z d.2° |
 | `lemma` | `not_lt_iff_le` | `¬ x < y ↔ y ≤ x` | `not_le_iff_lt` | — |
 | `lemma` | `lt_or_ge` | `x < y ∨ y ≤ x` | `le_or_lt` | — |
-| `theorem` | `lt_trichotomy` | `x < y ∨ x = y ∨ y < x` | `lt_trichotomy_exclusive` (at most one) | Z d.1° |
+| `theorem` | `lt_trichotomy` | `x < y ∨ x = y ∨ y < x` | `lt_trichotomy_exclusive` | Z d.1° |
+| `theorem` | `lt_trichotomy_exclusive` | exactly one of `x < y`, `x = y`, `y < x`: three cases, each with the other two denied | `lt_trichotomy`; `lt_irrefl`, `ne_of_lt`, `lt_asymm` | Z d.1° |
 | `lemma` | `le_iff_lt_or_eq` | `x ≤ y ↔ x < y ∨ x = y` | `lt_of_le_of_ne` | — |
 | `corollary` | `eq_of_le_of_le` | `x ≤ y → y ≤ x → x = y` | `le_antisymm` (ax) restated | — |
 

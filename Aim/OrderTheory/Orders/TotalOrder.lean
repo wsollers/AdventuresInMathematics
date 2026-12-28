@@ -47,7 +47,8 @@ lemma lt_of_not_ge {F : Type u} [TotalOrder F] {a b : F} (h : ¬ b ≤ a) : a < 
   . -- ¬ b ≤ a is the hypothesis
     exact h
 
-/-- Exactly one of `a < b`, `a = b`, and `b < a` can hold. -/
+/-- At least one of `a < b`, `a = b`, and `b < a` holds. That no two hold
+together is `lt_trichotomy_exclusive`. -/
 theorem lt_trichotomy {F : Type u} [TotalOrder F] (a b : F) :
     a < b ∨ a = b ∨ b < a := by
   rcases IsLETotal.le_total a b with hab | hba
@@ -57,6 +58,17 @@ theorem lt_trichotomy {F : Type u} [TotalOrder F] (a b : F) :
   · rcases lt_or_eq_of_le hba with hlt | heq
     · exact Or.inr (Or.inr hlt)
     · exact Or.inr (Or.inl heq.symm)
+
+/-- Exactly one of `a < b`, `a = b` and `b < a` holds. The three cases are
+written out, each with the other two denied, as in `IsLTTrichotomy`.
+Zorich, *Mathematical Analysis I*, §2.1.2 d.1°.
+
+  ∀ a b : F,  (a < b ∧ a ≠ b ∧ ¬b < a) ∨ (¬a < b ∧ a = b ∧ ¬b < a)
+      ∨ (¬a < b ∧ a ≠ b ∧ b < a) -/
+theorem lt_trichotomy_exclusive {F : Type u} [TotalOrder F] (a b : F) :
+    (a < b ∧ a ≠ b ∧ ¬b < a) ∨ (¬a < b ∧ a = b ∧ ¬b < a)
+        ∨ (¬a < b ∧ a ≠ b ∧ b < a) := by
+    sorry
 
 /-- Failure of a non-strict comparison is the reverse strict comparison. -/
 lemma not_le {F : Type u} [TotalOrder F] (a b : F) : ¬ a ≤ b ↔ b < a := by
