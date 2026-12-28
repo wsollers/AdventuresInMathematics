@@ -936,6 +936,13 @@ outside it; the number before step 2 is in brackets.
 
    That is 23 of his open exercises, private and public together, for
    which the tactic files already hold a proof.
+
+   **27 December 2026:** done, on his instruction ("You may move the proof
+   and ensure it fits to the new place in case the hypothesis have
+   different names"). Each private rule of this table is removed, its
+   proof is under the public name, and the tactics cite the public name.
+   `ltLeftIff` and the three `cancel_…_left` rules were already proved
+   under their public names and were only removed.
 3. **The multiplication lemmas are filed too high.** Every one asks for
    `[OrderedField F]`. The moves of table B on `*` belong at
    `IsStrictOrderedRing`, where the integers and the natural numbers can

@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Structures.Field
-import Aim.Algebra.Arithmetic.AbsoluteValue.AbsoluteValue
+import Aim.Algebra.Arithmetic.AbsoluteValue.Basic
 
 /-!
 # Metrics

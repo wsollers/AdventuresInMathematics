@@ -16,7 +16,6 @@ To say a law of `*`, say it of `multiplication X`:
 `Aim/Algebra/Laws/Operation.lean` is such a statement.
 
 The derived lemmas of multiplication are in the other files of this folder.
-Those stated for a field are still in `Aim/Algebra/Theorems/Field.lean`.
 -/
 
 namespace Aim

@@ -16,9 +16,9 @@ for.
 
 | Part | Where it comes from |
 |---|---|
-| `AddCommGroup` | `Aim/Algebra/Theorems/Field.lean` |
+| `AddCommGroup` | `Field` extends `CommRing`, `Aim/Algebra/Structures/Field.lean` |
 | `AddCancelCommMonoid` | an abelian group has cancellation, `Aim/Algebra/Theorems/Group.lean` |
-| `LinearOrder` | `Aim/Algebra/Structures/Field.lean` |
+| `LinearOrder` | `OrderedField` extends it, `Aim/Algebra/Structures/Field.lean` |
 | `IsOrderedAddMonoid` | here, from the axiom `IsAddLEAddLeft` of `OrderedField` |
 | `IsOrderedCancelAddMonoid` | free, by `Aim/Algebra/Theorems/Ordered.lean` |
 

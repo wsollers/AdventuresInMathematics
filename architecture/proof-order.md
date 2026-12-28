@@ -69,7 +69,7 @@ A straight chain.
 | 4 | [OrderedField/Division/Inverse](../Aim/Algebra/Arithmetic/Division/Inverse.lean) | 26 | 2 |
 | 5 | [OrderedField/Division/Division](../Aim/Algebra/Arithmetic/Division/Order.lean) | 38 | 4 |
 | 6 | [OrderedField/Division/Halves](../Aim/Algebra/Arithmetic/Division/Halves.lean) | 15 | 5 |
-| 7 | [OrderedField/AbsoluteValue/AbsoluteValue](../Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean) | 40 | 6; do it after Order theory 3, see the gaps |
+| 7 | [OrderedField/AbsoluteValue/AbsoluteValue](../Aim/Algebra/Arithmetic/AbsoluteValue/Basic.lean) | 40 | 6; do it after Order theory 3, see the gaps |
 | 8 | [Analysis/RealLine/Bounds/Bounds](../Aim/Analysis/RealLine/Bounds/Bounds.lean) | 2 | 7 |
 | 9 | [Analysis/RealLine/Bounds/BoundsAlgebra](../Aim/Analysis/RealLine/Bounds/BoundsAlgebra.lean) | 4 | 8 |
 

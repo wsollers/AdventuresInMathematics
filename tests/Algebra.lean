@@ -3,6 +3,7 @@ import Aim.Algebra.Structures.Group
 import Aim.Algebra.Structures.Ring
 import Aim.Algebra.Structures.Ordered
 import Aim.Algebra.Arithmetic.Division.Field
+import Aim.Algebra.Arithmetic.AbsoluteValue.AbsoluteValueAggregator
 import Aim.Algebra.Theorems.BinaryOperation
 import Aim.Algebra.Arithmetic.ArithmeticAggregator
 import Aim.Algebra.Theorems.Ordered
@@ -1013,3 +1014,42 @@ example {P : Type u} [Add P] [Zero P] [Neg P] [Aim.IsAddAssoc P] [Aim.IsAddComm 
     [Aim.IsZeroAdd P] [Aim.IsAddNegCancel P] (x y : P) : -(x + y) = -y + -x := by
     letI : Aim.AddCommGroup P := { }
     exact Aim.neg_add_rev x y
+
+-- ## Absolute value in an ordered group
+
+-- `abs` is defined for a group with a linear order, with no law joining
+-- the order to `+`.
+example {X : Type u} [Aim.AddGroup X] [Aim.LinearOrder X] (x : X) :
+    Aim.abs x = max x (-x) := by
+    rfl
+
+-- Its lemmas ask for the ordered abelian group.
+example {X : Type u} [Aim.AddCommGroup X] [Aim.LinearOrder X] [Aim.IsOrderedAddMonoid X]
+    (x y : X) : Aim.abs (x + y) ≤ Aim.abs x + Aim.abs y := by
+    exact Aim.abs_add_le x y
+
+example {X : Type u} [Aim.AddCommGroup X] [Aim.LinearOrder X] [Aim.IsOrderedAddMonoid X]
+    (x : X) : Aim.abs (Aim.abs x) = Aim.abs x := by
+    exact Aim.abs_abs x
+
+-- An ordered field is one, so it has them, and its `abs` is the same one.
+example {F : Type u} [Aim.OrderedField F] (x y : F) :
+    Aim.abs (x + y) ≤ Aim.abs x + Aim.abs y := by
+    exact Aim.abs_add_le x y
+
+example {F : Type u} [Aim.OrderedField F] (x : F) : Aim.abs x = max x (-x) := by
+    rfl
+
+/-- info: 'Aim.abs_add_le' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Aim.abs_add_le
+
+-- A field's division is the division of the group with zero it is.
+example {F : Type u} [Aim.Field F] (x y : F) : x / y = x * y⁻¹ := by
+    rfl
+
+-- An ordered field has a linear order with no instance written.
+example {F : Type u} [inst : Aim.OrderedField F] :
+    (inferInstance : Aim.LinearOrder F) = inst.toLinearOrder := by
+    rfl
+

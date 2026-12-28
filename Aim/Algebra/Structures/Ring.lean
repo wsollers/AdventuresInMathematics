@@ -16,8 +16,8 @@ It has no law of its own: a commutative semiring with a negation that is an
 inverse for `+`. Its `+` and `0` are reached through the semiring and
 through the group, and the two are the same.
 
-The name is Mathlib's. A field is a commutative ring; the instance is in
-`Aim/Algebra/Theorems/Field.lean`, after the laws a field is not given.
+The name is Mathlib's. A field is a commutative ring: `Field` extends this
+class, in `Aim/Algebra/Structures/Field.lean`.
 
 `a - b` in a ring is `a + -b`, the subtraction of its group. Division is
 not defined: a ring has no `a⁻¹`.

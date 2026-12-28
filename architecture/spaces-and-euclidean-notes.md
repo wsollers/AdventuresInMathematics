@@ -1786,7 +1786,7 @@ How to read the list:
 
 Files: the order lemmas are in
 [Theorems/OrderedField/OrderedFieldAggregator.lean](../Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean),
-[Theorems/AbsoluteValue.lean](../Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean)
+[Theorems/AbsoluteValue.lean](../Aim/Algebra/Arithmetic/AbsoluteValue/Basic.lean)
 and [MinMax.lean](../Aim/OrderTheory/MinMax.lean), with the worklist in
 [OrderedField_Lemmas.md](../Aim/Algebra/OrderedField_Lemmas.md). The set
 lemmas are in [Indexed.lean](../Aim/SetTheory/Theorems/Indexed.lean).

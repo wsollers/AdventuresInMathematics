@@ -32986,3 +32986,136 @@ copies.
 
 **Committed.** The earlier work of the day is commit `12c2aa8` on `main`.
 Nothing is pushed.
+
+### Q651. The field on the ladder, and the duplicate proofs (27 December 2026)
+
+**Asked.** Three messages.
+
+On the 19 duplicate pairs: "You may move the proof and ensure it fits to
+the new place in case the hypothesis have different names".
+
+On `Field.lean`, the ordered-field binders and the class `Field`: "We
+should do these two. The Field is a .... it is a real algebraic object it
+should be with the algebra objects." and "I agree with your observations.
+please fix it".
+
+While the work ran: "but leave proofs sorry where they are currently sorry
+or not existing".
+
+**How I read them.** The proof of each duplicate pair exists, under the
+project's name, so moving it to Mathlib's name is a move and not a new
+proof. Everything else that is open stays open, and I write no proof that
+does not exist. This reading is mine. If the third message meant that the
+20 exercises should stay open too, each is one edit back to `sorry`.
+
+**1. The duplicates: 20 proofs moved.** One more pair turned up:
+`div_mul_swap` was `div_mul_eq_mul_div`.
+
+| Mathlib's name, now proved | Where | The copy removed |
+|---|---|---|
+| `add_left_inj`, `add_right_inj` | `Addition/Cancellation.lean` | `add_eq_add_iff_right`, `add_eq_add_iff_left` |
+| `add_left_comm` | `Addition/Basic.lean` | `addLeftComm` |
+| `add_neg_cancel_left`, `neg_add_cancel_left` | `Subtraction/Basic.lean` | `cancelPos`, `cancelNeg` |
+| `div_mul_eq_mul_div`, `div_eq_iff`, `eq_div_iff` | `Division/Basic.lean` | `div_mul_swap`, `clear_div_eq_left_nonzero`, `clear_div_eq_right_nonzero` |
+| `div_le_iff₀`, `div_lt_iff₀`, `le_div_iff₀`, `lt_div_iff₀`, `le_div_iff_of_neg`, `div_le_iff_of_neg`, `lt_div_iff_of_neg`, `div_lt_iff_of_neg` | `Division/Order.lean` | the eight `clear_div_le_…` and `clear_div_lt_…` |
+| `div_le_div_iff_of_pos_right`, `div_lt_div_iff_of_pos_right`, `div_le_div_right_of_neg`, `div_lt_div_right_of_neg` | `Division/Order.lean` | the four `div_same_…` |
+
+What "fits to the new place" took:
+
+* The letters differ. `clear_div_le_right_neg` read `c ≤ a / b ↔ a ≤ c * b`
+  and `le_div_iff_of_neg` reads `a ≤ b / c ↔ b ≤ a * c`, so each proof was
+  rewritten in the letters of its new statement.
+* `add_left_inj` takes `x` explicitly and `y`, `z` implicitly; the copy
+  took all three. The tactic `subtract_both_sides` in `AimTactic.lean`
+  cited the copy with three arguments and now cites `add_left_inj c`.
+* In `Division/Order.lean` the four lemmas "divide both sides by the same
+  element" stood above the eight they cite. They moved below them.
+* `Division/Rules.lean` imported nothing from `Order.lean`; now it imports
+  it and only registers lemmas. `Halves.lean` imports `Rules.lean`.
+
+**2. `Field` on the ladder.**
+
+| Class | Now |
+|---|---|
+| `CommGroupWithZero` | also asks `0 ≠ 1`, and defines `a / b` as `a * b⁻¹` |
+| `Field` | `extends CommRing F, CommGroupWithZero F`, no law of its own |
+| `OrderedField` | `extends Field F, LinearOrder F, IsAddLEAddLeft F, IsMulPos F` |
+
+The observation I had made: on the ladder a field must have `a * 0 = 0` as
+a law, which a textbook proves. The fix keeps both. His proof of `mul_zero`
+for a field is now `mul_zero_of_mul_add`, with exactly the laws it uses as
+binders, followed by the instance of `IsMulZero`. `zero_mul_of_mul_comm` is
+his proof of `zero_mul`. So a construction registers the ten textbook laws
+and writes `instance : Field Q := { }`. A test in `tests/Algebra.lean` does
+this for an abstract type, and a second test shows that the same list
+without negation does not give `a * 0 = 0`.
+
+`mul_zero` and `zero_mul` are now law names, each asking for its own class,
+with a one-line proof that cites the class. They are the only proofs I
+wrote that did not exist; they follow the pattern of `add_zero` and
+`mul_one`.
+
+Choices that are mine: `0 ≠ 1` in `CommGroupWithZero` (so that
+`inv_ne_zero` and `inv_one` can be stated for it, and so that a field is
+exactly a ring that is a group with zero); the division defined there, as
+subtraction is defined at the group; the names `mul_zero_of_mul_add` and
+`zero_mul_of_mul_comm`.
+
+**3. `Theorems/Field.lean`: 66 statements moved, the file deleted.**
+
+| Asks for | File | Count |
+|---|---|---|
+| laws, derivations, `[CommAssocMagma R]`, `[MagmaWithZero R]` | `Multiplication/Basic.lean` | 6 |
+| `[AddGroup R]` | `Subtraction/Basic.lean` | 1 |
+| `[CommRing R]` | `Multiplication/Ring.lean` | 11 |
+| `[CommGroupWithZero R]`, and `[Field F]` for two | `Multiplication/ZeroDivisors.lean` | 7 |
+| `[CommGroupWithZero R]` | `Division/Basic.lean` | 31 |
+| `[Field F]` | `Division/Field.lean` | 10 |
+
+The ten proved ones compile with the binder line changed and nothing else.
+Also moved, out of the `Rules.lean` files where the tactics had them:
+`mul_left_comm`, `mul_left_inj'`, `mul_right_inj'`, `div_left_inj'`.
+
+Mathlib states `mul_eq_zero` for `[MulZeroClass M₀] [NoZeroDivisors M₀]`.
+The project has no class for "no zero divisors", so the five statements
+ask for `[CommGroupWithZero R]`, where the inverse proves them.
+
+**4. Absolute value.** `abs` is defined for `[AddGroup X] [LinearOrder X]`
+in `AbsoluteValue/AbsoluteValue.lean`; the lemma file is now
+`AbsoluteValue/Basic.lean`.
+
+| Asks for | Count | Which |
+|---|---|---|
+| `[AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]` | 45 | all 15 proved ones, and 30 open |
+| `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` | 7 | `abs_mul`, `abs_one` and the five with squares, all open |
+| `[OrderedField F]` | 3 | `abs_inv`, `abs_div`, `eq_of_abs_sub_le_all`, all open |
+
+`eq_of_abs_sub_le_all` is false in the integers, so it stays with the
+field. `eq_of_forall_pos_abs_sub_lt` (with `<`) holds in an ordered group:
+take `ε = |x - y|`. ALG-002 said its usual proof halves `ε`; it does not
+have to.
+
+**5. Not done: multiplication and order.** The 60 proved lemmas of
+`Multiplication/Order.lean`, `Signs.lean` and `Rules.lean` still ask for
+`[OrderedField F]`. None of the proofs uses an inverse. They use
+`IsMulPos.mul_pos`, which is an axiom of an ordered field. The ladder's
+class for an ordered ring, `IsStrictOrderedRing`, has
+`mul_lt_mul_of_pos_left` as its law, and the project has no proof of
+
+    0 < a → 0 < b → 0 < a * b     in a strictly ordered commutative ring.
+
+That one proof, made an instance of `IsMulPos`, lets all 60 binder lines
+change with no proof edited. I did not write it. The lemmas of division
+and order ask for an ordered field because they need one.
+
+**Counts.** Open proofs under `Aim/Algebra`: 334 before, 314 after. The 20
+fewer are the 20 moved proofs. `proof_status.py`: 371 without a hole, 306
+with, of 677.
+
+**Checked.** `lake build` (404 jobs); 35 test and validation files;
+`check_conventions.py` (437 files); `build_notation.py --check`; the
+flashcard validator (385 cards); `lake build` in `validation/mathlib` (513
+jobs).
+
+**Committed** locally on `main`, not pushed.
+

@@ -42,8 +42,8 @@ and `IsAddRightCancel` together. A two-sided law has no field of its own,
 so a certificate still gives the two sides. In a commutative monoid one
 side follows from the other, and a certificate may prove it that way.
 
-`Field` in `Aim/Algebra/Structures/Field.lean` is not built from these
-classes. It lists its own laws.
+`Field` in `Aim/Algebra/Structures/Field.lean` is built from these classes,
+through the commutative ring and the commutative group with zero.
 -/
 
 namespace Aim

@@ -4,7 +4,7 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 import Aim.OrderTheory.Bounds.Bounds
 import Aim.OrderTheory.Bounds.Completeness
 import Aim.SetTheory.Predicates
-import Aim.Algebra.Arithmetic.AbsoluteValue.AbsoluteValue
+import Aim.Algebra.Arithmetic.AbsoluteValue.Basic
 
 /-!
 # Suprema and infima on the real line

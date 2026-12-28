@@ -76,7 +76,7 @@
               "Aim/Algebra/Theorems/OrderedField/OrderedFieldAggregator.lean",
               "Aim/Algebra/Arithmetic/Multiplication/Signs.lean",
               "Aim/Algebra/Arithmetic/Subtraction/Order.lean",
-              "Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean",
+              "Aim/Algebra/Arithmetic/AbsoluteValue/Basic.lean",
               "Aim/Algebra/Theorems/CompleteOrderedField.lean",
               "Aim/OrderTheory/Orders/TotalOrder.lean",
               "Aim/OrderTheory/Bounds/Bounds.lean",

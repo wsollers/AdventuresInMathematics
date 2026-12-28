@@ -3139,10 +3139,23 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ALG-002 — Absolute value below an ordered field
 
-- **Status:** deferred (raised by the user on 6 December 2026: "They don't
+- **Status:** active (raised by the user on 6 December 2026: "They don't
   need an ordered field do they? like abs works on integers"; recorded on
   his instruction the same day: "We will eventually hit the need for it").
-  Nothing is changed.
+- **Done in part, 27 December 2026.** `abs` is defined for
+  `[AddGroup X] [LinearOrder X]` in
+  [AbsoluteValue/AbsoluteValue.lean](Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean).
+  45 lemmas ask for `[AddCommGroup X] [LinearOrder X] [IsOrderedAddMonoid X]`,
+  7 for `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` and 3 for
+  `[OrderedField F]`. An ordered field has all of them with no instance
+  written, and `tests/Algebra.lean` applies `abs_add_le` and `abs_abs` to
+  an ordered abelian group. What keeps this open against the completion
+  condition: `le_abs_self`, `neg_le_abs`, `abs_le_of_le_of_neg_le` and
+  `abs_neg` ask for the ordered group, where the scope below names a total
+  order with negation, a structure the ladder does not have.
+  `eq_of_forall_pos_abs_sub_lt` is stated for the ordered group: with
+  `ε = |x - y|` it needs no halving. `eq_of_abs_sub_le_all` stays with the
+  ordered field; it is false in the integers.
 - **State on 6 December 2026:** `abs` is defined for `[OrderedField F]` in
   [Structures/Field.lean](Aim/Algebra/Structures/Field.lean), and every
   statement in
@@ -3854,26 +3867,60 @@ Listing an item does not authorize work on it in an unrelated task.
   35 test and validation files, the conventions check, the notation check,
   the flashcard validator, and `lake build` in `validation/mathlib` (513
   jobs). Open proofs under `Aim/Algebra`: 334 before and after.
+- **The field and the duplicates (27 December 2026, later the same day,
+  on the user's instruction).**
+  1. `Field` extends `CommRing` and `CommGroupWithZero` and lists no law
+     ([Structures/Field.lean](Aim/Algebra/Structures/Field.lean)).
+     `CommGroupWithZero` asks for `0 ≠ 1` and defines `a / b`.
+     `OrderedField` extends `Field` and `LinearOrder`. A type with the ten
+     textbook laws is still certified by `instance : Field Q := { }`:
+     `mul_zero_of_mul_add` and `zero_mul_of_mul_comm` are the field's old
+     proofs of `mul_zero` and `zero_mul`, each followed by its instance.
+  2. `Theorems/Field.lean` is gone. Its 66 statements are restated and
+     moved: the 2 derivations and 4 lemmas to
+     [Multiplication/Basic.lean](Aim/Algebra/Arithmetic/Multiplication/Basic.lean),
+     11 to [Multiplication/Ring.lean](Aim/Algebra/Arithmetic/Multiplication/Ring.lean)
+     for `[CommRing R]`, 7 to
+     [Multiplication/ZeroDivisors.lean](Aim/Algebra/Arithmetic/Multiplication/ZeroDivisors.lean),
+     31 to [Division/Basic.lean](Aim/Algebra/Arithmetic/Division/Basic.lean)
+     for `[CommGroupWithZero R]`, 10 to
+     [Division/Field.lean](Aim/Algebra/Arithmetic/Division/Field.lean) for
+     `[Field F]`, and `sub_eq_add_neg` to `Subtraction/Basic.lean`. The ten
+     proved ones compile unchanged. Open proofs stay open.
+  3. The 20 duplicates: each proved copy under a project name is removed
+     and its proof is under Mathlib's name (5 in `Addition/` and
+     `Subtraction/`, 3 in `Division/Basic.lean`, 12 in
+     `Division/Order.lean`). The tactics cite Mathlib's names.
+  4. `abs` is defined for a group with a linear order
+     ([AbsoluteValue/AbsoluteValue.lean](Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean)).
+     Of its 55 lemmas, 45 ask for the ordered abelian group (all 15 proved
+     ones among them), 7 open ones for the strictly ordered commutative
+     ring, and 3 for the ordered field
+     ([AbsoluteValue/Basic.lean](Aim/Algebra/Arithmetic/AbsoluteValue/Basic.lean)).
+  Checked: `lake build` (404 jobs), 35 test and validation files, the
+  conventions check (437 files), the notation check, the flashcard
+  validator, `lake build` in `validation/mathlib` (513 jobs). Open proofs
+  under `Aim/Algebra`: 334 before, 314 after; the 20 fewer are the 20
+  proofs that moved.
 - **Still to do.**
-  1. [Field.lean](Aim/Algebra/Theorems/Field.lean): 66 statements for
-     `[Field F]`, 56 open. Restate each for its structure and move it to its
-     operation's folder. The file keeps the derivations that make a field a
-     commutative ring and a commutative group with zero.
-  2. The lemmas for `[OrderedField F]` in `Multiplication/`, `Division/`
-     and `AbsoluteValue/` (about 220): restate for the ordered structure
-     each needs. `Subtraction/` is done.
-  3. Duplicates that wait for a decision, because one side is an open
-     exercise and the other a proved copy under another name: `add_left_inj`
-     and `add_right_inj` in `Addition/Cancellation.lean`; the three private
-     helpers of `Addition/Rules.lean`; the 14 helpers of
-     `Division/Rules.lean`. The table is in Notes Q650.
-  4. `Theorems/OrderedField/` still holds `Order/`, `Satisfies/`, the
+  1. The 60 proved lemmas of multiplication and order
+     (`Multiplication/Order.lean`, `Signs.lean`, `Rules.lean`) ask for
+     `[OrderedField F]`. Their proofs use no inverse. They rest on the law
+     "a product of positive elements is positive" (`IsMulPos`), which
+     `IsStrictOrderedRing` does not have as a law and nothing proves from
+     it. One proof is missing: `0 < a → 0 < b → 0 < a * b` in a strictly
+     ordered commutative ring. With it as an instance of `IsMulPos` the 60
+     can be restated. Not written: the user's instruction of 27 December
+     2026 was to add no proof.
+  2. The lemmas of division and order (`Division/Inverse.lean`,
+     `Order.lean`, `Halves.lean`) ask for `[OrderedField F]`. That is their
+     structure; no change is planned.
+  3. `Theorems/OrderedField/` still holds `Order/`, `Satisfies/`, the
      aggregator and the worklist.
 - **Scope:** Carry out the folder move agreed in
   [ALG-005](#alg-005--arithmetic-lemmas-filed-by-law-and-by-rung) one
   operation at a time. Group the derived arithmetic lemmas that were spread
-  across `Theorems/Operation.lean`,
-  [Field.lean](Aim/Algebra/Theorems/Field.lean) and
+  across `Theorems/Operation.lean`, `Theorems/Field.lean` and
   [OrderedField/](Aim/Algebra/Theorems/OrderedField/) under
   `Aim/Algebra/Arithmetic/` as their hypotheses are updated. Follow the
   [existing order of work](architecture/algebra-laws-rungs-certificates.md#order-of-work).

@@ -545,7 +545,7 @@ Not top to bottom: `two_mul` and `mul_two` come before `add_halves`.
 410. `exists_between`, line 124
 411. `le_of_forall_pos_lt_add`, line 133
 
-### [AbsoluteValue/AbsoluteValue](../Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean) (40)
+### [AbsoluteValue/AbsoluteValue](../Aim/Algebra/Arithmetic/AbsoluteValue/Basic.lean) (40)
 
 Not top to bottom: `abs_sub_abs_le_abs_sub` comes before `abs_abs_sub_abs_le_abs_sub`. `lt_abs`, `le_abs` and `abs_le_max_abs_abs` want `lt_max_iff` and `le_max_iff` of `MinMaxComparisons`, which this file does not import.
 

@@ -3482,7 +3482,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean",
+      "lean": "Aim/Algebra/Arithmetic/AbsoluteValue/Basic.lean",
       "declaration": "abs_add_le"
     },
     "prerequisites": [
@@ -3504,7 +3504,7 @@
     "difficulty": "intermediate",
     "source": {
       "tex": "output/pdf/ordered_field_reference.tex",
-      "lean": "Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean",
+      "lean": "Aim/Algebra/Arithmetic/AbsoluteValue/Basic.lean",
       "declaration": "abs_add_le"
     },
     "prerequisites": [

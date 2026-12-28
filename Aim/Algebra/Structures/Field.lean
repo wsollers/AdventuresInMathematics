@@ -7,6 +7,7 @@ import Aim.Algebra.Structures.Group
 import Aim.Algebra.Structures.Ring
 import Aim.Algebra.Arithmetic.Multiplication.Basic
 import Aim.Algebra.Arithmetic.Division.Basic
+import Aim.Algebra.Arithmetic.AbsoluteValue.AbsoluteValue
 import Aim.OrderTheory.Orders.TotalOrder
 import Aim.OrderTheory.Orders.LinearOrder
 import Aim.OrderTheory.MinMax
@@ -23,7 +24,8 @@ field.
   `+`, and its division is that of the group with zero
   (`Aim/Algebra/Structures/Group.lean`).
 * `OrderedField`: a field with a linear order and the two laws that join
-  the order to `+` and to `*`, with absolute value as a derived operation.
+  the order to `+` and to `*`. Its absolute value is that of an ordered
+  group, `Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean`.
 * `CompleteOrderedField`: an ordered field that is order complete. This is
   the axiomatic interface for the real numbers. Order completeness itself is
   a property of the order and is defined in `Aim/OrderTheory/Bounds/Completeness.lean`.
@@ -100,12 +102,6 @@ def RNeg (R : Type u) [Zero R] [LT R] : Type u :=
 /-- Non-negative elements: `{ x : R // 0 ≤ x }` (e.g. ℝ≥0, needed for metric codomains). -/
 def RNonneg (R : Type u) [Zero R] [LE R] : Type u :=
   { x : R // 0 ≤ x }
-
--- ## Absolute value, a derived operation
-
-/-- Absolute value: `|x| = max x (-x)`. -/
-def abs {F : Type u} [OrderedField F] (x : F) : F :=
-  max x (-x)
 
 -- ## The complete-ordered-field bundle
 

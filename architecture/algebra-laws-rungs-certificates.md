@@ -627,6 +627,60 @@ arithmetic to be in one place. The binders change in place from here.
 Not moved: `Theorems/Field.lean`. Its lemmas are stated for a field and it
 holds the derivations that make a field a commutative ring.
 
+## Done: the field on the ladder, 27 December 2026
+
+The user, 27 December 2026: "The Field is a .... it is a real algebraic
+object it should be with the algebra objects."
+
+| Class | Before | Now |
+|---|---|---|
+| `CommGroupWithZero` | commutative monoid, absorbing zero, inverse off zero | the same with `0 ≠ 1`, and it defines `a / b` as `a * b⁻¹` |
+| `Field` | sixteen parents: six operations and ten laws | `extends CommRing F, CommGroupWithZero F` |
+| `OrderedField` | `Field`, `TotalOrder`, `LEDecidable`, two laws | `Field`, `LinearOrder`, the same two laws |
+
+**The textbook list still certifies.** The ladder asks a field for five
+laws a textbook proves: `a + 0 = a`, `-a + a = 0`, `a * 1 = a`,
+distributivity from the right, and that `0` absorbs. Each has a derivation
+followed by an instance. The last was the field's lemma `mul_zero`; it is
+now `mul_zero_of_mul_add`, with the laws its proof uses as binders, and
+`zero_mul_of_mul_comm` beside it. So `instance : Field Q := { }` compiles
+for a type that has registered the ten textbook laws. `tests/Algebra.lean`
+has the example, and the example that the same list without negation does
+not give `a * 0 = 0`.
+
+**Point 2 of "Not decided" is settled this far:** `OrderedField` stays a
+class, the contract with the two textbook laws. `IsStrictOrderedRing` for
+an ordered field is still the instance in `Satisfies/`.
+
+**`Theorems/Field.lean` is gone.** Its statements, by the structure each
+now asks for:
+
+| Structure | File | Statements |
+|---|---|---|
+| its own class (laws) | `Multiplication/Basic.lean` | `mul_zero`, `zero_mul` |
+| the laws the proof uses (derivations) | `Multiplication/Basic.lean` | `mul_zero_of_mul_add`, `zero_mul_of_mul_comm` |
+| `[CommAssocMagma R]` | `Multiplication/Basic.lean` | `mul_left_comm`, `mul_right_comm`, `mul_mul_mul_comm` |
+| `[MagmaWithZero R]` | `Multiplication/Basic.lean` | `mul_eq_zero_of_left`, `mul_eq_zero_of_right` |
+| `[AddGroup R]` | `Subtraction/Basic.lean` | `sub_eq_add_neg` |
+| `[CommRing R]` | `Multiplication/Ring.lean` | 11: `neg_mul`, `mul_neg`, `neg_mul_neg`, `mul_sub`, `sub_mul` (proved), and six open |
+| `[CommGroupWithZero R]` | `Multiplication/ZeroDivisors.lean`, `Division/Basic.lean` | 5 and 31: no zero divisors, inverses, quotients |
+| `[Field F]` | `Multiplication/ZeroDivisors.lean`, `Division/Field.lean` | 2 and 10: those that use a quotient with `+` or `-x` |
+
+**Absolute value.** `abs` is defined for `[AddGroup X] [LinearOrder X]`.
+Step 4 is done for `AbsoluteValue/`: 45 lemmas at the ordered abelian
+group, 7 at the strictly ordered ring, 3 at the ordered field.
+
+**Not done: step 4 for `Multiplication/`.** Its 60 proved lemmas of order
+cite `IsMulPos.mul_pos`, directly or through one another. An ordered field
+has that law as an axiom. `IsStrictOrderedRing` has
+`mul_lt_mul_of_pos_left` instead, and no proof in the project gets one from
+the other in that direction. The missing statement is
+
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :  0 < a → 0 < b → 0 < a * b
+
+With it, and the instance of `IsMulPos` it gives, the 60 binder lines can
+change with no proof edited.
+
 ## The layout he proposed
 
 The user, 15 December 2026: "These let the operations be defined on the
