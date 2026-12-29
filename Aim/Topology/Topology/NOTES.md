@@ -33745,3 +33745,42 @@ book can be read at any time after some group theory.
 
 **Checked.** Lee's preface is in the library. Tu's book is not, so what is said
 of it is from memory.
+
+### Q662. The secant file: is it right, and would I write it another way? (29 December 2026)
+
+**The question.** "Do you agree with this ... or would you do it differently?",
+of [Secant.lean](../../Analysis/Calculus/Secant/Secant.lean) as it stands:
+`secantSlope` and `secantLine` take two points of the graph, each a pair with a
+proof that it is in `f.graph`, and a proof `p ≠ q`.
+
+**Checked.** `lake build Aim.Analysis.Calculus.Secant.Secant` succeeds. The
+file has no `sorry` of its own.
+
+**The answer.** The mathematics is right. A private lemma turns `p ≠ q` into
+"the first coordinates differ", using that the graph is single-valued. I would
+write it another way, for four reasons.
+
+1. **Inputs, not graph points.** A secant is named by two inputs `a ≠ b`. The
+   file never uses `f.toFun`, so the slope is not visibly
+   `(f b - f a) / (b - a)`, and a derivative would have to build a graph point
+   from each input before it could ask for a slope.
+2. **The private lemma is a theorem about function graphs.** "Two different
+   points of a function graph have different first coordinates" holds for any
+   `X` and `Y`. It belongs with the function graphs, stated in public, and it
+   is not needed at all once the secant takes inputs.
+3. **The conversion is written four times.** `Vector.mk2 p.val.1 p.val.2`
+   turns a pair into a point of the plane. One named definition, the point
+   `(a, f a)`, says it once.
+4. **No statements.** Nothing says what the slope equals, that both points lie
+   on the secant, or that the secant has the secant slope.
+
+Smaller: the proof names are shorthand (`hx`, `hq`, `hpq`), the indent is two
+spaces, and the binders are in `variable` lines.
+
+**The other form.** `Function.graphPoint f a` is `Vector.mk2 a.val (f.toFun a).val`.
+Then `secantSlope f a b a_ne_b` is `slope (f.graphPoint a) (f.graphPoint b) a_ne_b`
+with `a_ne_b : a.val ≠ b.val`, and `secantLine` is `twoPointLine` on the same two
+points. Compiled outside `Aim/`; the slope then equals
+`((f.toFun b).val - (f.toFun a).val) / (b.val - a.val)` by `rfl`.
+
+**Status.** An opinion. Nothing is decided and the file is unchanged.
