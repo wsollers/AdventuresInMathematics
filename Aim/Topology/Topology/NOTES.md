@@ -33839,3 +33839,41 @@ needed no change to `MetricSpace`, `Function` or `MetricSpaces.RealLine`.
 
 **Status.** Opinions. Nothing is decided, and nothing under `Aim/` or in
 `TODO.md` is changed.
+
+### Q664. The secant by inputs: the statements (29 December 2026)
+
+**The request.** "Secant by inputs. Statements for graphPoint, secantSlope and
+secantLine", chosen after Q663. He writes the Lean.
+
+**The source.** Herman, *Calculus Volume 1*, section 2.1, Definition, p. 126
+(PDF 134): the secant to `f` through `(a, f(a))` and `(x, f(x))` is the line
+passing through these points, with slope `(f(x) - f(a)) / (x - a)`,
+equation (2.1). It is the form by inputs.
+
+**The statements given**, in English, with `f a` for the value of `f` at `a`:
+
+| Name | Says |
+|---|---|
+| `Function.graphPoint` (definition) | the point `Vector.mk2 a (f a)` |
+| `Function.graphPoint_zero`, `Function.graphPoint_one` | its coordinates are `a` and `f a` |
+| `Function.graphPoint_ne` | `a ≠ b` gives different graph points |
+| `secantSlope` (definition) | `slope` of the two graph points |
+| `secantLine` (definition) | `twoPointLine` of the two graph points |
+| `secantSlope_eq` | it is `(f b - f a) / (b - a)` |
+| `secantSlope_comm`, `secantLine_comm` | the order of `a` and `b` does not matter |
+| `graphPoint_mem_secantLine_left`, `graphPoint_mem_secantLine_right` | both graph points are on the secant |
+| `isStraightLine_secantLine` | the secant is a straight line |
+| `hasSlope_secantLine` | the secant has the secant slope |
+| `secantLine_eq_pointSlopeLine` | point-slope form through `(a, f a)` |
+
+**Checked.** All of them compile as Lean statements with open proofs, outside
+`Aim/`, against the files as they stand. `graphPoint` needs no field. In Lean
+the hypothesis is `a.val ≠ b.val`, the form `slope` takes as it is. The names
+are suggestions.
+
+**Not included.** That the graph point is a member of `f.graph`: the graph is
+a set of pairs and the point is a vector, so it waits for the map between the
+two planes (Q663).
+
+**Status.** Statements given. `Secant.lean` is unchanged and still has the
+form by graph points.
