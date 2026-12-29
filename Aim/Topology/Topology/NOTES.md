@@ -33784,3 +33784,58 @@ points. Compiled outside `Aim/`; the slope then equals
 `((f.toFun b).val - (f.toFun a).val) / (b.val - a.val)` by `rfl`.
 
 **Status.** An opinion. Nothing is decided and the file is unchanged.
+
+### Q663. Calculus as the first stress test: Euclidean, R^n and "the space we are in" (29 December 2026)
+
+**The question.** His words: "the secant is given 2 points in the domain of the
+function what is the slope between them. I think we should use the euclidean
+stuff i did or fix it. Is this definition a specialization of R^n version for
+R^2 if so we should probably have 2 versions with the specialization. I think
+we should have a variable or whatever it is for the Space we are playing in
+like this is R^2, R^3, R^n etc... it is a metric space with the usual metric
+and a topological space ... all that is important in Calc is metric."
+
+**Checked.** A sketch compiled outside `Aim/` against the files as they stand:
+the limit of a `Function A B` between subsets of two metric spaces, the
+difference quotient of `f` at `a` as a `Function` on `A` without `a`, and
+"`f` has derivative `m` at `a`" as the limit of that quotient on the line. It
+needed no change to `MetricSpace`, `Function` or `MetricSpaces.RealLine`.
+
+**The answer, as opinions.**
+
+1. **The slope is not Euclidean.** Rise over run needs a field and nothing
+   else. `StraightLines.lean` is over `[Field F]`, and the Euclidean norm
+   needs a complete ordered field for the square root. The secant stays over
+   a field. Euclidean enters with lengths.
+2. **The metric of calculus is the metric of the line.** A derivative is a
+   limit of numbers as `x` goes to `a` in the line. `MetricSpaces.RealLine`
+   is that metric space. The plane holds the picture (graph, secant, tangent),
+   and no limit is taken in it.
+3. **The variable for the space exists.** It is `[MetricSpace X R]`, from the
+   design of 7 December. A limit is defined there once and the line is the
+   case `X = Y = R`.
+4. **What generalizes to R^n.** The line through two points does, in
+   parametric form `p + t • (q - p)`; the single equation of `twoPointLine`
+   is a line only in the plane. The slope does not: it is a number only in
+   the plane. The difference quotient does, in the target: for a curve into
+   R^n it is `(b - a)⁻¹ • (γ b - γ a)`, a vector, and `n = 1` is the secant
+   slope. For a function of several variables there is no quotient.
+
+**What the test found in the repo.**
+
+- `R2 R` is bare tuples. It is not a metric space by its type: the Euclidean
+  metric is chosen by hand in `LineDistances.lean`. The space with the metric
+  is `(euclideanSpace R 2).carrier`. This is the open choice of 7 December,
+  plain names or sealed spaces.
+- Graphs are sets of pairs `F × F`; lines are sets of `Vector F 2`. No named
+  map joins the two planes.
+- No limit point of a set is defined anywhere.
+- The group and vector space instances are declared for `R2` and `R3` only,
+  though the laws they cite are proved for every `n` over any field.
+- A normed space is not yet a metric space, so only "metric gives topology"
+  is an instance.
+- Each type of sets needs its own `SetModel` argument: three for a derivative
+  on the line, four for a secant line.
+
+**Status.** Opinions. Nothing is decided, and nothing under `Aim/` or in
+`TODO.md` is changed.
