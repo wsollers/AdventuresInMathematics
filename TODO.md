@@ -4310,6 +4310,14 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 
+- **Calculus divided by the domain of the function (29 December 2026, the
+  user's choice "By domain").**
+  [SingleVariable/](Aim/Analysis/Calculus/SingleVariable/SingleVariableAggregator.lean)
+  holds the calculus of functions of one variable, `F → F`, and
+  [Secant.lean](Aim/Analysis/Calculus/SingleVariable/Secant/Secant.lean) was
+  moved into it. Nothing is built for curves (`F → V`) or for functions of
+  several variables (`V → W`), and no folder is made for them. `lake build`
+  (422 jobs) and the conventions check (455 files) pass. Notes Q678 and Q679.
 - **Learning plan extended (25 December 2026).** [From the real line to
   curves, surfaces and manifolds](architecture/analysis-through-curves.md)
   continues the order of 14 December below. Keep the first pass through
@@ -5296,7 +5304,7 @@ Listing an item does not authorize work on it in an unrelated task.
   | Function | File | Borrowed as | Used by | Repaid by | Repaid |
   |---|---|---|---|---|---|
   | square root, `sqrtNonneg` | [SquareRoot.lean](Aim/Borrowed/SquareRoot.lean) | the open statement `exists_nonneg_square_root` | [Euclidean.lean](Aim/Analysis/Euclidean/Euclidean.lean) (`Vector.euclideanNorm`) | a proof from completeness | no |
-  | power `x ^ n`, `leanNatPow` | [Power.lean](Aim/Borrowed/Power.lean) | Lean's `Nat` as the type of the exponent; no statement is open | [Calculus.lean](Aim/Analysis/Calculus/Calculus.lean) (imported; one `example`); [Secant.lean](Aim/Analysis/Calculus/Secant/Secant.lean) (`x ^ 2` in two computations); [SecondDegreeEquation.lean](Aim/Algebra/SecondDegreeEquation.lean) (`secondDegree`) and the files of [ConicSections](Aim/Geometry/AnalyticGeometry/ConicSections/ConicSectionsAggregator.lean) (the squares in the equations) | exponentiation on the project's natural numbers, the power `x ^ n` with `n : N`, and a theorem that the two powers agree through the cast `↑` | no |
+  | power `x ^ n`, `leanNatPow` | [Power.lean](Aim/Borrowed/Power.lean) | Lean's `Nat` as the type of the exponent; no statement is open | [Calculus.lean](Aim/Analysis/Calculus/Calculus.lean) (imported; one `example`); [Secant.lean](Aim/Analysis/Calculus/SingleVariable/Secant/Secant.lean) (`x ^ 2` in two computations); [SecondDegreeEquation.lean](Aim/Algebra/SecondDegreeEquation.lean) (`secondDegree`) and the files of [ConicSections](Aim/Geometry/AnalyticGeometry/ConicSections/ConicSectionsAggregator.lean) (the squares in the equations) | exponentiation on the project's natural numbers, the power `x ^ n` with `n : N`, and a theorem that the two powers agree through the cast `↑` | no |
 
 - **The second row (the user, 10 December 2026):** "would it be hard to
   borrow power notation? We could work it in N tomorrow and give it back

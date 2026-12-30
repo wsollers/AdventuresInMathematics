@@ -33749,7 +33749,7 @@ of it is from memory.
 ### Q662. The secant file: is it right, and would I write it another way? (29 December 2026)
 
 **The question.** "Do you agree with this ... or would you do it differently?",
-of [Secant.lean](../../Analysis/Calculus/Secant/Secant.lean) as it stands:
+of [Secant.lean](../../Analysis/Calculus/SingleVariable/Secant/Secant.lean) as it stands:
 `secantSlope` and `secantLine` take two points of the graph, each a pair with a
 proof that it is in `f.graph`, and a proof `p ≠ q`.
 
@@ -34147,7 +34147,7 @@ symmetry, membership in `secantLine`, and uniqueness.
 for `f : F → F`, with the function and set forms, proofs open.
 
 **What the file has now.**
-[Secant.lean](../../Analysis/Calculus/Secant/Secant.lean), 4 definitions and
+[Secant.lean](../../Analysis/Calculus/SingleVariable/Secant/Secant.lean), 4 definitions and
 22 open statements. Source: Herman, *Calculus Volume 1*, section 2.1,
 Definition and equation (2.1), p. 126.
 
@@ -34251,7 +34251,7 @@ Four open statements: membership; `Vector.mk2 x y ∈ planeGraph G ↔ (x, y) �
 graph. It asks for no algebra on `F`. This is the map between the two planes
 that Q663 found missing. It goes one way, from pairs to points.
 
-**Added to [Secant.lean](../../Analysis/Calculus/Secant/Secant.lean).** The
+**Added to [Secant.lean](../../Analysis/Calculus/SingleVariable/Secant/Secant.lean).** The
 file now has 8 definitions and 33 open statements.
 
 | Group | Added |
@@ -34561,3 +34561,41 @@ change. `Graph F F` is the case of one variable.
 several variables should be written ahead of the study.
 
 **Status.** An opinion. Nothing decided, nothing changed in `Aim/`.
+
+### Q679. Calculus divided by domain: `SingleVariable/` made, the secant moved (29 December 2026)
+
+**The request.** "By domain", chosen after Q678: make `SingleVariable/` and
+move the secant there; nothing built for the others.
+
+**What changed.**
+
+- `Aim/Analysis/Calculus/Secant/Secant.lean` is now
+  `Aim/Analysis/Calculus/SingleVariable/Secant/Secant.lean`, moved with
+  `git mv`, contents unchanged. Its module name is
+  `Aim.Analysis.Calculus.SingleVariable.Secant.Secant`.
+- New `SingleVariable/SingleVariableAggregator.lean`: imports the secant and
+  says what the folder is for.
+- `CalculusAggregator.lean` imports the new aggregator in place of the secant.
+- The links to the file in `TODO.md` and in Q662, Q671 and Q673 above point
+  to the new place. The older entries name the old path in their text, as it
+  was then.
+
+**Not moved.** `Limit/`, `Derivative/` and `DifferenceEquation/` are his,
+uncommitted, and hold no declarations. They are still directly under
+`Calculus/`. Limits and derivatives by the difference quotient belong to one
+variable. Difference equations are about sequences and may not.
+
+**Nothing built** for curves or for several variables, and no folder for them.
+
+**Found on the way.** In the last commit `CalculusAggregator.lean` imported
+only `Calculus.lean`: the import of the secant was in his uncommitted edit of
+that file. So the committed secant was reached by nothing. The commit of this
+entry adds the one import of `SingleVariableAggregator` to the committed
+aggregator. His other three imports stay uncommitted with his folders.
+
+**Checked.** `lake build` passes (422 jobs) and
+`python scripts/check_conventions.py` passes (455 files), both on the working
+files. The committed files alone were not built apart from his uncommitted
+changes.
+
+**Status.** Done as asked.
