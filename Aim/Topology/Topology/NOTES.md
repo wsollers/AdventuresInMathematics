@@ -34233,3 +34233,53 @@ All of it was accepted with no change to `Graph`, `Function` or the secant
 file. So the gap was small, and leaving them out was not forced.
 
 **Status.** Answered. The additions are not written.
+
+### Q673. The secant joined to Graph and Function (29 December 2026)
+
+**The request.** "Add all of it", chosen after Q672: the bridge, the graph
+statements, the `Function A B` secant and the joining theorem.
+
+**The bridge.** A new file,
+[PlaneGraph.lean](../../Geometry/AnalyticGeometry/PlaneGraph.lean), exported
+by the analytic geometry aggregator. One definition:
+
+`planeGraph G` is the set of points `p` of the plane with `(p 0, p 1) ∈ G`,
+for a graph `G` of pairs of elements of `F`.
+
+Four open statements: membership; `Vector.mk2 x y ∈ planeGraph G ↔ (x, y) ∈ G`;
+`p ∈ planeGraph (graph f) ↔ p 1 = f (p 0)`; a larger graph has a larger plane
+graph. It asks for no algebra on `F`. This is the map between the two planes
+that Q663 found missing. It goes one way, from pairs to points.
+
+**Added to [Secant.lean](../../Analysis/Calculus/Secant/Secant.lean).** The
+file now has 8 definitions and 33 open statements.
+
+| Group | Added |
+|---|---|
+| The secant and the graph | `graphPoint f a ∈ planeGraph (graph f)`; a point of the plane graph is the graph point over its first coordinate; `secantLine f a b = planeGraph (graph (secantFunction f a b))` |
+| A function on a domain | `Function.graphPoint`, `Function.secantSlope`, `Function.secantFunction`, `Function.secantLine`, for `f : Function A B` and `a`, `b` of type `{x // x ∈ A}`, by `f.toFun` |
+| Statements about it | the graph point is in `planeGraph f.graph`; a point of `planeGraph f.graph` is a graph point over an element of `A`; the secant line is the plane graph of the secant function; both graph points are on the secant line when `a ≠ b` |
+| The case of the whole field | `graphPoint`, `secantSlope`, `secantFunction` and `secantLine` of `Function.ofLean g` at `⟨a, Set.mem_univ⟩`, `⟨b, Set.mem_univ⟩` are those of the rule `g` |
+
+**Two errors on the way.**
+
+- Inside a theorem named `Function.…`, the word `graph` is the field
+  `Function.graph` and not the graph of a rule. Lean answered "Application
+  type mismatch … expected to have type `Function ?m ?m`". Written
+  `Aim.graph` there.
+- `Function.graph_ofLean` was stated a second time. Lean answered
+  "environment already contains 'Aim.Function.graph_ofLean'". It is already
+  in `Aim/Relations/Functions/Theorems/Function.lean`, open. The copy was
+  removed and a comment points to it.
+
+**Choices made by Claude.** The name `planeGraph` and its place under
+`AnalyticGeometry/`. The secant of a `Function A B` takes elements of the
+subtype `{x // x ∈ A}`, as `toFun` does. Its secant function is defined on
+the whole field, also outside `A`. The statements about symmetry, uniqueness
+and the computations are not repeated for `Function A B`.
+
+**Checked.** `lake build` passes (421 jobs) with no warning in the two files;
+`python scripts/check_conventions.py` passes (454 files). No proof was
+written.
+
+**Status.** Done as asked.

@@ -2,6 +2,8 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Geometry.AnalyticGeometry.Lines.StraightLines
+import Aim.Geometry.AnalyticGeometry.PlaneGraph
+import Aim.Relations.Functions.Interface.Function
 import Aim.Algebra.Numerals
 import Aim.Borrowed.Power
 
@@ -30,12 +32,22 @@ The book takes `a ≠ b`. The definitions do not ask for it, since division is
 defined for every divisor. A statement that needs `a ≠ b` has it as a
 hypothesis; a statement that holds for every `a` and `b` has none.
 
-Here `f` is a rule on the whole field, `f : F → F`. The secant of a function
-on a subset of the field (`Function A B`) is not in this file.
+The file is in two parts.
 
-Throughout, `F` is a field, `f` is a function from `F` to `F`, `a` and `b`
-are the two inputs, `x` is an element of `F`, and `p` is a point of the
-plane, with coordinates `p 0` and `p 1`.
+* First `f` is a rule on the whole field, `f : F → F`. Its graph is
+  `graph f`, a set of pairs, and `planeGraph (graph f)` is the same graph as
+  a set of points of the plane. The graph points are in it, and the secant
+  line is the plane graph of the secant function.
+* Then `f` is a function on a domain, `f : Function A B` with `A` and `B`
+  sets of elements of `F`, and the inputs are elements of `A`. Its graph is
+  `f.graph`. The definitions have the same names after `Function.`:
+  `f.secantSlope a b`. For `Function.ofLean g`, the function on the whole
+  field with rule `g`, they are the definitions of the first part.
+
+Throughout, `F` is a field, `f` is a function, `a` and `b` are the two
+inputs, `x` is an element of `F`, and `p` is a point of the plane, with
+coordinates `p 0` and `p 1`. In the second part `A` and `B` are sets of
+elements of `F`, and `g` is a rule on the whole field.
 -/
 
 namespace Aim
@@ -164,6 +176,26 @@ theorem hasSlope_secantLine {F : Type u} [Field F] [SetModel (Vector F 2)]
     HasSlope (secantLine f a b) (secantSlope f a b) := by
     sorry
 
+-- ## The secant and the graph of the function
+
+/-- The point `(a, f a)` is a point of the graph of `f`. -/
+theorem graphPoint_mem_planeGraph {F : Type u} [SetModel (F × F)] [SetModel (Vector F 2)]
+    (f : F → F) (a : F) :
+    graphPoint f a ∈ planeGraph (graph f) := by
+    sorry
+
+/-- A point of the graph of `f` is the graph point over its first coordinate. -/
+theorem mem_planeGraph_graph_iff_eq_graphPoint {F : Type u} [SetModel (F × F)]
+    [SetModel (Vector F 2)] (f : F → F) (p : Vector F 2) :
+    p ∈ planeGraph (graph f) ↔ p = graphPoint f (p 0) := by
+    sorry
+
+/-- The secant line is the graph of the secant function. -/
+theorem secantLine_eq_planeGraph {F : Type u} [Field F] [SetModel (F × F)]
+    [SetModel (Vector F 2)] (f : F → F) (a b : F) :
+    secantLine f a b = planeGraph (graph (secantFunction f a b)) := by
+    sorry
+
 -- ## First computations
 
 /-- A constant function has secant slope `0`. -/
@@ -184,6 +216,87 @@ theorem secantSlope_sq {F : Type u} [Field F] (a b : F) (a_ne_b : a ≠ b) :
 /-- The function `x ↦ x²` with an increment `h`: the secant slope is `2 a + h`. -/
 theorem secantSlope_sq_add {F : Type u} [Field F] (a h : F) (h_ne_zero : h ≠ 0) :
     secantSlope (fun x => x ^ 2) a (a + h) = 2 * a + h := by
+    sorry
+
+-- ## The secant of a function on a domain
+
+/-- The point `(a, f a)` of the plane, for `a` in the domain of `f`. -/
+def Function.graphPoint {F : Type u} [SetModel F] [SetModel (F × F)] {A B : Set F}
+    (f : Function A B) (a : {x : F // x ∈ A}) : Vector F 2 :=
+    Vector.mk2 a.val (f.toFun a).val
+
+/-- The slope of the secant to `f` through the points over `a` and `b`:
+`(f b - f a) / (b - a)`, for `a` and `b` in the domain of `f`. -/
+def Function.secantSlope {F : Type u} [SetModel F] [SetModel (F × F)] [Field F]
+    {A B : Set F} (f : Function A B) (a b : {x : F // x ∈ A}) : F :=
+    ((f.toFun b).val - (f.toFun a).val) / (b.val - a.val)
+
+/-- The secant to `f` through the points over `a` and `b`, as a function. It
+is defined on the whole field, also where `f` is not. -/
+def Function.secantFunction {F : Type u} [SetModel F] [SetModel (F × F)] [Field F]
+    {A B : Set F} (f : Function A B) (a b : {x : F // x ∈ A}) : F → F :=
+    fun x => (f.toFun a).val + f.secantSlope a b * (x - a.val)
+
+/-- The secant to `f` through the points over `a` and `b`, as a set of points. -/
+def Function.secantLine {F : Type u} [SetModel F] [SetModel (F × F)] [Field F]
+    [SetModel (Vector F 2)] {A B : Set F} (f : Function A B)
+    (a b : {x : F // x ∈ A}) : Set (Vector F 2) :=
+    pointSlopeLine (f.graphPoint a) (f.secantSlope a b)
+
+/-- The point over `a` is a point of the graph of `f`. -/
+theorem Function.graphPoint_mem_planeGraph {F : Type u} [SetModel F] [SetModel (F × F)]
+    [SetModel (Vector F 2)] {A B : Set F} (f : Function A B) (a : {x : F // x ∈ A}) :
+    f.graphPoint a ∈ planeGraph f.graph := by
+    sorry
+
+/-- A point of the graph of `f` is the graph point over its first coordinate,
+which is in the domain. -/
+theorem Function.mem_planeGraph_graph_iff {F : Type u} [SetModel F] [SetModel (F × F)]
+    [SetModel (Vector F 2)] {A B : Set F} (f : Function A B) (p : Vector F 2) :
+    p ∈ planeGraph f.graph ↔ ∃ a : {x : F // x ∈ A}, p = f.graphPoint a := by
+    sorry
+
+/-- The secant line is the graph of the secant function. -/
+theorem Function.secantLine_eq_planeGraph {F : Type u} [SetModel F] [SetModel (F × F)]
+    [Field F] [SetModel (Vector F 2)] {A B : Set F} (f : Function A B)
+    (a b : {x : F // x ∈ A}) :
+    f.secantLine a b = planeGraph (Aim.graph (f.secantFunction a b)) := by
+    sorry
+
+/-- Both points of the graph are on the secant line. -/
+theorem Function.graphPoint_mem_secantLine {F : Type u} [SetModel F] [SetModel (F × F)]
+    [Field F] [SetModel (Vector F 2)] {A B : Set F} (f : Function A B)
+    (a b : {x : F // x ∈ A}) (a_ne_b : a.val ≠ b.val) :
+    f.graphPoint a ∈ f.secantLine a b ∧ f.graphPoint b ∈ f.secantLine a b := by
+    sorry
+
+-- ## The rule on the whole field is the case of `Function.ofLean`
+--
+-- The graphs agree by `Function.graph_ofLean` in
+-- `Aim/Relations/Functions/Theorems/Function.lean`:
+-- `(Function.ofLean g).graph = graph g`.
+
+theorem Function.graphPoint_ofLean {F : Type u} [SetModel F] [SetModel (F × F)]
+    (g : F → F) (a : F) :
+    (Function.ofLean g).graphPoint ⟨a, Set.mem_univ⟩ = Aim.graphPoint g a := by
+    sorry
+
+theorem Function.secantSlope_ofLean {F : Type u} [SetModel F] [SetModel (F × F)] [Field F]
+    (g : F → F) (a b : F) :
+    (Function.ofLean g).secantSlope ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩ =
+        Aim.secantSlope g a b := by
+    sorry
+
+theorem Function.secantFunction_ofLean {F : Type u} [SetModel F] [SetModel (F × F)]
+    [Field F] (g : F → F) (a b : F) :
+    (Function.ofLean g).secantFunction ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩ =
+        Aim.secantFunction g a b := by
+    sorry
+
+theorem Function.secantLine_ofLean {F : Type u} [SetModel F] [SetModel (F × F)] [Field F]
+    [SetModel (Vector F 2)] (g : F → F) (a b : F) :
+    (Function.ofLean g).secantLine ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩ =
+        Aim.secantLine g a b := by
     sorry
 
 end Aim
