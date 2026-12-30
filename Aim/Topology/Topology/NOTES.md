@@ -34599,3 +34599,73 @@ files. The committed files alone were not built apart from his uncommitted
 changes.
 
 **Status.** Done as asked.
+
+### Q680. Opinion on the secant rebuilt on `Function A B` and `Graph` (29 December 2026)
+
+**The question.** "Opinion:" with a new `Secant.lean` pasted. It is the file
+now in the working tree at `SingleVariable/Secant/Secant.lean`, with a new
+`SingleVariable/Lines.lean` beside it. The earlier file is kept as
+`Secant.lean.old`. Neither new file is committed.
+
+**What the new files do.** `Function A B` is the base. `Function.secantSlope`,
+`Function.secantFunction` (a `Function univ univ`, by `lineFunction`),
+`Function.secantGraph` (a `Graph R R`) and `Function.secantLine`
+(`planeGraph` of that graph). The versions for a rule `g : R → R` are defined
+through `Function.ofLean`. `Graph.IsSecantOf L G` says the line `L` and the
+graph `G` share two distinct points. `Lines.lean` has `lineFunction`,
+`Graph.IsLineWithSlope`, `Graph.IsVerticalLine`, `Graph.IsLine`, and a scoped
+Euclidean metric on `R2 R`.
+
+**Checked.** `lake build` passes (423 jobs) and
+`python scripts/check_conventions.py` passes (456 files). I read all 27 open
+statements (16 and 11) and found none false. A scratch file confirmed that
+`secantSlope g a b = (g b - g a) / (b - a)` and
+`graphPoint g a = R2.mk a (g a)` hold by `rfl`, and that the three statements
+suggested below compile.
+
+**Better than the file I wrote.**
+
+- The secant is a `Graph` first and a set of the plane second. This is the
+  direction of Q675.
+- `IsSecantOf` defines the secant as a property. Before there was only the
+  construction.
+- `eq_secantGraph_of_mem` says two points determine the line.
+- The range theorems need no `a ≠ b`: equal values give slope 0 in every
+  case, and unequal values force `a ≠ b`.
+- One definition of each notion, with the rule version derived from it.
+
+**What I would change.**
+
+1. *Structure.* Every statement is over `CompleteOrderedField R`. The slope,
+   the secant function, its graph and the four calculations need only a
+   field. Only the metric, `dist_graphPoint_sq` and
+   `isClosed_planeGraph_of_isLine` need more. This goes against the rule of
+   27 December (weakest structure for each theorem).
+2. *The book's equation is missing.* `secantSlope g a b = (g b - g a) / (b - a)`
+   is Herman's (2.1), and the four calculations rest on it. It holds by `rfl`
+   but is not stated. The same for `graphPoint g a = R2.mk a (g a)`.
+3. *The property and the construction are not joined.*
+   `L.IsSecantOf f.graph ↔ ∃ a b, a ≠ b ∧ L = f.secantGraph a b` is the
+   equivalence theorem of Q677 for the secant. Both directions are already
+   in the file as separate statements.
+4. *Two notions of line, not joined.* `Graph.IsLine` here and
+   `IsStraightLine` in `Geometry/AnalyticGeometry/Lines/`. The theorem
+   `G.IsLine ↔ IsStraightLine (planeGraph G)` joins them. The old file's
+   three statements to `twoPointLine`, `IsStraightLine` and `HasSlope` are
+   gone, so nothing in calculus now cites the geometry lines.
+5. *`IsSecantOf` goes through the plane without need.* Both arguments are
+   sets of pairs, so `∃ p q : R × R, p ≠ q ∧ p ∈ G ∧ q ∈ G ∧ p ∈ L ∧ q ∈ L`
+   says the same and drops `[SetModel (R2 R)]`.
+6. *`graphPoint_mem_secantLine` is a conjunction.* The left half needs no
+   hypothesis. Two statements are easier to cite.
+7. *`isClosed_planeGraph_of_isLine` is ahead of the study.* It is the one
+   statement that needs topology.
+8. *Conventions.* Hypotheses are named `hab`, `hh`, `hm`, `hL`, `h`
+   (STYLE-001 wants `a_ne_b`), and the statements take `R` from `variable`
+   (the rule is `{R : Type u}` on each). `scripts/proof_names.py` reports
+   nothing on either file.
+9. *Place.* `Lines.lean` is analytic geometry and the metric instance is
+   Euclidean space. Both sit under `Calculus/`.
+
+**Status.** An opinion on pasted code. Nothing decided, nothing changed in
+`Aim/` by me.
