@@ -34669,3 +34669,68 @@ suggested below compile.
 
 **Status.** An opinion on pasted code. Nothing decided, nothing changed in
 `Aim/` by me.
+
+### Q681. Second review of Calculus and AnalyticGeometry (30 December 2026)
+
+**The request.** "rereview calculus and analytic geometry", after his commit
+`71e7258` ("Save progress"), which rewrote the secant, moved the line graphs
+to `Geometry/AnalyticGeometry/Lines/LineGraphs.lean`, and added graph forms,
+branch functions, domains and ranges for the circle and the parabola.
+
+**Checked.** `lake build` passes (424 jobs) and
+`python scripts/check_conventions.py` passes (457 files). The two folders
+hold 209 open statements: 23 in `Secant.lean` and 186 under
+`AnalyticGeometry/`. Two are proved: `mem_generalLine_iff` and
+`quadratic_eq_mul_monic`. I read all 209 and found none false. A scratch file
+applied ten of the statements with the weakest hypothesis lists at a field, an
+ordered field and a complete ordered field; all ten compile, so the lists
+cause no conflict of instances.
+
+**Q680 taken up.** Points 1 to 6 and 9 are done: structures lowered, the
+book's equation stated, `isSecantOf_iff_exists_secantGraph`,
+`Graph.isLine_iff_isStraightLine`, `IsSecantOf` on pairs, the conjunction
+split, the line graphs in Geometry and the metric instance in
+`Euclidean.lean`. Point 8 is done in the new files only. Point 7 is not:
+`isClosed_planeGraph_of_isLine` moved to `LineDistances.lean` and is still
+stated.
+
+**Findings.**
+
+1. *Hypotheses below a ring.* About two dozen statements list single laws,
+   such as `[AddCommGroup F] [Mul F] [Div F] [IsMulAdd F]` on
+   `secantFunction_apply`. Each is true as stated. But `aim_algebra` fails
+   there: it proves `m * x + (c - m * a) = c + m * (x - a)` over a field and
+   reports "not proved" over the weak list. The library's `mul_neg`,
+   `neg_mul` and `mul_sub` are over `CommRing`, so they cannot be cited
+   either. Each such proof is by hand from the single laws. The lists were
+   also chosen before the proofs exist. Six statements in `Parabola.lean`
+   take `[CommGroupWithZero F] [Add F]`, an addition with no laws, present
+   only so `4` can be written.
+2. *Three forms of each curve.* The circle is `circle` (by distance),
+   `standardCircle` (a set of points) and `circleGraph` (a graph). So facts
+   come in pairs: `circle_eq_planeGraph` and `circle_eq_standardCircle`,
+   `inverse_circleGraph` and `swapCoordinates_standardCircle`, the two
+   `generalConic` statements, and the same in `Parabola.lean`. About nine
+   pairs. If the set form were defined as `planeGraph` of the graph form,
+   each pair would be one statement.
+3. *Uneven depth.* Circle 29 statements and parabola 49, with branches,
+   domains and ranges. Ellipse 10 and hyperbola 11, with no graph form.
+4. *`Function.graphPoint` needs a complete ordered field* only because
+   `R2 R` is defined that way. `Vector F 2` needs nothing. So
+   `Function.secantLine` and `secantLine_eq_twoPointLine` are over a complete
+   ordered field though `twoPointLine` is over any field.
+5. *Three older files keep the old style*: `StraightLines.lean`,
+   `LineDistances.lean`, `Translations.lean` (`variable`, `hab`, `hpq`, and
+   2-space indents in the first two). `StraightLines.lean` is now mixed:
+   `verticalLine` is on a bare type and `horizontalLine` on a field.
+6. *`Calculus.lean`*: the closing `example` and its comment ("the one
+   declaration that keeps this file from being read as an aggregator") are
+   stale, since the file now has `quadratic`.
+7. *Volume.* 209 open against 2 proved, up from about 130 open the day
+   before. The rule is to prove before building more.
+
+**Suggested order of proof.** The membership statements first (about 25,
+each one `Set.mem_setOf_iff`), since the rest cite them; then
+`PlaneGraph.lean`, `LineGraphs.lean`, and the four secant calculations.
+
+**Status.** An opinion. Nothing decided, nothing changed in `Aim/` by me.
