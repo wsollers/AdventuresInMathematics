@@ -8,8 +8,10 @@ import Aim.Analysis.Euclidean.Euclidean
 # Circles
 
 A circle is the set of all points of the plane at a fixed distance, the
-radius, from a fixed point, the center. `circle c r` is that set, with the
-Euclidean distance.
+radius, from a fixed point, the center. The radius is positive. `circle c r`
+is the set of points at distance `r` from `c`, with the Euclidean distance,
+and `IsCircle S` says that `S` is such a set for some center and some
+positive radius.
 
 Its standard equation is `(x - h)² + (y - k)² = r²`, for the center `(h, k)`
 and the radius `r`: `standardCircle h k r`. Multiplied out it is the general
@@ -31,15 +33,21 @@ universe u
 
 -- ## The definition by distance
 
-/-- The circle with center `c` and radius `r`: the set of all points at
-distance `r` from `c`. -/
+/-- The set of all points at distance `r` from `c`. It is the circle with
+center `c` and radius `r` when `0 < r`. -/
 def circle {R : Type u} [SetModel R] [CompleteOrderedField R] [SetModel (R2 R)]
-    (c : R2 R) (r : R) (_r_pos : 0 < r) : Set (R2 R) :=
+    (c : R2 R) (r : R) : Set (R2 R) :=
     {p | (euclideanSpace R 2).dist p c = r}
 
+/-- A set of points is a circle if it is the set of points at a positive
+distance `r` from some point `c`. -/
+def IsCircle {R : Type u} [SetModel R] [CompleteOrderedField R] [SetModel (R2 R)]
+    (S : Set (R2 R)) : Prop :=
+    ∃ (c : R2 R) (r : R), 0 < r ∧ S = circle c r
+
 theorem mem_circle_iff {R : Type u} [SetModel R] [CompleteOrderedField R] [SetModel (R2 R)]
-    (c : R2 R) (r : R) (r_pos : 0 < r) (p : R2 R) :
-    p ∈ circle c r r_pos ↔ (euclideanSpace R 2).dist p c = r := by
+    (c : R2 R) (r : R) (p : R2 R) :
+    p ∈ circle c r ↔ (euclideanSpace R 2).dist p c = r := by
     sorry
 
 -- ## The equations
@@ -70,7 +78,13 @@ theorem mem_generalCircle_iff {F : Type u} [Field F] [SetModel (Vector F 2)]
 standard equation. -/
 theorem circle_eq_standardCircle {R : Type u} [SetModel R] [CompleteOrderedField R]
     [SetModel (R2 R)] (c : R2 R) (r : R) (r_pos : 0 < r) :
-    circle c r r_pos = standardCircle (c 0) (c 1) r := by
+    circle c r = standardCircle (c 0) (c 1) r := by
+    sorry
+
+/-- The standard equation with a positive radius is the equation of a circle. -/
+theorem isCircle_standardCircle {R : Type u} [SetModel R] [CompleteOrderedField R]
+    [SetModel (R2 R)] (h k r : R) (r_pos : 0 < r) :
+    IsCircle (standardCircle h k r) := by
     sorry
 
 /-- Multiplying out the standard equation gives the general form. -/

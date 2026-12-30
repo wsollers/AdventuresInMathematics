@@ -43,8 +43,8 @@ example : NormedSpace (R2 F) F := by
 
 variable [SetModel (R2 F)]
 
-example (a b c : F) (h : a ≠ 0 ∨ b ≠ 0) : Set (R2 F) := by
-    exact generalLine a b c h
+example (a b c : F) : Set (R2 F) := by
+    exact generalLine a b c
 
 example [SetModel (R2 F × R2 F)] (d : R2 F) (S : Set (R2 F)) :
     translateBy d S = image (fun p => p + d) S := by rfl

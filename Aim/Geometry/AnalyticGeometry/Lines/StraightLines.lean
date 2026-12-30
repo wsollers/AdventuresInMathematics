@@ -24,13 +24,15 @@ variable {F : Type u} [Field F] [SetModel (Vector F 2)]
 
 -- ## General form
 
-/-- The line `a x + b y + c = 0`, where at least one of `a` and `b` is nonzero. -/
-def generalLine (a b c : F) (_hab : a ≠ 0 ∨ b ≠ 0) : Set (Vector F 2) :=
+/-- The set of points with `a x + b y + c = 0`. It is a line when at least
+one of `a` and `b` is nonzero. -/
+def generalLine (a b c : F) : Set (Vector F 2) :=
   {p | a * p 0 + b * p 1 + c = 0}
 
-/-- A set of points is a straight line if it has an equation in general form. -/
+/-- A set of points is a straight line if it has an equation in general
+form in which `a` and `b` are not both zero. -/
 def IsStraightLine (L : Set (Vector F 2)) : Prop :=
-  ∃ (a b c : F) (hab : a ≠ 0 ∨ b ≠ 0), L = generalLine a b c hab
+  ∃ a b c : F, (a ≠ 0 ∨ b ≠ 0) ∧ L = generalLine a b c
 
 -- ## Other forms
 
@@ -42,13 +44,14 @@ def slopeInterceptLine (m b : F) : Set (Vector F 2) :=
 def pointSlopeLine (p : Vector F 2) (m : F) : Set (Vector F 2) :=
   {q | q 1 - p 1 = m * (q 0 - p 0)}
 
-/-- Two-point form through distinct points `p` and `q`. The equation
-`(y - y₁)(x₂ - x₁) = (x - x₁)(y₂ - y₁)` also works when `x₁ = x₂`. -/
-def twoPointLine (p q : Vector F 2) (_hpq : p ≠ q) : Set (Vector F 2) :=
+/-- Two-point form through `p` and `q`. It is a line when `p ≠ q`. The
+equation `(y - y₁)(x₂ - x₁) = (x - x₁)(y₂ - y₁)` also works when `x₁ = x₂`. -/
+def twoPointLine (p q : Vector F 2) : Set (Vector F 2) :=
   {r | (r 1 - p 1) * (q 0 - p 0) = (r 0 - p 0) * (q 1 - p 1)}
 
-/-- Intercept form `x / a + y / b = 1` through `(a, 0)` and `(0, b)`. -/
-def interceptLine (a b : F) (_ha : a ≠ 0) (_hb : b ≠ 0) : Set (Vector F 2) :=
+/-- Intercept form `x / a + y / b = 1` through `(a, 0)` and `(0, b)`, for
+nonzero `a` and `b`. -/
+def interceptLine (a b : F) : Set (Vector F 2) :=
   {p | p 0 / a + p 1 / b = 1}
 
 /-- The vertical line `x = c`. -/
@@ -59,14 +62,16 @@ def verticalLine (c : F) : Set (Vector F 2) :=
 def horizontalLine (c : F) : Set (Vector F 2) :=
   {p | p 1 = c}
 
-/-- Parametric form `(x, y) = p + t • d` through `p` with nonzero direction `d`. -/
-def parametricLine (p d : Vector F 2) (_hd : d ≠ 0) : Set (Vector F 2) :=
+/-- Parametric form `(x, y) = p + t • d` through `p` with direction `d`. It
+is a line when `d ≠ 0`. -/
+def parametricLine (p d : Vector F 2) : Set (Vector F 2) :=
   {q | ∃ t : F, q = p + t • d}
 
 -- ## Slope and parallelism
 
-/-- Rise divided by run, for two points with different first coordinates. -/
-def slope (p q : Vector F 2) (_hx : p 0 ≠ q 0) : F :=
+/-- Rise divided by run. It is the slope of the line through `p` and `q`
+when their first coordinates differ. -/
+def slope (p q : Vector F 2) : F :=
   (q 1 - p 1) / (q 0 - p 0)
 
 /-- The line `L` has slope `m` if its equation is `y = m x + b` for some `b`. -/
@@ -80,8 +85,8 @@ def AreParallelLines (L M : Set (Vector F 2)) : Prop :=
 
 -- ## Membership
 
-theorem mem_generalLine_iff (a b c : F) (hab : a ≠ 0 ∨ b ≠ 0) (p : Vector F 2) :
-    p ∈ generalLine a b c hab ↔ a * p 0 + b * p 1 + c = 0 := by
+theorem mem_generalLine_iff (a b c : F) (p : Vector F 2) :
+    p ∈ generalLine a b c ↔ a * p 0 + b * p 1 + c = 0 := by
   unfold generalLine
   exact Set.mem_setOf_iff
 
@@ -101,13 +106,13 @@ theorem mem_pointSlopeLine_iff (p : Vector F 2) (m : F) (q : Vector F 2) :
     q ∈ pointSlopeLine p m ↔ q 1 - p 1 = m * (q 0 - p 0) := by
   sorry
 
-theorem mem_twoPointLine_iff (p q : Vector F 2) (hpq : p ≠ q) (r : Vector F 2) :
-    r ∈ twoPointLine p q hpq ↔
+theorem mem_twoPointLine_iff (p q r : Vector F 2) :
+    r ∈ twoPointLine p q ↔
       (r 1 - p 1) * (q 0 - p 0) = (r 0 - p 0) * (q 1 - p 1) := by
   sorry
 
-theorem mem_interceptLine_iff (a b : F) (ha : a ≠ 0) (hb : b ≠ 0) (p : Vector F 2) :
-    p ∈ interceptLine a b ha hb ↔ p 0 / a + p 1 / b = 1 := by
+theorem mem_interceptLine_iff (a b : F) (p : Vector F 2) :
+    p ∈ interceptLine a b ↔ p 0 / a + p 1 / b = 1 := by
   sorry
 
 theorem mem_verticalLine_iff (c : F) (p : Vector F 2) :
@@ -118,18 +123,18 @@ theorem mem_horizontalLine_iff (c : F) (p : Vector F 2) :
     p ∈ horizontalLine c ↔ p 1 = c := by
   sorry
 
-theorem mem_parametricLine_iff (p d : Vector F 2) (hd : d ≠ 0) (q : Vector F 2) :
-    q ∈ parametricLine p d hd ↔ ∃ t : F, q = p + t • d := by
+theorem mem_parametricLine_iff (p d q : Vector F 2) :
+    q ∈ parametricLine p d ↔ ∃ t : F, q = p + t • d := by
   sorry
 
 -- ## Changing the form of a line
 
 theorem isStraightLine_generalLine (a b c : F) (hab : a ≠ 0 ∨ b ≠ 0) :
-    IsStraightLine (generalLine a b c hab) := by
+    IsStraightLine (generalLine a b c) := by
   sorry
 
 theorem isStraightLine_twoPointLine (p q : Vector F 2) (hpq : p ≠ q) :
-    IsStraightLine (twoPointLine p q hpq) := by
+    IsStraightLine (twoPointLine p q) := by
   sorry
 
 theorem IsStraightLine.nonempty {L : Set (Vector F 2)} (hL : IsStraightLine L) :
@@ -147,11 +152,11 @@ theorem isStraightLine_horizontalLine (c : F) : IsStraightLine (horizontalLine c
   sorry
 
 theorem generalLine_eq_slopeInterceptLine (a b c : F) (hb : b ≠ 0) :
-    generalLine a b c (Or.inr hb) = slopeInterceptLine (-a / b) (-c / b) := by
+    generalLine a b c = slopeInterceptLine (-a / b) (-c / b) := by
   sorry
 
 theorem generalLine_eq_verticalLine (a c : F) (ha : a ≠ 0) :
-    generalLine a 0 c (Or.inl ha) = verticalLine (-c / a) := by
+    generalLine a 0 c = verticalLine (-c / a) := by
   sorry
 
 theorem horizontalLine_eq_slopeInterceptLine (c : F) :
@@ -163,33 +168,33 @@ theorem pointSlopeLine_eq_slopeInterceptLine (p : Vector F 2) (m : F) :
   sorry
 
 theorem interceptLine_eq_slopeInterceptLine (a b : F) (ha : a ≠ 0) (hb : b ≠ 0) :
-    interceptLine a b ha hb = slopeInterceptLine (-b / a) b := by
+    interceptLine a b = slopeInterceptLine (-b / a) b := by
   sorry
 
-theorem twoPointLine_eq_pointSlopeLine (p q : Vector F 2) (hpq : p ≠ q) (hx : p 0 ≠ q 0) :
-    twoPointLine p q hpq = pointSlopeLine p (slope p q hx) := by
+theorem twoPointLine_eq_pointSlopeLine (p q : Vector F 2) (hx : p 0 ≠ q 0) :
+    twoPointLine p q = pointSlopeLine p (slope p q) := by
   sorry
 
 theorem twoPointLine_eq_verticalLine (p q : Vector F 2) (hpq : p ≠ q) (hx : p 0 = q 0) :
-    twoPointLine p q hpq = verticalLine (p 0) := by
+    twoPointLine p q = verticalLine (p 0) := by
   sorry
 
-theorem parametricLine_eq_pointSlopeLine (p d : Vector F 2) (hd : d ≠ 0) (hx : d 0 ≠ 0) :
-    parametricLine p d hd = pointSlopeLine p (d 1 / d 0) := by
+theorem parametricLine_eq_pointSlopeLine (p d : Vector F 2) (hx : d 0 ≠ 0) :
+    parametricLine p d = pointSlopeLine p (d 1 / d 0) := by
   sorry
 
 theorem parametricLine_eq_verticalLine (p d : Vector F 2) (hd : d ≠ 0) (hx : d 0 = 0) :
-    parametricLine p d hd = verticalLine (p 0) := by
+    parametricLine p d = verticalLine (p 0) := by
   sorry
 
 -- ## Finding and comparing slopes
 
-theorem hasSlope_twoPointLine (p q : Vector F 2) (hpq : p ≠ q) (hx : p 0 ≠ q 0) :
-    HasSlope (twoPointLine p q hpq) (slope p q hx) := by
+theorem hasSlope_twoPointLine (p q : Vector F 2) (hx : p 0 ≠ q 0) :
+    HasSlope (twoPointLine p q) (slope p q) := by
   sorry
 
 theorem hasSlope_generalLine_iff (a b c m : F) (hab : a ≠ 0 ∨ b ≠ 0) :
-    HasSlope (generalLine a b c hab) m ↔ b ≠ 0 ∧ m = -a / b := by
+    HasSlope (generalLine a b c) m ↔ b ≠ 0 ∧ m = -a / b := by
   sorry
 
 theorem hasSlope_horizontalLine (c : F) : HasSlope (horizontalLine c) 0 := by
@@ -209,7 +214,7 @@ theorem areParallelLines_verticalLine_iff (a b : F) :
 
 theorem areParallelLines_generalLine_iff (a b c d e f : F)
     (hab : a ≠ 0 ∨ b ≠ 0) (hde : d ≠ 0 ∨ e ≠ 0) :
-    AreParallelLines (generalLine a b c hab) (generalLine d e f hde) ↔
+    AreParallelLines (generalLine a b c) (generalLine d e f) ↔
       a * e = b * d ∧ (a * f ≠ c * d ∨ b * f ≠ c * e) := by
   sorry
 
@@ -218,12 +223,12 @@ theorem areParallelLines_generalLine_iff (a b c d e f : F)
 section
 variable [SetModel (Vector F 2 × Vector F 2)]
 
-theorem horizontalTranslation_generalLine (a b c h : F) (hab : a ≠ 0 ∨ b ≠ 0) :
-    horizontalTranslation h (generalLine a b c hab) = generalLine a b (c - a * h) hab := by
+theorem horizontalTranslation_generalLine (a b c h : F) :
+    horizontalTranslation h (generalLine a b c) = generalLine a b (c - a * h) := by
   sorry
 
-theorem verticalTranslation_generalLine (a b c k : F) (hab : a ≠ 0 ∨ b ≠ 0) :
-    verticalTranslation k (generalLine a b c hab) = generalLine a b (c - b * k) hab := by
+theorem verticalTranslation_generalLine (a b c k : F) :
+    verticalTranslation k (generalLine a b c) = generalLine a b (c - b * k) := by
   sorry
 
 theorem horizontalTranslation_slopeInterceptLine (m b h : F) :
@@ -242,12 +247,12 @@ variable {R : Type u} [OrderedField R] [SetModel (Vector R 2)]
 
 /-- Perpendicular lines meet at a point and have orthogonal directions. -/
 def ArePerpendicularLines (L M : Set (Vector R 2)) : Prop :=
-  ∃ (p d e : Vector R 2) (hd : d ≠ 0) (he : e ≠ 0),
-    L = parametricLine p d hd ∧ M = parametricLine p e he ∧ Vector.dot d e = 0
+  ∃ p d e : Vector R 2, d ≠ 0 ∧ e ≠ 0 ∧
+    L = parametricLine p d ∧ M = parametricLine p e ∧ Vector.dot d e = 0
 
 theorem arePerpendicularLines_generalLine_iff (a b c d e f : R)
     (hab : a ≠ 0 ∨ b ≠ 0) (hde : d ≠ 0 ∨ e ≠ 0) :
-    ArePerpendicularLines (generalLine a b c hab) (generalLine d e f hde) ↔
+    ArePerpendicularLines (generalLine a b c) (generalLine d e f) ↔
       a * d + b * e = 0 := by
   sorry
 

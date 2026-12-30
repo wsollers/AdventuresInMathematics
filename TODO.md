@@ -4188,7 +4188,7 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Evidence:** [Circle.lean](Aim/Geometry/AnalyticGeometry/ConicSections/Circle.lean) defines `circle c r`, the
   points at distance `r` from `c`, with `mem_circle_iff`, the standard
   equation `standardCircle h k r` and the general form `generalCircle d e f`.
-  `lake build` passes; all 8 statements of the file are open. See GEO-005.
+  `lake build` passes; all 9 statements of the file are open. See GEO-005.
 
 ## GEO-002 — Hyperbolas
 
@@ -4201,7 +4201,7 @@ Listing an item does not authorize work on it in an unrelated task.
   the points whose distances from two foci differ by `2 a`, with
   `mem_hyperbola_iff`, and the standard equations `horizontalHyperbola`
   (`x² / a² - y² / b² = 1`) and `verticalHyperbola` (`y² / a² - x² / b² = 1`).
-  `lake build` passes; all 10 statements of the file are open. Asymptotes
+  `lake build` passes; all 11 statements of the file are open. Asymptotes
   are not stated. See GEO-005.
 
 ## GEO-003 — Circles
@@ -4217,7 +4217,7 @@ Listing an item does not authorize work on it in an unrelated task.
   `horizontalParabola` (`y² = 4 p x`). The distance from a point to a line,
   `pointLineDistance`, was added to
   [LineDistances.lean](Aim/Geometry/AnalyticGeometry/Lines/LineDistances.lean) for
-  it. `lake build` passes; all 11 statements of the file are open. See GEO-005.
+  it. `lake build` passes; all 12 statements of the file are open. See GEO-005.
 
 ## GEO-004 — Planes and hyperplanes
 
@@ -4276,19 +4276,34 @@ Listing an item does not authorize work on it in an unrelated task.
     equation, what swapping the coordinates gives, the equation as a
     `generalConic`, and its type by the discriminant.
   - `lake build` (417 jobs) and `python scripts/check_conventions.py`
-    (450 files) pass. The new files hold 47 open statements; five more were
+    (450 files) pass. The new files hold 51 open statements (47 when written, four more with the predicates below); five more were
     added to [StraightLines.lean](Aim/Geometry/AnalyticGeometry/Lines/StraightLines.lean)
     (`isStraightLine_horizontalLine`) and
     [LineDistances.lean](Aim/Geometry/AnalyticGeometry/Lines/LineDistances.lean)
     (`pointLineDistance` and four statements about it). No proof was written.
 - **Choices made by Claude, not decided by the user:** the definitions by
   distances are over a complete ordered field and the equations over a
-  field; the side conditions (`0 < r`, the focus not on the directrix,
-  `2 a` against the distance between the foci, `a ≠ 0`, `b ≠ 0`) are proof
-  arguments of the definitions, as in `twoPointLine`; the standard parabola,
+  field; the standard parabola,
   ellipse and hyperbola have the vertex or center at the origin, and a
   shifted one is a `translateBy`; squares are written `x ^ 2` with the
   borrowed power; the names.
+- **Proof arguments removed (29 December 2026, at the user's word: "Let's
+  fix these first: 15 definitions carry a proof argument they never use").**
+  As first written, the side conditions were proof arguments of the
+  definitions, after `twoPointLine`. A proof argument about `b` stops
+  `rw [b_eq]` from replacing `b` ("motive is not type correct"; notes Q666).
+  They are removed from the nine conic definitions and from `generalLine`,
+  `twoPointLine`, `interceptLine`, `parametricLine`, `slope` and
+  `perpendicularBisector` in
+  [Lines/](Aim/Geometry/AnalyticGeometry/Lines/LinesAggregator.lean). A side
+  condition is now a hypothesis of each theorem that needs it. `IsStraightLine`
+  and `ArePerpendicularLines` state theirs with `∧`. Four predicates hold the
+  conditions of the curves, after `IsStraightLine`: `IsCircle`, `IsParabola`,
+  `IsEllipse` and `IsHyperbola`, each with one open statement that the
+  standard equation is such a curve. `lineDistance`, `pointLineDistance` and
+  `parabola` keep the proof they use. `lake build` (420 jobs) and the
+  conventions check (453 files) pass; the one proved theorem,
+  `mem_generalLine_iff`, kept its proof. Notes Q669.
 - **Not included:** asymptotes, eccentricity, the focus and directrix form
   of the ellipse and hyperbola, rotation of axes, the classification of
   `generalConic` by its discriminant as a theorem, and the degenerate cases.

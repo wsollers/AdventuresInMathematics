@@ -34054,3 +34054,89 @@ Step 2 is definitions and open statements. Neither is done: both wait for
 his word.
 
 **Status.** Recommended, not decided. Nothing under `Aim/` is changed.
+
+### Q669. The 15 unused proof arguments are removed (29 December 2026)
+
+**The request.** "Let's fix these first: 15 definitions carry a proof argument
+they never use."
+
+**What changed.** Signatures only; no proof was written or removed.
+
+| File | Definitions that lost a proof argument |
+|---|---|
+| `Lines/StraightLines.lean` | `generalLine`, `twoPointLine`, `interceptLine`, `parametricLine`, `slope` |
+| `Lines/LineDistances.lean` | `perpendicularBisector` |
+| `ConicSections/Circle.lean` | `circle` |
+| `ConicSections/Parabola.lean` | `parabola` (the focus condition), `verticalParabola`, `horizontalParabola` |
+| `ConicSections/Ellipse.lean` | `ellipse`, `standardEllipse` |
+| `ConicSections/Hyperbola.lean` | `hyperbola`, `horizontalHyperbola`, `verticalHyperbola` |
+
+**Where each side condition went.**
+
+- A membership statement, a swap of coordinates, and an identity that holds
+  for every value (the translations of `generalLine`, `ellipse c c r = circle c r`,
+  the parabola and its standard equation) have no hypothesis now.
+- A statement that needs the condition keeps it as a hypothesis, for example
+  `isStraightLine_twoPointLine p q (hpq : p ≠ q)` and
+  `circle_eq_standardCircle c r (r_pos : 0 < r)`.
+- A hypothesis that another hypothesis already gives is dropped:
+  `twoPointLine_eq_pointSlopeLine` keeps `p 0 ≠ q 0` and no longer asks for
+  `p ≠ q`; the ellipse and hyperbola theorems keep `a² = b² + c²` (or
+  `c² = a² + b²`) and no longer ask for the comparison of `2 a` with the
+  distance between the foci.
+- `IsStraightLine L` is now `∃ a b c, (a ≠ 0 ∨ b ≠ 0) ∧ L = generalLine a b c`,
+  and `ArePerpendicularLines` states `d ≠ 0 ∧ e ≠ 0` the same way.
+- Four predicates hold the conditions of the curves, after `IsStraightLine`:
+  `IsCircle`, `IsParabola`, `IsEllipse`, `IsHyperbola`. Each has one new open
+  statement that the standard equation is such a curve. These four predicates
+  and four statements are Claude's addition: without them the conditions
+  "the radius is positive" and "the focus is not on the directrix" would be
+  in the comments only.
+
+**Kept.** `lineDistance`, `pointLineDistance` and `parabola` keep the proof
+that the line is a straight line: `setDistance` uses it for nonemptiness.
+
+**Other files touched.** `tests/SetModelConsumers.lean`, one example. His
+uncommitted `Aim/Analysis/Calculus/Secant/Secant.lean`: the proofs passed to
+`slope` and `twoPointLine` are removed, so `hpq` is now unused there and the
+build warns twice. That file is to be rewritten next.
+
+**Checked.** `lake build` passes (420 jobs),
+`python scripts/check_conventions.py` passes (453 files). 99 statements under
+`AnalyticGeometry/`; `mem_generalLine_iff` is still proved with its proof
+unchanged.
+
+**Status.** Done.
+
+### Q670. A pasted definition of the secant line (29 December 2026)
+
+**The question.** "Consider:", with a definition pasted: `f : D → ℝ` on a
+domain `D ⊆ ℝ`, two distinct points `x₁`, `x₂` of `D`; the slope is the
+difference quotient; the secant line is the function
+`L(x) = f(x₁) + m (x - x₁)`, "or equivalently its graph", the set of `(x, y)`
+with `y - f(x₁) = m (x - x₁)`; `L` is the unique affine function through the
+two graph points and is symmetric in `x₁` and `x₂`.
+
+**The answer, as an opinion.** It agrees with Q666 on three points and adds
+one.
+
+- Agrees: the slope is defined as the difference quotient; `x₁ ≠ x₂` is a
+  hypothesis of the text and not part of the formula; the set form is
+  `pointSlopeLine (graphPoint f a) (secantSlope f a b)`.
+- Adds: the secant as a function. In the repo,
+  `secantFunction f a b = fun x => f a + secantSlope f a b * (x - a)`. It is
+  the form the tangent line and the linear approximation will take.
+- "Unique" is a theorem and not part of the definition. Define by the
+  formula; state uniqueness among the functions `x ↦ m x + c`.
+- "Or equivalently its graph" is a theorem too: a point `p` is on
+  `secantLine f a b` exactly when `p 1 = secantFunction f a b (p 0)`. A
+  function and its graph are two objects here, and the graph of a function is
+  a set of pairs while a line is a set of `Vector F 2` (Q663).
+- The domain `D` is the `Function A B` version. The line itself is defined on
+  the whole field either way.
+
+**Checked.** In the repo's terms the two definitions and five statements
+compile outside `Aim/` with open proofs: the value at `a`, the value at `b`,
+symmetry, membership in `secantLine`, and uniqueness.
+
+**Status.** An opinion. Nothing decided; `Secant.lean` is not rewritten.

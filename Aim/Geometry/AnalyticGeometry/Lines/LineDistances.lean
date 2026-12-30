@@ -47,7 +47,7 @@ theorem lineDistance_eq_zero_iff (L M : Set (R2 R)) (hL : IsStraightLine L)
 
 /-- With the same normal `(a, b)`, the distance is `|c - f| / √(a² + b²)`. -/
 theorem lineDistance_generalLine (a b c f : R) (hab : a ≠ 0 ∨ b ≠ 0) :
-    lineDistance (generalLine a b c hab) (generalLine a b f hab)
+    lineDistance (generalLine a b c) (generalLine a b f)
       (isStraightLine_generalLine a b c hab) (isStraightLine_generalLine a b f hab) =
       abs (c - f) / Vector.euclideanNorm (R2.mk a b) := by
   sorry
@@ -73,7 +73,7 @@ theorem pointLineDistance_eq_zero_iff (p : R2 R) (L : Set (R2 R)) (hL : IsStraig
 /-- The distance from `(x, y)` to `a x + b y + c = 0` is
 `|a x + b y + c| / √(a² + b²)`. -/
 theorem pointLineDistance_generalLine (p : R2 R) (a b c : R) (hab : a ≠ 0 ∨ b ≠ 0) :
-    pointLineDistance p (generalLine a b c hab) (isStraightLine_generalLine a b c hab) =
+    pointLineDistance p (generalLine a b c) (isStraightLine_generalLine a b c hab) =
       abs (a * p 0 + b * p 1 + c) / Vector.euclideanNorm (R2.mk a b) := by
   sorry
 
@@ -94,30 +94,30 @@ def midpoint (p q : R2 R) : R2 R :=
   R2.mk ((p 0 + q 0) / 2) ((p 1 + q 1) / 2)
 
 /-- The perpendicular bisector of the segment from `p` to `q` consists of
-the points equally far from its two endpoints. -/
-def perpendicularBisector (p q : R2 R) (_hpq : p ≠ q) : Set (R2 R) :=
+the points equally far from its two endpoints. It is a line when `p ≠ q`. -/
+def perpendicularBisector (p q : R2 R) : Set (R2 R) :=
   {r | (euclideanSpace R 2).dist r p = (euclideanSpace R 2).dist r q}
 
-theorem mem_perpendicularBisector_iff (p q : R2 R) (hpq : p ≠ q) (r : R2 R) :
-    r ∈ perpendicularBisector p q hpq ↔
+theorem mem_perpendicularBisector_iff (p q r : R2 R) :
+    r ∈ perpendicularBisector p q ↔
       (euclideanSpace R 2).dist r p = (euclideanSpace R 2).dist r q := by
   sorry
 
 /-- The segment gives a normal vector to the bisector at its midpoint. -/
-theorem mem_perpendicularBisector_iff_dot_eq_zero (p q : R2 R) (hpq : p ≠ q) (r : R2 R) :
-    r ∈ perpendicularBisector p q hpq ↔ Vector.dot (r - midpoint p q) (q - p) = 0 := by
+theorem mem_perpendicularBisector_iff_dot_eq_zero (p q r : R2 R) :
+    r ∈ perpendicularBisector p q ↔ Vector.dot (r - midpoint p q) (q - p) = 0 := by
   sorry
 
-theorem midpoint_mem_perpendicularBisector (p q : R2 R) (hpq : p ≠ q) :
-    midpoint p q ∈ perpendicularBisector p q hpq := by
+theorem midpoint_mem_perpendicularBisector (p q : R2 R) :
+    midpoint p q ∈ perpendicularBisector p q := by
   sorry
 
 theorem isStraightLine_perpendicularBisector (p q : R2 R) (hpq : p ≠ q) :
-    IsStraightLine (perpendicularBisector p q hpq) := by
+    IsStraightLine (perpendicularBisector p q) := by
   sorry
 
 theorem arePerpendicularLines_perpendicularBisector_twoPointLine (p q : R2 R) (hpq : p ≠ q) :
-    ArePerpendicularLines (perpendicularBisector p q hpq) (twoPointLine p q hpq) := by
+    ArePerpendicularLines (perpendicularBisector p q) (twoPointLine p q) := by
   sorry
 
 end Aim
