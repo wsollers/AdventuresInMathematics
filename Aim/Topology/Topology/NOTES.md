@@ -34283,3 +34283,44 @@ and the computations are not repeated for `Function A B`.
 written.
 
 **Status.** Done as asked.
+
+### Q674. Why the secant is not a `Graph` (29 December 2026)
+
+**The question.** "Why didn't you use graph:", with the definition of
+`Graph X Y` pasted: a set of ordered pairs `(x, y)`, where a first coordinate
+may have no second coordinate, one, or several.
+
+**Read as.** Why is the secant line not a `Graph F F`.
+
+**Where `Graph` is used after Q673.** In three places, all as an input:
+
+- `planeGraph (G : Graph F F)`;
+- `graph f`, of type `Relation F F`, and `Relation X Y` is an abbreviation of
+  `Graph X Y`, so Lean accepts one for the other with no cast;
+- `f.graph`, the field of `Function A B`.
+
+**Where it is not used.** No secant object is a `Graph`. `secantLine f a b`
+is a `Set (Vector F 2)`. The set of pairs of the secant appears only inside
+a statement, as `graph (secantFunction f a b)`, and has no name.
+
+**Why.** `secantLine` was defined as `pointSlopeLine …`, and every line in
+`Lines/StraightLines.lean` is a `Set (Vector F 2)`. The type of the lines was
+followed, and the question "is the secant one of our graphs" was not asked.
+
+**Is `Graph` able to hold a line.** Yes. A `Graph` need not be single-valued,
+so a vertical line is a `Graph F F` too. That lines are `Set (Vector F 2)` is
+a choice of the lines file, and it has reasons: the dot product, the norm,
+the Euclidean distance and the step to `Vector F n` are all on vectors.
+
+**What it takes to have the secant as a `Graph`.** Compiled outside `Aim/`:
+
+- `secantGraph f a b : Graph F F := graph (secantFunction f a b)`;
+- `(secantGraph f a b).SingleValued` and `.Total`, by the existing
+  `graph_singleValued` and `graph_total`, with no new proof;
+- `(a, f a) ∈ secantGraph f a b`, stated;
+- `secantLine f a b = planeGraph (secantGraph f a b)`, which is
+  `secantLine_eq_planeGraph` under the new name.
+
+**Opinion.** Add `secantGraph`. Leave the lines as sets of vectors.
+
+**Status.** Answered. Not written.
