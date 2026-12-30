@@ -34324,3 +34324,75 @@ the Euclidean distance and the step to `Vector F n` are all on vectors.
 **Opinion.** Add `secantGraph`. Leave the lines as sets of vectors.
 
 **Status.** Answered. Not written.
+
+### Q675. Why lines and conics are not declared generally, on Graph (29 December 2026)
+
+**The question.** Q674 read his question wrongly. What he meant: "We have
+nice Bourbaki styled functions and graphs. Why don't we use them and declare
+things generally. … right now we just have a line is essentially the set of
+points that satisfy an equation and is in a particular space. Seems to me our
+graph is ideal for that unless I am missing something. … I am confused."
+
+**The answer.** He is right for every figure given by an equation in `x` and
+`y`. Such a figure is a `Graph F F`. A `Graph` need not be single-valued, so
+a circle and a vertical line are graphs too. Two things a `Graph` does not
+give, and they are why vectors are there.
+
+**What `Graph` already has for these figures.**
+
+| Wanted | In `Aim/Relations/Graph` |
+|---|---|
+| the equations with `x` and `y` swapped | `G.inverse` |
+| the vertical line test | `G.SingleValued` |
+| the horizontal line test | `G.Injective` |
+| the `x` that occur, the `y` that occur | `G.domain`, `G.range` |
+| the part over a set of `x` | `G.restrict A` |
+| the `x`-intercepts | `G.fiber 0` |
+| the `y` over one `x` | `G.sectionAt x` |
+
+`swapCoordinates` in `ConicSections.lean` is `Graph.inverse` written again.
+
+**What `Graph` does not give.**
+
+1. Operations on points. A pair in `F × F` has no `+`, no scalar multiple, no
+   dot product and no distance in the repo. They exist on `Vector F n` only.
+   These definitions use them: `parametricLine`, `ArePerpendicularLines`,
+   `translateBy`, `lineDistance`, `pointLineDistance`, `perpendicularBisector`,
+   and `circle`, `ellipse`, `hyperbola`, `parabola` by distance.
+2. More than two coordinates with no input and output. A `Graph X Y` has
+   inputs and outputs. `Graph (F × F) F` is right for a surface `z = f(x, y)`.
+   A line in space has no such division.
+
+**Why the files are as they are.** The lines file was written on
+`Vector F 2`, and the conics copied it. So every figure is fixed to one
+space, also the ones that need less. Nothing is at its weakest structure.
+
+**Three notions, each at its own generality.**
+
+| Notion | Type | Needs | Holds |
+|---|---|---|---|
+| a curve by an equation in `x` and `y` | `Graph F F` | a commutative ring | all the equation forms of the line, the standard equations of the conics, the general conic |
+| a line as the field placed in a space | `Set V` | a vector space `V` over `F` | `{q | ∃ t, q = p + t • d}`; a direction `d` in place of a slope |
+| a figure by distances | `Set X` | a metric space `X` | the sphere, the set of elements equidistant from two, the ellipse, the hyperbola, the parabola |
+
+The plane is where the three meet, and each meeting is a theorem, for example
+`planeGraph (circleGraph h k r) = circle (R2.mk h k) r`. The slope of the
+first notion is a number `m`. The second has a direction `d`; in the plane
+its slope is `d 1 / d 0` when `d 0 ≠ 0`, and a vertical line has none.
+
+**Checked.** A sketch outside `Aim/` compiles against the files as they are:
+`lineGraph`, `slopeInterceptGraph` as `graph (fun x => m * x + b)`,
+`circleGraph`, the two parabolas with `(verticalParabolaGraph c).inverse =
+horizontalParabolaGraph c`, `(slopeInterceptGraph m b).SingleValued` by the
+existing `graph_singleValued`, `lineThrough p d` over any `VectorSpace F V`,
+`sphere c r` and `equidistantSet a b` over any `MetricSpace X R`, and the
+joining theorem for the circle.
+
+**Left open.** The plane is two types, `F × F` and `Vector F 2`, joined one
+way by `planeGraph`. To give pairs the vector and metric structure instead
+would not go on to `n` coordinates.
+
+**Size.** `Lines/` and `ConicSections/` have 99 statements; one is proved
+(`mem_generalLine_iff`) and one is his started proof.
+
+**Status.** Explained. Nothing changed in `Aim/`.
