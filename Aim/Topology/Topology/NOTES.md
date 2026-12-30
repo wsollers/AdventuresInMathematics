@@ -34194,3 +34194,42 @@ joining it to this one. The map between pairs and points of the plane (Q663),
 so "the graph of `secantFunction` is `secantLine`" is stated by coordinates.
 
 **Status.** Done as asked.
+
+### Q672. Why the secant does not use our Graph and Function (29 December 2026)
+
+**The question.** "Why didn't you use our Graph and Function?"
+
+**The answer.** There were three reasons, and only one of them is good.
+
+1. He chose "Whole field first". But the choices were Claude's, and so was
+   the case made for that one.
+2. A computation reads shorter with a plain rule:
+   `secantSlope (fun x => x ^ 2) a b` against
+   `secantSlope (Function.ofLean fun x => x ^ 2) ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩`.
+   This is true. It is a reason to have the plain version. It is not a
+   reason to leave the other out.
+3. The graph of a function is a set of pairs `F × F`, and a line is a set of
+   `Vector F 2`. No map joins them (Q663). Claude went round the gap with
+   `graphPoint` and did not build the map. This is the friction he said
+   calculus should test, and it was avoided.
+
+**What is missing because of it.** `Secant.lean` imports nothing from
+`Aim/Relations`. No statement says that `graphPoint f a` is a point of
+`graph f`. "The secant line is the graph of the secant function" (Q670) is
+stated by coordinates and not with `graph`. `Function A B` is not used.
+
+**What it takes.** A sketch compiled outside `Aim/`:
+
+- one definition, `planeGraph G`, the set of points `p` with `(p 0, p 1) ∈ G`,
+  for a graph `G` of pairs;
+- `graphPoint f a ∈ planeGraph (graph f)`;
+- `secantLine f a b = planeGraph (graph (secantFunction f a b))`;
+- `Function.secantSlope f a b` for `f : Function A B` and `a`, `b` in `A`,
+  by `f.toFun`; its two points are in `f.graph` by the field `agrees`;
+- `(Function.ofLean g).secantSlope ⟨a, _⟩ ⟨b, _⟩ = secantSlope g a b`, which
+  makes the plain rule the case of the whole field.
+
+All of it was accepted with no change to `Graph`, `Function` or the secant
+file. So the gap was small, and leaving them out was not forced.
+
+**Status.** Answered. The additions are not written.
