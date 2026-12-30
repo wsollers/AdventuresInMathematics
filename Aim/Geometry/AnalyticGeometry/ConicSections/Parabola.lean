@@ -2,7 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Geometry.AnalyticGeometry.ConicSections.ConicSections
-import Aim.Geometry.AnalyticGeometry.LineDistances
+import Aim.Geometry.AnalyticGeometry.Lines.LineDistances
 
 /-!
 # Parabolas

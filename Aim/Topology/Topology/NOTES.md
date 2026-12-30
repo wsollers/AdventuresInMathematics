@@ -33981,3 +33981,34 @@ carry them, and so do the ten definitions of the conic sections written today
 of them. Whether the geometry folder keeps them is one choice and it is his.
 
 **Status.** Answered. Nothing under `Aim/` is changed.
+
+### Q667. Lines/ and Planes/ under AnalyticGeometry (29 December 2026)
+
+**The request.** "Let's Add Lines/ and gather the line files under it in
+AnalyticGeometry. Also add a Planes with boilerplate to accumulate files in
+later."
+
+**What was done.**
+
+| Folder | Holds |
+|---|---|
+| `Aim/Geometry/AnalyticGeometry/Lines/` | `StraightLines.lean` and `LineDistances.lean`, moved with `git mv`, and `LinesAggregator.lean` |
+| `Aim/Geometry/AnalyticGeometry/Planes/` | `Planes.lean`, a placeholder with no declarations, and `PlanesAggregator.lean` |
+| `Aim/Geometry/AnalyticGeometry/ConicSections/` | as in Q665 |
+
+`Translations.lean` stays directly under `AnalyticGeometry/`: it moves any
+set of points, and `StraightLines.lean` imports it.
+
+**The module names changed.** `Aim.Geometry.AnalyticGeometry.StraightLines`
+is now `Aim.Geometry.AnalyticGeometry.Lines.StraightLines`, and likewise
+`LineDistances`. The imports were changed in `LineDistances.lean`,
+`ConicSections/Parabola.lean`, `tests/SetModelConsumers.lean`, the
+AnalyticGeometry aggregator, and his uncommitted
+`Aim/Analysis/Calculus/Secant/Secant.lean` (the import line only).
+
+**Checked.** `lake build` passes (420 jobs),
+`python scripts/check_conventions.py` passes (453 files), and
+`tests/SetModelConsumers.lean` compiles. No declaration changed.
+
+**Status.** Done. GEO-004, planes and hyperplanes, is still planned; the
+folder only waits for it.

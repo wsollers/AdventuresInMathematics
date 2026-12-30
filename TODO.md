@@ -4216,7 +4216,7 @@ Listing an item does not authorize work on it in an unrelated task.
   and the standard equations `verticalParabola` (`x² = 4 p y`) and
   `horizontalParabola` (`y² = 4 p x`). The distance from a point to a line,
   `pointLineDistance`, was added to
-  [LineDistances.lean](Aim/Geometry/AnalyticGeometry/LineDistances.lean) for
+  [LineDistances.lean](Aim/Geometry/AnalyticGeometry/Lines/LineDistances.lean) for
   it. `lake build` passes; all 11 statements of the file are open. See GEO-005.
 
 ## GEO-004 — Planes and hyperplanes
@@ -4227,6 +4227,18 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Completion condition:** [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
   exports both definitions and their membership statements, and builds.
   The definitions agree in dimension three. Learner proofs may remain open.
+- **Folder prepared (29 December 2026, at the user's word: "add a Planes
+  with boilerplate to accumulate files in later"):**
+  [Planes/](Aim/Geometry/AnalyticGeometry/Planes/PlanesAggregator.lean) holds
+  one placeholder file,
+  [Planes.lean](Aim/Geometry/AnalyticGeometry/Planes/Planes.lean), with no
+  declarations, and is exported by AnalyticGeometry. The same day the line
+  files moved to
+  [Lines/](Aim/Geometry/AnalyticGeometry/Lines/LinesAggregator.lean):
+  `StraightLines.lean` and `LineDistances.lean`. `Translations.lean` stays
+  directly under `AnalyticGeometry/`, since it moves any set of points.
+  `lake build` (420 jobs) and the conventions check (453 files) pass. The
+  item itself is not started.
 
 ## GEO-005 — The conic sections folder, ellipses, and the general second-degree equation
 
@@ -4265,9 +4277,9 @@ Listing an item does not authorize work on it in an unrelated task.
     `generalConic`, and its type by the discriminant.
   - `lake build` (417 jobs) and `python scripts/check_conventions.py`
     (450 files) pass. The new files hold 47 open statements; five more were
-    added to [StraightLines.lean](Aim/Geometry/AnalyticGeometry/StraightLines.lean)
+    added to [StraightLines.lean](Aim/Geometry/AnalyticGeometry/Lines/StraightLines.lean)
     (`isStraightLine_horizontalLine`) and
-    [LineDistances.lean](Aim/Geometry/AnalyticGeometry/LineDistances.lean)
+    [LineDistances.lean](Aim/Geometry/AnalyticGeometry/Lines/LineDistances.lean)
     (`pointLineDistance` and four statements about it). No proof was written.
 - **Choices made by Claude, not decided by the user:** the definitions by
   distances are over a complete ordered field and the equations over a

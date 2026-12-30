@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Geometry.AnalyticGeometry.StraightLines
+import Aim.Geometry.AnalyticGeometry.Lines.StraightLines
 import Aim.Analysis.Euclidean.Euclidean
 import Aim.MetricSpaces.Spaces.MetricSubsets
 import Aim.Algebra.Numerals

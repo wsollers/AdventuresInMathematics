@@ -8,7 +8,7 @@ import Aim.NumberSystems.NaturalNumbers.Theorems.Axioms
 import Aim.PeanoSystem.Theorems.IsPeanoSystem
 import Aim.Analysis.RealLine.Bounds.Bounds
 import Aim.Analysis.RealLine.Balls
-import Aim.Geometry.AnalyticGeometry.LineDistances
+import Aim.Geometry.AnalyticGeometry.Lines.LineDistances
 import Aim.NormedSpaces.Spaces.NormedR2
 
 /-! Check the set model used by consumers, including products, collections
