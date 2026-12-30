@@ -33929,3 +33929,55 @@ borrowed power. The names. They are listed under GEO-005 in `TODO.md`.
 
 **Status.** Done as asked. GEO-001, GEO-002 and GEO-003 are marked done and
 GEO-005 records the folder.
+
+### Q666. Are the secant statements of Q664 still good? (29 December 2026)
+
+**The question.** "Do you still think the secant stuff you wrote is good or
+does it need modification".
+
+**The answer.** The direction is good: the secant by inputs, the source in
+Herman, `graphPoint`. Three things need changing. They were found by testing
+the statements of Q664 outside `Aim/`.
+
+1. **The proof argument breaks `rw`.** With
+   `secantSlope f a b (a_ne_b : a.val ≠ b.val)`, the goal
+   `secantSlope f a b a_ne_b = secantSlope f a b' a_ne_b'` and `b_eq : b = b'`,
+   the step `rw [b_eq]` fails:
+
+   ```
+   error: Tactic `rewrite` failed: motive is not type correct:
+     fun _a => secantSlope f a _a a_ne_b = secantSlope f a b' a_ne_b'
+   ```
+
+   The proof `a_ne_b` is about `b`, so `b` cannot be replaced while the proof
+   stays. Without the proof argument the same `rw` succeeds. The division is
+   total, so the definition does not need the proof; the theorems that need
+   `a ≠ b` take it as a hypothesis.
+2. **The definition should be the book's formula.** Herman (2.1) is
+   `(f(x) - f(a)) / (x - a)`. Q664 defined the secant slope as `slope` of two
+   points and made the formula a theorem. The other way round is nearer the
+   book and needs no proof argument: the formula is the definition, and
+   "it is the `slope` of the two graph points" is a theorem with `a ≠ b`.
+   Likewise `secantLine` as `pointSlopeLine (graphPoint f a) (secantSlope f a b)`,
+   which takes no proof, with `twoPointLine` as a theorem. The tangent line
+   will have the same form with the derivative in place of the secant slope.
+3. **Computations use a plain rule.** For `x ↦ x ^ 2` the version by
+   `Function A B` reads
+   `secantSlope (Function.ofLean fun x => x ^ 2) ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩ a_ne_b`.
+   For a rule `f : F → F` it reads `secantSlope (fun x => x ^ 2) a b`. So two
+   versions, as he said in Q663: the plain rule for a function on the whole
+   field, the `Function A B` one when the domain matters, joined by a theorem.
+
+**To add.** The form with an increment,
+`secantSlope f a (a + h) = (f (a + h) - f a) / h` for `h ≠ 0`, which is the
+form a derivative is computed from.
+
+**Checked.** The revised statements compile outside `Aim/` with open proofs.
+
+**The same proof arguments are elsewhere.** `slope`, `twoPointLine`,
+`generalLine`, `interceptLine` and `parametricLine` in `StraightLines.lean`
+carry them, and so do the ten definitions of the conic sections written today
+(Q665), where Claude followed that pattern. The `rw` failure applies to all
+of them. Whether the geometry folder keeps them is one choice and it is his.
+
+**Status.** Answered. Nothing under `Aim/` is changed.
