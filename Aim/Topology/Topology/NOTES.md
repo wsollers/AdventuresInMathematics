@@ -34428,3 +34428,67 @@ line in the plane as a set of vectors given by an equation, which is what
 `Lines/StraightLines.lean` does.
 
 **Status.** An opinion on pasted text. Nothing decided from it.
+
+### Q677. One general line, several views, an equivalence theorem (29 December 2026)
+
+**The question.** A pasted summary from another AI of how Zorich treats a
+line, and his own proposal: "It seems to me that we probably need one generic
+line and then multiple views of it and an equivalence theorem. Check with the
+librarian."
+
+**What the library says.** Pages read, not snippets.
+
+| Book | Place | What it says |
+|---|---|---|
+| Apostol, *Calculus*, volume 1 | 13.2 Lines in n-space, p. 472 (PDF 492), lines 9–31 | "To define 'line,' we employ the algebraic operations of addition and multiplication by scalars"; `L(P; A) = {P + tA}` for a point `P` and a nonzero vector `A`, "meaningful in n-space for any n ≥ 1" |
+| Gallier, *Algebra, Topology, Differential Calculus and Optimization Theory* | 24.5 Affine Subspaces, pp. 813–814 (PDF 813–814) | "An affine subspace of dimension 1 is called a line"; "a line is the set of all points of the form a + λv" for a point `a` and a nonzero vector `v` |
+| Dillon, *Linear Algebra: Vector Spaces and Linear Transformations* | 2.3, Definition 2.24, p. 41 (PDF 66), lines 34–37 | an affine set is a coset of a subspace; "A line is a 1-plane" |
+| Gorodentsev, *Algebra I* | 6.5.4, Example 6.17, p. 146 (PDF 163), lines 5–12 | a line is the locus of points `p + vt`, `v` nonzero, `t` in the ground field; "every line … has many different such representations" |
+| Gallier, the same | 24.10 Affine Hyperplanes, pp. 834–835 (PDF 834–835) | the solutions of `ax + by = c` are a line in the plane; the solutions of `ax + by + cz = d` are a plane; in general the solutions of one equation are a hyperplane, of dimension `m − 1`. Proposition 24.14: the hyperplanes are exactly the kernels of the nonconstant affine forms |
+| Zorich, *Mathematical Analysis I* | 5.1.3, p. 180 (PDF 201), lines 16–35 | "The graph of the function (5.21) is the straight line `y − f(x₀) = f′(x₀)(x − x₀)`"; Definition 4 calls that line the tangent |
+
+Of the Zorich summary only the tangent line was checked. Its general form
+`Ax + By + C = 0` and its line `x₀ + th` in `ℝⁿ` were not looked up.
+
+**The answer.** His proposal is what these books do. The one definition is
+the line in a vector space: a point `p` and a nonzero `d`, the set of all
+`p + t • d`. Four books give it, for any number of coordinates and (in
+Gorodentsev) any field.
+
+**One correction to "views of it".** The views are not all views in every
+space.
+
+| View | Holds in |
+|---|---|
+| a point and a nonzero direction | every vector space; this is the definition |
+| two distinct points, `(1 − t) p + t q` | every vector space |
+| a coset of a subspace of dimension 1 | every vector space; needs subspace and dimension, which the repo does not have |
+| one equation `a x + b y + c = 0`, `a` and `b` not both `0` | the plane only. With three coordinates one equation gives a plane (Gallier 24.10). The equation is the view of a hyperplane |
+| the graph of `x ↦ m x + b` | the plane only, and only the lines that are not vertical |
+
+So the equivalence theorem is a theorem about the plane, with a clause for
+the vertical line. Outside the plane the first two views are the theorem.
+
+**How it sits with Q675.** The three notions stay. The second, the line in a
+vector space, is the definition. The first, the equation on a `Graph`, is a
+view in the plane. The equation of the line and the equation of the plane
+(GEO-004) are one thing, the hyperplane.
+
+**The repo already has this form, on the other base.** `IsStraightLine L` is
+"`L` is `generalLine a b c` for some `a`, `b` not both `0`", and
+`isStraightLine_twoPointLine` and the others say that each form is one. The
+base chosen is the view that holds in the plane only.
+
+**Checked.** A sketch outside `Aim/` compiles: `lineThrough F p d` and
+`IsLine F L` over any `VectorSpace F V`; `isLine_iff_exists_two_points`;
+in `R2 R`, `IsLine R L ↔ IsStraightLine L`; and `IsLine R L` exactly when `L`
+is a vertical line or `planeGraph (graph (fun x => m * x + b))`.
+
+**Two gaps it showed.**
+
+- `VectorSpace F (Vector F n)` is declared for `R2` and `R3` over a complete
+  ordered field only. The theorem for the plane needs a field and no more,
+  and cannot be stated at that generality yet.
+- No subspace and no dimension, so the coset view cannot be stated.
+
+**Status.** An opinion and a tested sketch. Nothing changed in `Aim/`.
