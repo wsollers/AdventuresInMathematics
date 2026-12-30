@@ -34396,3 +34396,35 @@ would not go on to `n` coordinates.
 (`mem_generalLine_iff`) and one is his started proof.
 
 **Status.** Explained. Nothing changed in `Aim/`.
+
+### Q676. How Stewart, Spivak and Apostol define a line (29 December 2026)
+
+**The question.** Two pasted summaries from another AI, sent while Q675 was
+being answered: how Stewart defines a line, and how Spivak and Apostol do.
+
+**Checked in the books.** Four points of the summaries were read in the
+books. The rest of the summaries was not checked.
+
+| Book | Place | What it says | Notion of Q675 |
+|---|---|---|---|
+| Spivak, *Calculus* | chapter 4, p. 58 | "the graph of the function f(x) = cx + d is a straight line with slope c" | a `Graph F F` that is the graph of a function |
+| Stewart, *Calculus: Early Transcendentals* | Appendix B, p. A14 | `Ax + By + C = 0` is "the general equation of a line" | a `Graph F F` by an equation |
+| Stewart, the same | section 12.5, p. 824 | `r = r₀ + t v`, "a vector equation of L" | a line in a vector space |
+| Apostol, *Calculus*, volume 1 | section 13.2, p. 472 | `L(P; A) = {P + tA}`, for a point `P` and a nonzero vector `A` of n-space | a line in a vector space |
+
+**Differences from the summaries.**
+
+- Spivak does not state a definition there. He says "it is not hard to see"
+  from the picture that the graph is a straight line. The vertical line and
+  the form `Ax + By + C = 0` in the summary were not found on that page.
+- The summary puts Apostol's definition in chapter 12. In this copy it is
+  chapter 13, section 13.2.
+
+**What it shows.** The books have two definitions of a line and not one: an
+equation in `x` and `y` for the plane, and a point with a direction for
+space. Stewart has both, in different chapters, and never one line that is
+both. That is the first and the second notion of Q675. No book defines the
+line in the plane as a set of vectors given by an equation, which is what
+`Lines/StraightLines.lean` does.
+
+**Status.** An opinion on pasted text. Nothing decided from it.
