@@ -58,4 +58,42 @@ theorem planeGraph_subset {F : Type u} [SetModel (F × F)] [SetModel (Vector F 2
     planeGraph G ⊆ planeGraph H := by
     sorry
 
+-- ## Graph points in the real plane
+
+/-- The point above an input in the domain of a real function. -/
+def Function.graphPoint {R : Type u} [SetModel R] [CompleteOrderedField R]
+    [SetModel (R × R)] {A B : Set R} (f : Function A B) (a : {x : R // x ∈ A}) : R2 R :=
+    R2.mk a.val (f.toFun a).val
+
+theorem Function.graphPoint_eq_mk {R : Type u} [SetModel R] [CompleteOrderedField R]
+    [SetModel (R × R)] {A B : Set R} (f : Function A B) (a : {x : R // x ∈ A}) :
+    f.graphPoint a = R2.mk a.val (f.toFun a).val := by
+    sorry
+
+theorem Function.graphPoint_eq_iff {R : Type u} [SetModel R] [CompleteOrderedField R]
+    [SetModel (R × R)] {A B : Set R} (f : Function A B) (a b : {x : R // x ∈ A}) :
+    f.graphPoint a = f.graphPoint b ↔ a = b := by
+    sorry
+
+theorem Function.graphPoint_mem_planeGraph {R : Type u} [SetModel R] [CompleteOrderedField R]
+    [SetModel (R × R)] [SetModel (R2 R)] {A B : Set R} (f : Function A B)
+    (a : {x : R // x ∈ A}) :
+    f.graphPoint a ∈ planeGraph f.graph := by
+    sorry
+
+theorem Function.mem_planeGraph_graph_iff {R : Type u} [SetModel R] [CompleteOrderedField R]
+    [SetModel (R × R)] [SetModel (R2 R)] {A B : Set R} (f : Function A B) (p : R2 R) :
+    p ∈ planeGraph f.graph ↔ ∃ a : {x : R // x ∈ A}, p = f.graphPoint a := by
+    sorry
+
+/-- The graph point of a rule on the real line. -/
+def graphPoint {R : Type u} [SetModel R] [CompleteOrderedField R] [SetModel (R × R)]
+    (g : R → R) (a : R) : R2 R :=
+    (Function.ofLean g).graphPoint ⟨a, Set.mem_univ⟩
+
+theorem graphPoint_eq_mk {R : Type u} [SetModel R] [CompleteOrderedField R]
+    [SetModel (R × R)] (g : R → R) (a : R) :
+    graphPoint g a = R2.mk a (g a) := by
+    sorry
+
 end Aim

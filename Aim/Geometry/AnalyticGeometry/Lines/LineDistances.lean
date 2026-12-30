@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
-import Aim.Geometry.AnalyticGeometry.Lines.StraightLines
+import Aim.Geometry.AnalyticGeometry.Lines.LineGraphs
 import Aim.Analysis.Euclidean.Euclidean
 import Aim.MetricSpaces.Spaces.MetricSubsets
 import Aim.Algebra.Numerals
+import Aim.Borrowed.Power
 
 /-!
 # Euclidean distance between lines and the perpendicular bisector
@@ -19,6 +20,25 @@ namespace Aim
 
 universe u
 
+open scoped R2
+
+-- ## Graphs in the Euclidean plane
+
+/-- The squared distance between graph points is the sum of the squares
+of the horizontal and vertical changes. -/
+theorem Function.dist_graphPoint_sq {R : Type u} [SetModel R] [CompleteOrderedField R]
+    [SetModel (R × R)] [SetModel (R2 R)] [SetModel (Set (R2 R))]
+    {A B : Set R} (f : Function A B) (a b : {x : R // x ∈ A}) :
+    dist (f.graphPoint a) (f.graphPoint b) ^ 2 =
+        (b.val - a.val) ^ 2 + ((f.toFun b).val - (f.toFun a).val) ^ 2 := by
+  sorry
+
+/-- A straight line is closed in the Euclidean topology. -/
+theorem Graph.isClosed_planeGraph_of_isLine {R : Type u} [SetModel R] [CompleteOrderedField R]
+    [SetModel (R × R)] [SetModel (R2 R)] [SetModel (Set (R2 R))]
+    (G : Graph R R) (G_isLine : G.IsLine) : TopologicalSpace.IsClosed (planeGraph G) := by
+  sorry
+
 variable {R : Type u} [SetModel R] [CompleteOrderedField R] [SetModel (R2 R)]
 
 section
@@ -29,13 +49,11 @@ variable [SetModel (Set (R2 R))]
 /-- The Euclidean distance between the lines `L` and `M`. -/
 noncomputable def lineDistance (L M : Set (R2 R)) (hL : IsStraightLine L)
     (hM : IsStraightLine M) : R :=
-  letI : MetricSpace (R2 R) R := (Vector.euclideanMetric (F := R) 2).toMetricSpace
   MetricSpace.setDistance L M hL.nonempty hM.nonempty
 
 /-- Some pair of points realizes the distance, and no pair is closer. -/
 theorem lineDistance_isMinimum (L M : Set (R2 R)) (hL : IsStraightLine L)
     (hM : IsStraightLine M) :
-    letI : MetricSpace (R2 R) R := (Vector.euclideanMetric (F := R) 2).toMetricSpace
     IsMinimum (MetricSpace.pairDistances L M) (lineDistance L M hL hM) := by
   sorry
 
@@ -62,7 +80,6 @@ theorem lineDistance_verticalLine (a b : R) :
 /-- The Euclidean distance from the point `p` to the line `L`: the least
 distance from `p` to a point of `L`. -/
 noncomputable def pointLineDistance (p : R2 R) (L : Set (R2 R)) (hL : IsStraightLine L) : R :=
-  letI : MetricSpace (R2 R) R := (Vector.euclideanMetric (F := R) 2).toMetricSpace
   MetricSpace.pointDistance p L hL.nonempty
 
 /-- The distance is zero exactly for the points of the line. -/

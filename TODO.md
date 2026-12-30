@@ -286,7 +286,9 @@ Listing an item does not authorize work on it in an unrelated task.
   notations for them. The
   [projection exercises](Aim/Relations/Graph/Theorems/Graph.lean) cover
   membership, the smallest containing product, unions, intersections
-  and differences. Their proofs remain open.
+  and differences. The intersection and difference inclusions remain open.
+  `Graph.exists_domain_inter_ne` gives a checked counterexample to equality
+  for domain projection of an intersection.
 - **Inverse graph:** [product symmetry](Aim/Relations/Product/Product.lean)
   induces [Graph.inverse](Aim/Relations/Graph/Interface/Graph.lean),
   Bourbaki's inverse of a graph (*Theory of Sets*, II, §3, no. 2, p. 78),
@@ -3506,6 +3508,16 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ALG-006 — The move library, anchored to the ladder
 
+- **Tactic import:** [Aim.Algebra.Tactics](Aim/Algebra/Tactics.lean) loads
+  both common tactic modules and the registered algebra rules.
+  [Calculus](Aim/Analysis/Calculus/Calculus.lean) uses it. The Calculus
+  module builds, and the plain-algebra examples and checks for `nth_rw`
+  and `push_neg` pass with this import.
+- **Expansion and cancellation:** `aim_algebra` exposes factors in
+  distributed products before normalizing quotients. The borrowed square
+  rule is registered for product normalization. The regression example in
+  [PlainAlgebra.lean](tests/PlainAlgebra.lean) covers the monic quadratic
+  identity after unfolding.
 - **Status:** planned (the user, 15 December 2026: "Yes", to a draft of
   the list of moves with goal and hypothesis forms; and "I would like it
   to be anchored in proper algebra I can see and trace").
@@ -4185,10 +4197,16 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Completion condition:** the definition and membership statement are
   exported by [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
   and build. Learner proofs may remain open.
-- **Evidence:** [Circle.lean](Aim/Geometry/AnalyticGeometry/ConicSections/Circle.lean) defines `circle c r`, the
-  points at distance `r` from `c`, with `mem_circle_iff`, the standard
-  equation `standardCircle h k r` and the general form `generalCircle d e f`.
-  `lake build` passes; all 9 statements of the file are open. See GEO-005.
+- **Evidence:** [Parabola.lean](Aim/Geometry/AnalyticGeometry/ConicSections/Parabola.lean) defines `parabola`, the
+  points equidistant from a focus and a directrix, with `mem_parabola_iff`,
+  and the standard equations `verticalParabola` (`x² = 4 p y`) and
+  `horizontalParabola` (`y² = 4 p x`). The distance from a point to a line,
+  `pointLineDistance`, was added to
+  [LineDistances.lean](Aim/Geometry/AnalyticGeometry/Lines/LineDistances.lean) for
+  it. The graph interface now includes `focusDirectrixGraph` for any
+  orientation, the vertical function when `4 * p ≠ 0`, and the inverse
+  graph with its two horizontal branches. Their agreement with the metric
+  definition and the projection formulas are exercises. See GEO-005.
 
 ## GEO-002 — Hyperbolas
 
@@ -4211,13 +4229,12 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Completion condition:** the definition and membership statement are
   exported by [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
   and build. Learner proofs may remain open.
-- **Evidence:** [Parabola.lean](Aim/Geometry/AnalyticGeometry/ConicSections/Parabola.lean) defines `parabola`, the
-  points equidistant from a focus and a directrix, with `mem_parabola_iff`,
-  and the standard equations `verticalParabola` (`x² = 4 p y`) and
-  `horizontalParabola` (`y² = 4 p x`). The distance from a point to a line,
-  `pointLineDistance`, was added to
-  [LineDistances.lean](Aim/Geometry/AnalyticGeometry/Lines/LineDistances.lean) for
-  it. `lake build` passes; all 12 statements of the file are open. See GEO-005.
+- **Evidence:** [Circle.lean](Aim/Geometry/AnalyticGeometry/ConicSections/Circle.lean) defines `circle c r`, the
+  points at distance `r` from `c`, with `mem_circle_iff`, the standard
+  equation `standardCircle h k r` and the general form `generalCircle d e f`.
+  `circleGraph` gives the full relation. The functions `upperSemicircle`
+  and `lowerSemicircle` use the horizontal diameter as their domain.
+  The graph, range and metric equivalences are exercises. See GEO-005.
 
 ## GEO-004 — Planes and hyperplanes
 
@@ -4263,11 +4280,18 @@ Listing an item does not authorize work on it in an unrelated task.
   and builds. Learner proofs may remain open.
 - **Evidence:**
   - [SecondDegreeEquation.lean](Aim/Algebra/SecondDegreeEquation.lean):
-    `secondDegree a b c d e f x y`, over a commutative ring, exported by
+    `secondDegree a b c d e f x y` uses only one, addition and multiplication, exported by
     [AlgebraAggregator](Aim/Algebra/AlgebraAggregator.lean).
   - [ConicSections.lean](Aim/Geometry/AnalyticGeometry/ConicSections/ConicSections.lean): `generalConic`,
     `conicDiscriminant` (`b² - 4ac`), the three types `IsEllipticType`,
     `IsParabolicType` and `IsHyperbolicType`, and `swapCoordinates`.
+  - [ConicGraphs.lean](Aim/Geometry/AnalyticGeometry/ConicSections/ConicGraphs.lean)
+    supplies `generalConicGraph`, the inverse graph interpretation of
+    coordinate swapping and the two halves of a graph cut by a horizontal
+    line. GEO-001 and GEO-003 use `Function.ofGraph` on these halves.
+    [SquareRoot.lean](Aim/Borrowed/SquareRoot.lean) isolates
+    `HasNonnegSquareRoots` so the branch functions need no completeness
+    assumption. Complete ordered fields use the existing borrowed theorem.
   - [Ellipse.lean](Aim/Geometry/AnalyticGeometry/ConicSections/Ellipse.lean): `ellipse f₁ f₂ a`, the points whose
     distances from two foci have the sum `2 a`, and `standardEllipse a b`
     (`x² / a² + y² / b² = 1`). The equation with the coordinates swapped is
@@ -4275,15 +4299,19 @@ Listing an item does not authorize work on it in an unrelated task.
   - Each curve file states that the definition by distances is the standard
     equation, what swapping the coordinates gives, the equation as a
     `generalConic`, and its type by the discriminant.
-  - `lake build` (417 jobs) and `python scripts/check_conventions.py`
-    (450 files) pass. The new files hold 51 open statements (47 when written, four more with the predicates below); five more were
+  - Corrected the quadratic coefficients in
+    [verticalHyperbola_eq_generalConic](Aim/Geometry/AnalyticGeometry/ConicSections/Hyperbola.lean).
+    For `y² / a² - x² / b² = 1`, the coefficients of `x²` and `y²` are
+    `-a²` and `b²`. The proof remains an exercise.
+  - At the original build, `lake build` (417 jobs) and `python scripts/check_conventions.py`
+    (450 files) passed. The new files then held 51 open statements (47 when written, four more with the predicates below). Five more were
     added to [StraightLines.lean](Aim/Geometry/AnalyticGeometry/Lines/StraightLines.lean)
     (`isStraightLine_horizontalLine`) and
     [LineDistances.lean](Aim/Geometry/AnalyticGeometry/Lines/LineDistances.lean)
     (`pointLineDistance` and four statements about it). No proof was written.
-- **Choices made by Claude, not decided by the user:** the definitions by
-  distances are over a complete ordered field and the equations over a
-  field; the standard parabola,
+- **Original choices made by Claude:** the definitions by
+  distances are over a complete ordered field. The circle and parabola
+  equations now require only the operations they use. The standard parabola,
   ellipse and hyperbola have the vertex or center at the origin, and a
   shifted one is a `translateBy`; squares are written `x ^ 2` with the
   borrowed power; the names.
@@ -4310,6 +4338,24 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 
+- **Calculus scaffolds:** [Secant](Aim/Analysis/Calculus/SingleVariable/Secant/Secant.lean),
+  [DifferenceEquation](Aim/Analysis/Calculus/DifferenceEquation/DifferenceEquation.lean),
+  [Limit](Aim/Analysis/Calculus/Limit/Limit.lean), and
+  [Derivative](Aim/Analysis/Calculus/Derivative/Derivative.lean) are exported
+  by [CalculusAggregator](Aim/Analysis/Calculus/CalculusAggregator.lean).
+  [LineGraphs.lean](Aim/Geometry/AnalyticGeometry/Lines/LineGraphs.lean)
+  relates the graph and coordinate descriptions of lines. A secant shares
+  two distinct ordered pairs with a graph. For `f : Function A B` over a
+  field, `Function.isSecantOf_iff_exists_secantGraph` characterizes all
+  secants by the interpolants through distinct inputs (Herman 2.1).
+  [PlaneGraph.lean](Aim/Geometry/AnalyticGeometry/PlaneGraph.lean) places
+  real graph points in `R2 R`. The scope `Aim.R2` selects the
+  [Euclidean metric](Aim/Analysis/Euclidean/Euclidean.lean) and its topology.
+  [LineDistances.lean](Aim/Geometry/AnalyticGeometry/Lines/LineDistances.lean)
+  includes the graph-point distance formula and closedness of lines.
+  The statements are learner exercises. The
+  [previous version](Aim/Analysis/Calculus/SingleVariable/Secant/Secant.lean.old)
+  is archived alongside the new file (earlier notes Q671 and Q673).
 - **Calculus divided by the domain of the function (29 December 2026, the
   user's choice "By domain").**
   [SingleVariable/](Aim/Analysis/Calculus/SingleVariable/SingleVariableAggregator.lean)

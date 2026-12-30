@@ -1,0 +1,324 @@
+/-
+Copyright (c) 2026 William Sollers. All rights reserved.
+-/
+import Aim.Geometry.AnalyticGeometry.Lines.StraightLines
+import Aim.Geometry.AnalyticGeometry.PlaneGraph
+import Aim.Relations.Functions.Interface.Function
+import Aim.Algebra.Numerals
+import Aim.Borrowed.Power
+
+/-!
+# Secants
+
+For `f : Function A B`, take two distinct inputs `a` and `b` in `A`. The
+secant is the straight line through the two corresponding points of
+`planeGraph f.graph`. Its slope is the difference quotient
+`(f b - f a) / (b - a)` (Herman, *Calculus Volume 1*, §2.1, equation (2.1),
+p. 126).
+
+The affine interpolant `f.secantFunction a b` has the whole field as both
+source and target. Its values can lie outside `B`. Its graph, viewed in
+the plane by `planeGraph`, is `f.secantLine a b`.
+
+The formulas also make sense at equal inputs. There the numerator vanishes,
+so the slope is zero and the interpolant is constant. Distinct inputs are
+needed to determine a unique line.
+
+The last section specializes these constructions to rules `F → F` with
+`Function.ofLean`.
+-/
+
+namespace Aim
+
+universe u
+
+variable {F : Type u} [SetModel F] [SetModel (F × F)]
+
+namespace Function
+
+variable {A B : Set F} (f : Function A B) (a b : {x : F // x ∈ A})
+
+-- ## Points of the original graph
+
+/-- The point of the graph over the input `a`. -/
+def graphPoint : Vector F 2 :=
+    Vector.mk2 a.val (f.toFun a).val
+
+theorem graphPoint_zero : (f.graphPoint a) 0 = a.val := by
+    sorry
+
+theorem graphPoint_one : (f.graphPoint a) 1 = (f.toFun a).val := by
+    sorry
+
+theorem graphPoint_eq_iff : f.graphPoint a = f.graphPoint b ↔ a = b := by
+    sorry
+
+section
+variable [SetModel (Vector F 2)]
+
+theorem graphPoint_mem_planeGraph : f.graphPoint a ∈ planeGraph f.graph := by
+    sorry
+
+theorem mem_planeGraph_graph_iff (p : Vector F 2) :
+    p ∈ planeGraph f.graph ↔ ∃ x : {x : F // x ∈ A}, p = f.graphPoint x := by
+    sorry
+
+end
+
+-- ## The difference quotient and the affine interpolant
+
+variable [Field F]
+
+/-- Rise divided by run between the graph points over `a` and `b`. -/
+def secantSlope : F :=
+    ((f.toFun b).val - (f.toFun a).val) / (b.val - a.val)
+
+theorem secantSlope_eq_slope :
+    f.secantSlope a b = slope (f.graphPoint a) (f.graphPoint b) := by
+    sorry
+
+theorem secantSlope_comm (a_ne_b : a.val ≠ b.val) :
+    f.secantSlope a b = f.secantSlope b a := by
+    sorry
+
+/-- The affine function through the two graph points, defined on the whole field. -/
+def secantFunction : Function (Set.univ : Set F) (Set.univ : Set F) :=
+    Function.ofLean fun x => (f.toFun a).val + f.secantSlope a b * (x - a.val)
+
+theorem secantFunction_apply (x : F) :
+    f.secantFunction a b x = (f.toFun a).val + f.secantSlope a b * (x - a.val) := by
+    sorry
+
+theorem secantFunction_left :
+    f.secantFunction a b a.val = (f.toFun a).val := by
+    sorry
+
+theorem secantFunction_right (a_ne_b : a.val ≠ b.val) :
+    f.secantFunction a b b.val = (f.toFun b).val := by
+    sorry
+
+theorem secantFunction_comm (a_ne_b : a.val ≠ b.val) :
+    f.secantFunction a b = f.secantFunction b a := by
+    sorry
+
+/-- The affine interpolant is unique when the inputs are distinct. -/
+theorem eq_secantFunction_of_agree (m c : F) (a_ne_b : a.val ≠ b.val)
+    (agree_at_a : m * a.val + c = (f.toFun a).val)
+    (agree_at_b : m * b.val + c = (f.toFun b).val) :
+    Function.ofLean (fun x => m * x + c) = f.secantFunction a b := by
+    sorry
+
+-- ## The graph of the interpolant as a line in the plane
+
+variable [SetModel (Vector F 2)]
+
+/-- The secant line is the plane graph of the affine interpolant. -/
+def secantLine : Set (Vector F 2) :=
+    planeGraph (f.secantFunction a b).graph
+
+theorem secantLine_eq_planeGraph :
+    f.secantLine a b = planeGraph (f.secantFunction a b).graph := by
+    sorry
+
+theorem mem_secantLine_iff (p : Vector F 2) :
+    p ∈ f.secantLine a b ↔ p 1 = f.secantFunction a b (p 0) := by
+    sorry
+
+theorem graphPoint_mem_secantLine (a_ne_b : a.val ≠ b.val) :
+    f.graphPoint a ∈ f.secantLine a b ∧ f.graphPoint b ∈ f.secantLine a b := by
+    sorry
+
+theorem secantLine_eq_pointSlopeLine :
+    f.secantLine a b = pointSlopeLine (f.graphPoint a) (f.secantSlope a b) := by
+    sorry
+
+theorem secantLine_eq_twoPointLine (a_ne_b : a.val ≠ b.val) :
+    f.secantLine a b = twoPointLine (f.graphPoint a) (f.graphPoint b) := by
+    sorry
+
+theorem isStraightLine_secantLine : IsStraightLine (f.secantLine a b) := by
+    sorry
+
+theorem hasSlope_secantLine : HasSlope (f.secantLine a b) (f.secantSlope a b) := by
+    sorry
+
+theorem secantLine_comm (a_ne_b : a.val ≠ b.val) :
+    f.secantLine a b = f.secantLine b a := by
+    sorry
+
+/-- Every straight line through the two distinct graph points is the secant. -/
+theorem eq_secantLine_of_mem (a_ne_b : a.val ≠ b.val) {L : Set (Vector F 2)}
+    (hL : IsStraightLine L) (ha : f.graphPoint a ∈ L) (hb : f.graphPoint b ∈ L) :
+    L = f.secantLine a b := by
+    sorry
+
+end Function
+
+-- ## Rules on the whole field
+
+/-- The graph point of a whole-field rule. -/
+def graphPoint (f : F → F) (a : F) : Vector F 2 :=
+    (Function.ofLean f).graphPoint ⟨a, Set.mem_univ⟩
+
+theorem Function.graphPoint_ofLean (g : F → F) (a : F) :
+    (Function.ofLean g).graphPoint ⟨a, Set.mem_univ⟩ = Aim.graphPoint g a := by
+    sorry
+
+theorem graphPoint_zero (f : F → F) (a : F) :
+    (graphPoint f a) 0 = a := by
+    sorry
+
+theorem graphPoint_one (f : F → F) (a : F) :
+    (graphPoint f a) 1 = f a := by
+    sorry
+
+/-- Two inputs give the same point of the graph only if they are equal. -/
+theorem graphPoint_eq_iff (f : F → F) (a b : F) :
+    graphPoint f a = graphPoint f b ↔ a = b := by
+    sorry
+
+/-- The point `(a, f a)` is a point of the graph of `f`. -/
+theorem graphPoint_mem_planeGraph [SetModel (Vector F 2)] (f : F → F) (a : F) :
+    graphPoint f a ∈ planeGraph (graph f) := by
+    sorry
+
+/-- A point of the graph of `f` is the graph point over its first coordinate. -/
+theorem mem_planeGraph_graph_iff_eq_graphPoint [SetModel (Vector F 2)] (f : F → F) (p : Vector F 2) :
+    p ∈ planeGraph (graph f) ↔ p = graphPoint f (p 0) := by
+    sorry
+
+variable [Field F]
+
+/-- The difference quotient of a whole-field rule. -/
+def secantSlope (f : F → F) (a b : F) : F :=
+    (Function.ofLean f).secantSlope ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩
+
+theorem Function.secantSlope_ofLean (g : F → F) (a b : F) :
+    (Function.ofLean g).secantSlope ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩ =
+        Aim.secantSlope g a b := by
+    sorry
+
+/-- The secant slope is the slope between the two points of the graph. -/
+theorem secantSlope_eq_slope (f : F → F) (a b : F) :
+    secantSlope f a b = slope (graphPoint f a) (graphPoint f b) := by
+    sorry
+
+/-- The order of the two inputs does not matter. -/
+theorem secantSlope_comm (f : F → F) (a b : F) (a_ne_b : a ≠ b) :
+    secantSlope f a b = secantSlope f b a := by
+    sorry
+
+/-- The form with an increment `h`: the second input is `a + h`. -/
+theorem secantSlope_add (f : F → F) (a h : F) :
+    secantSlope f a (a + h) = (f (a + h) - f a) / h := by
+    sorry
+
+/-- Evaluate the interpolant as a rule on the whole field. -/
+def secantFunction (f : F → F) (a b : F) : F → F :=
+    ((Function.ofLean f).secantFunction ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩).toLean
+
+theorem Function.secantFunction_ofLean (g : F → F) (a b : F) :
+    ((Function.ofLean g).secantFunction ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩).toLean =
+        Aim.secantFunction g a b := by
+    sorry
+
+theorem secantFunction_apply (f : F → F) (a b x : F) :
+    secantFunction f a b x = f a + secantSlope f a b * (x - a) := by
+    sorry
+
+/-- The secant agrees with `f` at `a`. -/
+theorem secantFunction_left (f : F → F) (a b : F) :
+    secantFunction f a b a = f a := by
+    sorry
+
+/-- The secant agrees with `f` at `b`. -/
+theorem secantFunction_right (f : F → F) (a b : F) (a_ne_b : a ≠ b) :
+    secantFunction f a b b = f b := by
+    sorry
+
+/-- The order of the two inputs does not matter. -/
+theorem secantFunction_comm (f : F → F) (a b : F) (a_ne_b : a ≠ b) :
+    secantFunction f a b = secantFunction f b a := by
+    sorry
+
+/-- The secant is the only function `x ↦ m x + c` that agrees with `f` at
+`a` and at `b`. -/
+theorem eq_secantFunction_of_agree (f : F → F) (a b m c : F)
+    (a_ne_b : a ≠ b) (agree_at_a : m * a + c = f a) (agree_at_b : m * b + c = f b) :
+    (fun x => m * x + c) = secantFunction f a b := by
+    sorry
+
+section
+variable [SetModel (Vector F 2)]
+
+/-- The secant line of a whole-field rule. -/
+def secantLine (f : F → F) (a b : F) : Set (Vector F 2) :=
+    (Function.ofLean f).secantLine ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩
+
+theorem Function.secantLine_ofLean (g : F → F) (a b : F) :
+    (Function.ofLean g).secantLine ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩ =
+        Aim.secantLine g a b := by
+    sorry
+
+/-- A point is on the secant line when its second coordinate is the value of
+the secant function at its first coordinate. -/
+theorem mem_secantLine_iff (f : F → F) (a b : F) (p : Vector F 2) :
+    p ∈ secantLine f a b ↔ p 1 = secantFunction f a b (p 0) := by
+    sorry
+
+theorem graphPoint_mem_secantLine_left (f : F → F) (a b : F) :
+    graphPoint f a ∈ secantLine f a b := by
+    sorry
+
+theorem graphPoint_mem_secantLine_right (f : F → F) (a b : F) (a_ne_b : a ≠ b) :
+    graphPoint f b ∈ secantLine f a b := by
+    sorry
+
+/-- The order of the two inputs does not matter. -/
+theorem secantLine_comm (f : F → F) (a b : F) (a_ne_b : a ≠ b) :
+    secantLine f a b = secantLine f b a := by
+    sorry
+
+/-- The secant is the line through the two points of the graph. -/
+theorem secantLine_eq_twoPointLine (f : F → F) (a b : F) (a_ne_b : a ≠ b) :
+    secantLine f a b = twoPointLine (graphPoint f a) (graphPoint f b) := by
+    sorry
+
+theorem isStraightLine_secantLine (f : F → F) (a b : F) :
+    IsStraightLine (secantLine f a b) := by
+    sorry
+
+theorem hasSlope_secantLine (f : F → F) (a b : F) :
+    HasSlope (secantLine f a b) (secantSlope f a b) := by
+    sorry
+
+/-- The secant line is the graph of the secant function. -/
+theorem secantLine_eq_planeGraph (f : F → F) (a b : F) :
+    secantLine f a b = planeGraph (graph (secantFunction f a b)) := by
+    sorry
+
+end
+
+-- ## First computations
+
+/-- A constant function has secant slope `0`. -/
+theorem secantSlope_const (c a b : F) :
+    secantSlope (fun _ => c) a b = 0 := by
+    sorry
+
+/-- The function `x ↦ m x + c` has secant slope `m`. -/
+theorem secantSlope_linear (m c a b : F) (a_ne_b : a ≠ b) :
+    secantSlope (fun x => m * x + c) a b = m := by
+    sorry
+
+/-- The function `x ↦ x²` has secant slope `a + b`. -/
+theorem secantSlope_sq (a b : F) (a_ne_b : a ≠ b) :
+    secantSlope (fun x => x ^ 2) a b = a + b := by
+    sorry
+
+/-- The function `x ↦ x²` with an increment `h`: the secant slope is `2 a + h`. -/
+theorem secantSlope_sq_add (a h : F) (h_ne_zero : h ≠ 0) :
+    secantSlope (fun x => x ^ 2) a (a + h) = 2 * a + h := by
+    sorry
+
+end Aim

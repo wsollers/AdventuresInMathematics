@@ -1,4 +1,5 @@
 import Aim.Algebra.Theorems.OrderedField.OrderedFieldAggregator
+import Aim.Borrowed.Power
 
 /-! # Elementary algebra moves and their sign conditions -/
 
@@ -13,6 +14,9 @@ example : (a + b) * (a - b) = a * a - b * b := by aim_algebra
 example (h : a ≠ b) (hc : c ≠ 0) : a * c ≠ b * c := by aim_algebra
 example (h : a ≠ b) : b + c ≠ a + c := by aim_algebra
 example (hc : c ≠ 0) : a / c * c = a := by aim_algebra
+example (ha : a ≠ 0) :
+    a * d ^ 2 + b * d + c = a * (d * d + b / a * d + c / a) := by
+  aim_algebra
 example (h : a = b) : a + c = b + c := by
   add_both_sides c at h
   exact h

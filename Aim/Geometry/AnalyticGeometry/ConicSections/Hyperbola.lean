@@ -134,7 +134,7 @@ theorem horizontalHyperbola_eq_generalConic {F : Type u} [Field F] [SetModel (Ve
 theorem verticalHyperbola_eq_generalConic {F : Type u} [Field F] [SetModel (Vector F 2)]
     (a b : F) (a_ne_zero : a ≠ 0) (b_ne_zero : b ≠ 0) :
     verticalHyperbola a b =
-        generalConic (-(b ^ 2)) 0 (a ^ 2) 0 0 (-(a ^ 2 * b ^ 2)) := by
+        generalConic (-(a ^ 2)) 0 (b ^ 2) 0 0 (-(a ^ 2 * b ^ 2)) := by
     sorry
 
 /-- The equation of a hyperbola has a positive discriminant. -/

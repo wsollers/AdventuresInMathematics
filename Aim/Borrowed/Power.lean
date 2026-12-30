@@ -2,6 +2,7 @@
 Copyright (c) 2026 William Sollers. All rights reserved.
 -/
 import Aim.Algebra.Laws.Operation
+import Aim.Common.AimTactic
 
 /-!
 # Borrowed: powers with an exponent in Lean's `Nat`
@@ -65,5 +66,7 @@ theorem pow_succ {X : Type u} [One X] [Mul X] (x : X) (n : Nat) :
 theorem pow_two {X : Type u} [One X] [Mul X] [IsOneMul X] (x : X) :
     x ^ 2 = x * x := by
   rw [pow_succ, pow_succ, pow_zero, IsOneMul.one_mul]
+
+attribute [aim_product] pow_two
 
 end Aim

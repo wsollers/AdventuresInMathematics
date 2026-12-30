@@ -41,6 +41,16 @@ noncomputable def Vector.euclideanMetric {F : Type u} [SetModel F] [CompleteOrde
 noncomputable def euclideanSpace (F : Type u) [SetModel F] [CompleteOrderedField F] (n : Nat) :
     BundledMetricSpace F := ⟨Rn F n, Vector.euclideanMetric n⟩
 
+namespace R2
+
+/-- Select Euclidean distance and its open-ball topology with `open scoped Aim.R2`. -/
+noncomputable scoped instance euclideanMetricSpace {R : Type u} [SetModel R]
+    [CompleteOrderedField R] [SetModel (R2 R)] [SetModel (Set (R2 R))] :
+    MetricSpace (R2 R) R :=
+  Metric.toMetricSpace (X := R2 R) (euclideanSpace R 2).metric
+
+end R2
+
 theorem euclideanNorm_three_four {F : Type u} [SetModel F] [CompleteOrderedField F] :
     Vector.euclideanNorm (R2.mk (3 : F) 4) = 5 := by sorry
 

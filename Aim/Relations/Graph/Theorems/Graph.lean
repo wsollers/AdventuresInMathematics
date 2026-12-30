@@ -52,7 +52,7 @@ theorem subset_domain_prod_range [SetModel X] [SetModel Y] (G : Graph X Y) :
     rw [Set.mem_prod_iff]
     constructor
     . --
-        rw[Graph.domain]
+        rw [Graph.domain]
         rw [Set.mem_setOf_iff]
         refine ⟨y, hxy⟩
     . --
@@ -70,43 +70,159 @@ theorem subset_prod_iff [SetModel X] [SetModel Y] {G : Graph X Y}
         intro hG
         rw [Set.subset_def] at hG
         rw [Set.subset_def]
-
-        sorry
+        constructor
+        . --
+            intro x hx
+            have gg := Graph.mem_domain_iff.mp hx
+            obtain ⟨y, hxy⟩ := gg
+            have hp := hG (x, y) hxy
+            exact (Set.mem_prod_iff.mp hp).1
+        . --
+            rw [Set.subset_def]
+            intro y hy
+            rw [Graph.mem_range_iff] at hy
+            obtain ⟨x, hxy⟩ := hy
+            have hp := hG (x,y) hxy
+            exact (Set.mem_prod_iff.mp hp).2
     . --
         intro hP
-        sorry
+        rw [Set.subset_def]
+        intro p hp
+        obtain ⟨x, y⟩ := p
+        rw [Set.mem_prod_iff]
+        constructor
+        ·
+            have hx : x ∈ π₁ G := Graph.mem_domain_iff.mpr ⟨y, hp⟩
+            exact Set.subset_def.mp hP.1 x hx
+        ·
+            have hy : y ∈ π₂ G := Graph.mem_range_iff.mpr ⟨x, hp⟩
+            exact Set.subset_def.mp hP.2 y hy
 
 -- Projections of unions, intersections and differences
 
 /-- The domain of a union is the union of the domains. -/
 theorem domain_union [SetModel X] (G H : Graph X Y) :
     π₁ (G ∪ H) = π₁ G ∪ π₁ H := by
-    sorry
+    apply Set.ext
+    intro x
+    constructor
+    . --
+        intro hp1
+        rw [Graph.mem_domain_iff] at hp1
+        rw [Set.mem_union_iff]
+        rw [Graph.mem_domain_iff, Graph.mem_domain_iff]
+        obtain ⟨y, hxy⟩ := hp1
+        rw [Set.mem_union_iff] at hxy
+        rcases hxy with hG | hH
+        . --
+            left
+            exact ⟨y, hG⟩
+        . --
+            right
+            exact ⟨y, hH⟩
+    . --
+        intro hu
+        rw [Graph.mem_domain_iff]
+        rw [Set.mem_union_iff, Graph.mem_domain_iff, Graph.mem_domain_iff] at hu
+        rcases hu with ⟨y, hyG⟩ | ⟨y, hyH⟩
+        · --
+            refine ⟨y, ?_⟩
+            exact Set.mem_union_iff.mpr (Or.inl hyG)
+        . --
+            refine ⟨y, ?_⟩
+            exact Set.mem_union_iff.mpr (Or.inr hyH)
 
 /-- The range of a union is the union of the ranges. -/
 theorem range_union [SetModel Y] (G H : Graph X Y) :
     π₂ (G ∪ H) = π₂ G ∪ π₂ H := by
-    sorry
+    apply Set.ext
+    intro y0
+    constructor
+    . -- [==>
+        intro yGUH
+        rw [Graph.mem_range_iff] at yGUH
+        rw [Set.mem_union_iff]
+        rw [Graph.mem_range_iff]
+        rw [Graph.mem_range_iff]
+        obtain ⟨x, hx⟩ := yGUH
+        rw [Set.mem_union_iff] at hx
+        rcases hx with hxG | hxH
+        . --
+            left
+            exact ⟨x, hxG⟩
+        . --
+            right
+            exact ⟨x, hxH⟩
+    . -- <==]
+        intro yOr
+        rw [Set.mem_union_iff] at yOr
+        rw [Graph.mem_range_iff, Graph.mem_range_iff] at yOr
+        rw [Graph.mem_range_iff]
+        rcases yOr with ⟨x, hxG⟩ | ⟨x, hxH⟩
+        · --
+            refine ⟨x, ?_⟩
+            exact Set.mem_union_iff.mpr (Or.inl hxG)
+        . --
+            refine ⟨x, ?_⟩
+            exact Set.mem_union_iff.mpr (Or.inr hxH)
 
 /-- The domain of an intersection lies in the intersection of the domains. -/
 theorem domain_inter_subset [SetModel X] (G H : Graph X Y) :
     π₁ (G ∩ H) ⊆ π₁ G ∩ π₁ H := by
-    sorry
+    rw [Set.subset_def]
+    intro x hx
+    rw [Graph.mem_domain_iff] at hx
+    obtain ⟨y, hy⟩ := hx
+    rw [Set.mem_inter_iff] at hy
+    obtain ⟨hyG, hyH⟩ := hy
+    rw [Set.mem_inter_iff]
+    constructor
+    . --
+        rw [Graph.mem_domain_iff]
+        exact ⟨y, hyG⟩
+    . --
+        rw [Graph.mem_domain_iff]
+        exact ⟨y, hyH⟩
 
 /-- The range of an intersection lies in the intersection of the ranges. -/
 theorem range_inter_subset [SetModel Y] (G H : Graph X Y) :
     π₂ (G ∩ H) ⊆ π₂ G ∩ π₂ H := by
-    sorry
+    rw [Set.subset_def]
+    intro y hinter
+    rw [Set.mem_inter_iff]
+    rw [Graph.mem_range_iff] at hinter
+    obtain ⟨x, hx⟩ := hinter
+    constructor
+    . --
+        rw [Graph.mem_range_iff]
+        rw [Set.mem_inter_iff] at hx
+        exact ⟨x, hx.1⟩
+    . --
+        rw [Graph.mem_range_iff]
+        rw [Set.mem_inter_iff] at hx
+        exact ⟨x, hx.2⟩
 
 /-- The difference of the domains lies in the domain of the difference. -/
 theorem subset_domain_sdiff [SetModel X] (G H : Graph X Y) :
     π₁ G \ π₁ H ⊆ π₁ (G \ H) := by
-    sorry
+    rw [Set.subset_def]
+    intro x hx
+    obtain ⟨hxG, hxH⟩ := Set.mem_sdiff_iff.mp hx
+    obtain ⟨y, hxy⟩ := Graph.mem_domain_iff.mp hxG
+    refine Graph.mem_domain_iff.mpr ⟨y, Set.mem_sdiff_iff.mpr ⟨hxy, ?_⟩⟩
+    intro hxyH
+    exact hxH (Graph.mem_domain_iff.mpr ⟨y, hxyH⟩)
 
 /-- The difference of the ranges lies in the range of the difference. -/
 theorem subset_range_sdiff [SetModel Y] (G H : Graph X Y) :
     π₂ G \ π₂ H ⊆ π₂ (G \ H) := by
-    sorry
+    rw [Set.subset_def]
+    intro y hy
+    obtain ⟨hyG, hyH⟩ := Set.mem_sdiff_iff.mp hy
+    obtain ⟨x, hxy⟩ := Graph.mem_range_iff.mp hyG
+    refine Graph.mem_range_iff.mpr ⟨x, Set.mem_sdiff_iff.mpr ⟨hxy, ?_⟩⟩
+    intro hxyH
+    exact hyH (Graph.mem_range_iff.mpr ⟨x, hxyH⟩)
 
 -- The symmetry of the product and the inverse of a graph
 
@@ -117,38 +233,122 @@ variable [SetModel (Y × X)]
 /-- The pair `(y, x)` belongs to the inverse exactly when `(x, y)` belongs to `G`. -/
 theorem mem_inverse_iff {G : Graph X Y} {x : X} {y : Y} :
     (y, x) ∈ G.inverse ↔ (x, y) ∈ G := by
-    sorry
+    constructor
+    . --
+        intro hin
+        rw [Graph.inverse] at hin
+        rw [productSymmetry] at hin
+        rw [Set.mem_setOf_iff] at hin
+        rw [Prod.swap] at hin
+        exact hin
+    . --
+        intro hin
+        rw [Graph.inverse]
+        rw [productSymmetry]
+        rw [Set.mem_setOf_iff]
+        rw [Prod.swap]
+        exact hin
 
 /-- Product symmetry carries the pairs of `G` onto the pairs of its inverse. -/
 theorem productSymmetry_mem_inverse_iff {G : Graph X Y} {p : X × Y} :
     productSymmetry p ∈ G.inverse ↔ p ∈ G := by
-    sorry
+    --
+    constructor
+    . --
+        intro hsymm
+        rw [productSymmetry] at hsymm
+        rw [mem_inverse_iff] at hsymm
+        exact hsymm
+    . --
+        intro hp
+        rw [mem_inverse_iff]
+        exact hp
 
 /-- Taking the inverse twice recovers the graph. -/
 theorem inverse_inverse (G : Graph X Y) :
     G.inverse.inverse = G := by
-    sorry
+    apply Set.ext
+    intro x
+    constructor
+    . --
+        intro hinvinv
+        rw [mem_inverse_iff, mem_inverse_iff] at hinvinv
+        exact hinvinv
+    . --
+        intro xg
+        rw [mem_inverse_iff, mem_inverse_iff]
+        exact xg
 
 /-- The domain of the inverse is the range of the original graph. -/
 theorem domain_inverse [SetModel Y] (G : Graph X Y) :
     π₁ G.inverse = π₂ G := by
-    sorry
+    apply Set.ext
+    intro y
+    constructor
+    . --
+        intro hy
+        rw [Graph.inverse] at hy
+        rw [Graph.mem_range_iff]
+        --rw [productSymmetry] at hy
+        rw [Graph.mem_domain_iff] at hy
+        obtain ⟨x, p⟩ := hy
+        rw [Set.mem_setOf_iff] at p
+        --rw [productSymmetry] at p
+        --rw [Prod.swap] at p
+        exact ⟨x, p⟩
+    . --
+        intro hy
+        rw [Graph.inverse]
+        rw [Graph.mem_domain_iff]
+        rw [Graph.mem_range_iff] at hy
+        obtain ⟨x, hx⟩ := hy
+        rw [productSymmetry]
+        exact ⟨x, Graph.mem_inverse_iff.mpr hx⟩
 
 /-- The range of the inverse is the domain of the original graph. -/
 theorem range_inverse [SetModel X] (G : Graph X Y) :
     π₂ G.inverse = π₁ G := by
-    sorry
+    have h := domain_inverse G.inverse
+    rw [inverse_inverse] at h
+    exact h.symm
 
 /-- The inverse of `A ×ˢ B` is `B ×ˢ A`. This holds for all `A` and `B`.
 Bourbaki, *Theory of Sets*, II, §3, no. 2, p. 78. -/
 theorem inverse_prod [SetModel X] [SetModel Y] (A : Set X) (B : Set Y) :
     Graph.inverse (A ×ˢ B) = B ×ˢ A := by
-    sorry
+    apply Set.ext
+    intro p
+    obtain ⟨y, x⟩ := p
+    constructor
+    . --
+        intro hinv
+        rw [mem_inverse_iff] at hinv
+        rw [Set.mem_prod_iff] at hinv
+        rw [Set.mem_prod_iff]
+        exact hinv.symm
+    . --
+        intro hinv
+        rw [Set.mem_prod_iff] at hinv
+        rw [mem_inverse_iff]
+        rw [Set.mem_prod_iff]
+        exact hinv.symm
 
 /-- Taking inverses preserves and reflects inclusion. -/
 theorem inverse_subset_inverse_iff {G H : Graph X Y} :
     G.inverse ⊆ H.inverse ↔ G ⊆ H := by
-    sorry
+    constructor
+    . --
+        intro hsub
+        rw [Set.subset_def] at hsub
+        rw [Set.subset_def]
+        intro pair
+        let ps := Prod.swap pair
+        have gg := hsub ps
+        rw [mem_inverse_iff, mem_inverse_iff] at gg
+        exact gg
+    . --
+        intro hsub
+        sorry
 
 /-- Taking inverses is an order isomorphism between graphs on `X × Y` and
 graphs on `Y × X`. Taking inverses in the other direction undoes it. -/

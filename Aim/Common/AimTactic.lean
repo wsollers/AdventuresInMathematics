@@ -712,6 +712,9 @@ macro "aim_algebra" : tactic =>
     | (try cross_multiply at *) <;>
       (try simp (disch := aim_side_condition) only
         [aim_abs_rule, aim_comparison, ne_eq, aim_order_cancel, aim_factor_cancel, aim_fraction] at *) <;>
+      -- Expose neighbouring factors before product normalization rewrites division.
+      (try simp (disch := aim_side_condition) only
+        [aim_expand, aim_fraction, ← $(Lean.mkIdent `Aim.IsMulAssoc.mul_assoc)] at *) <;>
       (try simp (disch := aim_side_condition) only
         [aim_ring, aim_order_sum, aim_fraction, aim_product, cancelOpposites] at *) <;>
       first | assumption | rfl | ac_rfl | exact Eq.symm (by assumption)

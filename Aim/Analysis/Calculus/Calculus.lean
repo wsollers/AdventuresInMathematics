@@ -4,6 +4,7 @@ Copyright (c) 2026 William Sollers. All rights reserved.
 import Aim.Algebra.Structures.Field
 import Aim.Algebra.Arithmetic.Division.Field
 import Aim.Algebra.Numerals
+import Aim.Algebra.Tactics
 import Aim.Borrowed.Power
 import Aim.Borrowed.SquareRoot
 import Aim.NumberSystems.NaturalNumbers.Theorems.Exponentiation
@@ -25,13 +26,10 @@ What the imports give:
 | `Aim/Algebra/Structures/Field.lean` | `Field`, `OrderedField`, `CompleteOrderedField`, `a - b`, `a / b`, `abs` |
 | `Aim/Algebra/Arithmetic/Division/Field.lean` | the lemmas of a field, with those of `Arithmetic/Division/Basic.lean` and `Arithmetic/Multiplication/Basic.lean` (`mul_div_cancel_left₀`, `mul_div_cancel₀`, `add_mul`) |
 | `Aim/Algebra/Numerals.lean` | the literals `2`, `3`, ... in a field |
+| `Aim/Algebra/Tactics.lean` | `nth_rw`, `push_neg`, `aim_algebra`, `expand_products`, and the registered algebra rules |
 | `Aim/Borrowed/Power.lean` | `x ^ 2` for `x` in a field, the exponent in Lean's `Nat`; `pow_zero`, `pow_succ`, `pow_two` |
 | `Aim/Borrowed/SquareRoot.lean` | `sqrtNonneg` and `sqrtNonneg_spec` |
 | `NaturalNumbers/Theorems/Exponentiation.lean` | a system of natural numbers `N` with `+`, `*` and `^`, and their theorems under `NaturalNumbers.` |
-
-Not imported: the theorems of an ordered field
-(`Aim/Algebra/Theorems/OrderedField/`) and of the absolute value
-(`Aim/Algebra/Arithmetic/AbsoluteValue/AbsoluteValue.lean`).
 
 Two theorems named `pow_two` are in reach. `pow_two` is the borrowed one,
 for `x ^ 2` in a field. `NaturalNumbers.pow_two` is for `a ^ (2 : N)`.
@@ -47,8 +45,9 @@ def quadratic {F : Type u} [Field F] (a b c x : F) : F :=
 
 theorem quadratic_eq_mul_monic {F : Type u} [Field F] (a b c x : F) (ha : a ≠ 0) :
     quadratic a b c x = a * (x * x + b / a * x + c / a) := by
+  rw [quadratic]
+  aim_algebra
 
-  sorry
 
 
 

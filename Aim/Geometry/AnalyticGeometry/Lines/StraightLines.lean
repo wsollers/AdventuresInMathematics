@@ -37,7 +37,8 @@ def IsStraightLine (L : Set (Vector F 2)) : Prop :=
 -- ## Other forms
 
 /-- Slope-intercept form `y = m x + b`, with slope `m` and y-intercept `b`. -/
-def slopeInterceptLine (m b : F) : Set (Vector F 2) :=
+def slopeInterceptLine {X : Type u} [Mul X] [Add X] [SetModel (Vector X 2)]
+    (m b : X) : Set (Vector X 2) :=
   {p | p 1 = m * p 0 + b}
 
 /-- Point-slope form `y - y₁ = m (x - x₁)` through `p = (x₁, y₁)`. -/
@@ -55,7 +56,7 @@ def interceptLine (a b : F) : Set (Vector F 2) :=
   {p | p 0 / a + p 1 / b = 1}
 
 /-- The vertical line `x = c`. -/
-def verticalLine (c : F) : Set (Vector F 2) :=
+def verticalLine {X : Type u} [SetModel (Vector X 2)] (c : X) : Set (Vector X 2) :=
   {p | p 0 = c}
 
 /-- The horizontal line `y = c`. -/
@@ -75,8 +76,9 @@ def slope (p q : Vector F 2) : F :=
   (q 1 - p 1) / (q 0 - p 0)
 
 /-- The line `L` has slope `m` if its equation is `y = m x + b` for some `b`. -/
-def HasSlope (L : Set (Vector F 2)) (m : F) : Prop :=
-  ∃ b : F, L = slopeInterceptLine m b
+def HasSlope {X : Type u} [Mul X] [Add X] [SetModel (Vector X 2)]
+    (L : Set (Vector X 2)) (m : X) : Prop :=
+  ∃ b : X, L = slopeInterceptLine m b
 
 /-- Parallel lines in the plane have no point in common. Coincident lines
 are excluded. -/
@@ -90,7 +92,8 @@ theorem mem_generalLine_iff (a b c : F) (p : Vector F 2) :
   unfold generalLine
   exact Set.mem_setOf_iff
 
-theorem mem_slopeInterceptLine_iff (m b : F) (p : Vector F 2) :
+theorem mem_slopeInterceptLine_iff {X : Type u} [Mul X] [Add X] [SetModel (Vector X 2)]
+    (m b : X) (p : Vector X 2) :
     p ∈ slopeInterceptLine m b ↔ p 1 = m * p 0 + b := by
   constructor
   . --
@@ -115,7 +118,7 @@ theorem mem_interceptLine_iff (a b : F) (p : Vector F 2) :
     p ∈ interceptLine a b ↔ p 0 / a + p 1 / b = 1 := by
   sorry
 
-theorem mem_verticalLine_iff (c : F) (p : Vector F 2) :
+theorem mem_verticalLine_iff {X : Type u} [SetModel (Vector X 2)] (c : X) (p : Vector X 2) :
     p ∈ verticalLine c ↔ p 0 = c := by
   sorry
 
