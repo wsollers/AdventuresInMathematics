@@ -34012,3 +34012,45 @@ AnalyticGeometry aggregator, and his uncommitted
 
 **Status.** Done. GEO-004, planes and hyperplanes, is still planned; the
 folder only waits for it.
+
+### Q668. What to do about the three secant changes and the proof arguments (29 December 2026)
+
+**The question.** "what do we do about this", with the answer of Q666 pasted
+back.
+
+**Counted first.** Under `Aim/Geometry/AnalyticGeometry/`:
+
+- 15 definitions carry a proof argument that the definition does not use
+  (its name starts with `_`): six in `Lines/` (`generalLine`, `twoPointLine`,
+  `interceptLine`, `parametricLine`, `slope`, `perpendicularBisector`) and
+  nine in `ConicSections/`. Q666 said ten for the conics; it is nine.
+- Two definitions use their proof: `lineDistance` and `pointLineDistance`
+  need the line to be nonempty. `parabola` passes its directrix proof on to
+  `pointLineDistance`.
+- 95 statements. One is proved, `mem_generalLine_iff`, and its proof does
+  not mention the proof argument. One is started,
+  `mem_slopeInterceptLine_iff`, on a definition with no proof argument. The
+  other 93 are open. So removing the arguments breaks no proof.
+
+**The recommendation.**
+
+1. **Remove the 15 unused proof arguments now.** The side condition becomes
+   a hypothesis of each theorem that needs it. `IsStraightLine L` becomes
+   "there are `a`, `b`, `c` with `a ≠ 0 ∨ b ≠ 0` and `L = generalLine a b c`".
+   The three used proofs stay. Now is the cheapest day for it: every proof
+   written later would be written against the argument.
+2. **Rewrite `Secant.lean` in the form of Q666.** A plain rule `f : F → F`;
+   `secantSlope f a b` defined as `(f b - f a) / (b - a)`; `secantLine` as
+   `pointSlopeLine (graphPoint f a) (secantSlope f a b)`; the statements of
+   Q664 with `a ≠ b` as a hypothesis, and the increment form. The proved
+   private lemma of the present file, that two points of a function graph
+   with the same first coordinate are equal, moves to the function graphs as
+   a public theorem with its proof.
+3. **Leave the `Function A B` version until a domain matters** (`1 / x`,
+   the square root). It is then a second definition and one joining theorem.
+
+**Who writes.** Step 1 changes signatures and no proof, which is structure.
+Step 2 is definitions and open statements. Neither is done: both wait for
+his word.
+
+**Status.** Recommended, not decided. Nothing under `Aim/` is changed.
