@@ -34492,3 +34492,72 @@ is a vertical line or `planeGraph (graph (fun x => m * x + b))`.
 - No subspace and no dimension, so the coset view cannot be stated.
 
 **Status.** An opinion and a tested sketch. Nothing changed in `Aim/`.
+
+### Q678. Single-variable definitions, reduction theorems, and how to divide Calculus (29 December 2026)
+
+**The question.** "We are bumping up against single variable simplifications
+and multivariable realities." With a pasted answer from another AI on secants
+of surfaces, hyperplanes and Bourbaki. His proposal: define the
+single-variable notions, then a theorem that each equals the multivariable
+one reduced in dimension. "We need the single variable ones because all the
+calc 1 books will have them. We may just want to separate Calculus into
+CalculusofR2 and Calculus of R3+. Opinions?"
+
+**Checked in the library.** Bourbaki, *Algebra*, chapter II, §9, no. 3
+"Affine linear varieties", pp. 327–328 (PDF 351–352): "The linear varieties
+of dimension 0 are the points of E; those of dimension 1 (resp. 2) are called
+lines (resp. planes)"; a nonzero vector of the direction of a line is "a
+direction vector"; "a linear variety of codimension 1 in E is called an
+(affine) hyperplane". The pasted summary agrees on these. It differs on one
+point: it says a linear variety is nonempty, and Bourbaki says "The empty set
+is a linear variety". The word "secant" does not occur in the six Bourbaki
+books of the library.
+
+**Opinion on the first part: yes.** Define each single-variable notion in the
+form of the Calc 1 book, and state a theorem that joins it to the general
+one. The secant file did this today with `Function.secantSlope_ofLean`.
+
+**The reductions are of three kinds, and the third is not a reduction.**
+
+| Kind | Example |
+|---|---|
+| The same object with fewer coordinates | a hyperplane of the plane is a line; the tangent hyperplane with one variable is the tangent line |
+| The same up to a named correspondence | the derivative is a number `f′(a)` with one variable and a linear map with several; the map is `h ↦ f′(a) h` |
+| Only with one variable | the difference quotient `(f b − f a) / (b − a)` |
+
+The difference quotient divides by `b − a`. With one variable that is an
+element of the field. With several it is a vector, and there is no division
+by a vector. That is why the derivative with several variables is defined by
+the best linear approximation and not by a quotient. So Calc 1 is not the
+case `n = 1` of a general theory. The theorems for several variables are
+proved by restricting to a line and using the theorem for one variable.
+
+**What decides is the domain.** The quotient needs the domain to be the
+field. The values may be in any vector space. Compiled outside `Aim/`:
+`secantVector f a b = (b − a)⁻¹ • (f b − f a)` for `f : F → V`, and the Calc 1
+slope is the second coordinate of the secant vector of `x ↦ (x, f x)`; the
+first coordinate is `1`.
+
+**Opinion on the second part: divide, but not by `R2` and `R3`.** The plane
+is where the graph of a function of one variable is drawn. It is not what the
+function is defined on. The division that follows the mathematics and the
+books:
+
+| Part | Functions | Books |
+|---|---|---|
+| one variable | `F → F` | Herman 1, Stewart 1–11, Spivak, Apostol I 1–11 |
+| curves | `F → V` | Stewart 13, Apostol I 14 |
+| several variables | `V → W` | Stewart 14–16, Zorich 8, Apostol II |
+
+A function of two variables has its graph in space, so "calculus of `R3`"
+would hold both curves in space and surfaces, which are different subjects.
+
+**On `Graph`.** The graph of `f : V → F` is a `Graph V F`, pairs `(x, y)`
+with `x` in `V`. So the graph view goes on to several variables with no
+change. `Graph F F` is the case of one variable.
+
+**Not to do now.** The folders `Limit/`, `Derivative/` and
+`DifferenceEquation/` are his and hold no declarations. Nothing for curves or
+several variables should be written ahead of the study.
+
+**Status.** An opinion. Nothing decided, nothing changed in `Aim/`.
