@@ -215,5 +215,18 @@ theorem Bijective.image_preimage_inverse (h : G.Bijective) :
 
 end FunctionGraphs
 
+section SingleValued
+
+/-- In a single-valued graph, two pairs with the same first coordinate are
+equal: an input has one output. -/
+theorem SingleValued.eq_of_fst_eq (G_singleValued : G.SingleValued) {p q : X × Y}
+    (p_mem_G : p ∈ G) (q_mem_G : q ∈ G) (fst_eq : p.1 = q.1) : p = q := by
+    have q_mem : (p.1, q.2) ∈ G := by
+        simpa only [fst_eq] using q_mem_G
+    have snd_eq := G_singleValued p.1 p.2 q.2 p_mem_G q_mem
+    exact Prod.ext fst_eq snd_eq
+
+end SingleValued
+
 end Graph
 end Aim

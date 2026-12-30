@@ -34140,3 +34140,57 @@ compile outside `Aim/` with open proofs: the value at `a`, the value at `b`,
 symmetry, membership in `secantLine`, and uniqueness.
 
 **Status.** An opinion. Nothing decided; `Secant.lean` is not rewritten.
+
+### Q671. The secant file rewritten for a rule on the whole field (29 December 2026)
+
+**The request.** "Whole field first", chosen after Q670: rewrite `Secant.lean`
+for `f : F → F`, with the function and set forms, proofs open.
+
+**What the file has now.**
+[Secant.lean](../../Analysis/Calculus/Secant/Secant.lean), 4 definitions and
+22 open statements. Source: Herman, *Calculus Volume 1*, section 2.1,
+Definition and equation (2.1), p. 126.
+
+| Definition | Is |
+|---|---|
+| `graphPoint f a` | the point `Vector.mk2 a (f a)` |
+| `secantSlope f a b` | `(f b - f a) / (b - a)`, the book's formula |
+| `secantFunction f a b` | `fun x => f a + secantSlope f a b * (x - a)` |
+| `secantLine f a b` | `pointSlopeLine (graphPoint f a) (secantSlope f a b)` |
+
+No definition takes a proof. The statements, by group:
+
+- the coordinates of `graphPoint`, and `graphPoint f a = graphPoint f b ↔ a = b`;
+- `secantSlope` is `slope` of the two graph points; the order of the inputs;
+  the form with an increment, `secantSlope f a (a + h) = (f (a + h) - f a) / h`;
+- `secantFunction` agrees with `f` at `a` and at `b`; the order of the inputs;
+  it is the only function `x ↦ m x + c` that agrees with `f` at both;
+- `p ∈ secantLine f a b ↔ p 1 = secantFunction f a b (p 0)`; both graph
+  points are on it; it is the `twoPointLine` of the two graph points; it is a
+  straight line with slope `secantSlope f a b`;
+- four first computations: a constant, `x ↦ m x + c`, `x ↦ x ^ 2` between
+  `a` and `b` (slope `a + b`), and `x ↦ x ^ 2` with an increment (slope
+  `2 a + h`).
+
+**Which statements have `a ≠ b`.** Only those that are false or need a case
+split without it: the three "order of the inputs" statements,
+`secantFunction_right`, `graphPoint_mem_secantLine_right`,
+`secantLine_eq_twoPointLine`, the uniqueness statement, and the computations
+for `m x + c` and `x ^ 2`. The others hold for every `a` and `b`.
+
+**The proved lemma of the old file.** It said that two different points of a
+function graph have different first coordinates. It is now
+`Graph.SingleValued.eq_of_fst_eq` in
+[FunctionGraph.lean](../../Relations/Graph/Theorems/FunctionGraph.lean): in a
+single-valued graph, two pairs with the same first coordinate are equal. The
+proof is the old one without its first and last step, which only turned the
+statement round. It is stated for any `X` and `Y`.
+
+**Checked.** `lake build` passes (420 jobs) with no warning in the file, and
+`python scripts/check_conventions.py` passes (453 files).
+
+**Not written.** The secant of a `Function A B` on a domain, and the theorem
+joining it to this one. The map between pairs and points of the plane (Q663),
+so "the graph of `secantFunction` is `secantLine`" is stated by coordinates.
+
+**Status.** Done as asked.
