@@ -20,6 +20,7 @@ import Aim.Algebra.Structures.OrderedFieldPresentations
 import Aim.Algebra.Structures.VectorSpace
 import Aim.Algebra.Numerals
 import Aim.Algebra.Divisibility
+import Aim.Algebra.SecondDegreeEquation
 import Aim.Algebra.Arithmetic.ArithmeticAggregator
 import Aim.Algebra.Arithmetic.Subtraction.Basic
 import Aim.Algebra.Arithmetic.Division.Basic
@@ -93,6 +94,11 @@ Outside these folders:
   and `Even` and `Odd`. The laws of `∣` are in
   `Theorems/Divisibility.lean`, each stated for the lowest structure that
   has the laws it uses.
+* `SecondDegreeEquation.lean`: `secondDegree`, the left side of the
+  general second-degree equation `a x² + b x y + c y² + d x + e y + f = 0`
+  in two variables. The conic sections of
+  `Aim/Geometry/AnalyticGeometry/ConicSections/` are its sets of solutions.
+  It writes the squares with the borrowed power of `Aim/Borrowed/Power.lean`.
 * `Archimedean.lean`: the cast `natCast` from the natural numbers, and the
   Archimedean property. It is the one file that imports a number system.
 * `Sums/Finite.lean`: `finSum`, the sum of the values of a function on

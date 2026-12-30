@@ -57,6 +57,34 @@ theorem lineDistance_verticalLine (a b : R) :
       (isStraightLine_verticalLine a) (isStraightLine_verticalLine b) = abs (a - b) := by
   sorry
 
+-- ## Distance from a point to a line
+
+/-- The Euclidean distance from the point `p` to the line `L`: the least
+distance from `p` to a point of `L`. -/
+noncomputable def pointLineDistance (p : R2 R) (L : Set (R2 R)) (hL : IsStraightLine L) : R :=
+  letI : MetricSpace (R2 R) R := (Vector.euclideanMetric (F := R) 2).toMetricSpace
+  MetricSpace.pointDistance p L hL.nonempty
+
+/-- The distance is zero exactly for the points of the line. -/
+theorem pointLineDistance_eq_zero_iff (p : R2 R) (L : Set (R2 R)) (hL : IsStraightLine L) :
+    pointLineDistance p L hL = 0 ↔ p ∈ L := by
+  sorry
+
+/-- The distance from `(x, y)` to `a x + b y + c = 0` is
+`|a x + b y + c| / √(a² + b²)`. -/
+theorem pointLineDistance_generalLine (p : R2 R) (a b c : R) (hab : a ≠ 0 ∨ b ≠ 0) :
+    pointLineDistance p (generalLine a b c hab) (isStraightLine_generalLine a b c hab) =
+      abs (a * p 0 + b * p 1 + c) / Vector.euclideanNorm (R2.mk a b) := by
+  sorry
+
+theorem pointLineDistance_verticalLine (p : R2 R) (c : R) :
+    pointLineDistance p (verticalLine c) (isStraightLine_verticalLine c) = abs (p 0 - c) := by
+  sorry
+
+theorem pointLineDistance_horizontalLine (p : R2 R) (c : R) :
+    pointLineDistance p (horizontalLine c) (isStraightLine_horizontalLine c) = abs (p 1 - c) := by
+  sorry
+
 end
 
 -- ## The line of points equidistant from two points

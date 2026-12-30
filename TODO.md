@@ -4180,27 +4180,44 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## GEO-001 — Parabolas
 
-- **Status:** planned.
+- **Status:** done (29 December 2026).
 - **Scope:** define parabolas as sets of points in the coordinate plane.
 - **Completion condition:** the definition and membership statement are
   exported by [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
   and build. Learner proofs may remain open.
+- **Evidence:** [Circle.lean](Aim/Geometry/AnalyticGeometry/ConicSections/Circle.lean) defines `circle c r`, the
+  points at distance `r` from `c`, with `mem_circle_iff`, the standard
+  equation `standardCircle h k r` and the general form `generalCircle d e f`.
+  `lake build` passes; all 8 statements of the file are open. See GEO-005.
 
 ## GEO-002 — Hyperbolas
 
-- **Status:** planned.
+- **Status:** done (29 December 2026).
 - **Scope:** define hyperbolas as sets of points in the coordinate plane.
 - **Completion condition:** the definition and membership statement are
   exported by [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
   and build. Learner proofs may remain open.
+- **Evidence:** [Hyperbola.lean](Aim/Geometry/AnalyticGeometry/ConicSections/Hyperbola.lean) defines `hyperbola`,
+  the points whose distances from two foci differ by `2 a`, with
+  `mem_hyperbola_iff`, and the standard equations `horizontalHyperbola`
+  (`x² / a² - y² / b² = 1`) and `verticalHyperbola` (`y² / a² - x² / b² = 1`).
+  `lake build` passes; all 10 statements of the file are open. Asymptotes
+  are not stated. See GEO-005.
 
 ## GEO-003 — Circles
 
-- **Status:** planned.
+- **Status:** done (29 December 2026).
 - **Scope:** define circles in the coordinate plane using a center and radius.
 - **Completion condition:** the definition and membership statement are
   exported by [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
   and build. Learner proofs may remain open.
+- **Evidence:** [Parabola.lean](Aim/Geometry/AnalyticGeometry/ConicSections/Parabola.lean) defines `parabola`, the
+  points equidistant from a focus and a directrix, with `mem_parabola_iff`,
+  and the standard equations `verticalParabola` (`x² = 4 p y`) and
+  `horizontalParabola` (`y² = 4 p x`). The distance from a point to a line,
+  `pointLineDistance`, was added to
+  [LineDistances.lean](Aim/Geometry/AnalyticGeometry/LineDistances.lean) for
+  it. `lake build` passes; all 11 statements of the file are open. See GEO-005.
 
 ## GEO-004 — Planes and hyperplanes
 
@@ -4210,6 +4227,59 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Completion condition:** [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
   exports both definitions and their membership statements, and builds.
   The definitions agree in dimension three. Learner proofs may remain open.
+
+## GEO-005 — The conic sections folder, ellipses, and the general second-degree equation
+
+- **Status:** done (29 December 2026).
+- **Requested by the user (29 December 2026):** "We need to include the
+  AnalyticGeometry/ConicSections/ containing ConicSections.lean (contains
+  common things like discriminant) Circle.lean, Parabola.lean, Ellipse.lean,
+  Hyperbola.lean each should contain it's def ie for circle 'Set of all
+  points equidistant' etc... as well as their standard equation. We may want
+  to consider the equationas as well with the coordinates swapped. Algebra
+  (somewhere in there should have the General Second Degree equation
+  Ax^2 ...".
+- **Scope:** the folder [ConicSections](Aim/Geometry/AnalyticGeometry/ConicSections/ConicSectionsAggregator.lean)
+  with the shared file and one file for each curve, and the second-degree
+  expression in Algebra. GEO-001, GEO-002 and GEO-003 are the parabola, the
+  hyperbola and the circle.
+- **Completion condition:** each curve has its definition by distances, its
+  standard equation, a statement that the two agree, and a statement for the
+  coordinates swapped; the general second-degree equation and its
+  discriminant are defined; the folder is exported by
+  [AnalyticGeometry](Aim/Geometry/AnalyticGeometry/AnalyticGeometryAggregator.lean)
+  and builds. Learner proofs may remain open.
+- **Evidence:**
+  - [SecondDegreeEquation.lean](Aim/Algebra/SecondDegreeEquation.lean):
+    `secondDegree a b c d e f x y`, over a commutative ring, exported by
+    [AlgebraAggregator](Aim/Algebra/AlgebraAggregator.lean).
+  - [ConicSections.lean](Aim/Geometry/AnalyticGeometry/ConicSections/ConicSections.lean): `generalConic`,
+    `conicDiscriminant` (`b² - 4ac`), the three types `IsEllipticType`,
+    `IsParabolicType` and `IsHyperbolicType`, and `swapCoordinates`.
+  - [Ellipse.lean](Aim/Geometry/AnalyticGeometry/ConicSections/Ellipse.lean): `ellipse f₁ f₂ a`, the points whose
+    distances from two foci have the sum `2 a`, and `standardEllipse a b`
+    (`x² / a² + y² / b² = 1`). The equation with the coordinates swapped is
+    `standardEllipse b a`.
+  - Each curve file states that the definition by distances is the standard
+    equation, what swapping the coordinates gives, the equation as a
+    `generalConic`, and its type by the discriminant.
+  - `lake build` (417 jobs) and `python scripts/check_conventions.py`
+    (450 files) pass. The new files hold 47 open statements; five more were
+    added to [StraightLines.lean](Aim/Geometry/AnalyticGeometry/StraightLines.lean)
+    (`isStraightLine_horizontalLine`) and
+    [LineDistances.lean](Aim/Geometry/AnalyticGeometry/LineDistances.lean)
+    (`pointLineDistance` and four statements about it). No proof was written.
+- **Choices made by Claude, not decided by the user:** the definitions by
+  distances are over a complete ordered field and the equations over a
+  field; the side conditions (`0 < r`, the focus not on the directrix,
+  `2 a` against the distance between the foci, `a ≠ 0`, `b ≠ 0`) are proof
+  arguments of the definitions, as in `twoPointLine`; the standard parabola,
+  ellipse and hyperbola have the vertex or center at the origin, and a
+  shifted one is a `translateBy`; squares are written `x ^ 2` with the
+  borrowed power; the names.
+- **Not included:** asymptotes, eccentricity, the focus and directrix form
+  of the ellipse and hyperbola, rotation of axes, the classification of
+  `generalConic` by its discriminant as a theorem, and the degenerate cases.
 
 ## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 
@@ -5199,7 +5269,7 @@ Listing an item does not authorize work on it in an unrelated task.
   | Function | File | Borrowed as | Used by | Repaid by | Repaid |
   |---|---|---|---|---|---|
   | square root, `sqrtNonneg` | [SquareRoot.lean](Aim/Borrowed/SquareRoot.lean) | the open statement `exists_nonneg_square_root` | [Euclidean.lean](Aim/Analysis/Euclidean/Euclidean.lean) (`Vector.euclideanNorm`) | a proof from completeness | no |
-  | power `x ^ n`, `leanNatPow` | [Power.lean](Aim/Borrowed/Power.lean) | Lean's `Nat` as the type of the exponent; no statement is open | [Calculus.lean](Aim/Analysis/Calculus/Calculus.lean) (imported; one `example`) | exponentiation on the project's natural numbers, the power `x ^ n` with `n : N`, and a theorem that the two powers agree through the cast `↑` | no |
+  | power `x ^ n`, `leanNatPow` | [Power.lean](Aim/Borrowed/Power.lean) | Lean's `Nat` as the type of the exponent; no statement is open | [Calculus.lean](Aim/Analysis/Calculus/Calculus.lean) (imported; one `example`); [SecondDegreeEquation.lean](Aim/Algebra/SecondDegreeEquation.lean) (`secondDegree`) and the files of [ConicSections](Aim/Geometry/AnalyticGeometry/ConicSections/ConicSectionsAggregator.lean) (the squares in the equations) | exponentiation on the project's natural numbers, the power `x ^ n` with `n : N`, and a theorem that the two powers agree through the cast `↑` | no |
 
 - **The second row (the user, 10 December 2026):** "would it be hard to
   borrow power notation? We could work it in N tomorrow and give it back

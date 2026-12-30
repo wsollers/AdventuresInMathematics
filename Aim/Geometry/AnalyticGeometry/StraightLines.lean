@@ -143,6 +143,9 @@ theorem isStraightLine_slopeInterceptLine (m b : F) :
 theorem isStraightLine_verticalLine (c : F) : IsStraightLine (verticalLine c) := by
   sorry
 
+theorem isStraightLine_horizontalLine (c : F) : IsStraightLine (horizontalLine c) := by
+  sorry
+
 theorem generalLine_eq_slopeInterceptLine (a b c : F) (hb : b ≠ 0) :
     generalLine a b c (Or.inr hb) = slopeInterceptLine (-a / b) (-c / b) := by
   sorry

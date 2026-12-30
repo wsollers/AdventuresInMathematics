@@ -33877,3 +33877,55 @@ two planes (Q663).
 
 **Status.** Statements given. `Secant.lean` is unchanged and still has the
 form by graph points.
+
+### Q665. The conic sections folder and the general second-degree equation (29 December 2026)
+
+**The request.** His words: "We need to include the
+AnalyticGeometry/ConicSections/ containing ConicSections.lean (contains common
+things like discriminant) Circle.lean, Parabola.lean, Ellipse.lean,
+Hyperbola.lean each should contain it's def ie for circle 'Set of all points
+equidistant' etc... as well as their standard equation. We may want to
+consider the equationas as well with the coordinates swapped. Algebra
+(somewhere in there should have the General Second Degree equation Ax^2 ...".
+
+**What was written.** Definitions and open statements; no proof.
+
+| File | Definitions |
+|---|---|
+| [SecondDegreeEquation.lean](../../Algebra/SecondDegreeEquation.lean) | `secondDegree a b c d e f x y`, `IsSecondDegree` |
+| [ConicSections.lean](../../Geometry/AnalyticGeometry/ConicSections/ConicSections.lean) | `generalConic`, `conicDiscriminant`, `IsEllipticType`, `IsParabolicType`, `IsHyperbolicType`, `swapCoordinates` |
+| [Circle.lean](../../Geometry/AnalyticGeometry/ConicSections/Circle.lean) | `circle c r`, `standardCircle h k r`, `generalCircle d e f` |
+| [Parabola.lean](../../Geometry/AnalyticGeometry/ConicSections/Parabola.lean) | `parabola focus L`, `verticalParabola p`, `horizontalParabola p` |
+| [Ellipse.lean](../../Geometry/AnalyticGeometry/ConicSections/Ellipse.lean) | `ellipse f₁ f₂ a`, `standardEllipse a b` |
+| [Hyperbola.lean](../../Geometry/AnalyticGeometry/ConicSections/Hyperbola.lean) | `hyperbola f₁ f₂ a`, `horizontalHyperbola a b`, `verticalHyperbola a b` |
+
+Each curve file has the same four kinds of statement: membership, "the
+definition by distances is the standard equation", what swapping the
+coordinates gives, and the equation as a `generalConic` with its type by the
+discriminant.
+
+**Two layers, as with the secant (Q663).** The definition by distances needs
+the square root, so it is over a complete ordered field `R` and uses
+`(euclideanSpace R 2).dist`. The equations need only a field `F`. The theorem
+joining them is where the two layers meet.
+
+**The coordinates swapped.** `swapCoordinates S` is the set of `(x, y)` with
+`(y, x)` in `S`. So `x² = 4 p y` and `y² = 4 p x` are two definitions joined
+by `swapCoordinates_verticalParabola`; likewise the two hyperbolas. The
+ellipse needs one definition: swapping gives `standardEllipse b a`.
+
+**Added to existing files.** `isStraightLine_horizontalLine` in
+`StraightLines.lean`; `pointLineDistance` and four statements in
+`LineDistances.lean`. The parabola needs the distance from a point to a line.
+
+**Checked.** `lake build` passes (417 jobs) and
+`python scripts/check_conventions.py` passes (450 files). 52 statements were
+added, all open.
+
+**Choices that are mine and not his.** The side conditions are proof
+arguments of the definitions, as in `twoPointLine`. The standard parabola,
+ellipse and hyperbola are at the origin. Squares are written `x ^ 2` with the
+borrowed power. The names. They are listed under GEO-005 in `TODO.md`.
+
+**Status.** Done as asked. GEO-001, GEO-002 and GEO-003 are marked done and
+GEO-005 records the folder.
