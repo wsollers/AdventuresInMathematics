@@ -36,13 +36,13 @@ theorem domain_lineFunction {X : Type u} [SetModel X] [SetModel (X × X)]
 
 /-- A horizontal line takes just one value. -/
 theorem range_lineFunction_zero {X : Type u} [SetModel X] [SetModel (X × X)]
-    [Zero X] [Mul X] [Add X] [IsZeroMul X] [IsZeroAdd X] (c : X) :
+    [Field X] (c : X) :
     (lineFunction 0 c).range = {c} := by
     sorry
 
 /-- A nonzero slope allows every output by solving `m * x = y - c`. -/
 theorem range_lineFunction_of_ne_zero {X : Type u} [SetModel X] [SetModel (X × X)]
-    [AddGroup X] [Mul X] [One X] [Inv X] [IsMulAssoc X] [IsOneMul X] [IsMulInvCancel X]
+    [Field X]
     (m c : X) (m_ne_zero : m ≠ 0) :
     (lineFunction m c).range = Set.univ := by
     sorry

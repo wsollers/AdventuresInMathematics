@@ -52,13 +52,13 @@ abbrev secantGraph {F : Type u} [SetModel F] [SetModel (F × F)]
     (f.secantFunction a b).graph
 
 theorem secantFunction_apply {F : Type u} [SetModel F] [SetModel (F × F)]
-    [AddCommGroup F] [Mul F] [Div F] [IsMulAdd F] {A B : Set F} (f : Function A B)
+    [Field F] {A B : Set F} (f : Function A B)
     (a b : {x : F // x ∈ A}) (x : F) :
     f.secantFunction a b x = (f.toFun a).val + f.secantSlope a b * (x - a.val) := by
     sorry
 
 theorem mem_secantGraph_iff {F : Type u} [SetModel F] [SetModel (F × F)]
-    [AddCommGroup F] [Mul F] [Div F] [IsMulAdd F] {A B : Set F} (f : Function A B)
+    [Field F] {A B : Set F} (f : Function A B)
     (a b : {x : F // x ∈ A}) (x y : F) :
     (x, y) ∈ f.secantGraph a b ↔
         y - (f.toFun a).val = f.secantSlope a b * (x - a.val) := by
@@ -78,8 +78,7 @@ theorem domain_secantGraph {F : Type u} [SetModel F] [SetModel (F × F)]
 
 /-- Equal values give a horizontal line, even if the inputs coincide. -/
 theorem range_secantGraph_of_eq {F : Type u} [SetModel F] [SetModel (F × F)]
-    [AddGroup F] [Mul F] [Inv F] [Div F] [IsDivEqMulInv F] [IsZeroMul F]
-    {A B : Set F} (f : Function A B)
+    [Field F] {A B : Set F} (f : Function A B)
     (a b : {x : F // x ∈ A}) (values_eq : f.toFun a = f.toFun b) :
     (f.secantGraph a b).range = {(f.toFun a).val} := by
     sorry
@@ -106,7 +105,7 @@ theorem secantFunction_comm {F : Type u} [SetModel F] [SetModel (F × F)]
 
 /-- The interpolant always passes through the pair over the first input. -/
 theorem left_mem_secantGraph {F : Type u} [SetModel F] [SetModel (F × F)]
-    [AddCommGroup F] [Mul F] [Div F] {A B : Set F} (f : Function A B)
+    [Field F] {A B : Set F} (f : Function A B)
     (a b : {x : F // x ∈ A}) :
     (a.val, (f.toFun a).val) ∈ f.secantGraph a b := by
     sorry
@@ -197,7 +196,7 @@ def secantLine {R : Type u} [SetModel R] [CompleteOrderedField R]
     (Function.ofLean g).secantLine ⟨a, Set.mem_univ⟩ ⟨b, Set.mem_univ⟩
 
 theorem secantSlope_add {F : Type u} [SetModel F] [SetModel (F × F)]
-    [AddCommGroup F] [Div F] (g : F → F) (a h : F) :
+    [Field F] (g : F → F) (a h : F) :
     secantSlope g a (a + h) = (g (a + h) - g a) / h := by
     sorry
 

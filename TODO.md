@@ -4235,6 +4235,8 @@ Listing an item does not authorize work on it in an unrelated task.
   `circleGraph` gives the full relation. The functions `upperSemicircle`
   and `lowerSemicircle` use the horizontal diameter as their domain.
   The graph, range and metric equivalences are exercises. See GEO-005.
+- **Unit circle:** `unitCircle F` specializes `circleGraph 0 0 1` to ordered
+  pairs. The exercise `mem_unitCircle_iff` gives the equation `x² + y² = 1`.
 
 ## GEO-004 — Planes and hyperplanes
 
@@ -4335,6 +4337,37 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Not included:** asymptotes, eccentricity, the focus and directrix form
   of the ellipse and hyperbola, rotation of axes, the classification of
   `generalConic` by its discriminant as a theorem, and the degenerate cases.
+
+## GEO-006 — Hilbert's plane incidence properties
+
+- **Status:** done (statements only).
+- **Scope:** use ordered pairs and `Graph.IsLine` in the coordinate plane over a field.
+- **Completion condition:** Geometry exports exercises on the unique line through
+  two distinct points, two distinct points on each line, and three noncollinear
+  points. No new axioms are assumed.
+- **Evidence:** [PlaneIncidence.lean](Aim/Geometry/Hilbert/PlaneIncidence.lean)
+  builds through `Aim.Geometry.GeometryAggregator`. All three proofs remain open.
+
+## GEO-007 — Revisit field hypotheses for lines and secants over the integers
+
+- **Status:** deferred.
+- **Revisit trigger:** once the [integer construction](#rel-003--equal-sums-and-the-construction-of-the-integers)
+  supplies a ring instance. Use the [ring hierarchy](Aim/Algebra/Structures/Ring.lean)
+  available then, including `CommRing` if that is the integer interface.
+- **Scope:** review the seven statements currently using `Field` in the
+  Cartesian plane. Keep the existing `Graph` and `Function` interfaces.
+  - [LineGraphs.lean](Aim/Geometry/AnalyticGeometry/Lines/LineGraphs.lean)
+    covers `range_lineFunction_zero` and `range_lineFunction_of_ne_zero`.
+    Check the constant case over the integers. For the nonzero case,
+    remember that `x ↦ 2 * x` misses every odd integer.
+  - [Secant.lean](Aim/Analysis/Calculus/SingleVariable/Secant/Secant.lean)
+    covers `secantFunction_apply`, `mem_secantGraph_iff`, `range_secantGraph_of_eq`,
+    `left_mem_secantGraph` and `secantSlope_add`. Distinguish identities for
+    a given slope from steps that require division in the field.
+- **Completion condition:** record the hypothesis decision for each statement,
+  weaken those supported by the ring interface, and explain any retained
+  field assumptions. Check the generalized statements at the integer type
+  and rebuild the geometry and calculus aggregators.
 
 ## ANA-001 — Light metric topology, then analysis, concrete linear algebra and ODE
 

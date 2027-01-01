@@ -68,6 +68,16 @@ theorem mem_circleGraph_iff {F : Type u} [One F] [Add F] [Mul F] [Sub F]
     (x, y) ∈ circleGraph h k r ↔ (x - h) ^ 2 + (y - k) ^ 2 = r ^ 2 := by
     sorry
 
+/-- The unit circle is the circle of radius one centered at the origin.
+Its points are ordered pairs, including both halves of the circle. -/
+def unitCircle (F : Type u) [Zero F] [One F] [Add F] [Mul F] [Sub F]
+    [SetModel (F × F)] : Graph F F :=
+    circleGraph 0 0 1
+
+theorem mem_unitCircle_iff {F : Type u} [CommRing F] [SetModel (F × F)] (x y : F) :
+    (x, y) ∈ unitCircle F ↔ x ^ 2 + y ^ 2 = 1 := by
+    sorry
+
 /-- A circle graph has a center and a positive radius. -/
 def Graph.IsCircle {F : Type u} [Zero F] [One F] [Add F] [Mul F] [Sub F] [LT F]
     [SetModel (F × F)] (G : Graph F F) : Prop :=
