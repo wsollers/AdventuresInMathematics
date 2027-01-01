@@ -34734,3 +34734,45 @@ each one `Set.mem_setOf_iff`), since the rest cite them; then
 `PlaneGraph.lean`, `LineGraphs.lean`, and the four secant calculations.
 
 **Status.** An opinion. Nothing decided, nothing changed in `Aim/` by me.
+
+### Q682. Kinsey's Theorem 9.15: is "connected" enough for the change of base point? (31 December 2026)
+
+**His words.** "Is this a correct statement", with a picture of Theorem 9.15
+of Kinsey, *Topology of Surfaces*, chapter 9 › 9.2, p. 195 (PDF 201), lines
+32 to 38: "Let X be a connected topological space with x, x' ∈ X. Then
+π₁(X, x) ≅ π₁(X, x')."
+
+**The trouble.** The proof begins "Choose a path γ from x to x'". A connected
+space need not have such a path.
+
+**Short answer.** As written, no. The hypothesis has to be *path-connected*,
+or more exactly: x and x' lie in the same path component of X. Kinsey's own
+definition of connected is the open-set one (Definition 3.14, p. 43, PDF 49:
+X "cannot be written as a union of two non-empty disjoint open sets"), and a
+phrase search of the book finds neither "path connected" nor
+"path-connected". So the statement says connected and the proof uses
+path-connected.
+
+**Counterexample.** Let S be the closed topologist's sine curve,
+S = {(t, sin(1/t)) : 0 < t ≤ 1} ∪ ({0} × [−1, 1]), and let X be S with a
+circle C attached at the one point p = (1, sin 1).
+
+1. X is connected: S is the closure of a connected set, C is connected, and
+   they share p.
+2. X has two path components: the segment L = {0} × [−1, 1], and the curve
+   together with C.
+3. At x ∈ L every loop stays in L, which is convex, so π₁(X, x) is trivial.
+4. At x' = p the path component is a half-open arc with a circle at its end,
+   which deformation retracts to C, so π₁(X, x') ≅ ℤ.
+
+**Why the book gets away with it.** Every space the book applies it to is a
+surface, a complex or a manifold. These are locally path-connected, and a
+connected, locally path-connected space is path-connected. So the theorem is
+true for the book's spaces; only the stated hypothesis is too weak.
+
+**A second point.** The isomorphism f([α]) = [γ̄ ∗ α ∗ γ] depends on the
+homotopy class of γ. Two choices of γ differ by an inner automorphism of
+π₁(X, x'). So the groups are isomorphic, but there is no one chosen
+isomorphism unless the group is abelian.
+
+**Status.** Settled. Nothing changed in `Aim/`.
