@@ -618,14 +618,48 @@ second coordinate gives the image of `A`. -/
 theorem image_eq_range_inter_prod [SetModel X] [SetModel Y]
     (G : Graph X Y) (A : Set X) :
     G.image A = π₂ (G ∩ (A ×ˢ Set.univ)) := by
-    sorry
+    apply Set.ext
+    intro y
+    constructor
+    . --
+        intro img
+        rw [mem_image_iff] at img
+        rw [mem_range_iff, ]
+        obtain ⟨x, xA, xG⟩ := img
+        refine ⟨x, ?_⟩
+        rw [Set.mem_inter_iff, Set.mem_prod_iff]
+        exact ⟨xG, xA, Set.mem_univ⟩
+    . --
+        intro pr
+        rw [mem_image_iff]
+        rw [mem_range_iff] at pr
+        obtain ⟨x, hx⟩ := pr
+        rw [Set.mem_inter_iff, Set.mem_prod_iff] at hx
+        exact ⟨x, hx.2.1, hx.1⟩
 
 /-- Restricting the second coordinate to `B` and projecting onto the
 first coordinate gives the preimage of `B`. -/
 theorem preimage_eq_domain_inter_prod [SetModel X] [SetModel Y]
     (G : Graph X Y) (B : Set Y) :
     G.preimage B = π₁ (G ∩ (Set.univ ×ˢ B)) := by
-    sorry
+    apply Set.ext
+    intro x
+    constructor
+    . --
+        intro pre
+        rw [mem_preimage_iff] at pre
+        rw [mem_domain_iff]
+        obtain ⟨y, xyB, xyG⟩ := pre
+        refine ⟨y, ?_⟩
+        rw [Set.mem_inter_iff, Set.mem_prod_iff]
+        refine ⟨xyG, Set.mem_univ, xyB⟩
+    . --
+        intro dom
+        rw [mem_domain_iff] at dom
+        obtain ⟨y, hy⟩ := dom
+        rw [Set.mem_inter_iff, Set.mem_prod_iff] at hy
+        rw [mem_preimage_iff]
+        exact ⟨y, hy.2.2, hy.1⟩
 
 /-- Going forward along `G` and back again recovers every element of `S`,
 provided each element of `S` has an output. Other inputs with the same
@@ -633,7 +667,16 @@ outputs can appear too. In Bourbaki's notation, `S ⊆ G⁻¹(G(S))`.
 *Theory of Sets*, II, §3, no. 3, p. 80. -/
 theorem subset_preimage_image [SetModel X] [SetModel Y] {G : Graph X Y} {S : Set X}
     (hS : S ⊆ G.domain) : S ⊆ G.preimage (G.image S) := by
-    sorry
+    rw [Set.subset_def]
+    intro x hxS
+    rw [mem_preimage_iff]
+    rw [Set.subset_def] at hS
+    have hxD := hS x hxS
+    rw [mem_domain_iff] at hxD
+    obtain ⟨y, hxy⟩ := hxD
+    refine ⟨y, ?_, hxy⟩
+    rw [mem_image_iff]
+    exact ⟨x, hxS, hxy⟩
 
 -- Composition
 
@@ -642,7 +685,7 @@ witnesses both memberships. -/
 theorem mem_comp_iff {Z : Type w} [SetModel (Y × Z)] [SetModel (X × Z)]
     {H : Graph Y Z} {G : Graph X Y} {x : X} {z : Z} :
     (x, z) ∈ H.comp G ↔ ∃ y : Y, (x, y) ∈ G ∧ (y, z) ∈ H := by
-    sorry
+    rw [Graph.comp, Set.mem_setOf_iff]
 
 /-- The image under the composite is obtained by taking the image
 under `G` first and then under `H`. Bourbaki, *Theory of Sets*, II, §3,
@@ -650,27 +693,98 @@ no. 3, Proposition 5, p. 79. -/
 theorem image_comp {Z : Type w} [SetModel (Y × Z)] [SetModel (X × Z)]
     [SetModel X] [SetModel Y] [SetModel Z] (H : Graph Y Z) (G : Graph X Y) (A : Set X) :
     (H.comp G).image A = H.image (G.image A) := by
-    sorry
+    apply Set.ext
+    intro z
+    rw [mem_image_iff]
+    constructor
+    . --
+        intro hz
+        obtain ⟨x, hxA, hxz⟩ := hz
+        rw [mem_comp_iff] at hxz
+        obtain ⟨y, hxy, hyz⟩ := hxz
+        rw [mem_image_iff]
+        refine ⟨y, ?_, hyz⟩
+        rw [mem_image_iff]
+        exact ⟨x, hxA, hxy⟩
+    . --
+        intro hz
+        rw [mem_image_iff] at hz
+        obtain ⟨y, hyGA, hyz⟩ := hz
+        rw [mem_image_iff] at hyGA
+        obtain ⟨x, hxA, hxy⟩ := hyGA
+        refine ⟨x, hxA, ?_⟩
+        rw [mem_comp_iff]
+        exact ⟨y, hxy, hyz⟩
 
 /-- Preimages go back through `H` first and then through `G`. -/
 theorem preimage_comp {Z : Type w} [SetModel (Y × Z)] [SetModel (X × Z)]
     [SetModel X] [SetModel Y] [SetModel Z] (H : Graph Y Z) (G : Graph X Y) (C : Set Z) :
     (H.comp G).preimage C = G.preimage (H.preimage C) := by
-    sorry
+    apply Set.ext
+    intro x
+    rw [mem_preimage_iff]
+    constructor
+    . --
+        intro hx
+        obtain ⟨z, hzC, hxz⟩ := hx
+        rw [mem_comp_iff] at hxz
+        obtain ⟨y, hxy, hyz⟩ := hxz
+        rw [mem_preimage_iff]
+        refine ⟨y, ?_, hxy⟩
+        rw [mem_preimage_iff]
+        exact ⟨z, hzC, hyz⟩
+    . --
+        intro hx
+        rw [mem_preimage_iff] at hx
+        obtain ⟨y, hyHC, hxy⟩ := hx
+        rw [mem_preimage_iff] at hyHC
+        obtain ⟨z, hzC, hyz⟩ := hyHC
+        exact ⟨z, hzC, mem_comp_iff.mpr ⟨y, hxy, hyz⟩⟩
 
 /-- An input of the composite is an input of `G` with some output in the
 domain of `H`. Bourbaki, *Theory of Sets*, II, §3, no. 3, p. 79. -/
 theorem domain_comp {Z : Type w} [SetModel (Y × Z)] [SetModel (X × Z)]
     [SetModel X] [SetModel Y] (H : Graph Y Z) (G : Graph X Y) :
     (H.comp G).domain = G.preimage H.domain := by
-    sorry
+    apply Set.ext
+    intro x
+    rw [mem_domain_iff, mem_preimage_iff]
+    constructor
+    . --
+        intro hx
+        obtain ⟨z, hxz⟩ := hx
+        rw [mem_comp_iff] at hxz
+        obtain ⟨y, hxy, hyz⟩ := hxz
+        exact ⟨y, mem_domain_iff.mpr ⟨z, hyz⟩, hxy⟩
+    . --
+        intro hx
+        obtain ⟨y, hyH, hxy⟩ := hx
+        rw [mem_domain_iff] at hyH
+        obtain ⟨z, hyz⟩ := hyH
+        exact ⟨z, mem_comp_iff.mpr ⟨y, hxy, hyz⟩⟩
 
 /-- The outputs of the composite are the outputs of `H` at elements of the
 range of `G`. Bourbaki, *Theory of Sets*, II, §3, no. 3, p. 79. -/
 theorem range_comp {Z : Type w} [SetModel (Y × Z)] [SetModel (X × Z)]
     [SetModel Y] [SetModel Z] (H : Graph Y Z) (G : Graph X Y) :
     (H.comp G).range = H.image G.range := by
-    sorry
+    apply Set.ext
+    intro z
+    rw [mem_range_iff, mem_image_iff]
+    constructor
+    . --
+        intro hz
+        obtain ⟨x, hxz⟩ := hz
+        rw [mem_comp_iff] at hxz
+        obtain ⟨y, hxy, hyz⟩ := hxz
+        refine ⟨y, ?_, hyz⟩
+        exact mem_range_iff.mpr ⟨x, hxy⟩
+    . --
+        intro hz
+        obtain ⟨y, hyRG, hyz⟩ := hz
+        rw [mem_range_iff] at hyRG
+        obtain ⟨x, hxy⟩ := hyRG
+        exact ⟨x, mem_comp_iff.mpr ⟨y, hxy, hyz⟩⟩
 
 section Restrictions
 
@@ -678,15 +792,40 @@ variable [SetModel X] {A : Set X}
 
 theorem mem_restrict_iff {G : Graph X Y} {x : X} {y : Y} :
     (x, y) ∈ G.restrict A ↔ (x, y) ∈ G ∧ x ∈ A := by
-    sorry
+    rw [Graph.restrict, Set.mem_setOf_iff]
 
 theorem domain_restrict (G : Graph X Y) (A : Set X) :
     (G.restrict A).domain = G.domain ∩ A := by
-    sorry
+    apply Set.ext
+    intro x
+    rw [mem_domain_iff, Set.mem_inter_iff]
+    constructor
+    . --
+        intro hx
+        obtain ⟨y, hy⟩ := hx
+        rw [mem_restrict_iff] at hy
+        exact ⟨mem_domain_iff.mpr ⟨y, hy.1⟩, hy.2⟩
+    . --
+        intro hx
+        rw [mem_domain_iff] at hx
+        obtain ⟨y, hxy⟩ := hx.1
+        exact ⟨y, mem_restrict_iff.mpr ⟨hxy, hx.2⟩⟩
 
 theorem range_restrict [SetModel Y] (G : Graph X Y) (A : Set X) :
     (G.restrict A).range = G.image A := by
-    sorry
+    apply Set.ext
+    intro y
+    rw [mem_range_iff, mem_image_iff]
+    constructor
+    . --
+        intro hy
+        obtain ⟨x, hxy⟩ := hy
+        rw [mem_restrict_iff] at hxy
+        exact ⟨x, hxy.2, hxy.1⟩
+    . --
+        intro hy
+        obtain ⟨x, hxA, hxy⟩ := hy
+        exact ⟨x, mem_restrict_iff.mpr ⟨hxy, hxA⟩⟩
 
 end Restrictions
 
@@ -696,11 +835,38 @@ variable [SetModel (Y × X)] [SetModel (X × X)]
 
 theorem mem_kernel_iff {G : Graph X Y} {a b : X} :
     (a, b) ∈ G.kernel ↔ ∃ y, (a, y) ∈ G ∧ (b, y) ∈ G := by
-    sorry
+    rw [Graph.kernel, mem_comp_iff]
+    constructor
+    . --
+        intro h
+        obtain ⟨y, hay, hyb⟩ := h
+        exact ⟨y, hay, mem_inverse_iff.mp hyb⟩
+    . --
+        intro h
+        obtain ⟨y, hay, hby⟩ := h
+        exact ⟨y, hay, mem_inverse_iff.mpr hby⟩
 
 theorem domain_kernel [SetModel X] (G : Graph X Y) :
     G.kernel.domain = G.domain := by
-    sorry
+    apply Set.ext
+    intro x
+    constructor
+    . --
+        intro hx
+        rw [mem_domain_iff] at hx
+        obtain ⟨b, hxb⟩ := hx
+        rw [mem_kernel_iff] at hxb
+        obtain ⟨y, hxy, -⟩ := hxb
+        rw [mem_domain_iff]
+        exact ⟨y, hxy⟩
+    . --
+        intro hx
+        rw [mem_domain_iff] at hx
+        obtain ⟨y, hxy⟩ := hx
+        rw [mem_domain_iff]
+        refine ⟨x, ?_⟩
+        rw [mem_kernel_iff]
+        exact ⟨y, hxy, hxy⟩
 
 end Kernels
 
