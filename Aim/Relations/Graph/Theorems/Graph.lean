@@ -600,7 +600,18 @@ theorem range_eq_image_univ [SetModel X] [SetModel Y] (G : Graph X Y) :
 /-- The domain is the preimage of the entire output space. -/
 theorem domain_eq_preimage_univ [SetModel X] [SetModel Y] (G : Graph X Y) :
     G.domain = G.preimage Set.univ := by
-    sorry
+    apply Set.ext
+    intro x
+    rw [mem_domain_iff, mem_preimage_iff]
+    constructor
+    . --
+        intro g
+        obtain ⟨y ,hxy⟩ := g
+        exact ⟨y, Set.mem_univ, hxy⟩
+    . --
+        intro g
+        obtain ⟨y, univ, hyx⟩ := g
+        exact ⟨y, hyx⟩
 
 /-- Restricting the first coordinate to `A` and projecting onto the
 second coordinate gives the image of `A`. -/
