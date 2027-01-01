@@ -34854,3 +34854,53 @@ by a path" as the same thing without saying so. For its own spaces they are
 the same (Q682). It is an unstated identification, not a stated convention.
 
 **Status.** Settled. Nothing changed in `Aim/`.
+
+### Q685. Where do directed sets go? (1 January 2027)
+
+**His words.** "Where do directed sets go? I know they are used in topology,
+but I have a book 'Limits, a new approach to real analysis' that uses them
+for limits. I only want set things in set that's why I have order broke out.
+So where would directed sets go? Order theory?"
+
+**Short answer.** Yes, `Aim/OrderTheory/`. A directed set is an ordered set
+with one extra property, in the same way that a totally ordered set is. The
+definition cannot be stated without `≤`, so it is not a set thing. Topology
+and analysis use directed sets and do not define them.
+
+**Why order theory.**
+
+1. The definition uses only a preorder and "has an upper bound". By the
+   split of 11 December 2026, a statement that uses only `≤` and the set
+   operations goes in `Aim/OrderTheory/`.
+2. Bourbaki puts it with ordered sets. Theory of Sets, chapter III › §1,
+   no. 10, p. 145 (PDF 151), lines 12 to 13, Definition 7: "A preordered set
+   E is said to be right directed (resp. left directed) if every subset of
+   two elements of E is bounded above (resp. bounded below)." It sits between
+   bounds and lattices. Bourbaki's name is "right directed".
+3. Mathlib has it in `Mathlib/Order/Directed.lean` (`IsDirected`,
+   `DirectedOn`). Named from memory, not checked this session.
+4. `architecture/lra-coverage-bounds-sets-order.md` already lists Directed
+   Set and Net under "Volume I, Sets: Orderings", both "missing", with
+   "Needs: nothing new".
+
+**The three pieces and where each goes.**
+
+| Piece | Uses | Home |
+|---|---|---|
+| Directed set, directed subset, cofinal subset | `≤`, upper bound | `Aim/OrderTheory/`, its own file beside `Chains.lean` |
+| Net; "eventually in A"; "frequently in A" | a directed set, a function, membership | `Aim/OrderTheory/`, after directed sets |
+| Limit of a net | neighbourhoods, or a distance, or `abs` | the subject that supplies them: analysis for Beardon's real limits, `Aim/Topology/` for the general case |
+
+The second row is my reading. Kelley defines "eventually in A" and
+"frequently in A" with the order and membership alone, before any topology:
+General Topology, chapter 2, PDF 71, lines 23 to 26.
+
+**Not checked.** Beardon's book is not in the Librarian index, so his
+definition was not read. The point to check in it before writing the class:
+does he require the relation to be reflexive? Bourbaki and Kelley both do
+(Kelley, PDF 71, lines 7 to 9: transitive, reflexive, and any two members
+have a common follower). If Beardon asks only for transitive, his class
+sits on a bare relation and not on `Preorder`.
+
+**Status.** Placement answered. Nothing changed in `Aim/`. No TODO entry
+made: nothing was agreed to be built.
