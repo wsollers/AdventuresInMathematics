@@ -1,4 +1,4 @@
-import Aim.Relations.Graph.Theorems.Graph
+import Aim.Relations.Graph.Theorems.Graph.GraphAggregator
 
 /-! # Diagonals and composition of graphs -/
 

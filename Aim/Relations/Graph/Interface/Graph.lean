@@ -71,7 +71,7 @@ def fiber [SetModel X] (G : Graph X Y) (y : Y) : Set X :=
 
 -- Alternative constructions. The direct definitions above need only the
 -- models for the sets they use. Each alternative unfolds to the expression
--- on the right of its comparison theorem in Theorems/Graph.lean.
+-- on the right of its comparison theorem in Theorems/Graph/Image.lean.
 
 /-- Take the image under the inverse to obtain the preimage of `B`. -/
 abbrev preimageViaInverse [SetModel X] [SetModel Y] [SetModel (Y × X)]

@@ -256,8 +256,9 @@ Listing an item does not authorize work on it in an unrelated task.
   defines `Graph X Y` as `Set (X × Y)` and converts predicates on pairs.
   The [relation interface](Aim/Relations/Relation/Interface/Relation.lean)
   defines `Relation X Y` as `Graph X Y` and reuses those conversions with
-  `Function.curry` and `Function.uncurry`. The [graph](Aim/Relations/Graph/Theorems/Graph.lean)
-  and [relation](Aim/Relations/Relation/Theorems/Relation.lean) laws remain
+  `Function.curry` and `Function.uncurry`. The [graph](Aim/Relations/Graph/Theorems/Graph/Predicate.lean)
+  laws are proved (1 January 2027). The
+  [relation](Aim/Relations/Relation/Theorems/Relation.lean) laws remain
   learner exercises. Function graph predicates and their characterizations
   are listed below.
 - **Correspondences:** the [interface](Aim/Relations/Correspondence/Interface/Correspondence.lean)
@@ -284,20 +285,21 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Graph projections:** [Graph.lean](Aim/Relations/Graph/Interface/Graph.lean)
   defines `G.domain` and `G.range`. The symbols `π₁ G` and `π₂ G` are
   notations for them. The
-  [projection exercises](Aim/Relations/Graph/Theorems/Graph.lean) cover
+  [projection theorems](Aim/Relations/Graph/Theorems/Graph/DomainRange.lean) cover
   membership, the smallest containing product, unions, intersections
-  and differences. The intersection and difference inclusions remain open.
+  and differences. All are proved (1 January 2027).
   `Graph.exists_domain_inter_ne` gives a checked counterexample to equality
   for domain projection of an intersection.
 - **Inverse graph:** [product symmetry](Aim/Relations/Product/Product.lean)
   induces [Graph.inverse](Aim/Relations/Graph/Interface/Graph.lean),
   Bourbaki's inverse of a graph (*Theory of Sets*, II, §3, no. 2, p. 78),
   called the converse until 26 December 2026. The [product](Aim/Relations/Product/Theorems/Product.lean)
-  and [graph](Aim/Relations/Graph/Theorems/Graph.lean) exercises include
+  and [graph](Aim/Relations/Graph/Theorems/Graph/Inverse.lean) exercises include
   the fixed diagonal and the order isomorphism under inclusion.
 - **Images, preimages, sections and fibers:** the [graph interface](Aim/Relations/Graph/Interface/Graph.lean)
   includes set-builder definitions and alternative constructions. The
-  [comparison statements](Aim/Relations/Graph/Theorems/Graph.lean) and
+  [comparison statements](Aim/Relations/Graph/Theorems/Graph/Image.lean) are proved
+  (1 January 2027). The
   [set operations under image and preimage](Aim/Relations/Graph/Theorems/ImageSetOperations.lean)
   are learner exercises. The [validation examples](validation/lean/RelationConversions.lean)
   include addition and both orders of composition with its inverse.
@@ -621,7 +623,7 @@ Listing an item does not authorize work on it in an unrelated task.
   covers addition, its inverse, bijectivity and the set-relative predicates.
   The [function graph exercises](Aim/Relations/Graph/Theorems/FunctionGraph.lean)
   cover inverse duality, projections, sections, fibers, composition,
-  function graphs and inverse images. The [graph exercises](Aim/Relations/Graph/Theorems/Graph.lean)
+  function graphs and inverse images. The [graph theorems](Aim/Relations/Graph/Theorems/Graph/Image.lean)
   relate preimage to image under the inverse graph.
 
 ### REL-001 — Relations / Diagonal relation
@@ -671,8 +673,8 @@ Listing an item does not authorize work on it in an unrelated task.
 
 - **Status** — active. The relative product (PROD-001d) is
   [Graph.comp](Aim/Relations/Graph/Interface/Graph.lean). Its
-  [membership, image and preimage statements](Aim/Relations/Graph/Theorems/Graph.lean)
-  compile with open proofs.
+  [membership, image and preimage statements](Aim/Relations/Graph/Theorems/Graph/Comp.lean)
+  are proved (1 January 2027).
 - **First** — Cartesian product of two sets. Build on the existing
   [definition](Aim/SetTheory/Product.lean) and [lemmas](Aim/SetTheory/Theorems/Product.lean).
 - **Later** — indexed product, fiber product,

@@ -246,7 +246,7 @@ name `cod` for the set of second terms is not copied.
 The direct set-builder definitions keep model requirements local to each
 operation. The [graph interface](../Aim/Relations/Graph/Interface/Graph.lean)
 also exposes the following constructions as abbreviations. The
-[comparison exercises](../Aim/Relations/Graph/Theorems/Graph.lean) state
+[comparison theorems](../Aim/Relations/Graph/Theorems/Graph/Image.lean) state
 their right-hand sides explicitly.
 
 | Direct | Derived |
@@ -749,7 +749,7 @@ any order. Each entry calls for a definition and a membership statement.
 | PROD-001a | planned | Cartesian product | `(x, y) ∈ A ×ˢ B ↔ x ∈ A ∧ y ∈ B`. Reuse `Set.prod` and `Set.mem_prod_iff`. |
 | PROD-001b | planned | Indexed product | A function belongs when its value at each index belongs to the corresponding set. |
 | PROD-001c | planned | Fiber product | For `p : A → C` and `q : B → C`, keep the pairs `(a, b)` in `A × B` with `p a = q b`. Taking `p = cod` and `q = dom` gives the composable pairs of arrows. |
-| PROD-001d | done | Relative product of relations | [Graph.comp](../Aim/Relations/Graph/Interface/Graph.lean) and [Graph.mem_comp_iff](../Aim/Relations/Graph/Theorems/Graph.lean) give the definition and membership statement. The proof remains open. |
+| PROD-001d | done | Relative product of relations | [Graph.comp](../Aim/Relations/Graph/Interface/Graph.lean) and [Graph.mem_comp_iff](../Aim/Relations/Graph/Theorems/Graph/Comp.lean) give the definition and membership statement. The proof is written (1 January 2027). |
 | PROD-001e | planned | Componentwise product of relations | The pair `((x, u), (y, v))` belongs exactly when `(x, y) ∈ R` and `(u, v) ∈ S`. |
 | PROD-001f | planned | Cartesian power | An `n`-tuple belongs to `Aⁿ` when each entry belongs to `A`. This is the indexed product of a constant family over `n` indices. |
 
@@ -1295,7 +1295,14 @@ then.
 Aim/SetTheory/Product.lean     Set.prod, ×ˢ, Set.iProd, ∏ˢ
 Aim/SetTheory/Partition.lean   covers, partitions, refinement
 Aim/Relations/Graph/Interface/Graph.lean         binary graphs
-Aim/Relations/Graph/Theorems/Graph.lean         membership and round trips
+Aim/Relations/Graph/Theorems/Graph/Predicate.lean     predicate round trips
+Aim/Relations/Graph/Theorems/Graph/DomainRange.lean   domain and range
+Aim/Relations/Graph/Theorems/Graph/Inverse.lean       the inverse graph
+Aim/Relations/Graph/Theorems/Graph/Image.lean         images, preimages, sections, fibers
+Aim/Relations/Graph/Theorems/Graph/Comp.lean          membership in a composite
+Aim/Relations/Graph/Theorems/Graph/Restrict.lean      restriction
+Aim/Relations/Graph/Theorems/Graph/Kernel.lean        the kernel
+Aim/Relations/Graph/Theorems/Graph/GraphAggregator.lean
 Aim/Relations/Graph/Theorems/ImageSetOperations.lean   set operations under image and preimage
 Aim/Relations/Graph/GraphAggregator.lean
 Aim/Relations/Relation/Interface/Equivalence.lean relation laws, classes, quotient map

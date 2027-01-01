@@ -1,4 +1,4 @@
-import Aim.Relations.Graph.Theorems.Graph
+import Aim.Relations.Graph.Theorems.Graph.GraphAggregator
 import Aim.SetTheory.Theorems.Indexed
 import Aim.SetTheory.Theorems.SymmetricDifference
 

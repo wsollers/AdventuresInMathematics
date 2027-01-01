@@ -82,7 +82,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - Design: [`architecture/set-interfaces.md`](architecture/set-interfaces.md).
    - Planned, not started: finite sets, equinumerosity, counting and countable sets. Design and dependencies: [`architecture/cardinality.md`](architecture/cardinality.md).
 6. **Relations** (type `Aim.Relation`)
-   - [Graph](Aim/Relations/Graph/Interface/Graph.lean) — Sets of pairs, projections and inverse, with [theorem exercises](Aim/Relations/Graph/Theorems/Graph.lean).
+   - [Graph](Aim/Relations/Graph/Interface/Graph.lean) — Sets of pairs, projections and inverse, with [proved theorems](Aim/Relations/Graph/Theorems/Graph/GraphAggregator.lean).
    - [Relation](Aim/Relations/Relation/Interface/Relation.lean) — Graphs viewed as binary relations, with [predicate conversion exercises](Aim/Relations/Relation/Theorems/Relation.lean).
    - [Functional graphs](Aim/Relations/Graph/Interface/FunctionGraph.lean) — Totality, single-valuedness, injectivity and surjectivity, with [theorem exercises](Aim/Relations/Graph/Theorems/FunctionGraph.lean).
    - [`Aim/Relations/Equivalence/Equivalence.lean`](Aim/Relations/Equivalence/Equivalence.lean) — The classes of a relation (the quotient set) and the canonical mapping. Learner theorem stubs.

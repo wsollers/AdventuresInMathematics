@@ -1,6 +1,6 @@
 import Aim.Relations.Graph.Interface.Graph
 import Aim.Relations.Graph.Interface.FunctionGraph
-import Aim.Relations.Graph.Theorems.Graph
+import Aim.Relations.Graph.Theorems.Graph.GraphAggregator
 import Aim.Relations.Graph.Theorems.Composition
 import Aim.Relations.Graph.Theorems.FunctionGraph
 import Aim.Relations.Graph.Theorems.ImageSetOperations

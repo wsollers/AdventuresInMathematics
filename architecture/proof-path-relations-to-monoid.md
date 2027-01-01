@@ -58,24 +58,32 @@ In [Product](../Aim/Relations/Product/Theorems/Product.lean):
 - [x] **1.** `productSymmetry_twice`: swapping a pair twice gives it back.
 - [x] **2.** `productSymmetry_eq_self_iff`: a pair equals its swap exactly when its coordinates are equal.
 
-In [Graph](../Aim/Relations/Graph/Theorems/Graph.lean):
+In [Theorems/Graph/](../Aim/Relations/Graph/Theorems/Graph/GraphAggregator.lean). All of numbers 3 to 14 were
+proved by 1 January 2027, and the file Graph.lean was split that day into
+[Predicate](../Aim/Relations/Graph/Theorems/Graph/Predicate.lean) (3),
+[DomainRange](../Aim/Relations/Graph/Theorems/Graph/DomainRange.lean) (4, 5),
+[Inverse](../Aim/Relations/Graph/Theorems/Graph/Inverse.lean) (6, 7),
+[Image](../Aim/Relations/Graph/Theorems/Graph/Image.lean) (8 to 10),
+[Comp](../Aim/Relations/Graph/Theorems/Graph/Comp.lean) (11, 12),
+[Restrict](../Aim/Relations/Graph/Theorems/Graph/Restrict.lean) (13) and
+[Kernel](../Aim/Relations/Graph/Theorems/Graph/Kernel.lean) (14):
 
-- [ ] **3.** `Graph.mem_ofPredicate_iff`: membership in the graph of a predicate.
-- [ ] **4.** `Graph.mem_domain_iff`: `x` is in the domain when it has an output.
-- [ ] **5.** `Graph.mem_range_iff`: `y` is in the range when it has an input.
-- [ ] **6.** `Graph.mem_inverse_iff`: `(y, x)` is in the inverse exactly when `(x, y)` is in the graph.
-- [ ] **7.** `Graph.inverse_inverse`: the inverse of the inverse is the graph. Can use 6.
-- [ ] **8.** `Graph.mem_image_iff`: membership in an image.
-- [ ] **9.** `Graph.mem_sectionAt_iff`: membership in a section.
-- [ ] **10.** `Graph.mem_fiber_iff`: membership in a fiber.
-- [ ] **11.** `Graph.mem_comp_iff`: `(x, z)` is in the composite when some `y` joins them.
-- [ ] **12.** `Graph.image_comp`: the image under a composite is the image of the image. Can use 8, 11.
-- [ ] **13.** `Graph.mem_restrict_iff`: membership in a restriction.
-- [ ] **14.** `Graph.mem_kernel_iff`: two inputs are in the kernel when they share an output. Can use 6, 11.
+- [x] **3.** `Graph.mem_ofPredicate_iff`: membership in the graph of a predicate.
+- [x] **4.** `Graph.mem_domain_iff`: `x` is in the domain when it has an output.
+- [x] **5.** `Graph.mem_range_iff`: `y` is in the range when it has an input.
+- [x] **6.** `Graph.mem_inverse_iff`: `(y, x)` is in the inverse exactly when `(x, y)` is in the graph.
+- [x] **7.** `Graph.inverse_inverse`: the inverse of the inverse is the graph. Can use 6.
+- [x] **8.** `Graph.mem_image_iff`: membership in an image.
+- [x] **9.** `Graph.mem_sectionAt_iff`: membership in a section.
+- [x] **10.** `Graph.mem_fiber_iff`: membership in a fiber.
+- [x] **11.** `Graph.mem_comp_iff`: `(x, z)` is in the composite when some `y` joins them.
+- [x] **12.** `Graph.image_comp`: the image under a composite is the image of the image. Can use 8, 11.
+- [x] **13.** `Graph.mem_restrict_iff`: membership in a restriction.
+- [x] **14.** `Graph.mem_kernel_iff`: two inputs are in the kernel when they share an output. Can use 6, 11.
 
 **Extra practice**, in file order:
 
-- [Graph](../Aim/Relations/Graph/Theorems/Graph.lean) (37): `Graph.toPredicate_ofPredicate`, `Graph.ofPredicate_toPredicate`, `Graph.subset_domain_prod_range`, `Graph.subset_prod_iff`, `Graph.domain_union`, `Graph.range_union`, `Graph.domain_inter_subset`, `Graph.range_inter_subset`, `Graph.subset_domain_sdiff`, `Graph.subset_range_sdiff`, `Graph.productSymmetry_mem_inverse_iff`, `Graph.domain_inverse`, `Graph.range_inverse`, `Graph.inverse_prod`, `Graph.inverse_subset_inverse_iff`, `Graph.inverse_order_isomorphism`, `Graph.inverse_union`, `Graph.inverse_inter`, `Graph.inverse_sdiff`, `Graph.mem_preimage_iff`, `Graph.sectionAt_eq_image_singleton`, `Graph.fiber_eq_preimage_singleton`, `Graph.preimage_eq_image_inverse`, `Graph.preimage_fun_eq_image_inverse`, `Graph.preimage_inverse_eq_image`, `Graph.fiber_eq_sectionAt_inverse`, `Graph.range_eq_image_univ`, `Graph.domain_eq_preimage_univ`, `Graph.image_eq_range_inter_prod`, `Graph.preimage_eq_domain_inter_prod`, `Graph.subset_preimage_image`, `Graph.preimage_comp`, `Graph.domain_comp`, `Graph.range_comp`, `Graph.domain_restrict`, `Graph.range_restrict`, `Graph.domain_kernel`
+- [Theorems/Graph/](../Aim/Relations/Graph/Theorems/Graph/GraphAggregator.lean) (37, all proved by 1 January 2027): `Graph.toPredicate_ofPredicate`, `Graph.ofPredicate_toPredicate`, `Graph.subset_domain_prod_range`, `Graph.subset_prod_iff`, `Graph.domain_union`, `Graph.range_union`, `Graph.domain_inter_subset`, `Graph.range_inter_subset`, `Graph.subset_domain_sdiff`, `Graph.subset_range_sdiff`, `Graph.productSymmetry_mem_inverse_iff`, `Graph.domain_inverse`, `Graph.range_inverse`, `Graph.inverse_prod`, `Graph.inverse_subset_inverse_iff`, `Graph.inverse_order_isomorphism`, `Graph.inverse_union`, `Graph.inverse_inter`, `Graph.inverse_sdiff`, `Graph.mem_preimage_iff`, `Graph.sectionAt_eq_image_singleton`, `Graph.fiber_eq_preimage_singleton`, `Graph.preimage_eq_image_inverse`, `Graph.preimage_fun_eq_image_inverse`, `Graph.preimage_inverse_eq_image`, `Graph.fiber_eq_sectionAt_inverse`, `Graph.range_eq_image_univ`, `Graph.domain_eq_preimage_univ`, `Graph.image_eq_range_inter_prod`, `Graph.preimage_eq_domain_inter_prod`, `Graph.subset_preimage_image`, `Graph.preimage_comp`, `Graph.domain_comp`, `Graph.range_comp`, `Graph.domain_restrict`, `Graph.range_restrict`, `Graph.domain_kernel`
 - [ImageSetOperations](../Aim/Relations/Graph/Theorems/ImageSetOperations.lean) (24): `Graph.image_mono`, `Graph.preimage_mono`, `Graph.image_empty`, `Graph.preimage_empty`, `Graph.image_union`, `Graph.preimage_union`, `Graph.image_inter_subset`, `Graph.preimage_inter_subset`, `Graph.subset_image_sdiff`, `Graph.subset_preimage_sdiff`, `Graph.subset_image_symmDiff`, `Graph.subset_preimage_symmDiff`, `Graph.range_sdiff_image_subset_image_compl`, `Graph.domain_sdiff_preimage_subset_preimage_compl`, `Graph.image_iUnion`, `Graph.preimage_iUnion`, `Graph.image_iInter_subset`, `Graph.preimage_iInter_subset`, `Graph.image_biUnion`, `Graph.preimage_biUnion`, `Graph.image_biInter_subset`, `Graph.preimage_biInter_subset`, `Graph.image_eq_biUnion_sectionAt`, `Graph.preimage_eq_biUnion_fiber`
 
 ## 2. Composition, and the first monoid
