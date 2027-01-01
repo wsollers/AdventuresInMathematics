@@ -20,6 +20,8 @@ import Aim.OrderTheory.Intervals
 import Aim.OrderTheory.Bounds.Completeness
 import Aim.OrderTheory.Inclusion
 import Aim.OrderTheory.ClosureSystem
+import Aim.OrderTheory.DirectedSets.DirectedSetsAggregator
+import Aim.OrderTheory.Lattices.LatticesAggregator
 
 /-!
 # Order Theory Module Aggregator
@@ -28,4 +30,7 @@ Exports the dual order, preorders, partial, total and linear orders, the two tab
 monotone and antitone functions, maximum and minimum, bounds with maximal and minimal elements, chains and antichains, order
 completeness and density, the sets of a type ordered by inclusion, and closure systems with the
 sets they generate.
+
+Two subfolders are placeholders with no declarations, added on 1 January 2027:
+`DirectedSets/` (ORD-009) and `Lattices/` (LAT-001).
 -/

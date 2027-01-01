@@ -342,7 +342,7 @@ What each prerequisite is, where it is tracked, and its state on
 | Any two systems of naturals are isomorphic | natural-numbers.md, plan stage 3 | planned, not written | `Countable` does not depend on `N` |
 | The axiom of choice, as a named statement | SET-001, the indexed product; `Aim/Logic/Choice.lean` is empty | designed, not written | the results marked choice |
 | Chains, maximal elements | `Aim/OrderTheory/Chains.lean`, `Bounds.lean` | present, as exercises | finite chains, Zorn's lemma |
-| A fixed point of a monotone function on `𝒫 S` | IND-001, layer 1: `Aim/Induction/GeneratedSet.lean` | the least fixed point of a monotone operator on sets is proved there (noted 6 December 2026); its use in this proof is not checked in Lean. The general lemma for a complete lattice is LAT-001, deferred | Schröder–Bernstein (other proof) |
+| A fixed point of a monotone function on `𝒫 S` | IND-001, layer 1: `Aim/Induction/GeneratedSet.lean` | the least fixed point of a monotone operator on sets is proved there (noted 6 December 2026); its use in this proof is not checked in Lean. The general lemma for a complete lattice is LAT-001, not written | Schröder–Bernstein (other proof) |
 | Bridge from classes to Lean's `Quotient` | SET-001, deferred | deferred | layer 4 |
 
 Layer 0 depends on nothing that is missing. Layer 1 is blocked by SET-001.

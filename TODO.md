@@ -1543,6 +1543,26 @@ Listing an item does not authorize work on it in an unrelated task.
   The proofs are learner exercises.
 - **Context:** the working notes, Q659 and Q660.
 
+## ORD-009 — Directed sets
+
+- **Status:** active (1 January 2027, the user: "add DirectedSets/ under
+  OrderTheory with the boiler plate then I can start adding as i get to
+  things"). Nothing is defined. The user writes the Lean.
+- **Scope:** directed sets, as he reaches them in his reading (Beardon,
+  *Limits: A New Approach to Real Analysis*, which is not in the library
+  index). Where nets go is not decided (note Q686). The words "eventually"
+  and "frequently" are TOPO-002.
+- **State on 1 January 2027:** the folder
+  [Aim/OrderTheory/DirectedSets/](Aim/OrderTheory/DirectedSets/DirectedSetsAggregator.lean)
+  with its aggregator and two placeholder files,
+  [Interface/DirectedSet.lean](Aim/OrderTheory/DirectedSets/Interface/DirectedSet.lean)
+  and [Theorems/DirectedSet.lean](Aim/OrderTheory/DirectedSets/Theorems/DirectedSet.lean).
+  No declarations. The interface file records the definitions read in
+  Bourbaki and Kelley, and what the first declaration needs.
+- **Completion condition:** to be set when the first definitions are
+  written.
+- **Context:** the working notes, Q685 to Q687.
+
 ## BND-001 — The algebra of bounds and extrema, proved directly
 
 - **Status:** active since 15 December 2026, when the first statements
@@ -2128,7 +2148,18 @@ Listing an item does not authorize work on it in an unrelated task.
 
 ## LAT-001 — Lattices in order theory
 
-- **Status:** deferred. (From 16 December 2026, commit `0cf16ce`, this
+- **Status:** active (1 January 2027, the user: "Lets create Lattices add
+  a folder and add the boilerplate [...] then I can start adding as i get
+  to things"). The folder
+  [Aim/OrderTheory/Lattices/](Aim/OrderTheory/Lattices/LatticesAggregator.lean)
+  exists with its aggregator and two placeholder files,
+  [Interface/Lattice.lean](Aim/OrderTheory/Lattices/Interface/Lattice.lean)
+  and [Theorems/Lattice.lean](Aim/OrderTheory/Lattices/Theorems/Lattice.lean).
+  They have no declarations; the user writes them. The aggregator is
+  imported by `OrderTheoryAggregator.lean`;
+  `lake build Aim.OrderTheory.OrderTheoryAggregator` succeeds and
+  `python scripts/check_conventions.py` passes (467 files). Note Q687.
+  Until that day the status was deferred. (From 16 December 2026, commit `0cf16ce`, this
   line read "partially implemented for formal concept analysis": another
   session had added `Aim/OrderTheory/Lattices/CompleteLattice.lean`. The
   file was parked the same day at the user's word, FCA-001, and is now
@@ -5442,6 +5473,33 @@ Listing an item does not authorize work on it in an unrelated task.
 - **Revisit trigger:** the user asks for it.
 - **Relation to ANA-001:** a naming matter only. It changes no declaration
   and no step of the order of work.
+
+## TOPO-002 — Filters, and the words "eventually" and "frequently"
+
+- **Status:** active (1 January 2027, the user: "For right now when we
+  collide with them we will define like mathlib. It wont hurt to put a
+  boiler plate definition in Filters under topology."). Nothing is
+  defined. The user writes the Lean.
+- **Scope:** a filter on a type, and "eventually" and "frequently" along a
+  filter, each defined as Mathlib defines it and only when the work first
+  meets it. The family of terms ("for sufficiently large n", "almost all",
+  "almost everywhere", "almost surely") is in note Q686. None of those is
+  agreed to be built.
+- **Constraint (his, the same day):** he is wary of putting these terms in
+  topology or measure theory "because of circular inheritance". So
+  [Interface/Filter.lean](Aim/Topology/Filters/Interface/Filter.lean)
+  imports only `Aim/SetTheory` files, and a consumer imports that file,
+  never `TopologyAggregator`. (That this is enough to avoid a cycle is
+  Claude's reading; the folder is his choice.)
+- **State on 1 January 2027:** the folder
+  [Aim/Topology/Filters/](Aim/Topology/Filters/FiltersAggregator.lean) with
+  its aggregator and two placeholder files, the interface file above and
+  [Theorems/Filter.lean](Aim/Topology/Filters/Theorems/Filter.lean). No
+  declarations. The interface file lists Mathlib's definitions, read in the
+  copy under `validation/mathlib`.
+- **Completion condition:** to be set when the first definitions are
+  written.
+- **Context:** the working notes, Q686 and Q687.
 
 ## TAC-001 — Consider extending `trivial` to close `x ∈ Set.univ`
 

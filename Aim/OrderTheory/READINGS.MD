@@ -13,9 +13,10 @@ material is studied; none are assigned here yet.
 ## Current scope
 
 Start with preorders and partial orders, alongside the existing total-order
-development. Lattice interfaces are deferred for now; their place is the
-subfolder `Lattices/` of this folder (LAT-001 in the root `TODO.md`, which
-has the revisit trigger). Bounds and completeness
+development. Lattice interfaces are not written yet; their place is the
+subfolder `Lattices/` of this folder, added on 1 January 2027 with
+placeholder files (LAT-001 in the root `TODO.md`). Directed sets have the
+subfolder `DirectedSets/`, added the same day (ORD-009). Bounds and completeness
 proofs can be revisited as they arise in the later real-number constructions.
 
 ## References recorded so far

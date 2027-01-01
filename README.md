@@ -116,6 +116,8 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/OrderTheory/SetOrder.lean`](Aim/OrderTheory/SetOrder.lean) — Separation and Egli–Milner comparisons of sets; learner theorem stubs.
    - [`Aim/OrderTheory/Intervals.lean`](Aim/OrderTheory/Intervals.lean) — Intervals and rays as sets, with membership and endpoint theorem stubs over the required order interfaces.
    - [`Aim/OrderTheory/Bounds/Completeness.lean`](Aim/OrderTheory/Bounds/Completeness.lean) — The least-upper-bound property and its consequences; dense orders.
+   - [`Aim/OrderTheory/DirectedSets/`](Aim/OrderTheory/DirectedSets/DirectedSetsAggregator.lean) — Placeholder for directed sets: an [interface file](Aim/OrderTheory/DirectedSets/Interface/DirectedSet.lean) and a [theorem file](Aim/OrderTheory/DirectedSets/Theorems/DirectedSet.lean), with no declarations yet.
+   - [`Aim/OrderTheory/Lattices/`](Aim/OrderTheory/Lattices/LatticesAggregator.lean) — Placeholder for lattices: an [interface file](Aim/OrderTheory/Lattices/Interface/Lattice.lean) and a [theorem file](Aim/OrderTheory/Lattices/Theorems/Lattice.lean), with no declarations yet.
    - [`Aim/OrderTheory/OrderTheoryAggregator.lean`](Aim/OrderTheory/OrderTheoryAggregator.lean) — Aggregator.
 10. **Algebra** (declarations directly in `namespace Aim`)
    - [`Aim/Algebra/Operations/`](Aim/Algebra/Operations/OperationsAggregator.lean) — Laws of composition after Bourbaki: the law as a mapping on pairs, opposite, induced and quotient laws, translations and laws of action. Learner theorem stubs.
@@ -179,6 +181,7 @@ The modules are listed in the order `Aim.lean` imports them. They are not one li
    - [`Aim/Topology/Continuity.lean`](Aim/Topology/Continuity.lean) — Continuous maps, homeomorphisms, subspaces, products.
    - [`Aim/Topology/Compactness.lean`](Aim/Topology/Compactness.lean) — Open covers, finite subcovers, compact subsets.
    - [`Aim/Topology/Connectedness.lean`](Aim/Topology/Connectedness.lean) — Connected and path-connected spaces.
+   - [`Aim/Topology/Filters/`](Aim/Topology/Filters/FiltersAggregator.lean) — Placeholder for filters and the words "eventually" and "frequently": an [interface file](Aim/Topology/Filters/Interface/Filter.lean) and a [theorem file](Aim/Topology/Filters/Theorems/Filter.lean), with no declarations yet.
    - [`Aim/Topology/TopologyAggregator.lean`](Aim/Topology/TopologyAggregator.lean) — Aggregator.
 17. **Normed Spaces** (declarations in `namespace Aim`)
    - [`Aim/NormedSpaces/Norms/Norm.lean`](Aim/NormedSpaces/Norms/Norm.lean) — What a norm on a vector space is, the theorems that hold for every norm, and examples of norms (Ó Searcóid, section 1.7). It imports the vector space and the metric and does not depend on topology. Holds the structure `Norm` and `Norm.inducedMetric`, the metric determined by a norm (Theorem 1.7.2); its five parts are open.

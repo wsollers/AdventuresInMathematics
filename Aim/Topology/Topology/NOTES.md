@@ -34970,3 +34970,78 @@ filter; the tails of a directed set are then one filter among several.
 
 **Status.** Open. He said Algebra; I gave the opinion above. Nothing
 changed in `Aim/`. No TODO entry made.
+
+### Q687. Folders for lattices, directed sets and filters (1 January 2027)
+
+**His words.** "Lets create Lattices add a folder and add the boilerplate,
+then add DirectedSets/ under OrderTheory with the boiler plate then I can
+start adding as i get to things." Then, while that was being done: "I am
+leary of putting them in topology or measure theory because of circular
+inheritance. For right now when we collide with them we will define like
+mathlib. It wont hurt to put a boiler plate definition in Filters under
+topology."
+
+**What was made.** Three folders, each with an aggregator, an interface file
+and a theorem file. No file has a declaration: each is a copyright line, its
+imports, a module docstring, and an empty `namespace Aim`.
+
+| Folder | Files | TODO |
+|---|---|---|
+| `Aim/OrderTheory/Lattices/` | `LatticesAggregator.lean`, `Interface/Lattice.lean`, `Theorems/Lattice.lean` | LAT-001, now active |
+| `Aim/OrderTheory/DirectedSets/` | `DirectedSetsAggregator.lean`, `Interface/DirectedSet.lean`, `Theorems/DirectedSet.lean` | ORD-009, new |
+| `Aim/Topology/Filters/` | `FiltersAggregator.lean`, `Interface/Filter.lean`, `Theorems/Filter.lean` | TOPO-002, new |
+
+`OrderTheoryAggregator.lean` imports the first two and
+`TopologyAggregator.lean` the third. `README.md` and
+`Aim/OrderTheory/READINGS.MD` list them.
+
+**Two readings of his words that are mine.**
+
+1. "Lattices" was put under `Aim/OrderTheory/`, not at the top of `Aim/`.
+   LAT-001 and the reading guide both name `Aim/OrderTheory/Lattices/` as
+   its place. Moving it is three files and one import line.
+2. "A boiler plate definition" was read as the same placeholder files, with
+   no Lean definition of a filter written. Mathlib's definition is described
+   in the docstring of `Interface/Filter.lean`. The Lean is his to write, or
+   mine if he asks for it in words.
+
+**The layout.** Aggregator, `Interface/`, `Theorems/`, as in
+`Aim/Relations/Graph/`. The older subfolders of `Aim/OrderTheory/`
+(`Orders/`, `Bounds/`) have neither an aggregator nor that split.
+
+**Circular imports: the answer to his worry.** Lean forbids a cycle of
+files, not of folders. A cycle forms only if file A imports file B and B
+imports A, directly or through other files. So the folder a file sits in
+does not matter; what it imports does.
+
+- `Interface/Filter.lean` imports `Aim.SetTheory.Set` and
+  `Aim.SetTheory.Collection` and nothing else.
+- Order theory, analysis or measure theory may import that one file. None of
+  them then imports the rest of topology.
+- The cycle he fears would come from importing `TopologyAggregator`, or from
+  `Interface/Filter.lean` importing a topology or analysis file. The
+  docstring of the file says to do neither.
+
+**Mathlib's names, now checked** in the copy under `validation/mathlib`
+(Q685 and Q686 gave them from memory; all were right):
+
+- `Filter`, `Filter.Eventually`, `Filter.Frequently`:
+  `Mathlib/Order/Filter/Defs.lean`, lines 75, 281 and 289.
+- `Filter.atTop`: `Mathlib/Order/Filter/AtTopBot/Defs.lean`, line 39, for a
+  preorder. `Filter.cofinite`: `Mathlib/Order/Filter/Cofinite.lean`, line 43.
+- `MeasureTheory.ae`: `Mathlib/MeasureTheory/OuterMeasure/AE.lean`, line 47.
+- `Directed`, `DirectedOn`, `IsDirected`, `IsDirectedOrder`:
+  `Mathlib/Order/Directed.lean`, lines 45, 50, 144 and 150. `IsDirected α r`
+  is a class on a bare relation `r`, and `IsDirectedOrder α` asks only for
+  `LE α`. So Mathlib's directed order does not assume a preorder. This bears
+  on the open question of Q685 about Beardon's definition.
+
+**Checks.** `lake build Aim.OrderTheory.OrderTheoryAggregator
+Aim.Topology.Filters.FiltersAggregator` and
+`lake build Aim.Topology.TopologyAggregator` succeed.
+`python scripts/check_conventions.py` passes, 467 files. The whole project
+was not rebuilt.
+
+**Status.** Done. Q686 (where the family of terms lives) is settled by his
+word to this extent: filters are under `Aim/Topology/Filters/`, defined as
+Mathlib defines them, each when first met. Where nets go is still open.

@@ -43,7 +43,7 @@ volumes, and the volumes' proofs were not read.
 | Composition and identity of relations (SET-001, not written) | 7 |
 | Finite sets (CARD-001) | 6 |
 | Properties of a general relation (SET-001, partly written) | 6 |
-| Lattices (LAT-001, deferred) | 4 |
+| Lattices (LAT-001, folder added 1 January 2027, nothing defined) | 4 |
 | Ordered field and absolute value (both in the project) | 3 |
 | The dual order (not in the project) | 3 |
 | A strict order as its own structure (the project starts from ≤) | 1 |
@@ -416,7 +416,7 @@ Source: `lra-volume-i, volume-i/book-sets/orderings`. 56 items: 20 in the projec
 | def | Chain | in the project | `IsChain` |
 | def | Antichain | in the project | `IsAntichain` |
 | def | Initial Segment | missing | Needs: nothing new |
-| def | Directed Set | missing | Needs: nothing new |
+| def | Directed Set | missing | Needs: nothing new. Its folder is `Aim/OrderTheory/DirectedSets/` (ORD-009) |
 | def | Net | missing | Needs: nothing new. After directed sets |
 
 #### Order / Supremum and Infimum
@@ -479,10 +479,10 @@ Source: `lra-volume-i, volume-i/book-sets/lattices`. 5 items: 0 in the project, 
 
 | Kind | Item | Status | Lean name, or what it needs |
 |---|---|---|---|
-| def | Lattice | missing | Needs: lattices (LAT-001, deferred) |
-| def | Complete Lattice | missing | Needs: lattices (LAT-001, deferred) |
-| def | Distributive Lattice | missing | Needs: lattices (LAT-001, deferred) |
-| def | Complement and Boolean Lattice | missing | Needs: lattices (LAT-001, deferred) |
+| def | Lattice | missing | Needs: lattices (LAT-001, nothing defined yet) |
+| def | Complete Lattice | missing | Needs: lattices (LAT-001, nothing defined yet) |
+| def | Distributive Lattice | missing | Needs: lattices (LAT-001, nothing defined yet) |
+| def | Complement and Boolean Lattice | missing | Needs: lattices (LAT-001, nothing defined yet) |
 | thm | Knaster--Tarski Fixed-Point Theorem | partly | `generatedSet`, `generatedSet_subset_step` (proved), `step_generatedSet_subset` (proved). On sets only, and the least fixed point only (IND-001) |
 
 ### Volume I, Sets: Functions and order

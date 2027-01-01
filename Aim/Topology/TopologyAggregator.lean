@@ -6,6 +6,7 @@ import Aim.Topology.TopologicalSpaces.TopologicalSpacesAggregator
 import Aim.Topology.Continuity
 import Aim.Topology.Compactness
 import Aim.Topology.Connectedness
+import Aim.Topology.Filters.FiltersAggregator
 
 /-!
 # Topology Module Aggregator
@@ -16,4 +17,7 @@ compactness, and connectedness.
 Metric spaces are a subject of their own in `Aim/MetricSpaces`. This folder
 holds the notions that depend only on the open sets; the versions stated
 with a distance belong there.
+
+`Filters/` is a placeholder with no declarations, added on 1 January 2027
+(TOPO-002).
 -/
