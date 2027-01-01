@@ -34812,3 +34812,45 @@ the second). Whether the author keeps a private list is unknown.
 
 **Status.** Settled as far as the web shows: the error is in both printings
 and is not recorded anywhere found.
+
+### Q684. Does Kinsey have a blanket assumption that covers Theorem 9.15? (31 December 2026)
+
+**His words.** "Does the full text search show a 'Assume path connected
+spaces' or some other dodge?"
+
+**Short answer.** No. The only standing assumption in chapter 9 is that
+spaces are Hausdorff, and that does not help.
+
+**What the book says** (first printing, page text read, not snippets).
+
+1. Chapter 9 › 9.1, p. 184 (PDF 190), lines 15 to 16: "We assume, for
+   technical reasons, that all spaces are at least Hausdorff." This is the
+   only blanket assumption in the chapter. The counterexample of Q682 is a
+   subset of the plane, so it is Hausdorff.
+2. Chapter 9 › 9.2, p. 197 (PDF 203), lines 9 to 10: "The homotopy groups
+   are fairly easily defined for any T₂ space." So the chapter means general
+   spaces, not only complexes or surfaces.
+3. Chapter 9 › 9.2, p. 190 (PDF 196), lines 17 to 18: Definition 9.6 defines
+   a path. Nothing between it and Theorem 9.15 says when a path from x to y
+   exists.
+4. Chapter 9 › 9.2, p. 197 (PDF 203), lines 41 to 42: Theorem 9.17, "Let X
+   be a connected topological space. Then H₁(X) is the abelianization of
+   π₁(X)." The same hypothesis again, and π₁(X) is written with no base
+   point, which rests on 9.15.
+5. Chapter 10 › 10.2, p. 209 (PDF 215), lines 21 to 23: "One way of showing
+   that A is connected is to show that any two points of A can be connected
+   by a path lying entirely in A." This is the true direction, path-connected
+   implies connected. The converse is never stated and its failure is never
+   mentioned.
+
+**Searches that found nothing.** Phrases "path connected", "path-connected",
+"we will assume" (one hit, inside a proof in 3.4), "all spaces" (two hits:
+item 1, and "All spaces are represented by finite complexes" in 5.3, which
+is about chapter 5). Words arcwise, pathwise, "path component", "joined by a
+path", henceforth, throughout, convention: no statement of a convention.
+
+**My reading.** The book treats "connected" and "any two points are joined
+by a path" as the same thing without saying so. For its own spaces they are
+the same (Q682). It is an unstated identification, not a stated convention.
+
+**Status.** Settled. Nothing changed in `Aim/`.
