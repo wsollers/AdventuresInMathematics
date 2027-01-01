@@ -34776,3 +34776,39 @@ homotopy class of γ. Two choices of γ differ by an inner automorphism of
 isomorphism unless the group is abelian.
 
 **Status.** Settled. Nothing changed in `Aim/`.
+
+### Q683. Is there an errata entry for Kinsey's Theorem 9.15? (31 December 2026)
+
+**His words.** "Can you see if an errata entry exists somewhere for this".
+
+**Short answer.** None found. The one corrected printing does not correct it.
+
+**What was searched.**
+
+1. Four web searches for an errata or corrections list for Kinsey,
+   *Topology of Surfaces*. Every hit was an errata list for another book
+   (Lee, Bloch, Roseman). No list for Kinsey, from the author, Canisius
+   College or Springer.
+2. Springer's page for the book (doi 10.1007/978-1-4612-0899-0) lists eleven
+   chapters, front matter and back matter. It has no erratum or correction
+   item.
+3. A search limited to math.stackexchange, MAA, zbMATH, Goodreads and Amazon
+   for a remark on this theorem: no result.
+
+**The two printings.**
+
+- His PDF is the first printing, 1993. Its copyright page ends
+  "9 8 7 6 5 4 3 2 1". Theorem 9.15 is on p. 195.
+- Google Books' scan (id `AKghdMm5W-YC`) is marked
+  "9 8 7 6 5 4 3 2 (Corrected second printing, 1997)". It is repaginated:
+  Theorem 9.15 is on p. 209, and it still reads "Let X be a connected
+  topological space with x, x' ∈ X".
+- A search inside that scan for "path connected" finds only pages with the
+  two words apart (pp. 95, 98, 209 and the index p. 275). So the corrected
+  printing adds no definition of path-connected either.
+
+**Not checked.** MathSciNet and MathOverflow (the search tool cannot reach
+the second). Whether the author keeps a private list is unknown.
+
+**Status.** Settled as far as the web shows: the error is in both printings
+and is not recorded anywhere found.
