@@ -34904,3 +34904,69 @@ sits on a bare relation and not on `Preorder`.
 
 **Status.** Placement answered. Nothing changed in `Aim/`. No TODO entry
 made: nothing was agreed to be built.
+
+### Q686. His remark: nets, "eventually" and "frequently" go in Algebra, with the family of "almost" terms (1 January 2027)
+
+**His words.** "I would include these in Algebra: Net, 'eventually in A',
+'frequently in A' [...] because there is a whole family of terms like that
+that need to be riogorously defined. almost surely etc..."
+
+**Short answer.** The family is real and it needs one home and one
+definition. My opinion is that the home is not `Aim/Algebra/`. The thing
+the terms have in common is a filter, and a filter is stated with `⊆` and
+`∩` only. The placement is his call and is not settled.
+
+**The one definition behind the family.** A filter on X is a collection F
+of subsets of X such that:
+
+1. X is in F;
+2. if A is in F and A ⊆ B, then B is in F;
+3. if A and B are in F, then A ∩ B is in F.
+
+Read "A is in F" as "A is large". Then, for a property P of elements of X:
+
+- "eventually P" means: the set of x with P x is in F;
+- "frequently P" means: not (eventually not P).
+
+Each term of the family is these two words for one choice of F.
+
+| Term | The large sets | What the filter needs |
+|---|---|---|
+| eventually, along a directed set D | sets that contain a tail { n : n ≥ m } | order (directed sets, Q685) |
+| for sufficiently large n | the same, with D = ℕ | order |
+| for all but finitely many; almost all | sets with a finite complement | finite sets (CARD-001) |
+| for x near a; for x close enough to a | sets that contain a neighbourhood of a | topology or a metric |
+| almost everywhere | sets whose complement has measure zero | a measure |
+| almost surely | the same, for a probability measure | a measure |
+
+So the two words are defined once. Each filter is defined in the subject
+that supplies its ingredient.
+
+**Why not Algebra, in my opinion.**
+
+1. No operation appears. `Aim/Algebra/` today is the operation hierarchy:
+   `Laws/`, `Operations/`, `Elements/`, `Arithmetic/`. By the split of
+   11 December 2026 a statement with only `≤`, `⊆` and the set operations
+   goes in `Aim/OrderTheory/`.
+2. `Aim/OrderTheory/ClosureSystem.lean` already holds a definition of the
+   same kind: `IsClosureSystem (C : Collection X)`, a collection of sets
+   closed under a set operation.
+3. Mathlib has it in `Mathlib/Order/Filter/` (`Filter.Eventually`,
+   `Filter.Frequently`, `Filter.atTop`, `Filter.cofinite`), and
+   `MeasureTheory.ae` for almost everywhere. Named from memory, not checked
+   this session.
+
+**The case for Algebra, stated fairly.** The subsets of X form a Boolean
+ring (symmetric difference as `+`, intersection as `*`). The small sets
+(finite sets, measure-zero sets) are an ideal of that ring, and the large
+sets are the complements of the small ones. On that reading "P holds
+almost always" means "the exceptions lie in an ideal", which is algebra.
+It needs the Boolean ring of subsets and ring ideals first. Rings are out
+of scope for now (ALG-011). The order reading needs nothing new.
+
+**Correction to Q685.** The table there put "eventually in A" and
+"frequently in A" with nets. Better: define the two words once on a
+filter; the tails of a directed set are then one filter among several.
+
+**Status.** Open. He said Algebra; I gave the opinion above. Nothing
+changed in `Aim/`. No TODO entry made.
